@@ -8,22 +8,22 @@ import java.util.List;
 import java.util.OptionalLong;
 
 /**
- * Whether this PC can run the game and the local model together: an RTX 3090 (24 GB) or better, or two or more
- * cards of one vendor with about 20 GB between them.
+ * Whether this PC can run the game and the local model together: 16 GB of graphics memory, on one card or spread
+ * over several cards of one vendor.
  * <p>
- * WHY that bar: the game takes 8.5 GB or more, the model about 6 GB, and browsers, OBS and Windows itself also use
- * the GPU, so one 18 GB card does not hold up in practice. A 12 GB card is enough only for a PC that runs nothing
- * but the model, which is the manual second-PC setup in the website guide, not this one-click one.
+ * WHY that bar: the game takes 8.5 GB or more and the model about 6 GB. The bar was 24 GB for one card (about
+ * 20 GB for several) until commanders running a 16 GB card with a manual LM Studio install reported that it is
+ * enough (lowered 2026-11-28). A 12 GB card is enough only for a PC that runs nothing but the model, which is the
+ * manual second-PC setup in the website guide, not this one-click one.
  * <p>
- * WHY a lower bar for several cards: with neither the game nor LM Studio told which card to use, LM Studio spreads
- * the model over them and the load on each card evens out. A 12 GB RTX 5070 with an 8 GB RTX 3070 Ti runs the game
- * and the model together (reported 2026-11-10). Cards are added up per vendor only, because LM Studio's CUDA engine
- * does not split a model between NVIDIA and AMD, and a card too old or too small to help ({@link #counts}) adds
- * nothing.
+ * WHY several cards add up: with neither the game nor LM Studio told which card to use, LM Studio spreads the model
+ * over them and the load on each card evens out. A 12 GB RTX 5070 with an 8 GB RTX 3070 Ti runs the game and the
+ * model together (reported 2026-11-10). Cards are added up per vendor only, because LM Studio's CUDA engine does not
+ * split a model between NVIDIA and AMD, and a card too old or too small to help ({@link #counts}) adds nothing.
  * <p>
  * NVIDIA cards are read from {@code nvidia-smi}, because OSHI's VRAM figure is wrong on both platforms. AMD cards
  * ({@link AmdCards}) are a <b>beta</b>: the same memory bar, nothing about the chip, and untested on real hardware,
- * so the install dialog says so. Intel has no card with 24 GB and is not looked for.
+ * so the install dialog says so. Intel is not looked for.
  * <p>
  * See {@code docs/LM_STUDIO_INSTALL_ASSISTANCE.md}, "Who sees the button".
  */
@@ -32,23 +32,20 @@ public final class GpuRequirement {
     private static final Logger log = LogManager.getLogger(GpuRequirement.class);
 
     /**
-     * A 24 GB card reports a little under 24,576 MiB, and by how much varies with the card and the driver.
+     * The memory the counted cards of one vendor must have, on one card or together. A 16 GB card reports a little
+     * under 16,384 MiB (an RTX 4080 16,376, an RX 6800 about 16,368), and by how much varies with the card and the
+     * driver; two 8 GB cards report about 16,384 together.
      */
-    static final int MIN_MEMORY_MIB = 23_000;
+    static final int MIN_MEMORY_MIB = 15_500;
 
     /**
-     * Two or more cards pass with this much between them: a 12 GB and an 8 GB card report about 20,400 MiB.
-     */
-    static final int MIN_COMBINED_MIB = 19_500;
-
-    /**
-     * The least a card must have to count towards {@link #MIN_COMBINED_MIB}. An 8 GB card reports about 8,192 MiB,
+     * The least a card must have to count towards {@link #MIN_MEMORY_MIB}. An 8 GB card reports about 8,192 MiB,
      * so this keeps out the 6 GB and smaller ones, which would hold too little of the model to be worth the split.
      */
     static final int MIN_COUNTED_MIB = 7_500;
 
     /**
-     * Ampere's RTX 3090. Turns away the old 24 GB cards: the Titan RTX (7.5), Tesla P40 (6.1) and M40 (5.2).
+     * Ampere's RTX 30 series. Turns away the old big cards: the Titan RTX (7.5), Tesla P40 (6.1) and M40 (5.2).
      */
     static final int MIN_COMPUTE_MAJOR = 8;
     static final int MIN_COMPUTE_MINOR = 6;
@@ -109,7 +106,7 @@ public final class GpuRequirement {
 
     /**
      * Whether any of these AMD cards meets the bar. Memory only: unlike NVIDIA's compute capability, AMD publishes
-     * nothing that ranks its chips, and the 24 GB cards a gaming PC holds are all RDNA 2 or newer.
+     * nothing that ranks its chips, and the 16 GB and larger cards a gaming PC holds are all RDNA 2 or newer.
      */
     static boolean isMetByAmd(List<AmdCards.Card> cards) {
         return isMetByMemory(cards.stream().map(GpuRequirement::countedMib).toList());
@@ -164,13 +161,12 @@ public final class GpuRequirement {
     }
 
     /**
-     * One card with {@link #MIN_MEMORY_MIB}, or two or more with {@link #MIN_COMBINED_MIB} between them.
+     * Whether the cards that count have {@link #MIN_MEMORY_MIB} between them.
      *
      * @param counted each card's memory, empty for a card that does not count
      */
     private static boolean isMetByMemory(List<OptionalLong> counted) {
-        List<Long> cards = counted.stream().filter(OptionalLong::isPresent).map(OptionalLong::getAsLong).toList();
-        if (cards.stream().anyMatch(mib -> mib >= MIN_MEMORY_MIB)) return true;
-        return cards.size() >= 2 && cards.stream().mapToLong(Long::longValue).sum() >= MIN_COMBINED_MIB;
+        return counted.stream().filter(OptionalLong::isPresent).mapToLong(OptionalLong::getAsLong).sum()
+                >= MIN_MEMORY_MIB;
     }
 }
