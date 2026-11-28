@@ -194,10 +194,10 @@ public class KeyBindCheck {
                     matching.stream().map(ReservedKeyChords.ReservedBinding::chord).toList());
             String spokenChords = String.join(", ", chords);
             GameEventBus.publish(new AiVoxResponseEvent(switch (rule) {
-                // The menu key is read back to them: "your game menu is on P" is what makes the rest of
-                // the sentence - and the fix - make sense to a commander who never bound these on purpose.
+                // Kept short on purpose: the menu key and a count, never the chord list - commanders found
+                // the long version annoying, and the fix (clear the menu binding) needs no chord names.
                 case GAME_MENU -> StringUtls.localizedSpeech("speech.bindingReservedGameMenu",
-                        matching.size(), BindingChordSpeech.describe(gameMenuKeys), spokenChords);
+                        matching.size(), BindingChordSpeech.describe(gameMenuKeys));
                 case OS_CLAIMED -> StringUtls.localizedSpeech("speech.bindingReservedOsChord",
                         matching.size(), spokenChords);
             }));

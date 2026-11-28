@@ -12,32 +12,33 @@ existing LM Studio path is used exactly as it is today.
 
 ## Who sees the button
 
-**Game and model on the same PC need an RTX 3090 (24 GB) or better** (decided 2026-11-08). The game takes
-8.5 GB or more and the model about 6 GB, and browsers, OBS and Windows itself also use the GPU. 18 GB does not
-hold up in practice, especially on Windows. A 12 GB card is enough only for a PC that runs nothing but the
-model, which is the manual second-PC setup in the website guide.
+**Game and model on the same PC need 16 GB of graphics memory** (lowered 2026-11-28). The game takes 8.5 GB or
+more and the model about 6 GB. The bar was an RTX 3090 (24 GB) or better from 2026-11-08, with about 20 GB for
+several cards, until commanders running a 16 GB card with a manual LM Studio install reported that 16 GB is enough.
+A 12 GB card is enough only for a PC that runs nothing but the model, which is the manual second-PC setup in the
+website guide.
 
-**Two or more cards pass with about 20 GB between them** (decided 2026-11-10). Neither the game nor LM Studio is
-told which card to use: LM Studio spreads the model over them, and the load on each card evens out. A 12 GB
-RTX 5070 with an 8 GB RTX 3070 Ti runs the game and the model together (a developer's PC, reported 2026-11-10).
+**Several cards add up** (decided 2026-11-10). Neither the game nor LM Studio is told which card to use: LM Studio
+spreads the model over them, and the load on each card evens out. A 12 GB RTX 5070 with an 8 GB RTX 3070 Ti runs
+the game and the model together (a developer's PC, reported 2026-11-10).
 
 The check reads `nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader,nounits`. A card
 **counts** when it reports compute capability **8.6 or higher** and **at least 7,500 MiB** (an 8 GB card reports
-about 8,192). It passes when **one counted card** has **at least 23,000 MiB** (a 24 GB card reports a little under
-24,576), or **two or more counted cards** have **at least 19,500 MiB together**. A card that does not count adds
-nothing: an old 11 GB 2080 Ti beside a 12 GB card does not pass. Cards are added up **per vendor only**, because
-LM Studio's CUDA engine does not split a model between NVIDIA and AMD.
+about 8,192). It passes when the counted cards have **at least 15,500 MiB**, on one card or together (a 16 GB card
+reports a little under 16,384). A card that does not count adds nothing: an old 11 GB 2080 Ti beside a 12 GB card
+does not pass. Cards are added up **per vendor only**, because LM Studio's CUDA engine does not split a model
+between NVIDIA and AMD.
 
 | Card | Result | Why |
 |---|---|---|
-| RTX 3090 / 3090 Ti / 4090 / 5090, A5000 and up | pass | cc ≥ 8.6, ≥ 24 GB |
+| RTX 4060 Ti 16 GB / 4070 Ti Super / 4080 / 5060 Ti 16 GB / 5070 Ti / 5080, 3090 / 4090 / 5090, A4000 and up | pass | cc ≥ 8.6, ≥ 16 GB |
 | Titan RTX (cc 7.5), Tesla P40 / M40, Quadro P6000 | fail | too old or too slow, though they have 24 GB |
-| Any 12 or 16 GB card alone | fail | game and model do not fit together |
-| Two cards of 8.6+ with 19,500 MiB or more together (5070 12 GB + 3070 Ti 8 GB, 4080 16 GB + 3060 Ti 8 GB) | pass | the model is spread over both |
-| Two 8 GB cards, or a counted card beside a 6 GB or pre-8.6 one | fail | not enough memory that counts |
-| AMD with at least 23,000 MiB (RX 7900 XTX, Radeon PRO W7800 / W7900 / W6800) | pass, **beta** | See [AMD cards (beta)](#amd-cards-beta) |
-| AMD with less (RX 7900 XT 20 GB, 9070 XT, 6900 XT) | fail | game and model do not fit together |
-| Intel | fail | no Intel card has 24 GB, so none is looked for |
+| Any 12 GB or smaller card alone | fail | game and model do not fit together |
+| Two or more cards of 8.6+ with 15,500 MiB or more together (two 8 GB cards, 5070 12 GB + 3070 Ti 8 GB) | pass | the model is spread over them |
+| A counted card beside a 6 GB or pre-8.6 one, short of the bar | fail | not enough memory that counts |
+| AMD with at least 15,500 MiB (RX 6800 / 6900 XT / 7800 XT / 7900 XT / 7900 XTX / 9070 XT, Radeon PRO W7800 / W7900) | pass, **beta** | See [AMD cards (beta)](#amd-cards-beta) |
+| AMD with less (RX 7700 XT 12 GB, 7600 8 GB) alone | fail | game and model do not fit together |
+| Intel | fail | not looked for |
 | No `nvidia-smi` and no AMD card, or `nvidia-smi` hangs (5 s limit) | fail | |
 
 OSHI is not used for this: its VRAM figure is wrong on both platforms (see `HardwareReport.gpus`).
@@ -50,9 +51,9 @@ Added 2026-11-10 for the V1.2 beta, **without an AMD card to test on**. LM Studi
 llama.cpp Vulkan and ROCm engines. What is not known yet is whether the headless install picks one by itself, and
 how fast `gemma-4-e4b` runs on it next to the game.
 
-- **The bar is memory only: at least 23,000 MiB**, the same as NVIDIA's (or two or more AMD cards of at least
-  7,500 MiB each with 19,500 MiB together, as for NVIDIA). AMD publishes nothing like NVIDIA's
-  compute capability, and the 24 GB cards a gaming PC holds are all RDNA 2 or newer. A 32 GB FirePro W9100 or a
+- **The bar is memory only: at least 15,500 MiB**, the same as NVIDIA's, on one card or on several AMD cards of at
+  least 7,500 MiB each together. AMD publishes nothing like NVIDIA's compute capability, and the 16 GB and larger
+  cards a gaming PC holds are all RDNA 2 or newer. A 32 GB FirePro W9100 or a
   Radeon Instinct MI50 would pass, and that is accepted: they are not gaming PC cards.
 - **NVIDIA comes first.** A PC with a passing NVIDIA card is the tested path, with no warning, even if it also has
   a passing AMD card.

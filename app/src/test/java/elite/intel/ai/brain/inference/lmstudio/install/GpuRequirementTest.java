@@ -11,8 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The bar is an RTX 3090 or better - compute capability 8.6 or higher with at least 23,000 MiB - or two or more
- * cards of one vendor with 19,500 MiB together, each counted only from 7,500 MiB (and, for NVIDIA, cc 8.6). Lines
+ * The bar is 15,500 MiB (a 16 GB card) on one card or on several of one vendor together, each card counted only
+ * from 7,500 MiB (and, for NVIDIA, from compute capability 8.6). Lines
  * are what {@code nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader,nounits} prints.
  */
 class GpuRequirementTest {
@@ -24,6 +24,9 @@ class GpuRequirementTest {
             "NVIDIA GeForce RTX 4090, 24564, 8.9",
             "NVIDIA GeForce RTX 5090, 32607, 12.0",
             "NVIDIA RTX A5000, 24564, 8.6",
+            "NVIDIA GeForce RTX 4080, 16376, 8.9",
+            "NVIDIA GeForce RTX 4060 Ti, 16380, 8.9",
+            "NVIDIA RTX A4000, 16376, 8.6",
     })
     void aCardAtOrAboveTheBarPasses(String line) {
         assertTrue(GpuRequirement.isMetBy(List.of(line)));
@@ -35,8 +38,8 @@ class GpuRequirementTest {
             "Tesla P40, 24576, 6.1",
             "Tesla M40 24GB, 24576, 5.2",
             "Quadro P6000, 24576, 6.1",
-            "NVIDIA GeForce RTX 4080, 16376, 8.9",
             "NVIDIA GeForce RTX 3060, 12288, 8.6",
+            "NVIDIA GeForce RTX 4070 Ti, 12282, 8.9",
     })
     void aCardBelowTheBarFails(String line) {
         assertFalse(GpuRequirement.isMetBy(List.of(line)));
@@ -58,8 +61,8 @@ class GpuRequirementTest {
     }
 
     @Test
-    void twoCardsWithLessBetweenThemFail() {
-        assertFalse(GpuRequirement.isMetBy(List.of(
+    void twoEightGbCardsPass() {
+        assertTrue(GpuRequirement.isMetBy(List.of(
                 "NVIDIA GeForce RTX 3060 Ti, 8192, 8.6",
                 "NVIDIA GeForce RTX 3070, 8192, 8.6")));
     }
@@ -74,13 +77,8 @@ class GpuRequirementTest {
     @Test
     void aCardTooSmallToCountAddsNothing() {
         assertFalse(GpuRequirement.isMetBy(List.of(
-                "NVIDIA GeForce RTX 4080, 16376, 8.9",
+                "NVIDIA GeForce RTX 4070 Ti, 12282, 8.9",
                 "NVIDIA GeForce RTX 3050, 6144, 8.6")));
-    }
-
-    @Test
-    void oneCardWithTheCombinedBarAloneFails() {
-        assertFalse(GpuRequirement.isMetBy(List.of("NVIDIA GeForce RTX 5070 Ti Hypothetical, 20480, 12.0")));
     }
 
     @Test
@@ -107,6 +105,12 @@ class GpuRequirementTest {
 
     @ParameterizedTest
     @ValueSource(longs = {20_464, 16_304})
+    void anAmdCardWith16GbOrMorePasses(long mib) {
+        assertTrue(GpuRequirement.isMetByAmd(List.of(new AmdCards.Card("AMD Radeon", OptionalLong.of(mib)))));
+    }
+
+    @ParameterizedTest
+    @ValueSource(longs = {12_272, 8_176})
     void anAmdCardWithLessFailsAlone(long mib) {
         assertFalse(GpuRequirement.isMetByAmd(List.of(new AmdCards.Card("AMD Radeon", OptionalLong.of(mib)))));
     }

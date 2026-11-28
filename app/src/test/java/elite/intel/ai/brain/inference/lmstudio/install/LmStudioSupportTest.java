@@ -29,7 +29,7 @@ class LmStudioSupportTest {
                 "566.36, NVIDIA GeForce RTX 3050, 6144, 8.6")), List.of(), OptionalLong.of(1_200),
                 GpuRequirement.Verdict.MET_BY_NVIDIA);
 
-        assertTrue(text.contains("one card with 23000 MiB, or two or more of one vendor with 19500 MiB together"), text);
+        assertTrue(text.contains("15500 MiB on one card, or on several of one vendor together"), text);
         assertTrue(text.contains("RTX 3090, 24576, 8.6 - counts"), text);
         assertTrue(text.contains("RTX 3050, 6144, 8.6 - does not count"), text);
         assertTrue(text.contains("AMD: none found"), text);

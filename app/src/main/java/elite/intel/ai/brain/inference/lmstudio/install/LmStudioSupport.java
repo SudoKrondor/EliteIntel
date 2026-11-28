@@ -81,9 +81,9 @@ public final class LmStudioSupport {
     static String graphicsCard(NvidiaSmi.Answer answer, List<AmdCards.Card> amd, OptionalLong usedMib,
                                GpuRequirement.Verdict decided) {
         StringBuilder text = new StringBuilder(String.format(Locale.ROOT,
-                "  The bar: one card with %d MiB, or two or more of one vendor with %d MiB together; a card counts"
+                "  The bar: %d MiB on one card, or on several of one vendor together; a card counts"
                         + " from %d MiB, and an NVIDIA one only from compute capability %d.%d (AMD is beta)%n",
-                GpuRequirement.MIN_MEMORY_MIB, GpuRequirement.MIN_COMBINED_MIB, GpuRequirement.MIN_COUNTED_MIB,
+                GpuRequirement.MIN_MEMORY_MIB, GpuRequirement.MIN_COUNTED_MIB,
                 GpuRequirement.MIN_COMPUTE_MAJOR, GpuRequirement.MIN_COMPUTE_MINOR));
         switch (answer) {
             case NvidiaSmi.Answer.Lines(List<String> lines) -> {
