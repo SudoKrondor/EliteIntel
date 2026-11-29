@@ -24,7 +24,9 @@ below. Anything else a client sends is ignored.
 
 It refuses a handshake whose `Origin` header names a web page served from another host. A browser lets any site
 open a socket to localhost, so the origin is how such a page gives itself away. A desktop program sends no origin,
-`null`, a non-web scheme (`file:`, `app:`), or a page on `localhost`/`127.0.0.1`/`[::1]`. All of those connect.
+`null`, a non-web scheme (`file:`, `app:`, `tauri:`), or a page on `localhost`/`127.0.0.1`/`[::1]` or any
+`*.localhost` name. All of those connect. The last one covers Tauri's WebView2 on Windows, which sends
+`http://tauri.localhost`. Under RFC 6761 such a name never reaches DNS, and browsers resolve it to loopback.
 
 ## Messages
 

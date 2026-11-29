@@ -78,6 +78,10 @@ public class IntegrationSocket implements Runnable, ManagedService {
     /**
      * Whether a handshake's {@code Origin} may connect: none at all (a desktop program), the opaque {@code null}
      * origin, a non-web scheme such as {@code file:} or an app's own, or a web page served from this PC.
+     * <p>
+     * Any {@code *.localhost} name counts as this PC: RFC 6761 keeps the name out of DNS and browsers resolve it
+     * to loopback, so no remote site can serve a page under it. Tauri's WebView2 on Windows shows itself as
+     * {@code http://tauri.localhost} (elsewhere as {@code tauri://localhost}).
      */
     static boolean isAllowedOrigin(String origin) {
         if (origin == null || origin.isBlank() || origin.strip().equals("null")) return true;
@@ -88,7 +92,9 @@ public class IntegrationSocket implements Runnable, ManagedService {
         if (!name.equals("http") && !name.equals("https")) return true;
         try {
             String host = URI.create(value).getHost();
-            return host != null && LOCAL_HOSTS.contains(host.toLowerCase(Locale.ROOT));
+            if (host == null) return false;
+            String lower = host.toLowerCase(Locale.ROOT);
+            return LOCAL_HOSTS.contains(lower) || lower.endsWith(".localhost");
         } catch (IllegalArgumentException e) {
             return false;
         }
