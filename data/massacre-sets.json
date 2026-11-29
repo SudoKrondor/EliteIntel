@@ -465,10 +465,10 @@
       "reporters": 5,
       "lastSeen": "2026-11-08",
       "resourceSites": {
-        "standard": 4,
-        "low": 5,
-        "high": 1,
-        "hazardous": 2
+        "standard": 8,
+        "low": 10,
+        "high": 2,
+        "hazardous": 4
       },
       "indexed": true
     },
@@ -1117,7 +1117,7 @@
       "lastSeen": "2026-11-27",
       "resourceSites": {
         "standard": 0,
-        "low": 4,
+        "low": 5,
         "high": 2,
         "hazardous": 5
       },
