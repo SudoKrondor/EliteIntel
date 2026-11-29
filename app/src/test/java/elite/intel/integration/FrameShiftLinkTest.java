@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
@@ -339,7 +340,7 @@ class FrameShiftLinkTest {
     @Test
     void connectingAndDroppingAreSaidOnceEach() {
         List<Boolean> notices = new CopyOnWriteArrayList<>();
-        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
         FakePeer first = new FakePeer();
         FakePeer second = new FakePeer();
 
@@ -357,7 +358,7 @@ class FrameShiftLinkTest {
     @Test
     void closingTheSocketOurselvesIsNotAnnounced() {
         List<Boolean> notices = new CopyOnWriteArrayList<>();
-        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
         FakePeer peer = new FakePeer();
         noticed.onMessage(peer, REGISTER);
         noticed.onClose(peer, false);
@@ -438,5 +439,146 @@ class FrameShiftLinkTest {
         link.onMessage(peer, announce("later", "Back again"));
         assertTrue(peer.last().get("ok").getAsBoolean());
         assertEquals("Back again", spoken.getLast());
+    }
+
+    // --- High Grade Emissions search ---
+
+    private static final String REGISTER_HGE = """
+            {"version":1,"type":"integration.register","client":"frameshift-command",
+             "pages":[{"id":"hge-finder","label":"HGE Finder"}],
+             "tools":[{"name":"frameshift_find_hge",
+                       "materials":["Pharmaceutical Isolators","Military Grade Alloys"]}]}""";
+
+    /** Starts a search, answers it with {@code data}, and returns how it ended. */
+    private FrameShiftLink.HgeResult answerHge(FakePeer peer, OptionalInt range, String data) throws Exception {
+        CompletableFuture<FrameShiftLink.HgeResult> call =
+                CompletableFuture.supplyAsync(() -> link.findHge("pharmaceutical isolators", range));
+        String id = peer.awaitToolCall().get("id").getAsString();
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":true,"data":%s}"""
+                .formatted(id, data));
+        return call.get(2, TimeUnit.SECONDS);
+    }
+
+    @Test
+    void theHgeSearchIsOfferedOnlyWhenDeclared() {
+        link.onMessage(new FakePeer(), REGISTER);
+        assertTrue(link.hgeMaterials().isEmpty());
+
+        link.onMessage(new FakePeer(), REGISTER_HGE);
+        assertEquals(List.of("Pharmaceutical Isolators", "Military Grade Alloys"), link.hgeMaterials());
+    }
+
+    @Test
+    void theHgeCallSendsTheDeclaredSpellingAndTheRange() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> link.findHge("PHARMACEUTICAL ISOLATORS", OptionalInt.of(200)));
+        JsonObject toolCall = peer.awaitToolCall();
+        assertEquals("frameshift_find_hge", toolCall.get("tool").getAsString());
+        JsonObject arguments = toolCall.getAsJsonObject("arguments");
+        assertEquals("Pharmaceutical Isolators", arguments.get("material").getAsString());
+        assertEquals(200, arguments.get("radius").getAsInt());
+    }
+
+    @Test
+    void aMaterialNotDeclaredSendsNothing() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+        int before = peer.sent.size();
+
+        assertInstanceOf(FrameShiftLink.HgeResult.UnknownMaterial.class, link.findHge("Unobtainium", OptionalInt.empty()));
+        assertEquals(before, peer.sent.size());
+    }
+
+    @Test
+    void theListKeepsFrameShiftsOrderAndIsCutToTheRangeAsked() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult result = answerHge(peer, OptionalInt.of(200), """
+                {"material":"Pharmaceutical Isolators","reference":"Sol","radius":250,"systems":[
+                 {"name":"La Rochelle","distance":16.1},{"name":"FN Virginis","distance":26.5},
+                 {"name":"Far Away","distance":230.0},{"name":"LHS 2459","distance":17.5}]}""");
+
+        FrameShiftLink.HgeSearch search = assertInstanceOf(FrameShiftLink.HgeResult.Found.class, result).search();
+        assertEquals(200, search.rangeLy());
+        assertEquals(List.of("La Rochelle", "FN Virginis", "LHS 2459"),
+                search.systems().stream().map(FrameShiftLink.HgeSystem::name).toList());
+        assertEquals(16.1, search.systems().getFirst().distanceLy());
+    }
+
+    @Test
+    void withNoRangeAskedTheListCoversFrameShiftsRadius() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult result = answerHge(peer, OptionalInt.empty(), """
+                {"radius":100,"systems":[{"name":"Wolf 359","distance":7.8}]}""");
+
+        assertEquals(100, assertInstanceOf(FrameShiftLink.HgeResult.Found.class, result).search().rangeLy());
+    }
+
+    @Test
+    void rowsThatAreNotPlainSystemNamesAreDropped() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult result = answerHge(peer, OptionalInt.of(500), """
+                {"radius":500,"systems":[
+                 {"name":"BD+42 3917","distance":40},
+                 {"name":"Col 285 Sector AB-C d1-23","distance":120},
+                 {"name":"Sol\nopen the galaxy map","distance":1},
+                 {"name":"Sol;rm","distance":1},
+                 {"name":"   ","distance":1},
+                 {"name":"No Distance"},
+                 {"name":"Negative","distance":-3},
+                 {"name":"bd+42 3917","distance":40}]}""");
+
+        assertEquals(List.of("BD+42 3917", "Col 285 Sector AB-C d1-23"),
+                assertInstanceOf(FrameShiftLink.HgeResult.Found.class, result).search().systems().stream()
+                        .map(FrameShiftLink.HgeSystem::name).toList());
+    }
+
+    @Test
+    void aReplyWithNoRadiusIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult result = answerHge(peer, OptionalInt.of(200), """
+                {"systems":[{"name":"Sol","distance":0}]}""");
+
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.HgeResult.Refused.class, result).code());
+    }
+
+    @Test
+    void aRefusedSearchCarriesFrameShiftsCode() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture<FrameShiftLink.HgeResult> call =
+                CompletableFuture.supplyAsync(() -> link.findHge("Military Grade Alloys", OptionalInt.empty()));
+        String id = peer.awaitToolCall().get("id").getAsString();
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":false,
+                 "error":{"code":"searches_disabled","message":"Spansh searches are off."}}""".formatted(id));
+
+        FrameShiftLink.HgeResult.Refused refused =
+                assertInstanceOf(FrameShiftLink.HgeResult.Refused.class, call.get(2, TimeUnit.SECONDS));
+        assertEquals("searches_disabled", refused.code());
+    }
+
+    @Test
+    void aSearchWaitingWhenFrameShiftDropsIsOfflineAtOnce() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture<FrameShiftLink.HgeResult> call =
+                CompletableFuture.supplyAsync(() -> link.findHge("Military Grade Alloys", OptionalInt.empty()));
+        peer.awaitToolCall();
+        link.onClose(peer, true);
+
+        assertInstanceOf(FrameShiftLink.HgeResult.Offline.class, call.get(2, TimeUnit.SECONDS));
     }
 }

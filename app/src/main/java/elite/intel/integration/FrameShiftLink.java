@@ -17,6 +17,7 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -45,6 +46,11 @@ import java.util.regex.Pattern;
  * {@code page/tab} - so a small local model chooses one value rather than pairing two; FrameShift is sent the page
  * and the tab as separate arguments.
  * <p>
+ * FrameShift may also declare the High Grade Emissions search ({@link #findHge}), with the materials it can search
+ * for. It runs the search on its own HGE Finder page and answers with the candidate systems in the order it shows
+ * them. Those names are typed into the galaxy map when the commander picks one, so a reply is held to plain system
+ * names and capped like the page list.
+ * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
  */
@@ -53,7 +59,8 @@ public final class FrameShiftLink {
     private static final Logger log = LogManager.getLogger(FrameShiftLink.class);
 
     static final String CLIENT = "frameshift-command";
-    static final String TOOL = "frameshift_open_page";
+    static final String OPEN_PAGE_TOOL = "frameshift_open_page";
+    static final String FIND_HGE_TOOL = "frameshift_find_hge";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -63,6 +70,12 @@ public final class FrameShiftLink {
     public static final String TAB_SEPARATOR = "/";
     static final int MAX_LABEL_LENGTH = 40;
     static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(5);
+    /** A search waits on Spansh, which FrameShift paces and retries, so it gets far longer than a page opening. */
+    static final Duration DEFAULT_SEARCH_TIMEOUT = Duration.ofSeconds(30);
+    /** Every material is a value in the search tool's enum, so this bounds the prompt like the page cap. */
+    static final int MAX_HGE_MATERIALS = 16;
+    /** One provider page of FrameShift's results. */
+    static final int MAX_HGE_SYSTEMS = 50;
     static final int MAX_ANNOUNCEMENT_LENGTH = 300;
     static final int MAX_ANNOUNCEMENTS = 5;
     static final Duration ANNOUNCEMENT_WINDOW = Duration.ofSeconds(10);
@@ -71,8 +84,14 @@ public final class FrameShiftLink {
     private static final Pattern LABEL_UNSAFE = Pattern.compile("[^\\p{L}\\p{N} &'./()-]");
     private static final Pattern SPACES = Pattern.compile("\\s+");
     private static final Pattern CONTROL = Pattern.compile("\\p{Cntrl}");
+    /**
+     * A star system name as the galaxy map's search box takes one: catalogue names such as {@code BD+42 3917},
+     * {@code Col 285 Sector AB-C d1-23} or {@code 39 b Draconis}. Anything else is refused rather than cleaned,
+     * because a cleaned name is a different system.
+     */
+    private static final Pattern SYSTEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} '+.()*/-]{0,63}");
 
-    private static final FrameShiftLink INSTANCE = new FrameShiftLink(DEFAULT_TIMEOUT,
+    private static final FrameShiftLink INSTANCE = new FrameShiftLink(DEFAULT_TIMEOUT, DEFAULT_SEARCH_TIMEOUT,
             text -> GameEventBus.publish(new AiVoxResponseEvent(text)), System::nanoTime,
             connected -> GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse(
                     connected ? "handler.frameshift.connected" : "handler.frameshift.disconnected"))));
@@ -128,16 +147,67 @@ public final class FrameShiftLink {
         }
     }
 
-    private record Registration(Peer peer, List<Page> pages) {
-        Optional<Destination> find(String destinationId) {
-            return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
+    /** A candidate system for High Grade Emissions, and how far it is from where the commander is. */
+    public record HgeSystem(String name, double distanceLy) {
+    }
+
+    /**
+     * What FrameShift found: the material, the range the list covers, and the systems in FrameShift's order -
+     * the order its HGE Finder shows them, which the overlay numbers.
+     */
+    public record HgeSearch(String material, int rangeLy, List<HgeSystem> systems) {
+        public HgeSearch {
+            systems = List.copyOf(systems);
         }
     }
 
-    private record Pending(Peer peer, Destination destination, CompletableFuture<OpenResult> result) {
+    /** How a High Grade Emissions search ended. */
+    public sealed interface HgeResult {
+        record Found(HgeSearch search) implements HgeResult {
+        }
+
+        /** FrameShift answered, and could not search (searches off in its settings, location unknown, ...). */
+        record Refused(String code, String message) implements HgeResult {
+        }
+
+        record Offline() implements HgeResult {
+        }
+
+        record TimedOut() implements HgeResult {
+        }
+
+        /** Not a material FrameShift declared (the model invented one, or FrameShift has no search at all). */
+        record UnknownMaterial(String material) implements HgeResult {
+        }
+    }
+
+    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials) {
+        Optional<Destination> find(String destinationId) {
+            return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
+        }
+
+        Optional<String> hgeMaterial(String material) {
+            return hgeMaterials.stream().filter(m -> m.equalsIgnoreCase(material)).findFirst();
+        }
+    }
+
+    /** How a tool call ended, before the tool's own reading of the answer. */
+    private sealed interface Reply {
+        record Answered(JsonObject message) implements Reply {
+        }
+
+        record Offline() implements Reply {
+        }
+
+        record TimedOut() implements Reply {
+        }
+    }
+
+    private record Pending(Peer peer, CompletableFuture<Reply> reply) {
     }
 
     private final Duration timeout;
+    private final Duration searchTimeout;
     private final Consumer<String> announcer;
     private final LongSupplier nanoClock;
     private final Consumer<Boolean> connectionNotice;
@@ -147,22 +217,26 @@ public final class FrameShiftLink {
     private volatile Registration registration;
 
     /**
+     * @param timeout       how long a page opening waits for FrameShift's answer
+     * @param searchTimeout how long an HGE search waits for it
      * @param announcer speaks an accepted announcement; the app's publishes it as system speech in the ship's voice
      * @param nanoClock monotonic time for the announcement rate cap
      * @param connectionNotice told {@code true} when FrameShift registers with none registered before, and
      *                         {@code false} when FrameShift itself drops the registered connection; the app's
      *                         says so aloud, so the commander knows whether "open ... in FrameShift" can work
      */
-    FrameShiftLink(Duration timeout, Consumer<String> announcer, LongSupplier nanoClock,
+    FrameShiftLink(Duration timeout, Duration searchTimeout, Consumer<String> announcer, LongSupplier nanoClock,
                    Consumer<Boolean> connectionNotice) {
         this.timeout = timeout;
+        this.searchTimeout = searchTimeout;
         this.announcer = announcer;
         this.nanoClock = nanoClock;
         this.connectionNotice = connectionNotice;
     }
 
+    /** Page openings and searches share one timeout, which is all a test needs. */
     FrameShiftLink(Duration timeout, Consumer<String> announcer, LongSupplier nanoClock) {
-        this(timeout, announcer, nanoClock, connected -> { });
+        this(timeout, timeout, announcer, nanoClock, connected -> { });
     }
 
     public static FrameShiftLink getInstance() {
@@ -177,6 +251,12 @@ public final class FrameShiftLink {
     public List<Page> pages() {
         Registration reg = registration;
         return reg == null ? List.of() : reg.pages();
+    }
+
+    /** The materials FrameShift can search High Grade Emissions for; empty when it offers no search. */
+    public List<String> hgeMaterials() {
+        Registration reg = registration;
+        return reg == null ? List.of() : reg.hgeMaterials();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -200,26 +280,98 @@ public final class FrameShiftLink {
     public OpenResult openPage(String destinationId) {
         Registration reg = registration;
         if (reg == null) return new OpenResult.Offline();
-        Optional<Destination> destination = reg.find(destinationId);
-        if (destination.isEmpty()) return new OpenResult.UnknownPage(destinationId);
+        Optional<Destination> found = reg.find(destinationId);
+        if (found.isEmpty()) return new OpenResult.UnknownPage(destinationId);
+        Destination destination = found.get();
 
+        return switch (call(reg.peer(), OPEN_PAGE_TOOL, pageArguments(destination), timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> new OpenResult.Opened(destination);
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not open {}: {} {}", destination.id(), string(error, "code"), string(error, "message"));
+                yield new OpenResult.Refused(destination, string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new OpenResult.Offline();
+            case Reply.TimedOut ignored -> new OpenResult.TimedOut();
+        };
+    }
+
+    /**
+     * Asks FrameShift to search for systems likely to hold High Grade Emissions of a material, and waits for the
+     * list. Blocks for at most the search timeout.
+     *
+     * @param material a material FrameShift declared, in any letter case
+     * @param rangeLy  how far to search; empty to use FrameShift's own setting. FrameShift searches only a few
+     *                 fixed radii and takes the smallest that covers this one, so the list is cut back to it here
+     */
+    public HgeResult findHge(String material, OptionalInt rangeLy) {
+        Registration reg = registration;
+        if (reg == null) return new HgeResult.Offline();
+        Optional<String> declared = reg.hgeMaterial(material);
+        if (declared.isEmpty()) return new HgeResult.UnknownMaterial(material);
+
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("material", declared.get());
+        rangeLy.ifPresent(range -> arguments.addProperty("radius", range));
+        return switch (call(reg.peer(), FIND_HGE_TOOL, arguments, searchTimeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> found(answered.message(), declared.get(), rangeLy);
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not search HGE for {}: {} {}", declared.get(), string(error, "code"), string(error, "message"));
+                yield new HgeResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new HgeResult.Offline();
+            case Reply.TimedOut ignored -> new HgeResult.TimedOut();
+        };
+    }
+
+    /** Sends one tool call and waits for its answer, the connection dropping, or {@code wait}. */
+    private Reply call(Peer peer, String tool, JsonObject arguments, Duration wait) {
         String id = UUID.randomUUID().toString();
-        CompletableFuture<OpenResult> result = new CompletableFuture<>();
-        pending.put(id, new Pending(reg.peer(), destination.get(), result));
+        CompletableFuture<Reply> reply = new CompletableFuture<>();
+        pending.put(id, new Pending(peer, reply));
         try {
-            reg.peer().send(toolCall(id, destination.get()).toString());
-            return result.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
+            peer.send(toolCall(id, tool, arguments).toString());
+            return reply.get(wait.toMillis(), TimeUnit.MILLISECONDS);
         } catch (TimeoutException e) {
-            return new OpenResult.TimedOut();
+            return new Reply.TimedOut();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return new OpenResult.TimedOut();
+            return new Reply.TimedOut();
         } catch (ExecutionException | RuntimeException e) {
             log.warn("FrameShift call failed: {}", e.getMessage());
-            return new OpenResult.Offline();
+            return new Reply.Offline();
         } finally {
             pending.remove(id);
         }
+    }
+
+    /**
+     * The search FrameShift answered with: its rows within range, with a plain system name and a distance, at most
+     * {@link #MAX_HGE_SYSTEMS}. A reply naming no usable radius is refused, since the list would claim a range it
+     * cannot vouch for.
+     */
+    private static HgeResult found(JsonObject message, String material, OptionalInt rangeLy) {
+        JsonElement value = message.get("data");
+        JsonObject data = value != null && value.isJsonObject() ? value.getAsJsonObject() : new JsonObject();
+        double searched = number(data, "radius");
+        if (!(searched > 0)) {
+            log.warn("FrameShift answered an HGE search with no radius");
+            return new HgeResult.Refused("invalid_result", "No search radius in the reply.");
+        }
+        int range = (int) Math.min(rangeLy.orElse(Integer.MAX_VALUE), Math.floor(searched));
+        List<HgeSystem> systems = new ArrayList<>();
+        for (JsonElement element : array(data, "systems")) {
+            if (systems.size() == MAX_HGE_SYSTEMS) break;
+            if (!element.isJsonObject()) continue;
+            String name = string(element.getAsJsonObject(), "name");
+            double distance = number(element.getAsJsonObject(), "distance");
+            if (name == null || !SYSTEM_NAME.matcher(name.strip()).matches()) continue;
+            if (!(distance >= 0 && distance <= range)) continue;
+            if (systems.stream().anyMatch(s -> s.name().equalsIgnoreCase(name.strip()))) continue;
+            systems.add(new HgeSystem(name.strip(), distance));
+        }
+        return new HgeResult.Found(new HgeSearch(material, range, systems));
     }
 
     /** A text message from a connected program. Anything not addressed to this link is ignored. */
@@ -258,7 +410,7 @@ public final class FrameShiftLink {
         }
         pending.values().stream()
                 .filter(p -> p.peer() == peer)
-                .forEach(p -> p.result().complete(new OpenResult.Offline()));
+                .forEach(p -> p.reply().complete(new Reply.Offline()));
     }
 
     private void register(Peer peer, JsonObject message) {
@@ -276,8 +428,10 @@ public final class FrameShiftLink {
             return;
         }
         boolean wasConnected = registration != null;
-        registration = new Registration(peer, List.copyOf(pages));
-        log.info("FrameShift Command registered {} pages, {} destinations", pages.size(), destinations().size());
+        List<String> hgeMaterials = hgeMaterialsOf(message);
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials));
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials", pages.size(),
+                destinations().size(), hgeMaterials.size());
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }
@@ -328,16 +482,36 @@ public final class FrameShiftLink {
         Pending call = id == null ? null : pending.get(id);
         // Only the connection the call went to may answer it.
         if (call == null || call.peer() != peer) return;
-        if (message.has("ok") && message.get("ok").isJsonPrimitive() && message.get("ok").getAsBoolean()) {
-            call.result().complete(new OpenResult.Opened(call.destination()));
-            return;
+        call.reply().complete(new Reply.Answered(message));
+    }
+
+    private static boolean isOk(JsonObject message) {
+        JsonElement ok = message.get("ok");
+        return ok != null && ok.isJsonPrimitive() && ok.getAsBoolean();
+    }
+
+    private static JsonObject error(JsonObject message) {
+        JsonElement error = message.get("error");
+        return error != null && error.isJsonObject() ? error.getAsJsonObject() : new JsonObject();
+    }
+
+    /**
+     * The materials of a declared HGE search, each a plain label, at most {@link #MAX_HGE_MATERIALS}; empty when
+     * FrameShift declares no such tool.
+     */
+    private static List<String> hgeMaterialsOf(JsonObject message) {
+        List<String> materials = new ArrayList<>();
+        for (JsonElement tool : array(message, "tools")) {
+            if (!tool.isJsonObject() || !FIND_HGE_TOOL.equals(string(tool.getAsJsonObject(), "name"))) continue;
+            for (JsonElement element : array(tool.getAsJsonObject(), "materials")) {
+                if (materials.size() == MAX_HGE_MATERIALS) break;
+                String raw = element.isJsonPrimitive() ? element.getAsString() : null;
+                String material = cleanLabel(raw, "");
+                if (material.isEmpty() || materials.stream().anyMatch(m -> m.equalsIgnoreCase(material))) continue;
+                materials.add(material);
+            }
         }
-        JsonObject error = message.has("error") && message.get("error").isJsonObject()
-                ? message.getAsJsonObject("error") : new JsonObject();
-        String code = string(error, "code");
-        String text = string(error, "message");
-        log.warn("FrameShift could not open {}: {} {}", call.destination().id(), code, text);
-        call.result().complete(new OpenResult.Refused(call.destination(), code, text));
+        return materials;
     }
 
     /** The pages that pass the rules, with their tabs, until a cap is reached: pages, then destinations. */
@@ -387,16 +561,20 @@ public final class FrameShiftLink {
         return clean.isEmpty() ? fallback : clean;
     }
 
-    private static JsonObject toolCall(String id, Destination destination) {
+    private static JsonObject pageArguments(Destination destination) {
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("page", destination.page().id());
+        if (destination.tab() != null) arguments.addProperty("tab", destination.tab().id());
+        return arguments;
+    }
+
+    private static JsonObject toolCall(String id, String tool, JsonObject arguments) {
         JsonObject call = new JsonObject();
         call.addProperty("version", PROTOCOL_VERSION);
         call.addProperty("type", "tool_call");
         call.addProperty("id", id);
         call.addProperty("target", CLIENT);
-        call.addProperty("tool", TOOL);
-        JsonObject arguments = new JsonObject();
-        arguments.addProperty("page", destination.page().id());
-        if (destination.tab() != null) arguments.addProperty("tab", destination.tab().id());
+        call.addProperty("tool", tool);
         call.add("arguments", arguments);
         return call;
     }
@@ -435,6 +613,14 @@ public final class FrameShiftLink {
     private static String string(JsonObject object, String field) {
         JsonElement value = object.get(field);
         return value != null && value.isJsonPrimitive() ? value.getAsString() : null;
+    }
+
+    /** A finite number, or NaN when the field is missing or not one. */
+    private static double number(JsonObject object, String field) {
+        JsonElement value = object.get(field);
+        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) return Double.NaN;
+        double number = value.getAsDouble();
+        return Double.isFinite(number) ? number : Double.NaN;
     }
 
     private static int intValue(JsonObject object, String field) {

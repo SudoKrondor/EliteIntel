@@ -88,7 +88,7 @@ public class IntegrationSocket implements Runnable, ManagedService {
         if (!name.equals("http") && !name.equals("https")) return true;
         try {
             String host = URI.create(value).getHost();
-            return host != null && LOCAL_HOSTS.contains(host.toLowerCase(Locale.ROOT));
+            return  host != null && LOCAL_HOSTS.contains(host.toLowerCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             return false;
         }

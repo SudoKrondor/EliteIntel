@@ -137,6 +137,13 @@ class AiActionMapGeneratorTest {
             "find_conflict_zone_for_combat_bonds",
             // FrameShift Command integration: in the map always, offered only while FrameShift is connected.
             "frameshift_open_page",
+            // The FrameShift HGE search, and the numbered candidate list it leaves on the overlay.
+            "frameshift_find_hge",
+            "navigate_to_hge_candidate",
+            "show_hge_candidates",
+            "next_hge_candidates_page",
+            "previous_hge_candidates_page",
+            "close_hge_candidates",
             "find_powerplay_conflict_zone_for_merits",
             "find_pirate_massacre_missions",
             "find_human_technology_broker",

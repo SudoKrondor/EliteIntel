@@ -4,12 +4,16 @@
 theirs: they open the connection from an optional setting on their own Settings page, and they own the code that
 opens the page. Elite Intel has no UI for this.
 
-It works in two directions:
+It works in three ways:
 
 - **Page opening.** The user says "open materials in FrameShift", or "show the manufactured materials tab in
   FrameShift". VEGA calls one tool, `frameshift_open_page`. Elite Intel sends the call to FrameShift over a local
   WebSocket and waits for the answer. Then it says what happened.
 - **Announcements.** FrameShift sends a line of text, and Elite Intel speaks it at once in the active ship's voice.
+- **HGE search (V2.0).** The user says "use FrameShift to find pharmaceutical isolators within 200 light years".
+  FrameShift runs the search on its HGE Finder page, where the user sees it as if typed by hand, and answers with
+  the candidate systems. Elite Intel shows them numbered on the HUD overlay, and "navigate to candidate 3" plots a
+  route to one. See [HGE search](#hge-search).
 
 ---
 
@@ -40,6 +44,16 @@ Every message is one JSON object with `"version": 1` and a `type`.
 ```
 
 `tabs` is optional. A page that has none opens as it is.
+
+`tools` is optional too. FrameShift lists in it the tools beyond page opening that it can run. Today there is one,
+the HGE search, with the materials it can search for:
+
+```json
+"tools": [{"name": "frameshift_find_hge", "materials": ["Pharmaceutical Isolators", "Military Grade Alloys"]}]
+```
+
+A material keeps the label rules below, and at most 16 are kept, since each is a value the model is offered. A
+FrameShift that declares no such tool is never offered the search.
 
 The reply:
 
@@ -167,3 +181,67 @@ check what was spoken and step the rate window without a TTS engine or a wait.
   short.
 - Alias phrases (`frameshift_open_page` in `ai_action_aliases*.properties`) carry a variable `{page:X}`. The
   reflex never fires for this command, so the LLM always picks the page.
+
+## HGE search
+
+Elite Intel calls:
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_find_hge", "arguments": {"material": "Pharmaceutical Isolators", "radius": 200}}
+```
+
+`material` is one FrameShift declared, in its spelling. `radius` is the range the user named, in light years, and
+is left out when they named none, so FrameShift keeps its own setting. FrameShift searches only a few fixed radii
+(100, 250, 500, 1000, 5000) and takes the smallest that covers the one asked for.
+
+FrameShift answers with the systems in the order its page shows them:
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"material": "Pharmaceutical Isolators", "reference": "Sol", "radius": 250,
+          "systems": [{"name": "La Rochelle", "distance": 16.1}, {"name": "FN Virginis", "distance": 26.5}]}}
+```
+
+Elite Intel waits 30 seconds for it (`DEFAULT_SEARCH_TIMEOUT`), because FrameShift paces its Spansh requests.
+FrameShift gives up at 25 seconds and answers `search_timeout`, so the user hears why. What the reply may hold:
+
+- `radius` is the radius searched. A reply without one is refused (`invalid_result`), since the list could not say
+  what range it covers.
+- The list is cut back to the range the user named (200 of a 250 LY search). Without a named range, it covers
+  `radius`.
+- A system name is typed into the galaxy map's search box when the user picks it, so it must look like one:
+  letters, digits, spaces and `' + . ( ) * / -`, at most 64 characters. A row with any other name, no finite
+  distance, a distance past the range, or a repeated name is dropped rather than cleaned, because a cleaned name
+  is a different system. At most 50 rows are kept.
+
+### What the user hears and sees
+
+`FrameShiftFindHgeCommand` first says it is asking FrameShift (`handler.frameshift.hge.searching`), then one line:
+
+| outcome | line |
+|---|---|
+| systems found, overlay on | `found`: the range, and that they are on the overlay |
+| systems found, overlay off | `foundOverlayOff`: they are on FrameShift's HGE Finder page |
+| none in range | `none` |
+| `searches_disabled` / `location_unknown` | `searchesOff` / `locationUnknown`: the two the user can fix |
+| any other refusal | `refused`; the code and message are logged |
+| offline, timed out | `handler.frameshift.offline` / `.timedOut` |
+| a material FrameShift did not declare | `unknownMaterial` |
+
+The list itself is never read aloud, for the reason bookmarks are not: a run of catalogue names is noise. It goes
+on `HgeCandidatesCard`, a `TemporaryHudCard` like the bookmark card: eight rows a page, each the number, the
+system and its distance, with the material and page in the subtitle. It is held in memory until the next search
+replaces it. Closing the card, or its two-minute idle close, keeps the list, so a number still navigates.
+
+The commands that work the list:
+
+| command | offered |
+|---|---|
+| `navigate_to_hge_candidate` | while a list is held, unless the bookmark card is on screen |
+| `show_hge_candidates` | while a list is held and its card is not on screen |
+| `next_hge_candidates_page`, `previous_hge_candidates_page`, `close_hge_candidates` | while its card is on screen |
+
+A numbered list on screen owns "navigate to number 3". While the HGE card is up, `navigate_to_location_bookmark` is
+not offered, and while the bookmark card is up, `navigate_to_hge_candidate` is not.
+
