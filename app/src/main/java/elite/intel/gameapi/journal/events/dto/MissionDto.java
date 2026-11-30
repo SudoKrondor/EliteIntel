@@ -40,6 +40,7 @@ public class MissionDto extends BaseJsonDto {
     private String donation;
     private long donated;
     private String redirectedAt;
+    private String targetSystem;
     private long itemsDelivered;
 
     public MissionDto(MissionAcceptedEvent event) {
@@ -61,6 +62,9 @@ public class MissionDto extends BaseJsonDto {
             setDestinationSystem(event.getDestinationSystem());
             setDestinationSettlement(event.getDestinationSettlement());
             setMissionTargetFaction(event.getTargetFaction());
+            // A kill contract's destination at acceptance is where its kills must be made. The redirect
+            // later moves the destination to the turn-in, so the hunting system is kept apart from it.
+            if (event.getTargetFaction() != null) setTargetSystem(event.getDestinationSystem());
             setKillCount(event.getKillCount());
             setTarget(event.getTarget());
             setCommodityName(event.getCommodityLocalised());
@@ -105,6 +109,20 @@ public class MissionDto extends BaseJsonDto {
 
     public void setReputationIncrease(boolean b) {
         this.isReputationIncrease = b;
+    }
+
+    /**
+     * The system a kill contract's kills must be made in - its destination when accepted. A kill of the
+     * target faction anywhere else does not count toward it. Unlike {@link #getDestinationSystem()} a
+     * redirect leaves this alone. Null on a contract that names no target, and on one stored before this
+     * was recorded (see {@code MassacreStacks}).
+     */
+    public String getTargetSystem() {
+        return targetSystem;
+    }
+
+    public void setTargetSystem(String targetSystem) {
+        this.targetSystem = targetSystem;
     }
 
     public void setDestinationSystem(String destinationSystem) {
@@ -211,8 +229,9 @@ public class MissionDto extends BaseJsonDto {
      * This is the game telling us the mission's objectives are met and only the turn-in is left -
      * on a massacre mission that is the ONLY authoritative "the kills are done" signal the journal
      * offers. There is no per-kill mission counter in the journal, and a {@code Bounty} is not proof
-     * of mission credit (an assisted kill still pays a voucher), so kill progress inferred from
-     * bounties is an upper bound and this field is what confirms it. See {@code MassacreProgress}.
+     * of mission credit (an assisted kill still pays a voucher, and a wingmate's kill in another
+     * instance credits a shared contract without paying one), so kill progress inferred from
+     * bounties is an estimate and this field is what confirms it. See {@code MassacreProgress}.
      */
     public void setRedirectedAt(String redirectedAt) {
         this.redirectedAt = redirectedAt;

@@ -7,6 +7,7 @@ import elite.intel.gameapi.MissionType;
 import elite.intel.gameapi.journal.events.dto.MissionDto;
 import elite.intel.gameapi.missions.MassacreKill;
 import elite.intel.gameapi.missions.MassacreProgress;
+import elite.intel.gameapi.missions.MassacreStacks;
 import elite.intel.session.PlayerSession;
 
 import java.util.*;
@@ -33,6 +34,10 @@ import java.util.function.Supplier;
  * a provider NOT already in the pile - a second contract from one that is queues
  * behind its first and adds its full count, while one from a fresh provider runs
  * alongside and may cost nothing extra at all.
+ * <p>
+ * Contracts against different targets are different stacks ({@link MassacreStacks}), and the card shows one:
+ * the one still owing kills whose target was hit most recently. The others are counted on an
+ * "other targets" row, so a held stack never vanishes from the card without a trace.
  * <p>
  * These are counts, not bars. The stack has one bar and it is the one that
  * matters; a column of near-identical bars underneath it would say the same thing
@@ -96,23 +101,30 @@ public class MassacreObjectiveSource implements HudObjectiveSource {
         if (missions == null || missions.isEmpty()) return Optional.empty();
         if (standsDownFor(routeDestination.get(), missions.values())) return Optional.empty();
 
-        MassacreProgress progress = MassacreProgress.fromKills(missions.values(), kills.get());
+        // One card, one stack: contracts against different targets share no kills, so they are counted
+        // apart and the card shows the one being worked, with a row saying how many others are held.
+        List<MassacreKill> paid = kills.get();
+        List<MassacreStacks.Stack> stacks = MassacreStacks.of(missions.values(), paid);
+        Optional<MassacreStacks.Stack> featured = MassacreStacks.featured(stacks, paid);
+        if (featured.isEmpty()) return Optional.empty();
+        MassacreStacks.Stack stack = featured.get();
+        MassacreProgress progress = stack.progress();
         if (!progress.hasMissions() || progress.killsRequired() <= 0) return Optional.empty();
 
-        // Kills are inferred from what each one paid - a bounty voucher or a combat bond - and that
-        // over-counts: a payment is made for a kill someone else finished off, and the journal never
-        // says who landed the final blow. So the bar is an estimate that can only run high, and it
-        // says so - until MissionRedirected confirms the contract, which is the one count the game
-        // gives us and is exact.
-        boolean confirmed = progress.killsRemaining() == 0;
-        boolean war = missions.values().stream()
-                .anyMatch(mission -> mission != null && mission.getMissionType() == MissionType.MISSION_MASSACRE_CONFLICT);
+        // Kills are inferred from what each one paid - a bounty voucher or a combat bond - and that is an
+        // estimate either way: a payment is made for a kill someone else finished off, and a wingmate's kill
+        // in another instance advances a shared contract without paying us at all. So the bar says it is an
+        // estimate until MissionRedirected confirms the contract, which is the one count the game gives us
+        // and is exact.
+        boolean confirmed = stack.isConfirmed();
+        boolean war = stack.missions().stream()
+                .anyMatch(mission -> mission.getMissionType() == MissionType.MISSION_MASSACRE_CONFLICT);
 
-        int stacked = missions.size();
-        long reward = missions.values().stream()
-                .filter(java.util.Objects::nonNull)
+        int stacked = stack.missions().size();
+        long reward = stack.missions().stream()
                 .mapToLong(MissionDto::getReward)
                 .sum();
+        int otherTargets = stacks.size() - 1;
 
         List<HudRow> rows = new ArrayList<>();
         rows.add(HudRow.progress(HudText.get(barLabel(war, confirmed)),
@@ -122,11 +134,14 @@ public class MassacreObjectiveSource implements HudObjectiveSource {
         // The rows below the providers are counted out first: they are dropped where the protocol is
         // parsed, not here, so an over-long provider list would silently cost the reward line rather
         // than its own tail.
-        int reserved = rows.size() + (stacked > 1 ? 1 : 0) + (reward > 0 ? 1 : 0);
+        int reserved = rows.size() + (stacked > 1 ? 1 : 0) + (otherTargets > 0 ? 1 : 0) + (reward > 0 ? 1 : 0);
         addProviderRows(rows, progress, MAX_CARD_ROWS - reserved);
 
         if (stacked > 1) {
             rows.add(HudRow.of(HudText.get("overlay.card.row.missions"), String.valueOf(stacked)));
+        }
+        if (otherTargets > 0) {
+            rows.add(HudRow.of(HudText.get("overlay.card.row.otherTargets"), "+" + otherTargets));
         }
         if (reward > 0) {
             rows.add(HudRow.of(HudText.get("overlay.card.row.reward"), HudText.credits(reward)));

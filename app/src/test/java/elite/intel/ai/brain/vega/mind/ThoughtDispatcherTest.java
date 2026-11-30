@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.AIConstants;
 import elite.intel.ai.brain.vega.VegaConfig;
 import elite.intel.ai.brain.vega.clarify.ClarificationCoordinator;
+import elite.intel.ai.brain.vega.clarify.PendingClarification;
 import elite.intel.ai.brain.vega.confirm.ConfirmationCoordinator;
 import elite.intel.ai.brain.vega.execution.ExecutionGateway;
 import elite.intel.ai.brain.vega.llm.LlmGateway;
@@ -31,6 +32,7 @@ import elite.intel.session.SystemSession;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -415,10 +417,14 @@ class ThoughtDispatcherTest {
         dispatcher.submitCommanderInput("fifty percent");
         assertTrue(clarification.peek().isEmpty(), "the answer claimed the question at submit");
         firstAnswer.complete(new LlmResult(LlmResult.Status.SERVICE_UNAVAILABLE, List.of()));
+        // Wait for the lane's drop BEFORE stop(): stop() cancels any open clarification, so a drop that lands first
+        // has its give-back wiped, and the test then passed only when stop() won the race (Windows CI lost it).
+        waitUntil(() -> clarification.peek().isPresent());
+        Optional<PendingClarification> givenBack = clarification.peek();
         dispatcher.stop();
 
         assertEquals(1, requests.size(), "the answer was dropped, not sent");
-        assertEquals("set_speed", clarification.peek().orElseThrow().actionId(),
+        assertEquals("set_speed", givenBack.orElseThrow().actionId(),
                 "the dropped answer gave the question back");
     }
 

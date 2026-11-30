@@ -9,6 +9,7 @@ import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.BountyEvent;
 import elite.intel.gameapi.journal.events.dto.BountyDto;
+import elite.intel.gameapi.missions.MassacreStacks;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.TTSFriendlyNumberConverter;
 import org.apache.logging.log4j.LogManager;
@@ -16,7 +17,6 @@ import org.apache.logging.log4j.Logger;
 import java.util.ArrayList;
 
 import java.util.List;
-import java.util.Set;
 import static elite.intel.util.StringUtls.localizedEvent;
 
 
@@ -43,6 +43,9 @@ public class BountyEventSubscriber {
             sessionData.setTarget(event.getTarget());
             sessionData.setTotalReward(event.getTotalReward());
             sessionData.setEarnedAt(event.getTimestamp());
+            // Bounty names no system. Only live events reach this subscriber, so where the commander is now is
+            // where the kill was made - the same reading FactionKillBondSubscriber takes for a bond.
+            sessionData.setStarSystem(playerSession.currentStarSystem());
             List<BountyDto.Reward> rewards = new ArrayList<>();
             for (BountyEvent.Reward reward : event.getRewards()) {
                 BountyDto.Reward r = new BountyDto.Reward();
@@ -54,10 +57,11 @@ public class BountyEventSubscriber {
             playerSession.addBounty(sessionData);
 
             StringBuilder sb = new StringBuilder();
-            Set<String> targetFactions = missionManager.getTargetFactions(
-                    missionManager.getPirateMissionTypes()
-            );
-            if (!targetFactions.isEmpty() && targetFactions.contains(event.getVictimFaction())) {
+            // A mission kill is one a contract counts: its target faction, in its target system.
+            boolean missionKill = missionManager.getMissions(missionManager.getPirateMissionTypes()).values().stream()
+                    .anyMatch(contract -> MassacreStacks.countsToward(
+                            contract, event.getVictimFaction(), sessionData.getStarSystem()));
+            if (missionKill) {
                 sb.append(localizedEvent("event.bounty.missionKill")).append(" ");
             } else {
                 sb.append(localizedEvent("event.bounty.killConfirmed")).append(" ");

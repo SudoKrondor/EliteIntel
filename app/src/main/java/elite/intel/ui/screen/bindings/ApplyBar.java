@@ -5,6 +5,7 @@ import elite.intel.bindforge.model.BindingSection;
 import elite.intel.bindforge.storage.*;
 import elite.intel.db.dao.BindForgeInstallationsDao.InstallationRow;
 import elite.intel.eventbus.UiBus;
+import elite.intel.session.Status;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.dialog.QuietableNotice;
 import elite.intel.ui.event.BindForgeEditsChangedEvent;
@@ -316,6 +317,7 @@ public final class ApplyBar extends JPanel {
                 report.append(CheckFlow.newerReport(found));
                 devices.moves().forEach((from, to) -> report.append('\n')
                         .append(getText("bindings.aliasDesigner.firstSetup.summary.moves", from, to)));
+                report.append(gameRunningLine(Status.getInstance().getStatus().getFlags()));
                 return report(written, report.toString());
             } catch (Backups.NothingToBackUpException e) {
                 log.warn("APPLY wrote nothing: there was nothing to back up");
@@ -372,6 +374,20 @@ public final class ApplyBar extends JPanel {
     static String reportText(Written written) {
         return successLine(written) + FirstTimeStartupFlow.placeFailures(written.report())
                 + CheckFlow.keptReadOnly(written) + CheckFlow.leftoversReport(written);
+    }
+
+    /**
+     * The line telling the commander to open and close the game's controls screen, when the game is running - empty
+     * when it is not.
+     * <p>
+     * WHY: a running game keeps the controls it loaded until its controls screen is opened and closed; it needs no
+     * restart. Without this line VEGA presses chords the game does not know yet, and nothing says why (support bundle
+     * 56GBT9, 2026-11-30). Being an extra line, it also keeps a quieted report showing.
+     *
+     * @param flags Status.json's {@code Flags} - 0 at the main menu or with the game closed
+     */
+    static String gameRunningLine(long flags) {
+        return flags == 0 ? "" : "\n" + getText("bindings.applyBar.result.gameRunning");
     }
 
     /** The report's first line: the backup, and <em>"Installations updated: 2 of 3"</em>. */

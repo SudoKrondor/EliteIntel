@@ -135,6 +135,26 @@ class MassacreKillsCharacterizationTest {
 
     // -- fixtures ------------------------------------------------------------
 
+    /**
+     * Not a characterization: contracts against two targets used to be counted as one stack. Each is
+     * described under its own target now, and the total is their sum.
+     */
+    @Test
+    @DisplayName("two targets are reported as two stacks whose costs add")
+    void twoTargetsAreTwoStacks() {
+        List<MissionDto> missions = List.of(
+                mission(1, "Alpha", "Pirates", 10, "2026-07-01T00:00:00Z"),
+                mission(2, "Beta", "Smugglers", 6, "2026-07-01T00:00:00Z"));
+        List<BountyDto> kills = new ArrayList<>(bounties("Pirates", 4, "2026-07-01T01:00:00Z"));
+        kills.addAll(bounties("Smugglers", 2, "2026-07-01T01:00:00Z"));
+
+        assertEquals("10 kills remain to complete the assignment, across 2 separate targets whose kills do not"
+                        + " count for each other."
+                        + " Target Pirates: 6 kills remain to complete the assignment. Summary: Alpha 6 Kills remaining."
+                        + " Target Smugglers: 4 kills remain to complete the assignment. Summary: Beta 4 Kills remaining.",
+                compute(missions, kills));
+    }
+
     private String compute(List<MissionDto> missions, List<BountyDto> bounties) {
         Map<Long, MissionDto> byId = new LinkedHashMap<>();
         for (MissionDto m : missions) byId.put(m.getMissionId(), m);

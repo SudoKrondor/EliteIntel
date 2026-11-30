@@ -123,7 +123,7 @@ class ConflictZoneCardTest {
     }
 
     private void bond(int n, long reward, String side) {
-        bonds.record(HERE, side, "Kumo Council", reward, "2026-08-06T11:1" + n + ":00Z");
+        bonds.record(HERE, null, side, "Kumo Council", reward, "2026-08-06T11:1" + n + ":00Z");
     }
 
     private Optional<HudObjective> cardHere() {

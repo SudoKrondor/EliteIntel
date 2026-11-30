@@ -57,7 +57,6 @@ class VegaSubsystemGateTest {
         }
 
         awaitOwnedThreadCount(threadCountBeforeCycles);
-        assertEquals(threadCountBeforeCycles, ownedThreadCount());
     }
 
     @Test
@@ -73,7 +72,6 @@ class VegaSubsystemGateTest {
         assertNull(gate.dispatcher());
         assertSame(installedState, VegaRuntime.state());
         awaitOwnedThreadCount(threadCountBeforeAttempt);
-        assertEquals(threadCountBeforeAttempt, ownedThreadCount());
     }
 
     private static VegaSubsystemGate gateWithResourceFreeOverrides() {
