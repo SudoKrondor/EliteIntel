@@ -14,6 +14,9 @@ It works in three ways:
   FrameShift runs the search on its HGE Finder page, where the user sees it as if typed by hand, and answers with
   the candidate systems. Elite Intel shows them numbered on the HUD overlay, and "navigate to candidate 3" plots a
   route to one. See [HGE search](#hge-search).
+- **Ship-build parts (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel finds where to
+  buy the parts it is still missing, plots the route, and keeps the shopping list on the overlay. See
+  [Ship-build parts](#ship-build-parts).
 
 ---
 
@@ -247,3 +250,168 @@ The commands that work the list:
 A numbered list on screen owns "navigate to number 3". While the HGE card is up, `navigate_to_location_bookmark` is
 not offered, and while the bookmark card is up, `navigate_to_hge_candidate` is not.
 
+## Ship-build parts
+
+**Status:** built for V2.0, 2026-11-29 (Elite Intel `V2.0-ship-build-fsc`, FrameShift `elite-intel-integration`).
+Not yet tested live with both apps running.
+
+FrameShift's Ships & Builds page keeps the user's saved builds. A build is a hull and a module for each slot, with
+optional engineering. FrameShift owns the build and works out what is still missing, because it has the catalog,
+the fleet and the stored modules. Elite Intel owns where to buy: it knows the location, ranks, pledge, credits and
+current ship, and it has the Spansh station search, route plotting, reminders and the overlay. Buying the parts and
+engineering them are separate jobs. This covers buying only.
+
+### The two tools
+
+FrameShift declares both at registration, with no further fields, as it does `frameshift_find_hge`. Elite Intel
+offers the ship-build commands only when both are declared. The protocol stays at `version: 1`.
+
+```json
+"tools": [{"name": "frameshift_list_builds"}, {"name": "frameshift_build_parts"}]
+```
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_list_builds", "arguments": {"hull": "anaconda"}}
+```
+
+`hull` is optional. It is the hull as the journal names it, and FrameShift matches it to its own catalog, since the
+two name some hulls differently (`type9`, `type_9_heavy`). FrameShift shows Saved Builds and answers with its saved
+builds, never the unsaved draft, newest first:
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567", "builds": [
+   {"id": "<build id>", "name": "Core mining", "hull": "anaconda", "shipId": 12, "updatedAt": "2026-11-20T18:02:00Z"},
+   {"id": "<build id>", "name": "Laser mining", "hull": "anaconda", "shipId": 31, "updatedAt": "2026-11-18T09:40:00Z"}]}}
+```
+
+`shipId` is the game's ShipID when the build was made from that ship's recorded loadout, and is left out when the
+build began as an empty hull. `fid` is the game account FrameShift is following.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_build_parts", "arguments": {"buildId": "<build id>", "shipId": 12}}
+```
+
+`shipId` is the ship to compare the build with. Elite Intel sends the ship the build was made from, or else the
+ship being flown. FrameShift answers `hull_mismatch` for a ship of another hull and `unknown_ship` for one no
+longer in the fleet, and Elite Intel then asks again without a ship, which prices the whole build. FrameShift shows
+Saved Builds and answers:
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567", "parts": {
+          "build": {"id": "<build id>", "name": "Core mining", "hull": "anaconda"},
+          "hullOwned": true,
+          "toBuy": [{"slot": "internal:3", "symbol": "Int_Refinery_Size4_Class5", "name": "Refinery",
+                     "size": 4, "rating": "A", "cost": 1658581, "kind": "standard"}],
+          "inStorage": [{"symbol": "Int_DroneControl_Prospector_Size3_Class5", "name": "Prospector Limpet Controller",
+                         "system": "Borann"}],
+          "engineeringOnly": 3}}}
+```
+
+- `toBuy` lists the base modules that are neither fitted on the compared ship (in any slot) nor in storage, and the
+  bulkheads when they differ. `symbol` is the game's module symbol. `mount` (`F`, `G`, `T`) is added for a weapon.
+  `kind` is `standard`, `guardian` or `powerplay`, because those two are sold under conditions of their own.
+- `inStorage` lists modules the user already owns. They are told, not sent shopping for them.
+- `engineeringOnly` counts the fitted modules that are the right base but not yet engineered as the build asks.
+
+FrameShift does not load the build into its planner, because that would replace a draft the user may not have
+saved. Its refusals: `simulated`, `not_ready`, `no_commander`, `unknown_build`, `build_needs_review`,
+`unknown_ship`, `hull_mismatch`, `loadout_unknown`, `lookup_failed` and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): build ids of letters, digits, `_` and `-`, hulls of lower-case
+letters, digits and `_`, module symbols of letters, digits and `_`, at most 40 builds and 64 parts. Build and part
+names are held to plain labels, like page labels. A stored module's system is kept only if it looks like a system
+name. A reply without `fid`, or a parts reply without its build, is refused as `invalid_result`. Both calls use the
+5-second page timeout, because FrameShift reads its own database.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "show my ship builds" | `show_frameshift_ship_builds` | A numbered overlay card (`ShipBuildsCard`). Builds made from the ship being flown come first. |
+| "get parts for build 2" | `get_parts_for_frameshift_build` | `frameshift_build_parts` for that build, then the shop search below. Offered while a builds list is held. |
+| "use FrameShift to get parts for this ship" | `get_frameshift_parts_for_current_ship` | Lists this hull's builds. The one made from this ShipID is used; otherwise a single build of the hull is used. Several go on the numbered card. None means "no FrameShift build for this ship", and FrameShift opens its Build Planner. |
+| "next builds page", "previous builds page", "close the builds list" | `next_ship_builds_page`, `previous_ship_builds_page`, `close_ship_builds` | While the builds card is on screen. Closing it keeps the numbers working. |
+| "clear the shopping list" | `close_build_parts_list` | While the shopping list has parts on it. |
+
+Builds are picked by number, as bookmarks are. The names are the user's own text, are often alike ("Anaconda core
+mining", "Anaconda laser mining"), and the speech engine may not say them well. Two builds for one hull are normal.
+To see what is left, the user asks for the build's parts again, which also makes a fresh list.
+
+### Choosing the shop
+
+The user does not have to fly the ship the parts are for. A module can be bought and stored at the station that
+sold it, then transferred for a fee to wherever the ship is, or to the user's carrier. So the shop is chosen for
+the ship being flown: its pad size and its jump range. `BuildPartsShops` plans at most three stops:
+
+1. **Pledged to a power:** the nearest stronghold carrier of that power, if it is within 6 jumps. There is exactly
+   one in each of that power's stronghold systems.
+2. **Elite in any profession:** Jameson Memorial in Shinrarta Dezhra, if it is within 6 jumps.
+3. **Otherwise,** or for what those stops do not stock: the nearest 40 static stations with fresh outfitting (7
+   days), within 500 ly, each picked for the most remaining parts, nearest first among equals. The current system,
+   another power's stronghold carrier, a station with no large pad for a large ship, and systems the user cannot
+   enter are left out, as in the other station searches.
+
+"6 jumps" is the straight-line distance over the current ship's maximum jump range. An unknown jump range rules out
+both discount stops.
+
+Parts are matched on the module symbol, which Spansh lists as `ed_symbol` for every module, so no name is ever
+guessed. One request gets each list of candidate stations. Each station carries its whole outfitting list, so a
+page of 40 is a few megabytes. Spansh's `modules` filter matches only by name, class and rating, and needs a station
+to stock every module asked for, so it cannot find "the shop with the most of these".
+
+Spansh lists each stronghold carrier as a station named `Stronghold Carrier`, in a system whose
+`system_power_state` is `Stronghold` and whose `system_controlling_power` is the power (checked 2026-11-29: 806
+listed). The power is checked in the reply, because Spansh's power filter matched nothing when tried. The station
+type Spansh gives it is wrong (`Planetary Outpost`), so the search does not filter on type. Some listings are
+months old, so no freshness window applies to them.
+
+### Guardian and Powerplay modules
+
+- **Guardian** modules are unlocked once, at a Guardian Technology Broker, by handing in parts. The broker does not
+  sell them. Once unlocked, they are sold with the other modules at stronghold carriers, Jameson Memorial and any
+  station with a Guardian broker. Spansh never lists them, so they count as stocked at the first two stops and
+  otherwise go on the list as found nowhere. Elite Intel cannot prove a module was unlocked, so it says the module
+  must be unlocked first.
+- **Powerplay** modules are sold only at stronghold carriers, and only to a user pledged to that power with enough
+  merits. The merits needed differ by power and are not known here, so Elite Intel says the purchase depends on the
+  user's Powerplay rank. A user who is not pledged hears that only pledged users can buy them there.
+
+### What the user hears and sees
+
+`FrameShiftBuildShopping` says it is asking FrameShift, and then that it is looking for shops. Then it speaks one
+summary, made of these lines where they apply (`handler.frameshift.builds.*`):
+
+- how many parts and what they cost in all, and the credit balance when it is short;
+- the first stop and how many of the parts it stocks, how many further stops there are, and how many parts no stop
+  stocks;
+- the Guardian and Powerplay conditions above;
+- how many parts are already in storage, how many fitted modules need engineering only, and that the hull must be
+  bought first when the user owns none.
+
+It sets an outfitting reminder for the first stop and plots the route there, unless the ship is already in that
+system.
+
+The shopping list goes on `BuildPartsCard`: a heading row per stop that still has parts, the parts under it, then
+the parts no stop stocks, at most 8 rows. It ranks with the commodity-search card (`STANDING`, registered after it).
+It is shown only while the plotted route ends at a stop with parts left, or the ship is in such a stop's system.
+Shown everywhere, it would hide the mining, exobiology and combat cards for as long as a part stayed unbought.
+`ModuleBuy` and `ModuleBuyAndStore` tick a part off by its symbol, without a word, even while the card is hidden.
+`ModuleBuyAndStore` is a journal event registered for this, and the finance ledger now counts its cost too. Part
+names on the card are FrameShift's English catalog names.
+
+### Refusals and warnings
+
+| case | what the user hears |
+|---|---|
+| FrameShift's `fid` is not the account the game is running | FrameShift is following a different commander. Nothing is searched. FrameShift follows one account and one game installation. |
+| no saved builds | There are none. Make one in Ships & Builds. |
+| none for this hull | There is none, and FrameShift opens its Build Planner. |
+| `loadout_unknown`, `simulated`, `build_needs_review`, `not_ready` | A line of its own. Other codes get one general line, and the link logs them. |
+| `hullOwned` is false | The hull must be bought at a shipyard first. |
+| the parts cost more than the credit balance | The balance is said after the total. |
+| nothing left to buy | Nothing is left to buy, with the storage and engineering counts. |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut`. The commands are offered only while FrameShift is registered with both tools. |

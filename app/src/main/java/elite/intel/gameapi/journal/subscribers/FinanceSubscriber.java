@@ -120,6 +120,11 @@ public class FinanceSubscriber {
     }
 
     @Subscribe
+    public void onModuleBuyAndStore(ModuleBuyAndStoreEvent e) {
+        apply(-e.getBuyPrice());
+    }
+
+    @Subscribe
     public void onResurrect(ResurrectEvent e) {
         apply(delta(e));
         if (!e.isBankrupt() && e.getCost() > 0) {

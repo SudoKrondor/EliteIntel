@@ -96,6 +96,19 @@ public class TradeStationSearchCriteria extends BaseJsonDto implements ToJsonCon
     }
 
     /**
+     * A station's exact name, as Spansh files it: {@code {"name": {"value": "Stronghold Carrier"}}}. Every Powerplay
+     * stronghold carrier goes by that one name, which is how they are found at all - Spansh files their type wrongly.
+     */
+    public static class StationName {
+        @SerializedName("value")
+        private final String name;
+
+        public StationName(String name) {
+            this.name = name;
+        }
+    }
+
+    /**
      * Station types, in Spansh's own vocabulary from {@code /api/stations/field_values/type}. The names are
      * matched exactly and case-sensitively: a value Spansh does not know simply matches no station, so a
      * misspelling here silently narrows the search instead of failing it.
@@ -231,6 +244,9 @@ public class TradeStationSearchCriteria extends BaseJsonDto implements ToJsonCon
         @SerializedName("system_name")
         private SystemName systemName;
 
+        @SerializedName("name")
+        private StationName stationName;
+
         @SerializedName("distance")
         private Distance distance;
 
@@ -283,6 +299,10 @@ public class TradeStationSearchCriteria extends BaseJsonDto implements ToJsonCon
 
         public void setSystemName(SystemName systemName) {
             this.systemName = systemName;
+        }
+
+        public void setStationName(StationName stationName) {
+            this.stationName = stationName;
         }
 
         public void setStationType(StationType stationType) {

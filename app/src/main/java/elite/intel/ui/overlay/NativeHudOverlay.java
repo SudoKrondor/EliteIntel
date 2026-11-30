@@ -743,6 +743,9 @@ public class NativeHudOverlay {
                 // the commander is flying there to buy, so it beats that one - but a build being hauled to
                 // says more than one leg of the shopping for it, and ties go to whoever is registered first.
                 new CommoditySearchObjectiveSource(),
+                // The FrameShift ship-build shopping list: real work the commander asked for, standing until the last
+                // part is bought, and after the commodity card for the same reason that one follows construction.
+                BuildPartsCard.getInstance(),
                 // Ahead of exobiology, its equal in rank: in a system the commander discovered, the survey
                 // as a whole is the card in supercruise. It stands aside by itself when the ship is at a
                 // body with sampling to do, which is when the exobiology card says more.

@@ -581,4 +581,127 @@ class FrameShiftLinkTest {
 
         assertInstanceOf(FrameShiftLink.HgeResult.Offline.class, call.get(2, TimeUnit.SECONDS));
     }
+
+    // --- Ship builds ---
+
+    private static final String REGISTER_BUILDS = """
+            {"version":1,"type":"integration.register","client":"frameshift-command",
+             "pages":[{"id":"ships-builds","label":"Ships & Builds"}],
+             "tools":[{"name":"frameshift_list_builds"},{"name":"frameshift_build_parts"}]}""";
+
+    /** Sends {@code call}, answers its tool call with {@code data}, and returns the tool call and how it ended. */
+    private <T> T answer(FakePeer peer, java.util.function.Supplier<T> call, String data,
+                         java.util.concurrent.atomic.AtomicReference<JsonObject> sentCall) throws Exception {
+        CompletableFuture<T> pending = CompletableFuture.supplyAsync(call);
+        JsonObject toolCall = peer.awaitToolCall();
+        sentCall.set(toolCall);
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":true,"data":%s}"""
+                .formatted(toolCall.get("id").getAsString(), data));
+        return pending.get(2, TimeUnit.SECONDS);
+    }
+
+    @Test
+    void shipBuildsAreOfferedOnlyWhenBothToolsAreDeclared() {
+        link.onMessage(new FakePeer(), REGISTER);
+        assertFalse(link.offersShipBuilds());
+        assertInstanceOf(FrameShiftLink.BuildsResult.Offline.class, link.listBuilds(null));
+
+        link.onMessage(new FakePeer(), REGISTER_BUILDS.replace(",{\"name\":\"frameshift_build_parts\"}", ""));
+        assertFalse(link.offersShipBuilds());
+
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertTrue(link.offersShipBuilds());
+    }
+
+    @Test
+    void theBuildListKeepsPlainIdsAndHullsAndCleansNames() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_BUILDS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        FrameShiftLink.BuildsResult result = answer(peer, () -> link.listBuilds("anaconda"), """
+                {"fid":"F1234","builds":[
+                 {"id":"b-1","name":"Core <mining>","hull":"anaconda","shipId":12},
+                 {"id":"bad id","name":"x","hull":"anaconda"},
+                 {"id":"b-2","name":"Laser mining","hull":"Anaconda!"},
+                 {"id":"b-3","hull":"anaconda","shipId":1.5},
+                 {"id":"b-1","name":"duplicate","hull":"anaconda"}]}""", sent);
+
+        assertEquals("frameshift_list_builds", sent.get().get("tool").getAsString());
+        assertEquals("anaconda", sent.get().getAsJsonObject("arguments").get("hull").getAsString());
+        var listed = assertInstanceOf(FrameShiftLink.BuildsResult.Listed.class, result);
+        assertEquals("F1234", listed.fid());
+        assertEquals(List.of(new FrameShiftLink.ShipBuild("b-1", "Core mining", "anaconda", 12),
+                new FrameShiftLink.ShipBuild("b-3", "anaconda", "anaconda", null)), listed.builds());
+    }
+
+    @Test
+    void aBuildListNamingNoGameAccountIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_BUILDS);
+
+        var result = answer(peer, () -> link.listBuilds(null), "{\"builds\":[]}",
+                new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.BuildsResult.Refused.class, result).code());
+    }
+
+    @Test
+    void buildPartsSendTheShipAndReadEveryKindOfPart() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_BUILDS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        FrameShiftLink.PartsResult result = answer(peer, () -> link.buildParts("b-1", 12), """
+                {"fid":"F1234","parts":{"build":{"id":"b-1","name":"Core mining","hull":"anaconda"},
+                 "hullOwned":true,"engineeringOnly":3,
+                 "toBuy":[
+                  {"slot":"core:2","symbol":"Int_Hyperdrive_Size6_Class5","name":"Frame shift drive","size":6,"rating":"A","cost":16179531,"kind":"standard"},
+                  {"slot":"core:0","symbol":"Int_GuardianPowerplant_Size6","name":"Guardian hybrid power plant","size":6,"rating":"A","cost":1,"kind":"guardian"},
+                  {"slot":"hardpoint:1","symbol":"Hpt_BeamLaser_Fixed_Small_Heat","name":"beam laser","size":1,"rating":"E","mount":"F","cost":56000,"kind":"powerplay"},
+                  {"slot":"armour","symbol":"Anaconda_Armour_Grade3","name":"Military Grade Composite","size":1,"cost":1},
+                  {"slot":"x","symbol":"drop me; please","size":1},
+                  {"slot":"y","symbol":"Int_TooBig","size":9}],
+                 "inStorage":[{"symbol":"Int_Refinery_Size4_Class5","name":"Refinery","system":"Borann"},
+                              {"symbol":"Int_Refinery_Size3_Class5","system":"<script>"}]}}""", sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("b-1", arguments.get("buildId").getAsString());
+        assertEquals(12, arguments.get("shipId").getAsInt());
+        FrameShiftLink.BuildParts parts = assertInstanceOf(FrameShiftLink.PartsResult.Found.class, result).parts();
+        assertEquals("Core mining", parts.buildName());
+        assertTrue(parts.hullOwned());
+        assertEquals(3, parts.engineeringOnly());
+        assertEquals(List.of(FrameShiftLink.PartKind.STANDARD, FrameShiftLink.PartKind.GUARDIAN,
+                        FrameShiftLink.PartKind.POWERPLAY, FrameShiftLink.PartKind.STANDARD),
+                parts.toBuy().stream().map(FrameShiftLink.BuildPart::kind).toList());
+        assertEquals("F", parts.toBuy().get(2).mount());
+        assertNull(parts.toBuy().get(3).rating());
+        assertEquals(16179531 + 1 + 56000 + 1, parts.cost());
+        assertEquals("Borann", parts.inStorage().getFirst().system());
+        assertNull(parts.inStorage().get(1).system(), "a system name that is not one is dropped, not cleaned");
+    }
+
+    @Test
+    void buildPartsWithNoShipSendNone() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_BUILDS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, () -> link.buildParts("b-1", null),
+                "{\"fid\":\"F1\",\"parts\":{\"toBuy\":[]}}", sent);
+        assertFalse(sent.get().getAsJsonObject("arguments").has("shipId"));
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.PartsResult.Refused.class, result).code(),
+                "a reply naming no build is refused");
+    }
+
+    @Test
+    void aBuildIdThatIsNotOneSendsNothing() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_BUILDS);
+        int before = peer.sent.size();
+
+        assertInstanceOf(FrameShiftLink.PartsResult.Refused.class, link.buildParts("not an id", 1));
+        assertEquals(before, peer.sent.size());
+    }
 }

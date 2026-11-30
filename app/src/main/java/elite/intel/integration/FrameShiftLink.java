@@ -51,6 +51,10 @@ import java.util.regex.Pattern;
  * them. Those names are typed into the galaxy map when the commander picks one, so a reply is held to plain system
  * names and capped like the page list.
  * <p>
+ * FrameShift may also declare its ship builds ({@link #listBuilds}, {@link #buildParts}): the saved builds, and for
+ * one of them what is still to be bought compared with a ship the commander owns. Elite Intel decides where to buy
+ * it. Build names are the commander's own text, so they are held to plain labels like page labels.
+ * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
  */
@@ -61,6 +65,8 @@ public final class FrameShiftLink {
     static final String CLIENT = "frameshift-command";
     static final String OPEN_PAGE_TOOL = "frameshift_open_page";
     static final String FIND_HGE_TOOL = "frameshift_find_hge";
+    static final String LIST_BUILDS_TOOL = "frameshift_list_builds";
+    static final String BUILD_PARTS_TOOL = "frameshift_build_parts";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -76,6 +82,9 @@ public final class FrameShiftLink {
     static final int MAX_HGE_MATERIALS = 16;
     /** One provider page of FrameShift's results. */
     static final int MAX_HGE_SYSTEMS = 50;
+    /** Builds on one list, and parts or stored modules in one answer: a build has at most a few dozen slots. */
+    static final int MAX_BUILDS = 40;
+    static final int MAX_PARTS = 64;
     static final int MAX_ANNOUNCEMENT_LENGTH = 300;
     static final int MAX_ANNOUNCEMENTS = 5;
     static final Duration ANNOUNCEMENT_WINDOW = Duration.ofSeconds(10);
@@ -89,6 +98,12 @@ public final class FrameShiftLink {
      * {@code Col 285 Sector AB-C d1-23} or {@code 39 b Draconis}. Anything else is refused rather than cleaned,
      * because a cleaned name is a different system.
      */
+    private static final Pattern BUILD_ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
+    private static final Pattern HULL = Pattern.compile("[a-z0-9_]{1,40}");
+    /** A module's journal symbol, which outfitting listings are matched on: {@code Int_Hyperdrive_Size5_Class5}. */
+    private static final Pattern MODULE_SYMBOL = Pattern.compile("[A-Za-z0-9_]{1,80}");
+    private static final Pattern RATING = Pattern.compile("[A-I]");
+    private static final Pattern FID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
     private static final Pattern SYSTEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} '+.()*/-]{0,63}");
 
     private static final FrameShiftLink INSTANCE = new FrameShiftLink(DEFAULT_TIMEOUT, DEFAULT_SEARCH_TIMEOUT,
@@ -181,7 +196,82 @@ public final class FrameShiftLink {
         }
     }
 
-    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials) {
+    /** A saved build FrameShift listed; {@code shipId} is the ship it was made from, null for an empty hull. */
+    public record ShipBuild(String id, String name, String hull, Integer shipId) {
+    }
+
+    /** Sold under conditions of its own: a Guardian module once unlocked, a Powerplay one at stronghold carriers. */
+    public enum PartKind {
+        STANDARD, GUARDIAN, POWERPLAY
+    }
+
+    /**
+     * A module the build still needs bought.
+     *
+     * @param symbol the game's module symbol, matched case-insensitively against outfitting listings
+     * @param name   FrameShift's English catalogue name, for the overlay
+     * @param rating the class letter, or null for bulkheads
+     * @param mount  {@code F}, {@code G} or {@code T} for a weapon, otherwise null
+     */
+    public record BuildPart(String symbol, String name, int size, String rating, String mount, long cost, PartKind kind) {
+    }
+
+    /** A module the build needs that the commander already has in storage, and where. */
+    public record StoredPart(String symbol, String name, String system) {
+    }
+
+    /**
+     * What a build still needs compared with the ship FrameShift was asked about.
+     *
+     * @param hullOwned       whether the commander owns a ship of the build's hull at all
+     * @param engineeringOnly fitted modules that are the right base but not yet engineered as the build asks
+     */
+    public record BuildParts(String buildId, String buildName, String hull, boolean hullOwned, List<BuildPart> toBuy,
+                             List<StoredPart> inStorage, int engineeringOnly) {
+        public BuildParts {
+            toBuy = List.copyOf(toBuy);
+            inStorage = List.copyOf(inStorage);
+        }
+
+        public long cost() {
+            return toBuy.stream().mapToLong(BuildPart::cost).sum();
+        }
+    }
+
+    /** How a request for the saved builds ended. {@code fid} is the game account FrameShift follows. */
+    public sealed interface BuildsResult {
+        record Listed(String fid, List<ShipBuild> builds) implements BuildsResult {
+            public Listed {
+                builds = List.copyOf(builds);
+            }
+        }
+
+        record Refused(String code, String message) implements BuildsResult {
+        }
+
+        record Offline() implements BuildsResult {
+        }
+
+        record TimedOut() implements BuildsResult {
+        }
+    }
+
+    /** How a request for a build's parts ended. */
+    public sealed interface PartsResult {
+        record Found(String fid, BuildParts parts) implements PartsResult {
+        }
+
+        record Refused(String code, String message) implements PartsResult {
+        }
+
+        record Offline() implements PartsResult {
+        }
+
+        record TimedOut() implements PartsResult {
+        }
+    }
+
+    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -259,6 +349,12 @@ public final class FrameShiftLink {
         return reg == null ? List.of() : reg.hgeMaterials();
     }
 
+    /** Whether the registered FrameShift declared both ship-build tools. */
+    public boolean offersShipBuilds() {
+        Registration reg = registration;
+        return reg != null && reg.shipBuilds();
+    }
+
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
     public List<Destination> destinations() {
         return destinations(pages());
@@ -323,6 +419,143 @@ public final class FrameShiftLink {
             case Reply.Offline ignored -> new HgeResult.Offline();
             case Reply.TimedOut ignored -> new HgeResult.TimedOut();
         };
+    }
+
+    /**
+     * The commander's saved builds in FrameShift, newest first. Blocks for at most the page timeout: FrameShift
+     * reads them from its own database.
+     *
+     * @param hull the journal hull symbol to keep ({@code anaconda}), or null for every hull
+     */
+    public BuildsResult listBuilds(String hull) {
+        Registration reg = registration;
+        if (reg == null || !reg.shipBuilds()) return new BuildsResult.Offline();
+        JsonObject arguments = new JsonObject();
+        if (hull != null && HULL.matcher(hull).matches()) arguments.addProperty("hull", hull);
+        return switch (call(reg.peer(), LIST_BUILDS_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> listed(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not list builds: {} {}", string(error, "code"), string(error, "message"));
+                yield new BuildsResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new BuildsResult.Offline();
+            case Reply.TimedOut ignored -> new BuildsResult.TimedOut();
+        };
+    }
+
+    /**
+     * What a saved build still needs bought compared with one of the commander's ships.
+     *
+     * @param shipId the ShipID to compare with, or null when the commander owns no ship of that hull
+     */
+    public PartsResult buildParts(String buildId, Integer shipId) {
+        Registration reg = registration;
+        if (reg == null || !reg.shipBuilds()) return new PartsResult.Offline();
+        if (buildId == null || !BUILD_ID.matcher(buildId).matches())
+            return new PartsResult.Refused("unknown_build", "Not a build id FrameShift listed.");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("buildId", buildId);
+        if (shipId != null && shipId >= 0) arguments.addProperty("shipId", shipId);
+        return switch (call(reg.peer(), BUILD_PARTS_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> parts(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not read build parts: {} {}", string(error, "code"), string(error, "message"));
+                yield new PartsResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new PartsResult.Offline();
+            case Reply.TimedOut ignored -> new PartsResult.TimedOut();
+        };
+    }
+
+    /** The builds that pass the id and hull rules, with plain-label names, at most {@link #MAX_BUILDS}. */
+    private static BuildsResult listed(JsonObject data) {
+        String fid = fid(data);
+        if (fid == null) return new BuildsResult.Refused("invalid_result", "No game account in the reply.");
+        List<ShipBuild> builds = new ArrayList<>();
+        for (JsonElement element : array(data, "builds")) {
+            if (builds.size() == MAX_BUILDS) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject build = element.getAsJsonObject();
+            String id = string(build, "id");
+            String hull = string(build, "hull");
+            if (id == null || !BUILD_ID.matcher(id).matches() || hull == null || !HULL.matcher(hull).matches()) continue;
+            if (builds.stream().anyMatch(b -> b.id().equals(id))) continue;
+            double shipId = number(build, "shipId");
+            builds.add(new ShipBuild(id, cleanLabel(string(build, "name"), hull), hull,
+                    shipId >= 0 && shipId == Math.rint(shipId) && shipId <= Integer.MAX_VALUE ? (int) shipId : null));
+        }
+        return new BuildsResult.Listed(fid, builds);
+    }
+
+    /**
+     * The parts that name a plain module symbol, at most {@link #MAX_PARTS} of each kind. A reply with no build
+     * or no game account is refused, since what it lists could not be said to belong to anyone.
+     */
+    private static PartsResult parts(JsonObject data) {
+        String fid = fid(data);
+        JsonElement value = data.get("parts");
+        JsonObject parts = value != null && value.isJsonObject() ? value.getAsJsonObject() : null;
+        JsonElement buildValue = parts == null ? null : parts.get("build");
+        JsonObject build = buildValue != null && buildValue.isJsonObject() ? buildValue.getAsJsonObject() : null;
+        String hull = build == null ? null : string(build, "hull");
+        if (fid == null || build == null || hull == null || !HULL.matcher(hull).matches())
+            return new PartsResult.Refused("invalid_result", "The reply names no build or game account.");
+
+        List<BuildPart> toBuy = new ArrayList<>();
+        for (JsonElement element : array(parts, "toBuy")) {
+            if (toBuy.size() == MAX_PARTS) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject part = element.getAsJsonObject();
+            String symbol = string(part, "symbol");
+            double size = number(part, "size");
+            if (symbol == null || !MODULE_SYMBOL.matcher(symbol).matches() || !(size >= 0 && size <= 8)) continue;
+            String rating = string(part, "rating");
+            String mount = string(part, "mount");
+            double cost = number(part, "cost");
+            toBuy.add(new BuildPart(symbol, cleanLabel(string(part, "name"), symbol), (int) size,
+                    rating != null && RATING.matcher(rating).matches() ? rating : null,
+                    mount != null && mount.matches("[FGT]") ? mount : null,
+                    cost >= 0 ? Math.round(cost) : 0, kind(string(part, "kind"))));
+        }
+        List<StoredPart> inStorage = new ArrayList<>();
+        for (JsonElement element : array(parts, "inStorage")) {
+            if (inStorage.size() == MAX_PARTS) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject part = element.getAsJsonObject();
+            String symbol = string(part, "symbol");
+            if (symbol == null || !MODULE_SYMBOL.matcher(symbol).matches()) continue;
+            String system = string(part, "system");
+            inStorage.add(new StoredPart(symbol, cleanLabel(string(part, "name"), symbol),
+                    system != null && SYSTEM_NAME.matcher(system.strip()).matches() ? system.strip() : null));
+        }
+        double engineering = number(parts, "engineeringOnly");
+        JsonElement owned = parts.get("hullOwned");
+        String buildId = string(build, "id");
+        return new PartsResult.Found(fid, new BuildParts(
+                buildId != null && BUILD_ID.matcher(buildId).matches() ? buildId : null,
+                cleanLabel(string(build, "name"), hull), hull,
+                owned != null && owned.isJsonPrimitive() && owned.getAsJsonPrimitive().isBoolean() && owned.getAsBoolean(),
+                toBuy, inStorage, engineering >= 0 && engineering <= MAX_PARTS ? (int) engineering : 0));
+    }
+
+    private static PartKind kind(String kind) {
+        return switch (kind == null ? "" : kind) {
+            case "guardian" -> PartKind.GUARDIAN;
+            case "powerplay" -> PartKind.POWERPLAY;
+            default -> PartKind.STANDARD;
+        };
+    }
+
+    private static String fid(JsonObject data) {
+        String fid = string(data, "fid");
+        return fid != null && FID.matcher(fid).matches() ? fid : null;
+    }
+
+    private static JsonObject data(JsonObject message) {
+        JsonElement value = message.get("data");
+        return value != null && value.isJsonObject() ? value.getAsJsonObject() : new JsonObject();
     }
 
     /** Sends one tool call and waits for its answer, the connection dropping, or {@code wait}. */
@@ -429,9 +662,10 @@ public final class FrameShiftLink {
         }
         boolean wasConnected = registration != null;
         List<String> hgeMaterials = hgeMaterialsOf(message);
-        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials));
-        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials", pages.size(),
-                destinations().size(), hgeMaterials.size());
+        boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds);
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }
@@ -512,6 +746,13 @@ public final class FrameShiftLink {
             }
         }
         return materials;
+    }
+
+    private static boolean declares(JsonObject message, String toolName) {
+        for (JsonElement tool : array(message, "tools")) {
+            if (tool.isJsonObject() && toolName.equals(string(tool.getAsJsonObject(), "name"))) return true;
+        }
+        return false;
     }
 
     /** The pages that pass the rules, with their tabs, until a cap is reached: pages, then destinations. */

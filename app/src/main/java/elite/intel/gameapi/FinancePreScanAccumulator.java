@@ -11,6 +11,7 @@ import elite.intel.gameapi.journal.events.LoadGameEvent;
 import elite.intel.gameapi.journal.events.MarketBuyEvent;
 import elite.intel.gameapi.journal.events.MarketSellEvent;
 import elite.intel.gameapi.journal.events.MissionCompletedEvent;
+import elite.intel.gameapi.journal.events.ModuleBuyAndStoreEvent;
 import elite.intel.gameapi.journal.events.ModuleBuyEvent;
 import elite.intel.gameapi.journal.events.ModuleSellEvent;
 import elite.intel.gameapi.journal.events.ModuleSellRemoteEvent;
@@ -134,6 +135,11 @@ public class FinancePreScanAccumulator {
     @Subscribe
     public void onModuleBuy(ModuleBuyEvent e) {
         add(e, FinanceSubscriber.delta(e));
+    }
+
+    @Subscribe
+    public void onModuleBuyAndStore(ModuleBuyAndStoreEvent e) {
+        add(e, -e.getBuyPrice());
     }
 
     @Subscribe

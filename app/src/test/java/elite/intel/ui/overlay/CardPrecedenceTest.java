@@ -61,6 +61,17 @@ class CardPrecedenceTest {
         assertEquals("commodity-search", winnerOf("commodity-search", "ship-route"));
     }
 
+    /**
+     * The ship-build shopping list is an errand like the commodity search, and loses ties to it and to the
+     * colonisation build for the same reason: registered after both.
+     */
+    @Test
+    void theShoppingListOutranksThePlottedRouteToItsShopAndLosesToMissions() {
+        assertEquals("build-parts", winnerOf("build-parts", "ship-route", "mining", "exobiology"));
+        assertEquals("mission", winnerOf("mission", "build-parts"));
+        assertEquals("commodity-search", winnerOf("commodity-search", "build-parts"));
+    }
+
     @Test
     void aMissionStillOutranksBothColonisationCards() {
         assertEquals("mission", winnerOf("mission", "construction-site", "commodity-search"));
@@ -148,6 +159,7 @@ class CardPrecedenceTest {
             case "MiningObjectiveSource" -> "mining";
             case "ConstructionSiteObjectiveSource" -> "construction-site";
             case "CommoditySearchObjectiveSource" -> "commodity-search";
+            case "BuildPartsCard" -> "build-parts";
             case "DiscoveryObjectiveSource" -> "discovery";
             case "ExobiologyObjectiveSource" -> "exobiology";
             case "BountyHuntObjectiveSource" -> "bounty-hunt";
@@ -165,7 +177,7 @@ class CardPrecedenceTest {
     private static int priorityOf(String id) {
         return switch (id) {
             case "massacre-stack" -> HudObjective.PRIORITY_SPECIALISED;
-            case "mission", "trade-route", "monetized-route", "construction-site", "commodity-search" ->
+            case "mission", "trade-route", "monetized-route", "construction-site", "commodity-search", "build-parts" ->
                     HudObjective.PRIORITY_STANDING;
             default -> HudObjective.PRIORITY_AMBIENT;
         };

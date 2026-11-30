@@ -137,6 +137,7 @@ public class EventRegistry {
         // Finance: realized credit movements (see FinanceSubscriber)
         registerEvent("Resurrect", ResurrectEvent.class);
         registerEvent("ModuleBuy", ModuleBuyEvent.class);
+        registerEvent("ModuleBuyAndStore", ModuleBuyAndStoreEvent.class);
         registerEvent("ModuleSell", ModuleSellEvent.class);
         registerEvent("ModuleSellRemote", ModuleSellRemoteEvent.class);
         registerEvent("RepairAll", RepairAllEvent.class);
