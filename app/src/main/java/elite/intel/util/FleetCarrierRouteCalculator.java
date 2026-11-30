@@ -69,9 +69,10 @@ public class FleetCarrierRouteCalculator {
     }
 
     /**
-     * Asks Spansh for a route, storing nothing. Empty when it found none.
+     * Asks Spansh for a route, storing nothing. Empty when it found none. The first leg is the first jump: the
+     * origin itself is not in it.
      */
-    private static Map<Integer, CarrierJump> plot(String origin, String destination) {
+    public static Map<Integer, CarrierJump> plot(String origin, String destination) {
         CarrierDataDto carrierData = PlayerSession.getInstance().getFleetCarrierData();
 
         int tritiumInReserve = carrierData.getFuelReserve();
@@ -103,7 +104,7 @@ public class FleetCarrierRouteCalculator {
      * <p>Asks the session for the same answer the route table truncates at, so the plot cannot start
      * one system away from where the route is trimmed.
      */
-    private static String resolveOrigin(PlayerSession playerSession, CarrierDataDto carrierData) {
+    public static String resolveOrigin(PlayerSession playerSession, CarrierDataDto carrierData) {
         String carrierSystem = playerSession.getCurrentFleetCarrierSystem();
         if (carrierSystem != null) return carrierSystem;
 

@@ -17,6 +17,9 @@ It works in three ways:
 - **Ship-build parts (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel finds where to
   buy the parts it is still missing, plots the route, and keeps the shopping list on the overlay. See
   [Ship-build parts](#ship-build-parts).
+- **Saved routes (V2.0).** The user lists the carrier and neutron routes they imported from Spansh into FrameShift,
+  picks one by number, and Elite Intel flies it with its own route handling while FrameShift tracks it. See
+  [Saved routes](#saved-routes).
 
 ---
 
@@ -415,3 +418,115 @@ names on the card are FrameShift's English catalog names.
 | the parts cost more than the credit balance | The balance is said after the total. |
 | nothing left to buy | Nothing is left to buy, with the storage and engineering counts. |
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut`. The commands are offered only while FrameShift is registered with both tools. |
+
+---
+
+## Saved routes
+
+**Status:** built for V2.0, 2026-11-30 (Elite Intel `V2.0-fsc-routes`, FrameShift `2.0.0-ei-routes`). Not yet tested
+live with both apps running. The proposal and Dominique's answers are in `FrameShiftRoutesProposal.md`.
+
+A user plots a route on Spansh, imports it into FrameShift's Route Planner, and keeps it there: FrameShift keeps up
+to 20, until the user deletes them. Elite Intel reads them and flies one. It never writes a route into FrameShift.
+Each app follows the journal on its own, so if one gets the route wrong, the other is not affected.
+
+### The three tools
+
+FrameShift declares all three at registration, with no further fields. Elite Intel offers the route commands only
+when all three are declared. The protocol stays at `version: 1`.
+
+```json
+"tools": [{"name": "frameshift_list_routes"}, {"name": "frameshift_route_waypoints"}, {"name": "frameshift_track_route"}]
+```
+
+`frameshift_list_routes` takes no arguments. FrameShift answers with the carrier and neutron routes in the order its
+Navigation screen lists them, so "route 3" is the same route in both apps. Galaxy Plotter routes are left out,
+because Elite Intel cannot put a route into the game.
+
+```json
+{"fid": "F1234567", "routes": [
+  {"id": "<route id>", "name": "Bubble to Colonia", "kind": "carrier", "origin": "Sol", "destination": "Colonia", "waypoints": 46}]}
+```
+
+`frameshift_route_waypoints` takes `{"id": "<route id>"}` and answers with every waypoint from origin to destination,
+whatever progress FrameShift saved, because a reused route's progress can be weeks old:
+
+```json
+{"fid": "F1234567", "id": "<route id>", "kind": "carrier", "waypoints": [
+  {"system": "Sol", "address": "10477373803", "coords": [0, 0, 0], "distance": null, "fuel": null,
+   "neutron": false, "refuel": false, "jumps": null, "icy_ring": false, "pristine": false}]}
+```
+
+`address` is a string of digits, so no digit is lost above 2^53. `icy_ring` and `pristine` are null when unknown (a
+route saved before FrameShift kept them, or a neutron route).
+
+`frameshift_track_route` takes `{"id": "<route id>"}` and does what FrameShift's Track button does. A refusal comes
+back as `track_refused` with FrameShift's own sentence ("Switch to the plan's ship or duplicate it for the current
+ship", "This plan belongs to another carrier"), which Elite Intel adds to what it says. The route is flown either
+way. Tracking a completed route starts it over, and tracking a route pauses the one tracked before it.
+
+FrameShift's refusals: `simulated`, `not_ready`, `no_commander`, `unknown_route`, `track_refused`, `lookup_failed`
+and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): route ids of letters, digits, `_` and `-`, at most 20 routes,
+of `carrier` or `neutron` kind, with origin and destination that look like system names. A waypoint list with any
+system that does not look like a system name is refused whole, as `invalid_result`: a route flown with a system
+dropped would jump past a stop the user planned. All three calls use the 5-second page timeout.
+
+### Every waypoint needs its address and coordinates
+
+Elite Intel flies a route only when every waypoint has its system address and coordinates. Spansh's CSV export has
+neither, so a CSV route is refused, and the user is told to download the route from Spansh as JSON and import it
+again. Elite Intel does not look the systems up on Spansh: a bubble-to-Colonia route is 40 to 50 jumps, and one
+route would cost Spansh as many calls. FrameShift warns at import that a CSV route cannot be flown by Elite Intel.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "list FrameShift routes" | `show_frameshift_routes` | A numbered overlay card (`FrameShiftRoutesCard`), each row the route's name and CARRIER or NEUTRON. |
+| "use FrameShift route 3" | `use_frameshift_route` | Reads the waypoints and flies the route (`FrameShiftRouteFlight`), below. Offered while a routes list is held. |
+| "next routes page", "previous routes page", "close the routes list" | `next_frameshift_routes_page`, `previous_frameshift_routes_page`, `close_frameshift_routes` | While the routes card is on screen. Closing it keeps the numbers working. |
+
+### Flying a carrier route
+
+A carrier route goes to the user's own fleet carrier only. It replaces the plotted fleet carrier route, the
+same table "calculate the carrier route" writes, and is flown the same way ("enter the next carrier destination").
+Squadron carriers are not offered: nothing in Elite Intel plots a squadron carrier route, and FrameShift's carrier
+plans belong to the user's own carrier.
+
+- **The carrier is on the route** (by system name, its last visit when the route passes a system twice): the legs
+  after it are the route.
+- **The carrier is somewhere else:** Spansh plots the approach from the carrier to the route's origin, one call,
+  with the carrier's own tritium and load, and the route follows it. When the carrier's coordinates are known and
+  the origin is more than 2,000 light years away, nothing is plotted and the user is told how far it is.
+- **The carrier is at the destination:** there is nothing to fly.
+
+Tritium per jump is Spansh's `fuel_used` from the file (0 when the file had none), and the tritium left after each
+jump is counted down from what the carrier holds now. Each jump keeps its icy ring and pristine flags, unknown
+reading as no.
+
+### Flying a neutron route
+
+The route replaces the plotted neutron route and is flown the same way ("plot the route to the next neutron star").
+When the ship is on the route (by system address, at its last visit), the waypoints after it are the route.
+When the ship is elsewhere, the origin is the first waypoint, so the first plot takes the ship to the start.
+
+### What the user hears
+
+The carrier route's own line (destination, jumps, tritium), how many jumps the approach takes when there is one,
+whether FrameShift tracks it, then the usual next step. For a neutron route: the destination and how many
+waypoints, that the first is the origin when it is, and whether FrameShift tracks it.
+
+| case | what the user hears |
+|---|---|
+| FrameShift's `fid` is not the account the game is running | FrameShift is following a different commander. Nothing is loaded. |
+| no saved carrier or neutron routes | There are none. Import one from Spansh in the Route Planner. |
+| a waypoint without address or coordinates | Download the route from Spansh as JSON, not CSV, and import it again. |
+| `unknown_route` | The route is no longer saved. Ask for the list again. |
+| `simulated`, `not_ready`, `no_commander` | The ship-build lines, which say the same. Other codes get one general line. |
+| carrier location unknown | The carrier route's own line. |
+| origin too far, approach not plotted | How far it is, or that the approach could not be plotted. |
+| already at the destination | There is nothing to fly. |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut`. |
+

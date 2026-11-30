@@ -55,6 +55,12 @@ import java.util.regex.Pattern;
  * one of them what is still to be bought compared with a ship the commander owns. Elite Intel decides where to buy
  * it. Build names are the commander's own text, so they are held to plain labels like page labels.
  * <p>
+ * FrameShift may also declare its saved routes ({@link #listRoutes}, {@link #routeWaypoints}, {@link #trackRoute}):
+ * the carrier and neutron routes the commander imported from Spansh, each one's waypoints, and a request to track
+ * one as its Track button does. Elite Intel flies the route with its own route handling and never sends one back.
+ * Waypoint names are typed into the galaxy map, so a route with any name that is not a plain system name is refused
+ * whole rather than flown with a gap.
+ * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
  */
@@ -67,6 +73,9 @@ public final class FrameShiftLink {
     static final String FIND_HGE_TOOL = "frameshift_find_hge";
     static final String LIST_BUILDS_TOOL = "frameshift_list_builds";
     static final String BUILD_PARTS_TOOL = "frameshift_build_parts";
+    static final String LIST_ROUTES_TOOL = "frameshift_list_routes";
+    static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
+    static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -85,6 +94,11 @@ public final class FrameShiftLink {
     /** Builds on one list, and parts or stored modules in one answer: a build has at most a few dozen slots. */
     static final int MAX_BUILDS = 40;
     static final int MAX_PARTS = 64;
+    /** FrameShift keeps at most 20 saved routes, of at most 2,000 systems each. */
+    static final int MAX_ROUTES = 20;
+    static final int MAX_WAYPOINTS = 2000;
+    /** FrameShift's own refusal is spoken as it is, so it is held to one plain sentence or two. */
+    static final int MAX_REFUSAL_LENGTH = 200;
     static final int MAX_ANNOUNCEMENT_LENGTH = 300;
     static final int MAX_ANNOUNCEMENTS = 5;
     static final Duration ANNOUNCEMENT_WINDOW = Duration.ofSeconds(10);
@@ -99,6 +113,8 @@ public final class FrameShiftLink {
      * because a cleaned name is a different system.
      */
     private static final Pattern BUILD_ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
+    private static final Pattern ROUTE_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
+    private static final Pattern ADDRESS = Pattern.compile("\\d{1,19}");
     private static final Pattern HULL = Pattern.compile("[a-z0-9_]{1,40}");
     /** A module's journal symbol, which outfitting listings are matched on: {@code Int_Hyperdrive_Size5_Class5}. */
     private static final Pattern MODULE_SYMBOL = Pattern.compile("[A-Za-z0-9_]{1,80}");
@@ -271,7 +287,87 @@ public final class FrameShiftLink {
         }
     }
 
-    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds) {
+    /** What a saved route is flown with: the commander's own fleet carrier, or the ship by neutron boosts. */
+    public enum RouteKind {
+        CARRIER, NEUTRON
+    }
+
+    /** A saved route as FrameShift lists it; {@code waypoints} counts the origin. */
+    public record SavedRoute(String id, String name, RouteKind kind, String origin, String destination, int waypoints) {
+    }
+
+    /**
+     * One system of a saved route, as FrameShift kept it from the Spansh file.
+     *
+     * @param address   the system address, or null when the file had none (Spansh CSV)
+     * @param x         galactic coordinates, all three or none (null when the file had none)
+     * @param distance  the leg ending here, in light years, or null
+     * @param fuel      tritium the carrier burns on that leg, or null
+     * @param jumps     ship jumps to here on a neutron route, or null
+     * @param icyRing   whether tritium can be mined here; null when unknown
+     * @param pristine  whether that ring is pristine; null when unknown
+     */
+    public record RouteWaypoint(String system, Long address, Double x, Double y, Double z, Double distance, Double fuel,
+                                boolean neutron, boolean refuel, Integer jumps, Boolean icyRing, Boolean pristine) {
+        /** Whether the route can be flown from this waypoint: it names its system address and its coordinates. */
+        public boolean isComplete() {
+            return address != null && x != null && y != null && z != null;
+        }
+    }
+
+    /** How a request for the saved routes ended. {@code fid} is the game account FrameShift follows. */
+    public sealed interface RoutesResult {
+        record Listed(String fid, List<SavedRoute> routes) implements RoutesResult {
+            public Listed {
+                routes = List.copyOf(routes);
+            }
+        }
+
+        record Refused(String code, String message) implements RoutesResult {
+        }
+
+        record Offline() implements RoutesResult {
+        }
+
+        record TimedOut() implements RoutesResult {
+        }
+    }
+
+    /** How a request for one route's waypoints ended; the list runs from origin to destination. */
+    public sealed interface WaypointsResult {
+        record Found(String fid, RouteKind kind, List<RouteWaypoint> waypoints) implements WaypointsResult {
+            public Found {
+                waypoints = List.copyOf(waypoints);
+            }
+        }
+
+        record Refused(String code, String message) implements WaypointsResult {
+        }
+
+        record Offline() implements WaypointsResult {
+        }
+
+        record TimedOut() implements WaypointsResult {
+        }
+    }
+
+    /** How a request to track a route ended. A refusal's message is FrameShift's own words, cleaned. */
+    public sealed interface TrackResult {
+        record Tracked() implements TrackResult {
+        }
+
+        record Refused(String code, String message) implements TrackResult {
+        }
+
+        record Offline() implements TrackResult {
+        }
+
+        record TimedOut() implements TrackResult {
+        }
+    }
+
+    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
+                                boolean routes) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -353,6 +449,12 @@ public final class FrameShiftLink {
     public boolean offersShipBuilds() {
         Registration reg = registration;
         return reg != null && reg.shipBuilds();
+    }
+
+    /** Whether the registered FrameShift declared all three route tools. */
+    public boolean offersRoutes() {
+        Registration reg = registration;
+        return reg != null && reg.routes();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -467,6 +569,164 @@ public final class FrameShiftLink {
             case Reply.Offline ignored -> new PartsResult.Offline();
             case Reply.TimedOut ignored -> new PartsResult.TimedOut();
         };
+    }
+
+    /** The commander's saved carrier and neutron routes, in the order FrameShift's Navigation screen lists them. */
+    public RoutesResult listRoutes() {
+        Registration reg = registration;
+        if (reg == null || !reg.routes()) return new RoutesResult.Offline();
+        return switch (call(reg.peer(), LIST_ROUTES_TOOL, new JsonObject(), timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> routes(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not list routes: {} {}", string(error, "code"), string(error, "message"));
+                yield new RoutesResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new RoutesResult.Offline();
+            case Reply.TimedOut ignored -> new RoutesResult.TimedOut();
+        };
+    }
+
+    /** One saved route's waypoints, all of them from origin to destination, whatever progress FrameShift saved. */
+    public WaypointsResult routeWaypoints(String routeId) {
+        Registration reg = registration;
+        if (reg == null || !reg.routes()) return new WaypointsResult.Offline();
+        if (routeId == null || !ROUTE_ID.matcher(routeId).matches())
+            return new WaypointsResult.Refused("unknown_route", "Not a route id FrameShift listed.");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("id", routeId);
+        return switch (call(reg.peer(), ROUTE_WAYPOINTS_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> waypoints(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not read route waypoints: {} {}", string(error, "code"), string(error, "message"));
+                yield new WaypointsResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new WaypointsResult.Offline();
+            case Reply.TimedOut ignored -> new WaypointsResult.TimedOut();
+        };
+    }
+
+    /** Asks FrameShift to track a saved route, as its Track button does. */
+    public TrackResult trackRoute(String routeId) {
+        Registration reg = registration;
+        if (reg == null || !reg.routes()) return new TrackResult.Offline();
+        if (routeId == null || !ROUTE_ID.matcher(routeId).matches())
+            return new TrackResult.Refused("unknown_route", "");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("id", routeId);
+        return switch (call(reg.peer(), TRACK_ROUTE_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> new TrackResult.Tracked();
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not track the route: {} {}", string(error, "code"), string(error, "message"));
+                yield new TrackResult.Refused(string(error, "code"), plainSentence(string(error, "message")));
+            }
+            case Reply.Offline ignored -> new TrackResult.Offline();
+            case Reply.TimedOut ignored -> new TrackResult.TimedOut();
+        };
+    }
+
+    /** The routes that pass the id and name rules, at most {@link #MAX_ROUTES}. */
+    private static RoutesResult routes(JsonObject data) {
+        String fid = fid(data);
+        if (fid == null) return new RoutesResult.Refused("invalid_result", "No game account in the reply.");
+        List<SavedRoute> routes = new ArrayList<>();
+        for (JsonElement element : array(data, "routes")) {
+            if (routes.size() == MAX_ROUTES) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject route = element.getAsJsonObject();
+            String id = string(route, "id");
+            RouteKind kind = routeKind(string(route, "kind"));
+            String origin = systemName(string(route, "origin"));
+            String destination = systemName(string(route, "destination"));
+            double count = number(route, "waypoints");
+            if (id == null || !ROUTE_ID.matcher(id).matches() || kind == null || origin == null || destination == null
+                    || !(count >= 2 && count <= MAX_WAYPOINTS)) continue;
+            if (routes.stream().anyMatch(r -> r.id().equals(id))) continue;
+            routes.add(new SavedRoute(id, cleanLabel(string(route, "name"), destination), kind, origin, destination,
+                    (int) count));
+        }
+        return new RoutesResult.Listed(fid, routes);
+    }
+
+    /**
+     * A route's waypoints. Any waypoint that is not a plain system name refuses the whole reply: a route flown with
+     * a system dropped would jump the carrier past where the commander planned to stop.
+     */
+    private static WaypointsResult waypoints(JsonObject data) {
+        String fid = fid(data);
+        RouteKind kind = routeKind(string(data, "kind"));
+        JsonArray rows = array(data, "waypoints");
+        if (fid == null || kind == null || rows.size() < 2 || rows.size() > MAX_WAYPOINTS)
+            return new WaypointsResult.Refused("invalid_result", "The reply names no route or game account.");
+        List<RouteWaypoint> waypoints = new ArrayList<>();
+        for (JsonElement element : rows) {
+            if (!element.isJsonObject())
+                return new WaypointsResult.Refused("invalid_result", "A waypoint is not an object.");
+            JsonObject row = element.getAsJsonObject();
+            String system = systemName(string(row, "system"));
+            if (system == null)
+                return new WaypointsResult.Refused("invalid_result", "A waypoint has no plain system name.");
+            String address = string(row, "address");
+            Long parsedAddress = null;
+            if (address != null && ADDRESS.matcher(address).matches()) {
+                try {
+                    parsedAddress = Long.parseLong(address);
+                } catch (NumberFormatException e) {
+                    // Above a long: no system address is, so it is no address.
+                }
+            }
+            JsonArray coords = array(row, "coords");
+            Double x = null, y = null, z = null;
+            if (coords.size() == 3 && coords.asList().stream().allMatch(FrameShiftLink::isFiniteNumber)) {
+                x = coords.get(0).getAsDouble();
+                y = coords.get(1).getAsDouble();
+                z = coords.get(2).getAsDouble();
+            }
+            double jumps = number(row, "jumps");
+            waypoints.add(new RouteWaypoint(system, parsedAddress, x, y, z, nonNegative(number(row, "distance")),
+                    nonNegative(number(row, "fuel")), bool(row, "neutron") == Boolean.TRUE,
+                    bool(row, "refuel") == Boolean.TRUE,
+                    jumps >= 1 && jumps == Math.rint(jumps) && jumps <= 100_000 ? (int) jumps : null,
+                    bool(row, "icy_ring"), bool(row, "pristine")));
+        }
+        return new WaypointsResult.Found(fid, kind, waypoints);
+    }
+
+    private static RouteKind routeKind(String kind) {
+        return switch (kind == null ? "" : kind) {
+            case "carrier" -> RouteKind.CARRIER;
+            case "neutron" -> RouteKind.NEUTRON;
+            default -> null;
+        };
+    }
+
+    private static String systemName(String name) {
+        if (name == null) return null;
+        String stripped = name.strip();
+        return SYSTEM_NAME.matcher(stripped).matches() ? stripped : null;
+    }
+
+    private static Double nonNegative(double value) {
+        return value >= 0 ? value : null;
+    }
+
+    private static boolean isFiniteNumber(JsonElement value) {
+        return value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber() && Double.isFinite(value.getAsDouble());
+    }
+
+    /** A JSON boolean, or null when the field is missing, null or anything else. */
+    private static Boolean bool(JsonObject object, String field) {
+        JsonElement value = object.get(field);
+        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isBoolean() ? value.getAsBoolean() : null;
+    }
+
+    /** Another program's sentence, fit to be spoken: control characters gone, spaces collapsed, length capped. */
+    static String plainSentence(String text) {
+        if (text == null) return "";
+        String clean = SPACES.matcher(CONTROL.matcher(text).replaceAll(" ")).replaceAll(" ").strip();
+        return clean.length() > MAX_REFUSAL_LENGTH ? clean.substring(0, MAX_REFUSAL_LENGTH).strip() : clean;
     }
 
     /** The builds that pass the id and hull rules, with plain-label names, at most {@link #MAX_BUILDS}. */
@@ -663,9 +923,11 @@ public final class FrameShiftLink {
         boolean wasConnected = registration != null;
         List<String> hgeMaterials = hgeMaterialsOf(message);
         boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
-        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds);
-        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}",
-                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds);
+        boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
+                && declares(message, TRACK_ROUTE_TOOL);
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds, routes);
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, routes {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, routes);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

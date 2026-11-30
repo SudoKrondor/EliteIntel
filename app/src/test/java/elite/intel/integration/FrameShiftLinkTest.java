@@ -704,4 +704,108 @@ class FrameShiftLinkTest {
         assertInstanceOf(FrameShiftLink.PartsResult.Refused.class, link.buildParts("not an id", 1));
         assertEquals(before, peer.sent.size());
     }
+
+    // --- Saved routes ---
+
+    private static final String REGISTER_ROUTES = """
+            {"version":1,"type":"integration.register","client":"frameshift-command",
+             "pages":[{"id":"navigation","label":"Route Planner"}],
+             "tools":[{"name":"frameshift_list_routes"},{"name":"frameshift_route_waypoints"},
+                      {"name":"frameshift_track_route"}]}""";
+
+    @Test
+    void routesAreOfferedOnlyWhenAllThreeToolsAreDeclared() {
+        link.onMessage(new FakePeer(), REGISTER);
+        assertFalse(link.offersRoutes());
+        assertInstanceOf(FrameShiftLink.RoutesResult.Offline.class, link.listRoutes());
+
+        link.onMessage(new FakePeer(), REGISTER_ROUTES.replace("frameshift_track_route", "frameshift_something_else"));
+        assertFalse(link.offersRoutes());
+
+        link.onMessage(new FakePeer(), REGISTER_ROUTES);
+        assertTrue(link.offersRoutes());
+    }
+
+    @Test
+    void theRouteListKeepsCarrierAndNeutronRoutesWithPlainNames() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ROUTES);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, link::listRoutes, """
+                {"fid":"F1234","routes":[
+                 {"id":"r-1","name":"Bubble <to> Colonia","kind":"carrier","origin":"Sol","destination":"Colonia","waypoints":46},
+                 {"id":"r-2","name":"Galaxy","kind":"galaxy","origin":"Sol","destination":"Lave","waypoints":3},
+                 {"id":"r-3","kind":"neutron","origin":"Sol","destination":"Sagittarius A*","waypoints":12},
+                 {"id":"r-4","name":"Bad","kind":"neutron","origin":"<script>","destination":"Lave","waypoints":3},
+                 {"id":"r-1","name":"duplicate","kind":"carrier","origin":"Sol","destination":"Colonia","waypoints":46}]}""", sent);
+
+        assertEquals("frameshift_list_routes", sent.get().get("tool").getAsString());
+        assertEquals(0, sent.get().getAsJsonObject("arguments").size());
+        var listed = assertInstanceOf(FrameShiftLink.RoutesResult.Listed.class, result);
+        assertEquals("F1234", listed.fid());
+        assertEquals(List.of(
+                new FrameShiftLink.SavedRoute("r-1", "Bubble to Colonia", FrameShiftLink.RouteKind.CARRIER, "Sol", "Colonia", 46),
+                new FrameShiftLink.SavedRoute("r-3", "Sagittarius A*",
+                        FrameShiftLink.RouteKind.NEUTRON, "Sol", "Sagittarius A*", 12)), listed.routes());
+    }
+
+    @Test
+    void waypointsKeepEveryDigitOfTheAddressAndUnknownFieldsAsNull() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ROUTES);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, () -> link.routeWaypoints("r-1"), """
+                {"fid":"F1","id":"r-1","kind":"carrier","waypoints":[
+                 {"system":"Sol","address":"10477373803","coords":[0,0,0],"distance":null,"fuel":null,
+                  "neutron":false,"refuel":false,"jumps":null,"icy_ring":false,"pristine":false},
+                 {"system":"Eol Prou RS-T d3-94","address":"72057594037927935","coords":[-9530.5,-910.28125,19808.125],
+                  "distance":498.2,"fuel":102,"neutron":false,"refuel":true,"jumps":null,"icy_ring":true,"pristine":null},
+                 {"system":"Colonia","address":null,"coords":null,"distance":474,"fuel":97,"refuel":false}]}""", sent);
+
+        assertEquals("r-1", sent.get().getAsJsonObject("arguments").get("id").getAsString());
+        var found = assertInstanceOf(FrameShiftLink.WaypointsResult.Found.class, result);
+        assertEquals(FrameShiftLink.RouteKind.CARRIER, found.kind());
+        var mid = found.waypoints().get(1);
+        assertEquals(72057594037927935L, mid.address());
+        assertEquals(-910.28125, mid.y());
+        assertEquals(102.0, mid.fuel());
+        assertTrue(mid.refuel());
+        assertEquals(Boolean.TRUE, mid.icyRing());
+        assertNull(mid.pristine(), "unknown is not no");
+        assertTrue(found.waypoints().getFirst().isComplete());
+        assertFalse(found.waypoints().getLast().isComplete(), "a CSV row has no address or coordinates");
+    }
+
+    @Test
+    void aRouteWithAnyWaypointThatIsNotASystemNameIsRefusedWhole() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ROUTES);
+
+        var result = answer(peer, () -> link.routeWaypoints("r-1"), """
+                {"fid":"F1","kind":"neutron","waypoints":[{"system":"Sol"},{"system":"<b>Lave</b>"},{"system":"Diso"}]}""",
+                new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.WaypointsResult.Refused.class, result).code());
+    }
+
+    @Test
+    void aTrackingRefusalCarriesFrameShiftsOwnWordsCleaned() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ROUTES);
+
+        CompletableFuture<FrameShiftLink.TrackResult> pending = CompletableFuture.supplyAsync(() -> link.trackRoute("r-1"));
+        JsonObject toolCall = peer.awaitToolCall();
+        assertEquals("frameshift_track_route", toolCall.get("tool").getAsString());
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":false,
+                 "error":{"code":"track_refused","message":"Switch to the plan's ship\nor duplicate it"}}"""
+                .formatted(toolCall.get("id").getAsString()));
+        var refused = assertInstanceOf(FrameShiftLink.TrackResult.Refused.class, pending.get(2, TimeUnit.SECONDS));
+        assertEquals("Switch to the plan's ship or duplicate it", refused.message());
+
+        int before = peer.sent.size();
+        assertInstanceOf(FrameShiftLink.TrackResult.Refused.class, link.trackRoute("not an id"));
+        assertEquals(before, peer.sent.size());
+    }
 }

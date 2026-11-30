@@ -152,6 +152,12 @@ class AiActionMapGeneratorTest {
             "previous_ship_builds_page",
             "close_ship_builds",
             "close_build_parts_list",
+            // FrameShift saved routes: the numbered list, flying one, and its pages.
+            "show_frameshift_routes",
+            "use_frameshift_route",
+            "next_frameshift_routes_page",
+            "previous_frameshift_routes_page",
+            "close_frameshift_routes",
             "find_powerplay_conflict_zone_for_merits",
             "find_pirate_massacre_missions",
             "find_human_technology_broker",

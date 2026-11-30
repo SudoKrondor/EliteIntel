@@ -52,6 +52,23 @@ public class NeutronStarRouteManager {
         });
     }
 
+    /**
+     * Replaces the route with legs already worked out elsewhere (a FrameShift route), renumbered from 1 in the order
+     * given. An empty list leaves the route as it is.
+     */
+    public void saveLegs(List<NeutronStarRouteDao.Route.Leg> legs) {
+        if (legs == null || legs.isEmpty()) return;
+        clear();
+        Database.withDao(NeutronStarRouteDao.class, dao -> {
+            int legIndex = 1;
+            for (NeutronStarRouteDao.Route.Leg leg : legs) {
+                leg.setLeg(legIndex++);
+                dao.save(leg);
+            }
+            return null;
+        });
+    }
+
     public NeutronStarRouteDao.Route getNeutronStarRoute() {
         return Database.withDao(NeutronStarRouteDao.class, dao -> {
             List<NeutronStarRouteDao.Route.Leg> legs = dao.getAll();
