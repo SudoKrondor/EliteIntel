@@ -82,7 +82,7 @@ class RedeemVoucherSubscriberTest {
         earnTwoBonds();
         subscriber.onRedeemVoucherEvent(voucher("CombatBond"));
 
-        bonds.record(1L, "Gallant Investment Brokers", "Fire Lotus Coalition", 47_238, "2026-11-13T19:54:40Z");
+        bonds.record(1L, null, "Gallant Investment Brokers", "Fire Lotus Coalition", 47_238, "2026-11-13T19:54:40Z");
 
         assertEquals(1, bonds.pending().kills());
         assertEquals(47_238, bonds.pending().credits());
@@ -90,8 +90,8 @@ class RedeemVoucherSubscriberTest {
     }
 
     private void earnTwoBonds() {
-        bonds.record(1L, "Gallant Investment Brokers", "Fire Lotus Coalition", 26_007, "2026-11-13T19:50:27Z");
-        bonds.record(1L, "Gallant Investment Brokers", "Fire Lotus Coalition", 23_018, "2026-11-13T19:52:10Z");
+        bonds.record(1L, null, "Gallant Investment Brokers", "Fire Lotus Coalition", 26_007, "2026-11-13T19:50:27Z");
+        bonds.record(1L, null, "Gallant Investment Brokers", "Fire Lotus Coalition", 23_018, "2026-11-13T19:52:10Z");
         assertEquals(2, bonds.pending().kills());
     }
 

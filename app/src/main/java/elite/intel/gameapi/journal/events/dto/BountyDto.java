@@ -15,6 +15,7 @@ public class BountyDto extends BaseJsonDto implements ToJsonConvertible {
     private long totalReward;
     private String victimFaction;
     private String earnedAt;
+    private String starSystem;
     private boolean cashedIn = false;
 
     public List<Reward> getRewards() {
@@ -63,6 +64,19 @@ public class BountyDto extends BaseJsonDto implements ToJsonConvertible {
 
     public void setVictimFaction(String victimFaction) {
         this.victimFaction = victimFaction;
+    }
+
+    /**
+     * The system the commander was in when the bounty was paid - the journal's {@code Bounty} does not say, so it
+     * is the commander's position at that moment. A massacre contract only counts kills made in its own system.
+     * Null on a bounty recorded before this was.
+     */
+    public String getStarSystem() {
+        return starSystem;
+    }
+
+    public void setStarSystem(String starSystem) {
+        this.starSystem = starSystem;
     }
 
     public String getEarnedAt() {

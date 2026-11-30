@@ -28,10 +28,11 @@ public interface CombatBondDao {
      * replay, a re-read - lands on the row it already has.
      */
     @SqlUpdate("""
-            INSERT OR IGNORE INTO combat_bond (systemAddress, awardingFaction, victimFaction, reward, earnedAt)
-                 VALUES (:systemAddress, :awardingFaction, :victimFaction, :reward, :earnedAt)
+            INSERT OR IGNORE INTO combat_bond (systemAddress, starSystem, awardingFaction, victimFaction, reward, earnedAt)
+                 VALUES (:systemAddress, :starSystem, :awardingFaction, :victimFaction, :reward, :earnedAt)
             """)
     void record(@Bind("systemAddress") Long systemAddress,
+                @Bind("starSystem") String starSystem,
                 @Bind("awardingFaction") String awardingFaction,
                 @Bind("victimFaction") String victimFaction,
                 @Bind("reward") long reward,
@@ -55,7 +56,7 @@ public interface CombatBondDao {
     /**
      * Every bond on record, cashed in or not, as the kill it paid for.
      */
-    @SqlQuery("SELECT victimFaction, earnedAt FROM combat_bond ORDER BY earnedAt, id")
+    @SqlQuery("SELECT victimFaction, earnedAt, starSystem FROM combat_bond ORDER BY earnedAt, id")
     @RegisterRowMapper(KillMapper.class)
     List<MassacreKill> kills();
 
@@ -68,7 +69,7 @@ public interface CombatBondDao {
     class KillMapper implements RowMapper<MassacreKill> {
         @Override
         public MassacreKill map(ResultSet rs, StatementContext ctx) throws SQLException {
-            return new MassacreKill(rs.getString("victimFaction"), rs.getString("earnedAt"));
+            return new MassacreKill(rs.getString("victimFaction"), rs.getString("earnedAt"), rs.getString("starSystem"));
         }
     }
 

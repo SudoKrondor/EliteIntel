@@ -22,6 +22,7 @@ public class FactionKillBondSubscriber {
         if (event == null) return;
         Thread.ofVirtual().start(() -> combatBonds.record(
                 playerSession.currentSystemAddress(),
+                playerSession.currentStarSystem(),
                 preferPlain(event.getAwardingFaction(), event.getAwardingFactionLocalised()),
                 preferPlain(event.getVictimFaction(), event.getVictimFactionLocalised()),
                 event.getReward(),

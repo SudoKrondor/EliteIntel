@@ -14,6 +14,11 @@ import java.util.*;
  * voice query share one implementation. The query formats prose from this; the
  * overlay draws a progress bar from it.
  * <p>
+ * This counts ONE stack: contracts that all name the same target faction. A commander holding
+ * contracts against two targets is flying two stacks whose kills never overlap, so callers split them
+ * with {@link MassacreStacks} first and this refuses a mixed set rather than charging one target's
+ * kills to the other's contracts.
+ * <p>
  * Two rules make this more than a subtraction, and both are load-bearing:
  * <ul>
  *   <li><b>Stacked missions share kills.</b> Every mission in a stack targets
@@ -21,18 +26,21 @@ import java.util.*;
  *       needed for a stack is therefore NOT the sum of the individual counts -
  *       it is driven by the longest chain.</li>
  *   <li><b>Missions from the same provider queue.</b> A faction's second
- *       mission only starts once its first is done, so those DO add up.</li>
+ *       mission against the same target only starts once its first is done, so
+ *       those DO add up.</li>
  * </ul>
  * A kill only counts toward missions accepted before it was earned, which is
  * what stops kills made earlier from completing a freshly taken mission.
  * <p>
- * <b>Payments over-count, so they can never finish a mission.</b> The journal has
+ * <b>Payments are an estimate, so they can never finish a mission.</b> The journal has
  * no per-kill mission counter: progress here is inferred from what each kill
  * paid ({@link MassacreKill} - a {@code Bounty} for a pirate contract, a
  * {@code FactionKillBond} for a war one), and a payment is not proof of mission
- * credit - a kill someone else landed the final blow on still pays a voucher,
- * and not every ship flying a faction's flag is one the contract counts. Inferred
- * progress is therefore an upper bound and is held one kill short of done. The one authoritative signal
+ * credit. It can run high - a kill someone else landed the final blow on still pays
+ * a voucher, and not every ship flying a faction's flag is one the contract counts -
+ * and it can run low, because a wingmate's kill in another instance advances a shared
+ * contract without paying us anything the journal records. Inferred progress is
+ * therefore held one kill short of done. The one authoritative signal
  * the game gives is {@code MissionRedirected}, which fires when the objectives
  * are met and the mission is sent to its turn-in point; only that completes a
  * mission here, rolls its provider onto the next one, and lets the whole stack
@@ -59,6 +67,12 @@ public record MassacreProgress(
         long killsRemaining,
         long killsRequired,
         String targetFaction) {
+
+    /**
+     * The order contracts were taken in: accept time, then mission ID, which rises over time and breaks ties.
+     */
+    static final Comparator<MissionDto> ACCEPTANCE_ORDER =
+            Comparator.comparing(MassacreProgress::acceptedAt).thenComparingLong(MissionDto::getMissionId);
 
     /**
      * No active massacre missions.
@@ -94,12 +108,15 @@ public record MassacreProgress(
         List<MissionDto> sorted = missions.stream()
                 .filter(Objects::nonNull)
                 .filter(m -> m.getMissionTargetFaction() != null)
-                .sorted(Comparator.comparing(MassacreProgress::acceptedAt)
-                        .thenComparingLong(MissionDto::getMissionId))
+                .sorted(ACCEPTANCE_ORDER)
                 .toList();
         if (sorted.isEmpty()) return NONE;
 
         String targetFaction = sorted.getFirst().getMissionTargetFaction();
+        if (sorted.stream().anyMatch(m -> !targetFaction.equals(m.getMissionTargetFaction()))) {
+            throw new IllegalArgumentException(
+                    "A massacre stack has one target faction - split the contracts with MassacreStacks first");
+        }
 
         Map<String, List<MissionDto>> byProvider = new LinkedHashMap<>();
         for (MissionDto m : sorted) {
@@ -249,7 +266,7 @@ public record MassacreProgress(
     /**
      * Missing or unreadable accept time = pre-timestamp record; treated as epoch so all kills count.
      */
-    private static Instant acceptedAt(MissionDto m) {
+    static Instant acceptedAt(MissionDto m) {
         return parseOr(m.getAcceptedAt(), Instant.EPOCH);
     }
 
@@ -276,7 +293,7 @@ public record MassacreProgress(
      * row would otherwise blank the card and raise the same exception once a second for as long as
      * the row exists. {@code MissionObjectiveSource} treats its expiry field the same way.
      */
-    private static Instant parseOr(String timestamp, Instant fallback) {
+    static Instant parseOr(String timestamp, Instant fallback) {
         if (timestamp == null) return fallback;
         try {
             return Instant.parse(timestamp);

@@ -17,8 +17,17 @@ import java.util.Objects;
  *
  * @param victimFaction the faction the destroyed ship flew for
  * @param earnedAt      the journal timestamp of the payment, ISO-8601, or null on a record older than timestamps
+ * @param starSystem    the system the kill was made in, or null on a record older than that - a massacre contract
+ *                      counts only kills in its own system, and one with no system recorded is not ruled out
  */
-public record MassacreKill(String victimFaction, String earnedAt) {
+public record MassacreKill(String victimFaction, String earnedAt, String starSystem) {
+
+    /**
+     * A kill whose system was not recorded.
+     */
+    public MassacreKill(String victimFaction, String earnedAt) {
+        this(victimFaction, earnedAt, null);
+    }
 
     /**
      * The bounties that are kills. A voucher with no pilot is not a ship destroyed - the game pays bounties for
@@ -28,7 +37,7 @@ public record MassacreKill(String victimFaction, String earnedAt) {
         return bounties.stream()
                 .filter(Objects::nonNull)
                 .filter(bounty -> bounty.getPilotName() != null)
-                .map(bounty -> new MassacreKill(bounty.getVictimFaction(), bounty.getEarnedAt()))
+                .map(bounty -> new MassacreKill(bounty.getVictimFaction(), bounty.getEarnedAt(), bounty.getStarSystem()))
                 .toList();
     }
 

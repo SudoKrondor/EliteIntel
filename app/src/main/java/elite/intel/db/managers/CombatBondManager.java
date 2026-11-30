@@ -20,10 +20,14 @@ public class CombatBondManager {
         return INSTANCE;
     }
 
-    public void record(Long systemAddress, String awardingFaction, String victimFaction, long reward, String earnedAt) {
+    /**
+     * @param starSystem the system the bond was earned in, by name - what a war massacre contract names as its target
+     */
+    public void record(Long systemAddress, String starSystem, String awardingFaction, String victimFaction, long reward,
+                       String earnedAt) {
         if (earnedAt == null) return;
         Database.withDao(CombatBondDao.class, dao -> {
-            dao.record(systemAddress, awardingFaction, victimFaction, reward, earnedAt);
+            dao.record(systemAddress, starSystem, awardingFaction, victimFaction, reward, earnedAt);
             return Void.TYPE;
         });
     }

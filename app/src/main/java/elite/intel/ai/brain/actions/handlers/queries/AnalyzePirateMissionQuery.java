@@ -9,6 +9,7 @@ import elite.intel.gameapi.journal.events.dto.BountyDto;
 import elite.intel.gameapi.journal.events.dto.MissionDto;
 import elite.intel.gameapi.missions.MassacreKill;
 import elite.intel.gameapi.missions.MassacreProgress;
+import elite.intel.gameapi.missions.MassacreStacks;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
@@ -60,14 +61,38 @@ public class AnalyzePirateMissionQuery extends BaseQueryAnalyzer implements Inte
      * Formats the shared {@link MassacreProgress} computation as prose for the
      * LLM. The simulation itself lives in MassacreProgress so the HUD overlay
      * reports the same numbers; only the wording belongs here.
+     * <p>
+     * Contracts against different targets - another faction, or the same one in another system - are separate
+     * stacks ({@link MassacreStacks}) whose kills never overlap, so each is described under its own target and the total is their sum. A single stack keeps
+     * the wording it always had.
      */
     // Package-private for the characterization tests that pin this wording.
     String computeKillsRemaining(Map<Long, MissionDto> missions, Collection<MassacreKill> kills) {
-        MassacreProgress progress = MassacreProgress.fromKills(missions.values(), kills);
-        if (!progress.hasMissions()) {
+        List<MassacreStacks.Stack> stacks = MassacreStacks.of(missions.values(), kills);
+        if (stacks.isEmpty()) {
             return "no missions available";
         }
+        if (stacks.size() == 1) {
+            return describe(stacks.getFirst().progress());
+        }
 
+        long total = stacks.stream().mapToLong(stack -> stack.progress().killsRemaining()).sum();
+        StringBuilder sb = new StringBuilder()
+                .append(total).append(" kills remain to complete the assignment, across ")
+                .append(stacks.size()).append(" separate targets whose kills do not count for each other.");
+        for (MassacreStacks.Stack stack : stacks) {
+            sb.append(" Target ").append(stack.targetFaction());
+            if (stack.targetSystem() != null) sb.append(" in ").append(stack.targetSystem());
+            sb.append(": ").append(describe(stack.progress()));
+            if (sb.charAt(sb.length() - 1) != '.') sb.append('.');
+        }
+        return sb.toString();
+    }
+
+    /**
+     * One stack as prose: what it still needs, then each provider's active mission.
+     */
+    private static String describe(MassacreProgress progress) {
         List<String> factionSummaries = new ArrayList<>();
         List<String> sortedFactions = new ArrayList<>(progress.killsRemainingByFaction().keySet());
         sortedFactions.sort(String::compareTo);
