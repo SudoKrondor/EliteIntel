@@ -4,6 +4,7 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.ShipTargetedEvent;
+import elite.intel.gameapi.missions.MassacreStacks;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.Ranks;
 import elite.intel.util.TTSFriendlyNumberConverter;
@@ -12,7 +13,6 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import static elite.intel.util.StringUtls.localizedEvent;
 
@@ -110,10 +110,11 @@ public class ShipTargetedEventSubscriber {
         if (faction == null || faction.isBlank()) return null;
         if (legalStatus == null || legalStatus.isBlank()) return null;
 
-        Set<String> targetFactions = missionManager.getTargetFactions(
-                missionManager.getPirateMissionTypes()
-        );
-        if (!targetFactions.isEmpty() && targetFactions.contains(faction)) {
+        // A ship is a mission target only where a contract would count its kill: its faction, in its system.
+        String here = PlayerSession.getInstance().currentStarSystem();
+        boolean missionTarget = missionManager.getMissions(missionManager.getPirateMissionTypes()).values().stream()
+                .anyMatch(contract -> MassacreStacks.countsToward(contract, faction, here));
+        if (missionTarget) {
             return " Mission Target ";
         }
 

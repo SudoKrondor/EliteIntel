@@ -264,6 +264,25 @@ class ObjectiveSourceCardTest {
         assertEquals(0, rowOf(card, "KILLS (EST)").current(), "a pirate's bounty is no kill in the war");
     }
 
+    /**
+     * Contracts against two targets share no kills, so the card shows one stack - the one whose target was
+     * just killed - and counts the other on its own row rather than charging its kills to this one.
+     */
+    @Test
+    void aSecondTargetIsAnotherStackNotPartOfThisOne() {
+        saveMission(massacreJson(34, 12));
+        saveMission(massacreJson(35, 8, "Other " + PROVIDER).replace(TARGET, "Other Pirates"));
+        saveBounties(4);
+
+        HudObjective card = new MassacreObjectiveSource().currentObjective().orElseThrow();
+
+        assertEquals(TARGET.toUpperCase(), card.subtitle());
+        assertEquals(12, rowOf(card, "PIRATES (EST)").max(), "only this target's contract is costed");
+        assertEquals(4, rowOf(card, "PIRATES (EST)").current());
+        assertEquals("+1", valueOf(card, "OTHER TARGETS"));
+        assertFalse(labels(card).contains("MISSIONS"), "one contract in this stack");
+    }
+
     @Test
     void noPirateMissionsMeansNoMassacreCard() {
         saveMission(missionJson(14, "MISSION_DELIVERY", "\"commodityName\":\"Gold\",\"count\":1,\"reward\":10"));
@@ -560,7 +579,7 @@ class ObjectiveSourceCardTest {
     private void saveBonds(String victimFaction, int count) {
         Instant base = Instant.now().minusSeconds(600);
         for (int i = 0; i < count; i++) {
-            bonds.record(1L, PROVIDER, victimFaction, 25_000 + i, base.plusSeconds(i).toString());
+            bonds.record(1L, null, PROVIDER, victimFaction, 25_000 + i, base.plusSeconds(i).toString());
         }
     }
 
