@@ -12,6 +12,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +47,11 @@ class MiningMissionCardTest {
         return new MissionObjectiveSource(missions, () -> null, () -> hold);
     }
 
+    /** An expiry {@code days} from now, {@code seconds} apart for ordering; fixed dates go stale and read EXPIRED. */
+    private static String expiresIn(int days, int seconds) {
+        return Instant.now().truncatedTo(ChronoUnit.SECONDS).plus(days, ChronoUnit.DAYS).plusSeconds(seconds).toString();
+    }
+
     private void acceptMining(long id, String symbol, int count, String expiry) {
         String json = String.format("""
                 { "timestamp":"2026-11-23T01:10:00Z", "event":"MissionAccepted", "Faction":"Carbon Miners Guild",
@@ -76,7 +83,7 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("five missions for one mineral total that mineral, not one mission's share")
     void totalsTheMineralAcrossTheStack() {
-        for (int i = 1; i <= 5; i++) acceptMining(i, "Bertrandite", 200, "2026-12-01T00:00:0" + i + "Z");
+        for (int i = 1; i <= 5; i++) acceptMining(i, "Bertrandite", 200, expiresIn(1, i));
 
         HudObjective card = source().currentObjective().orElseThrow();
 
@@ -89,9 +96,9 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("each mineral gets its own total, the featured one first")
     void splitsByMineral() {
-        acceptMining(1, "Gold", 100, "2026-12-01T00:00:00Z");
-        acceptMining(2, "Bertrandite", 200, "2026-12-02T00:00:00Z");
-        acceptMining(3, "Gold", 50, "2026-12-03T00:00:00Z");
+        acceptMining(1, "Gold", 100, expiresIn(1, 0));
+        acceptMining(2, "Bertrandite", 200, expiresIn(2, 0));
+        acceptMining(3, "Gold", 50, expiresIn(3, 0));
 
         HudObjective card = source().currentObjective().orElseThrow();
 
@@ -103,8 +110,8 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("tonnes already handed in at the depot are no longer owed")
     void deliveriesComeOffTheTotal() {
-        acceptMining(1, "Bertrandite", 200, "2026-12-01T00:00:00Z");
-        acceptMining(2, "Bertrandite", 200, "2026-12-02T00:00:00Z");
+        acceptMining(1, "Bertrandite", 200, expiresIn(1, 0));
+        acceptMining(2, "Bertrandite", 200, expiresIn(2, 0));
 
         delivered(1, "Bertrandite", 40, 200);
         delivered(1, "Bertrandite", 120, 200);
@@ -116,7 +123,7 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("an older depot update never winds the delivered count back")
     void deliveriesOnlyRise() {
-        acceptMining(1, "Bertrandite", 200, "2026-12-01T00:00:00Z");
+        acceptMining(1, "Bertrandite", 200, expiresIn(1, 0));
 
         delivered(1, "Bertrandite", 120, 200);
         delivered(1, "Bertrandite", 40, 200);
@@ -127,8 +134,8 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("enough aboard for the whole mineral turns its row green")
     void heldCoversTheMineral() {
-        acceptMining(1, "Bertrandite", 200, "2026-12-01T00:00:00Z");
-        acceptMining(2, "Bertrandite", 200, "2026-12-02T00:00:00Z");
+        acceptMining(1, "Bertrandite", 200, expiresIn(1, 0));
+        acceptMining(2, "Bertrandite", 200, expiresIn(2, 0));
         hold.put("bertrandite", 250);
 
         HudRow partial = rowOf(source().currentObjective().orElseThrow(), "BERTRANDITE");
@@ -144,9 +151,9 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("a courier sitting alongside is neither counted nor given a row")
     void otherFamiliesStayOut() {
-        acceptMining(1, "Bertrandite", 200, "2026-12-01T00:00:00Z");
-        acceptMining(2, "Bertrandite", 200, "2026-12-02T00:00:00Z");
-        acceptCourier(3, "2026-12-05T00:00:00Z");
+        acceptMining(1, "Bertrandite", 200, expiresIn(1, 0));
+        acceptMining(2, "Bertrandite", 200, expiresIn(2, 0));
+        acceptCourier(3, expiresIn(5, 0));
 
         HudObjective card = source().currentObjective().orElseThrow();
 
@@ -159,7 +166,7 @@ class MiningMissionCardTest {
     void tooManyMineralsOverflow() {
         String[] minerals = {"Gold", "Silver", "Bertrandite", "Indite", "Gallite", "Coltan", "Uraninite"};
         for (int i = 0; i < minerals.length; i++) {
-            acceptMining(i + 1, minerals[i], 100, "2026-12-01T00:00:0" + i + "Z");
+            acceptMining(i + 1, minerals[i], 100, expiresIn(1, i));
         }
 
         List<String> labels = labels(source().currentObjective().orElseThrow());
@@ -172,7 +179,7 @@ class MiningMissionCardTest {
     @Test
     @DisplayName("a lone mining mission keeps its own reward label and no mission count")
     void singleMission() {
-        acceptMining(1, "Bertrandite", 200, "2026-12-01T00:00:00Z");
+        acceptMining(1, "Bertrandite", 200, expiresIn(1, 0));
 
         HudObjective card = source().currentObjective().orElseThrow();
 
