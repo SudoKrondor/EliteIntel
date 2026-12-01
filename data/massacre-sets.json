@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 7,
+  "contributors": 8,
   "sets": [
     {
       "provider": {
@@ -1218,7 +1218,8 @@
           -31.844
         ],
         "factions": [
-          "LHS 20 Company"
+          "LHS 20 Company",
+          "Nationalists of LHS 20"
         ],
         "stations": [
           "Ohm City"
@@ -1237,12 +1238,12 @@
         ]
       },
       "distanceLy": 9.78,
-      "stackDepth": 1,
-      "reporters": 1,
-      "lastSeen": "2025-07-12",
+      "stackDepth": 2,
+      "reporters": 2,
+      "lastSeen": "2026-02-12",
       "resourceSites": {
         "standard": 1,
-        "low": 0,
+        "low": 1,
         "high": 0,
         "hazardous": 2
       },
@@ -1259,9 +1260,11 @@
         ],
         "factions": [
           "LHS 20 Engineers",
+          "Movement for LHS 20 Liberals",
           "Nationalists of LHS 20"
         ],
         "stations": [
+          "Jacobi Silo",
           "Ohm City"
         ]
       },
@@ -1278,8 +1281,8 @@
         ]
       },
       "distanceLy": 5.92,
-      "stackDepth": 2,
-      "reporters": 1,
+      "stackDepth": 3,
+      "reporters": 2,
       "lastSeen": "2026-03-28",
       "resourceSites": {
         "standard": 1,
@@ -1582,6 +1585,50 @@
         "low": 3,
         "high": 3,
         "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Shenetserii",
+        "systemAddress": 5369245748024,
+        "coords": [
+          15.219,
+          -44.312,
+          -33.437
+        ],
+        "factions": [
+          "East India Company",
+          "Independent Arinack Free",
+          "Noblemen of Shenetserii",
+          "Shenetserii Confederation",
+          "Shenetserii Silver United & Co"
+        ],
+        "stations": [
+          "Aristotle Hub"
+        ]
+      },
+      "target": {
+        "system": "LHS 20",
+        "systemAddress": 33656303199641,
+        "coords": [
+          11.188,
+          -37.375,
+          -31.844
+        ],
+        "factions": [
+          "LHS 20 Organisation"
+        ]
+      },
+      "distanceLy": 8.18,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2026-11-02",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 3,
+        "hazardous": 2
       },
       "indexed": true
     },
