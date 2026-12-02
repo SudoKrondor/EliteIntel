@@ -1,0 +1,48 @@
+name: Build and Test
+
+# Every branch push and pull request: compile both modules and run the default JUnit suite.
+# Nothing leaves the runner. No artifact is uploaded and no release is made, so the auto-updater,
+# which reads only GitHub's latest *release* (UpdaterApp.fetchLatestZipUrl), never sees these runs.
+# Releases stay with ci.yml, on a v* tag. A tag push does not start this workflow, because only
+# `branches` is filtered below.
+
+# Read-only token: this workflow cannot create a release or a tag even by mistake.
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+
+# A newer push to the same branch cancels the run still going for the older one.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only the LFS files the compiler needs. A full `git lfs pull` is about 1 GB (models, natives,
+      # overlay DLLs) and GitHub meters LFS bandwidth, so pulling it on every push would spend the quota
+      # the release builds need. Tests that want a model skip themselves when they find an LFS pointer.
+      - name: Pull LFS files needed to compile
+        run: git lfs pull --include="app/libs/*"
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # `build` compiles, packages and runs `test` (local-integration and embedding-manual tags excluded,
+      # in-memory SQLite, headless - see app/build.gradle). The jars it makes stay on the runner.
+      - name: Build and test
+        run: ./gradlew --no-daemon build
