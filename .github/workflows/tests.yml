@@ -1,6 +1,9 @@
 name: Build and Test
 
-# Every branch push and pull request: compile both modules and run the default JUnit suite.
+# A push to the release-train branches, and every pull request: compile both modules and run the
+# default JUnit suite. A feature branch is checked through its pull request, so it is not listed
+# under push (a push to a branch with an open pull request would otherwise run twice).
+# When the train rolls, update the branch list below along with CLAUDE.md.
 # Nothing leaves the runner. No artifact is uploaded and no release is made, so the auto-updater,
 # which reads only GitHub's latest *release* (UpdaterApp.fetchLatestZipUrl), never sees these runs.
 # Releases stay with ci.yml, on a v* tag. A tag push does not start this workflow, because only
@@ -12,7 +15,7 @@ permissions:
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'master', 'V1.2', 'V2.0' ]
   pull_request:
 
 # A newer push to the same branch cancels the run still going for the older one.
