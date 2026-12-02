@@ -189,6 +189,14 @@ public class Status extends StatusFlags {
         this.galaxyMapMusicPlaying = playing;
     }
 
+    /**
+     * The journal's half of {@link #isGalaxyMapOpen()}, read from memory, for a caller that already has the
+     * {@code GuiFocus} from the Status event in hand and polls too often to read the stored status each time.
+     */
+    public boolean isGalaxyMapMusicPlaying() {
+        return galaxyMapMusicPlaying;
+    }
+
     public boolean isSystemMapOpen() {
         return getGuiFocus() == GuiFocus.SYSTEM_MAP;
     }

@@ -283,6 +283,7 @@ int hud_run_desktop(int argc, char **argv) {
     SetTimer(g_win, TIMER_TICK, TYPEWRITER_MS, NULL);
 
     MSG msg;
+    int shown = 1;
     while (!g_quit) {
         while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
             if (msg.message == WM_QUIT) { g_quit = 1; break; }
@@ -293,6 +294,23 @@ int hud_run_desktop(int argc, char **argv) {
 
         int eof = 0;
         int dirty = pump_stdin(&eof);
+
+        // Off screen and back without closing: the card and the conversation keep
+        // updating while hidden, so the commander comes back to a current HUD.
+        // A drag cut short by the hide is settled where the hand left it, so the
+        // spot is still remembered. Shown without activating, like at startup.
+        int want_shown = model.capture || !model.hidden;
+        if (want_shown != shown) {
+            if (!want_shown && g_dragging) {
+                g_dragging = 0;
+                hud_place_settle(&g_pl, g_width, g_height, &g_mons);
+                hud_report_placement(&g_pl);
+                ReleaseCapture();
+            }
+            ShowWindow(g_win, want_shown ? SW_SHOWNOACTIVATE : SW_HIDE);
+            if (want_shown) dirty = 1;
+            shown = want_shown;
+        }
 
         // Resolved in present(), where the card's size is known. Not while
         // dragging: the hand wins, and the request waits for release.

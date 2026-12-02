@@ -61,6 +61,8 @@ public class NativeHudOverlay {
 
     private final List<Child> children = new ArrayList<>();
     private ScheduledExecutorService objectivePoll;
+    /** Takes the running overlay off screen and back by the commander's rules. One per start. */
+    private HudAutoHide autoHide;
     private volatile HudObjective lastObjective;
     private HudDisplayMode displayMode = HudDisplayMode.DESKTOP;
 
@@ -257,6 +259,8 @@ public class NativeHudOverlay {
         GameEventBus.register(this);
         UiBus.register(this);
         startObjectivePolling();
+        autoHide = new HudAutoHide(hidden -> send(OverlayProtocol.hidden(hidden)));
+        autoHide.start();
         live.set(this);
         log.info("HUD overlay started: {} ({})", binary, displayMode);
         return true;
@@ -322,6 +326,7 @@ public class NativeHudOverlay {
             objectivePoll.shutdownNow();
             objectivePoll = null;
         }
+        stopAutoHide();
         unregisterBuses();
         if (!children.isEmpty()) {
             send(OverlayProtocol.quit());
@@ -335,6 +340,27 @@ public class NativeHudOverlay {
         }
         lastObjective = null;
         live.compareAndSet(this, null);
+    }
+
+    private void stopAutoHide() {
+        if (autoHide == null) return;
+        autoHide.stop();
+        autoHide = null;
+    }
+
+    /**
+     * The commander changed when the overlay hides itself. Applied to the running overlay at once; a stopped one
+     * reads the settings when it next starts.
+     */
+    public static void autoHideSettingsChanged() {
+        NativeHudOverlay overlay = live.get();
+        if (overlay == null) return;
+        HudAutoHide current;
+        synchronized (overlay) {
+            current = overlay.autoHide;
+        }
+        // Outside the overlay's lock: reloading evaluates, and evaluating sends, which takes that lock again.
+        if (current != null) current.reloadRules();
     }
 
     /**
@@ -809,6 +835,7 @@ public class NativeHudOverlay {
         // thread itself, which must be allowed to finish rather than interrupt
         // itself mid-teardown.
         if (objectivePoll != null) objectivePoll.shutdown();
+        stopAutoHide();
         unregisterBuses();
         live.compareAndSet(this, null);
     }

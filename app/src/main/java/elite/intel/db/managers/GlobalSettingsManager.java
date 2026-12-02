@@ -278,4 +278,43 @@ public class GlobalSettingsManager {
     public boolean getUseFsdToggle() {
         return Database.withDao(GlobalSettingsDao.class, dao -> dao.get().isUseFsdToggle());
     }
+
+    public void setHudHideInMap(boolean hide) {
+        Database.withDao(GlobalSettingsDao.class, dao -> {
+            GlobalSettingsDao.GlobalSettings settings = dao.get();
+            settings.setHudHideInMap(hide);
+            dao.save(settings);
+            return Void.TYPE;
+        });
+    }
+
+    public boolean getHudHideInMap() {
+        return Database.withDao(GlobalSettingsDao.class, dao -> dao.get().isHudHideInMap());
+    }
+
+    public void setHudHideInStationServices(boolean hide) {
+        Database.withDao(GlobalSettingsDao.class, dao -> {
+            GlobalSettingsDao.GlobalSettings settings = dao.get();
+            settings.setHudHideInStationServices(hide);
+            dao.save(settings);
+            return Void.TYPE;
+        });
+    }
+
+    public boolean getHudHideInStationServices() {
+        return Database.withDao(GlobalSettingsDao.class, dao -> dao.get().isHudHideInStationServices());
+    }
+
+    public void setHudHideWhenGameUnfocused(boolean hide) {
+        Database.withDao(GlobalSettingsDao.class, dao -> {
+            GlobalSettingsDao.GlobalSettings settings = dao.get();
+            settings.setHudHideWhenGameUnfocused(hide);
+            dao.save(settings);
+            return Void.TYPE;
+        });
+    }
+
+    public boolean getHudHideWhenGameUnfocused() {
+        return Database.withDao(GlobalSettingsDao.class, dao -> dao.get().isHudHideWhenGameUnfocused());
+    }
 }

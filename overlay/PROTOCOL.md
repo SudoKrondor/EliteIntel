@@ -33,6 +33,7 @@ Configuration. Any subset, any order, at any time.
 | `x`,`y` | with `move` or `restore`, an anchor point in screen pixels. On their own, a window top-left corner stored before sections existed: placed as given, then classified and reported, which converts it |
 | `width` | window width in pixels; height follows content |
 | `vrpos` | where the card hangs in the headset: `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `top_left`. Ignored by the desktop shells; an unknown name leaves the card where it is |
+| `hidden` | `1` takes the overlay off screen, `0` puts it back. See [Hiding](#hiding) |
 | `col_<role>` | text colour for one role, as `RRGGBB` — no `#`, no alpha. Roles: `primary`, `success`, `warning`, `danger`, `disabled`, `user`, `ai`, `radio`. An unknown role, or a value that is not six hex digits, leaves that colour as it was |
 
 The colours are the commander's, set in the overlay settings dialog, and the app sends **all eight every time
@@ -42,6 +43,14 @@ The card's
 **background** is not in that list. Its colour is fixed in the binary and `alpha` is the control over it, so a card cannot be made opaque and bright enough to hide the cockpit behind it.
 
 An overlay built before colours existed ignores every `col_` key, exactly as it ignores any other key it does not know, and draws the palette it was compiled with. That is why adding them did not bump the protocol version.
+
+### Hiding
+
+`CFG hidden=1` is the app's auto-hide (Commander → Global Ship Settings): the galaxy or system map is open, station services are up, or another window than the game has the focus — each the commander's own setting, all off by default. The process keeps running and keeps applying every line, so the card and the conversation are current the moment `hidden=0` brings it back. The desktop shells unmap (X11) or hide (Win32) the window, and a drag the hide cuts short is settled and reported as if it had been let go. The VR shell hides its SteamVR overlay and submits no frames while hidden, so its stall recovery never mistakes our own hide for a dead overlay.
+
+**Capture mode ignores it**: that window is a texture another tool has pinned, and a window that vanishes from under the tool may not be found again when it returns.
+
+The app sends it only on a change, and a fresh process starts shown, so a restart while hidden is told again on the next check. An overlay built before it ignores the key and stays visible, which is why it did not bump the protocol version.
 
 ```
 OBJ <title> <subtitle>

@@ -23,6 +23,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class OverlayProtocolTest {
 
     @Test
+    void hidingIsAConfigKeySoAnOlderOverlayIgnoresIt() {
+        assertEquals("CFG\thidden=1", OverlayProtocol.hidden(true));
+        assertEquals("CFG\thidden=0", OverlayProtocol.hidden(false));
+    }
+
+    @Test
     void objectiveIsAnAtomicBlockEndingInEnd() {
         HudObjective objective = new HudObjective("m:1", "MASSACRE", "KREMAINN",
                 List.of(HudRow.progress("PIRATES", 12, 20),

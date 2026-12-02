@@ -186,6 +186,18 @@ typedef struct {
     /// against black or against whatever is behind the window. Both are wrong
     /// once the window is a texture in a headset.
     int capture;
+
+    /// Set by `CFG hidden=1|0`: the app has decided the commander should not see
+    /// the card right now (a map is open, station services are up, the game has
+    /// lost focus - each a setting of theirs). The shells take the window or the
+    /// SteamVR overlay off screen and keep everything else running, so the
+    /// conversation and the card are current the moment it comes back. Starts at
+    /// 0: an app that never sends it, or an older one, always gets a visible HUD.
+    ///
+    /// Capture mode ignores it. Its window is a texture some other tool has
+    /// pinned, and a window that vanishes from under that tool may not be found
+    /// again when it returns.
+    int hidden;
 } Model;
 
 extern Model model;

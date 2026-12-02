@@ -222,6 +222,7 @@ static void apply_cfg(char *fields[], int n) {
         else if (!strcmp(k, "tilt"))      model.tilt = atof(v);
         else if (!strcmp(k, "tiltwidth")) model.tilt_width = atoi(v);
         else if (!strncmp(k, "col_", 4))  apply_color(k + 4, v);
+        else if (!strcmp(k, "hidden"))    model.hidden = atoi(v) != 0;
     }
     apply_placement(place_kind, place_section, place_x, place_y);
 }

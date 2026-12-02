@@ -26,6 +26,7 @@ import elite.intel.ui.dialog.JournalImportDialog;
 import elite.intel.ui.event.AppLogEvent;
 import elite.intel.ui.event.CommanderChangedEvent;
 import elite.intel.ui.event.TTSProviderChangedEvent;
+import elite.intel.ui.overlay.NativeHudOverlay;
 import elite.intel.ui.screen.settings.SettingsPopup;
 import elite.intel.ui.screen.settings.ShipSettingsPopup;
 import elite.intel.ui.theme.AppTheme;
@@ -356,8 +357,23 @@ public class CommanderTabPanel extends JPanel {
                 SettingToggle.of("automation.autoGearUpOnTakeOff", mgr::getAutoGearUpOnTakeOff, mgr::setAutoGearUpOnTakeOff),
                 SettingToggle.of("automation.autoLightsOffForSrvDeployment", mgr::getAutoLightsOffForSrvDeployment, mgr::setAutoLightsOffForSrvDeployment),
                 SettingToggle.of("automation.autoPlotNextNeutronJump", mgr::getAutoPlotNextNeutronJump, mgr::setAutoPlotNextNeutronJump),
-                fsdToggle));
+                fsdToggle,
+                SettingToggle.of("automation.hudHideInMap", mgr::getHudHideInMap,
+                        on -> writeHudAutoHide(mgr::setHudHideInMap, on)),
+                SettingToggle.of("automation.hudHideInStationServices", mgr::getHudHideInStationServices,
+                        on -> writeHudAutoHide(mgr::setHudHideInStationServices, on)),
+                SettingToggle.of("automation.hudHideWhenGameUnfocused", mgr::getHudHideWhenGameUnfocused,
+                        on -> writeHudAutoHide(mgr::setHudHideWhenGameUnfocused, on))));
         return shipSettingsPanel;
+    }
+
+    /**
+     * Stores one of the HUD overlay's auto-hide settings and applies it to the overlay already on screen, so the
+     * commander sees the effect without restarting it.
+     */
+    private static void writeHudAutoHide(Consumer<Boolean> store, boolean on) {
+        store.accept(on);
+        NativeHudOverlay.autoHideSettingsChanged();
     }
 
     /**

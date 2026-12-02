@@ -176,9 +176,33 @@ int hud_run_desktop(int argc, char **argv) {
 
     int xfd = ConnectionNumber(dpy);
     int quit = 0, dirty = 1, dragging = 0, drag_x = 0, drag_y = 0;
+    int mapped = 1;
     long last_tick = now_ms();
 
     while (!quit) {
+        // Off screen and back without closing: the card and the conversation keep
+        // updating while unmapped, so the commander comes back to a current HUD.
+        // Raised on the way back because the game may have been stacked above it
+        // in the meantime. A drag cut short by the hide is settled where the hand
+        // left it, so the spot is still remembered.
+        int want_mapped = model.capture || !model.hidden;
+        if (want_mapped != mapped) {
+            if (want_mapped) {
+                XMapWindow(dpy, win);
+                XRaiseWindow(dpy, win);
+                dirty = 1;
+            } else {
+                if (dragging) {
+                    dragging = 0;
+                    hud_place_settle(&pl, width, height, &mons);
+                    hud_report_placement(&pl);
+                }
+                XUnmapWindow(dpy, win);
+            }
+            XFlush(dpy);
+            mapped = want_mapped;
+        }
+
         while (XPending(dpy)) {
             XEvent ev;
             XNextEvent(dpy, &ev);

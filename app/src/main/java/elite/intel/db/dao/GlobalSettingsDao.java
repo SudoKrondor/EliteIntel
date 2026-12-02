@@ -35,7 +35,10 @@ public interface GlobalSettingsDao {
                                                                 aiRespondsToPirateScan,
                                                                 aiBountyKillGloat,
                                                                 shareMassacreSets,
-                                                                useFsdToggle)
+                                                                useFsdToggle,
+                                                                hudHideInMap,
+                                                                hudHideInStationServices,
+                                                                hudHideWhenGameUnfocused)
                     VALUES (1, :autoSpeedUpForFtl,
                                 :autoLightsForFtl,
                                 :autoNightVisionOff,
@@ -54,7 +57,10 @@ public interface GlobalSettingsDao {
                                 :aiRespondsToPirateScan,
                                 :aiBountyKillGloat,
                                 :shareMassacreSets,
-                                :useFsdToggle)
+                                :useFsdToggle,
+                                :hudHideInMap,
+                                :hudHideInStationServices,
+                                :hudHideWhenGameUnfocused)
             """)
     void save(@BindBean GlobalSettings settings);
 
@@ -82,6 +88,9 @@ public interface GlobalSettingsDao {
             entity.setAiBountyKillGloat(rs.getBoolean("aiBountyKillGloat"));
             entity.setShareMassacreSets(rs.getBoolean("shareMassacreSets"));
             entity.setUseFsdToggle(rs.getBoolean("useFsdToggle"));
+            entity.setHudHideInMap(rs.getBoolean("hudHideInMap"));
+            entity.setHudHideInStationServices(rs.getBoolean("hudHideInStationServices"));
+            entity.setHudHideWhenGameUnfocused(rs.getBoolean("hudHideWhenGameUnfocused"));
             return entity;
         }
     }
@@ -107,6 +116,9 @@ public interface GlobalSettingsDao {
         boolean aiBountyKillGloat;
         boolean shareMassacreSets;
         boolean useFsdToggle;
+        boolean hudHideInMap;
+        boolean hudHideInStationServices;
+        boolean hudHideWhenGameUnfocused;
 
         public boolean isAutoSpeedUpForFtl() {
             return autoSpeedUpForFtl;
@@ -258,6 +270,30 @@ public interface GlobalSettingsDao {
 
         public void setUseFsdToggle(boolean useFsdToggle) {
             this.useFsdToggle = useFsdToggle;
+        }
+
+        public boolean isHudHideInMap() {
+            return hudHideInMap;
+        }
+
+        public void setHudHideInMap(boolean hudHideInMap) {
+            this.hudHideInMap = hudHideInMap;
+        }
+
+        public boolean isHudHideInStationServices() {
+            return hudHideInStationServices;
+        }
+
+        public void setHudHideInStationServices(boolean hudHideInStationServices) {
+            this.hudHideInStationServices = hudHideInStationServices;
+        }
+
+        public boolean isHudHideWhenGameUnfocused() {
+            return hudHideWhenGameUnfocused;
+        }
+
+        public void setHudHideWhenGameUnfocused(boolean hudHideWhenGameUnfocused) {
+            this.hudHideWhenGameUnfocused = hudHideWhenGameUnfocused;
         }
     }
 }

@@ -55,6 +55,15 @@ public final class OverlayProtocol {
     }
 
     /**
+     * Takes the overlay off screen or puts it back, e.g. {@code CFG hidden=1}. The process keeps running and
+     * keeps taking lines, so the card and the conversation are current when it returns. A key rather than a
+     * verb so an overlay built before it ignores it and simply stays visible.
+     */
+    public static String hidden(boolean hidden) {
+        return "CFG" + TAB + "hidden=" + (hidden ? 1 : 0);
+    }
+
+    /**
      * Background alpha in [0,1] and font scale, e.g. {@code CFG alpha=0.25 scale=1.0}.
      */
     public static String config(double alpha, double scale, int width) {

@@ -30,9 +30,9 @@ class MigrationLayoutTest {
     private static final int LAST_LEGACY_NUMBER = 1058;
 
     /**
-     * Releases whose band is open: V1.1 and V1.2. Add the next one when its integration branch opens.
+     * Releases whose band is open: V1.1, V1.2 and V2.0. Add the next one when its integration branch opens.
      */
-    private static final Set<Integer> OPEN_BANDS = Set.of(11, 12);
+    private static final Set<Integer> OPEN_BANDS = Set.of(11, 12, 20);
 
     private static final Pattern NUMBER = Pattern.compile("^(\\d{1,6})__");
 
@@ -54,7 +54,7 @@ class MigrationLayoutTest {
                 int number = numberOf(file);
                 if (number <= LAST_LEGACY_NUMBER && tree == DatabaseMigrator.Tree.SHARED) continue;
                 assertTrue(number >= 10_000 && OPEN_BANDS.contains(number / 1000),
-                        tree + " tree: " + file + " is outside the release bands (11XXX = V1.1, 12XXX = V1.2)");
+                        tree + " tree: " + file + " is outside the release bands (11XXX = V1.1, 12XXX = V1.2, 20XXX = V2.0)");
             }
         }
     }

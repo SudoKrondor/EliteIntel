@@ -831,6 +831,10 @@ static SessionOutcome run_session(const OpenVr *vr, int announce) {
     health_reset(&health);
     SessionOutcome outcome = SESSION_ENDED;
     int quit = 0, eof = 0, dirty = 1, visible = 1;
+    // What this session last told SteamVR about `model.hidden`. A fresh overlay
+    // is created shown, so a session that starts while the app wants the card
+    // hidden hides it on the first pass.
+    int hidden_applied = 0;
     uint64_t typed_through = now_ms();
     uint64_t last_reassert = now_ms();
     uint64_t last_bounds_reassert = now_ms();
@@ -850,6 +854,18 @@ static SessionOutcome run_session(const OpenVr *vr, int announce) {
             placed = model.vr_position;
             place_overlay(overlay, handle, placed);
         }
+
+        // The app asked for the card to be off screen (a map, station services,
+        // the game out of focus). Hidden by us, not by the runtime, so nothing
+        // below may argue with it: no reassert shows it again and no frame is
+        // submitted, which also keeps the stall recovery from reading frames
+        // refused by a hidden overlay as a dead one and rebuilding it shown.
+        if (model.hidden != hidden_applied) {
+            hidden_applied = model.hidden;
+            if (hidden_applied) overlay->HideOverlay(handle);
+            else { overlay->ShowOverlay(handle); dirty = 1; }
+        }
+        if (hidden_applied) continue;
 
         int reassert = now_ms() - last_reassert >= REASSERT_MS;
         if (reassert) {
