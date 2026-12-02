@@ -2,9 +2,13 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.gameapi.fuel.RefuelPlan;
+import elite.intel.gameapi.fuel.RefuelPlanState;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
+
+import java.util.Optional;
 
 import static elite.intel.util.StringUtls.localizedEvent;
 
@@ -46,7 +50,7 @@ public class FuelStateSubscriber {
                 double remainingFuelInPercent = Math.round((fuelAmount / fuelCapacityMain * 100) * 100.0) / 100.0;
                 if (remainingFuelInPercent != 0 && remainingFuelInPercent < QUARTER_TANK_REMAINING && event.getFuel().getFuelMain() < fuelAmount) {
                     if (!hasAnnounced && System.currentTimeMillis() - lastAnnouncedAt > ANNOUNCE_COOLDOWN_MS) {
-                        EventNarrator.critical(localizedEvent("event.fuel.warning", remainingFuelInPercent));
+                        EventNarrator.critical(warning(remainingFuelInPercent, RefuelPlanState.getInstance().plan()));
                         hasAnnounced = true;
                         lastAnnouncedAt = System.currentTimeMillis();
                     }
@@ -55,5 +59,29 @@ public class FuelStateSubscriber {
                 }
             }
         }
+    }
+
+    /**
+     * The quarter-tank warning, naming the refuel stop when a ship without a fuel scoop has one planned. An
+     * unreachable route adds nothing here: it has a warning of its own, spoken when the route was plotted and
+     * again before the last jump.
+     */
+    static String warning(double remainingPercent, Optional<RefuelPlan> plan) {
+        String warning = localizedEvent("event.fuel.warning", remainingPercent);
+        String stop = plan.map(FuelStateSubscriber::refuelAt).orElse(null);
+        return stop == null ? warning : warning + " " + stop;
+    }
+
+    private static String refuelAt(RefuelPlan plan) {
+        return switch (plan) {
+            case RefuelPlan.OnRoute stop when stop.jump() == 0 ->
+                    localizedEvent("event.fuel.refuelHere", stop.station().stationName());
+            case RefuelPlan.OnRoute stop -> localizedEvent("event.fuel.refuelAt",
+                    stop.station().stationName(), stop.station().starSystem());
+            case RefuelPlan.Detour detour -> localizedEvent("event.fuel.refuelAt",
+                    detour.station().stationName(), detour.station().starSystem());
+            case RefuelPlan.NoStop ignored -> null;
+            case RefuelPlan.Unreachable ignored -> null;
+        };
     }
 }

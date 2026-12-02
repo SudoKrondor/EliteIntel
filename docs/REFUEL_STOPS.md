@@ -1,8 +1,7 @@
 # Refuel Stops for a Ship Without a Fuel Scoop
 
 **Status:** V2.0, branch `V2.0-refuel-stops`. Spec written 2026-12-01; first slice built the same day and
-not yet tried in the game. Not built yet: the 25% warning naming the stop (see
-[Where it goes](#where-it-goes)).
+not yet tried in the game.
 
 When the commander plots a route in a ship with no fuel scoop, VEGA works out where the tank will run low and
 names a station on the way where the ship can land and buy fuel. If no such station is within reach, VEGA says
@@ -375,8 +374,10 @@ track never disagree with a plan made a moment earlier.
 | Runs out of fuel | `FUEL RUNS OUT` | `AFTER JUMP 9`, or `NEXT JUMP` | red |
 | No stop needed | no row | | |
 
-**Not built yet:** `FuelStateSubscriber`'s 25% warning stays as it is. It could name the stop when a plan
-exists.
+**The 25% warning:** `FuelStateSubscriber` keeps its quarter-tank warning and adds the stop when one is
+planned: "Fuel warning: 24% remaining. Refuel at Jameson Memorial in Shinrarta Dezhra." (or "Refuel here at
+..." when the stop is the current system). An unreachable route adds nothing there, because it has a warning
+of its own.
 
 ---
 
