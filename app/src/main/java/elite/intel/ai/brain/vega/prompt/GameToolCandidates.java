@@ -135,7 +135,8 @@ public final class GameToolCandidates {
         if (allowed.contains(IntelActionCategory.QUERY)) {
             addActions(result, queries, gateOnVisibility);
         }
-        if (allowed.contains(IntelActionCategory.MACRO)) {
+        if (allowed.contains(IntelActionCategory.MACRO) && (!gateOnVisibility || status.isInGame())) {
+            // Custom commands are keystroke sequences: with no game running there is nothing to press them into.
             addMacros(result);
         }
         return result;
@@ -166,7 +167,7 @@ public final class GameToolCandidates {
             String id = action.id();
             if (EXCLUDED_IDS.contains(id)
                     || !action.isAvailableIn(IntelActionContext.VEGA_COMMANDER)
-                    || (gateOnVisibility && !action.isVisibleForLLM(status))) {
+                    || (gateOnVisibility && !isUsableNow(action))) {
                 continue;
             }
             boolean hasPhrases = AiActionAliasTextProvider.hasKey(language, id);
@@ -183,6 +184,14 @@ public final class GameToolCandidates {
                     new LlmToolDefinition(id, description, phraseGroup, action.parameters()),
                     AiActionCues.stems(language, id)));
         }
+    }
+
+    /** Whether the commander can use the action right now: in the game when it needs it, and visible there. */
+    private boolean isUsableNow(IntelAction action) {
+        if (action.needsGameLoaded() && !status.isInGame()) {
+            return false;
+        }
+        return action.isVisibleForLLM(status);
     }
 
     private void addMacros(List<Candidate> out) {

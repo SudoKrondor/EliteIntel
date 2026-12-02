@@ -47,6 +47,12 @@ public final class ToggleRadioCommand implements IntelCommand {
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     /** App-side radio-playback setting (no game input); executable in any location. */
     @Override
     public boolean isVisibleForLLM(Status status) {

@@ -29,6 +29,12 @@ public final class SleepCommand implements IntelCommand {
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     /**
      * VEGA-side control, executable in any location - but pointless under push-to-talk, where the mapped
      * button already gates the microphone and the sleep flag is not consulted at all. Withheld there rather

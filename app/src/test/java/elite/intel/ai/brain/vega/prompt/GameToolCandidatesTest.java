@@ -4,11 +4,15 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.IntelAction;
 import elite.intel.ai.brain.actions.IntelActionContext;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.DeployHardpointsCommand;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.IgnoreNonsensicalInputCommand;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.ToggleRadioCommand;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.TransferPowerToWeaponsCommand;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.queries.GeneralConversationQuery;
 import elite.intel.ai.brain.vega.model.IntelActionCategory;
 import elite.intel.i18n.Language;
+import elite.intel.session.PlayerSituation;
 import elite.intel.session.Status;
 import org.junit.jupiter.api.Test;
 
@@ -58,10 +62,42 @@ class GameToolCandidatesTest {
         return new CustomCommandDefinition("uuid-" + actionKey, actionKey, actionKey, "", phrases, List.of());
     }
 
+    /** Commander in the game, so only {@code isVisibleForLLM} decides. */
+    private static final Status IN_GAME = Status.detached(PlayerSituation.IN_SHIP_DEEP_SPACE);
+    /** Game closed or at its main menu: no flag at all. */
+    private static final Status NOT_IN_GAME = Status.detached(0, 0);
+
     private static GameToolCandidates candidates(Map<String, IntelAction> commands,
                                                  Map<String, IntelAction> queries,
                                                  List<CustomCommandDefinition> macros) {
-        return new GameToolCandidates(commands, queries, macros, /*status*/ null, Language.EN);
+        return candidates(commands, queries, macros, IN_GAME);
+    }
+
+    private static GameToolCandidates candidates(Map<String, IntelAction> commands,
+                                                 Map<String, IntelAction> queries,
+                                                 List<CustomCommandDefinition> macros,
+                                                 Status status) {
+        return new GameToolCandidates(commands, queries, macros, status, Language.EN);
+    }
+
+    /** Fake command that is always visible and needs the game loaded or not, as told. */
+    private static IntelAction command(String id, boolean needsGameLoaded) {
+        return new IntelAction() {
+            @Override
+            public String id() {
+                return id;
+            }
+
+            @Override
+            public boolean needsGameLoaded() {
+                return needsGameLoaded;
+            }
+
+            @Override
+            public JsonObject handle(String a, JsonObject p, String t) {
+                return null;
+            }
+        };
     }
 
     private static List<String> ids(List<GameToolCandidates.Candidate> list) {
@@ -184,5 +220,40 @@ class GameToolCandidatesTest {
         GameToolCandidates.Candidate only = c.collect(EnumSet.of(IntelActionCategory.ACTION)).get(0);
         // The authored English purpose wins over example phrases and is sent as-is.
         assertEquals("Do the specific thing.", only.tool().description());
+    }
+
+    @Test
+    void withNoGameLoadedOnlyActionsThatWorkWithoutItAreOffered() {
+        Map<String, IntelAction> commands = Map.of(
+                "deploy_hardpoints", command("deploy_hardpoints", true),
+                "toggle_radio", command("toggle_radio", false));
+        Map<String, IntelAction> queries = Map.of("query_missions", action("query_missions", true));
+        List<CustomCommandDefinition> macros = List.of(macro("my_macro", "do the thing"));
+
+        GameToolCandidates closed = candidates(commands, queries, macros, NOT_IN_GAME);
+        assertEquals(List.of("toggle_radio", "query_missions"),
+                ids(closed.collect(EnumSet.allOf(IntelActionCategory.class))));
+
+        GameToolCandidates loaded = candidates(commands, queries, macros, IN_GAME);
+        assertEquals(Set.of("deploy_hardpoints", "toggle_radio", "query_missions", "my_macro"),
+                Set.copyOf(ids(loaded.collect(EnumSet.allOf(IntelActionCategory.class)))));
+    }
+
+    @Test
+    void browseEverythingViewListsGameControlsWithNoGameLoaded() {
+        GameToolCandidates closed = candidates(
+                Map.of("deploy_hardpoints", command("deploy_hardpoints", true)), Map.of(),
+                List.of(macro("my_macro", "do the thing")), NOT_IN_GAME);
+
+        assertEquals(List.of("deploy_hardpoints", "my_macro"),
+                ids(closed.collectIgnoringVisibility(EnumSet.allOf(IntelActionCategory.class))));
+    }
+
+    @Test
+    void builtInCommandsNeedTheGameUnlessTheySayOtherwise() {
+        assertTrue(new DeployHardpointsCommand().needsGameLoaded());
+        assertTrue(new TransferPowerToWeaponsCommand().needsGameLoaded());
+        assertFalse(new ToggleRadioCommand().needsGameLoaded());
+        assertFalse(new GeneralConversationQuery().needsGameLoaded());
     }
 }

@@ -30,6 +30,12 @@ public final class WakeupCommand implements IntelCommand {
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     /**
      * Must stay reachable everywhere: it is what wakes VEGA from sleep. Withheld only under
      * push-to-talk, where there is no sleep to wake from.

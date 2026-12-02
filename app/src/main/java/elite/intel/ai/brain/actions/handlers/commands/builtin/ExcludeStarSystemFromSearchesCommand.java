@@ -65,6 +65,12 @@ public final class ExcludeStarSystemFromSearchesCommand implements IntelCommand 
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     @Override
     public String llmDescription() {
         return "Exclude a star system from every search from now on, because a station a search named there does "
