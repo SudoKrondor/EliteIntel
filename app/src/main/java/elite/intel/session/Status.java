@@ -605,6 +605,16 @@ public class Status extends StatusFlags {
     // --- Composite situation ---
 
     /**
+     * Whether the commander is in the game: in a ship, SRV, fighter, taxi or suit. The game raises no flag at
+     * all while it sits at its main menu, and {@link #markGameClosed} clears them when it shuts down, so no flag
+     * means there is nothing in the game to press a control for.
+     */
+    public boolean isInGame() {
+        GameEvents.StatusEvent status = getStatus();
+        return status.getFlags() != 0 || status.getFlags2() != 0;
+    }
+
+    /**
      * Classifies the commander's current physical context (in ship/SRV/fighter/taxi/on foot, and where:
      * docked, landed, supercruise, ring, orbit, deep space, station, planet surface) from the given Status
      * flags and location. Pure flag decoding, so it does not touch the database. Prefer this overload on the

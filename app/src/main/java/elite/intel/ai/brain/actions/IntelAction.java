@@ -25,6 +25,16 @@ public interface IntelAction {
     }
 
     /**
+     * Whether this action works only while the commander is in the game (see {@link Status#isInGame()}).
+     * Such an action is not offered at all while the game is closed or at its main menu, whatever
+     * {@link #isVisibleForLLM} says. Queries read what the app has stored, so by default they are offered
+     * either way.
+     */
+    default boolean needsGameLoaded() {
+        return false;
+    }
+
+    /**
      * Selects which commander text is passed to {@link #handle}. Most handlers need the original utterance;
      * commands that validate model-visible wording may opt into the canonical match text.
      */

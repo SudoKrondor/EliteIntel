@@ -27,6 +27,12 @@ public final class AllowStarSystemInSearchesAgainCommand implements IntelCommand
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     @Override
     public String llmDescription() {
         return "Allow the current star system in searches again after it was excluded from them.";

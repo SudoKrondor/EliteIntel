@@ -66,6 +66,14 @@ class CurrentSituationFactSourceTest {
                 source.factsFor(MemoryFactContext.forCommanderInput("status")));
     }
 
+    @Test
+    void saysTheGameIsNotLoadedWhenNoFlagIsRaised() {
+        setStatus(0, 0);
+
+        assertEquals(List.of(CurrentSituationFactSource.NOT_IN_GAME),
+                source.factsFor(MemoryFactContext.forCommanderInput("deploy hardpoints")));
+    }
+
     private void assertLiveFact(PlayerSituation situation) {
         long[] flags = StatusFlags.flagsForSituation(situation);
         setStatus(flags[0], flags[1]);

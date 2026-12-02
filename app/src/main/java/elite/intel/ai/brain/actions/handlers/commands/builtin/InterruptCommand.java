@@ -27,6 +27,12 @@ public final class InterruptCommand implements IntelCommand {
         return ID;
     }
 
+    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    @Override
+    public boolean needsGameLoaded() {
+        return false;
+    }
+
     /**
      * VEGA-side control (interrupts TTS); executable in any location.
      */

@@ -23,6 +23,13 @@ public final class CurrentSituationFactSource implements MemoryFactSource {
 
     private static final String ID = "situation";
 
+    /**
+     * What the model hears with no game loaded. WHY: with only "Unknown" the model, offered no ship controls,
+     * told the commander the control was "not a function I manage" - or picked the nearest tool left.
+     */
+    static final String NOT_IN_GAME = "Game situation: Not in the game - Elite Dangerous is closed or at its "
+            + "main menu, so no ship, SRV or suit control can be used until the commander loads in.";
+
     @Override
     public String id() {
         return ID;
@@ -40,6 +47,9 @@ public final class CurrentSituationFactSource implements MemoryFactSource {
 
     @Override
     public List<String> factsFor(MemoryFactContext context) {
+        if (!Status.getInstance().isInGame()) {
+            return List.of(NOT_IN_GAME);
+        }
         return List.of(format(currentSituation()));
     }
 
