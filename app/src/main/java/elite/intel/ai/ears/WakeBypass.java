@@ -44,11 +44,21 @@ public final class WakeBypass {
     }
 
     /**
-     * The bypass for the commander's current language.
+     * The bypass for the commander's current language, with the commander's own {@link VoiceGateWords} in place
+     * of the built-in phrases of each role they set.
      */
     public static WakeBypass forCurrentLanguage() {
-        return new WakeBypass(AiActionLocalizations.wakeBypassPhrases(),
-                withVegaName(AiActionLocalizations.listenBypassPrefixes()));
+        return forWords(VoiceGateWords.current());
+    }
+
+    static WakeBypass forWords(VoiceGateWords words) {
+        Set<String> wakePhrases = words.hasCustomWake()
+                ? Set.of(words.wake())
+                : AiActionLocalizations.wakeBypassPhrases();
+        Collection<String> prefixes = words.hasCustomBypass()
+                ? List.of(words.bypass())
+                : AiActionLocalizations.listenBypassPrefixes();
+        return new WakeBypass(wakePhrases, withVegaName(prefixes));
     }
 
     private static Set<String> withVegaName(Collection<String> languagePrefixes) {

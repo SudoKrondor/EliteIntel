@@ -15,4 +15,19 @@ public class UkrainianAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("слухай мене", "слухай");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "прокинься";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "йди спати";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "слухай";
+    }
 }

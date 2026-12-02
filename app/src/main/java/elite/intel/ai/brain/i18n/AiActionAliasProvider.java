@@ -12,4 +12,14 @@ public abstract class AiActionAliasProvider {
      * Pure wake phrases (no content follows) are NOT in this set.
      */
     public abstract Set<String> listenBypassPrefixes();
+
+    /**
+     * The wake, sleep and bypass words the Services tab shows when the commander has not set their own: one
+     * phrase of each built-in set, the one most worth suggesting. Each must stay in its set.
+     */
+    public abstract String defaultWakeWord();
+
+    public abstract String defaultSleepWord();
+
+    public abstract String defaultBypassWord();
 }

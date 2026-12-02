@@ -1,7 +1,9 @@
 package elite.intel.ui.screen.services;
 
 import com.google.common.eventbus.Subscribe;
+import elite.intel.ai.brain.i18n.AiActionLocalizations;
 import elite.intel.ai.ears.PushToTalkService;
+import elite.intel.ai.ears.VoiceGateWords;
 import elite.intel.bindforge.devicefiles.ButtonMapLabels;
 import elite.intel.bindforge.devices.CaptureControllers;
 import elite.intel.bindforge.storage.EditedDeviceLabels;
@@ -55,6 +57,11 @@ public class InputServicesPanel extends JPanel {
     private HudComboBox<String> buttonCombo;
     private HudComboBox<String> mouseButtonCombo;
     private JButton resetWarningsButton;
+    private JTextField wakeWordField;
+    private JTextField sleepWordField;
+    private JTextField bypassWordField;
+    private JButton saveVoiceWordsButton;
+    private JLabel voiceWordsStatus;
 
     /**
      * SDL 0-based mouse button index behind each entry of {@link #mouseButtonCombo} after the placeholder:
@@ -98,6 +105,7 @@ public class InputServicesPanel extends JPanel {
         reconcileControllerSelection();
         selectMouseButton(session.getPushToTalkMouseButton());
         refreshResetWarnings();
+        loadVoiceWords();
     }
 
     private void buildUi() {
@@ -158,11 +166,110 @@ public class InputServicesPanel extends JPanel {
         content.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         content.add(section);
         content.add(Box.createVerticalStrut(HudPalette.HUD_GAP));
+        content.add(voiceWordsSection());
+        content.add(Box.createVerticalStrut(HudPalette.HUD_GAP));
         content.add(warningsSection());
 
         add(content, BorderLayout.NORTH);
 
         setControlsEnabled(false);
+    }
+
+    /**
+     * The commander's own wake, sleep and bypass words ({@link VoiceGateWords}). Each field shows the word in force,
+     * the built-in one of the app language until the commander types their own; a field left empty, or saved with the
+     * built-in word in it, keeps the whole built-in set. Read-only under push-to-talk, where there is no sleep.
+     */
+    private HudSection voiceWordsSection() {
+        HudSection voiceWords = HudSection.flat(getText("settings.voiceWords.section"), new BorderLayout());
+        JPanel form = transparentPanel(new GridBagLayout());
+        GridBagConstraints gc = baseGbc();
+
+        wakeWordField = voiceWordRow(form, gc, "settings.voiceWords.wake");
+        nextRow(gc);
+        sleepWordField = voiceWordRow(form, gc, "settings.voiceWords.sleep");
+        nextRow(gc);
+        bypassWordField = voiceWordRow(form, gc, "settings.voiceWords.bypass");
+
+        saveVoiceWordsButton = AppTheme.makeButton(getText("settings.voiceWords.save"));
+        saveVoiceWordsButton.addActionListener(e -> saveVoiceWords());
+        voiceWordsStatus = new JLabel(" ");
+        voiceWordsStatus.setForeground(HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
+
+        JPanel actions = transparentPanel(new BorderLayout(HudPalette.HUD_GAP, 0));
+        actions.add(voiceWordsStatus, BorderLayout.CENTER);
+        actions.add(saveVoiceWordsButton, BorderLayout.EAST);
+        nextRow(gc);
+        addSpanComponent(form, actions, gc);
+
+        voiceWords.body().add(form, BorderLayout.CENTER);
+        addHierarchyListener(e -> {
+            if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) loadVoiceWords();
+        });
+        return voiceWords;
+    }
+
+    private static JTextField voiceWordRow(JPanel form, GridBagConstraints gc, String key) {
+        addLabel(form, getText(key), gc, 0);
+        JTextField field = AppTheme.makeTextField();
+        field.setToolTipText(getText(key + ".tooltip"));
+        addField(form, field, gc, 1, 1.0);
+        return field;
+    }
+
+    /**
+     * Shows the words in force, as stored or built in, and drops anything typed and not saved: the language may have
+     * changed under the built-in ones.
+     */
+    private void loadVoiceWords() {
+        VoiceGateWords words;
+        try {
+            words = VoiceGateWords.current();
+        } catch (RuntimeException e) {
+            // WHY: a settings page must still open with the database unreadable; the fields then show the built-ins.
+            log.warn("Could not read the voice words", e);
+            words = new VoiceGateWords("", "", "");
+        }
+        wakeWordField.setText(words.effectiveWake());
+        sleepWordField.setText(words.effectiveSleep());
+        bypassWordField.setText(words.effectiveBypass());
+        refreshVoiceWordsEditable(getText("settings.voiceWords.hint"));
+    }
+
+    private void refreshVoiceWordsEditable(String idleStatus) {
+        boolean editable = !pushToTalkEnabled;
+        wakeWordField.setEditable(editable);
+        sleepWordField.setEditable(editable);
+        bypassWordField.setEditable(editable);
+        saveVoiceWordsButton.setEnabled(editable);
+        voiceWordsStatus.setText(editable ? idleStatus : getText("settings.voiceWords.pushToTalk"));
+    }
+
+    private void saveVoiceWords() {
+        if (pushToTalkEnabled) return;
+        VoiceGateWords typed = new VoiceGateWords(wakeWordField.getText(), sleepWordField.getText(),
+                bypassWordField.getText());
+        VoiceGateWords toStore = new VoiceGateWords(
+                customOrEmpty(typed.wake(), AiActionLocalizations.defaultWakeWord()),
+                customOrEmpty(typed.sleep(), AiActionLocalizations.defaultSleepWord()),
+                customOrEmpty(typed.bypass(), AiActionLocalizations.defaultBypassWord()));
+        String sleep = VoiceGateWords.spokenForm(toStore.effectiveSleep());
+        if (sleep.equals(VoiceGateWords.spokenForm(toStore.effectiveWake()))
+                || sleep.equals(VoiceGateWords.spokenForm(toStore.effectiveBypass()))) {
+            voiceWordsStatus.setText(getText("settings.voiceWords.clash"));
+            return;
+        }
+        SystemSession.getInstance().setStoredVoiceGateWords(toStore);
+        loadVoiceWords();
+        voiceWordsStatus.setText(getText("settings.voiceWords.saved"));
+    }
+
+    /**
+     * A word the commander typed, or empty when they left the field blank or kept the built-in word in it: either
+     * way the whole built-in set stays in force, not just the one phrase the field shows.
+     */
+    private static String customOrEmpty(String typed, String builtIn) {
+        return VoiceGateWords.spokenForm(typed).equals(VoiceGateWords.spokenForm(builtIn)) ? "" : typed;
     }
 
     /**
@@ -206,6 +313,7 @@ public class InputServicesPanel extends JPanel {
         boolean enabled = enablePushToTalkCheck.isSelected();
         pushToTalkEnabled = enabled;
         setControlsEnabled(enabled);
+        refreshVoiceWordsEditable(getText("settings.voiceWords.hint"));
         if (enabled) {
             reconcileControllerSelection();
         }

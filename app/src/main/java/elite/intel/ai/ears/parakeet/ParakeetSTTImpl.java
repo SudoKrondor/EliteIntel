@@ -17,6 +17,7 @@ import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.event.AppLogEvent;
 import elite.intel.ui.event.PttButtonStateEvent;
+import elite.intel.ui.event.ToggleSleepWakeEvent;
 import elite.intel.util.AppPaths;
 import elite.intel.util.SherpaOnnxNatives;
 import elite.intel.util.StringUtls;
@@ -538,7 +539,7 @@ public class ParakeetSTTImpl implements EarsInterface {
                 }
                 switch (decision) {
                     case OPEN_PUSH_TO_TALK -> sendToAi(finalTranscript, true);
-                    case OPEN_HANDS_FREE -> sendToAi(finalTranscript, false);
+                    case OPEN_HANDS_FREE -> routeHandsFree(finalTranscript);
                     case CLOSED_PUSH_TO_TALK ->
                             log.info("STT dropped (captured with push-to-talk released): [{}]", finalTranscript);
                     case CLOSED_ASLEEP -> routePastSleepGate(finalTranscript);
@@ -621,6 +622,12 @@ public class ParakeetSTTImpl implements EarsInterface {
      * everything it does not admit is dropped here rather than costing an AI round trip.
      */
     private void routePastSleepGate(String transcript) {
+        if (VoiceGateWords.current().isCustomWake(transcript)) {
+            log.info("STT: commander's own wake word: [{}]", transcript);
+            UiBus.publish(new AppLogEvent("STT: [" + transcript + "]"));
+            UiBus.publish(new ToggleSleepWakeEvent(false));
+            return;
+        }
         String admitted = WakeBypass.forCurrentLanguage().admit(transcript);
         if (admitted == null) {
             log.info("STT dropped (asleep, not a wake phrase): [{}]", transcript);
@@ -629,6 +636,20 @@ public class ParakeetSTTImpl implements EarsInterface {
         }
         UiBus.publish(new AppLogEvent("STT: [" + transcript + "]"));
         sendToAi(admitted, false);
+    }
+
+    /**
+     * A hands-free utterance while VEGA is awake. The commander's own sleep word puts her to sleep here, never through
+     * the model, which would not know the word; anything else goes to the model as usual.
+     */
+    private void routeHandsFree(String transcript) {
+        if (VoiceGateWords.current().isCustomSleep(transcript)) {
+            log.info("STT: commander's own sleep word: [{}]", transcript);
+            GameEventBus.publish(new TTSInterruptEvent());
+            UiBus.publish(new ToggleSleepWakeEvent(true));
+            return;
+        }
+        sendToAi(transcript, false);
     }
 
     private void sendToAi(String transcript, boolean pttCapture) {

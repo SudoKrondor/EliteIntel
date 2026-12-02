@@ -31,7 +31,8 @@ public interface GameSessionDao {
                                                              noiseReductionEnabled, noiseReductionStrength,
                                                              overlayAlpha, overlayFontScale, overlayWidth, overlayX, overlayY,
                                                              overlayDisplayMode, overlayVrPosition, overlayVisible,
-                                                             overlayColors, overlaySection, overlaySectionPoints, uiTheme
+                                                             overlayColors, overlaySection, overlaySectionPoints, uiTheme,
+                                                             wakeWord, sleepWord, bypassWord
                                                 )
                                   VALUES (1, :googleVoice,
                                                       :rmsThresholdHigh,
@@ -49,7 +50,8 @@ public interface GameSessionDao {
                                                       :noiseReductionEnabled, :noiseReductionStrength,
                                                       :overlayAlpha, :overlayFontScale, :overlayWidth, :overlayX, :overlayY,
                                                       :overlayDisplayMode, :overlayVrPosition, :overlayVisible,
-                                                      :overlayColors, :overlaySection, :overlaySectionPoints, :uiTheme
+                                                      :overlayColors, :overlaySection, :overlaySectionPoints, :uiTheme,
+                                                      :wakeWord, :sleepWord, :bypassWord
                                           )
             """)
     void save(@BindBean GameSessionDao.GameSession data);
@@ -112,6 +114,9 @@ public interface GameSessionDao {
             session.setOverlaySection(rs.getString("overlaySection"));
             session.setOverlaySectionPoints(rs.getString("overlaySectionPoints"));
             session.setUiTheme(rs.getString("uiTheme"));
+            session.setWakeWord(rs.getString("wakeWord"));
+            session.setSleepWord(rs.getString("sleepWord"));
+            session.setBypassWord(rs.getString("bypassWord"));
             return session;
         }
     }
@@ -201,6 +206,10 @@ public interface GameSessionDao {
         private String overlaySectionPoints = "";
         /** The active colour theme's id, as {@code ThemeStore} reads it. Empty is the Default theme. */
         private String uiTheme = "";
+        /** The commander's own wake, sleep and bypass words; empty means the app language's built-in phrases. */
+        private String wakeWord = "";
+        private String sleepWord = "";
+        private String bypassWord = "";
 
 
         /**
@@ -557,6 +566,30 @@ public interface GameSessionDao {
 
         public void setUiTheme(String uiTheme) {
             this.uiTheme = uiTheme == null ? "" : uiTheme;
+        }
+
+        public String getWakeWord() {
+            return wakeWord;
+        }
+
+        public void setWakeWord(String wakeWord) {
+            this.wakeWord = wakeWord == null ? "" : wakeWord;
+        }
+
+        public String getSleepWord() {
+            return sleepWord;
+        }
+
+        public void setSleepWord(String sleepWord) {
+            this.sleepWord = sleepWord == null ? "" : sleepWord;
+        }
+
+        public String getBypassWord() {
+            return bypassWord;
+        }
+
+        public void setBypassWord(String bypassWord) {
+            this.bypassWord = bypassWord == null ? "" : bypassWord;
         }
 
         public void setOverlayVrPosition(String overlayVrPosition) {

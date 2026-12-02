@@ -482,7 +482,10 @@ public class AppController {
         if (sleepNoticeHeldBack) {
             return;
         }
-        GameEventBus.publish(new MissionCriticalAnnouncementEvent(StringUtls.localizedSpeech("speech.sleepModeStartupNotice")));
+        VoiceGateWords words = VoiceGateWords.current();
+        GameEventBus.publish(new MissionCriticalAnnouncementEvent(words.hasCustomWake()
+                ? StringUtls.localizedSpeech("speech.sleepModeStartupNoticeCustom", words.wake())
+                : StringUtls.localizedSpeech("speech.sleepModeStartupNotice")));
         appendToLog("Starting in sleep mode: voice input is ignored until a wake phrase or the WAKE UP button.");
     }
 
