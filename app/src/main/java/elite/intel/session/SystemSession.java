@@ -2,6 +2,7 @@ package elite.intel.session;
 
 import elite.intel.ai.ProviderEnum;
 import elite.intel.ai.brain.ShipPersonality;
+import elite.intel.ai.ears.VoiceGateWords;
 import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.ai.mouth.VoiceGender;
 import elite.intel.ai.mouth.google.GoogleVoices;
@@ -747,6 +748,31 @@ public class SystemSession {
         Database.withDao(GameSessionDao.class, dao -> {
             GameSessionDao.GameSession session = dao.get();
             session.setUiTheme(themeId);
+            dao.save(session);
+            return null;
+        });
+    }
+
+    /**
+     * The commander's own wake, sleep and bypass words as stored, each empty when the app language's built-in
+     * phrases apply. {@link VoiceGateWords#current()} is what resolves them; read it rather than this.
+     */
+    public VoiceGateWords getStoredVoiceGateWords() {
+        return Database.withDao(GameSessionDao.class, dao -> {
+            GameSessionDao.GameSession session = dao.get();
+            return new VoiceGateWords(session.getWakeWord(), session.getSleepWord(), session.getBypassWord());
+        });
+    }
+
+    /**
+     * Stores the three words in one write; an empty one means the built-in phrases of the app language.
+     */
+    public void setStoredVoiceGateWords(VoiceGateWords words) {
+        Database.withDao(GameSessionDao.class, dao -> {
+            GameSessionDao.GameSession session = dao.get();
+            session.setWakeWord(words.wake());
+            session.setSleepWord(words.sleep());
+            session.setBypassWord(words.bypass());
             dao.save(session);
             return null;
         });

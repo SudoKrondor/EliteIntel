@@ -15,4 +15,19 @@ public class PortugueseAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("escuta aqui", "escuta");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "acorda";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "vá dormir";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "escuta";
+    }
 }

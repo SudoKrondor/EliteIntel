@@ -15,4 +15,19 @@ public class SpanishAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("escúchame", "escucha");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "despierta";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "vete a dormir";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "escucha";
+    }
 }

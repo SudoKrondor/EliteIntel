@@ -15,4 +15,19 @@ public class RussianAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("слушай меня", "слушай");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "проснись";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "иди спать";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "слушай";
+    }
 }

@@ -48,6 +48,21 @@ public final class AiActionLocalizations {
         return provider().listenBypassPrefixes();
     }
 
+    /**
+     * The built-in wake, sleep and bypass words the Services tab suggests in the commander's language.
+     */
+    public static String defaultWakeWord() {
+        return provider().defaultWakeWord();
+    }
+
+    public static String defaultSleepWord() {
+        return provider().defaultSleepWord();
+    }
+
+    public static String defaultBypassWord() {
+        return provider().defaultBypassWord();
+    }
+
     public static List<String> phrasesForAction(String actionId) {
         if (actionId == null || actionId.isBlank()) {
             return List.of();

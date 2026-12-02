@@ -15,4 +15,19 @@ public class FrenchAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("écoute-moi", "écoute moi", "ecoute-moi", "ecoute moi", "écoute", "ecoute");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "réveille-toi";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "mode veille";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "écoute";
+    }
 }

@@ -15,4 +15,19 @@ public class ItalianAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("riattivati", "svegliati", "senti", "ascolta", "ascoltami");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "svegliati";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "vai in standby";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "ascolta";
+    }
 }

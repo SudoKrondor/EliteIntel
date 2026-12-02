@@ -15,4 +15,19 @@ public class GermanAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("hör mir zu", "hör zu");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "wach auf";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "geh schlafen";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "hör zu";
+    }
 }

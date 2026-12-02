@@ -47,7 +47,7 @@ Microphone (any format)
     │                       asleep: discarded unless WakeBypass admits it
     │
     ▼
-UserInputEvent (transcript, "computer" stripped)
+UserInputEvent (transcript)
 ```
 
 ---
@@ -271,6 +271,20 @@ While the Sleep/Wake gate is closed, `WakeBypass.admit(transcript)` returns what
 
 The prefix must be at the start, which is what stops "do not listen, open the map" from talking its way past a gate the commander deliberately closed. Longest prefix first, so "listen up …" is not first reduced by the shorter "listen" and left with a stray "up".
 
+### The commander's own words (`VoiceGateWords`)
+
+Services → Push To Talk and Other Settings holds a wake, a sleep and a bypass word (`game_session`, the user's, not a
+commander's). Empty means the app language's built-in phrases; a word set there **replaces** them for its role:
+
+- **wake** - `WakeBypass` admits it as the only pure wake phrase, and `ParakeetSTTImpl` wakes VEGA on it directly
+  (`ToggleSleepWakeEvent`), never through the model, which would not know the word;
+- **sleep** - an awake hands-free utterance that is exactly the word puts VEGA to sleep directly, and `SleepCommand` is
+  withheld from the model so the built-in "go to sleep" no longer does it;
+- **bypass** - the only listen prefix beside VEGA's name.
+
+A word matches ignoring case, punctuation and spacing. Under push-to-talk there is no sleep, so the fields are
+read-only.
+
 ### TTS gate (`IsSpeakingEvent`)
 
 A hands-free capture heard over playback admits only an interrupt phrase (see *Heard over
@@ -278,7 +292,6 @@ playback* above). A transcript dispatched while the app is speaking - a PTT capt
 
 ### Final dispatch
 
-`"computer"` is stripped from the transcript (it is a common STT artifact from the game context), then
 `UserInputEvent(transcript)` is published to the EventBus.
 
 ---

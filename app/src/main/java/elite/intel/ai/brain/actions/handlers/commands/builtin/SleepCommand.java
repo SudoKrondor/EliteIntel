@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.ai.ears.VoiceGateWords;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.Status;
 import elite.intel.session.SystemSession;
@@ -32,10 +33,13 @@ public final class SleepCommand implements IntelCommand {
      * VEGA-side control, executable in any location - but pointless under push-to-talk, where the mapped
      * button already gates the microphone and the sleep flag is not consulted at all. Withheld there rather
      * than offered as a tool that would do nothing.
+     * <p>
+     * Withheld too while the commander has a sleep word of their own: that word replaces the built-in phrases and
+     * puts VEGA to sleep before the model is asked ({@link VoiceGateWords}), so "go to sleep" must not do it as well.
      */
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return !SystemSession.getInstance().isPushToTalkEnabled();
+        return !SystemSession.getInstance().isPushToTalkEnabled() && !VoiceGateWords.current().hasCustomSleep();
     }
 
     @Override

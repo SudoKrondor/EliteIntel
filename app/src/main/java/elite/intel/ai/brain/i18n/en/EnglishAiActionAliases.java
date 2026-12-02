@@ -15,4 +15,19 @@ public class EnglishAiActionAliases extends AiActionAliasProvider {
     public Set<String> listenBypassPrefixes() {
         return Set.of("listen up", "listen");
     }
+
+    @Override
+    public String defaultWakeWord() {
+        return "wake up";
+    }
+
+    @Override
+    public String defaultSleepWord() {
+        return "go to sleep";
+    }
+
+    @Override
+    public String defaultBypassWord() {
+        return "listen";
+    }
 }
