@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.*;
+import java.util.function.Function;
 
 /**
  * Where a ship with no fuel scoop can go to refuel: the nearest station offering the Refuel service that
@@ -73,7 +74,7 @@ public final class RefuelStationSearch {
      */
     public static List<RefuelStation> nearest(double x, double y, double z, int maxDistanceLy, String padSize) {
         for (int radius : SearchRadii.widening(maxDistanceLy)) {
-            List<RefuelStation> found = rank(fetch(x, y, z, radius, padSize), padSize);
+            List<RefuelStation> found = within(x, y, z, radius, padSize);
             if (!found.isEmpty()) return found;
             log.debug("No refuelling station a {} ship can use within {} ly; widening", padSize, radius);
         }
@@ -81,15 +82,36 @@ public final class RefuelStationSearch {
     }
 
     /**
-     * One radius, over every pad filter this ship needs, de-duplicated. A station reached by two of the
-     * searches - a large-pad starport also has medium pads - is one station, and the first sighting wins.
+     * The stations within this one radius that sell fuel, best candidate first, without widening.
+     *
+     * @param padSize the pad the ship needs, as {@link ShipPadSizes#getPadSize} spells it
+     */
+    public static List<RefuelStation> within(double x, double y, double z, int radiusLy, String padSize) {
+        return rank(fetch(padSize, padFilter -> searchCriteria(x, y, z, radiusLy, padFilter)), padSize);
+    }
+
+    /**
+     * The stations in these systems that sell fuel, best candidate first. Each station's distance is measured
+     * from (x, y, z), and the page holds the nearest to it, so the reference should be the system wanted most.
+     *
+     * @param systemNames exact system names; a name Spansh does not know matches nothing
+     * @param padSize     the pad the ship needs, as {@link ShipPadSizes#getPadSize} spells it
+     */
+    public static List<RefuelStation> inSystems(List<String> systemNames, double x, double y, double z, String padSize) {
+        if (systemNames.isEmpty()) return List.of();
+        return rank(fetch(padSize, padFilter -> systemsCriteria(systemNames, x, y, z, padFilter)), padSize);
+    }
+
+    /**
+     * One search, run once for every pad filter this ship needs, de-duplicated. A station reached by two of
+     * the searches - a large-pad starport also has medium pads - is one station, and the first sighting wins.
      */
     private static List<TradeStationSearchResultDto.StationResult> fetch(
-            double x, double y, double z, int radius, String padSize) {
+            String padSize, Function<PadFilter, TradeStationSearchCriteria> criteriaFor) {
 
         Map<String, TradeStationSearchResultDto.StationResult> byId = new LinkedHashMap<>();
         for (PadFilter padFilter : padFilters(padSize)) {
-            TradeStationSearchCriteria criteria = searchCriteria(x, y, z, radius, padFilter);
+            TradeStationSearchCriteria criteria = criteriaFor.apply(padFilter);
             log.debug("Refuel station criteria: {}", criteria.toJson());
             TradeStationSearchResultDto response = StationSearchClient.getInstance().searchStations(criteria);
             // A failed POST, a search that times out and an empty body all arrive here as a null.
@@ -157,23 +179,51 @@ public final class RefuelStationSearch {
     static TradeStationSearchCriteria searchCriteria(
             double x, double y, double z, int radius, PadFilter padFilter) {
 
-        TradeStationSearchCriteria.StationType stationType = new TradeStationSearchCriteria.StationType();
-        stationType.setTypes(TradeStationSearchCriteria.StationType.EVERY_STATIC_TRADE_TYPE);
-
         /// NOTE: Spansh API is very inconsistent. The light year radius takes a min/max pair of STRINGS and
         /// is silently ignored when sent as a "<=>" range - unlike every other range filter here.
         TradeStationSearchCriteria.Distance distance = new TradeStationSearchCriteria.Distance();
         distance.setMin(0);
         distance.setMax(radius);
 
+        TradeStationSearchCriteria.Filters filters = refuelFilters(padFilter);
+        filters.setDistanceToStarSystem(distance);
+        return criteria(filters, x, y, z);
+    }
+
+    /**
+     * The request body for stations in named systems: the same filters as {@link #searchCriteria}, with the
+     * system names in place of the radius.
+     */
+    static TradeStationSearchCriteria systemsCriteria(
+            List<String> systemNames, double x, double y, double z, PadFilter padFilter) {
+
+        TradeStationSearchCriteria.SystemName systems = new TradeStationSearchCriteria.SystemName();
+        systems.setSystemNames(systemNames);
+
+        TradeStationSearchCriteria.Filters filters = refuelFilters(padFilter);
+        filters.setSystemName(systems);
+        return criteria(filters, x, y, z);
+    }
+
+    /**
+     * What every refuelling search asks: a station that stays put, sells fuel, is not a long supercruise out,
+     * and has the pad this request is about.
+     */
+    private static TradeStationSearchCriteria.Filters refuelFilters(PadFilter padFilter) {
+        TradeStationSearchCriteria.StationType stationType = new TradeStationSearchCriteria.StationType();
+        stationType.setTypes(TradeStationSearchCriteria.StationType.EVERY_STATIC_TRADE_TYPE);
+
         TradeStationSearchCriteria.Filters filters = new TradeStationSearchCriteria.Filters();
         filters.setStationType(stationType);
-        filters.setDistanceToStarSystem(distance);
         filters.setDistanceToArrival(new TradeStationSearchCriteria.RangeFilter(0, MAX_ARRIVAL_LS));
         filters.setServices(List.of(new TradeStationSearchCriteria.Service(List.of(REFUEL_SERVICE))));
         if (padFilter == PadFilter.MEDIUM) filters.setMediumPads(atLeastOnePad());
         if (padFilter == PadFilter.LARGE) filters.setLargePads(atLeastOnePad());
+        return filters;
+    }
 
+    private static TradeStationSearchCriteria criteria(TradeStationSearchCriteria.Filters filters,
+                                                       double x, double y, double z) {
         TradeStationSearchCriteria criteria = new TradeStationSearchCriteria();
         criteria.setFilters(filters);
         criteria.setReferenceCoords(new TradeStationSearchCriteria.ReferenceCoords(x, y, z));

@@ -5,6 +5,8 @@ import elite.intel.db.managers.ReminderManager;
 import elite.intel.db.managers.ShipRouteManager;
 import elite.intel.gameapi.ReminderContact;
 import elite.intel.gameapi.StarKind;
+import elite.intel.gameapi.fuel.RefuelPlan;
+import elite.intel.gameapi.fuel.RefuelPlanState;
 import elite.intel.gameapi.gamestate.dtos.NavRouteDto;
 
 import java.util.ArrayList;
@@ -34,27 +36,35 @@ import java.util.function.Supplier;
  * <p>
  * The jumps row also carries the next few stars as a track of dots, so a run of stars with no fuel shows up
  * before the commander is in it.
+ * <p>
+ * For a ship without a fuel scoop, a row under it says where to refuel, and that stop's dot on the track is amber
+ * (see {@code docs/REFUEL_STOPS.md}). The stop is found on the track by its system name rather than by the plan's
+ * jump number, because the plan is made again after each jump on a thread of its own and the card must not show
+ * the two out of step.
  */
 public class ShipRouteObjectiveSource implements HudObjectiveSource {
 
     private final Supplier<String> destination;
     private final Supplier<List<NavRouteDto>> route;
     private final Supplier<Reminder> reminder;
+    private final Supplier<Optional<RefuelPlan>> refuelPlan;
 
     public ShipRouteObjectiveSource() {
         this(() -> ShipRouteManager.getInstance().getDestination(),
                 () -> ShipRouteManager.getInstance().getOrderedRoute(),
-                () -> ReminderManager.getInstance().getReminder());
+                () -> ReminderManager.getInstance().getReminder(),
+                () -> RefuelPlanState.getInstance().plan());
     }
 
     /**
      * Seam for tests.
      */
     ShipRouteObjectiveSource(Supplier<String> destination, Supplier<List<NavRouteDto>> route,
-                             Supplier<Reminder> reminder) {
+                             Supplier<Reminder> reminder, Supplier<Optional<RefuelPlan>> refuelPlan) {
         this.destination = destination;
         this.route = route;
         this.reminder = reminder;
+        this.refuelPlan = refuelPlan;
     }
 
     @Override
@@ -76,9 +86,12 @@ public class ShipRouteObjectiveSource implements HudObjectiveSource {
                 rows.add(HudRow.of(HudText.get("overlay.card.row.type"), type)));
         nextWaypoint(legs, finalSystem).ifPresent(next ->
                 rows.add(HudRow.of(HudText.get("overlay.card.row.next"), next.toUpperCase())));
+        Optional<RefuelPlan> plan = refuelPlan.get();
         if (jumps > 0) {
-            rows.add(HudRow.track(HudText.get("overlay.card.row.jumps"), String.valueOf(jumps), fuelStops(legs)));
+            List<HudRow.State> track = plan.map(p -> markRefuelStop(fuelStops(legs), legs, p)).orElse(fuelStops(legs));
+            rows.add(HudRow.track(HudText.get("overlay.card.row.jumps"), String.valueOf(jumps), track));
         }
+        plan.flatMap(p -> refuelRow(p, legs)).ifPresent(rows::add);
 
         // No subtitle: the destination is a labelled row, and naming it twice on one card reads as an error.
         return Optional.of(new HudObjective(
@@ -162,6 +175,62 @@ public class ShipRouteObjectiveSource implements HudObjectiveSource {
                 .limit(HudRow.MAX_TRACK)
                 .map(ShipRouteObjectiveSource::stop)
                 .toList();
+    }
+
+    /**
+     * Where a ship without a fuel scoop refuels, or empty when the plan has nothing to say.
+     */
+    static Optional<HudRow> refuelRow(RefuelPlan plan, List<NavRouteDto> legs) {
+        return switch (plan) {
+            case RefuelPlan.NoStop ignored -> Optional.empty();
+            case RefuelPlan.OnRoute stop when stop.jump() == 0 -> Optional.of(HudRow.of(
+                    HudText.get("overlay.card.row.refuelHere"), stop.station().stationName().toUpperCase(), HudRow.State.WARN));
+            case RefuelPlan.OnRoute stop -> Optional.of(HudRow.of(
+                    HudText.get("overlay.card.row.refuelJump", String.valueOf(jumpTo(legs, stop.station().starSystem(), stop.jump()))),
+                    stop.station().starSystem().toUpperCase(), HudRow.State.WARN));
+            case RefuelPlan.Detour detour -> {
+                int afterJump = jumpTo(legs, detour.fromSystem(), 0);
+                String label = afterJump == 0
+                        ? HudText.get("overlay.card.row.refuelDetour")
+                        : HudText.get("overlay.card.row.refuelDetourJump", String.valueOf(afterJump));
+                yield Optional.of(HudRow.of(label, detour.station().starSystem().toUpperCase(), HudRow.State.WARN));
+            }
+            case RefuelPlan.Unreachable unreachable -> Optional.of(HudRow.of(
+                    HudText.get("overlay.card.row.fuelRunsOut"),
+                    unreachable.jumpsPossible() == 0
+                            ? HudText.get("overlay.card.value.fuelOutNextJump")
+                            : HudText.get("overlay.card.value.fuelOutAfterJump", String.valueOf(unreachable.jumpsPossible())),
+                    HudRow.State.CRITICAL));
+        };
+    }
+
+    /**
+     * The track with the refuel stop's dot amber: the system to refuel in, or for a detour the system the
+     * detour leaves from. A stop past the end of the track, or not on it, leaves it as it was.
+     */
+    static List<HudRow.State> markRefuelStop(List<HudRow.State> track, List<NavRouteDto> legs, RefuelPlan plan) {
+        String system = switch (plan) {
+            case RefuelPlan.OnRoute stop -> stop.station().starSystem();
+            case RefuelPlan.Detour detour -> detour.fromSystem();
+            case RefuelPlan.NoStop ignored -> null;
+            case RefuelPlan.Unreachable ignored -> null;
+        };
+        int index = jumpTo(legs, system, 0) - 1;
+        if (index < 0 || index >= track.size()) return track;
+        List<HudRow.State> marked = new ArrayList<>(track);
+        marked.set(index, HudRow.State.WARN);
+        return List.copyOf(marked);
+    }
+
+    /**
+     * How many jumps ahead the route reaches this system, or the fallback when the route does not name it.
+     */
+    private static int jumpTo(List<NavRouteDto> legs, String system, int fallback) {
+        if (legs == null || system == null) return fallback;
+        for (int i = 0; i < legs.size(); i++) {
+            if (system.equalsIgnoreCase(trimToNull(legs.get(i).getName()))) return i + 1;
+        }
+        return fallback;
     }
 
     private static HudRow.State stop(NavRouteDto leg) {

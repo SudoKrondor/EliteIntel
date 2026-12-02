@@ -123,6 +123,9 @@ class AiActionMapGeneratorTest {
             "find_commodity",
             "find_where_to_sell_commodity",
             "find_fuel_station",
+            // Refuel stops for a ship without a fuel scoop: offered only while a detour is planned or under way.
+            "plot_refuel_stop",
+            "replot_route",
             "find_shipyard_selling_ship",
             "find_mission_commodity",
             "find_construction_site_commodity",

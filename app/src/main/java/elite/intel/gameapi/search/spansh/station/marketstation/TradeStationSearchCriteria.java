@@ -82,16 +82,27 @@ public class TradeStationSearchCriteria extends BaseJsonDto implements ToJsonCon
     }
 
     // === Nested classes ===
+    /**
+     * The systems a station must be in: {@code {"system_name": {"value": ["Sol", "Achenar"]}}}.
+     * <p>
+     * WHY always a list, even for one system: Spansh matches a list exactly, name by name, but matches a single
+     * string on its words - {@code "Alpha Centauri"} returned stations in 41 systems (V857 Centauri, Alpha
+     * Fornacis, ...), measured live 2026-12-01. A name that does not exist matches nothing without an error.
+     */
     public static class SystemName {
         @SerializedName("value")
-        private String systemName;
+        private List<String> systemNames;
 
-        public String getSystemName() {
-            return systemName;
+        public List<String> getSystemNames() {
+            return systemNames;
         }
 
         public void setSystemName(String systemName) {
-            this.systemName = systemName;
+            this.systemNames = List.of(systemName);
+        }
+
+        public void setSystemNames(List<String> systemNames) {
+            this.systemNames = List.copyOf(systemNames);
         }
     }
 

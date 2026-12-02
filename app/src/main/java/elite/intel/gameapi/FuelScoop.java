@@ -70,7 +70,7 @@ public final class FuelScoop {
         return localizedEvent(isFuelStar ? "event.jump.refuelPossible" : "event.jump.noFuelAvailable", commander);
     }
 
-    static boolean isFittedTo(ShipLoadOutDto loadout) {
+    public static boolean isFittedTo(ShipLoadOutDto loadout) {
         if (loadout == null) return true;
         List<ModuleDto> modules = loadout.getModules();
         if (modules == null || modules.isEmpty()) return true;

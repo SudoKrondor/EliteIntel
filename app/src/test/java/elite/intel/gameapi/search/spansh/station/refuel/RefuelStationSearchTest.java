@@ -142,6 +142,28 @@ class RefuelStationSearchTest {
         return GsonFactory.getGson().fromJson(json, TradeStationSearchResultDto.class).getResults();
     }
 
+    /**
+     * Spansh matches a list of names exactly but a single string on its words, so the names always go out as
+     * a list - even one - and the radius is left out, because the names do the limiting.
+     */
+    @Test
+    void namedSystemsGoOutAsAListWithTheSameRefuelFilters() {
+        JsonObject filters = filtersOf(RefuelStationSearch.systemsCriteria(
+                List.of("Alpha Centauri", "Barnard's Star"), 1, 2, 3, RefuelStationSearch.PadFilter.LARGE));
+
+        assertEquals(List.of("Alpha Centauri", "Barnard's Star"), GsonFactory.getGson().fromJson(
+                filters.getAsJsonObject("system_name").get("value"), List.class));
+        assertNull(filters.get("distance"));
+        assertEquals(RefuelStationSearch.REFUEL_SERVICE, filters.getAsJsonArray("services").get(0)
+                .getAsJsonObject().getAsJsonArray("name").get(0).getAsString());
+        assertNotNull(filters.get("large_pads"));
+        assertNotNull(filters.get("type"));
+
+        JsonObject one = filtersOf(RefuelStationSearch.systemsCriteria(
+                List.of("Sol"), 1, 2, 3, RefuelStationSearch.PadFilter.ANY));
+        assertTrue(one.getAsJsonObject("system_name").get("value").isJsonArray());
+    }
+
     private static JsonObject filtersOf(TradeStationSearchCriteria criteria) {
         return JsonParser.parseString(criteria.toJson()).getAsJsonObject().getAsJsonObject("filters");
     }

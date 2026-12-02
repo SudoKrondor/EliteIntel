@@ -2,7 +2,9 @@ package elite.intel.ui.overlay;
 
 import elite.intel.db.dao.DestinationReminderDao.Reminder;
 import elite.intel.gameapi.ReminderContact;
+import elite.intel.gameapi.fuel.RefuelPlan;
 import elite.intel.gameapi.gamestate.dtos.NavRouteDto;
+import elite.intel.gameapi.search.spansh.station.refuel.RefuelStation;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import org.junit.jupiter.api.AfterEach;
@@ -94,7 +96,7 @@ class ShipRouteCardTest {
         route.get(0).setScoopable(true);
         route.get(2).setScoopable(true);
 
-        HudObjective card = new ShipRouteObjectiveSource(() -> "C", () -> route, () -> null)
+        HudObjective card = new ShipRouteObjectiveSource(() -> "C", () -> route, () -> null, Optional::empty)
                 .currentObjective().orElseThrow();
         HudRow jumps = card.rows().stream().filter(row -> "JUMPS".equals(row.label())).findFirst().orElseThrow();
 
@@ -216,7 +218,7 @@ class ShipRouteCardTest {
         stored.setStationName("Abraham Lincoln");
         stored.setContact("SOMETHING_A_LATER_BUILD_ADDED");
 
-        HudObjective card = new ShipRouteObjectiveSource(() -> "Sol", () -> legs("Sol"), () -> stored)
+        HudObjective card = new ShipRouteObjectiveSource(() -> "Sol", () -> legs("Sol"), () -> stored, Optional::empty)
                 .currentObjective().orElseThrow();
 
         assertEquals("PLOTTED ROUTE", card.title());
@@ -249,8 +251,65 @@ class ShipRouteCardTest {
         assertEquals("COLONIA", valueOf(card, "ZIEL"));
     }
 
+    private static final RefuelStation JAMESON =
+            new RefuelStation("Shinrarta Dezhra", "Jameson Memorial", "Orbis Starport", 0, 350);
+    private static final RefuelStation HUTTON =
+            new RefuelStation("Alpha Centauri", "Hutton Orbital", "Outpost", 12, 6_700_000);
+
+    private static HudObjective withPlan(RefuelPlan plan, String destination, String... legs) {
+        return new ShipRouteObjectiveSource(() -> destination, () -> legs(legs), () -> null, () -> Optional.of(plan))
+                .currentObjective().orElseThrow();
+    }
+
+    /**
+     * A ship without a fuel scoop sees where to refuel under the jumps, and that stop's dot on the track is amber.
+     * The jump is counted on the route the card shows, not taken from the plan, so the two never disagree.
+     */
+    @Test
+    void aStopOnTheRouteIsARowAndAnAmberDot() {
+        HudObjective card = withPlan(new RefuelPlan.OnRoute(JAMESON, 9, 9),
+                "Colonia", "A", "Shinrarta Dezhra", "B", "Colonia");
+
+        assertEquals(List.of("DESTINATION", "NEXT", "JUMPS", "REFUEL · JUMP 2"), labels(card));
+        HudRow refuel = HudCards.rowOf(card, "REFUEL · JUMP 2");
+        assertEquals("SHINRARTA DEZHRA", refuel.value());
+        assertEquals(HudRow.State.WARN, refuel.state());
+        assertEquals(HudRow.State.WARN, HudCards.rowOf(card, "JUMPS").track().get(1));
+        assertNotEquals(HudRow.State.WARN, HudCards.rowOf(card, "JUMPS").track().get(0));
+    }
+
+    @Test
+    void aStopHereNamesTheStation() {
+        HudObjective card = withPlan(new RefuelPlan.OnRoute(JAMESON, 0, 3), "Colonia", "A", "B", "Colonia");
+        assertEquals("JAMESON MEMORIAL", valueOf(card, "REFUEL HERE"));
+    }
+
+    @Test
+    void aDetourNamesTheSystemOffTheRouteAndMarksWhereItLeaves() {
+        HudObjective card = withPlan(new RefuelPlan.Detour(HUTTON, 1, "A", 3), "Colonia", "A", "B", "Colonia");
+        assertEquals("ALPHA CENTAURI", valueOf(card, "DETOUR · JUMP 1"));
+        assertEquals(HudRow.State.WARN, HudCards.rowOf(card, "JUMPS").track().getFirst());
+
+        HudObjective fromHere = withPlan(new RefuelPlan.Detour(HUTTON, 0, "Sol", 3), "Colonia", "A", "B", "Colonia");
+        assertEquals("ALPHA CENTAURI", valueOf(fromHere, "REFUEL DETOUR"));
+    }
+
+    @Test
+    void aRouteThatRunsDryIsRed() {
+        HudRow later = HudCards.rowOf(withPlan(new RefuelPlan.Unreachable(4, 9), "Colonia", "A", "Colonia"), "FUEL RUNS OUT");
+        assertEquals("AFTER JUMP 4", later.value());
+        assertEquals(HudRow.State.CRITICAL, later.state());
+        assertEquals("NEXT JUMP", valueOf(withPlan(new RefuelPlan.Unreachable(0, 9), "Colonia", "A", "Colonia"), "FUEL RUNS OUT"));
+    }
+
+    @Test
+    void noStopAddsNothing() {
+        assertEquals(List.of("DESTINATION", "NEXT", "JUMPS"),
+                labels(withPlan(new RefuelPlan.NoStop(), "Colonia", "A", "Colonia")));
+    }
+
     private static ShipRouteObjectiveSource source(String destination, String... legs) {
-        return new ShipRouteObjectiveSource(() -> destination, () -> legs(legs), () -> null);
+        return new ShipRouteObjectiveSource(() -> destination, () -> legs(legs), () -> null, Optional::empty);
     }
 
     /**
@@ -263,7 +322,7 @@ class ShipRouteCardTest {
         errand.setStationName(station);
         errand.setContact(ReminderContact.nameOrNull(contact));
         errand.setReminder("some sentence written for the voice");
-        return new ShipRouteObjectiveSource(() -> destination, () -> legs(legs), () -> errand);
+        return new ShipRouteObjectiveSource(() -> destination, () -> legs(legs), () -> errand, Optional::empty);
     }
 
     private static List<NavRouteDto> legs(String... names) {
