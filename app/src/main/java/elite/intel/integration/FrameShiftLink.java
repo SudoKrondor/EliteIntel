@@ -4,15 +4,19 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import elite.intel.ai.mouth.VocalisationHandle;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.eventbus.GameEventBus;
+import elite.intel.i18n.Language;
 import elite.intel.util.StringUtls;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import javax.annotation.Nullable;
 import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +31,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * The FrameShift Command side of the {@link IntegrationSocket}: who is registered, which pages it offers, and the
@@ -39,8 +44,13 @@ import java.util.regex.Pattern;
  * once. A second registration replaces the first.
  * <p>
  * The registered FrameShift may also send {@code announce}: a line Elite Intel speaks at once, in the active ship's
- * voice, as system speech - no LLM, no rewording. It is answered {@code announce_result} when accepted (queued for
- * speech, not yet heard). Length and rate are capped, so a misbehaving client cannot hold the speaker.
+ * voice, in the language the line names - no LLM, no rewording. An ordinary line is system speech the commander's
+ * voice can interrupt; a critical one is mission-critical and cuts in the way the commander's voice does. It is
+ * answered {@code announce_result} when accepted (queued for speech, not yet heard) and, when it carried an id,
+ * {@code announce_finished} once it has left the speech queue. FrameShift may withdraw an ordinary line with
+ * {@code announce_cancel}, and its unfinished ordinary lines are withdrawn when its connection closes. Length is
+ * capped, and ordinary and critical lines each have their own rate cap, so a misbehaving client cannot hold the
+ * speaker and ordinary lines cannot use up the critical ones' room.
  * <p>
  * A page may list tabs. The model picks one {@link Destination} - a page, or a tab of a page, named
  * {@code page/tab} - so a small local model chooses one value rather than pairing two; FrameShift is sent the page
@@ -101,7 +111,17 @@ public final class FrameShiftLink {
     static final int MAX_REFUSAL_LENGTH = 200;
     static final int MAX_ANNOUNCEMENT_LENGTH = 300;
     static final int MAX_ANNOUNCEMENTS = 5;
+    /**
+     * Critical lines cannot be interrupted and cut in on everything else, so a burst of them holds the speaker. Real
+     * critical alerts are rare, and three in ten seconds is already more than a commander can take in.
+     */
+    static final int MAX_CRITICAL_ANNOUNCEMENTS = 3;
     static final Duration ANNOUNCEMENT_WINDOW = Duration.ofSeconds(10);
+    /** The language each announcement code names: every {@link Language}, by {@link #announcementCode}. */
+    private static final Map<String, Language> ANNOUNCEMENT_LANGUAGES = Arrays.stream(Language.values())
+            .collect(Collectors.toUnmodifiableMap(FrameShiftLink::announcementCode, language -> language));
+    private static final String SUPPORTED_LANGUAGES = Arrays.stream(Language.values())
+            .map(FrameShiftLink::announcementCode).collect(Collectors.joining(", "));
 
     private static final Pattern PAGE_ID = Pattern.compile("[A-Za-z0-9_-]{1,32}");
     private static final Pattern LABEL_UNSAFE = Pattern.compile("[^\\p{L}\\p{N} &'./()-]");
@@ -123,13 +143,28 @@ public final class FrameShiftLink {
     private static final Pattern SYSTEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} '+.()*/-]{0,63}");
 
     private static final FrameShiftLink INSTANCE = new FrameShiftLink(DEFAULT_TIMEOUT, DEFAULT_SEARCH_TIMEOUT,
-            text -> GameEventBus.publish(new AiVoxResponseEvent(text)), System::nanoTime,
+            new MouthSpeech(), System::nanoTime,
             connected -> GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse(
                     connected ? "handler.frameshift.connected" : "handler.frameshift.disconnected"))));
 
     /** One connected program, as the socket sees it: something to send text to. Identity is the connection. */
     public interface Peer {
         void send(String text);
+    }
+
+    /** Where accepted announcements are spoken: the app's {@link MouthSpeech}, or a test's recorder. */
+    interface Speech {
+        /**
+         * Queues one line in the ship's voice and returns its handle, settled once the line has left the speech
+         * queue: failed when speech failed, completed otherwise.
+         *
+         * @param language the language {@code text} is written in; null for the commander's
+         * @param critical mission-critical: not interruptible, and it interrupts interruptible speech
+         */
+        VocalisationHandle speak(String text, @Nullable Language language, boolean critical);
+
+        /** Drops the line if it is queued, or stops it if it is playing. */
+        void cancel(VocalisationHandle line);
     }
 
     public record Tab(String id, String label) {
@@ -392,37 +427,45 @@ public final class FrameShiftLink {
     private record Pending(Peer peer, CompletableFuture<Reply> reply) {
     }
 
+    /** An accepted announcement with an id, not yet finished: who sent it, and its place in the speech queue. */
+    private record SpokenLine(Peer peer, VocalisationHandle handle, boolean critical) {
+    }
+
     private final Duration timeout;
     private final Duration searchTimeout;
-    private final Consumer<String> announcer;
+    private final Speech speech;
     private final LongSupplier nanoClock;
     private final Consumer<Boolean> connectionNotice;
     private final Map<String, Pending> pending = new ConcurrentHashMap<>();
-    /** When each recent accepted announcement arrived, oldest first; guarded by itself. */
+    /** Accepted announcements by FrameShift's id, until each leaves the speech queue. */
+    private final Map<String, SpokenLine> unfinished = new ConcurrentHashMap<>();
+    /** When each recent accepted ordinary announcement arrived, oldest first; guarded by itself. */
     private final Deque<Long> recentAnnouncements = new ArrayDeque<>();
+    /** The same for critical announcements, counted apart so ordinary lines never use up their room. */
+    private final Deque<Long> recentCriticalAnnouncements = new ArrayDeque<>();
     private volatile Registration registration;
 
     /**
      * @param timeout       how long a page opening waits for FrameShift's answer
      * @param searchTimeout how long an HGE search waits for it
-     * @param announcer speaks an accepted announcement; the app's publishes it as system speech in the ship's voice
+     * @param speech    speaks an accepted announcement; the app's hands it to the Mouth in the ship's voice
      * @param nanoClock monotonic time for the announcement rate cap
      * @param connectionNotice told {@code true} when FrameShift registers with none registered before, and
      *                         {@code false} when FrameShift itself drops the registered connection; the app's
      *                         says so aloud, so the commander knows whether "open ... in FrameShift" can work
      */
-    FrameShiftLink(Duration timeout, Duration searchTimeout, Consumer<String> announcer, LongSupplier nanoClock,
+    FrameShiftLink(Duration timeout, Duration searchTimeout, Speech speech, LongSupplier nanoClock,
                    Consumer<Boolean> connectionNotice) {
         this.timeout = timeout;
         this.searchTimeout = searchTimeout;
-        this.announcer = announcer;
+        this.speech = speech;
         this.nanoClock = nanoClock;
         this.connectionNotice = connectionNotice;
     }
 
     /** Page openings and searches share one timeout, which is all a test needs. */
-    FrameShiftLink(Duration timeout, Consumer<String> announcer, LongSupplier nanoClock) {
-        this(timeout, timeout, announcer, nanoClock, connected -> { });
+    FrameShiftLink(Duration timeout, Speech speech, LongSupplier nanoClock) {
+        this(timeout, timeout, speech, nanoClock, connected -> { });
     }
 
     public static FrameShiftLink getInstance() {
@@ -885,11 +928,14 @@ public final class FrameShiftLink {
             toolResult(peer, message);
         } else if ("announce".equals(type)) {
             announce(peer, message);
+        } else if ("announce_cancel".equals(type)) {
+            cancelAnnouncement(peer, message);
         }
     }
 
     /**
-     * A connection closed: forget it if it was FrameShift, and fail its calls now rather than at the timeout.
+     * A connection closed: forget it if it was FrameShift, fail its calls now rather than at the timeout, and
+     * withdraw its unfinished ordinary announcements. Nothing more is sent to it, not even {@code announce_finished}.
      *
      * @param byPeer the other side closed it; false when Elite Intel closed it (shutting the socket down), which
      *               is not news to the commander
@@ -904,6 +950,9 @@ public final class FrameShiftLink {
         pending.values().stream()
                 .filter(p -> p.peer() == peer)
                 .forEach(p -> p.reply().complete(new Reply.Offline()));
+        unfinished.forEach((id, line) -> {
+            if (line.peer() == peer && unfinished.remove(id, line) && !line.critical()) speech.cancel(line.handle());
+        });
     }
 
     private void register(Peer peer, JsonObject message) {
@@ -950,27 +999,98 @@ public final class FrameShiftLink {
                     "At most " + MAX_ANNOUNCEMENT_LENGTH + " characters.").toString());
             return;
         }
-        if (!admitAnnouncement()) {
-            peer.send(announceResult(id, "rate_limited", "At most " + MAX_ANNOUNCEMENTS + " announcements every "
-                    + ANNOUNCEMENT_WINDOW.toSeconds() + " seconds.").toString());
+        String languageCode = string(message, "lang");
+        Language language = languageCode == null ? null : ANNOUNCEMENT_LANGUAGES.get(languageCode);
+        if (languageCode != null && language == null) {
+            peer.send(announceResult(id, "unsupported_language", "Supported: " + SUPPORTED_LANGUAGES + ".").toString());
             return;
         }
-        announcer.accept(text);
+        // WHY a check and not a reservation: one connection's messages are handled in order, and only the registered
+        // connection gets this far, so no other announce can take the id between here and trackUntilFinished.
+        if (id != null && unfinished.containsKey(id)) {
+            peer.send(announceResult(id, "duplicate_id", "A line with this id has not finished yet.").toString());
+            return;
+        }
+        boolean critical = isTrue(message, "critical");
+        // WHY critical lines have a cap of their own: they are FrameShift's Tactical HUD Critical alerts, and one
+        // held back by a burst of ordinary lines would be the one that mattered.
+        int cap = critical ? MAX_CRITICAL_ANNOUNCEMENTS : MAX_ANNOUNCEMENTS;
+        if (!admit(critical ? recentCriticalAnnouncements : recentAnnouncements, cap)) {
+            peer.send(announceResult(id, "rate_limited", "At most " + cap + (critical ? " critical" : "")
+                    + " announcements every " + ANNOUNCEMENT_WINDOW.toSeconds() + " seconds.").toString());
+            return;
+        }
+        VocalisationHandle line = speech.speak(text, language, critical);
         peer.send(announceResult(id, null, null).toString());
+        if (id != null) trackUntilFinished(peer, id, new SpokenLine(peer, line, critical));
     }
 
-    /** True, and counted, when fewer than the cap were accepted within the window. */
-    private boolean admitAnnouncement() {
+    /**
+     * Sends {@code announce_finished} once the line has left the speech queue, unless the connection closed first.
+     * WHY registered after {@code announce_result}: a line no Mouth accepts fails at once, and FrameShift must hear
+     * it was accepted before it hears it finished.
+     */
+    private void trackUntilFinished(Peer peer, String id, SpokenLine line) {
+        unfinished.put(id, line);
+        line.handle().completion().whenComplete((ignored, failure) -> {
+            if (unfinished.remove(id, line)) sendFinished(peer, id, failure == null);
+        });
+    }
+
+    /** Called on the Mouth's thread as a line ends. */
+    private static void sendFinished(Peer peer, String id, boolean ok) {
+        try {
+            peer.send(announceFinished(id, ok).toString());
+        } catch (RuntimeException e) {
+            // WHY broad: a thread boundary. The connection can close just as the line ends, and the socket library
+            // throws its own exception for that. The line is over either way, and the close is handled by onClose.
+            log.debug("Could not tell FrameShift announcement {} finished: {}", id, e.getMessage());
+        }
+    }
+
+    /**
+     * FrameShift withdraws a line that went stale. Only the registered connection may, only for its own line, and
+     * never for a critical one; an unknown or finished id is ignored. The line's {@code announce_finished} follows.
+     */
+    private void cancelAnnouncement(Peer peer, JsonObject message) {
+        Registration reg = registration;
+        if (reg == null || reg.peer() != peer) return;
+        String id = string(message, "id");
+        SpokenLine line = id == null ? null : unfinished.get(id);
+        if (line == null || line.peer() != peer || line.critical()) return;
+        speech.cancel(line.handle());
+    }
+
+    /** True, and counted in {@code recent}, when fewer than {@code cap} were accepted within the window. */
+    private boolean admit(Deque<Long> recent, int cap) {
         long now = nanoClock.getAsLong();
         long windowStart = now - ANNOUNCEMENT_WINDOW.toNanos();
-        synchronized (recentAnnouncements) {
-            while (!recentAnnouncements.isEmpty() && recentAnnouncements.peekFirst() - windowStart <= 0) {
-                recentAnnouncements.pollFirst();
+        synchronized (recent) {
+            while (!recent.isEmpty() && recent.peekFirst() - windowStart <= 0) {
+                recent.pollFirst();
             }
-            if (recentAnnouncements.size() >= MAX_ANNOUNCEMENTS) return false;
-            recentAnnouncements.addLast(now);
+            if (recent.size() >= cap) return false;
+            recent.addLast(now);
             return true;
         }
+    }
+
+    /**
+     * The code an announcement names {@code language} by: the ISO 639-1 code, and {@code pt-BR} for Brazilian
+     * Portuguese. Exhaustive, so a new {@link Language} cannot be added without FrameShift being able to name it.
+     */
+    private static String announcementCode(Language language) {
+        return switch (language) {
+            case EN -> "en";
+            case RU -> "ru";
+            case UK -> "uk";
+            case DE -> "de";
+            case FR -> "fr";
+            case ES -> "es";
+            case PT -> "pt";
+            case PTBZ -> "pt-BR";
+            case IT -> "it";
+        };
     }
 
     private void toolResult(Peer peer, JsonObject message) {
@@ -982,8 +1102,13 @@ public final class FrameShiftLink {
     }
 
     private static boolean isOk(JsonObject message) {
-        JsonElement ok = message.get("ok");
-        return ok != null && ok.isJsonPrimitive() && ok.getAsBoolean();
+        return isTrue(message, "ok");
+    }
+
+    /** True only for a JSON {@code true}; missing or any other value is false. */
+    private static boolean isTrue(JsonObject message, String field) {
+        JsonElement value = message.get(field);
+        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isBoolean() && value.getAsBoolean();
     }
 
     private static JsonObject error(JsonObject message) {
@@ -1098,18 +1223,30 @@ public final class FrameShiftLink {
         return reply;
     }
 
+    private static JsonObject announceFinished(String id, boolean ok) {
+        JsonObject message = new JsonObject();
+        message.addProperty("version", PROTOCOL_VERSION);
+        message.addProperty("type", "announce_finished");
+        message.addProperty("id", id);
+        message.addProperty("ok", ok);
+        return message;
+    }
+
+    /** An acceptance offers the speech lifecycle ({@code announce_finished}, {@code announce_cancel}). */
     private static JsonObject registered(boolean ok, String code, String text) {
         JsonObject reply = new JsonObject();
         reply.addProperty("version", PROTOCOL_VERSION);
         reply.addProperty("type", "integration.registered");
         reply.addProperty("client", CLIENT);
         reply.addProperty("ok", ok);
-        if (!ok) {
-            JsonObject error = new JsonObject();
-            error.addProperty("code", code);
-            error.addProperty("message", text);
-            reply.add("error", error);
+        if (ok) {
+            reply.addProperty("speechLifecycle", true);
+            return reply;
         }
+        JsonObject error = new JsonObject();
+        error.addProperty("code", code);
+        error.addProperty("message", text);
+        reply.add("error", error);
         return reply;
     }
 

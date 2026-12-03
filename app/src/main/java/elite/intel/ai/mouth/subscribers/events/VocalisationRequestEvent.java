@@ -80,8 +80,26 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not.
      */
     public static VocalisationRequestEvent missionCritical(String textToVoice) {
+        return missionCritical(textToVoice, null);
+    }
+
+    /**
+     * A mission-critical line written in {@code textLanguage}, or in the commander's when null: another program's
+     * line (a FrameShift Command announcement) that says which language it wrote.
+     */
+    public static VocalisationRequestEvent missionCritical(String textToVoice, @Nullable Language textLanguage) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, null,
-                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, null);
+                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, textLanguage);
+    }
+
+    /**
+     * Interruptible system speech, as an {@link AiVoxResponseEvent} without a completion future is routed, written
+     * in {@code textLanguage}, or in the commander's when null: another program's line (a FrameShift Command
+     * announcement) that says which language it wrote. The caller observes completion through {@link #handle()}.
+     */
+    public static VocalisationRequestEvent systemSpeech(String textToVoice, @Nullable Language textLanguage) {
+        return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, null,
+                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, false, textLanguage);
     }
 
     private VocalisationRequestEvent(
@@ -176,7 +194,8 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
 
     /**
      * The language the text is written in, when its publisher said: a radio transmission, which may be the game
-     * client's words or ours. Null for everything else, which we wrote in the commander's language.
+     * client's words or ours, or a FrameShift Command announcement, which names its own. Null for everything else,
+     * which we wrote in the commander's language.
      */
     public @Nullable Language getTextLanguage() {
         return textLanguage;

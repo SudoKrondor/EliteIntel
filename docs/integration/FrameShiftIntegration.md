@@ -66,8 +66,11 @@ FrameShift that declares no such tool is never offered the search.
 The reply:
 
 ```json
-{"version": 1, "type": "integration.registered", "client": "frameshift-command", "ok": true}
+{"version": 1, "type": "integration.registered", "client": "frameshift-command", "ok": true, "speechLifecycle": true}
 ```
+
+`speechLifecycle` says this Elite Intel reports when each announcement has finished and takes cancellations (see
+[FrameShift sends an announcement](#frameshift-sends-an-announcement)). A refused registration does not carry it.
 
 The page list goes into the LLM prompt, so Elite Intel keeps it short and plain:
 
@@ -128,12 +131,20 @@ Replies are matched to calls by `id`. A reply counts only if it arrives on the c
 
 ```json
 {"version": 1, "type": "announce", "id": "a-17", "source": "frameshift-command",
- "text": "Materials restocked. You can craft the module now."}
+ "text": "Materials restocked. You can craft the module now.", "lang": "en", "critical": false}
 ```
 
-Elite Intel speaks `text` word for word, in the active ship's voice, through the same path as its own system
-speech. No LLM sees it, and nothing rewords or translates it, so FrameShift sends it in the language the user
-should hear. It can be interrupted, like any of Elite Intel's system speech.
+Elite Intel speaks `text` word for word, in the active ship's voice, through its own speech queue. No LLM sees it,
+and nothing rewords or translates it.
+
+- `lang` is the language `text` is written in: `en`, `ru`, `uk`, `de`, `fr`, `es`, `pt`, `pt-BR` or `it`, exactly as
+  written. Elite Intel reads the line in that language whatever the user's own is. Without `lang` it reads it
+  in the user's language. The Google voice reads every line in the user's language, `lang` or not.
+- Without `critical`, or with `false`, the line is ordinary system speech: the user's voice can interrupt it.
+- With `critical: true` it is mission-critical, like Elite Intel's own safety callouts: the user's voice
+  cannot interrupt it. It stops interruptible speech in progress and drops queued interruptible speech (VEGA's
+  answers among them), exactly as the user's voice does, unless a mission-critical line is playing; then it
+  waits behind that line. Only a JSON `true` counts.
 
 The reply means the line was accepted and queued for speech, not that it has been heard:
 
@@ -145,8 +156,11 @@ The reply means the line was accepted and queued for speech, not that it has bee
 
 - Control characters become spaces, runs of white space become one space, and the text is trimmed.
 - At most 300 characters after that. A longer line is refused, not cut.
-- At most 5 accepted announcements in any 10 seconds. A line past that is refused. Nothing is queued for
-  later.
+- At most 5 accepted ordinary announcements in any 10 seconds, and, counted apart, at most 3 critical ones. A line
+  past its cap is refused. Nothing is queued for later. Ordinary lines never use up the critical lines' room, and a
+  refused line is not counted.
+- An `id` may not be reused while the line that carried it has not finished. Once its `announce_finished` is sent,
+  the `id` is free again.
 
 A refused line replies `"ok": false` with `"error": {"code", "message"}`:
 
@@ -155,7 +169,34 @@ A refused line replies `"ok": false` with `"error": {"code", "message"}`:
 | `not_registered` | the connection has not registered, or another one has registered since |
 | `empty_text` | `text` is missing, or nothing is left after cleaning |
 | `text_too_long` | more than 300 characters |
-| `rate_limited` | 5 lines were already accepted in the last 10 seconds |
+| `unsupported_language` | `lang` is not one of the codes above |
+| `duplicate_id` | a line with this `id` was accepted and has not finished |
+| `rate_limited` | 5 ordinary lines, or 3 critical ones, were already accepted in the last 10 seconds |
+
+#### Finished
+
+Once an accepted line with an `id` has left the speech queue, whether spoken to the end, interrupted or
+cancelled, Elite Intel sends exactly one:
+
+```json
+{"version": 1, "type": "announce_finished", "id": "a-17", "ok": true}
+```
+
+`ok` is `false` only when speech failed: no speech engine took the line, or synthesis or playback failed. A line
+without an `id` gets none. A line that fails at once still gets its `announce_result` first.
+
+#### Cancel
+
+FrameShift withdraws a line that went stale before it was heard:
+
+```json
+{"version": 1, "type": "announce_cancel", "id": "a-17", "source": "frameshift-command"}
+```
+
+A queued line is dropped and a playing one stops, and its `announce_finished` follows. Only the registered
+connection may cancel, and only its own lines. A critical line cannot be cancelled. An unknown or finished `id` is
+ignored, and nothing is answered. When a connection closes, Elite Intel cancels its unfinished ordinary lines the
+same way and sends it nothing more; its critical lines play on.
 
 ## What the user hears after a tool call
 
@@ -171,9 +212,13 @@ Elite Intel queues nothing. It speaks one line from `responses*.properties`, `ha
 
 The spoken name is the page's label, or the page's and the tab's joined: "Materials, Manufactured".
 
-`FrameShiftLink` publishes an announcement as an `AiVoxResponseEvent`, with no voice named, so the Mouth uses
-the active ship's voice. The link takes the announcer and the clock as constructor arguments, so its tests can
-check what was spoken and step the rate window without a TTS engine or a wait.
+`FrameShiftLink` hands an announcement to its `Speech`, which returns the line's `VocalisationHandle`; the link
+sends `announce_finished` when that handle settles and cancels a line through it. The app's `Speech` is
+`MouthSpeech`: it builds the `VocalisationRequestEvent` itself (`systemSpeech`, interruptible, or `missionCritical`,
+after a global `TTSInterruptEvent` for a critical line), with the line's language and no voice named, so the Mouth
+uses the active ship's voice, and hands it over through `VocalisationRouter.publishToMouth`. Cancelling publishes a
+`TTSInterruptEvent` for the request's id. The link takes the speech and the clock as constructor arguments, so its
+tests can check what was spoken, settle lines and step the rate window without a TTS engine or a wait.
 
 ## How the tool reaches the model
 

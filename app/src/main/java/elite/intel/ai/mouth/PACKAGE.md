@@ -67,6 +67,7 @@ does not touch it.
 | `voiceName` | `String` (nullable) | Override voice; null draws a cast voice for radio or uses the provider default for ordinary speech |
 | `canBeInterrupted` | `boolean` | Whether `TTSInterruptEvent` mid-playback should abort this utterance |
 | `isRadio` | `boolean` | Route through the local radio engine; use its enhanced or baseline radio processor |
+| `textLanguage` | `Language` (nullable) | The language the text is written in, when its publisher said (a radio transmission, a FrameShift Command announcement); null reads it in the commander's. Supertonic honours it per request (`SherpaOnnxTTS.languageOf`); Google ignores it |
 | `handle` | `VocalisationHandle` | Request id, interruptibility, ownership, and exactly-once completion |
 | `completionFuture` | `CompletableFuture<Void>` | The handle's non-null future; completed after final playback or another terminal outcome |
 
@@ -79,6 +80,8 @@ radio transmissions to `VocalisationRequestEvent` on the main EventBus. VEGA spe
 
 **`AiVoxResponseEvent` special handling**: If the event carries a
 `CompletableFuture`, `VocalisationRouter` passes it through to `VocalisationRequestEvent`; otherwise the request creates its own future. The eligible active Mouth claims the request's `VocalisationHandle` during the same EventBus dispatch. Guava queues reentrant posts, so the no-Mouth check runs through `GameEventBus.afterCurrentDispatch` only after the outer post has drained; checking immediately after a nested `publish` would reject the request before a Mouth sees it. Only the handle publishes `IsSpeakingEvent`, using a process-wide active-request count, so overlapping requests cannot report a false idle state. STT continues listening while the state is true and treats a commander transcript as barge-in.
+
+**FrameShift Command announcements** do not pass through a vox event. `integration.MouthSpeech` needs each line's handle (to report `announce_finished` and to cancel the line by its request id), so it builds the request itself - `VocalisationRequestEvent.systemSpeech(text, language)` for an ordinary line (interruptible, like an `AiVoxResponseEvent` without a future) or `missionCritical(text, language)` for a critical one, after a global `TTSInterruptEvent` so it cuts in the way barge-in does - and hands it over through `VocalisationRouter.publishToMouth`, which keeps the no-Mouth check. See `docs/integration/FrameShiftIntegration.md`.
 
 **`RadioTransmissionEvent` special handling**: The router sets `isRadio=true` on the resulting
 `VocalisationRequestEvent`; Supertonic, the radio engine `RadioVoicing` names for every game client, draws a voice from its own cast when the request does not name one. Cloud mouths ignore it. The words are the

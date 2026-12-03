@@ -509,8 +509,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     /**
      * The language the request's text is written in. A radio transmission says which, because a radio line can be
      * either the game client's prose relayed from the journal or a line we composed (a docking grant) in the
-     * commander's language. Everything else - narration, a carrier voice audition, a system callout - we wrote
-     * in the commander's language.
+     * commander's language. A FrameShift Command announcement says which too, since FrameShift wrote it. Everything
+     * else - narration, a carrier voice audition, a system callout - we wrote in the commander's language.
      * <p>
      * Supertonic takes the language per call, so each task is read in its own language.
      */

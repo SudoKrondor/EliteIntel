@@ -4,6 +4,7 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.ears.IsSpeakingEvent;
 import elite.intel.ai.mouth.subscribers.events.AiVoxDemoEvent;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
 import elite.intel.eventbus.GameEventBus;
@@ -106,6 +107,22 @@ class VocalisationRouterTest {
     @Test
     void speechWeWroteStatesNoLanguageAndSoReadsInTheCommanders() {
         assertNull(new VocalisationRequestEvent("course plotted", AiVoxResponseEvent.class, true).getTextLanguage());
+    }
+
+    @Test
+    void anotherProgramsLineCarriesTheLanguageItWasWrittenIn() {
+        VocalisationRequestEvent ordinary = VocalisationRequestEvent.systemSpeech("Signale erkannt.", Language.DE);
+        assertEquals(Language.DE, ordinary.getTextLanguage());
+        assertTrue(ordinary.canBeInterrupted());
+        assertTrue(ordinary.handle().interruptible());
+        assertEquals(AiVoxResponseEvent.class, ordinary.getOriginType());
+
+        VocalisationRequestEvent critical = VocalisationRequestEvent.missionCritical("Corps critique.", Language.FR);
+        assertEquals(Language.FR, critical.getTextLanguage());
+        assertFalse(critical.canBeInterrupted());
+        assertFalse(critical.handle().interruptible());
+        assertEquals(MissionCriticalAnnouncementEvent.class, critical.getOriginType());
+        assertTrue(critical.isVegaSpeech(), "the same as Elite Intel's own mission-critical callouts");
     }
 
     private <T> T register(T subscriber) {

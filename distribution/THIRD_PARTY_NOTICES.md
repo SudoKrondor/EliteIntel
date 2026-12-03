@@ -60,10 +60,11 @@ The dependency is unmodified and is included in `elite_intel.jar` by the Gradle 
 
 `tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11` bundles the quantized ONNX weights and voice data for Supertone Inc.'s Supertonic-3 text-to-speech model, run locally through the sherpa-onnx JNI bindings as EliteIntel's offline TTS engine.
 
-- License: MIT License, Copyright (c) 2025 Supertone Inc. The full text is included alongside the model files as `LICENSE`.
+- License: BigScience OpenRAIL-M License, including its use restrictions. It covers the model weights and every voice style in `voice.bin`, fitted ones included. The full text is included alongside the model files as `LICENSE-OpenRAIL-M.txt`.
+- Supertone's sample code is under the MIT License, Copyright (c) 2025 Supertone Inc.; that text, as shipped in the upstream archive, is `LICENSE`. It does not cover the model.
 
-The model is unmodified and distributed as downloaded from the
-[k2-fsa/sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases).
+The model files are unmodified and distributed as downloaded from the
+[k2-fsa/sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases), except `voice.bin`. EliteIntel replaces it with its own voice styles: the 10 upstream presets and voices fitted by the supertonic-voices project to Kokoro-82M (Apache-2.0) targets. None of Kokoro-82M ships with the app.
 
 ## RUAccent Russian stress models
 

@@ -62,8 +62,20 @@ public class VocalisationRouter {
         publishToMouth(VocalisationRequestEvent.transmission(event));
     }
 
-    private static void publishToMouth(VocalisationRequestEvent request) {
+    /**
+     * Hands a request to the active Mouth, and fails its handle if no Mouth claimed it. Also used by a producer
+     * that needs the request's handle itself (FrameShift Command's announcements), so it builds the request.
+     */
+    public static void publishToMouth(VocalisationRequestEvent request) {
         GameEventBus.publish(request);
+        rejectIfNoMouthClaims(request);
+    }
+
+    /**
+     * Fails the handle of a request just published if no Mouth claimed it: for a producer that publishes it
+     * itself (the VEGA speech gateway, through its own publisher).
+     */
+    public static void rejectIfNoMouthClaims(VocalisationRequestEvent request) {
         // Reentrant Guava posts are queued: from an AiVoxResponseEvent subscriber, publish() returns before the
         // Mouth sees this request. Check ownership only after that queue has drained.
         GameEventBus.afterCurrentDispatch(() -> request.handle().rejectIfUnclaimed(new IllegalStateException(

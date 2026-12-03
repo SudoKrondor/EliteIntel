@@ -2,6 +2,8 @@ package elite.intel.integration;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import elite.intel.ai.mouth.VocalisationHandle;
+import elite.intel.i18n.Language;
 import elite.intel.integration.FrameShiftLink.Destination;
 import elite.intel.integration.FrameShiftLink.OpenResult;
 import elite.intel.integration.FrameShiftLink.Page;
@@ -10,7 +12,9 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.OptionalInt;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
@@ -48,9 +52,39 @@ class FrameShiftLinkTest {
         }
     }
 
-    private final List<String> spoken = new CopyOnWriteArrayList<>();
+    /** One line handed to speech, with the handle the test settles as the Mouth would. */
+    private record Spoken(String text, Language language, boolean critical, VocalisationHandle handle) {
+    }
+
+    /** Records what it is asked to speak; a cancelled line is settled as the Mouth settles an interrupted one. */
+    private static final class FakeSpeech implements FrameShiftLink.Speech {
+        final List<Spoken> lines = new CopyOnWriteArrayList<>();
+        final List<VocalisationHandle> cancelled = new CopyOnWriteArrayList<>();
+        /** Fail every line at once, as when no Mouth is running. */
+        volatile boolean noMouth;
+
+        @Override
+        public VocalisationHandle speak(String text, Language language, boolean critical) {
+            VocalisationHandle handle = new VocalisationHandle(UUID.randomUUID().toString(), !critical, null);
+            if (noMouth) handle.rejectIfUnclaimed(new IllegalStateException("no Mouth"));
+            lines.add(new Spoken(text, language, critical, handle));
+            return handle;
+        }
+
+        @Override
+        public void cancel(VocalisationHandle line) {
+            cancelled.add(line);
+            line.complete();
+        }
+
+        List<String> texts() {
+            return lines.stream().map(Spoken::text).toList();
+        }
+    }
+
+    private final FakeSpeech speech = new FakeSpeech();
     private volatile long now = 0;
-    private final FrameShiftLink link = new FrameShiftLink(Duration.ofSeconds(5), spoken::add, () -> now);
+    private final FrameShiftLink link = new FrameShiftLink(Duration.ofSeconds(5), speech, () -> now);
 
     @Test
     void registrationStoresThePagesAndIsAnswered() {
@@ -64,6 +98,17 @@ class FrameShiftLinkTest {
         assertEquals("frameshift-command", reply.get("client").getAsString());
         assertTrue(reply.get("ok").getAsBoolean());
         assertEquals(1, reply.get("version").getAsInt());
+        assertTrue(reply.get("speechLifecycle").getAsBoolean());
+    }
+
+    @Test
+    void aRefusedRegistrationOffersNoSpeechLifecycle() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, """
+                {"version":1,"type":"integration.register","client":"someone-else","pages":[{"id":"x"}]}""");
+
+        assertFalse(peer.last().get("ok").getAsBoolean());
+        assertFalse(peer.last().has("speechLifecycle"));
     }
 
     @Test
@@ -281,7 +326,7 @@ class FrameShiftLinkTest {
 
     @Test
     void aReplyFromAnotherConnectionIsIgnored() throws Exception {
-        FrameShiftLink quick = new FrameShiftLink(Duration.ofMillis(300), spoken::add, () -> now);
+        FrameShiftLink quick = new FrameShiftLink(Duration.ofMillis(300), speech, () -> now);
         FakePeer peer = new FakePeer();
         quick.onMessage(peer, REGISTER);
 
@@ -295,7 +340,7 @@ class FrameShiftLinkTest {
 
     @Test
     void noReplyTimesOut() {
-        FrameShiftLink quick = new FrameShiftLink(Duration.ofMillis(100), spoken::add, () -> now);
+        FrameShiftLink quick = new FrameShiftLink(Duration.ofMillis(100), speech, () -> now);
         quick.onMessage(new FakePeer(), REGISTER);
 
         assertInstanceOf(OpenResult.TimedOut.class, quick.openPage("materials"));
@@ -340,7 +385,7 @@ class FrameShiftLinkTest {
     @Test
     void connectingAndDroppingAreSaidOnceEach() {
         List<Boolean> notices = new CopyOnWriteArrayList<>();
-        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, notices::add);
         FakePeer first = new FakePeer();
         FakePeer second = new FakePeer();
 
@@ -358,7 +403,7 @@ class FrameShiftLinkTest {
     @Test
     void closingTheSocketOurselvesIsNotAnnounced() {
         List<Boolean> notices = new CopyOnWriteArrayList<>();
-        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), spoken::add, () -> now, notices::add);
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, notices::add);
         FakePeer peer = new FakePeer();
         noticed.onMessage(peer, REGISTER);
         noticed.onClose(peer, false);
@@ -383,7 +428,7 @@ class FrameShiftLinkTest {
         link.onMessage(peer, REGISTER);
         link.onMessage(peer, announce("a1", "  Materials\nrestocked  "));
 
-        assertEquals(List.of("Materials restocked"), spoken);
+        assertEquals(List.of("Materials restocked"), speech.texts());
         JsonObject reply = peer.last();
         assertEquals("announce_result", reply.get("type").getAsString());
         assertEquals("a1", reply.get("id").getAsString());
@@ -395,7 +440,7 @@ class FrameShiftLinkTest {
         FakePeer peer = new FakePeer();
         link.onMessage(peer, announce("a1", "Hello"));
 
-        assertTrue(spoken.isEmpty());
+        assertTrue(speech.lines.isEmpty());
         assertEquals("not_registered", peer.last().getAsJsonObject("error").get("code").getAsString());
     }
 
@@ -405,7 +450,7 @@ class FrameShiftLinkTest {
         FakePeer stranger = new FakePeer();
         link.onMessage(stranger, announce("a1", "Hello"));
 
-        assertTrue(spoken.isEmpty());
+        assertTrue(speech.lines.isEmpty());
         assertEquals("not_registered", stranger.last().getAsJsonObject("error").get("code").getAsString());
     }
 
@@ -420,7 +465,7 @@ class FrameShiftLinkTest {
         link.onMessage(peer, announce("a2", "x".repeat(FrameShiftLink.MAX_ANNOUNCEMENT_LENGTH + 1)));
         assertEquals("text_too_long", peer.last().getAsJsonObject("error").get("code").getAsString());
 
-        assertTrue(spoken.isEmpty());
+        assertTrue(speech.lines.isEmpty());
     }
 
     @Test
@@ -432,13 +477,265 @@ class FrameShiftLinkTest {
         }
         link.onMessage(peer, announce("over", "One too many"));
 
-        assertEquals(FrameShiftLink.MAX_ANNOUNCEMENTS, spoken.size());
+        assertEquals(FrameShiftLink.MAX_ANNOUNCEMENTS, speech.lines.size());
         assertEquals("rate_limited", peer.last().getAsJsonObject("error").get("code").getAsString());
 
         now += FrameShiftLink.ANNOUNCEMENT_WINDOW.toNanos() + 1;
         link.onMessage(peer, announce("later", "Back again"));
         assertTrue(peer.last().get("ok").getAsBoolean());
-        assertEquals("Back again", spoken.getLast());
+        assertEquals("Back again", speech.texts().getLast());
+    }
+
+    // --- Speech lifecycle ---
+
+    private static String announce(String id, String text, String lang, boolean critical) {
+        JsonObject o = JsonParser.parseString(announce(id, text)).getAsJsonObject();
+        o.addProperty("lang", lang);
+        o.addProperty("critical", critical);
+        return o.toString();
+    }
+
+    private static String cancel(String id) {
+        return """
+                {"version":1,"type":"announce_cancel","id":"%s","source":"frameshift-command"}""".formatted(id);
+    }
+
+    /** The {@code announce_finished} messages a peer was sent, in order. */
+    private static List<JsonObject> finished(FakePeer peer) {
+        return peer.sent.stream()
+                .map(text -> JsonParser.parseString(text).getAsJsonObject())
+                .filter(o -> "announce_finished".equals(o.get("type").getAsString()))
+                .toList();
+    }
+
+    @Test
+    void eachLanguageCodeIsReadInItsLanguage() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        Map<String, Language> expected = Map.of("en", Language.EN, "ru", Language.RU, "uk", Language.UK,
+                "de", Language.DE, "fr", Language.FR, "es", Language.ES, "pt", Language.PT,
+                "pt-BR", Language.PTBZ, "it", Language.IT);
+        expected.forEach((code, language) -> {
+            now += FrameShiftLink.ANNOUNCEMENT_WINDOW.toNanos() + 1; // nine lines are more than the rate cap allows
+            link.onMessage(peer, announce("l-" + code, "Line", code, false));
+            assertTrue(peer.last().get("ok").getAsBoolean(), code);
+            assertEquals(language, speech.lines.getLast().language(), code);
+        });
+    }
+
+    @Test
+    void aLineWithoutALanguageIsReadInTheCommanders() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+
+        assertNull(speech.lines.getLast().language(), "no language stated means the Mouth's own, the commander's");
+    }
+
+    @Test
+    void anUnsupportedLanguageIsRefusedAndNotCounted() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        for (String code : List.of("ja", "EN", "pt-br")) {
+            link.onMessage(peer, announce("a-" + code, "Hello", code, false));
+            assertEquals("unsupported_language", peer.last().getAsJsonObject("error").get("code").getAsString(), code);
+        }
+        assertEquals("Supported: en, ru, uk, de, fr, es, pt, pt-BR, it.",
+                peer.last().getAsJsonObject("error").get("message").getAsString());
+        assertTrue(speech.lines.isEmpty());
+
+        for (int i = 0; i < FrameShiftLink.MAX_ANNOUNCEMENTS; i++) {
+            link.onMessage(peer, announce("b" + i, "Line " + i));
+            assertTrue(peer.last().get("ok").getAsBoolean(), "a refused line must not use up the rate cap");
+        }
+    }
+
+    @Test
+    void onlyALineMarkedCriticalIsSpokenAsCritical() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("plain", "Hello"));
+        link.onMessage(peer, announce("ordinary", "Hello", "en", false));
+        link.onMessage(peer, announce("critical", "Hull critical", "en", true));
+
+        assertEquals(List.of(false, false, true), speech.lines.stream().map(Spoken::critical).toList());
+    }
+
+    @Test
+    void ordinaryLinesDoNotUseUpTheCriticalCap() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        for (int i = 0; i < FrameShiftLink.MAX_ANNOUNCEMENTS; i++) {
+            link.onMessage(peer, announce("a" + i, "Line " + i));
+        }
+        link.onMessage(peer, announce("c1", "Shields down", "en", true));
+        assertTrue(peer.last().get("ok").getAsBoolean());
+
+        link.onMessage(peer, announce("over", "One too many"));
+        assertEquals("rate_limited", peer.last().getAsJsonObject("error").get("code").getAsString());
+    }
+
+    @Test
+    void criticalLinesHaveACapOfTheirOwn() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        for (int i = 0; i < FrameShiftLink.MAX_CRITICAL_ANNOUNCEMENTS; i++) {
+            link.onMessage(peer, announce("c" + i, "Hull " + i, "en", true));
+            assertTrue(peer.last().get("ok").getAsBoolean());
+        }
+        link.onMessage(peer, announce("c-over", "Hull again", "en", true));
+        assertEquals("rate_limited", peer.last().getAsJsonObject("error").get("code").getAsString());
+        assertEquals(FrameShiftLink.MAX_CRITICAL_ANNOUNCEMENTS, speech.lines.size());
+
+        link.onMessage(peer, announce("after", "Ordinary again"));
+        assertTrue(peer.last().get("ok").getAsBoolean(), "critical lines must not use up the ordinary cap");
+
+        now += FrameShiftLink.ANNOUNCEMENT_WINDOW.toNanos() + 1;
+        link.onMessage(peer, announce("c-later", "Hull critical", "en", true));
+        assertTrue(peer.last().get("ok").getAsBoolean(), "the critical window slides too");
+    }
+
+    @Test
+    void anIdStillInUseIsRefusedAndTheFirstLineStillFinishes() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "First"));
+        link.onMessage(peer, announce("a1", "Second"));
+
+        assertEquals("duplicate_id", peer.last().getAsJsonObject("error").get("code").getAsString());
+        assertEquals(List.of("First"), speech.texts());
+
+        speech.lines.getFirst().handle().complete();
+        assertEquals(1, finished(peer).size());
+
+        link.onMessage(peer, announce("a1", "Third"));
+        assertTrue(peer.last().get("ok").getAsBoolean(), "a finished line's id may be used again");
+    }
+
+    @Test
+    void aRefusedDuplicateIsNotCounted() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "First"));
+        link.onMessage(peer, announce("a1", "Again"));
+        for (int i = 1; i < FrameShiftLink.MAX_ANNOUNCEMENTS; i++) {
+            link.onMessage(peer, announce("b" + i, "Line " + i));
+            assertTrue(peer.last().get("ok").getAsBoolean(), "a refused duplicate must not use up the rate cap");
+        }
+    }
+
+    @Test
+    void finishedIsSentOnceWhenTheLineLeavesTheQueue() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+        assertTrue(finished(peer).isEmpty(), "accepted is not heard");
+
+        VocalisationHandle line = speech.lines.getLast().handle();
+        line.complete();
+        line.complete();
+
+        List<JsonObject> finished = finished(peer);
+        assertEquals(1, finished.size());
+        assertEquals("a1", finished.getFirst().get("id").getAsString());
+        assertTrue(finished.getFirst().get("ok").getAsBoolean());
+        assertEquals(1, finished.getFirst().get("version").getAsInt());
+    }
+
+    @Test
+    void finishedIsNotOkWhenSpeechFailed() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+        speech.lines.getLast().handle().fail(new IllegalStateException("synthesis failed"));
+
+        assertFalse(finished(peer).getFirst().get("ok").getAsBoolean());
+    }
+
+    @Test
+    void aLineNoMouthTookIsAcceptedThenFinishedNotOk() {
+        speech.noMouth = true;
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+
+        List<String> types = peer.sent.stream().skip(1)
+                .map(text -> JsonParser.parseString(text).getAsJsonObject().get("type").getAsString()).toList();
+        assertEquals(List.of("announce_result", "announce_finished"), types);
+        assertFalse(finished(peer).getFirst().get("ok").getAsBoolean());
+    }
+
+    @Test
+    void aLineWithoutAnIdGetsNoFinished() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, """
+                {"version":1,"type":"announce","source":"frameshift-command","text":"Hello"}""");
+        speech.lines.getLast().handle().complete();
+
+        assertTrue(finished(peer).isEmpty());
+    }
+
+    @Test
+    void theRegisteredPeerCancelsAQueuedLineAndHearsItFinished() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+        VocalisationHandle line = speech.lines.getLast().handle();
+
+        link.onMessage(peer, cancel("a1"));
+
+        assertEquals(List.of(line), speech.cancelled);
+        assertEquals(1, finished(peer).size());
+        assertTrue(finished(peer).getFirst().get("ok").getAsBoolean());
+
+        link.onMessage(peer, cancel("a1"));
+        assertEquals(1, speech.cancelled.size(), "a finished line is not cancelled again");
+    }
+
+    @Test
+    void anUnknownIdOrAnotherConnectionsCancelIsIgnored() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "Hello"));
+
+        link.onMessage(peer, cancel("nope"));
+        link.onMessage(new FakePeer(), cancel("a1"));
+
+        assertTrue(speech.cancelled.isEmpty());
+        assertTrue(finished(peer).isEmpty());
+    }
+
+    @Test
+    void aCriticalLineCannotBeCancelled() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("c1", "Hull critical", "en", true));
+
+        link.onMessage(peer, cancel("c1"));
+
+        assertTrue(speech.cancelled.isEmpty());
+        assertTrue(finished(peer).isEmpty());
+        speech.lines.getLast().handle().complete();
+        assertEquals(1, finished(peer).size(), "a critical line still reports when it finishes");
+    }
+
+    @Test
+    void closingTheConnectionCancelsItsUnfinishedOrdinaryLinesAndSendsNothingMore() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announce("a1", "First"));
+        link.onMessage(peer, announce("a2", "Second"));
+        link.onMessage(peer, announce("c1", "Hull critical", "en", true));
+        speech.lines.getFirst().handle().complete();
+        int sentBeforeClose = peer.sent.size();
+
+        link.onClose(peer, true);
+
+        assertEquals(List.of(speech.lines.get(1).handle()), speech.cancelled,
+                "only the unfinished ordinary line is cancelled; the critical one plays on");
+        speech.lines.getLast().handle().complete();
+        assertEquals(sentBeforeClose, peer.sent.size(), "nothing is sent to a closed connection");
     }
 
     // --- High Grade Emissions search ---

@@ -2,6 +2,7 @@ package elite.intel.ai.brain.vega.speech;
 
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
+import elite.intel.ai.mouth.subscribers.VocalisationRouter;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.ai.mouth.subscribers.events.TTSInterruptEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
@@ -59,11 +60,8 @@ public final class VegaSpeechGateway implements SpeechGateway {
         VocalisationRequestEvent event = VocalisationRequestEvent.trackedVega(
                 request.requestId(), request.text(), ORIGIN, true, done);
         try {
-            // Same-thread EventBus delivery may still be reentrant/queued. Check after the complete current
-            // dispatch so a Mouth receiving this from inside another subscriber gets its chance to claim.
             publisher.accept(event);
-            GameEventBus.afterCurrentDispatch(() -> event.handle().rejectIfUnclaimed(new IllegalStateException(
-                    "No active Mouth accepted speech request " + request.requestId())));
+            VocalisationRouter.rejectIfNoMouthClaims(event);
         } catch (RuntimeException failure) {
             if (!event.handle().rejectIfUnclaimed(failure)) {
                 event.handle().fail(failure);
