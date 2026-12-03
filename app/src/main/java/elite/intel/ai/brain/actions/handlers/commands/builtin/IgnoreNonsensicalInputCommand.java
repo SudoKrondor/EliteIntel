@@ -14,15 +14,14 @@ import elite.intel.session.Status;
 public final class IgnoreNonsensicalInputCommand implements IntelCommand {
     public static final String ID = "ignore_nonsensical_input";
 
-
     @Override
     public String id() {
         return ID;
     }
 
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    /** One of VEGA's own controls, so it is offered with the game closed, at its main menu or behind another window. */
     @Override
-    public boolean needsGameLoaded() {
+    public boolean needsGameInFocus() {
         return false;
     }
 

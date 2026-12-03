@@ -7,6 +7,9 @@ import elite.intel.ai.brain.actions.IntelActionContext;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.DeployHardpointsCommand;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.IgnoreNonsensicalInputCommand;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.ToggleRadioCommand;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.WakeupCommand;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.SleepCommand;
+import elite.intel.ai.brain.actions.handlers.commands.builtin.InterruptCommand;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.TransferPowerToWeaponsCommand;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.queries.GeneralConversationQuery;
@@ -80,8 +83,8 @@ class GameToolCandidatesTest {
         return new GameToolCandidates(commands, queries, macros, status, Language.EN);
     }
 
-    /** Fake command that is always visible and needs the game loaded or not, as told. */
-    private static IntelAction command(String id, boolean needsGameLoaded) {
+    /** Fake command that is always visible and needs the focused game or not, as told. */
+    private static IntelAction command(String id, boolean needsGameInFocus) {
         return new IntelAction() {
             @Override
             public String id() {
@@ -89,8 +92,8 @@ class GameToolCandidatesTest {
             }
 
             @Override
-            public boolean needsGameLoaded() {
-                return needsGameLoaded;
+            public boolean needsGameInFocus() {
+                return needsGameInFocus;
             }
 
             @Override
@@ -223,20 +226,31 @@ class GameToolCandidatesTest {
     }
 
     @Test
-    void withNoGameLoadedOnlyActionsThatWorkWithoutItAreOffered() {
+    void withNoGameLoadedOnlyVegasOwnControlsAreOffered() {
         Map<String, IntelAction> commands = Map.of(
                 "deploy_hardpoints", command("deploy_hardpoints", true),
-                "toggle_radio", command("toggle_radio", false));
+                "wakeup", command("wakeup", false));
         Map<String, IntelAction> queries = Map.of("query_missions", action("query_missions", true));
         List<CustomCommandDefinition> macros = List.of(macro("my_macro", "do the thing"));
 
         GameToolCandidates closed = candidates(commands, queries, macros, NOT_IN_GAME);
-        assertEquals(List.of("toggle_radio", "query_missions"),
-                ids(closed.collect(EnumSet.allOf(IntelActionCategory.class))));
+        assertEquals(List.of("wakeup"), ids(closed.collect(EnumSet.allOf(IntelActionCategory.class))));
 
         GameToolCandidates loaded = candidates(commands, queries, macros, IN_GAME);
-        assertEquals(Set.of("deploy_hardpoints", "toggle_radio", "query_missions", "my_macro"),
+        assertEquals(Set.of("deploy_hardpoints", "wakeup", "query_missions", "my_macro"),
                 Set.copyOf(ids(loaded.collect(EnumSet.allOf(IntelActionCategory.class)))));
+    }
+
+    @Test
+    void withTheGameBehindAnotherWindowOnlyVegasOwnControlsAreOffered() {
+        Map<String, IntelAction> commands = Map.of(
+                "deploy_hardpoints", command("deploy_hardpoints", true),
+                "wakeup", command("wakeup", false));
+        Map<String, IntelAction> queries = Map.of("query_missions", action("query_missions", true));
+        List<CustomCommandDefinition> macros = List.of(macro("my_macro", "do the thing"));
+
+        GameToolCandidates unfocused = new GameToolCandidates(commands, queries, macros, IN_GAME, false, Language.EN);
+        assertEquals(List.of("wakeup"), ids(unfocused.collect(EnumSet.allOf(IntelActionCategory.class))));
     }
 
     @Test
@@ -250,10 +264,13 @@ class GameToolCandidatesTest {
     }
 
     @Test
-    void builtInCommandsNeedTheGameUnlessTheySayOtherwise() {
-        assertTrue(new DeployHardpointsCommand().needsGameLoaded());
-        assertTrue(new TransferPowerToWeaponsCommand().needsGameLoaded());
-        assertFalse(new ToggleRadioCommand().needsGameLoaded());
-        assertFalse(new GeneralConversationQuery().needsGameLoaded());
+    void everyActionNeedsTheFocusedGameButVegasOwnControls() {
+        assertTrue(new DeployHardpointsCommand().needsGameInFocus());
+        assertTrue(new TransferPowerToWeaponsCommand().needsGameInFocus());
+        assertTrue(new ToggleRadioCommand().needsGameInFocus());
+        assertTrue(new GeneralConversationQuery().needsGameInFocus());
+        assertFalse(new WakeupCommand().needsGameInFocus());
+        assertFalse(new SleepCommand().needsGameInFocus());
+        assertFalse(new InterruptCommand().needsGameInFocus());
     }
 }

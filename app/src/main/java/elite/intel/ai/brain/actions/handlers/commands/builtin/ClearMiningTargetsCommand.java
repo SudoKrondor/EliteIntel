@@ -20,18 +20,11 @@ public final class ClearMiningTargetsCommand implements IntelCommand {
         return "Clear all commodities from the mining prospector target list.";
     }
 
-
     private final PlayerSession playerSession = PlayerSession.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

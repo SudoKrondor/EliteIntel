@@ -12,21 +12,6 @@ import elite.intel.ai.brain.actions.IntelAction;
  */
 public interface IntelCommand extends IntelAction {
 
-    /**
-     * True by default: most commands press the game's controls, directly or through a route plot or a panel
-     * walk.
-     * <p>
-     * WHY a default of true: many visibility gates are written as negations ({@code !isOnFoot()},
-     * {@code !isInSupercruise()}) that also pass with no game running, and then the model, missing the right
-     * tool, picked the nearest one that was left and pressed keys into whatever window had focus. A command
-     * that only touches the app (music, reminders, the overlay, a Spansh search, a setting) overrides this
-     * with false, so it is still offered at the main menu.
-     */
-    @Override
-    default boolean needsGameLoaded() {
-        return true;
-    }
-
     default boolean isDangerous() {
         return false;
     }

@@ -21,18 +21,11 @@ public final class CancelNavigationCommand implements IntelCommand {
         return "Cancel and turn off the active navigation / surface-target tracking guidance.";
     }
 
-
     private final PlayerSession playerSession = PlayerSession.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

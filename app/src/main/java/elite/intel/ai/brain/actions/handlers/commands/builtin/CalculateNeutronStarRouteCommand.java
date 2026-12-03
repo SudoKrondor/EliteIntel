@@ -39,7 +39,6 @@ public final class CalculateNeutronStarRouteCommand implements IntelCommand {
         return "Plot a neutron-star-boosted economical route from the current system to the destination the commander copied from the galaxy map; 'efficiency' (1-100) is the Spansh route efficiency percentage, and 'supercharge' is true when the commander asks for supercharge or overcharge and false when they do not mention it.";
     }
 
-
     private final PlayerSession playerSession = PlayerSession.getInstance();
     private final NeutronStarRouteManager neutronStarRouteManager = NeutronStarRouteManager.getInstance();
     private final ShipLoadoutManager shipLoadoutManager = ShipLoadoutManager.getInstance();
@@ -80,12 +79,6 @@ public final class CalculateNeutronStarRouteCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side route calculation (no game input); executable in any location. */
@@ -141,7 +134,6 @@ public final class CalculateNeutronStarRouteCommand implements IntelCommand {
         if (maxJumpRange < 20) {
             VegaRuntime.narrator().filler(StringUtls.localizedResponse("handler.neutronRoute.lowRangeWarning"), false);
         }
-
 
         // WHY: the Spansh plot below can run for minutes - far past the 60s thought watchdog, which by the time it
         // returns has already force-interrupted the commander turn that launched us. A returned outcome would settle

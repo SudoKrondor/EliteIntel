@@ -8,6 +8,7 @@ import elite.intel.ai.brain.vega.clarify.PendingClarification;
 import elite.intel.ai.brain.vega.diag.VegaDiagnostics;
 import elite.intel.ai.brain.vega.memory.facts.MemoryFactContext;
 import elite.intel.ai.brain.vega.memory.facts.MergedFactCandidates;
+import elite.intel.ai.brain.vega.model.GameStateSnapshot;
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.llm.*;
 import elite.intel.ai.brain.vega.prompt.ComposedPrompt;
@@ -51,6 +52,7 @@ public final class CommanderThought extends Thought {
      * Joins the answers of a batch into the turn's one VEGA reply.
      */
     private static final String ANSWER_SEPARATOR = "\n";
+    private static final String GAME_NOT_IN_FOCUS_KEY = "handler.common.switchToGameFirst";
 
     /**
      * This turn's query answers in the order they were voiced, joined into its single completed record.
@@ -94,7 +96,12 @@ public final class CommanderThought extends Thought {
 
     private CompletableFuture<Void> beginTurn() {
         try {
-            ComposedPrompt prompt = composeInitialPrompt();
+            ReducedGameTools reduced = reduceGameTools();
+            if (reduced.tools().isEmpty() && !gameReady()) {
+                sayGameFirst();
+                return CompletableFuture.completedFuture(null);
+            }
+            ComposedPrompt prompt = composeInitialPrompt(reduced);
             List<LlmMessage> messages = prompt.messages();
             List<LlmToolDefinition> tools = prompt.tools();
             PromptCacheProfile profile = prompt.profile();
@@ -140,6 +147,26 @@ public final class CommanderThought extends Thought {
             onUnusableResponse(null);
             throw unexpected;
         }
+    }
+
+    /** In the game with its window in focus, as captured for this turn. */
+    private boolean gameReady() {
+        GameStateSnapshot snapshot = context.gameStateSnapshot();
+        return snapshot == null || snapshot.gameReady();
+    }
+
+    /**
+     * Nothing but VEGA's own controls is offered while the game is closed, at its main menu or behind another
+     * window, and none of them matched: the commander is told why instead of the model answering with whatever is
+     * left (2026-12-03: "show my ship builds" at the main menu got a description of the ship). Not dialogue, so no
+     * memory is written and no LLM is asked.
+     */
+    private void sayGameFirst() {
+        if (isStopped()) {
+            return;
+        }
+        VegaDiagnostics.info(trace(), "settle", "game not loaded or not in focus, nothing offered -> switch to the game");
+        voice(responsePhrase(GAME_NOT_IN_FOCUS_KEY), false);
     }
 
     // Game-tool categories are the access policy's default for COMMANDER (QUERY/ACTION/MACRO); inherited.

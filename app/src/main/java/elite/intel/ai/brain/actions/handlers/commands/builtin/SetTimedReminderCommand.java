@@ -25,7 +25,6 @@ public final class SetTimedReminderCommand implements IntelCommand {
         return "Schedule a reminder (text in 'key') to be announced after the number of minutes in 'minutes' (a countdown timer).";
     }
 
-
     private static final String PARAM_KEY = "key";
     private static final String PARAM_MINUTES = "minutes";
 
@@ -50,12 +49,6 @@ public final class SetTimedReminderCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

@@ -21,6 +21,7 @@ import elite.intel.session.SystemSession;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /** Builds provider-neutral game-tool candidates from visible actions and localized aliases. */
@@ -67,6 +68,8 @@ public final class GameToolCandidates {
     private final Map<String, ? extends IntelAction> queries;
     private final List<CustomCommandDefinition> macros;
     private final Status status;
+    /** Whether the game's window may have the focus; false only when another window is known to have it. */
+    private final boolean gameFocused;
     private final Language language;
     /**
      * English exonym of {@link #language} (e.g. "English", "Russian"), naming the example-phrase language.
@@ -80,19 +83,31 @@ public final class GameToolCandidates {
 
     /** Turn-scoped source: gates every candidate against one immutable commander visibility snapshot. */
     GameToolCandidates(GameStateSnapshot snapshot) {
-        this(snapshot == null ? Status.getInstance() : snapshot.visibilityStatus());
+        this(Objects.requireNonNullElseGet(snapshot, GameStateSnapshot::capture),
+                SystemSession.getInstance().getLanguage());
+    }
+
+    private GameToolCandidates(GameStateSnapshot snapshot, Language language) {
+        this(CommandRegistry.getInstance().byId(),
+                QueryRegistry.getInstance().byId(),
+                CustomCommandRegistry.getInstance().getCustomCommands(),
+                snapshot.visibilityStatus(),
+                snapshot.gameFocused(),
+                language);
     }
 
     /**
      * Pulls the self-describing registries and the configured language, but gates visibility against the given
      * status instead of the live one - e.g. a {@link Status#detached} status standing in for a what-if
-     * situation, so the offered tools reflect that context, not the live game.
+     * situation, so the offered tools reflect that context, not the live game. The game window is taken as
+     * focused: a what-if is about the game's state, not about the desktop.
      */
     public GameToolCandidates(Status status) {
         this(CommandRegistry.getInstance().byId(),
                 QueryRegistry.getInstance().byId(),
                 CustomCommandRegistry.getInstance().getCustomCommands(),
                 status,
+                true,
                 SystemSession.getInstance().getLanguage());
     }
 
@@ -102,10 +117,21 @@ public final class GameToolCandidates {
                        List<CustomCommandDefinition> macros,
                        Status status,
                        Language language) {
+        this(commands, queries, macros, status, true, language);
+    }
+
+    /** Test seam with the game window's focus. */
+    GameToolCandidates(Map<String, ? extends IntelAction> commands,
+                       Map<String, ? extends IntelAction> queries,
+                       List<CustomCommandDefinition> macros,
+                       Status status,
+                       boolean gameFocused,
+                       Language language) {
         this.commands = commands;
         this.queries = queries;
         this.macros = macros;
         this.status = status;
+        this.gameFocused = gameFocused;
         this.language = language;
         this.languageName = language.displayName();
     }
@@ -135,8 +161,8 @@ public final class GameToolCandidates {
         if (allowed.contains(IntelActionCategory.QUERY)) {
             addActions(result, queries, gateOnVisibility);
         }
-        if (allowed.contains(IntelActionCategory.MACRO) && (!gateOnVisibility || status.isInGame())) {
-            // Custom commands are keystroke sequences: with no game running there is nothing to press them into.
+        if (allowed.contains(IntelActionCategory.MACRO) && (!gateOnVisibility || gameReady())) {
+            // Custom commands are keystroke sequences: with no game in front there is nothing to press them into.
             addMacros(result);
         }
         return result;
@@ -186,12 +212,17 @@ public final class GameToolCandidates {
         }
     }
 
-    /** Whether the commander can use the action right now: in the game when it needs it, and visible there. */
+    /** Whether the commander can use the action right now: in the focused game when it needs it, and visible there. */
     private boolean isUsableNow(IntelAction action) {
-        if (action.needsGameLoaded() && !status.isInGame()) {
+        if (action.needsGameInFocus() && !gameReady()) {
             return false;
         }
         return action.isVisibleForLLM(status);
+    }
+
+    /** In the game, and its window has the focus (or this platform cannot say which window has it). */
+    private boolean gameReady() {
+        return gameFocused && status.isInGame();
     }
 
     private void addMacros(List<Candidate> out) {

@@ -20,18 +20,11 @@ public final class CancelTradeRouteCommand implements IntelCommand {
         return "Clear and abort the currently planned commodity trade route.";
     }
 
-
     private final TradeRouteManager tradeRouteManager = TradeRouteManager.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

@@ -1,5 +1,8 @@
 package elite.intel.ai.brain.vega.mind;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
+import elite.intel.session.LiveStatusFlags;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.AIConstants;
 import elite.intel.ai.brain.vega.VegaConfig;
@@ -52,6 +55,19 @@ import static org.junit.jupiter.api.Assertions.*;
  * {@code stop()} drains the lanes, making the assertions deterministic.
  */
 class ThoughtDispatcherTest {
+
+    /** Every command and query needs the commander in the game; a turn without it is told to switch. */
+    private LiveStatusFlags liveStatus;
+
+    @BeforeEach
+    void enterTheGame() {
+        liveStatus = LiveStatusFlags.inGame();
+    }
+
+    @AfterEach
+    void leaveTheGame() {
+        liveStatus.close();
+    }
 
     private final FakeMemory memory = new FakeMemory();
 

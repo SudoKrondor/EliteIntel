@@ -28,16 +28,9 @@ public final class CalculateFleetCarrierRouteCommand implements IntelCommand {
                 + "answer questions about a route that already exists.";
     }
 
-
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

@@ -23,7 +23,6 @@ public final class TradeProfileTogglePermitSystemsCommand implements IntelComman
         return "Toggle whether the trade-route search may include permit-locked systems ('state').";
     }
 
-
     private static final String PARAM_STATE = "state";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -44,12 +43,6 @@ public final class TradeProfileTogglePermitSystemsCommand implements IntelComman
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side trade-profile setting (no game input); executable in any location. */

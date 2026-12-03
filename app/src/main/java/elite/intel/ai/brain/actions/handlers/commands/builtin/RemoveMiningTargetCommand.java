@@ -27,7 +27,6 @@ public final class RemoveMiningTargetCommand implements IntelCommand {
         return "Remove the commodity named in 'key' from the mining prospector target list.";
     }
 
-
     private final PlayerSession playerSession = PlayerSession.getInstance();
 
     private static final String PARAM_KEY = "key";
@@ -47,12 +46,6 @@ public final class RemoveMiningTargetCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

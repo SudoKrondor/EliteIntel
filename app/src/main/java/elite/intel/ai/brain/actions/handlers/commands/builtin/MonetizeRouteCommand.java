@@ -26,19 +26,12 @@ public final class MonetizeRouteCommand implements IntelCommand {
         return "Find a profitable buy/sell commodity pair along the currently plotted route and save it as a reminder, to earn credits while travelling.";
     }
 
-
     private final MonetizeRouteManager monetizeRouteManager = MonetizeRouteManager.getInstance();
     private final ReminderManager reminderManager = ReminderManager.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side trade optimization (no game input); executable in any location. */

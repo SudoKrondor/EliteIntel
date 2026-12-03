@@ -1,8 +1,9 @@
 package elite.intel.ui.overlay;
 
+import elite.intel.session.window.GameWindowFocus;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.session.StatusFlags.GuiFocus;
-import elite.intel.ui.overlay.GameWindowFocus.State;
+import elite.intel.session.window.GameWindowFocus.State;
 import elite.intel.ui.overlay.HudAutoHide.Rules;
 import org.junit.jupiter.api.Test;
 

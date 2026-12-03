@@ -25,13 +25,17 @@ public interface IntelAction {
     }
 
     /**
-     * Whether this action works only while the commander is in the game (see {@link Status#isInGame()}).
-     * Such an action is not offered at all while the game is closed or at its main menu, whatever
-     * {@link #isVisibleForLLM} says. Queries read what the app has stored, so by default they are offered
-     * either way.
+     * Whether this action is offered only while the commander is in the game (see {@link Status#isInGame()})
+     * and the game's window has the focus. True for every command and query: one rule the commander can count
+     * on beats a list of exceptions they cannot guess (2026-12-03). Only VEGA's own controls - wake, sleep,
+     * interrupt - override it with false, because a fresh install starts asleep at the main menu.
+     * <p>
+     * An action that needs the game is not offered at all while it is closed, at its main menu or behind
+     * another window, whatever {@link #isVisibleForLLM} says; a turn left with nothing to offer is told to
+     * switch to the game.
      */
-    default boolean needsGameLoaded() {
-        return false;
+    default boolean needsGameInFocus() {
+        return true;
     }
 
     /**

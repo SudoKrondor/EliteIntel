@@ -23,7 +23,6 @@ public final class TradeProfileSetMaxDistanceCommand implements IntelCommand {
         return "Set the trade-route profile's maximum acceptable station distance from arrival (light seconds) to 'key'.";
     }
 
-
     private static final String PARAM_KEY = "key";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -44,12 +43,6 @@ public final class TradeProfileSetMaxDistanceCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side trade-profile setting (no game input); executable in any location. */

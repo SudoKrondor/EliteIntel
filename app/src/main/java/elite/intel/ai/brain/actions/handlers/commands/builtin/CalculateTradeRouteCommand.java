@@ -27,7 +27,6 @@ public final class CalculateTradeRouteCommand implements IntelCommand {
         return "Calculate a profitable multi-hop commodity trade route using the saved trade profile (budget, cargo capacity, max stops and distance).";
     }
 
-
     private final TradeRouteManager tradeRouteManager = TradeRouteManager.getInstance();
     private final TradeProfileManager profileManager = TradeProfileManager.getInstance();
     private final PlayerSession playerSession = PlayerSession.getInstance();
@@ -36,12 +35,6 @@ public final class CalculateTradeRouteCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side route calculation (no game input); executable in any location. */
@@ -74,7 +67,6 @@ public final class CalculateTradeRouteCommand implements IntelCommand {
             String shipName = playerSession.getShipLoadout().getShipName();
             return StringUtls.localizedResponse("handler.tradeRoute.noStops", shipName);
         }
-
 
         if (criteria.getMaxLsFromArrival() == 0) {
             String shipName = playerSession.getShipLoadout().getShipName();

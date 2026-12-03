@@ -22,7 +22,6 @@ public final class ToggleDiscoveryAnnouncementsCommand implements IntelCommand {
         return "Turn exploration/discovery-scan announcements on or off ('state').";
     }
 
-
     private static final String PARAM_STATE = "state";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -40,12 +39,6 @@ public final class ToggleDiscoveryAnnouncementsCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side announcement setting (no game input); executable in any location. */

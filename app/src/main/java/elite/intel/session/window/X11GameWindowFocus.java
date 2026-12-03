@@ -1,4 +1,4 @@
-package elite.intel.ui.overlay;
+package elite.intel.session.window;
 
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
@@ -61,7 +61,7 @@ final class X11GameWindowFocus implements GameWindowFocus {
             return X11.INSTANCE;
         } catch (LinkageError e) {
             // Deliberate catch of an Error: no libX11 at all costs the commander this one setting, nothing else.
-            log.warn("No libX11; the HUD will not hide when the game loses focus: {}", e.toString());
+            log.warn("No libX11; the game window focus is unknown: {}", e.toString());
             return null;
         }
     }
@@ -88,7 +88,7 @@ final class X11GameWindowFocus implements GameWindowFocus {
         display = x11.XOpenDisplay(null);
         if (display == null) {
             broken = true;
-            log.warn("No X display; the HUD will not hide when the game loses focus");
+            log.warn("No X display; the game window focus is unknown");
             return false;
         }
         activeWindow = x11.XInternAtom(display, "_NET_ACTIVE_WINDOW", false);

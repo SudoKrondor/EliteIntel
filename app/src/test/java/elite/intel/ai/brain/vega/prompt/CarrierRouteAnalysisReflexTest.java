@@ -1,5 +1,7 @@
 package elite.intel.ai.brain.vega.prompt;
 
+import org.junit.jupiter.api.AfterAll;
+import elite.intel.session.LiveStatusFlags;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
 import elite.intel.db.util.Database;
@@ -34,6 +36,14 @@ class CarrierRouteAnalysisReflexTest {
 
     private ReflexResolver resolver;
 
+    /** Every command and query needs the commander in the game. */
+    private LiveStatusFlags inGame;
+
+    @AfterAll
+    void leaveTheGame() {
+        inGame.close();
+    }
+
     @BeforeAll
     void boot() throws Exception {
         Cypher.initializeKey();
@@ -42,6 +52,7 @@ class CarrierRouteAnalysisReflexTest {
         QueryRegistry.getInstance().load();
         SystemSession.getInstance().setLanguage(Language.EN);
         resolver = new ReflexResolver();
+        inGame = LiveStatusFlags.inGame();
     }
 
     /**

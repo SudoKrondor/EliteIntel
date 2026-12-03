@@ -19,18 +19,11 @@ public final class ClearActiveMissionsCommand implements IntelCommand {
         return "Clear the app's tracked list of active missions (does not abandon missions in-game).";
     }
 
-
     private final MissionManager missionManager = MissionManager.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

@@ -1,4 +1,4 @@
-package elite.intel.ui.overlay;
+package elite.intel.session.window;
 
 import com.sun.jna.platform.win32.Kernel32;
 import com.sun.jna.platform.win32.User32;
@@ -41,7 +41,7 @@ final class WindowsGameWindowFocus implements GameWindowFocus {
             // Deliberate catch of an Error: a JNA that cannot bind user32 is a broken native setup, which
             // must cost the commander this one setting and nothing else.
             broken = true;
-            log.warn("Cannot read the foreground window; the HUD will not hide when the game loses focus: {}",
+            log.warn("Cannot read the foreground window; the game window focus is unknown: {}",
                     e.toString());
             return State.UNKNOWN;
         }

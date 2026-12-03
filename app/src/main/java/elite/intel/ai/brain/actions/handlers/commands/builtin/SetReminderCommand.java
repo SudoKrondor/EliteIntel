@@ -24,7 +24,6 @@ public final class SetReminderCommand implements IntelCommand {
         return "Save a free-text spoken reminder note (in 'key') to recall later; no timer.";
     }
 
-
     private static final String PARAM_KEY = "key";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -42,12 +41,6 @@ public final class SetReminderCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

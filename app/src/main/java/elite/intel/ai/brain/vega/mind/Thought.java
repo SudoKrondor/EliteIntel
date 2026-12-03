@@ -325,12 +325,27 @@ public abstract class Thought {
         return sb.toString();
     }
 
-    /** Assembles the seed prompt: reduced game tools, system tools, recent history, and live fact candidates. */
-    protected ComposedPrompt composeInitialPrompt() {
-        long composeStartedNanos = System.nanoTime();
+    /** This turn's reduced game tools, when reducing them started, and how long it took. */
+    protected record ReducedGameTools(List<LlmToolDefinition> tools, long startedNanos, long reducerMillis) {
+    }
+
+    /** Reduces the game tools this turn may offer; {@link #composeInitialPrompt(ReducedGameTools)} takes the result. */
+    protected final ReducedGameTools reduceGameTools() {
         long reducerStartedNanos = System.nanoTime();
         List<LlmToolDefinition> gameTools = selectedGameTools();
-        long reducerMillis = elapsedMillis(reducerStartedNanos);
+        return new ReducedGameTools(gameTools, reducerStartedNanos, elapsedMillis(reducerStartedNanos));
+    }
+
+    /** Assembles the seed prompt: reduced game tools, system tools, recent history, and live fact candidates. */
+    protected ComposedPrompt composeInitialPrompt() {
+        return composeInitialPrompt(reduceGameTools());
+    }
+
+    /** Assembles the seed prompt around game tools already reduced for this turn. */
+    protected ComposedPrompt composeInitialPrompt(ReducedGameTools reduced) {
+        long composeStartedNanos = reduced.startedNanos();
+        List<LlmToolDefinition> gameTools = reduced.tools();
+        long reducerMillis = reduced.reducerMillis();
         List<LlmToolDefinition> sysTools = systemTools(gameTools);
         long historyStartedNanos = System.nanoTime();
         List<MemoryRecord> history = dependencies.memoryGateway().readRecentHistory();
@@ -767,7 +782,7 @@ public abstract class Thought {
     /**
      * A fixed, code-generated confirmation line in the commander's language (no LLM).
      */
-    private static String responsePhrase(String key) {
+    protected static String responsePhrase(String key) {
         Language language = SystemSession.getInstance().getLanguage();
         return ResponseTextProvider.getText(language, key);
     }

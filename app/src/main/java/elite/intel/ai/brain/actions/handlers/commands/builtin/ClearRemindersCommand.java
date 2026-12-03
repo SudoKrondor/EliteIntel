@@ -24,7 +24,6 @@ public final class ClearRemindersCommand implements IntelCommand {
                 + "monetize-route reminder, and the last commodity search result.";
     }
 
-
     private final ReminderManager destinationReminder = ReminderManager.getInstance();
     private final MonetizeRouteManager monetizeRouteManager = MonetizeRouteManager.getInstance();
     private final CommoditySearchResultManager commoditySearchResult = CommoditySearchResultManager.getInstance();
@@ -32,12 +31,6 @@ public final class ClearRemindersCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

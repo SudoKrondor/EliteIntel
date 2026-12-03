@@ -29,12 +29,6 @@ public final class ForgetHuntingGroundCommand implements IntelCommand {
         return ID;
     }
 
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
-    }
-
     /**
      * Destroys stored state the commander cannot get back, so VEGA asks before it runs.
      */

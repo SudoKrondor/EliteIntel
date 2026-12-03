@@ -25,7 +25,6 @@ public final class SetCarrierFuelReserveCommand implements IntelCommand {
         return "Set the fleet carrier's tritium fuel reserve threshold to the amount in 'key'.";
     }
 
-
     private static final String PARAM_KEY = "key";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -45,12 +44,6 @@ public final class SetCarrierFuelReserveCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side bookkeeping (no game input); executable in any location. */

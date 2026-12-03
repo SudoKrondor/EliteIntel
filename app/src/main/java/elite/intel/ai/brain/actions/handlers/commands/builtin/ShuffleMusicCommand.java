@@ -52,12 +52,6 @@ public final class ShuffleMusicCommand implements IntelCommand {
         return ID;
     }
 
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
-    }
-
     @Override
     public String execute(JsonObject params, String responseText) {
         JsonElement state = params == null ? null : params.get(PARAM_STATE);

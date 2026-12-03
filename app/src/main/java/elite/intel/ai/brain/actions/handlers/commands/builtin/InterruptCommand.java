@@ -21,15 +21,14 @@ public final class InterruptCommand implements IntelCommand {
         return "Interrupt and immediately stop VEGA's current speech.";
     }
 
-
     @Override
     public String id() {
         return ID;
     }
 
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
+    /** One of VEGA's own controls, so it is offered with the game closed, at its main menu or behind another window. */
     @Override
-    public boolean needsGameLoaded() {
+    public boolean needsGameInFocus() {
         return false;
     }
 

@@ -1,5 +1,10 @@
 package elite.intel.ai.brain.vega.mind;
 
+import elite.intel.session.SystemSession;
+import elite.intel.ai.brain.i18n.ResponseTextProvider;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
+import elite.intel.session.LiveStatusFlags;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.vega.clarify.ClarificationCoordinator;
@@ -44,6 +49,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ThoughtTest {
 
+    /** Every command and query needs the commander in the game; a turn without it is told to switch. */
+    private LiveStatusFlags liveStatus;
+
+    @BeforeEach
+    void enterTheGame() {
+        liveStatus = LiveStatusFlags.inGame();
+    }
+
+    @AfterEach
+    void leaveTheGame() {
+        liveStatus.close();
+    }
+
     private final FakeLlm llm = new FakeLlm();
     private final FakeSpeech speech = new FakeSpeech();
     private final FakeExecution execution = new FakeExecution();
@@ -63,6 +81,33 @@ class ThoughtTest {
                 llm, speech, execution, memory,
                 new PromptComposer(), new IntelActionAccessPolicy(), new SystemFunctionProvider(),
                 reducer, state, dangerous, confirmation, clarification, actionTypes);
+    }
+
+    @Test
+    void outOfTheGameWithNothingOfferedTheCommanderIsToldToSwitchWithoutAskingTheModel() {
+        liveStatus.close();
+        liveStatus = LiveStatusFlags.notInGame();
+
+        Thought.commander(Urgency.NORMAL, "show my ship builds", dependencies()).run();
+
+        assertTrue(llm.requests.isEmpty(), "with nothing to offer, the model must not answer with whatever is left");
+        assertEquals(List.of(ResponseTextProvider.getText(SystemSession.getInstance().getLanguage(),
+                        "handler.common.switchToGameFirst")),
+                speech.requests.stream().map(SpeechRequest::text).toList());
+        assertTrue(memory.writes.isEmpty(), "a refusal is not dialogue");
+    }
+
+    @Test
+    void outOfTheGameAToolThatStillMatchedGoesToTheModel() {
+        liveStatus.close();
+        liveStatus = LiveStatusFlags.notInGame();
+        LlmToolDefinition wakeup = new LlmToolDefinition("wakeup", "Wake up", "wake up", List.of());
+        reducer.tools = List.of(wakeup);
+        llm.results.add(ok(call(SpeakFunction.ID, text("awake"))));
+
+        Thought.commander(Urgency.NORMAL, "wake up", dependencies()).run();
+
+        assertEquals(1, llm.requests.size());
     }
 
     @Test

@@ -20,18 +20,11 @@ public final class ClearNeutronRouteCommand implements IntelCommand {
         return "Clear the stored neutron-star route waypoints.";
     }
 
-
     private final NeutronStarRouteManager manager = NeutronStarRouteManager.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

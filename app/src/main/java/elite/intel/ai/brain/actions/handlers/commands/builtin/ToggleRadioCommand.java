@@ -27,7 +27,6 @@ public final class ToggleRadioCommand implements IntelCommand {
                 + "This is the only radio there is, so an unqualified 'turn the radio on/off' means this command.";
     }
 
-
     private static final String PARAM_STATE = "state";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -45,12 +44,6 @@ public final class ToggleRadioCommand implements IntelCommand {
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /** App-side radio-playback setting (no game input); executable in any location. */

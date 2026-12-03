@@ -165,8 +165,8 @@ public store only, so it does not collide with the overlay work going on in the 
 that work has landed on `2.0.0`, or rebase onto it before merging.
 
 **Elite Intel.** Two commands, `hide_frameshift_hud` and `show_frameshift_hud`, not one boolean: a boolean alias
-needs the literal state in every phrase, and two commands reflex cleanly. `needsGameLoaded()` is false: the HUD
-belongs to another app, and hiding it at the main menu does no harm.
+needs the literal state in every phrase, and two commands reflex cleanly. Like every command it needs the
+game in focus (`needsGameInFocus()`, 2026-12-03), although the HUD belongs to another app.
 
 | outcome | the user hears |
 |---|---|

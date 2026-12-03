@@ -25,12 +25,6 @@ public final class PreviousMusicTrackCommand implements IntelCommand {
         return ID;
     }
 
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
-    }
-
     @Override
     public String execute(JsonObject params, String responseText) {
         if (JukeboxManager.getInstance().size() == 0) {

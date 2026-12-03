@@ -22,19 +22,12 @@ public final class DeleteCodexEntryCommand implements IntelCommand {
         return "Delete the currently tracked codex / bio-sample navigation entry and stop tracking it.";
     }
 
-
     private final CodexEntryManager codexEntryManager = CodexEntryManager.getInstance();
     private final PlayerSession playerSession = PlayerSession.getInstance();
 
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

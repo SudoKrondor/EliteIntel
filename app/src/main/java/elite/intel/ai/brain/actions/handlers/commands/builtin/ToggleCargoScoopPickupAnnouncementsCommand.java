@@ -25,7 +25,6 @@ public final class ToggleCargoScoopPickupAnnouncementsCommand implements IntelCo
         return "Turn spoken cargo-scoop pickup announcements (what was just scooped) on or off ('state'). Does not open or close the scoop.";
     }
 
-
     private static final String PARAM_STATE = "state";
 
     private static final List<ActionParameterSpec> PARAMETERS = buildParameters();
@@ -43,12 +42,6 @@ public final class ToggleCargoScoopPickupAnnouncementsCommand implements IntelCo
     @Override
     public String id() {
         return ID;
-    }
-
-    /** Touches only the app, so it is still offered with the game closed or at its main menu. */
-    @Override
-    public boolean needsGameLoaded() {
-        return false;
     }
 
     /**

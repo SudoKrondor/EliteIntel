@@ -6,6 +6,7 @@ import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.session.Status;
 import elite.intel.session.StatusFlags.GuiFocus;
+import elite.intel.session.window.GameWindowFocus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
