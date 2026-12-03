@@ -19,15 +19,17 @@ class NeutronStarRouteClientTest {
 
     private static final String JOB_ID = "neutron-job-001";
 
+    // The shape Spansh answers since December 2026: the route's ends are objects, not names, and the
+    // result no longer echoes the efficiency. Modelled on a live Spansh answer, trimmed.
     private static final String ROUTE_RESULT_JSON = """
             {
               "job": "%s",
               "result": {
-                "source_system": "Sol",
-                "destination_system": "Sagittarius A*",
+                "source_system": {"id64": 10477373803, "name": "Sol", "x": 0, "y": 0, "z": 0},
+                "destination_system": {"id64": 20578934, "name": "Sagittarius A*", "x": 25.21875, "y": -20.90625, "z": 25899.96875},
                 "distance": 25978.0,
-                "efficiency": "60",
                 "range": "50.0",
+                "supercharge_multiplier": "6",
                 "total_jumps": 3,
                 "system_jumps": [
                   {
@@ -127,8 +129,10 @@ class NeutronStarRouteClientTest {
 
         assertNotNull(route);
         assertNotNull(route.getResult());
-        assertEquals("Sol", route.getResult().getSourceSystem());
-        assertEquals("Sagittarius A*", route.getResult().getDestinationSystem());
+        assertEquals("Sol", route.getResult().getSourceSystem().name());
+        assertEquals(10477373803L, route.getResult().getSourceSystem().systemAddress());
+        assertEquals("Sagittarius A*", route.getResult().getDestinationSystem().name());
+        assertEquals(25899.96875, route.getResult().getDestinationSystem().z());
         assertEquals(3, route.getResult().getTotalJumps());
     }
 
@@ -181,6 +185,20 @@ class NeutronStarRouteClientTest {
 
         NeutronStarRoute route = client.calculateRoute(
                 new NeutronStarRouteCalculatorCriteria("Sol", "Sagittarius A*", 60, 50.0, true));
+
+        assertNull(route);
+    }
+
+    @Test
+    void calculateRoute_returnsNullWhenTheAnswerHasAShapeWeCannotRead() {
+        // The old shape, where the route's ends were plain names, read against today's classes: a field
+        // that comes back in a shape we do not expect is no route, not an exception out of the command.
+        stubJobAndResult("""
+                {"job": "%s", "result": {"source_system": "Sol", "destination_system": "Colonia", "total_jumps": 3}}
+                """.formatted(JOB_ID));
+
+        NeutronStarRoute route = client.calculateRoute(
+                new NeutronStarRouteCalculatorCriteria("Sol", "Colonia", 60, 50.0, false));
 
         assertNull(route);
     }

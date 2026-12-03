@@ -9,9 +9,9 @@ import java.util.List;
 public class NeutronStarRouteResult implements ToJsonConvertible {
 
     @SerializedName("source_system")
-    private String sourceSystem;
+    private NeutronRouteEndpoint sourceSystem;
     @SerializedName("destination_system")
-    private String destinationSystem;
+    private NeutronRouteEndpoint destinationSystem;
     @SerializedName("distance")
     private double distance;
     @SerializedName("efficiency")
@@ -27,11 +27,11 @@ public class NeutronStarRouteResult implements ToJsonConvertible {
     @SerializedName("job")
     private String job;
 
-    public String getSourceSystem() {
+    public NeutronRouteEndpoint getSourceSystem() {
         return sourceSystem;
     }
 
-    public String getDestinationSystem() {
+    public NeutronRouteEndpoint getDestinationSystem() {
         return destinationSystem;
     }
 

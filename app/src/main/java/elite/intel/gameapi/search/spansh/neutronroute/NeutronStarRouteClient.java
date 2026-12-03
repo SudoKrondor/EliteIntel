@@ -1,6 +1,7 @@
 package elite.intel.gameapi.search.spansh.neutronroute;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import elite.intel.gameapi.search.spansh.client.SpanshClient;
 import elite.intel.gameapi.search.spansh.client.StringQuery;
 import elite.intel.util.json.GsonFactory;
@@ -43,7 +44,15 @@ public class NeutronStarRouteClient extends SpanshClient {
             log.warn("No result returned for neutron route {} -> {}", criteria.from(), criteria.to());
             return null;
         }
-        return GsonFactory.getGson().fromJson(result, NeutronStarRoute.class);
+        // WHY: Spansh changes its answer's shape without notice (December 2026: the route's ends turned from
+        // names into objects), and an exception here escaped the command, so the commander heard a generic
+        // "can't do that" instead of the not-found line. An answer we cannot read is no route, like no answer.
+        try {
+            return GsonFactory.getGson().fromJson(result, NeutronStarRoute.class);
+        } catch (JsonParseException e) {
+            log.error("Unreadable neutron route answer for {} -> {}: {}", criteria.from(), criteria.to(), result, e);
+            return null;
+        }
     }
 
     record Request(String query) implements StringQuery {
