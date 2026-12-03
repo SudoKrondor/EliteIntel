@@ -12,12 +12,12 @@
         .content { margin-left: 0; }
         .quiz-dim { color: var(--hud-text-dim); }
         .quiz-btn {
-            background: var(--hud-blue); color: #000; border: 0; cursor: pointer;
+            background: var(--hud-accent); color: var(--hud-on-accent); border: 0; cursor: pointer;
             font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem;
             letter-spacing: 0.08em; text-transform: uppercase;
             padding: 0.55rem 1.4rem; margin-top: 1rem;
         }
-        .quiz-btn:hover:not(:disabled) { background: var(--hud-blue-solid); }
+        .quiz-btn:hover:not(:disabled) { background: var(--hud-accent-solid); }
         .quiz-btn:disabled { background: var(--hud-bg-raised); color: var(--hud-text-disabled); cursor: not-allowed; }
         .quiz-progress {
             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
@@ -25,7 +25,7 @@
             text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem;
         }
         .quiz-bar { height: 4px; background: var(--hud-line); margin: 0.4rem 0 1.5rem; }
-        .quiz-bar-fill { height: 100%; background: var(--hud-teal); transition: width 0.3s; }
+        .quiz-bar-fill { height: 100%; background: var(--hud-accent); transition: width 0.3s; }
         .quiz-q {
             border: 1px solid var(--hud-line); background: var(--hud-bg-panel);
             padding: 1rem 1.2rem; margin: 0 0 1.2rem;
@@ -36,10 +36,10 @@
             padding: 0.45rem 0.5rem; cursor: pointer; border: 1px solid transparent;
         }
         .quiz-opt:hover { background: var(--hud-bg-raised); }
-        .quiz-opt:has(input:checked) { border-color: var(--hud-teal); background: var(--hud-bg-raised); }
-        .quiz-opt input { accent-color: var(--hud-teal-solid); margin-top: 0.3rem; flex-shrink: 0; }
+        .quiz-opt:has(input:checked) { border-color: var(--hud-accent); background: var(--hud-bg-raised); }
+        .quiz-opt input { accent-color: var(--hud-accent); margin-top: 0.3rem; flex-shrink: 0; }
         .quiz-score { text-align: center; margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--hud-line); background: var(--hud-bg-panel); }
-        .quiz-score-pct { font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--hud-cyan); line-height: 1; }
+        .quiz-score-pct { font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--hud-info); line-height: 1; }
         .quiz-score-label { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
         @media (max-width: 600px) { .content-inner { padding: 1.5rem 1rem 4rem; } }
     </style>

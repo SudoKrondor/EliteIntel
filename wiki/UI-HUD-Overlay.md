@@ -47,6 +47,7 @@ Work you committed to always beats work the app volunteered, in this order:
 | 2 | **CARGO OPPORTUNITY** | Vega found a profitable buy/sell pair for spare cargo space on your journey |
 | 2 | **CONSTRUCTION SITE** | You are hauling for a colonisation build — progress, what is outstanding, and what to load on the next run |
 | 2 | **COMMODITY FOUND** / **SHOPPING LIST** / **SELL CARGO** | A commodity search found a market and a route is plotted to it — what to buy (or sell), stock and price |
+| 2 | **BUILD PARTS** | You are shopping for a [FrameShift Command ship build](FrameShift-Ship-Builds) and heading for a stop, or in its system — each stop and the parts to buy there, then the parts no stop sells (**ELSEWHERE**) |
 | 3 | **MINING** | You have mining targets, a refinery fitted, and are not in supercruise — hold, limpets, targets |
 | 3 | **NEW DISCOVERY** | You are in a system with something nobody had discovered before you — FSS progress, then what the system's data and samples are estimated to sell for |
 | 3 | **EXOBIOLOGY** | Genuses are left to sample in this system — shown only while *Announce discoveries* is on |
@@ -71,6 +72,18 @@ of those are a jet-cone boost rather than a dead end.
 Say *"show bookmarks"* and the **BOOKMARKS** card sits over the ranked card until you are done with
 it, showing your [bookmarks](UI-Commander-Tab) a page at a time. It closes when you say *"close
 bookmarks"*, or by itself after it has been left alone for a while, and the ranked card comes back.
+
+With [FrameShift Command](FrameShift-Command) connected, three more lists work the same way:
+
+| Card | Say | Shows |
+|------|-----|-------|
+| **HGE CANDIDATES** | *"Use FrameShift to find military grade alloys"* | The systems FrameShift Command found for an [HGE search](FrameShift-HGE-Search), nearest first, with distances |
+| **SHIP BUILDS** | *"Show my ship builds"* | The [builds](FrameShift-Ship-Builds) you saved in FrameShift Command, those for the ship you are flying first |
+| **SAVED ROUTES** | *"List FrameShift routes"* | The [carrier and neutron routes](FrameShift-Saved-Routes) you imported into FrameShift Command |
+
+Each is numbered: say the number to use a row (*"navigate to candidate 3"*, *"get parts for build 2"*, *"use
+FrameShift route 1"*). *"Next page"* and *"previous page"* turn it, and closing the card keeps the list, so the
+numbers still work.
 
 ### The conversation
 

@@ -65,6 +65,34 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Discovery-Assistance.html"/>
   </url>
   <url>
+    <loc>https://www.elite-intel.org/FrameShift-Command.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Command.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Engineering.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Engineering.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-HGE-Search.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-HGE-Search.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Saved-Places.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Saved-Places.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Saved-Routes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Saved-Routes.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Ship-Builds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Ship-Builds.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Voice-Control.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Voice-Control.html"/>
+  </url>
+  <url>
     <loc>https://www.elite-intel.org/General-Operation.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/General-Operation.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/General-Operation.html"/>

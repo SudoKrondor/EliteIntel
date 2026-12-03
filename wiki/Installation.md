@@ -1,6 +1,6 @@
 # Installation
 
-Elite Intel **V1.2** is the current release.
+Elite Intel **V2.0** is the current release.
 
 ---
 

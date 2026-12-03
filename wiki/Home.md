@@ -1,9 +1,33 @@
-# Elite Intel i.II
+# Elite Intel 2.0
 ## AI Voice Assistant for Elite Dangerous
 
 
-![EliteIntel app](images/V1.2.png)
+![EliteIntel app](images/V2.0.png)
 
+---
+
+## New in 2.0: Elite Intel + FrameShift Command
+
+Elite Intel 2.0 launches alongside <img src="images/frameshift-command.png" class="inline" height="20" alt="">
+**[FrameShift Command](FrameShift-Command) 2.0.0** by Dominik Hajdek: a desktop companion that turns your journals into a
+dashboard of your materials, engineering, ship builds, routes, exobiology, fleet carrier and Powerplay.
+
+Each app stands on its own. Together, **you plan in FrameShift Command and VEGA flies the plan with you**:
+
+- **Ship builds:** pick a build you saved, and VEGA finds where to buy the missing parts, plots the route and keeps
+  the shopping list on your overlay.
+- **HGE search:** ask where a high grade emission material drops, and fly to a system by number.
+- **Saved routes:** fly the carrier and neutron routes you imported into FrameShift Command.
+- **Voice control:** open any FrameShift Command page by voice, and hear its alerts in your ship's voice.
+
+There is nothing to set up in Elite Intel: switch the connection on in FrameShift Command, and VEGA tells you
+when it is connected.
+
+![FrameShift Command and Elite Intel side by side](images/fsc-and-ei-side-by-side.png)
+
+**[Meet FrameShift Command →](FrameShift-Command)**
+
+---
 
 ## Speak Naturally. Fly Better.
 

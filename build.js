@@ -202,6 +202,7 @@ const DEFAULT_NAV = {
     section_wiki:                      'Wiki',
     section_howdoi:                    'How Do I…?',
     section_community:                 'Community',
+    section_frameshift:                'FrameShift Command',
     link_matrix:                       'Matrix Chat ↗',
     'Matrix-How-To':                   '❓ New to Matrix? Start here',
     link_privacy:                      '🔒 Privacy Policy',
@@ -235,6 +236,13 @@ const DEFAULT_NAV = {
     'Pirate-Massacre-Mission-Tracking':'Pirate Missions',
     AllCommands:                       'All Commands & Queries',
     'Obscure-System-Commands':         'System Commands',
+    'FrameShift-Command':              'About FrameShift Command',
+    'FrameShift-Voice-Control':        'Voice Control',
+    'FrameShift-HGE-Search':           'HGE Search',
+    'FrameShift-Ship-Builds':          'Ship Builds',
+    'FrameShift-Engineering':          'Engineering',
+    'FrameShift-Saved-Routes':         'Saved Routes',
+    'FrameShift-Saved-Places':         'Saved Places',
 };
 
 // Which page slugs a wiki dir actually holds. Used so the locale switcher and hreflang tags
@@ -309,6 +317,15 @@ function buildSidebar(activePage, assetBase, nav, titleMap, localePages) {
             ${lnk('UI-Jukebox-Tab',    'speaker.png',     ' nav-sub')}
             ${lnk('UI-Stats-Tab',      'stats.png',       ' nav-sub')}
             ${lnk('UI-HUD-Overlay',    'microchip-ai.png',' nav-sub')}
+
+            ${sec('section_frameshift')}
+            ${lnk('FrameShift-Command',       'frameshift-command.png')}
+            ${lnk('FrameShift-Voice-Control', 'frameshift-command.png', ' nav-sub')}
+            ${lnk('FrameShift-HGE-Search', 'frameshift-command.png', ' nav-sub')}
+            ${lnk('FrameShift-Ship-Builds', 'frameshift-command.png', ' nav-sub')}
+            ${lnk('FrameShift-Engineering', 'frameshift-command.png', ' nav-sub')}
+            ${lnk('FrameShift-Saved-Routes', 'frameshift-command.png', ' nav-sub')}
+            ${lnk('FrameShift-Saved-Places', 'frameshift-command.png', ' nav-sub')}
 
             ${sec('section_wiki')}
             ${lnk('installing-local-llms',            'microchip-ai.png')}

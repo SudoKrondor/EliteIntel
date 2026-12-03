@@ -65,6 +65,15 @@
             <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="images/stats.png" class="inline" height="20" alt=""> Stats Tab</a>
             <a href="UI-HUD-Overlay.html" class="nav-link nav-sub active"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> HUD Overlay</a>
 
+            <div class="nav-section">FrameShift Command</div>
+            <a href="FrameShift-Command.html" class="nav-link"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
+            <a href="FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
+            <a href="FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
+            <a href="FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
+            <a href="FrameShift-Engineering.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
+            <a href="FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
+            <a href="FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
+
             <div class="nav-section">Wiki</div>
             <a href="installing-local-llms.html" class="nav-link"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> Choose your LLM</a>
             <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Cloud LLM</a>
@@ -166,6 +175,11 @@ and switches by itself as that changes. There is nothing to configure.</p>
 <td>A commodity search found a market and a route is plotted to it — what to buy (or sell), stock and price</td>
 </tr>
 <tr>
+<td>2</td>
+<td><strong>BUILD PARTS</strong></td>
+<td>You are shopping for a <a href="FrameShift-Ship-Builds.html">FrameShift Command ship build</a> and heading for a stop, or in its system — each stop and the parts to buy there, then the parts no stop sells (<strong>ELSEWHERE</strong>)</td>
+</tr>
+<tr>
 <td>3</td>
 <td><strong>MINING</strong></td>
 <td>You have mining targets, a refinery fitted, and are not in supercruise — hold, limpets, targets</td>
@@ -209,6 +223,34 @@ of those are a jet-cone boost rather than a dead end.</p>
 <p>Say <em>&quot;show bookmarks&quot;</em> and the <strong>BOOKMARKS</strong> card sits over the ranked card until you are done with
 it, showing your <a href="UI-Commander-Tab.html">bookmarks</a> a page at a time. It closes when you say <em>&quot;close
 bookmarks&quot;</em>, or by itself after it has been left alone for a while, and the ranked card comes back.</p>
+<p>With <a href="FrameShift-Command.html">FrameShift Command</a> connected, three more lists work the same way:</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Say</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HGE CANDIDATES</strong></td>
+<td><em>&quot;Use FrameShift to find military grade alloys&quot;</em></td>
+<td>The systems FrameShift Command found for an <a href="FrameShift-HGE-Search.html">HGE search</a>, nearest first, with distances</td>
+</tr>
+<tr>
+<td><strong>SHIP BUILDS</strong></td>
+<td><em>&quot;Show my ship builds&quot;</em></td>
+<td>The <a href="FrameShift-Ship-Builds.html">builds</a> you saved in FrameShift Command, those for the ship you are flying first</td>
+</tr>
+<tr>
+<td><strong>SAVED ROUTES</strong></td>
+<td><em>&quot;List FrameShift routes&quot;</em></td>
+<td>The <a href="FrameShift-Saved-Routes.html">carrier and neutron routes</a> you imported into FrameShift Command</td>
+</tr>
+</tbody></table>
+<p>Each is numbered: say the number to use a row (<em>&quot;navigate to candidate 3&quot;</em>, <em>&quot;get parts for build 2&quot;</em>, <em>&quot;use
+FrameShift route 1&quot;</em>). <em>&quot;Next page&quot;</em> and <em>&quot;previous page&quot;</em> turn it, and closing the card keeps the list, so the
+numbers still work.</p>
 <h3>The conversation</h3>
 <p>Under the card, the overlay types out the exchange as it happens — what you said, Vega&#39;s reply,
 and radio traffic — each in its own colour. Useful when you play with the voice turned down.</p>
