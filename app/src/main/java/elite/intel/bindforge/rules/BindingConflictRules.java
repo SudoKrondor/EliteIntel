@@ -7,6 +7,7 @@ import elite.intel.util.StringUtls;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -175,7 +176,89 @@ public class BindingConflictRules {
      * modes are only active inside a specific overlay and cannot fire alongside regular actions.
      */
     public static boolean isSafeOverlap(String a, String b) {
+        // WHY ahead of the matrix: these are the commander's word on how the game behaves, read off its screens
+        // (Krondor, 2026-12-03) - a modal screen's keys clash only inside it, and Reload / Toggle Tool Mode is one key
+        // that does whichever the hand holds.
+        if (!isBlocking(a, b)) {
+            Boolean screens = screenVerdict(a, b);
+            if (screens != null) return screens;
+        }
         return !GameConflictMatrix.warns(a, b) && isSafeShadow(a, b);
+    }
+
+    /**
+     * Pairs the game binds to one key on purpose, each doing its job in a state the other cannot be in. On foot,
+     * {@code R} reloads while a weapon is out and switches the tool's mode while a tool is out - and a weapon and a tool
+     * are never out together (Krondor, 2026-12-03).
+     */
+    private static final Set<Set<String>> CONTEXT_DEPENDENT_PAIRS = Set.of(
+            Set.of("HumanoidReloadButton", "HumanoidToggleToolModeButton"),
+            // WHY: E acts on what is in front of the commander, and does nothing when nothing is (Krondor, 2026-12-04).
+            Set.of("HumanoidPrimaryInteractButton", "HumanoidConflictContextualUIButton"),
+            Set.of("HumanoidPrimaryInteractButton", "HumanoidToggleMissionHelpPanelButton"),
+            Set.of("HumanoidConflictContextualUIButton", "HumanoidToggleMissionHelpPanelButton"));
+
+    /**
+     * Controls Frontier's file carries but the game's controls screen does not offer: the suit's Pulse Scan, Suit
+     * Ability, module toggles and pips, and the Free Camera's Focus Distance (Krondor read the screens on 2026-12-04;
+     * Pulse Scan shares B with Emote 1, the modules share 4/5/6 with the tools, Focus Distance shares the arrows with
+     * Zoom). The commander can neither see nor change them there, so a key they share is not reported.
+     * <p>
+     * WHY a list and not "every tag the name table lacks": a control the game added since the table was read would then
+     * go unchecked without anyone noticing.
+     */
+    private static final Set<String> OFF_THE_GAMES_SCREEN = Set.of(
+            "HumanoidPulseScanButton", "HumanoidActivateSuitAbilityButton",
+            "HumanoidToggleShieldBoosterModuleButton", "HumanoidToggleWeaponBoosterModuleButton",
+            "HumanoidToggleJumpAssistModuleButton",
+            "HumanoidIncreaseWeaponsPowerButton", "HumanoidIncreaseSystemsPowerButton",
+            "HumanoidIncreaseEnginesPowerButton", "HumanoidResetPowerDistributionButton",
+            "FocusDistanceInc", "FocusDistanceDec");
+
+    /**
+     * The commander's word on how the game's screens behave, in one place for {@link #isSafeOverlap} and
+     * {@link #isSafeShadow}: a control off the game's screen clashes with nothing, a screen of its own clashes only
+     * inside itself, and a context-dependent pair never clashes. {@code null} when none of them decides.
+     */
+    private static Boolean screenVerdict(String a, String b) {
+        if (isOffTheGamesScreen(a) || isOffTheGamesScreen(b)) return true;
+        Boolean modal = modalScreenVerdict(a, b);
+        if (modal != null) return modal;
+        return isContextDependentPair(a, b) ? Boolean.TRUE : null;
+    }
+
+    private static boolean isOffTheGamesScreen(String action) {
+        return OFF_THE_GAMES_SCREEN.contains(action);
+    }
+
+    private static boolean isContextDependentPair(String a, String b) {
+        return CONTEXT_DEPENDENT_PAIRS.contains(Set.of(a, b));
+    }
+
+    /**
+     * Screens that take the whole game interface while they are up, so their controls clash only with each other: the
+     * picture-taking Free Camera and the store's own Store Camera, Multi-Crew, Holo-Me, the two scanners and
+     * colonisation facility placement (Krondor, 2026-12-03). Nothing outside such a screen fires while it is up, and
+     * nothing in it fires outside it.
+     */
+    private static final Set<String> OWN_SCREEN_GROUPS = Set.of(
+            "Free Camera", "Store Camera", "Multi-Crew", "Holo-Me",
+            "Full Spectrum System Scanner", "Detailed Surface Scanner", "System Colonisation Facility Placement");
+
+    /**
+     * Whether two controls may share a key when either sits on one of the {@link #OWN_SCREEN_GROUPS}: no when both are
+     * on the same screen, yes otherwise. {@code null} when neither is on one - the other rules decide.
+     */
+    static Boolean modalScreenVerdict(String a, String b) {
+        String groupA = ownScreenGroup(a);
+        String groupB = ownScreenGroup(b);
+        if (groupA == null && groupB == null) return null;
+        return !Objects.equals(groupA, groupB);
+    }
+
+    private static String ownScreenGroup(String action) {
+        String group = BindingDisplayNames.lookup(action).group();
+        return group != null && OWN_SCREEN_GROUPS.contains(group) ? group : null;
     }
 
     /**
@@ -190,6 +273,8 @@ public class BindingConflictRules {
         if (isMapVersusUiNavigation(a, b)) return false;
         if (isSelectVersusQuickComms(a, b)) return false;
         if (isInterfaceSwitchVersusUiNavigation(a, b)) return false;
+        Boolean screens = screenVerdict(a, b);
+        if (screens != null) return screens;
         if (isSubStateModeAction(a) || isSubStateModeAction(b)) return true;
         return !contextOf(a).equals(contextOf(b));
     }
@@ -412,6 +497,10 @@ public class BindingConflictRules {
                 || action.startsWith("Vanity")
                 || action.startsWith("GalnetAudio")
                 || action.startsWith("MultiCrew") || action.startsWith("Store")
+                // HoloMe, the commander creator: a screen that takes the whole game interface while the avatar is
+                // being made, with ship, SRV, on-foot and every other screen's controls off, so its keys never
+                // co-fire with anything (Krondor, 2026-12-03).
+                || action.startsWith("CommanderCreator")
                 || isModalScreenControl(action);
     }
 

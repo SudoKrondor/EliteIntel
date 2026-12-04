@@ -256,12 +256,15 @@ Open BindForge to check them."*
 player first rebinds something in the game, so there would be nothing of theirs to edit — for exactly the players
 who would benefit most.
 
-**CREATE sits at the left end of the [APPLY / DISCARD bar](#apply-and-discard--one-pair-above-bindforges-tabs-2026-10-24-alan),
-shown only while the user has no custom binds file** (2026-10-24, Alan). Until it is pressed, Alias Designer, Bind
-Editor and Preset Editor are greyed out — the sign to a new player that this is where to start. **File Manager stays
-usable**, so a returning player on a new PC can restore a backup instead of creating a file they do not want.
+**CREATE is a dialog that opens by itself while the user has no custom binds file** (Krondor, 2026-12-03): at the end
+of the BindForge click's questions — after first-time startup and the split preset file's — and again after DISCARD.
+Until it is answered, Alias Designer, Bind Editor and Preset Editor are greyed out. **Cancel is allowed and File
+Manager stays usable**, so a returning player on a new PC can restore a backup instead of creating a file they do not
+want; the dialog comes back at the next click on the BindForge tab. *From 2026-10-24 to 2026-12-03 CREATE was a button
+at the left end of the [APPLY / DISCARD bar](#apply-and-discard--one-pair-above-bindforges-tabs-2026-10-24-alan): a new
+player, fresh from the first-run wizard, faced greyed tabs with no idea that the button was the way forward.*
 
-**Pressing CREATE asks two things:**
+**CREATE asks two things:**
 
 - **Which of Frontier's factory binds files to start from** — a dropdown of the factory binds files in the
   installation's `ControlSchemes` folder (30 on Alan's: `KeyboardMouseOnly`, `SaitekX56`, `ThrustMasterHOTASWarthog`,
@@ -272,9 +275,12 @@ usable**, so a returning player on a new PC can restore a backup instead of crea
   makes — and held to the [binds-file naming rules](bind-editor.md#shell-common-to-all-modes).
 
 **What CREATE does is an edit not applied:** the new binds file, copied from the chosen factory file under the chosen
-name, and all four lines of `StartPreset.4.start` pointing at it. The greyed tabs come alive, CREATE greys out, and
-APPLY and DISCARD light up. **APPLY** writes it, and CREATE disappears for good — the user now has a custom binds
-file. **DISCARD** throws it away, and the user is back where they started: CREATE lit, the tabs greyed.
+name, with every control VEGA presses given a free key (`VegaControlsSetUp.fill`, the first-run wizard's fill - unbound
+slots only, no binding changed; Krondor, 2026-12-03), and all four lines of `StartPreset.4.start` pointing at it. A
+control that found no free key is said in a dialog, naming the Bind Editor. The greyed tabs come alive, and APPLY and DISCARD
+light up, and BindForge switches to the Bind Editor, where the new file is (Krondor, 2026-12-03). **APPLY** writes it,
+and CREATE is never offered again — the user now has a custom binds file. **DISCARD**
+throws it away, and the user is back where they started: the tabs greyed, CREATE's dialog open.
 
 A user who already has a custom binds file never sees CREATE; a section still on a factory binds file is pointed at a
 custom one in the Preset Editor. *Until 2026-10-24 this was a prompt asking per section — Create / Choose sections /

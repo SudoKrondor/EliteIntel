@@ -106,22 +106,24 @@ class CustomCommandStepPickerItemTest {
 
     /**
      * Pins the controls whose in-game row has not been read off the game screen yet. They still
-     * appear in the picker, under their humanized tag in the "Other controls" section, because a
-     * step that targets one must stay selectable.
+     * appear in the picker, under their humanized tag - in "Other controls", or under On Foot for a
+     * Humanoid tag - because a step that targets one must stay selectable.
      * <p>
-     * This is a ratchet, not an aspiration: it fails if a NEW binding turns up unnamed (the table
-     * has drifted behind the game) and it fails once one of these three is finally named, which is
-     * the reminder to delete it from this list.
+     * This is a ratchet, not an aspiration: it fails if a NEW binding turns up that the name table
+     * does not hold (the table has drifted behind the game) - an on-foot one included, though it
+     * falls back under On Foot - and it fails once the one below is finally named, which is the
+     * reminder to delete it from this list.
      */
     @Test
     void onlyTheKnownUnnamedControlsFallBackToTheirRawTag() {
         List<String> unnamed = CustomCommandStepPickerItem.bindingItems().stream()
-                .filter(item -> BindingDisplayNames.lookup(item.id()).section() == BindingSection.OTHER)
                 .map(CustomCommandStepPickerItem::id)
+                .filter(id -> !BindingDisplayNames.all().containsKey(id))
                 .sorted()
                 .toList();
 
         assertEquals(List.of("HumanoidPing"), unnamed);
+        assertEquals(BindingSection.ON_FOOT, BindingDisplayNames.lookup("HumanoidPing").section());
     }
 
     private static CustomCommandStepPickerItem itemFor(String bindingId) {

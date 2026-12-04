@@ -80,6 +80,21 @@ class VegaControlsSetUpTest {
         assertEquals(Situation.READY, VegaControlsSetUp.assess(files, names(files), VEGA));
     }
 
+    /**
+     * A control VEGA presses with a controller in both slots cannot be given a key without moving one, which only the
+     * player may do: left to the BindForge tab, not called ready.
+     */
+    @Test
+    void aControlWithNoFreeSlotIsLeftToBindForge() throws IOException {
+        String hotas = new String(binds("Mine", ""), StandardCharsets.UTF_8).replace(
+                "<ToggleCargoScoop><Primary Device=\"{NoDevice}\" Key=\"\" /><Secondary Device=\"{NoDevice}\" Key=\"\" />",
+                "<ToggleCargoScoop><Primary Device=\"231D0200\" Key=\"Joy_1\" /><Secondary Device=\"231D0200\" Key=\"Joy_2\" />");
+        ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
+                "Mine.4.2.binds", hotas.getBytes(StandardCharsets.UTF_8)));
+
+        assertEquals(Situation.UNFIXABLE_IN_OWN, VegaControlsSetUp.assess(files, names(files), VEGA));
+    }
+
     @Test
     void theirOwnPresetWhateverItIsCalledIsFilledInPlace() throws IOException {
         ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("myvkb"),
@@ -148,17 +163,38 @@ class VegaControlsSetUpTest {
         assertEquals(Situation.UNKNOWN, VegaControlsSetUp.assess(unknown, names(unknown), VEGA));
     }
 
-    /** The Ready screen's reminder reads the bindings folder as it is: the preset file and the binds files in it. */
+    /**
+     * A control VEGA presses that the player's own file does not hold at all - one copied from a stock file and never
+     * saved from the game's controls screen lacks NightVisionToggle - is one Add them adds and fills, so it is asked
+     * about, never left to BindForge as unfixable.
+     */
     @Test
-    void theBindingsFolderIsReadAsItIs(@TempDir Path bindings) throws IOException {
-        stock("KeyboardMouseOnly");
-        Files.writeString(bindings.resolve("StartPreset.4.start"), lines("Mine"));
-        Files.write(bindings.resolve("Mine.4.2.binds"), binds("Mine", ""));
-        Files.writeString(bindings.resolve("notes.txt"), "not a game file");
+    void aControlTheirOwnFileLacksIsAskedAbout() throws IOException {
+        ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
+                "Mine.4.2.binds", binds("Mine", "Key_U")));
+        Set<String> required = Set.of("ToggleCargoScoop", "LandingGearToggle", "NightVisionToggle");
 
-        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assessFolder(bindings, VEGA));
-        Files.write(bindings.resolve("Mine.4.2.binds"), binds("Mine", "Key_K"));
-        assertEquals(Situation.READY, VegaControlsSetUp.assessFolder(bindings, VEGA));
+        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), required));
+    }
+
+    /** Each control still unbound or blocked after the fill is counted once, however many reasons it has. */
+    @Test
+    void eachControlLeftIsCountedOnce() throws IOException {
+        String text = new String(binds("Custom", ""), StandardCharsets.UTF_8)
+                .replace("<ToggleCargoScoop><Primary Device=\"{NoDevice}\" Key=\"\" /><Secondary Device=\"{NoDevice}\" Key=\"\" />",
+                        "<ToggleCargoScoop><Primary Device=\"231D0200\" Key=\"Joy_1\" />"
+                                + "<Secondary Device=\"231D0200\" Key=\"Joy_2\" />")
+                .replace("</Root>", "\t<UI_Up><Primary Device=\"Keyboard\" Key=\"Key_W\" />"
+                        + "<Secondary Device=\"231D0200\" Key=\"Joy_3\" /></UI_Up>\r\n"
+                        + "\t<CamTranslateForward><Primary Device=\"Keyboard\" Key=\"Key_W\" />"
+                        + "<Secondary Device=\"{NoDevice}\" Key=\"\" /></CamTranslateForward>\r\n</Root>");
+        ConfigurationFiles files = set(Map.of("Custom.4.2.binds", text.getBytes(StandardCharsets.UTF_8)));
+
+        VegaControlsSetUp.Filled filled = VegaControlsSetUp.fill(files, "Custom.4.2.binds",
+                Set.of("ToggleCargoScoop", "LandingGearToggle", "UI_Up"));
+
+        assertEquals(0, filled.assigned());
+        assertEquals(2, filled.notAssigned(), "the scoop with no slot, and UI_Up blocked with no slot");
     }
 
     // ------------------------------------------------------------------ fixtures
@@ -202,5 +238,33 @@ class VegaControlsSetUpTest {
 
     private static String text(ConfigurationFiles files, String name) {
         return new String(files.bindings().get(name), StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Frontier's stock files leave out controls a later game version added - NightVisionToggle is in none of them. The
+     * fill adds the control, empty, and gives it a key; nothing already in the file changes (Krondor, 2026-12-03).
+     */
+    @Test
+    void aControlTheFileLacksIsAddedAndGivenAKey() throws IOException {
+        ConfigurationFiles files = set(Map.of("Custom.4.2.binds", binds("Custom", "Key_U")));
+
+        VegaControlsSetUp.Filled filled = VegaControlsSetUp.fill(files, "Custom.4.2.binds",
+                Set.of("ToggleCargoScoop", "NightVisionToggle"));
+
+        assertEquals(1, filled.assigned());
+        assertEquals(0, filled.notAssigned());
+        String file = text(filled.files(), "Custom.4.2.binds");
+        assertTrue(file.contains("<NightVisionToggle>\r\n\t\t<Primary Device=\"Keyboard\""), file);
+        assertTrue(file.contains("<Primary Device=\"Keyboard\" Key=\"Key_U\" />"), file);
+        assertTrue(file.indexOf("<NightVisionToggle>") < file.indexOf("</Root>"), file);
+    }
+
+    @Test
+    void aControlTheFileHoldsIsNotAddedAgain() throws IOException {
+        ConfigurationFiles files = set(Map.of("Custom.4.2.binds", binds("Custom", "Key_U")));
+
+        ConfigurationFiles completed = VegaControlsSetUp.withVegaControls(files, "Custom.4.2.binds", VEGA);
+
+        assertSame(files, completed);
     }
 }

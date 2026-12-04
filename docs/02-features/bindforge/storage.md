@@ -132,7 +132,7 @@ stops first-time startup, with its message and its code.
   Now, deleting a user backup and the backup settings stay usable** - they touch no game file.
 - **The warning at start is spoken and logged once**, as rule 15's line is, naming each missing installation; the bar
   carries it after that. No dialog.
-- **CREATE is not shown while read only.**
+- **CREATE is not offered while read only.**
 - **The edits refuse every change and write while read only**, whichever screen offered it, and the screen says
   *"BindForge is read only while an installation is missing, so nothing was changed."* The screens' own controls are
   turned off in S14b; the refusal stays behind them.
@@ -1025,19 +1025,23 @@ edits on screen. `Apply` is the one APPLY, `ui.screen.bindings.ApplyBar` the bar
 
 ## Create — a new player's first binds file
 
-16. **CREATE sits at the left end of the APPLY / DISCARD bar, shown only while the user has no custom binds file.**
-    Until it is pressed, Alias Designer, Bind Editor and Preset Editor are greyed out; File Manager stays usable.
-    CREATE asks which of Frontier's factory binds files to start from — `KeyboardMouseOnly` first and selected — and
-    a name, pre-filled `Custom`. The new binds file and all four lines of `StartPreset.4.start` pointing at it are
-    edits not applied: APPLY writes them and CREATE disappears; DISCARD puts the user back where they started, CREATE
-    lit (2026-10-24, Alan). See [overview](overview.md#create--a-new-players-first-binds-file--2026-10-24).
+16. **CREATE is a dialog that opens by itself while the user has no custom binds file** (Krondor, 2026-12-03), at the
+    end of the BindForge click's questions (first-time startup, then the split preset file's) and after DISCARD.
+    Until it is answered, Alias Designer, Bind Editor and Preset Editor are greyed out; File Manager stays usable, and
+    Cancel leaves the user there, offered CREATE again at the next click. CREATE asks which of Frontier's factory binds
+    files to start from — `KeyboardMouseOnly` first and selected — and a name, pre-filled `Custom`. The new binds file,
+    with VEGA's controls filled on free keys as the first-run wizard fills them (2026-12-03), and all four lines of
+    `StartPreset.4.start` pointing at it are edits not applied: APPLY writes them and CREATE is not offered again;
+    DISCARD puts the user back where they started, and CREATE's dialog opens again. *Until
+    2026-12-03 CREATE was a button at the left end of the APPLY / DISCARD bar (2026-10-24, Alan); a new player did not
+    know to press it.* See [overview](overview.md#create--a-new-players-first-binds-file--2026-10-24).
 
     **Settled with Storage S11's sources (Alan, 2026-11-02):**
 
-    - **"No custom binds file" means the working copy holds no `<name>.<major>.<minor>.binds`.** CREATE is shown while
-      that is so, lit until pressed and dimmed while its file waits for APPLY; the editor tabs are greyed while the
-      edits hold none. Before first-time startup, or while the working copy cannot be read, CREATE is not shown -
-      first-time startup or RESTORE comes first.
+    - **"No custom binds file" means the working copy holds no `<name>.<major>.<minor>.binds`.** CREATE is offered
+      while that is so and no CREATE waits for APPLY; the editor tabs are greyed while the edits hold none. Before
+      first-time startup, or while the working copy cannot be read, CREATE is not offered - first-time startup or
+      RESTORE comes first.
     - **The new file is named with the version on the factory file's root** (`MajorVersion`, `MinorVersion`), else
       `4.2`, the Live game's: `Custom.4.2.binds`. It only names the file; nothing is decided by it (rule 14, *only the
       file name's version counts*).
@@ -1052,5 +1056,6 @@ edits on screen. `Apply` is the one APPLY, `ui.screen.bindings.ApplyBar` the bar
     - **Decided while building:** a greyed editor tab that is showing gives way to File Manager, so no editor is left on
       screen with nothing to edit.
 
-    Built in Storage S11 as `bindforge.storage.Create`, `ui.screen.bindings.CreateDialog` and CREATE on `ApplyBar`;
+    Built in Storage S11 as `bindforge.storage.Create`, `ui.screen.bindings.CreateDialog` and CREATE on `ApplyBar`
+    (since 2026-12-03 `ApplyBar.offerCreateIfNeeded`, chained after `SplitPresetFlow`);
     `BindingsTabPanel` greys the Bind Editor and Alias Designer tabs (the Preset Editor's joins them at P4).

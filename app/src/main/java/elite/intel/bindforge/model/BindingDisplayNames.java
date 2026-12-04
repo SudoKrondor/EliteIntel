@@ -70,17 +70,26 @@ public final class BindingDisplayNames {
 
     /**
      * The in-game identity of {@code bindingId}, never {@code null}: an unknown tag comes back
-     * as its humanized self under {@link BindingSection#OTHER}.
+     * as its humanized self under {@link BindingSection#OTHER} - or under {@link BindingSection#ON_FOOT}
+     * for a Humanoid tag.
      */
     public static ControlName lookup(String bindingId) {
         if (bindingId == null || bindingId.isBlank()) {
             return new ControlName(BindingSection.OTHER, null, "", UNMAPPED_ORDER);
         }
         ControlName known = NAMES.get(bindingId);
-        return known != null
-                ? known
-                : new ControlName(BindingSection.OTHER, null, StringUtls.humanizeBindingName(bindingId), UNMAPPED_ORDER);
+        if (known != null) return known;
+        // WHY: every Humanoid tag is an on-foot control. One the table has not read off the game's screen yet - the suit
+        // modules, the on-foot pips - belongs under On Foot, not Other Controls (Krondor, 2026-12-03).
+        if (bindingId.startsWith("Humanoid")) {
+            return new ControlName(BindingSection.ON_FOOT, ON_FOOT_GROUP, StringUtls.humanizeBindingName(bindingId),
+                    UNMAPPED_ORDER);
+        }
+        return new ControlName(BindingSection.OTHER, null, StringUtls.humanizeBindingName(bindingId), UNMAPPED_ORDER);
     }
+
+    /** The group an on-foot control the table has not met is listed under - the game's own "On Foot". */
+    static final String ON_FOOT_GROUP = "On Foot";
 
     /**
      * The row label for {@code bindingId} - what the Binding Profile table and callouts show.

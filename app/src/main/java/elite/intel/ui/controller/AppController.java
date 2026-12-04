@@ -23,6 +23,7 @@ import elite.intel.ai.mouth.supertonic.SupertonicTTS;
 import elite.intel.bindforge.install.PlayedInstallationFollower;
 import elite.intel.bindforge.io.BindingsMonitor;
 import elite.intel.bindforge.rules.KeyBindCheck;
+import elite.intel.bindforge.rules.VegaControlsReadiness;
 import elite.intel.bindforge.storage.StartupNotice;
 import elite.intel.devices.DeviceService;
 import elite.intel.diagnostics.*;
@@ -34,6 +35,7 @@ import elite.intel.gameapi.JournalParser;
 import elite.intel.gameapi.journal.MissingMissionMonitor;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
+import elite.intel.session.VegaControlsHold;
 import elite.intel.setup.GameEditionCheck;
 import elite.intel.setup.SetupCheck;
 import elite.intel.integration.IntegrationSocket;
@@ -87,7 +89,7 @@ public class AppController {
 
     public AppController() {
         UiBus.register(this);
-        startIfWeHaveCredentials();
+        startUnlessControlsWait();
     }
 
     private void checkForUpdates() {
@@ -103,100 +105,70 @@ public class AppController {
         });
     }
 
-    private void startIfWeHaveCredentials() {
-        UiBus.publish(new ToggleServicesEvent(true));
-    }
-
-    @Subscribe
-    public void onBeepVolumeChangeEvent(NotificationVolumeChangedEvent event) {
-        systemSession.setBeepVolume(event.getVolume());
-    }
-
-    @Subscribe
-    public void onSttThreadsChangedEvent(SttThreadsChangedEvent event) {
-        systemSession.setSttThreads(event.getNumThreads());
-    }
-
-    @Subscribe
-    public void onSttVolumeChangedEvent(SttVolumeChangedEvent event) {
-        systemSession.setVoiceVolume(event.getVolume());
-    }
-
-    @Subscribe
-    public void onRadioVolumeChangedEvent(RadioVolumeChangedEvent event) {
-        systemSession.setRadioVolume(event.volume());
-    }
-
     /**
-     * Answers every request to move the Sleep/Wake gate - the AI tab button, and the spoken "go to sleep" /
-     * "wake up" commands alike. Persists the new state, announces it so the views that show the gate are told
-     * by one place, then says it out loud.
+     * Starts the services - unless VEGA cannot drive the game with the binds file the game uses: a control it presses
+     * is unbound, or on a chord in a blocking conflict. Then nothing starts - no AI, no microphone, no voice - and the
+     * main window opens on BindForge, where those are fixed; they start by themselves once APPLY has sorted them
+     * ({@link #onBindForgeEditsChanged}), or when the commander starts them by hand (Krondor, 2026-12-03). The binds file
+     * is read off the EDT, which builds this controller.
      */
-    @Subscribe
-    public void onToggleSleepWake(ToggleSleepWakeEvent event) {
-        appendToLog(event.sleeping() ? "Sleep mode on" : "Sleep mode off");
-        systemSession.setSleeping(event.sleeping());
-        UiBus.publish(new SleepWakeStateChangedEvent(event.sleeping()));
-        GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedSpeech(
-                event.sleeping() ? "speech.sleepModeOn" : "speech.sleepModeOff")));
-    }
-
-    @Subscribe
-    private void recalibrateAudio(RecalibrateAudioEvent event) {
-        if (!audioCalibrationRunning.compareAndSet(false, true)) return;
-        new Thread(this::runAudioCalibration, "AudioCalibrator-Thread").start();
-    }
-
-    /**
-     * Stops voice input, calibrates and restarts it, all off the EDT: the capture line, the prompts and the speech
-     * model together take about 20 seconds. The lifecycle lock is held throughout so no restart or service stop can
-     * pull voice input out from under the run.
-     */
-    private void runAudioCalibration() {
-        try {
-            synchronized (lifecycleLock) {
-                if (!isServiceRunning()) return;
-                ServiceHolder holder = services.get(ServiceType.EARS);
-                EarsInterface ears = holder == null ? null : holder.get();
-                if (ears == null) return;
-
-                appendToLog(StringUtls.localizedSpeech("log.audioCalibrationStarting"));
-                ears.stop();
-                boolean calibrated = calibrateAudio();
-                try {
-                    ears.start();
-                } catch (Exception e) {
-                    log.error("Failed to restart STT service after calibration", e);
-                    appendToLog(StringUtls.localizedSpeech("log.sttRestartFailed", String.valueOf(e.getMessage())));
-                }
-                GameEventBus.publish(new MissionCriticalAnnouncementEvent(StringUtls.localizedResponse(
-                        calibrated ? "speech.audioCalibrationComplete" : "speech.audioCalibrationFailed")));
+    private void startUnlessControlsWait() {
+        Thread.ofPlatform().name("VegaControls-Check").start(() -> {
+            VegaControlsReadiness readiness = BindingsMonitor.getInstance().readinessOnDisk();
+            if (readiness.ready()) {
+                VegaControlsHold.shared().release();
+                UiBus.publish(new ToggleServicesEvent(true));
+                return;
             }
-        } finally {
-            audioCalibrationRunning.set(false);
-            UiBus.publish(new AudioCalibrationFinishedEvent());
-        }
+            // WHY: the commander may have started the services by hand while the file was read - their choice stands.
+            if (!VegaControlsHold.shared().hold()) return;
+            // ERROR so the reason reaches the support bundle: "VEGA never starts" begins there.
+            log.error("Services held back until VEGA's controls are set: readable={}, missing={}, blocking={}",
+                    readiness.readable(), readiness.missing(), readiness.blocking().size());
+            UiBus.publish(new AppLogEvent("VEGA waits for its controls: "
+                    + (readiness.readable() ? readiness.missing().size() + " missing, "
+                    + readiness.blocking().size() + " sharing a key VEGA needs" : "no binds file could be read")));
+            UiBus.publish(new VegaControlsWaitEvent(true));
+        });
     }
 
-    private boolean calibrateAudio() {
-        try {
-            Mixer.Info inputMixerInfo = AudioDeviceEnumerator.resolveInputDevice(systemSession.getAudioInputDevice());
-            AudioFormatDetector.Format format = AudioFormatDetector.detectSupportedFormat(inputMixerInfo);
-            AudioCalibrator.calibrateRMS(format, inputMixerInfo);
-            return true;
-        } catch (Exception e) {
-            // WHY broad and returning false: the calibration runs vendor audio code, and whatever it throws, voice input
-            // restarts on the old thresholds. The on-screen line is for the commander; the log is for support.
-            log.error("Audio calibration failed", e);
-            appendToLog(StringUtls.localizedSpeech("log.audioCalibrationFailed", String.valueOf(e.getMessage())));
-            return false;
-        }
+    /**
+     * The BindForge edits changed - any edit, APPLY, RESTORE or first-time startup among them: the controls on disk may
+     * be set now. Only a write changes the disk, so the other reads find what they found before.
+     */
+    @Subscribe
+    public void onBindForgeEditsChanged(BindForgeEditsChangedEvent event) {
+        startIfControlsNowSet();
+    }
+
+    @Subscribe
+    public void onVegaControlsCheck(VegaControlsCheckEvent event) {
+        startIfControlsNowSet();
+    }
+
+    /** While the services are held for VEGA's controls: reads them again, off the caller's thread, and starts if set. */
+    private void startIfControlsNowSet() {
+        if (!VegaControlsHold.shared().holding()) return;
+        Thread.ofPlatform().name("VegaControls-Recheck").start(() -> {
+            if (!VegaControlsHold.shared().holding()) return;
+            if (!BindingsMonitor.getInstance().readinessOnDisk().ready()) return;
+            if (releaseHold()) UiBus.publish(new ToggleServicesEvent(true));
+        });
+    }
+
+    /** Ends the hold for this run, telling the screens if one was under way. @return whether a hold ended now */
+    private static boolean releaseHold() {
+        boolean ended = VegaControlsHold.shared().release();
+        if (ended) UiBus.publish(new VegaControlsWaitEvent(false));
+        return ended;
     }
 
     @Subscribe
     void onToggleServiceEvent(ToggleServicesEvent event) {
         new Thread(() -> {
             if (event.isStartService()) {
+                // WHY: started by hand while held for VEGA's controls - the commander's choice ends the hold.
+                releaseHold();
                 try {
                     startServices();
                 } catch (Exception e) {

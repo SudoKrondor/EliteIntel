@@ -305,9 +305,10 @@ public class BindingProfilePanel extends JPanel {
      */
     private record Loaded(String asked, String file, byte[] content,
                           Map<String, KeyBindingsParser.ReadOnlyBindingSlots> slots, GameKeyboardLayout layout,
-                          EditedDeviceLabels labels, BindsValues values) {
+                          EditedDeviceLabels labels, BindsValues values, GameModePanel.ConflictIndex conflicts) {
         static Loaded nothing(String asked) {
-            return new Loaded(asked, null, null, Map.of(), GameKeyboardLayout.OTHER, EditedDeviceLabels.NONE, BindsValues.NONE);
+            return new Loaded(asked, null, null, Map.of(), GameKeyboardLayout.OTHER, EditedDeviceLabels.NONE,
+                    BindsValues.NONE, GameModePanel.ConflictIndex.empty());
         }
     }
 
@@ -330,8 +331,9 @@ public class BindingProfilePanel extends JPanel {
                 ? asked
                 : BindsEdits.generalFile(current).orElse(files.getFirst());
         byte[] content = current.bindings().get(file);
-        return new Loaded(asked, file, content, parser.parseReadOnlyBindingSlots(content),
-                parser.parseKeyboardLayout(content), EditedDeviceLabels.of(current), BindsValues.of(content));
+        Map<String, KeyBindingsParser.ReadOnlyBindingSlots> slots = parser.parseReadOnlyBindingSlots(content);
+        return new Loaded(asked, file, content, slots, parser.parseKeyboardLayout(content),
+                EditedDeviceLabels.of(current), BindsValues.of(content), GameModePanel.conflictsOf(slots));
     }
 
     /** Shows what {@link #read} found. On the EDT. */
@@ -340,7 +342,8 @@ public class BindingProfilePanel extends JPanel {
         // WHY only when this read was LOAD's: a LOAD pressed while an older read ran is read next, not forgotten.
         if (Objects.equals(wantedFile, read.asked())) wantedFile = null;
         loadedFile = read.file();
-        gameMode.show(new GameModePanel.Shown(read.file(), read.content(), read.slots(), read.layout(), read.labels(), read.values()));
+        gameMode.show(new GameModePanel.Shown(read.file(), read.content(), read.slots(), read.layout(), read.labels(),
+                read.values(), read.conflicts()));
         settingsMode.show(read.file(), read.values());
         togglesMode.show(read.file(), read.values());
     }

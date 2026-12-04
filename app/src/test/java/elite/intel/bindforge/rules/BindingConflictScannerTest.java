@@ -110,26 +110,30 @@ class BindingConflictScannerTest {
     void scannerScreenControlsStillDoNotConflictWithMostShipActions() {
         // Inside the FSS or the Detailed Surface Scanner nothing else fires, so their own controls - the DSS's
         // third-person camera included, which drops the Exploration prefix - stay clear of the ship's, except the
-        // two groups the game itself complains about.
+        // two groups the game itself complains about. Two controls of one scanner on one key do clash - that screen
+        // reads both (Krondor, 2026-12-03) - so the third-person camera has a key of its own here.
         List<Conflict> conflicts = BindingConflictScanner.scanKeysets(bindings(
                 "ExplorationFSSDiscoveryScan", Set.of("Key_U"),
                 "ExplorationSAANextGenus", Set.of("Key_U"),
-                "SAAThirdPersonYawLeftButton", Set.of("Key_U"),
+                "SAAThirdPersonYawLeftButton", Set.of("Key_V"),
                 "ToggleCargoScoop", Set.of("Key_U")));
 
         assertTrue(conflicts.isEmpty(), conflicts.toString());
     }
 
+    /**
+     * The game's rebind check complains about the Detailed Surface Scanner against Weapons and Mode Switches, but the
+     * scanner is a screen of its own and nothing outside it fires while it is up (Krondor, 2026-12-03).
+     */
     @Test
-    void theGameComplainsAboutTheSurfaceScannerAgainstWeaponsAndModeSwitches() {
+    void theSurfaceScannerClashesWithNothingOutsideIt() {
         List<Conflict> conflicts = BindingConflictScanner.scanKeysets(bindings(
                 "ExplorationSAANextGenus", Set.of("Key_U"),
                 "DeployHardpointToggle", Set.of("Key_U"),
                 "SAAThirdPersonYawLeftButton", Set.of("Key_I"),
                 "FocusLeftPanel", Set.of("Key_I")));
 
-        assertEquals(2, conflicts.size(), conflicts.toString());
-        assertTrue(conflicts.stream().noneMatch(Conflict::blocking), "a warning from the game, not a blocked walk");
+        assertTrue(conflicts.isEmpty(), conflicts.toString());
     }
 
     @Test
@@ -426,13 +430,18 @@ class BindingConflictScannerTest {
         assertTrue(conflicts.isEmpty());
     }
 
+    /**
+     * The game's rebind check complains, but the store's camera is a screen of its own: its keys clash only with each
+     * other (Krondor, 2026-12-03).
+     */
     @Test
-    void theGameComplainsAboutTheStoreCameraAgainstInterfaceMode() {
-        List<Conflict> conflicts = BindingConflictScanner.scanKeysets(bindings(
+    void theStoreCameraClashesOnlyWithItself() {
+        assertTrue(BindingConflictScanner.scanKeysets(bindings(
                 "StoreCamZoomIn", Set.of("Key_R"),
-                "UI_Left", Set.of("Key_R")));
-
-        assertEquals(1, conflicts.size(), conflicts.toString());
+                "UI_Left", Set.of("Key_R"))).isEmpty());
+        assertEquals(1, BindingConflictScanner.scanKeysets(bindings(
+                "StoreCamZoomIn", Set.of("Key_R"),
+                "StoreCamZoomOut", Set.of("Key_R"))).size());
     }
 
     @Test

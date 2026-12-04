@@ -1,15 +1,18 @@
 package elite.intel.ui.screen.bindings;
 
 import com.google.common.eventbus.Subscribe;
+import elite.intel.bindforge.io.BindingsMonitor;
 import elite.intel.bindforge.model.BindingSection;
 import elite.intel.bindforge.storage.*;
 import elite.intel.db.dao.BindForgeInstallationsDao.InstallationRow;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.Status;
+import elite.intel.session.VegaControlsHold;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.dialog.QuietableNotice;
 import elite.intel.ui.event.BindForgeEditsChangedEvent;
 import elite.intel.ui.event.BindForgeReadOnlyChangedEvent;
+import elite.intel.ui.event.VegaControlsWaitEvent;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudFooter;
@@ -44,10 +47,11 @@ import static elite.intel.ui.theme.AppTheme.makeButtonSubtle;
  * The leave prompt's Apply ({@link LeavePrompt}, storage.md rule 9) is this APPLY, with its confirmation and report,
  * told when it has finished so it can leave once the edits are gone.
  * <p>
- * <strong>CREATE sits at the bar's left end while the working copy holds no binds file of the user's</strong>
- * (storage.md rule 16; Storage S11): lit until it is pressed, dimmed while its file waits for APPLY, gone once APPLY has
- * written it. DISCARD lights it again. What it shows is worked out off the EDT, from the edits, and handed to
- * {@link #onCreateState} so BindForge's tabs can follow.
+ * <strong>CREATE is a dialog, not a button</strong> (storage.md rule 16; Krondor, 2026-12-03): while the working copy
+ * holds no binds file of the user's and no CREATE waits for APPLY, {@link #offerCreateIfNeeded} opens it - at the end of
+ * the BindForge click's questions, and after DISCARD. A button the user had to find left a new player before greyed
+ * tabs with no idea why. Cancelled, it is offered again at the next click. Whether the user has a file is worked out
+ * off the EDT, from the edits, and handed to {@link #onCreateState} so BindForge's tabs can follow.
  * <p>
  * <strong>While BindForge is read only</strong> - an installation missing ({@link ReadOnlyMode}; storage.md, <em>An
  * installation missing - read only</em>; Storage S14a) - there are no edits, so the bar's left side names every missing
@@ -66,11 +70,15 @@ public final class ApplyBar extends JPanel {
     private final JButton apply = makeButton(getText("bindings.applyBar.apply"));
     private final JButton discard = makeButtonSubtle(getText("bindings.applyBar.discard"));
     private final JLabel status = AppTheme.hudReadoutValue(" ", HudPalette.HUD_COLOR_ROLE_WARNING);
-    private final JButton create = makeButton(getText("bindings.create.button"));
     private final JButton override = makeButton(getText("bindings.readOnly.override"));
     private final RefreshCoalescer createRefresh = new RefreshCoalescer();
     private Create.State createState = Create.State.NOT_SET_UP;
+    /** CREATE's dialog, or the reads before and after it, is under way. EDT only. */
+    private boolean creating;
     private Consumer<Create.State> createListener = state -> {
+    };
+    /** Run on the EDT once CREATE has made its file - an edit not applied. */
+    private Runnable created = () -> {
     };
 
     /**
@@ -84,13 +92,10 @@ public final class ApplyBar extends JPanel {
         apply.addActionListener(e -> apply(() -> {
         }));
         discard.addActionListener(e -> discard());
-        create.addActionListener(e -> create());
-        create.setVisible(false);
         override.addActionListener(e -> override());
         override.setVisible(false);
         JPanel leading = new JPanel(new FlowLayout(FlowLayout.LEFT, HudPalette.HUD_GAP, 0));
         leading.setOpaque(false);
-        leading.add(create);
         leading.add(status);
         add(HudFooter.build(false, null, leading, List.of(), List.of(played, bindingsFolder, discard, apply, override)),
                 BorderLayout.CENTER);
@@ -98,9 +103,14 @@ public final class ApplyBar extends JPanel {
         UiBus.register(this);
     }
 
+    /** Tells {@code then}, on the EDT, each time CREATE has made its file - so BindForge can show it. */
+    public void onCreated(Runnable then) {
+        created = then;
+    }
+
     /**
-     * Tells {@code listener} what CREATE shows now and whenever it changes - whether the editor tabs are usable. On the
-     * EDT.
+     * Tells {@code listener} whether the user has a binds file now and whenever it changes - whether the editor tabs are
+     * usable. On the EDT.
      */
     public void onCreateState(Consumer<Create.State> listener) {
         createListener = listener;
@@ -109,39 +119,67 @@ public final class ApplyBar extends JPanel {
     }
 
     /**
-     * Works out again what CREATE shows, off the EDT - the working copy may be read from disk. Before first-time
-     * startup, or while the working copy cannot be read, CREATE is not shown: first-time startup and RESTORE come
-     * first.
+     * Works out again whether the user has a binds file, off the EDT - the working copy may be read from disk. Before
+     * first-time startup, or while the working copy cannot be read, CREATE is not offered: first-time startup and
+     * RESTORE come first.
      */
     public void refreshCreate() {
         if (!createRefresh.tryStart()) return;
         Thread.ofPlatform().name("BindForge-CreateState").start(() -> {
-            Create.State state;
-            // WHY here: off the EDT, so the first ask in a run - which reads the stored list and the disk - never holds
-            // the screen; the bar shows the answer when it comes.
-            ReadOnlyMode.stored().workOut();
-            try {
-                state = Create.State.of(Edits.stored().snapshot());
-            } catch (IOException e) {
-                // WHY: no working copy yet, or one that cannot be read - the tab click offers first-time startup or
-                // RESTORE for those, and CREATE would be an edit on nothing.
-                log.debug("CREATE not offered: the working copy could not be read: {}", e.getMessage());
-                state = Create.State.NOT_SET_UP;
-            } catch (RuntimeException e) {
-                // WHY: broad on purpose - a thread boundary; the bar must not stay without an answer.
-                log.error("Could not work out whether to offer CREATE", e);
-                state = Create.State.NOT_SET_UP;
-            }
-            Create.State found = state;
+            Create.State found = createState();
             SwingUtilities.invokeLater(() -> showCreate(found));
             if (createRefresh.finish()) refreshCreate();
         });
     }
 
+    /**
+     * Opens CREATE's dialog when it is needed: the working copy holds no binds file of the user's, none waits for APPLY,
+     * BindForge is not read only and no write is running. Called after the BindForge click's other questions, so it
+     * never opens over them, and after DISCARD. On the EDT; the read off it.
+     */
+    public void offerCreateIfNeeded() {
+        if (creating) return;
+        creating = true;
+        Thread.ofPlatform().name("BindForge-CreateOffer").start(() -> {
+            Create.State found = createState();
+            SwingUtilities.invokeLater(() -> {
+                showCreate(found);
+                if (isShowing() && needsCreate(found, ReadOnlyMode.stored().activeIfKnown(),
+                        Edits.stored().writing())) {
+                    create();
+                } else {
+                    creating = false;
+                }
+            });
+        });
+    }
+
+    /** Whether CREATE's dialog is to open: no binds file of the user's, none pending, not read only, no write running. */
+    static boolean needsCreate(Create.State state, boolean readOnly, boolean writing) {
+        return state.offered() && !state.editors() && !readOnly && !writing;
+    }
+
+    /** Off the EDT: whether the user has a binds file, applied or waiting for APPLY. */
+    private static Create.State createState() {
+        // WHY here: off the EDT, so the first ask in a run - which reads the stored list and the disk - never holds the
+        // screen.
+        ReadOnlyMode.stored().workOut();
+        try {
+            return Create.State.of(Edits.stored().snapshot());
+        } catch (IOException e) {
+            // WHY: no working copy yet, or one that cannot be read - the tab click offers first-time startup or RESTORE
+            // for those, and CREATE would be an edit on nothing.
+            log.debug("CREATE not offered: the working copy could not be read: {}", e.getMessage());
+            return Create.State.NOT_SET_UP;
+        } catch (RuntimeException e) {
+            // WHY: broad on purpose - a thread boundary; the tabs must not stay without an answer.
+            log.error("Could not work out whether to offer CREATE", e);
+            return Create.State.NOT_SET_UP;
+        }
+    }
+
     private void showCreate(Create.State state) {
         createState = state;
-        create.setVisible(state.offered() && !ReadOnlyMode.stored().activeIfKnown());
-        create.setEnabled(state.offered() && !state.editors() && !Edits.stored().writing());
         createListener.accept(state);
     }
 
@@ -153,6 +191,12 @@ public final class ApplyBar extends JPanel {
     public void onEditsChanged(BindForgeEditsChangedEvent event) {
         SwingUtilities.invokeLater(this::refresh);
         refreshCreate();
+    }
+
+    /** VEGA's services are held for its controls, or started: the bar says so while nothing else is on it. */
+    @Subscribe
+    public void onVegaControlsWait(VegaControlsWaitEvent event) {
+        SwingUtilities.invokeLater(this::refresh);
     }
 
     @Subscribe
@@ -187,8 +231,10 @@ public final class ApplyBar extends JPanel {
         discard.setEnabled(lit);
         // WHY: a dimmed button that answers nothing says why, rather than leaving the user pressing it again.
         apply.setToolTipText(lit ? null : getText("bindings.applyBar.nothing"));
+        // WHY the wait last: edits and a write say what to do next; with neither, the bar says why VEGA is silent.
         status.setText(writing ? getText("bindings.applyBar.writing")
-                : lit ? getText("bindings.applyBar.pending") : " ");
+                : lit ? getText("bindings.applyBar.pending")
+                : VegaControlsHold.shared().holding() ? getText("bindings.applyBar.vegaWaits") : " ");
     }
 
     /** The bar's read-only line, naming every missing installation and the ways out. */
@@ -410,12 +456,12 @@ public final class ApplyBar extends JPanel {
 
     /**
      * CREATE: the factory files offered, read off the EDT; the two questions; then the new file and the four preset lines
-     * made one edit not applied (storage.md rule 16). Nothing is written to a file.
+     * made one edit not applied (storage.md rule 16). Nothing is written to a file. Cancelled, the tabs stay greyed
+     * until the next BindForge click offers it again; File Manager stays usable, so a returning player can RESTORE.
      */
     private void create() {
         String title = getText("bindings.create.title");
-        Runnable done = () -> showCreate(createState);
-        create.setEnabled(false);
+        Runnable done = () -> creating = false;
         FlowSteps.inBackground("BindForge-Create", log, "CREATE", () -> {
             Create.Choices choices = Create.choices();
             if (choices.factories().isEmpty()) {
@@ -433,14 +479,31 @@ public final class ApplyBar extends JPanel {
     private void made(CreateDialog.Answer answer, String title, Runnable done) {
         FlowSteps.inBackground("BindForge-Create", log, "CREATE", () -> {
             byte[] factory = Create.read(answer.factory());
+            int[] notAssigned = {0};
             try {
-                Edits.stored().change((current, applied) -> Create.create(current, applied, answer.name(), factory));
+                // WHY filled: a new player's first file comes with VEGA's controls on free keys, so APPLY is the only
+                // step left before VEGA can drive the game (Krondor, 2026-12-03).
+                Edits.stored().change((current, applied) -> {
+                    VegaControlsSetUp.Filled filled = Create.createFilled(current, applied, answer.name(), factory,
+                            BindingsMonitor.requiredControls());
+                    notAssigned[0] = filled.notAssigned();
+                    return filled.files();
+                });
             } catch (Edits.RefusedException e) {
                 log.info("CREATE not made: {}", e.getMessage());
                 return () -> FlowSteps.tell(this, title, getText(e.messageKey()), done);
             }
-            log.info("CREATE: {} from {}, an edit not applied", answer.name(), answer.factory().file());
-            return null;
+            log.info("CREATE: {} from {} with VEGA's controls filled ({} left), an edit not applied", answer.name(),
+                    answer.factory().file(), notAssigned[0]);
+            int left = notAssigned[0];
+            return () -> {
+                done.run();
+                created.run();
+                if (left > 0) {
+                    FlowSteps.tell(this, title, getText("bindings.create.someLeft",
+                            getText("bindings.tab.bindingProfile")), FlowSteps.NOTHING);
+                }
+            };
         }, reason -> () -> FlowSteps.tell(this, title, getText("bindings.create.failed", reason), done),
                 reason -> () -> FlowSteps.tell(this, title, getText("bindings.change.stopped", reason), done), done);
     }
@@ -454,6 +517,8 @@ public final class ApplyBar extends JPanel {
         }
         try {
             Edits.stored().discard();
+            // WHY: a discarded CREATE leaves the user with no binds file again, and no other way to make one.
+            offerCreateIfNeeded();
         } catch (Edits.WriteRunningException e) {
             // WHY: an APPLY started while the question was open, and is writing these edits - once it has, there is
             // nothing left to throw away. The bar shows it running.

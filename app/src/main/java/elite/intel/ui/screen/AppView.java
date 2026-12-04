@@ -5,6 +5,7 @@ import com.formdev.flatlaf.FlatLaf;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
+import elite.intel.session.VegaControlsHold;
 import elite.intel.ui.controller.AiTabController;
 import elite.intel.ui.event.*;
 import elite.intel.ui.inputmonitor.InputMonitorTabPanel;
@@ -52,6 +53,8 @@ public class AppView extends JFrame implements AppViewInterface {
     private CommanderTabPanel commanderTabPanel;
     private ActionsTabPanel actionsTabPanel;
     private BindingsTabPanel bindingsTabPanel;
+    /** The main tabs, rebuilt with the UI. EDT only. */
+    private JTabbedPane mainTabs;
     private ServicesTabPanel servicesTabPanel;
     private JukeboxTabPanel jukeboxTabPanel;
     private UsageStatsTabPanel usageStatsTabPanel;
@@ -189,6 +192,7 @@ public class AppView extends JFrame implements AppViewInterface {
         applyFrame();
 
         JTabbedPane tabs = AppTheme.makeMainNavTabs();
+        mainTabs = tabs;
         tabs.setModel(new LeavingBindForge(tabs));
 
         ImageIcon aiIcon = scaledIcon(ICON_AI);
@@ -233,6 +237,8 @@ public class AppView extends JFrame implements AppViewInterface {
         AppTheme.applyDarkPalette(getContentPane());
 
         aiTabController = new AiTabController(aiTabPanel);
+        // WHY: a language change rebuilds the tabs on the first one - while VEGA waits for its controls, BindForge.
+        if (VegaControlsHold.shared().holding()) tabs.setSelectedComponent(bindingsTabPanel);
     }
 
     /**
@@ -320,6 +326,18 @@ public class AppView extends JFrame implements AppViewInterface {
     @Override
     public JFrame getUiComponent() {
         return this;
+    }
+
+    /**
+     * VEGA's controls are not set, so the services are held back: BindForge is where they are set, so the window opens
+     * there (Krondor, 2026-12-03). The commander may leave it; nothing pulls them back.
+     */
+    @Subscribe
+    public void onVegaControlsWait(VegaControlsWaitEvent event) {
+        if (!event.waiting()) return;
+        SwingUtilities.invokeLater(() -> {
+            if (bindingsTabPanel != null && mainTabs != null) mainTabs.setSelectedComponent(bindingsTabPanel);
+        });
     }
 
     @Subscribe

@@ -3,8 +3,6 @@ package elite.intel.ui.firstrun;
 import elite.intel.ai.ProviderEnum;
 import elite.intel.ai.LlmProviderResolver;
 import elite.intel.bindforge.io.BindingsMonitor;
-import elite.intel.bindforge.storage.VegaControlsSetUp;
-import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.setup.SetupCheck;
 import elite.intel.ui.theme.AppTheme;
@@ -14,9 +12,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import javax.swing.*;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Optional;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
@@ -101,21 +96,12 @@ final class ReadyPage extends JPanel implements FirstRunPage {
                 .map(provider -> getText("wizard.ready.cloud", provider));
     }
 
-    /** Off the EDT. Whether VEGA's controls are known not to be set: no bindings folder, or controls missing. */
+    /**
+     * Off the EDT. Whether VEGA's controls are not set - the same check that holds VEGA back at the main window's start
+     * and opens it on BindForge ({@code AppController}), so this line says exactly what happens next.
+     */
     private static boolean controlsNotSet() {
-        Path folder = PlayerSession.getInstance().getBindingsDir();
-        if (folder == null || !Files.isDirectory(folder)) return true;
-        try {
-            VegaControlsSetUp.Situation situation =
-                    VegaControlsSetUp.assessFolder(folder, BindingsMonitor.requiredControls());
-            return situation == VegaControlsSetUp.Situation.MISSING_IN_OWN
-                    || situation == VegaControlsSetUp.Situation.STOCK;
-        } catch (IOException | RuntimeException e) {
-            // WHY broad and silent to the commander: the line is a reminder, and the BindForge tab reports what it
-            // could not read. Without it the screen is still right about everything else.
-            log.warn("First-run wizard could not check the controls for the Ready screen", e);
-            return false;
-        }
+        return !BindingsMonitor.getInstance().readinessOnDisk().ready();
     }
 
     private void playTestVoice() {

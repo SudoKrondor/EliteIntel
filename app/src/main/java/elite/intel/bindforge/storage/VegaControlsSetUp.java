@@ -2,18 +2,20 @@ package elite.intel.bindforge.storage;
 
 import elite.intel.bindforge.io.BindingSaveResult;
 import elite.intel.bindforge.io.BindingsWriter;
-import elite.intel.bindforge.io.FileNames;
 import elite.intel.bindforge.io.KeyBindingsParser;
 import elite.intel.bindforge.io.KeyboardBindingEdit;
 import elite.intel.bindforge.io.StartPresetSections;
+import elite.intel.bindforge.model.GameKeyboardLayout;
 import elite.intel.bindforge.preseteditor.BindNameEntry;
 import elite.intel.bindforge.preseteditor.BindNameList;
 import elite.intel.bindforge.preseteditor.BindsFileOrigin;
+import elite.intel.bindforge.rules.BindingConflictScanner;
 import elite.intel.bindforge.rules.MissingBindingAutoAssigner;
+import elite.intel.bindforge.rules.VegaControlsReadiness;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -21,8 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeMap;
-import java.util.stream.Stream;
+import java.util.TreeSet;
 
 /**
  * The first-run setup wizard's controls screen (docs/FIRST_RUN_WIZARD.md, screen 6): whether the binds files the
@@ -35,8 +36,7 @@ import java.util.stream.Stream;
  * {@link MissingBindingAutoAssigner} only fills controls that are unbound, on free keys, keeping the game-menu key
  * out with every modifier - read from the file it fills, the copy included.
  * <p>
- * Pure, but for reading a stock file through the {@link FactoryReader} given - and {@link #assessFolder}, which reads
- * the bindings folder and the installations for the first-run wizard's last screen.
+ * Pure, but for reading a stock file through the {@link FactoryReader} given.
  */
 public final class VegaControlsSetUp {
 
@@ -47,8 +47,17 @@ public final class VegaControlsSetUp {
     public enum Situation {
         /** Every line is on a binds file of the player's, and every control VEGA presses is bound in it. */
         READY,
-        /** Every line is on a binds file of the player's, and some control VEGA presses is not bound. */
+        /**
+         * Every line is on a binds file of the player's, and some control VEGA presses is not bound, or is on a chord in
+         * a blocking conflict with an empty slot to give it a clean one.
+         */
         MISSING_IN_OWN,
+        /**
+         * Every line is on a binds file of the player's, and a control VEGA presses is unbound or on a chord in a
+         * blocking conflict, with no free slot or key to fix it: left to the BindForge tab, since only the player may
+         * move a binding.
+         */
+        UNFIXABLE_IN_OWN,
         /** A line is on a stock preset. */
         STOCK,
         /** No preset file, or a line naming no binds file there is: left to the BindForge tab. */
@@ -60,7 +69,7 @@ public final class VegaControlsSetUp {
      *
      * @param copies      the files made from stock presets, by file name
      * @param assigned    how many controls were given a key
-     * @param notAssigned how many controls VEGA presses are still unbound - no free key, or no slot to put one in
+     * @param notAssigned how many controls VEGA presses are still unbound or blocked - no free key, or no slot
      */
     public record Prepared(ConfigurationFiles files, List<String> copies, int assigned, int notAssigned) {
         public Prepared {
@@ -98,27 +107,15 @@ public final class VegaControlsSetUp {
             if (entry.get().origin() == BindsFileOrigin.FACTORY) return Situation.STOCK;
             targets.add(fileNameOf(entry.get()));
         }
+        boolean unfixable = false;
         for (String target : targets) {
-            if (!plan(files.bindings().get(target), required).edits().isEmpty()) return Situation.MISSING_IN_OWN;
+            // WHY completed first: a control the file does not hold at all is added by Add them, then given a key - a
+            // plan on the file as it is would not see it, and call a file Add them can fix unfixable.
+            byte[] completed = withVegaControls(files, target, required).bindings().get(target);
+            if (!plan(completed, required).edits().isEmpty()) return Situation.MISSING_IN_OWN;
+            unfixable |= !readiness(completed, required).ready();
         }
-        return Situation.READY;
-    }
-
-    /**
-     * {@link #assess} for the files in the bindings folder as they are now - the first-run wizard's last screen, which
-     * warns when VEGA's controls were left unset. Touches the disk and the database - not for the EDT.
-     *
-     * @throws IOException if the folder cannot be listed or a file in it read
-     */
-    public static Situation assessFolder(Path folder, Set<String> required) throws IOException {
-        Map<String, byte[]> bindings = new TreeMap<>();
-        try (Stream<Path> files = Files.list(folder)) {
-            for (Path file : files.filter(Files::isRegularFile).filter(FileNames::isBindingsFile).toList()) {
-                bindings.put(file.getFileName().toString(), Files.readAllBytes(file));
-            }
-        }
-        ConfigurationFiles set = new ConfigurationFiles(bindings, null, Map.of());
-        return assess(set, Apply.offered(set).list(), required);
+        return unfixable ? Situation.UNFIXABLE_IN_OWN : Situation.READY;
     }
 
     /**
@@ -167,27 +164,134 @@ public final class VegaControlsSetUp {
         int assigned = 0;
         int notAssigned = 0;
         for (String target : targets) {
-            MissingBindingAutoAssigner.Plan plan = plan(edited.bindings().get(target), required);
-            for (MissingBindingAutoAssigner.PlannedEdit edit : plan.edits()) {
-                KeyboardBindingEdit keyboard = new KeyboardBindingEdit(edit.bindingId(), edit.slotType(), edit.key());
-                BindsEdits.Changed changed = BindsEdits.change(edited, target, binds -> edit.modifier() == null
-                        ? WRITER.assignKeyboardKey(binds, keyboard)
-                        : WRITER.assignKeyboardKeyWithModifier(binds, keyboard, edit.modifier()));
-                if (changed.result() == BindingSaveResult.SAVED) {
-                    edited = changed.files();
-                    assigned++;
-                } else {
-                    notAssigned++;
-                }
-            }
-            notAssigned += plan.skipped().size();
+            Filled filled = fill(edited, target, required);
+            edited = filled.files();
+            assigned += filled.assigned();
+            notAssigned += filled.notAssigned();
         }
         return new Prepared(edited, List.copyOf(copyFileByName.values()), assigned, notAssigned);
     }
 
-    private static MissingBindingAutoAssigner.Plan plan(byte[] binds, Set<String> required) throws IOException {
+    /**
+     * One binds file after {@link #fill}.
+     *
+     * @param plan        the keys planned for it - what was skipped, and why, is in it
+     * @param assigned    how many planned keys went in
+     * @param failed      how many planned keys the writer refused
+     * @param notAssigned how many controls VEGA presses are still unbound or blocked - no free key, no slot, or a key
+     *                    the writer refused - each counted once
+     */
+    public record Filled(ConfigurationFiles files, MissingBindingAutoAssigner.Plan plan, int assigned, int failed,
+                         int notAssigned) {
+    }
+
+    /**
+     * {@code target}, a binds file in {@code files}, with every control VEGA presses that is unbound given a free key,
+     * and each whose chord is in a blocking conflict a clean chord in its empty slot. No existing binding is changed.
+     * The wizard's Add them, BindForge's CREATE and the Bind Editor's fix-all all fill this way (Krondor, 2026-12-03).
+     *
+     * @throws IOException if {@code target} cannot be parsed
+     */
+    public static Filled fill(ConfigurationFiles files, String target, Set<String> required) throws IOException {
+        ConfigurationFiles completed = withVegaControls(files, target, required);
+        MissingBindingAutoAssigner.Plan plan = plan(completed.bindings().get(target), required);
+        Applied applied = apply(completed, target, plan);
+        // WHY a set: a control skipped for want of a slot is still blocked after the fill, and must be said once.
+        Set<String> left = new TreeSet<>(applied.refused());
+        plan.skipped().forEach(skip -> left.add(skip.bindingId()));
+        VegaControlsReadiness after = readiness(applied.files().bindings().get(target), required);
+        left.addAll(after.missing());
+        after.blocking().forEach(conflict -> {
+            if (required.contains(conflict.actionA())) left.add(conflict.actionA());
+            if (required.contains(conflict.actionB())) left.add(conflict.actionB());
+        });
+        left.retainAll(required);
+        return new Filled(applied.files(), plan, applied.saved(), applied.refused().size(), left.size());
+    }
+
+    /**
+     * {@code target} after a plan's edits, each made to the file as the previous ones left it so the writer's checks
+     * see them; one refused is counted and the rest go on.
+     *
+     * @param refused the controls whose planned key the writer refused
+     */
+    public record Applied(ConfigurationFiles files, int saved, List<String> refused) {
+        public Applied {
+            refused = List.copyOf(refused);
+        }
+    }
+
+    /** {@code plan}'s edits made to {@code target}. Pure. */
+    public static Applied apply(ConfigurationFiles files, String target, MissingBindingAutoAssigner.Plan plan) {
+        ConfigurationFiles edited = files;
+        int saved = 0;
+        List<String> refused = new ArrayList<>();
+        for (MissingBindingAutoAssigner.PlannedEdit edit : plan.edits()) {
+            KeyboardBindingEdit keyboard = new KeyboardBindingEdit(edit.bindingId(), edit.slotType(), edit.key());
+            BindsEdits.Changed changed = BindsEdits.change(edited, target, binds -> edit.modifier() == null
+                    ? WRITER.assignKeyboardKey(binds, keyboard)
+                    : WRITER.assignKeyboardKeyWithModifier(binds, keyboard, edit.modifier()));
+            if (changed.result() == BindingSaveResult.SAVED) {
+                edited = changed.files();
+                saved++;
+            } else {
+                refused.add(edit.bindingId());
+            }
+        }
+        return new Applied(edited, saved, refused);
+    }
+
+    /**
+     * {@code target} with an empty element for each control VEGA presses that the file does not hold at all - Frontier's
+     * stock files leave out controls a later game version added ({@code NightVisionToggle} is in none of the thirty,
+     * {@code GalaxyMapOpen_Humanoid} in three), and a control that is not in the file can be given no key. Without this,
+     * a new player's file from CREATE or the wizard kept VEGA held back with nothing left to fill (Krondor, 2026-12-03).
+     * An element is only added, never changed.
+     */
+    public static ConfigurationFiles withVegaControls(ConfigurationFiles files, String target, Set<String> required)
+            throws IOException {
+        Set<String> present = KeyBindingsParser.getInstance().parseReadOnlyBindingSlots(files.bindings().get(target))
+                .keySet();
+        ConfigurationFiles edited = files;
+        for (String control : new TreeSet<>(required)) {
+            if (present.contains(control)) continue;
+            BindsEdits.Changed changed = BindsEdits.change(edited, target,
+                    binds -> WRITER.addEmptyButton(binds, control));
+            if (changed.result() == BindingSaveResult.SAVED) edited = changed.files();
+        }
+        return edited;
+    }
+
+    /** The controls VEGA presses that {@code slots} - one parsed binds file - does not hold at all. */
+    public static Set<String> absentFrom(Map<String, KeyBindingsParser.ReadOnlyBindingSlots> slots,
+                                         Set<String> required) {
+        Set<String> absent = new TreeSet<>(required);
+        absent.removeAll(slots.keySet());
+        return absent;
+    }
+
+    /**
+     * The keys {@link #fill} gives {@code binds}: each unbound control VEGA presses, and a clean chord for each whose
+     * chord is blocked. Run it on a file {@link #withVegaControls} has already completed, or a control the file lacks is
+     * not planned at all.
+     */
+    public static MissingBindingAutoAssigner.Plan plan(byte[] binds, Set<String> required) throws IOException {
         KeyBindingsParser parser = KeyBindingsParser.getInstance();
-        return ASSIGNER.planAll(parser.parseReadOnlyBindingSlots(binds), required, parser.parseKeyboardLayout(binds));
+        return plan(parser.parseReadOnlyBindingSlots(binds), parser.parseKeyboardLayout(binds), required);
+    }
+
+    /** {@link #plan(byte[], Set)} for a file already parsed. Pure. */
+    public static MissingBindingAutoAssigner.Plan plan(Map<String, KeyBindingsParser.ReadOnlyBindingSlots> slots,
+                                                       GameKeyboardLayout layout, Set<String> required) {
+        Set<String> blocked = BindingConflictScanner.blockedRequired(
+                KeyBindingsParser.getInstance().toExecutableSlots(slots), required);
+        return ASSIGNER.planAll(slots, required, blocked, layout);
+    }
+
+    /** Whether VEGA can drive the game with {@code binds} as it is. */
+    private static VegaControlsReadiness readiness(byte[] binds, Set<String> required) throws IOException {
+        KeyBindingsParser parser = KeyBindingsParser.getInstance();
+        return VegaControlsReadiness.of(parser.toExecutableSlots(parser.parseReadOnlyBindingSlots(binds)), required);
     }
 
     private static List<String> lines(StartPresetSections sections) {

@@ -577,6 +577,34 @@ class MissingBindingAutoAssignerTest {
         assertEquals(SafeKeyboardKeys.orderedChords(GameKeyboardLayout.OTHER).get(0).key(), plan.edits().get(0).key());
     }
 
+    /**
+     * A control VEGA presses whose chord pans the galaxy map gets a clean chord in its empty slot; its own chord stays
+     * where it is, since no existing binding is changed (Krondor, 2026-12-03).
+     */
+    @Test
+    void aBlockedControlGetsACleanChordInItsEmptySlot() throws Exception {
+        Map<String, ReadOnlyBindingSlots> slots = parse("""
+                <Root>
+                    <UI_Up>
+                        <Primary Device="Keyboard" Key="Key_W" />
+                        <Secondary Device="{NoDevice}" Key="" />
+                    </UI_Up>
+                    <CamTranslateForward>
+                        <Primary Device="Keyboard" Key="Key_W" />
+                        <Secondary Device="{NoDevice}" Key="" />
+                    </CamTranslateForward>
+                </Root>
+                """);
+
+        Plan plan = assigner.planAll(slots, Set.of("UI_Up"), Set.of("UI_Up"), GameKeyboardLayout.OTHER);
+
+        assertEquals(1, plan.edits().size());
+        assertEquals("UI_Up", plan.edits().get(0).bindingId());
+        assertEquals(elite.intel.bindforge.model.BindingSlotType.SECONDARY, plan.edits().get(0).slotType());
+        assertTrue(assigner.planAll(slots, Set.of("UI_Up"), GameKeyboardLayout.OTHER).edits().isEmpty(),
+                "without the blocked set a bound control is not a target");
+    }
+
     @Test
     void aRowCanStillBeFilledOutsideTheRequiredSet() throws Exception {
         Map<String, ReadOnlyBindingSlots> slots = parse("""

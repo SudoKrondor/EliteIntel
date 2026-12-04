@@ -157,6 +157,118 @@ public final class BindingConflictScanner {
     }
 
     /**
+     * The one binding EliteIntel presses for each action: the Primary, unless its chord is in a blocking conflict and
+     * the Secondary's is not - then the Secondary. An action with only one keyboard slot presses that one.
+     * <p>
+     * WHY the clean slot (Krondor, 2026-12-03): Frontier's own keyboard preset puts {@code UI_Up}/{@code Down}/{@code
+     * Left}/{@code Right} on W/S/A/D, which also pan the galaxy map, and the arrow keys in their Secondary slots. Pressing
+     * the arrows plots the route without changing a binding the commander has, and the commander still has both keys.
+     * {@link #blockingOnPressed} judges the same chord, so the warning and what is pressed never disagree.
+     *
+     * @param slots action name → its keyboard Primary/Secondary pair, as {@link KeyBindingsParser#toExecutableSlots}
+     *              makes it
+     * @return action name → the binding to press; actions with no keyboard slot are left out
+     */
+    public static Map<String, KeyBindingsParser.KeyBinding> pressedBindings(
+            Map<String, KeyBindingsParser.BindingSlots> slots) {
+        // WHY indexed by chord: each slot is checked only against the slots on its own chord, not against every slot of
+        // the file - this runs on each Bind Editor refresh.
+        Map<Set<String>, List<SlotRef>> byChord = new HashMap<>();
+        toSlotKeysets(slots).forEach((ref, chord) -> byChord.computeIfAbsent(chord, c -> new ArrayList<>()).add(ref));
+        Map<String, KeyBindingsParser.KeyBinding> pressed = new HashMap<>();
+        for (Map.Entry<String, KeyBindingsParser.BindingSlots> e : slots.entrySet()) {
+            KeyBindingsParser.KeyBinding primary = e.getValue().primary();
+            KeyBindingsParser.KeyBinding secondary = e.getValue().secondary();
+            KeyBindingsParser.KeyBinding chosen = primary != null ? primary : secondary;
+            if (primary != null && secondary != null && blocked(e.getKey(), primary, byChord)
+                    && !blocked(e.getKey(), secondary, byChord)) {
+                chosen = secondary;
+            }
+            if (chosen != null) pressed.put(e.getKey(), chosen);
+        }
+        return pressed;
+    }
+
+    /**
+     * The blocking conflicts on a chord EliteIntel presses for one of {@code required} - the ones that stop it driving
+     * the game. A blocking clash on a slot it does not press, or on a control it never presses (the galaxy map's pan),
+     * costs the commander's hand at most, never the assistant: see {@link #pressedBindings}.
+     *
+     * @param required the controls VEGA presses - {@link BindingsMonitor#requiredControls()}
+     */
+    public static List<Conflict> blockingOnPressed(Map<String, KeyBindingsParser.BindingSlots> slots,
+                                                   Set<String> required) {
+        return blockingOnPressed(slots, required, pressedBindings(slots));
+    }
+
+    private static List<Conflict> blockingOnPressed(Map<String, KeyBindingsParser.BindingSlots> slots,
+                                                    Set<String> required,
+                                                    Map<String, KeyBindingsParser.KeyBinding> pressed) {
+        return scanSlots(slots).stream()
+                .filter(Conflict::blocking)
+                .filter(c -> presses(required, pressed, c.actionA(), c.chordA())
+                        || presses(required, pressed, c.actionB(), c.chordB()))
+                .toList();
+    }
+
+    /**
+     * {@code conflicts} without the blocking ones VEGA steps around: a blocking clash on a chord it does not press for a
+     * control it presses - W on UI Panel Up while it presses the Up Arrow in the Secondary. The Bind Editor's red rows,
+     * so they agree with {@link #blockingOnPressed}: a row is not flagged for a problem the assistant already avoids
+     * (Krondor, 2026-12-03). Every other conflict is kept.
+     *
+     * @param conflicts  a scan of the file, as {@link #scanReadOnlySlots} makes it
+     * @param executable the keyboard slots VEGA can press, as {@link KeyBindingsParser#toExecutableSlots} makes them
+     * @param required   the controls VEGA presses
+     */
+    public static List<Conflict> withoutAvoidedBlocking(List<Conflict> conflicts,
+                                                        Map<String, KeyBindingsParser.BindingSlots> executable,
+                                                        Set<String> required) {
+        Map<String, KeyBindingsParser.KeyBinding> pressed = pressedBindings(executable);
+        return conflicts.stream()
+                .filter(c -> !c.blocking()
+                        || presses(required, pressed, c.actionA(), c.chordA())
+                        || presses(required, pressed, c.actionB(), c.chordB()))
+                .toList();
+    }
+
+    /** The required controls whose pressed chord is in a blocking conflict - {@link #blockingOnPressed}, by control. */
+    public static Set<String> blockedRequired(Map<String, KeyBindingsParser.BindingSlots> slots, Set<String> required) {
+        Map<String, KeyBindingsParser.KeyBinding> pressed = pressedBindings(slots);
+        Set<String> blocked = new TreeSet<>();
+        for (Conflict c : blockingOnPressed(slots, required, pressed)) {
+            if (presses(required, pressed, c.actionA(), c.chordA())) blocked.add(c.actionA());
+            if (presses(required, pressed, c.actionB(), c.chordB())) blocked.add(c.actionB());
+        }
+        return blocked;
+    }
+
+    private static boolean presses(Set<String> required, Map<String, KeyBindingsParser.KeyBinding> pressed,
+                                   String action, Set<String> chord) {
+        return required.contains(action) && keysetOf(pressed.get(action)).equals(chord);
+    }
+
+    /**
+     * Whether {@code binding}, one of {@code action}'s slots, shares its chord with another action in a way
+     * {@link #scanSlotKeysets} would call blocking: the same chord, press or hold alike, in a pair the rules keep
+     * apart neither by context nor by sub-mode.
+     */
+    private static boolean blocked(String action, KeyBindingsParser.KeyBinding binding,
+                                   Map<Set<String>, List<SlotRef>> byChord) {
+        Set<String> chord = keysetOf(binding);
+        if (chord.isEmpty()) return false;
+        for (SlotRef other : byChord.getOrDefault(chord, List.of())) {
+            String otherAction = other.action();
+            if (otherAction.equals(action) || other.hold() != binding.hold) continue;
+            if (!BindingConflictRules.isSafeOverlap(action, otherAction)
+                    && BindingConflictRules.isBlocking(action, otherAction)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * {@link #scanSlots}, over every slot the file holds - a modifier held on a controller included (FN-6), and since
      * D6 a main input on a controller or the mouse. The Bindings tab's scan.
      * <p>

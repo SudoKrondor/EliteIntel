@@ -54,6 +54,28 @@ class CreateTest {
         assertEquals(new Create.State(false, true), Create.State.of(new Edits.Snapshot(created, created)));
     }
 
+    /**
+     * CREATE fills VEGA's controls in the new file, so APPLY is the only step left (Krondor, 2026-12-03): an unbound one
+     * gets a key, a bound one keeps its own.
+     */
+    @Test
+    void createGivesVegasControlsAKeyAndChangesNoBinding() throws IOException {
+        String withScoop = FACTORY.replace("</Root>", "\t<ToggleCargoScoop>\r\n"
+                + "\t\t<Primary Device=\"{NoDevice}\" Key=\"\" />\r\n"
+                + "\t\t<Secondary Device=\"{NoDevice}\" Key=\"\" />\r\n"
+                + "\t</ToggleCargoScoop>\r\n</Root>");
+        ConfigurationFiles newPlayer = set(Map.of("StartPreset.4.start", NEW_PLAYER_PRESET));
+
+        VegaControlsSetUp.Filled filled = Create.createFilled(newPlayer, newPlayer, "Custom", bytes(withScoop),
+                java.util.Set.of("ToggleCargoScoop", "YawLeftButton"));
+
+        assertEquals(1, filled.assigned());
+        assertEquals(0, filled.notAssigned());
+        String file = text(filled.files().bindings().get("Custom.4.2.binds"));
+        assertTrue(file.contains("<Primary Device=\"Keyboard\" Key=\"Key_A\" />"), file);
+        assertFalse(file.contains("<ToggleCargoScoop>\r\n\t\t<Primary Device=\"{NoDevice}\""), file);
+    }
+
     @Test
     void theFileIsNamedWithTheVersionOnItsRoot() throws IOException {
         String older = FACTORY.replace("MinorVersion=\"2\"", "MinorVersion=\"1\"");

@@ -6,6 +6,7 @@ import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.bindforge.model.BindingSection;
 import elite.intel.bindforge.rules.BindingConflictRules;
 import elite.intel.bindforge.rules.BindingConflictScanner;
+import elite.intel.bindforge.rules.VegaControlsReadiness;
 import elite.intel.bindforge.rules.KeyBindCheck;
 import elite.intel.bindforge.rules.ReservedKeyChords;
 import elite.intel.db.dao.BindingConflictDao;
@@ -341,7 +342,9 @@ public class BindingsMonitor {
         try {
             currentBindsFile = toRead;
             Map<String, KeyBindingsParser.BindingSlots> slots = parser.parseBindingSlots(currentBindsFile);
-            snapshot = new BindingsSnapshot(slots, parser.toExecutableBindings(slots));
+            // WHY the scanner's pick: it presses the clean slot of a control whose Primary is in a blocking conflict,
+            // and the warnings judge that same chord (BindingConflictScanner.pressedBindings).
+            snapshot = new BindingsSnapshot(slots, BindingConflictScanner.pressedBindings(slots));
             parsedFileFingerprint = fingerprintOf(currentBindsFile);
             GameEventBus.publish(
                     new AppLogEvent("SYSTEM: Key bindings updated from file " + currentBindsFile.getAbsolutePath()));
@@ -460,9 +463,11 @@ public class BindingsMonitor {
     }
 
     /**
-     * Every <b>blocking</b> conflict currently in the binds file - the overlaps that stop EliteIntel
-     * driving the game outright (see {@link BindingConflictRules#isBlocking}). Returned whole, chord
-     * included, because the warning names the keys the commander actually has to move.
+     * The <b>blocking</b> conflicts on a chord EliteIntel presses for one of {@link #requiredControls()} - the overlaps
+     * that stop it driving the game outright (see {@link BindingConflictRules#isBlocking} and
+     * {@link BindingConflictScanner#blockingOnPressed}). A blocking clash on a slot it does not press - W on UI_Up
+     * while it presses the Up Arrow in the Secondary - is left out: it costs the commander's hand, never the
+     * assistant. Returned whole, chord included, because the warning names the keys the commander has to move.
      * <p>
      * A pure read with no persistence diff, deliberately: {@link #checkForConflictsAndPersist()} tells the
      * commander about a conflict exactly once and is then silent forever, which is right for "this control
@@ -472,9 +477,27 @@ public class BindingsMonitor {
      * file and not one word about them in the diagnostics bundle.
      */
     public List<BindingConflictScanner.Conflict> blockingConflicts() {
-        return detectConflicts().stream()
-                .filter(BindingConflictScanner.Conflict::blocking)
-                .toList();
+        Map<String, KeyBindingsParser.BindingSlots> slots = getBindingSlots();
+        // WHY only the pressed chords: a blocking clash on a slot EliteIntel does not press - W on UI_Up while it
+        // presses the Up Arrow in UI_Up's Secondary - does not stop it plotting a route (Krondor, 2026-12-03).
+        return slots == null ? List.of() : BindingConflictScanner.blockingOnPressed(slots, requiredControls());
+    }
+
+    /**
+     * Whether VEGA can drive the game with the binds file the game uses now, read from the disk - not this monitor's
+     * snapshot, which exists only while the services run. {@link VegaControlsReadiness#UNREADABLE} when no file can be
+     * read. Touches the disk - not for the EDT.
+     */
+    public VegaControlsReadiness readinessOnDisk() {
+        try {
+            File file = bindingsLoader.bindsFileToRead();
+            return VegaControlsReadiness.of(parser.parseBindingSlots(file), requiredControls());
+        } catch (Exception e) {
+            // WHY broad: the parser throws Exception; whatever stops the read, VEGA has no controls to press. ERROR so
+            // the cause reaches the support bundle: it holds every service back (AppController).
+            log.error("VEGA's controls could not be read: {}", e.getMessage());
+            return VegaControlsReadiness.UNREADABLE;
+        }
     }
 
     /**
@@ -504,7 +527,7 @@ public class BindingsMonitor {
         Set<String> currentConflictKeys = new HashSet<>();
         Map<String, BindingConflictScanner.Conflict> currentConflictDescriptions = new LinkedHashMap<>();
         Set<String> required = requiredControls();
-        for (BindingConflictScanner.Conflict c : detectConflicts()) {
+        for (BindingConflictScanner.Conflict c : detectConflicts(required)) {
             // Announce only conflicts that touch a control EliteIntel presses, so voice alerts stay
             // meaningful and do not flood on unrelated vanilla-vs-vanilla overlaps. The UI surfaces
             // the full set live. Rows persisted for pairs that no longer pass this filter are swept
@@ -542,22 +565,27 @@ public class BindingsMonitor {
     }
 
     /**
-     * Detects all keyboard binding conflicts in the current file using ED's exact-chord model
+     * Detects the keyboard binding conflicts in the current file using ED's exact-chord model
      * (see {@link BindingConflictScanner}): two bindings conflict only when they share an
      * identical chord within the same context.
+     * <p>
+     * WHY without the blocking ones VEGA steps around ({@link BindingConflictScanner#withoutAvoidedBlocking}): the Bind
+     * Editor does not draw them red and the startup check does not hold for them, so they are not announced either.
+     *
+     * @param required the controls VEGA presses
      */
-    private List<BindingConflictScanner.Conflict> detectConflicts() {
+    private List<BindingConflictScanner.Conflict> detectConflicts(Set<String> required) {
         Map<String, KeyBindingsParser.BindingSlots> slots = getBindingSlots();
         if (slots == null) {
             // WHY: nothing has parsed yet - no binds file, or the parse threw and left the snapshot
             // unset. That is a real state, not an impossible argument, and parseAndUpdateBindings has
             // already spoken the failure to the commander. Reporting no conflicts beats an NPE that
-            // would end the rest of the startup check. Logged at debug because both callers reach
-            // here on one bad start, and the condition is reported above.
+            // would end the rest of the startup check. Logged at debug because the condition is
+            // reported above.
             log.debug("Bindings not yet loaded, skipping conflict detection");
             return List.of();
         }
-        return BindingConflictScanner.scanSlots(slots);
+        return BindingConflictScanner.withoutAvoidedBlocking(BindingConflictScanner.scanSlots(slots), slots, required);
     }
 
     /**

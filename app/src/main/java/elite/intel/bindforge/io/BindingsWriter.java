@@ -208,6 +208,40 @@ public class BindingsWriter {
     }
 
     /**
+     * {@code binds} with an empty button control {@code action} - both slots {@code {NoDevice}} - added before
+     * {@code </Root>}, in the shape the game writes it. Frontier's own stock files leave out controls a later game
+     * version added ({@code NightVisionToggle} is in none of them), and the game writes them in only when its controls
+     * screen saves; a control that is not in the file cannot be given a key. Nothing already there changes. A control
+     * already in the file is {@code NO_CHANGE}.
+     */
+    public EditedBinds addEmptyButton(byte[] binds, String action) {
+        if (action == null || !action.matches("[A-Za-z][A-Za-z0-9_]*")) {
+            return EditedBinds.unchanged(BindingSaveResult.UNKNOWN_KEY, binds);
+        }
+        EncodedXml encodedXml = decode(binds);
+        String xml = encodedXml.xml();
+        List<Integer> starts = topLevelStarts(xml, action);
+        if (starts == null) {
+            return EditedBinds.unchanged(BindingSaveResult.UNSUPPORTED_XML, binds);
+        }
+        if (!starts.isEmpty()) {
+            return EditedBinds.unchanged(BindingSaveResult.NO_CHANGE, binds);
+        }
+        int end = xml.lastIndexOf("</Root>");
+        if (end < 0) {
+            return EditedBinds.unchanged(BindingSaveResult.UNSUPPORTED_XML, binds);
+        }
+        // WHY the file's own line ending: Frontier writes CRLF, and a file edited elsewhere may not.
+        String nl = xml.contains("\r\n") ? "\r\n" : "\n";
+        String element = "\t<" + action + ">" + nl
+                + "\t\t<Primary Device=\"{NoDevice}\" Key=\"\" />" + nl
+                + "\t\t<Secondary Device=\"{NoDevice}\" Key=\"\" />" + nl
+                + "\t</" + action + ">" + nl;
+        String updatedXml = xml.substring(0, end) + element + xml.substring(end);
+        return EditedBinds.saved(encode(new EncodedXml(updatedXml, encodedXml.hasUtf8Bom())));
+    }
+
+    /**
      * Writes the value of one bare setting, {@code <MouseSensitivity Value="1.00000000" />}. The user-edit path: nothing
      * automatic calls it. An empty value is a real one - it is the game's default choice - so it is written, never
      * removed.

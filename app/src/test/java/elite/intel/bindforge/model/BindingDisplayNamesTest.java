@@ -95,4 +95,14 @@ class BindingDisplayNamesTest {
         assertTrue(haystack.contains("next filter"), haystack);
         assertTrue(haystack.contains("explorationsaanextgenus"), haystack);
     }
+
+    /** A Humanoid control the table has not read off the game's screen is an on-foot one (Krondor, 2026-12-03). */
+    @Test
+    void anUnlistedHumanoidControlIsOnFoot() {
+        BindingDisplayNames.ControlName control = BindingDisplayNames.lookup("HumanoidSomeFutureModuleButton");
+
+        assertEquals(BindingSection.ON_FOOT, control.section());
+        assertEquals("On Foot", control.group());
+        assertEquals(BindingSection.OTHER, BindingDisplayNames.lookup("SomeFutureButton").section());
+    }
 }

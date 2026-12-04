@@ -388,12 +388,23 @@ controls are `AiAccess`'s set.
 | BindForge is read only (an installation is missing) | Shown, one line: *"Your controls can be set up in the BindForge tab."* |
 | No preset file, or a line naming no binds file there is | The same line |
 | A file that cannot be read | The reason, then the same line |
-| Their own preset, every VEGA control bound | **Controls ready ✓** |
-| Their own preset, VEGA controls missing | Question A |
+| Their own preset, every VEGA control bound and none it presses blocked | **Controls ready ✓** |
+| Their own preset, VEGA controls missing, or one it presses blocked with an empty slot | Question A |
+| Their own preset, a VEGA control missing or blocked with no free slot or key | The same line, after *"Some of VEGA's controls have no free slot to take a key, or share a key with another control, and only you can change that..."* (`UNFIXABLE_IN_OWN`) |
 | A stock preset on any line | Question B |
 
 The decision and the edit are `VegaControlsSetUp` (`bindforge.storage`), pure apart from reading a stock file; the
-screen is `ControlsPage`. Every case but the questions leaves Next enabled: the controls are never a hard stop.
+screen is `ControlsPage`. Every case but the questions leaves Next enabled: the controls are never a hard stop in the
+wizard - but VEGA will not start without them (below, *After the wizard*).
+
+**"Blocked" (2026-12-03, Krondor)** means the chord VEGA presses for a control is in a blocking conflict
+(`BindingConflictRules.isBlocking`: the galaxy map's pan on UI navigation, Select on quick comms, an interface switch
+on UI navigation). VEGA presses a control's Primary, unless the Primary is blocked and the Secondary is not
+(`BindingConflictScanner.pressedBindings`). Frontier's `KeyboardMouseOnly` has UI navigation on W/A/S/D, which also
+pan the map, and the arrows in the Secondaries, so VEGA presses the arrows and the stock preset needs nothing for it. A
+blocked control with an empty slot gets a free chord there from **Add them**; the blocked chord stays, since no existing
+binding is changed. The Bind Editor follows the same rule: a blocking clash on a slot VEGA does not press is not drawn
+red (`BindingConflictScanner.withoutAvoidedBlocking`), since the assistant already steps around it.
 
 **Question A: their own preset**
 
@@ -454,7 +465,21 @@ Writing through `FirstTimeStartup` is what keeps BindForge consistent: a file wr
 the working copy, and the next start's check for changes made outside BindForge would report it.
 
 **I'll do it myself later** writes nothing. The flag stays unset, so the BindForge tab offers first-time startup at
-its next click, as today.
+its next click, as today. The note under the buttons says VEGA starts once its controls are set.
+
+**After the wizard (2026-12-03, Krondor).** At every start, not only after the wizard, `AppController` reads the binds
+file the game uses (`BindingsMonitor.readinessOnDisk`, `VegaControlsReadiness`). When a control VEGA presses is unbound
+or blocked, or no binds file can be read, **no service starts** - no AI, no microphone, no voice, so none of the
+binding warnings are spoken - and the main window opens on the BindForge tab, its APPLY bar saying *"VEGA starts once
+its controls are set"*. Each time the BindForge edits change - an APPLY, RESTORE or first-time startup among them -
+and each time the BindForge tab comes on screen, the file is read again; once it is ready the services start by
+themselves. Starting them by hand in the AI tab ends the hold too, for the rest of the run, even when it comes while
+the launch check is still reading the file (`session.VegaControlsHold`). Anything else in the file - a clash between
+two controls VEGA does not press - does not hold VEGA back.
+
+The hold judges the one binds file `BindingsMonitor` reads, while this screen judges every file the preset file's
+lines name. With the lines split across files the two can disagree; BindForge's split preset question offers to put
+all four lines on one file, which settles it.
 
 Gamepad and HOTAS players still get keyboard keys. Elite-Intel presses keys, so VEGA's controls need them whatever
 the commander flies with.
@@ -471,7 +496,7 @@ that makes a working setup look broken, and nothing else.
 > • Push-to-talk works best: VEGA hears only what you say while you hold a button. Set it up later in
 > Services → Push To Talk and Other Settings.
 > • *One line about the AI, at most (below).*
-> • VEGA's controls aren't set yet, so some commands won't work. Set them up in the BindForge tab. *(Only when true.)*
+> • VEGA's controls aren't set yet. Elite-Intel opens on the BindForge tab, and VEGA starts once they are. *(Only when true.)*
 >
 > **[Play a test voice]**
 > *Did you hear it? If not, check your speakers in Services → Audio.* *(Once it has been played.)*
@@ -492,9 +517,10 @@ that makes a working setup look broken, and nothing else.
   provider's display name (*"What you say to VEGA is sent to Claude"*, or Gemini, ...). A local AI needs no line.
   The spec had only the cloud line, naming Claude.
 - **The controls line is worked out from the files, not from screen 6 being skipped**
-  (`VegaControlsSetUp.assessFolder`, off the EDT): it shows when there is no bindings folder, when a preset line is
-  on a stock preset, or when a preset of the player's leaves a control VEGA presses unbound - whichever way the
-  commander got there. A preset file the screen cannot follow says nothing; the BindForge tab sorts that out.
+  (`BindingsMonitor.readinessOnDisk`, off the EDT): the very check that holds the services back at the main window's
+  start, so the line - *"VEGA's controls aren't set yet. Elite-Intel opens on the BindForge tab, and VEGA starts once
+  they are."* - says exactly what happens next. *Until 2026-12-03 it was `VegaControlsSetUp.assessFolder`, and a
+  preset file the screen could not follow said nothing.*
 - **Push-to-talk is recommended but not set up here.** Choosing a button means taking one from the commander's
   controller or mouse that their setup may already use, which is a decision for the main screens.
 - **The test voice** is Supertonic's `EMMA`, speaking `voiceTuning.test.sentence` in the chosen language as a local

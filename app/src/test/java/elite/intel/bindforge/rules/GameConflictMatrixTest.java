@@ -80,8 +80,9 @@ class GameConflictMatrixTest {
 
     @Test
     void addsWhatOurRulesCleared() {
-        // Different screens to our rules, one warning to the game.
-        assertFalse(BindingConflictRules.isSafeOverlap("ExplorationSAAExitThirdPerson", "PrimaryFire"));
+        // Different screens to our rules, one warning to the game. A screen of its own - the Detailed Surface Scanner -
+        // is the commander's word over the matrix (Krondor, 2026-12-03).
+        assertTrue(BindingConflictRules.isSafeOverlap("ExplorationSAAExitThirdPerson", "PrimaryFire"));
         assertFalse(BindingConflictRules.isSafeOverlap("UI_Up", "GalnetAudio_Play_Pause"));
         assertFalse(BindingConflictRules.isSafeOverlap("BuggyTurretPitchUpButton", "GalaxyMapOpen_Buggy"));
     }

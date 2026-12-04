@@ -3,9 +3,11 @@ package elite.intel.ui.screen;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.bindforge.storage.ReadOnlyMode;
 import elite.intel.eventbus.UiBus;
+import elite.intel.session.VegaControlsHold;
 import elite.intel.ui.event.BindForgeReadOnlyChangedEvent;
 import elite.intel.ui.event.BindingsFolderChangedEvent;
 import elite.intel.ui.event.GameFoldersChangedEvent;
+import elite.intel.ui.event.VegaControlsCheckEvent;
 import elite.intel.ui.screen.bindings.*;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
@@ -26,8 +28,9 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * goes to leave BindForge (overview.md, <em>APPLY and DISCARD - one pair</em>; Storage S4a). Leaving it with edits not
  * applied asks first ({@link #leave}; Storage S7).
  * <p>
- * <strong>While the user has no binds file of their own, the editors are greyed</strong> until CREATE is pressed on the
- * bar; File Manager stays usable, so a returning player can restore a backup instead (storage.md rule 16; Storage S11).
+ * <strong>While the user has no binds file of their own, the editors are greyed</strong> and CREATE's dialog opens at the
+ * end of the click's questions; cancelled, File Manager stays usable, so a returning player can restore a backup instead
+ * (storage.md rule 16; Storage S11; Krondor, 2026-12-03).
  */
 public class BindingsTabPanel extends JPanel {
 
@@ -40,13 +43,20 @@ public class BindingsTabPanel extends JPanel {
             new BindingsFolderField(bindingManagementPanel::refreshInstallLocations);
     private final PlayedInstallationField played = new PlayedInstallationField();
     private final ApplyBar applyBar = new ApplyBar(played, bindingsFolder);
-    private final SplitPresetFlow splitPreset = new SplitPresetFlow(this, applyBar);
+    // WHY last: CREATE's dialog closes the BindForge click's questions - with no binds file of the user's there is
+    // nothing to edit, so it is asked rather than left on a button a new player does not know to press (Krondor,
+    // 2026-12-03).
+    private final SplitPresetFlow splitPreset = new SplitPresetFlow(this, applyBar, applyBar::offerCreateIfNeeded);
     // WHY afterwards: the split preset file's question comes after first-time startup and the check, with BindForge's
     // other questions at the click, never over them (Krondor, 2026-11-10, Storage S13f).
     private final FirstTimeStartupFlow firstTimeStartup = new FirstTimeStartupFlow(this, splitPreset::askIfNeeded);
     private final LeavePrompt leavePrompt = applyBar.leavePrompt(this);
     /** Whether read only was on when last heard. On the EDT. */
     private boolean readOnly;
+    /** The editor tabs are usable - the user has a binds file. On the EDT. */
+    private boolean editorsUsable = true;
+    /** CREATE has made a file: show the Bind Editor once its tab comes alive. On the EDT. */
+    private boolean showEditorWhenUsable;
 
     public BindingsTabPanel() {
         buildUi();
@@ -57,6 +67,8 @@ public class BindingsTabPanel extends JPanel {
             if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) == 0 || !isShowing()) return;
             firstTimeStartup.offerIfNeeded();
             applyBar.refreshCreate();
+            // WHY: the commander may be back from setting VEGA's controls in the game; held services start if so.
+            if (VegaControlsHold.shared().holding()) UiBus.publish(new VegaControlsCheckEvent());
         });
         UiBus.register(this);
         // WHY after registering: read only may have been worked out before this panel existed, and its event missed.
@@ -149,6 +161,15 @@ public class BindingsTabPanel extends JPanel {
         add(applyBar, BorderLayout.NORTH);
         add(tabs, BorderLayout.CENTER);
         applyBar.onCreateState(state -> editorsUsable(tabs, state.editors()));
+        // WHY: the new file is what the user came to edit - left on File Manager, a new player did not know what to do
+        // next (Krondor, 2026-12-03). The tabs come alive when the edits are read again, which may be before or after.
+        applyBar.onCreated(() -> {
+            if (editorsUsable) {
+                tabs.setSelectedComponent(bindingProfilePanel);
+            } else {
+                showEditorWhenUsable = true;
+            }
+        });
     }
 
     /**
@@ -157,6 +178,7 @@ public class BindingsTabPanel extends JPanel {
      * with them (P4).
      */
     private void editorsUsable(JTabbedPane tabs, boolean usable) {
+        editorsUsable = usable;
         for (Component editor : new Component[]{bindingProfilePanel, presetEditorPanel, aliasDesignerPanel}) {
             int index = tabs.indexOfComponent(editor);
             tabs.setEnabledAt(index, usable);
@@ -167,6 +189,10 @@ public class BindingsTabPanel extends JPanel {
         bindingManagementPanel.setEditorsUsable(usable);
         if (!usable && tabs.getSelectedComponent() != bindingManagementPanel) {
             tabs.setSelectedComponent(bindingManagementPanel);
+        }
+        if (usable && showEditorWhenUsable) {
+            showEditorWhenUsable = false;
+            tabs.setSelectedComponent(bindingProfilePanel);
         }
     }
 

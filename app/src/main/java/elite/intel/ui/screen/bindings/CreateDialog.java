@@ -6,6 +6,7 @@ import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudComboBox;
 import elite.intel.ui.widget.HudModalSpec;
+import elite.intel.ui.widget.HudText;
 import elite.intel.ui.widget.HudTextField;
 
 import javax.swing.*;
@@ -23,13 +24,17 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * CREATE's two questions (overview.md, <em>Create</em>; Storage S11): which of Frontier's factory binds files to start
  * from - {@value Create#FIRST_FACTORY} first and selected - and a name, pre-filled {@value Create#DEFAULT_NAME}, held to
  * the controller name's rule (bind-editor.md, <em>Shell</em>) and refused while it is too close to a binds file's.
- * Writes nothing: the answer becomes an edit not applied.
+ * Writes nothing: the answer becomes an edit not applied. It opens by itself while the user has no binds file of their
+ * own ({@link ApplyBar#offerCreateIfNeeded}), so its intro says why.
  */
 final class CreateDialog extends JDialog {
 
     /** What the user chose. */
     record Answer(Create.Factory factory, String name) {
     }
+
+    /** The intro's wrap width - the dialog's least width, less the scaffold's padding. */
+    private static final int INTRO_WIDTH = 500;
 
     private final Create.Choices choices;
     private HudComboBox<Create.Factory> factory;
@@ -55,8 +60,9 @@ final class CreateDialog extends JDialog {
     private void buildUi() {
         JPanel body = transparentPanel(new GridBagLayout());
         int row = 0;
-        JLabel intro = AppTheme.hudReadoutValue(getText("bindings.create.intro"),
-                HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT);
+        // WHY wrapped: the dialog opens unasked, so its first line says why - longer than one line at the dialog's width.
+        JComponent intro = HudText.wrapped(getText("bindings.create.intro"), HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT,
+                HudPalette.HUD_FONT_MD, INTRO_WIDTH);
         body.add(intro, span(row++));
 
         factory = new HudComboBox<>(choices.factories().toArray(Create.Factory[]::new), Create.Factory::bindName);

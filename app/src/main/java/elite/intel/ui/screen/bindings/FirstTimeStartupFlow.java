@@ -214,7 +214,10 @@ public final class FirstTimeStartupFlow {
         background("BindForge-FirstTimeStartupWrite", () -> {
             CheckFlow.Report message;
             try {
-                message = writtenReport(startup.write(chosen.files()), chosen.moved(), chosen.unpluggedInUse());
+                // WHY: with no binds file of the user's, CREATE's dialog comes next - the report must not call it done.
+                boolean createFollows = !Create.hasBindsFile(chosen.files());
+                message = writtenReport(startup.write(chosen.files()), chosen.moved(), chosen.unpluggedInUse(),
+                        createFollows);
             } catch (Backups.NothingToBackUpException e) {
                 log.warn("First-time startup wrote nothing: there was nothing to back up");
                 message = CheckFlow.Report.shown(getText(Backups.NothingToBackUpException.ADVICE_KEY));
@@ -276,9 +279,9 @@ public final class FirstTimeStartupFlow {
      * The report, per place: <em>"updated 2 of 2"</em>, or which one failed and why (alias-designer.md, step 5) - and a
      * line saying first-time startup will be asked again when its flag could not be set, as RESTORE says it.
      */
-    private static String writtenText(Written written, int moved, List<String> unplugged) {
+    private static String writtenText(Written written, int moved, List<String> unplugged, boolean createFollows) {
         WriteReport report = written.report();
-        StringBuilder text = new StringBuilder(successLine(written));
+        StringBuilder text = new StringBuilder(successLine(written, createFollows));
         if (moved > 0) text.append('\n').append(getText("bindings.firstTimeStartup.result.moved", moved));
         text.append(placeFailures(report));
         // WHY: the game falls back to keyboard and mouse when a controller the bindings use is missing at launch -
@@ -292,10 +295,15 @@ public final class FirstTimeStartupFlow {
         return text.toString();
     }
 
-    /** The report's first line: the backup, kept forever, and <em>"Updated 2 of 2 installations"</em>. */
-    private static String successLine(Written written) {
+    /**
+     * The report's first line: the backup, kept forever, and <em>"Updated 2 of 2 installations"</em>. While the user has
+     * no binds file of their own it says CREATE comes next, not that first-time startup is complete - it is not, until
+     * there is a file to edit (Krondor, 2026-12-03).
+     */
+    private static String successLine(Written written, boolean createFollows) {
         WriteReport report = written.report();
-        return getText("bindings.firstTimeStartup.result.written", written.backup().zip().toString(),
+        return getText(createFollows ? "bindings.firstTimeStartup.result.writtenCreateNext"
+                        : "bindings.firstTimeStartup.result.written", written.backup().zip().toString(),
                 report.installationsUpdated(), report.installations().size());
     }
 
@@ -305,8 +313,14 @@ public final class FirstTimeStartupFlow {
      * storage.md rule 3).
      */
     static CheckFlow.Report writtenReport(Written written, int moved, List<String> unplugged) {
-        return CheckFlow.Report.quietableIfPlain(writtenText(written, moved, unplugged), successLine(written),
-                written.report().complete(), QuietableNotice.BINDFORGE_FIRST_TIME_STARTUP_REPORT);
+        return writtenReport(written, moved, unplugged, false);
+    }
+
+    /** @param createFollows the user has no binds file of their own, so CREATE's dialog opens after the report */
+    static CheckFlow.Report writtenReport(Written written, int moved, List<String> unplugged, boolean createFollows) {
+        return CheckFlow.Report.quietableIfPlain(writtenText(written, moved, unplugged, createFollows),
+                successLine(written, createFollows), written.report().complete(),
+                QuietableNotice.BINDFORGE_FIRST_TIME_STARTUP_REPORT);
     }
 
     /**

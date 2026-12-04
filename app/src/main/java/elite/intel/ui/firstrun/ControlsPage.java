@@ -94,6 +94,10 @@ final class ControlsPage extends JPanel implements FirstRunPage {
                 case READY -> State.READY;
                 case MISSING_IN_OWN, STOCK -> State.QUESTION;
                 case UNKNOWN -> State.ELSEWHERE;
+                case UNFIXABLE_IN_OWN -> {
+                    problem = getText("wizard.controls.unfixable", getText("tab.bindings"));
+                    yield State.ELSEWHERE;
+                }
             };
         } catch (IOException e) {
             // WHY: a file that cannot be read stops first-time startup in the BindForge tab too, and is named there.

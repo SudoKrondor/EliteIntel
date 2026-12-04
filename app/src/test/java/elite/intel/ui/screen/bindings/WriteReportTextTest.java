@@ -148,6 +148,19 @@ class WriteReportTextTest {
         assertNull(FirstTimeStartupFlow.writtenReport(askedAgain, 0, List.of()).quietable(), "the flag could not be set");
     }
 
+    /** With no binds file of the user's, CREATE comes next: the report says so, never that setup is complete. */
+    @Test
+    void firstTimeStartupsReportSaysCreateComesNextWhenThereIsNoBindsFile() {
+        Written plain = new Written(report(bindingsUpdated(), steamUpdated()), backup(), false);
+
+        String text = FirstTimeStartupFlow.writtenReport(plain, 0, List.of(), true).text();
+        String complete = FirstTimeStartupFlow.writtenReport(plain, 0, List.of(), false).text();
+
+        assertEquals(getText("bindings.firstTimeStartup.result.writtenCreateNext", plain.backup().zip().toString(),
+                plain.report().installationsUpdated(), plain.report().installations().size()), text);
+        assertFalse(text.equals(complete));
+    }
+
     /** "I lost all my binds": a controller the bindings use, unplugged at launch, sends the game to keyboard and mouse. */
     @Test
     void firstTimeStartupsReportNamingAControllerToPlugInAlwaysShows() {

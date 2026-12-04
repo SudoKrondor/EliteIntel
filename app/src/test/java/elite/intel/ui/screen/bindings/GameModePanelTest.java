@@ -234,15 +234,17 @@ class GameModePanelTest {
 
     private void show(String binds) throws IOException {
         byte[] content = binds.getBytes(StandardCharsets.UTF_8);
-        panel.show(new GameModePanel.Shown("Test.binds", content, KeyBindingsParser.getInstance().parseReadOnlyBindingSlots(content),
-                GameKeyboardLayout.OTHER, EditedDeviceLabels.NONE, BindsValues.NONE));
+        var slots = KeyBindingsParser.getInstance().parseReadOnlyBindingSlots(content);
+        panel.show(new GameModePanel.Shown("Test.binds", content, slots, GameKeyboardLayout.OTHER,
+                EditedDeviceLabels.NONE, BindsValues.NONE, GameModePanel.conflictsOf(slots)));
     }
 
     /** Shows a file with its axis values read, as the app does. */
     private void showWithValues(String binds) throws IOException {
         byte[] content = binds.getBytes(StandardCharsets.UTF_8);
-        panel.show(new GameModePanel.Shown("Test.binds", content, KeyBindingsParser.getInstance().parseReadOnlyBindingSlots(content),
-                GameKeyboardLayout.OTHER, EditedDeviceLabels.NONE, BindsValues.of(content)));
+        var slots = KeyBindingsParser.getInstance().parseReadOnlyBindingSlots(content);
+        panel.show(new GameModePanel.Shown("Test.binds", content, slots, GameKeyboardLayout.OTHER,
+                EditedDeviceLabels.NONE, BindsValues.of(content), GameModePanel.conflictsOf(slots)));
     }
 
     /** Every cell of one control's row as it reads, from the Binding column to the action. */

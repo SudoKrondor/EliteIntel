@@ -357,6 +357,18 @@ Krondor).** A matrix `YES` is added to BindForge's own rules; it replaces none o
   earlier,** that BindForge should not mirror the game's wrong answer. The state is still mutually exclusive in play, but the game still complains, so the user is told first.
 - **It also reports the Detailed Surface Scanner against Weapons and Mode Switches, and emotes against other on-foot
   controls, on the identical key.** Our rules cleared both.
+- **Partly reversed 2026-12-03 (Krondor): screens of their own win over the matrix.** Free Camera, Store Camera,
+  Multi-Crew, Holo-Me, the Full Spectrum System Scanner, the Detailed Surface Scanner and colonisation facility
+  placement each take the whole interface while they are up, so their controls clash only with controls of the same
+  screen - whatever the game's rebind check says (`BindingConflictRules.OWN_SCREEN_GROUPS`). So Multi-Crew against
+  Weapons, the Detailed Surface Scanner against Weapons and Mode Switches, and Holo-Me or Store Camera against Interface
+  Mode are no longer reported. On foot, Reload and Toggle Tool Mode share `R` on purpose - a weapon and a tool are never
+  out together (`CONTEXT_DEPENDENT_PAIRS`), and so do Interact, Mission Help and the conflict-zone contextual UI on `E`
+  (2026-12-04). Controls Frontier's file carries but the game's screen does not offer - Pulse Scan, Suit Ability, the
+  suit modules and pips, Free Camera Focus Distance - clash with nothing (`OFF_THE_GAMES_SCREEN`). The three blocking
+  families are checked before all of these and are unchanged. What stays on a stock KeyboardMouseOnly file, all
+  confirmed in the game: Next Subsystem vs the colonisation trigger (`Y`), SRV Roll vs Steer (`A`/`D`), SRV Secondary
+  Fire vs Select Target (right mouse).
 - **Identical chords only.** The matrix was measured by binding one key to two controls, so it says nothing about a
   [modifier shadow](../bind-editor.md#shared-conflict-detection): emotes on `Ctrl+0` under Crouch on bare `Ctrl` stay clear.
 - **Same section

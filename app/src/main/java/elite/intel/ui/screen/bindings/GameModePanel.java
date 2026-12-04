@@ -12,6 +12,7 @@ import elite.intel.bindforge.storage.ConfigurationFiles;
 import elite.intel.bindforge.storage.EditedDeviceLabels;
 import elite.intel.bindforge.storage.Edits;
 import elite.intel.bindforge.storage.ReadOnlyMode;
+import elite.intel.bindforge.storage.VegaControlsSetUp;
 import elite.intel.ui.dialog.AssignAxisDialog;
 import elite.intel.ui.dialog.AssignKeyboardBindingDialog;
 import elite.intel.ui.dialog.ClearKeyboardBindingDialog;
@@ -26,6 +27,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.*;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -78,9 +80,11 @@ class GameModePanel extends JPanel {
 
     /**
      * What the shell's read found. {@code file} is {@code null} when nothing could be shown.
+     *
+     * @param conflicts the rows in conflict, worked out off the EDT by the read - {@link #conflictsOf}
      */
     record Shown(String file, byte[] content, Map<String, KeyBindingsParser.ReadOnlyBindingSlots> slots,
-                 GameKeyboardLayout layout, EditedDeviceLabels labels, BindsValues values) {
+                 GameKeyboardLayout layout, EditedDeviceLabels labels, BindsValues values, ConflictIndex conflicts) {
     }
 
     /**
@@ -264,7 +268,7 @@ class GameModePanel extends JPanel {
             fixAllButton.setEnabled(false);
             return;
         }
-        conflicts = computeConflicts(currentSlots);
+        conflicts = read.conflicts();
         recommendationsByBinding = computeRecommendations(parser.toExecutableSlots(currentSlots));
         renderBindingTables();
     }
@@ -342,8 +346,28 @@ class GameModePanel extends JPanel {
             return;
         }
 
-        MissingBindingAutoAssigner.Plan plan = autoAssigner.planAll(currentSlots, BindingsMonitor.requiredControls(), currentKeyboardLayout);
-        applyPlanInBackground(plan, outcome -> showBatchSummary(outcome, plan));
+        String file = loadedFile;
+        Set<String> required = BindingsMonitor.requiredControls();
+        // WHY checked here first: with every control VEGA presses in the file and nothing planned, there is nothing to
+        // change - said at once, without an edit that would only reload the screen.
+        MissingBindingAutoAssigner.Plan preview = VegaControlsSetUp.plan(currentSlots, currentKeyboardLayout, required);
+        if (preview.edits().isEmpty() && VegaControlsSetUp.absentFrom(currentSlots, required).isEmpty()) {
+            showBatchSummary(new ApplyOutcome(0, 0), preview);
+            return;
+        }
+        // WHY filled inside the edit: a control VEGA presses that the file does not hold at all - Frontier's stock files
+        // leave out NightVisionToggle - is added first, empty, so it can be given a key; currentSlots has no row for it.
+        // And a control whose chord is blocked gets a clean one: the same fill as the wizard's and CREATE's (Krondor,
+        // 2026-12-03).
+        AtomicReference<VegaControlsSetUp.Filled> filled = new AtomicReference<>();
+        editRunner.run(getText("bindings.autofix.result.title"), () -> Edits.stored().change(current -> {
+                    filled.set(VegaControlsSetUp.fill(current, file, required));
+                    return filled.get().files();
+                }),
+                () -> showBatchSummary(new ApplyOutcome(filled.get().assigned(), filled.get().failed()),
+                        filled.get().plan()),
+                () -> {
+                });
     }
 
     private void autoFixSingleBinding(String bindingId) {
@@ -376,29 +400,13 @@ class GameModePanel extends JPanel {
                 });
     }
 
-    /**
-     * Each planned edit made to the binds file in turn; one refused is counted and the rest go on. What was saved and
-     * refused goes in {@code outcome}. Pure but for that.
-     */
-    private ConfigurationFiles applyPlan(ConfigurationFiles current, String file, MissingBindingAutoAssigner.Plan plan,
-                                         AtomicReference<ApplyOutcome> outcome) {
-        int saved = 0;
-        int failed = 0;
-        ConfigurationFiles files = current;
-        for (MissingBindingAutoAssigner.PlannedEdit edit : plan.edits()) {
-            KeyboardBindingEdit kbe = new KeyboardBindingEdit(edit.bindingId(), edit.slotType(), edit.key());
-            BindsEdits.Changed changed = BindsEdits.change(files, file, binds -> edit.modifier() == null
-                    ? bindingsWriter.assignKeyboardKey(binds, kbe)
-                    : bindingsWriter.assignKeyboardKeyWithModifier(binds, kbe, edit.modifier()));
-            if (changed.result() == BindingSaveResult.SAVED) {
-                saved++;
-                files = changed.files();
-            } else {
-                failed++;
-            }
-        }
-        outcome.set(new ApplyOutcome(saved, failed));
-        return files;
+    /** A plan's edits made to the binds file: {@link VegaControlsSetUp#apply}, with what it did put in {@code outcome}. */
+    private static ConfigurationFiles applyPlan(ConfigurationFiles current, String file,
+                                                MissingBindingAutoAssigner.Plan plan,
+                                                AtomicReference<ApplyOutcome> outcome) {
+        VegaControlsSetUp.Applied applied = VegaControlsSetUp.apply(current, file, plan);
+        outcome.set(new ApplyOutcome(applied.saved(), applied.refused().size()));
+        return applied.files();
     }
 
     private void showBatchSummary(ApplyOutcome outcome, MissingBindingAutoAssigner.Plan plan) {
@@ -660,12 +668,17 @@ class GameModePanel extends JPanel {
      * Maps every conflicting binding id to the partners it collides with, grouped by the chord each
      * collision happens on. The {@code keySet} drives the RED/green row coloring; the grouped
      * partner lists feed the hover callout. Every slot the file holds is scanned, on any device
-     * ({@link BindingConflictScanner#scanReadOnlySlots}, D6).
+     * ({@link BindingConflictScanner#scanReadOnlySlots}, D6). Off the EDT: the shell's read calls it, since the scan
+     * compares every slot with every other.
      */
-    private ConflictIndex computeConflicts(
-            Map<String, KeyBindingsParser.ReadOnlyBindingSlots> bindings) {
+    static ConflictIndex conflictsOf(Map<String, KeyBindingsParser.ReadOnlyBindingSlots> bindings) {
         Map<String, Map<Set<String>, Set<String>>> byChord = new HashMap<>();
-        for (BindingConflictScanner.Conflict conflict : BindingConflictScanner.scanReadOnlySlots(bindings)) {
+        // WHY filtered: a blocking clash on a slot VEGA does not press is one it already steps around, so the row is
+        // not flagged for it (Krondor, 2026-12-03).
+        List<BindingConflictScanner.Conflict> conflicts = BindingConflictScanner.withoutAvoidedBlocking(
+                BindingConflictScanner.scanReadOnlySlots(bindings),
+                KeyBindingsParser.getInstance().toExecutableSlots(bindings), BindingsMonitor.requiredControls());
+        for (BindingConflictScanner.Conflict conflict : conflicts) {
             indexConflict(byChord, conflict.actionA(), conflict.actionB(), conflict.chordA());
             indexConflict(byChord, conflict.actionB(), conflict.actionA(), conflict.chordB());
         }
@@ -677,7 +690,7 @@ class GameModePanel extends JPanel {
      * happens on. Named rather than passed around as its raw map type, which says nothing about
      * which nesting level means what.
      */
-    private record ConflictIndex(Map<String, Map<Set<String>, Set<String>>> byBinding) {
+    record ConflictIndex(Map<String, Map<Set<String>, Set<String>>> byBinding) {
 
         static ConflictIndex empty() {
             return new ConflictIndex(Map.of());

@@ -113,13 +113,29 @@ public class MissingBindingAutoAssigner {
      * @param layout   the layout the file names its keys by; it decides the key pool (see {@link SafeKeyboardKeys})
      */
     public Plan planAll(Map<String, ReadOnlyBindingSlots> slots, Set<String> required, GameKeyboardLayout layout) {
+        return planAll(slots, required, Set.of(), layout);
+    }
+
+    /**
+     * {@link #planAll(Map, Set, GameKeyboardLayout)}, and also a free chord in the empty slot of each of {@code blocked}
+     * - a control VEGA presses whose chord is in a blocking conflict - so VEGA has a clean slot to press
+     * ({@link BindingConflictScanner#pressedBindings}). The blocked chord stays where it is: no existing binding is
+     * changed. A blocked control with no empty slot is skipped, as an unbound one is.
+     *
+     * @param blocked controls to give a second, clean chord - {@link BindingConflictScanner#blockedRequired}
+     */
+    public Plan planAll(Map<String, ReadOnlyBindingSlots> slots, Set<String> required, Set<String> blocked,
+                        GameKeyboardLayout layout) {
         List<SafeKeyboardKeys.Chord> pool = SafeKeyboardKeys.orderedChords(layout);
         Set<SafeKeyboardKeys.Chord> occupied = new HashSet<>(occupiedChords(slots));
         Set<String> gameMenuKeys = ReservedKeyChords.gameMenuKeysFromSlots(slots);
         Map<String, Set<String>> bareModifierOwners = bareModifierOwners(slots);
         List<PlannedEdit> edits = new ArrayList<>();
         List<SkippedBinding> skipped = new ArrayList<>();
-        for (String bindingId : unboundTargets(slots, required)) {
+        List<String> targets = new ArrayList<>(unboundTargets(slots, required));
+        blocked.stream().filter(slots::containsKey).filter(id -> !targets.contains(id)).forEach(targets::add);
+        targets.sort(String.CASE_INSENSITIVE_ORDER);
+        for (String bindingId : targets) {
             assignOne(bindingId, slots.get(bindingId), pool, occupied, gameMenuKeys, bareModifierOwners, edits, skipped);
         }
         return new Plan(edits, skipped);

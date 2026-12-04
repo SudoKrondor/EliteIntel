@@ -49,15 +49,28 @@ public final class SplitPresetFlow {
     private final Component parent;
     private final ApplyBar applyBar;
     private final AtomicBoolean running = new AtomicBoolean();
+    private final Runnable afterwards;
 
-    public SplitPresetFlow(Component parent, ApplyBar applyBar) {
+    /**
+     * @param afterwards run on the EDT each time a run of this flow is over, asked or not - the next question at the
+     *                   BindForge click (CREATE's), so it never opens over this one
+     */
+    public SplitPresetFlow(Component parent, ApplyBar applyBar, Runnable afterwards) {
         this.parent = parent;
         this.applyBar = applyBar;
+        this.afterwards = afterwards;
     }
 
-    /** Asks, if the lines are split and it has not been asked this run. On the EDT; the disk work off it. */
+    /**
+     * Asks, if the lines are split and it has not been asked this run; then runs {@code afterwards}. On the EDT; the disk
+     * work off it. A run already under way is left to finish, and runs {@code afterwards} itself.
+     */
     public void askIfNeeded() {
-        if (ASKED_THIS_RUN.get() || !running.compareAndSet(false, true)) return;
+        if (!running.compareAndSet(false, true)) return;
+        if (ASKED_THIS_RUN.get()) {
+            finish();
+            return;
+        }
         background(() -> {
             Path folder = PlayerSession.getInstance().getBindingsDir();
             if (folder == null) return null;
@@ -132,6 +145,7 @@ public final class SplitPresetFlow {
 
     private void finish() {
         running.set(false);
+        afterwards.run();
     }
 
     private void background(FlowSteps.Step step) {
