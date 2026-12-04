@@ -86,6 +86,7 @@ public final class FrameShiftLink {
     static final String LIST_ROUTES_TOOL = "frameshift_list_routes";
     static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
+    static final String TACTICAL_HUD_TOOL = "frameshift_tactical_hud";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -401,8 +402,27 @@ public final class FrameShiftLink {
         }
     }
 
+    /** How turning FrameShift's Tactical HUD on or off ended. */
+    public sealed interface HudResult {
+        /**
+         * @param enabled FrameShift's Enable Tactical HUD setting, as it stands after the call
+         * @param visible whether the HUD draws right now; after turning it on it may not, with the galaxy map open
+         */
+        record Switched(boolean enabled, boolean visible) implements HudResult {
+        }
+
+        record Refused(String code, String message) implements HudResult {
+        }
+
+        record Offline() implements HudResult {
+        }
+
+        record TimedOut() implements HudResult {
+        }
+    }
+
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
-                                boolean routes) {
+                                boolean routes, boolean tacticalHud) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -498,6 +518,12 @@ public final class FrameShiftLink {
     public boolean offersRoutes() {
         Registration reg = registration;
         return reg != null && reg.routes();
+    }
+
+    /** Whether the registered FrameShift declared the Tactical HUD on/off switch. */
+    public boolean offersTacticalHud() {
+        Registration reg = registration;
+        return reg != null && reg.tacticalHud();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -667,6 +693,37 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new TrackResult.Offline();
             case Reply.TimedOut ignored -> new TrackResult.TimedOut();
+        };
+    }
+
+    /**
+     * Turns FrameShift's whole Tactical HUD on or off, as its Enable Tactical HUD switch does: for Elite Intel the
+     * choice is whether to use FrameShift's HUD at all. A reply that does not say both where the setting stands and
+     * whether the HUD draws is refused, since either sentence the commander would hear could be wrong.
+     */
+    public HudResult switchTacticalHud(boolean on) {
+        Registration reg = registration;
+        if (reg == null || !reg.tacticalHud()) return new HudResult.Offline();
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("action", on ? "show" : "hide");
+        return switch (call(reg.peer(), TACTICAL_HUD_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> {
+                JsonObject data = data(answered.message());
+                Boolean enabled = bool(data, "enabled");
+                Boolean visible = bool(data, "visible");
+                if (enabled == null || visible == null) {
+                    log.warn("FrameShift answered a Tactical HUD switch without its state");
+                    yield new HudResult.Refused("invalid_result", "No HUD state in the reply.");
+                }
+                yield new HudResult.Switched(enabled, visible);
+            }
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not switch its Tactical HUD: {} {}", string(error, "code"), string(error, "message"));
+                yield new HudResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new HudResult.Offline();
+            case Reply.TimedOut ignored -> new HudResult.TimedOut();
         };
     }
 
@@ -974,9 +1031,12 @@ public final class FrameShiftLink {
         boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
         boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
                 && declares(message, TRACK_ROUTE_TOOL);
-        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds, routes);
-        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, routes {}",
-                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, routes);
+        boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds, routes,
+                tacticalHud);
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, routes {}, "
+                        + "tactical HUD {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, routes, tacticalHud);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

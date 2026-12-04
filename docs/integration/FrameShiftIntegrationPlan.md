@@ -9,7 +9,7 @@ name FrameShift sends can be in the right language from the first build. See "La
 **Who builds it:** the integration is built on both sides by the Elite Intel side, which has the FrameShift
 maintainer's permission and owns the integration code in both projects. The FrameShift maintainer works on the
 Tactical HUD overlays now, and on Colonization after that. Nothing here changes those features, except slice 1,
-which only calls the HUD's existing switch.
+which only flips the HUD's existing Enable switch.
 
 ## The goal
 
@@ -26,7 +26,7 @@ One integration at a time, each finished in both apps, tested live with both run
 
 | Slice | What the user gets | Size |
 |---|---|---|
-| 1 | Show and hide the FrameShift Tactical HUD by voice | S |
+| 1 | Show and hide the FrameShift Tactical HUD by voice. **Built 2026-12-03** (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`), live test pending | S |
 | 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal | L |
 | 3 | Find an engineer for a fitted module, and fly there | M |
 | 4 | "Take me there" after a FrameShift market alert | S |
@@ -139,42 +139,24 @@ FrameShift closed mid-call and a second game account.
 
 ## Slice 1. Show and hide the Tactical HUD
 
-**The user says:** "hide the FrameShift HUD", "show the FrameShift HUD".
+**Built 2026-12-03**, live test pending. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#tactical-hud).
 
-The whole HUD, never single cards: the user sets up the cards in FrameShift. The commands exist only while
-FrameShift is connected and declares the tool, and they work FrameShift's HUD only. Elite Intel's own overlay and its
-show/hide commands stay as they are, independent of FrameShift.
+**The user says:** "turn off the FrameShift HUD", "turn on the FrameShift HUD".
 
-FrameShift's global switch is Emergency hide: `useTacticalHud.action('hide' | 'resume')` in
-`src/lib/tactical-hud/store.ts`, which calls `tactical_hud_action`. It is latched until cleared, and `hide` also
-clears the active notices. Calling the store, not the Rust command, keeps FrameShift's own HUD controls in step.
+For Elite Intel the choice is whether to use FrameShift's HUD at all, so the switch is FrameShift's **Enable Tactical
+HUD** setting, not Emergency hide (decided 2026-12-03: Emergency hide is FrameShift's own panic key, a latch with no
+use from Elite Intel's side). The whole HUD, never single cards: the user sets up the cards in FrameShift. Elite
+Intel's own overlay and its show/hide commands stay as they are, independent of FrameShift.
 
-**Protocol.** Declared as `{"name": "frameshift_tactical_hud"}`.
+**Protocol.** `{"name": "frameshift_tactical_hud"}`, `arguments: {"action": "hide" | "show"}`, answered
+`{"enabled", "visible"}`. Refusals `not_ready`, `hud_failed`, `invalid_arguments`. No `fid`.
 
-```json
-{"tool": "frameshift_tactical_hud", "arguments": {"action": "hide"}}
-```
-
-`action` is `hide` or `show` (FrameShift's `resume`). The answer is `{"hidden": true|false, "visible": true|false}`:
-`hidden` is the emergency switch, `visible` whether the HUD draws right now (it may not, with the galaxy map open or
-the game out of focus). Refusals: `hud_disabled` (the Tactical HUD is not turned on in FrameShift's settings),
-`hud_failed` (the store reported an error), `invalid_arguments`. No `fid`: the HUD is not commander data.
-
-**FrameShift.** `src/lib/hud-voice.ts` calls the store and reads back its status. This slice touches the HUD's
-public store only, so it does not collide with the overlay work going on in the HUD's own files. Build it after
-that work has landed on `2.0.0`, or rebase onto it before merging.
+**FrameShift.** `src/lib/hud-voice.ts` saves the setting through `saveHudSettings`, as the settings page's switch
+does; turning it on starts the renderer and clears a leftover Emergency hide.
 
 **Elite Intel.** Two commands, `hide_frameshift_hud` and `show_frameshift_hud`, not one boolean: a boolean alias
-needs the literal state in every phrase, and two commands reflex cleanly. Like every command it needs the
-game in focus (`needsGameInFocus()`, 2026-12-03), although the HUD belongs to another app.
-
-| outcome | the user hears |
-|---|---|
-| hidden | `hidden` |
-| shown, `visible` true | `shown` |
-| shown, `visible` false | `shownWhenInGame`: it draws while the game is in focus |
-| `hud_disabled` | `disabled`: it is turned off in FrameShift's settings |
-| other refusal, offline, timeout | `handler.frameshift.refused` / `.offline` / `.timedOut` |
+needs the literal state in every phrase, and two commands reflex cleanly.
 
 **Done when:** both phrases work in game, the FrameShift HUD settings page shows the same state, and FrameShift
 closed means neither command is offered.

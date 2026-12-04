@@ -20,6 +20,8 @@ It works in three ways:
 - **Saved routes (V2.0).** The user lists the carrier and neutron routes they imported from Spansh into FrameShift,
   picks one by number, and Elite Intel flies it with its own route handling while FrameShift tracks it. See
   [Saved routes](#saved-routes).
+- **Tactical HUD (V2.0).** The user says "turn off the FrameShift HUD" or "turn on the FrameShift HUD", and
+  FrameShift turns its whole Tactical HUD off or on. See [Tactical HUD](#tactical-hud).
 
 ---
 
@@ -575,3 +577,58 @@ waypoints, that the first is the origin when it is, and whether FrameShift track
 | already at the destination | There is nothing to fly. |
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut`. |
 
+---
+
+## Tactical HUD
+
+**Status:** built for V2.0 (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`),
+2026-12-03. Not yet tested live with both apps running.
+
+FrameShift declares `{"name": "frameshift_tactical_hud"}` in `tools`. Elite Intel offers the two commands only while
+it is declared, so a FrameShift without the switch, or none, is never offered them.
+
+For Elite Intel the choice is whether to use FrameShift's HUD at all: the whole HUD, never single cards or other
+settings, which the user sets up in FrameShift. Elite Intel's own overlay and its
+`show_hud_overlay`/`hide_hud_overlay` commands are separate and untouched. Every phrase names FrameShift or the
+Tactical HUD, so neither pair shadows the other.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_tactical_hud", "arguments": {"action": "hide"}}
+```
+
+`action` is `hide` (off) or `show` (on). FrameShift changes its **Enable Tactical HUD** setting, exactly as the switch
+on its Tactical HUD page does, so the page shows the same state. Turning it on starts the live renderer, as that
+switch does, and clears an Emergency hide left on from earlier. Emergency hide is FrameShift's own panic key and has
+no voice command. The answer:
+
+```json
+{"enabled": true, "visible": true}
+```
+
+`enabled` is the setting, `visible` whether the HUD draws right now, on the desktop or in a headset. After turning it
+on it may not, with the galaxy map open or the HUD suppressed in that context; FrameShift waits up to 3 seconds for
+the renderer to start and report drawing before it answers. No `fid`: the HUD is not commander data. A reply missing
+either boolean is refused as `invalid_result`. The call uses the 5-second page timeout.
+
+FrameShift's refusals: `invalid_arguments`, `not_ready` (settings still loading, or FrameShift running outside its
+desktop app) and `hud_failed` (the setting could not be saved). Their messages are logged, never spoken.
+
+| user says | command |
+|---|---|
+| "turn off the FrameShift HUD", "hide the tactical HUD", "stop using the FrameShift HUD" | `hide_frameshift_hud` |
+| "turn on the FrameShift HUD", "show the tactical HUD", "use the FrameShift HUD" | `show_frameshift_hud` |
+
+Like every command they need the game loaded and in focus (`needsGameInFocus()`), although the HUD belongs to
+another app.
+
+| outcome | the user hears |
+|---|---|
+| off | `handler.frameshift.hud.off` |
+| on, drawing | `handler.frameshift.hud.on` |
+| on, not drawing yet | `handler.frameshift.hud.onWhenAllowed`: it appears once this screen allows it |
+| `not_ready` | `handler.frameshift.hud.notReady` |
+| any other refusal | `handler.frameshift.hud.refused` |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The commands are `HideFrameShiftHudCommand` and `ShowFrameShiftHudCommand`; `FrameShiftTacticalHud` picks the line.

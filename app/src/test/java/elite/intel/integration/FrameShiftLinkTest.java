@@ -1105,4 +1105,70 @@ class FrameShiftLinkTest {
         assertInstanceOf(FrameShiftLink.TrackResult.Refused.class, link.trackRoute("not an id"));
         assertEquals(before, peer.sent.size());
     }
+
+    // --- Tactical HUD ---
+
+    private static final String REGISTER_HUD = """
+            {"version":1,"type":"integration.register","client":"frameshift-command",
+             "pages":[{"id":"settings","label":"Settings"}],
+             "tools":[{"name":"frameshift_tactical_hud"}]}""";
+
+    @Test
+    void theHudSwitchIsOfferedOnlyWhenDeclared() {
+        assertInstanceOf(FrameShiftLink.HudResult.Offline.class, link.switchTacticalHud(true));
+        link.onMessage(new FakePeer(), REGISTER);
+        assertFalse(link.offersTacticalHud());
+        assertInstanceOf(FrameShiftLink.HudResult.Offline.class, link.switchTacticalHud(true));
+
+        link.onMessage(new FakePeer(), REGISTER_HUD);
+        assertTrue(link.offersTacticalHud());
+    }
+
+    @Test
+    void turningOffAndOnSendTheActionAndReadTheHudsState() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var off = answer(peer, () -> link.switchTacticalHud(false), """
+                {"enabled":false,"visible":false}""", sent);
+        assertEquals("frameshift_tactical_hud", sent.get().get("tool").getAsString());
+        assertEquals("hide", sent.get().getAsJsonObject("arguments").get("action").getAsString());
+        assertEquals(1, sent.get().getAsJsonObject("arguments").size());
+        assertEquals(new FrameShiftLink.HudResult.Switched(false, false), off);
+
+        peer.sent.clear();
+        var on = answer(peer, () -> link.switchTacticalHud(true), """
+                {"enabled":true,"visible":false}""", sent);
+        assertEquals("show", sent.get().getAsJsonObject("arguments").get("action").getAsString());
+        assertEquals(new FrameShiftLink.HudResult.Switched(true, false), on);
+    }
+
+    @Test
+    void aHudReplyWithoutItsStateIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD);
+
+        var result = answer(peer, () -> link.switchTacticalHud(true), """
+                {"enabled":true,"visible":"no"}""", new java.util.concurrent.atomic.AtomicReference<>());
+
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.HudResult.Refused.class, result).code());
+    }
+
+    @Test
+    void aHudRefusalCarriesFrameShiftsCode() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD);
+
+        CompletableFuture<FrameShiftLink.HudResult> pending =
+                CompletableFuture.supplyAsync(() -> link.switchTacticalHud(false));
+        JsonObject toolCall = peer.awaitToolCall();
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":false,
+                 "error":{"code":"hud_failed","message":"The setting could not be saved."}}"""
+                .formatted(toolCall.get("id").getAsString()));
+
+        var refused = assertInstanceOf(FrameShiftLink.HudResult.Refused.class, pending.get(2, TimeUnit.SECONDS));
+        assertEquals("hud_failed", refused.code());
+    }
 }
