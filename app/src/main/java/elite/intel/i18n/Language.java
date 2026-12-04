@@ -1,20 +1,49 @@
 package elite.intel.i18n;
 
+import java.util.Locale;
+
 public enum Language {
-    EN("English"),
-    RU("Russian"),
-    UK("Ukrainian"),
-    DE("German"),
-    FR("French"),
-    ES("Spanish"),
-    PT("Portuguese"),
-    PTBZ("Brazilian Portuguese"),
-    IT("Italian");
+    EN("English", "English"),
+    RU("Russian", "Русский"),
+    UK("Ukrainian", "Українська"),
+    DE("German", "Deutsch"),
+    FR("French", "Français"),
+    ES("Spanish", "Español"),
+    PT("Portuguese", "Português"),
+    PTBZ("Brazilian Portuguese", "Português (Brasil)"),
+    IT("Italian", "Italiano");
 
     private final String displayName;
+    private final String nativeName;
 
-    Language(String displayName) {
+    Language(String displayName, String nativeName) {
         this.displayName = displayName;
+        this.nativeName = nativeName;
+    }
+
+    /**
+     * The language named in itself, e.g. {@code "Deutsch"}: what a commander who reads only that language looks for.
+     * Never translated.
+     */
+    public String nativeName() {
+        return nativeName;
+    }
+
+    /**
+     * The language of {@code locale}, or {@link #EN} for one the app does not speak. Brazil's Portuguese is
+     * {@link #PTBZ}, every other Portuguese is {@link #PT}.
+     */
+    public static Language of(Locale locale) {
+        return switch (locale.getLanguage()) {
+            case "ru" -> RU;
+            case "uk" -> UK;
+            case "de" -> DE;
+            case "fr" -> FR;
+            case "es" -> ES;
+            case "it" -> IT;
+            case "pt" -> "BR".equals(locale.getCountry()) ? PTBZ : PT;
+            default -> EN;
+        };
     }
 
     /**

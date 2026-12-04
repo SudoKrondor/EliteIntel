@@ -30,7 +30,7 @@ public final class MicDiagnosticsReport {
     /**
      * Below this a frame is silence rather than a quiet room; 16-bit full scale is 32767.
      */
-    private static final double SILENCE_RMS = 1.0;
+    static final double SILENCE_RMS = 1.0;
 
     private MicDiagnosticsReport() {
     }

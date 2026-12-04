@@ -7,6 +7,7 @@ import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
 import elite.intel.ai.brain.vega.memory.facts.MemoryFactSourceRegistry;
 import elite.intel.appdata.PendingRestore;
 import elite.intel.bindforge.storage.StartupBackup;
+import elite.intel.db.managers.FirstRunWizardManager;
 import elite.intel.db.managers.ShipMakeManager;
 import elite.intel.db.util.Database;
 import elite.intel.diagnostics.*;
@@ -20,6 +21,7 @@ import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.controller.AppController;
 import elite.intel.ui.dialog.HudConfirmDialog;
+import elite.intel.ui.firstrun.FirstRunWizard;
 import elite.intel.ui.screen.AppView;
 import elite.intel.ui.theme.ActiveTheme;
 import elite.intel.ui.theme.ColorTheme;
@@ -35,6 +37,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
 
 import javax.swing.*;
+import java.awt.Font;
 import java.io.IOException;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
@@ -73,6 +76,9 @@ public class App {
         // init kry and db first!
         Cypher.initializeKey();
         Database.init();
+        if (Database.isNewThisStart()) FirstRunWizardManager.getInstance().markNeeded();
+        // WHY read once, here: the wizard decides both what starts now and which window opens first.
+        boolean wizardNeeded = FirstRunWizardManager.getInstance().isNeeded();
         // WHY here: the palette reads the theme once, when it first loads, and nothing has touched it yet.
         installColorTheme();
         // BindForge's silent backup of every game input configuration file, on a thread of its own, before anything
@@ -102,12 +108,8 @@ public class App {
         // change the debug log level when we have version 1.0
         Configurator.setRootLevel(Level.ALL);
 
-        // Seed DB from previous journal sessions so first-run queries have data.
-        // Runs concurrently on its own thread; uses a private EventBus.
-        // No live subscribers are triggered, no TTS/EDSM/game-input side effects.
-        Thread.ofVirtual().name("journal-pre-scan").start(
-                () -> JournalPreScanner.scan(PlayerSession.getInstance().getJournalPath())
-        );
+        // WHY not while the wizard runs: one of its screens may change the journal folder the pre-scan reads.
+        if (!wizardNeeded) startJournalPreScan();
 
         // Listen to the EDDN relay for where the resource sites and the wars are. Subscribe-only,
         // silent, one daemon thread: the app is whole without it and just learns more slowly.
@@ -127,11 +129,36 @@ public class App {
         // init UI
         HudLookAndFeel.prepare();
         SwingUtilities.invokeLater(() -> {
-            AppView view = new AppView(HudLookAndFeel.install());
-            new AppController();
-            view.getUiComponent().setVisible(true);
-            reportRestore(view.getUiComponent(), restore);
+            Font monoFont = HudLookAndFeel.install();
+            if (!wizardNeeded) {
+                openMainWindow(monoFont, restore);
+                return;
+            }
+            // WHY before the main window: building AppController starts the services, and the wizard's language
+            // must be chosen before AppView reads its words (docs/FIRST_RUN_WIZARD.md, Startup order).
+            FirstRunWizard.open(() -> {
+                startJournalPreScan();
+                openMainWindow(monoFont, restore);
+            });
         });
+    }
+
+    /**
+     * Seeds the database from earlier journal sessions so the first queries have data. Runs on its own thread with a
+     * private EventBus: no live subscriber is triggered, nothing is spoken, nothing reaches EDSM or the game.
+     */
+    private static void startJournalPreScan() {
+        Thread.ofVirtual().name("journal-pre-scan").start(
+                () -> JournalPreScanner.scan(PlayerSession.getInstance().getJournalPath())
+        );
+    }
+
+    /** The main window and its controller, which starts the services. On the EDT. */
+    private static void openMainWindow(Font monoFont, PendingRestore.Outcome restore) {
+        AppView view = new AppView(monoFont);
+        new AppController();
+        view.getUiComponent().setVisible(true);
+        reportRestore(view.getUiComponent(), restore);
     }
 
     private static void reportRestore(JFrame window, PendingRestore.Outcome restore) {

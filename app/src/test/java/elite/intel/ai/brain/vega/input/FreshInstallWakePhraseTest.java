@@ -14,6 +14,7 @@ import elite.intel.ai.ears.WakeBypass;
 import elite.intel.gameapi.UserInputEvent;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.i18n.MultiLingualTextProvider;
 import elite.intel.util.StringUtls;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -29,7 +30,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * A new install starts asleep, and once a language model is set up the notice tells the commander what to say. That
+ * A new install starts asleep, and once a language model is set up the notice tells the commander what to say - as does
+ * the first-run wizard's Ready screen, before the app even starts listening. That
  * phrase has to work even while the model is not answering, say with LM Studio still starting: past the sleep gate,
  * then to the wake command by reflex, without ever asking a model.
  */
@@ -69,6 +71,8 @@ class FreshInstallWakePhraseTest {
 
         String notice = StringUtls.localizedSpeech("speech.sleepModeStartupNotice").toLowerCase(Locale.ROOT);
         assertTrue(notice.contains(phrase), "the notice names the phrase: " + notice);
+        assertEquals(phrase, MultiLingualTextProvider.getText(language, "wizard.ready.wakePhrase"),
+                "the first-run wizard's Ready screen names the same phrase");
         assertEquals(phrase, WakeBypass.forCurrentLanguage().admit(phrase), "the sleep gate lets it through");
 
         AtomicBoolean askedTheModel = new AtomicBoolean();

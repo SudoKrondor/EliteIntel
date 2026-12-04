@@ -56,6 +56,7 @@ public final class LmStudioInstallDialog extends JDialog {
      * Whether the PC passed the GPU check on an AMD card: the dialog then says that is a beta.
      */
     private final boolean onAmd;
+    private final Listener listener;
     private final LmStudioInstaller.FieldsSaver saver;
     private final Map<InstallStep, StatusBadge> badges = new EnumMap<>(InstallStep.class);
 
@@ -77,17 +78,18 @@ public final class LmStudioInstallDialog extends JDialog {
     private boolean stopping;
     private boolean closeWhenStopped;
 
-    private LmStudioInstallDialog(Component parent, LmStudioSetupOffer offer, boolean onAmd,
-                                  LmStudioInstaller.FieldsSaver saver) {
-        super(SwingUtilities.getWindowAncestor(parent), getText(captionKey(offer)), ModalityType.APPLICATION_MODAL);
+    private LmStudioInstallDialog(Window owner, ModalityType modality, LmStudioSetupOffer offer, boolean onAmd,
+                                  LmStudioInstaller.FieldsSaver saver, Listener listener) {
+        super(owner, getText(captionKey(offer)), modality);
         this.offer = offer;
         this.onAmd = onAmd;
         this.saver = saver;
+        this.listener = listener;
         setUndecorated(true);
         setMinimumSize(new Dimension(760, 0));
         buildUi();
         refit();
-        setLocationRelativeTo(parent);
+        setLocationRelativeTo(owner);
     }
 
     /**
@@ -126,12 +128,53 @@ public final class LmStudioInstallDialog extends JDialog {
      */
     public static void open(Component parent, LmStudioSetupOffer offer, boolean onAmd,
                             LmStudioInstaller.FieldsSaver saver) {
+        requireInstallOffer(offer);
+        Window owner = SwingUtilities.getWindowAncestor(parent);
+        LmStudioInstallDialog dialog = new LmStudioInstallDialog(owner, ModalityType.APPLICATION_MODAL, offer, onAmd,
+                saver, Listener.NONE);
+        AppTheme.runWithModalScrim(owner, () -> dialog.setVisible(true));
+    }
+
+    /**
+     * Opens the dialog for {@code offer} beside whatever else is on screen, and returns at once: the first-run setup
+     * wizard's install, which the commander leaves running while they carry on (docs/FIRST_RUN_WIZARD.md, screen 5).
+     * WHY no owner: an owned window closes with its owner, and the install outlives the wizard.
+     *
+     * @param listener told on the event thread when a run starts and how it ended
+     * @return the dialog, for bringing it back to the front
+     * @throws IllegalArgumentException for an offer that is not an install or a set-up
+     */
+    public static LmStudioInstallDialog openAlongside(LmStudioSetupOffer offer, boolean onAmd,
+                                                      LmStudioInstaller.FieldsSaver saver, Listener listener) {
+        requireInstallOffer(offer);
+        LmStudioInstallDialog dialog = new LmStudioInstallDialog(null, ModalityType.MODELESS, offer, onAmd, saver,
+                listener);
+        dialog.setVisible(true);
+        return dialog;
+    }
+
+    /** What a caller that does not wait for the dialog hears of its runs. Called on the event thread. */
+    public interface Listener {
+        Listener NONE = new Listener() {
+            @Override
+            public void started() {
+            }
+
+            @Override
+            public void ended(InstallOutcome outcome) {
+            }
+        };
+
+        void started();
+
+        void ended(InstallOutcome outcome);
+    }
+
+    private static void requireInstallOffer(LmStudioSetupOffer offer) {
         if (offer != LmStudioSetupOffer.INSTALL && offer != LmStudioSetupOffer.SET_UP_EXISTING
                 && offer != LmStudioSetupOffer.CONTINUE_SETUP) {
             throw new IllegalArgumentException("The install dialog does not handle " + offer);
         }
-        LmStudioInstallDialog dialog = new LmStudioInstallDialog(parent, offer, onAmd, saver);
-        AppTheme.runWithModalScrim(SwingUtilities.getWindowAncestor(parent), () -> dialog.setVisible(true));
     }
 
     private static String captionKey(LmStudioSetupOffer offer) {
@@ -310,6 +353,7 @@ public final class LmStudioInstallDialog extends JDialog {
         updateButtons();
         installer = new LmStudioInstaller(new ToTheDialog(), saver);
         LmStudioInstaller started = installer;
+        listener.started();
 
         LmStudioSetupOffer offered = offer;
         new SwingWorker<Ended, Void>() {
@@ -342,10 +386,13 @@ public final class LmStudioInstallDialog extends JDialog {
                     Ended ended = get();
                     if (ended.recorded()) continueAfterFreshInstall();
                     showOutcome(ended.outcome());
+                    listener.ended(ended.outcome());
                 } catch (ExecutionException e) {
                     log.error("LM Studio install ended unexpectedly", e.getCause());
-                    showOutcome(new InstallOutcome.Failed(currentStep == null ? InstallStep.CHECK : currentStep,
-                            String.valueOf(e.getCause().getMessage())));
+                    InstallOutcome failed = new InstallOutcome.Failed(currentStep == null ? InstallStep.CHECK : currentStep,
+                            String.valueOf(e.getCause().getMessage()));
+                    showOutcome(failed);
+                    listener.ended(failed);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
@@ -391,13 +438,23 @@ public final class LmStudioInstallDialog extends JDialog {
             case InstallOutcome.Failed(InstallStep step, String reason) -> {
                 markStep(step, "lmStudioInstall.state.failed", StatusBadge.State.OFFLINE);
                 showResult(getText("lmStudioInstall.result.failed", getText("lmStudioInstall.step." + step.name()), reason)
-                        + "\n" + getText("lmStudioInstall.result.tryAgain"), StatusBadge.State.OFFLINE);
+                        + "\n" + getText(tryAgainKey(offer, step)), StatusBadge.State.OFFLINE);
             }
             case InstallOutcome.Cancelled() -> {
                 if (currentStep != null) markStep(currentStep, "lmStudioInstall.state.stopped", StatusBadge.State.STANDBY);
                 showResult(getText("lmStudioInstall.result.cancelled"), StatusBadge.State.STANDBY);
             }
         }
+    }
+
+    /**
+     * What to do after a failed run. WHY its own line for an LM Studio the app did not install that will not load the
+     * model: the likely cause is an LM Studio too old for it, which only the commander can update.
+     */
+    static String tryAgainKey(LmStudioSetupOffer offer, InstallStep failedAt) {
+        return offer == LmStudioSetupOffer.SET_UP_EXISTING && failedAt == InstallStep.LOAD
+                ? "lmStudioInstall.result.updateLmStudio"
+                : "lmStudioInstall.result.tryAgain";
     }
 
     private void showResult(String text, StatusBadge.State state) {

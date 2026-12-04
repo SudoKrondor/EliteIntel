@@ -241,6 +241,19 @@ public final class FirstTimeStartupFlow {
     }
 
     /**
+     * The reconcile on its own, for the first-run setup wizard's controls screen (docs/FIRST_RUN_WIZARD.md, screen 6),
+     * which asks its own question and writes through {@link FirstTimeStartup#write} itself. On the EDT; returns once the
+     * dialog is closed.
+     *
+     * @return the files the commander settled on, empty when they closed it
+     */
+    public static Optional<ConfigurationFiles> reconcileForWizard(Component parent, FirstSetupReading reading,
+                                                                 List<InstallationRow> rows) {
+        return new ReconcileWizard(parent, reading, labelsFor(rows), ReconcileWizard.Mode.firstSetup(), null)
+                .showDialog().map(ReconcileWizard.Choice::files);
+    }
+
+    /**
      * The summary when there is nothing to reconcile. Names every installation left out, as {@link ReconcileWizard} does
      * when there is: with a drive unplugged this is the last thing said before the working copy is made without it.
      */

@@ -2,6 +2,7 @@ package elite.intel.ui.screen.bindings;
 
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
+import elite.intel.ui.widget.HudText;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -12,6 +13,9 @@ import java.awt.geom.Ellipse2D;
  * The reconcile wizard's own pieces (multi-install-reconcile.md): the choice card a question is answered with, the
  * radio chip of the button-by-button view, and wrapped text. Every colour is a {@link HudPalette} role; a selection
  * takes the accent fill, which the HUD canon allows for a selected item, and state stays text colour.
+ * <p>
+ * The text pieces are {@link HudText}'s, shared with the first-run setup wizard. They are kept here as one-line
+ * delegates so the reconcile screens' static imports stay as they are.
  */
 final class ReconcileWidgets {
 
@@ -21,43 +25,14 @@ final class ReconcileWidgets {
     private ReconcileWidgets() {
     }
 
-    /**
-     * Text that wraps at {@code width} pixels: a text area that cannot be edited, selected or focused, and passes a click
-     * through to the card or chip it sits in, so the whole card answers the question.
-     */
+    /** {@link HudText#wrapped}. */
     static JComponent wrapped(String text, Color color, float size, int width) {
-        JTextArea area = new JTextArea(text);
-        area.setEditable(false);
-        area.setFocusable(false);
-        area.setHighlighter(null);
-        area.setLineWrap(true);
-        area.setWrapStyleWord(true);
-        area.setOpaque(false);
-        area.setBorder(null);
-        area.setForeground(color);
-        area.setFont(UIManager.getFont("Label.font").deriveFont(size));
-        // WHY: a wrapping text area reports one line until it knows its width - given the width, it gives the height.
-        area.setSize(new Dimension(width, Short.MAX_VALUE));
-        Dimension wanted = new Dimension(width, area.getPreferredSize().height);
-        area.setPreferredSize(wanted);
-        area.setMaximumSize(wanted);
-        area.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                AbstractButton owner = (AbstractButton) SwingUtilities.getAncestorOfClass(AbstractButton.class, area);
-                if (owner != null && owner.isEnabled()) owner.doClick();
-            }
-        });
-        area.setCursor(null);
-        return area;
+        return HudText.wrapped(text, color, size, width);
     }
 
-    /** A line of text in one colour and size, not wrapped. */
+    /** {@link HudText#line}. */
     static JLabel line(String text, Color color, float size, int style) {
-        JLabel label = new JLabel(text);
-        label.setForeground(color);
-        label.setFont(label.getFont().deriveFont(style, size));
-        return label;
+        return HudText.line(text, color, size, style);
     }
 
     /** A name the bindings use, in the monospace face, so it reads as a name and not as a word. */
@@ -80,18 +55,9 @@ final class ReconcileWidgets {
         return label;
     }
 
-    /** A link-like button: accent text, no box. */
+    /** {@link HudText#link}. */
     static JButton link(String text) {
-        JButton button = new JButton("<html><u>" + html(text) + "</u></html>");
-        button.setForeground(HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION);
-        button.setFont(button.getFont().deriveFont(HudPalette.HUD_FONT_SM));
-        button.setContentAreaFilled(false);
-        button.setBorderPainted(false);
-        button.setFocusPainted(false);
-        button.setOpaque(false);
-        button.setMargin(new Insets(0, 0, 0, 0));
-        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        return button;
+        return HudText.link(text);
     }
 
     /**
@@ -152,11 +118,6 @@ final class ReconcileWidgets {
         }
         child.setAlignmentX(Component.LEFT_ALIGNMENT);
         column.add(child);
-    }
-
-    /** Text safe inside a label's HTML. */
-    static String html(String text) {
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>");
     }
 
     /**

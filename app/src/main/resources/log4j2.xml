@@ -100,6 +100,21 @@
              it answers the first question every report raises: what was this commander actually
              configured with? -->
         <Logger name="elite.intel.setup" level="info"/>
+        <!-- The first-run setup wizard, for the same reason, and the two classes outside it that it leans on: a
+             microphone that would not open, a calibration that did not finish, controls that could not be read,
+             a Saved Games folder Windows would not name, a folder setting that is not a usable path. Each is shown
+             as one quiet line, or not at all, and the app carries on, so the warn line is the only record - on a
+             fresh install, where a support bundle matters most. Edge-triggered: nothing here logs per frame or per
+             journal line. -->
+        <Logger name="elite.intel.ui.firstrun" level="info"/>
+        <Logger name="elite.intel.db.managers.FirstRunWizardManager" level="info"/>
+        <Logger name="elite.intel.session.DirectorySetting" level="info"/>
+        <!-- Microphone calibration, from the main window or the first-run wizard: the noise floor, the speech level and
+             the thresholds it stored, and the prompt waits. "VEGA does not hear me" is answered by these numbers, and
+             at the parent's error level none of them reached the file. About ten lines per calibration, which runs
+             once on setup and again only when the commander asks. -->
+        <Logger name="elite.intel.ai.ears.AudioCalibrator" level="info"/>
+        <Logger name="elite.intel.ai.ears.SpokenCalibrationPrompts" level="info"/>
         <!-- Also louder than elite.intel. Four lines a session: the SDL3 init, and one per
              controller as it appears or goes away, carrying the device name, axis and button
              counts. "Push-to-talk does nothing" and "my HOTAS stopped working" are both answered

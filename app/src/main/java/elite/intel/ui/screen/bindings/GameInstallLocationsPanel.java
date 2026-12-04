@@ -232,7 +232,7 @@ public class GameInstallLocationsPanel extends JPanel {
     }
 
     private void performAdd() {
-        Path chosen = chooseFolder(getText("bindings.installLocations.add.chooserTitle"));
+        Path chosen = chooseFolder(this, getText("bindings.installLocations.add.chooserTitle"));
         if (chosen == null) return;
         InstallationRow added;
         try {
@@ -246,7 +246,7 @@ public class GameInstallLocationsPanel extends JPanel {
                     getText("button.ok"));
             return;
         }
-        if (registry.asksForWinePrefix()) askForWinePrefix(added);
+        if (registry.asksForWinePrefix()) askForWinePrefix(this, registry, added);
         // WHY: remembered rather than selected here. The list reloads off the EDT, so the row does not exist
         // in the table yet - the selection happens when it does.
         pendingSelection = added.id();
@@ -257,16 +257,17 @@ public class GameInstallLocationsPanel extends JPanel {
     /**
      * On Linux, the installation's Wine prefix, where its own bindings and journal folders are
      * (linux-several-installations.md, rule 6). Cancelling keeps it without one: its device files are still written.
+     * Public for the first-run setup wizard, which adds an installation by hand too.
      */
-    private void askForWinePrefix(InstallationRow added) {
-        Path prefix = chooseFolder(getText("bindings.installLocations.add.prefixChooserTitle"));
+    public static void askForWinePrefix(Component parent, InstallationRegistry registry, InstallationRow added) {
+        Path prefix = chooseFolder(parent, getText("bindings.installLocations.add.prefixChooserTitle"));
         if (prefix == null) return;
         try {
             registry.setWinePrefix(added.id(), prefix);
         } catch (IllegalArgumentException e) {
             // WHY: the user's choice, refused as an ordinary outcome - told what was expected, and Add Missing on the same
             // folder asks again.
-            HudConfirmDialog.info(this,
+            HudConfirmDialog.info(parent,
                     getText("bindings.installLocations.add.prefixRejected.title"),
                     getText("bindings.installLocations.add.prefixRejected.text", prefix.toString()),
                     getText("button.ok"));
@@ -455,11 +456,11 @@ public class GameInstallLocationsPanel extends JPanel {
         }
     }
 
-    private Path chooseFolder(String title) {
+    private static Path chooseFolder(Component parent, String title) {
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle(title);
         chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return null;
+        if (chooser.showOpenDialog(parent) != JFileChooser.APPROVE_OPTION) return null;
         return chooser.getSelectedFile().toPath();
     }
 

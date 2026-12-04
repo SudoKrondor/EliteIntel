@@ -53,6 +53,12 @@ public class Database {
     private static final String SHARED_URL;
 
     /**
+     * Whether the shared file held no table before this start migrated it: a fresh install, since an upgrade, a
+     * reinstall and a restored backup all bring a database with them. Read by {@link #isNewThisStart()}.
+     */
+    private static final boolean NEW_THIS_START;
+
+    /**
      * The open pool and the commander whose file it attaches. Swapped as one when the commander changes, so a
      * caller never pairs one commander's pool with another's name.
      */
@@ -108,6 +114,14 @@ public class Database {
      */
     public static boolean isCommanderKnown() {
         return !PENDING_COMMANDER.equals(currentCommander());
+    }
+
+    /**
+     * True when this start made the shared database: no table was in it before the migrations ran. That is a fresh
+     * install, and the first-run setup wizard is owed (docs/FIRST_RUN_WIZARD.md, <em>Fresh install only</em>).
+     */
+    public static boolean isNewThisStart() {
+        return NEW_THIS_START;
     }
 
     // Shutdown the connection pool gracefully
@@ -269,6 +283,7 @@ public class Database {
         Handle sharedBootstrap = Jdbi.create(SHARED_URL).open();
         try {
             applyPragmas(sharedBootstrap);
+            NEW_THIS_START = hasNoTables(sharedBootstrap);
             migrate(sharedBootstrap, DatabaseMigrator.Tree.SHARED);
 
             // 2. The commander's own file, built from the commander tree while it is still main. An unqualified
@@ -308,6 +323,13 @@ public class Database {
 
             return null;
         });
+    }
+
+    /** Whether the database {@code handle} is open on holds no table: a file this start made, before migrating. */
+    static boolean hasNoTables(Handle handle) {
+        return handle.createQuery("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'")
+                .mapTo(Integer.class)
+                .one() == 0;
     }
 
     private static String sharedUrl() {

@@ -1,5 +1,8 @@
 package elite.intel.session;
 
+import com.sun.jna.platform.win32.KnownFolders;
+import com.sun.jna.platform.win32.Shell32Util;
+import com.sun.jna.platform.win32.Win32Exception;
 import elite.intel.util.OsDetector;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -49,7 +52,7 @@ public final class DirectorySetting {
      */
     public static Path defaultJournalPath() {
         if (OsDetector.getOs() == OsDetector.OS.WINDOWS) {
-            return Paths.get(System.getProperty("user.home"), "Saved Games", "Frontier Developments", "Elite Dangerous");
+            return WindowsSavedGames.FOLDER.resolve("Frontier Developments").resolve("Elite Dangerous");
         } else if (OsDetector.getOs() == OsDetector.OS.LINUX) {
             return Paths.get(System.getProperty("user.home"), ".var", "app", "elite.intel.app", "ed-journal");
         }
@@ -67,6 +70,29 @@ public final class DirectorySetting {
             return Paths.get(System.getProperty("user.home"), ".var", "app", "elite.intel.app", "ed-bindings");
         }
         return Paths.get(System.getProperty("user.home"), "Library", "Application Support", "Frontier Developments", "Elite Dangerous", "Options", "Bindings");
+    }
+
+    /**
+     * The Windows user's Saved Games folder, asked of Windows once.
+     * <p>
+     * WHY asked rather than built from the home folder: OneDrive's folder backup (on by default on many new machines)
+     * moves Saved Games into the OneDrive folder, and the game writes its journals wherever Windows says Saved Games
+     * is. A holder class, so only Windows ever loads it.
+     */
+    private static final class WindowsSavedGames {
+        static final Path FOLDER = find();
+
+        private static Path find() {
+            try {
+                return Paths.get(Shell32Util.getKnownFolderPath(KnownFolders.FOLDERID_SavedGames));
+            } catch (Win32Exception e) {
+                // WHY: Windows always knows this folder, so this is not expected - but the default is only where to
+                // look first, and the home folder's Saved Games is where it lives on most machines.
+                Path usual = Paths.get(System.getProperty("user.home"), "Saved Games");
+                log.warn("Windows did not say where Saved Games is, using {}", usual, e);
+                return usual;
+            }
+        }
     }
 
     /**

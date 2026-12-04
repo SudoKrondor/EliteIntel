@@ -1,7 +1,5 @@
 package elite.intel.ai.ears;
 
-import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
-import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.event.AppLogEvent;
@@ -13,10 +11,6 @@ import javax.sound.sampled.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 
 /**
@@ -30,12 +24,6 @@ public class AudioCalibrator {
     private static final Logger log = LogManager.getLogger(AudioCalibrator.class);
     private static final int NOISE_CALIBRATION_DURATION_MS = 5000;
     private static final int SPEECH_CALIBRATION_DURATION_MS = 5000;
-    // Upper bound on how long we wait for a TTS prompt to finish playing before
-    // recording. Guards against a TTS pipeline that never signals completion.
-    private static final int TTS_COMPLETION_TIMEOUT_MS = 15000;
-    // Short settle delay after the prompt finishes so the speaker tail/click is
-    // not captured at the start of the recording window.
-    private static final int POST_PROMPT_SETTLE_MS = 300;
     private static final double DEFAULT_RMS_THRESHOLD_HIGH = 0;
     private static final double DEFAULT_RMS_THRESHOLD_LOW = 0;
     // Percentile used to estimate the noise floor from the collected samples.
@@ -82,6 +70,19 @@ public class AudioCalibrator {
     }
 
     public static RmsTupple<Double, Double> calibrateRMS(AudioFormatDetector.Format format, Mixer.Info mixerInfo) {
+        return calibrateRMS(format, mixerInfo, CalibrationPrompts.SPOKEN);
+    }
+
+    /**
+     * Calibrates {@code mixerInfo} (the system default when {@code null}) and stores the thresholds.
+     *
+     * @param prompts how the commander is told what to do and what was found - spoken in the main window, shown in the
+     *                first-run setup wizard
+     * @throws AudioCalibrationException when the microphone could not be used, or no speech was heard and an earlier
+     *                                   calibration is kept
+     */
+    public static RmsTupple<Double, Double> calibrateRMS(AudioFormatDetector.Format format, Mixer.Info mixerInfo,
+                                                         CalibrationPrompts prompts) {
         log.info("Starting RMS calibration: noise for {}ms, speech for {}ms",
                 NOISE_CALIBRATION_DURATION_MS, SPEECH_CALIBRATION_DURATION_MS);
 
@@ -91,11 +92,11 @@ public class AudioCalibrator {
         byte[] buffer = new byte[bufferSize];
 
         // Phase 1: noise floor
-        speakPromptAndWait("speech.audioCalibrationRemainSilent");
-        double noiseFloor = calibrateNoiseFloor(captureFormat, bufferSize, buffer, info, mixerInfo);
+        prompts.phase(CalibrationPrompts.Phase.STAY_QUIET);
+        double noiseFloor = calibrateNoiseFloor(captureFormat, bufferSize, buffer, info, mixerInfo, prompts);
 
         // Phase 2: speech
-        speakPromptAndWait("speech.audioCalibrationCountTo12");
+        prompts.phase(CalibrationPrompts.Phase.COUNT_TO_12);
         double avgSpeechRMS = calibrateSpeech(captureFormat, bufferSize, buffer, info, noiseFloor, mixerInfo);
 
         SystemSession systemSession = SystemSession.getInstance();
@@ -120,7 +121,7 @@ public class AudioCalibrator {
             // their side of the screen. A loud room was already announced by the noise phase, so what is
             // left to name is the other half: a microphone that does not deliver the voice.
             if (noiseFloor <= MAX_NOISE_AVG) {
-                GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse("speech.audioCalibrationMicQuiet")));
+                prompts.finding(CalibrationPrompts.Finding.MIC_TOO_QUIET);
             }
             highThreshold = Math.max(gateOpen, DEGENERATE_GATE_FALLBACK);
         } else {
@@ -245,33 +246,6 @@ public class AudioCalibrator {
     }
 
     /**
-     * Speaks a calibration prompt and blocks until the TTS pipeline finishes playing it
-     * (or until {@link #TTS_COMPLETION_TIMEOUT_MS} elapses), then waits a short settle
-     * delay. This replaces a fixed sleep so a prompt longer than the old delay does not
-     * bleed its audio tail into the recording window - important for localized prompts
-     * whose spoken length varies by language.
-     *
-     * @param speechKey the llm-bundle key of the prompt to speak.
-     */
-    private static void speakPromptAndWait(String speechKey) {
-        CompletableFuture<Void> done = new CompletableFuture<>();
-        GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse(speechKey), done));
-        log.info("Prompted '{}', waiting up to {}ms for TTS to finish", speechKey, TTS_COMPLETION_TIMEOUT_MS);
-        try {
-            done.get(TTS_COMPLETION_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-            Thread.sleep(POST_PROMPT_SETTLE_MS);
-        } catch (TimeoutException e) {
-            log.warn("TTS prompt '{}' did not finish within {}ms; proceeding with calibration", speechKey, TTS_COMPLETION_TIMEOUT_MS);
-        } catch (ExecutionException e) {
-            log.warn("TTS prompt '{}' completed exceptionally: {}", speechKey,
-                    e.getCause() != null ? e.getCause().getMessage() : e.getMessage());
-        } catch (InterruptedException e) {
-            log.warn("TTS prompt wait interrupted: {}", e.getMessage());
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    /**
      * Calibrates the noise floor by analyzing ambient noise levels over a fixed duration.
      * The method records audio samples, calculates their Root Mean Square (RMS) values,
      * and determines the noise floor based on a specified percentile of the collected data.
@@ -281,10 +255,12 @@ public class AudioCalibrator {
      * @param buffer     a byte array to store the audio data read from the input line.
      * @param info       the audio line information specifying the data line type.
      * @param mixerInfo  the audio mixer information for selecting the input device.
+     * @param prompts    where a noisy room is reported.
      * @return the calculated noise floor value as a double, representing the typical RMS
      * level of ambient noise based on collected data.
      */
-    private static double calibrateNoiseFloor(AudioFormat format, int bufferSize, byte[] buffer, DataLine.Info info, Mixer.Info mixerInfo) {
+    private static double calibrateNoiseFloor(AudioFormat format, int bufferSize, byte[] buffer, DataLine.Info info,
+                                              Mixer.Info mixerInfo, CalibrationPrompts prompts) {
         List<Double> samples = new ArrayList<>();
         long startTime = System.currentTimeMillis();
 
@@ -321,7 +297,7 @@ public class AudioCalibrator {
 
         if (noiseFloor > MAX_NOISE_AVG) {
             log.warn("High noise floor detected ({}); consider quieter environment", (int) noiseFloor);
-            GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse("speech.audioCalibrationNoisy")));
+            prompts.finding(CalibrationPrompts.Finding.NOISY_ROOM);
             UiBus.publish(new AppLogEvent(StringUtls.localizedSpeech("log.audioCalibrationHighNoise", String.valueOf((int) noiseFloor))));
         }
         return noiseFloor;
@@ -385,10 +361,9 @@ public class AudioCalibrator {
      * momentarily held by another process and the JVM reports it as a confusing
      * "format not supported" error rather than a clean unavailable-line error.
      * <p>
-     * Because production logs are pinned to ERROR level, the user cannot see WARN/INFO
-     * diagnostics; each transient retry and the final give-up are therefore surfaced to
-     * the UI as localized {@link AppLogEvent} notices so the user gets a readable account
-     * of what happened (and what to do about it).
+     * The log file keeps each retry, but the user never reads it; each transient retry and
+     * the final give-up are therefore surfaced to the UI as localized {@link AppLogEvent}
+     * notices so the user gets a readable account of what happened (and what to do about it).
      *
      * @return an opened, started {@link TargetDataLine}; the caller owns closing it.
      * @throws AudioCalibrationException if the line cannot be opened after all attempts.
@@ -430,7 +405,8 @@ public class AudioCalibrator {
                 "Audio input '" + deviceName + "' unavailable after " + OPEN_MAX_ATTEMPTS + " attempts", last);
     }
 
-    private static double calculateRMS(byte[] buffer, int length) {
+    /** The RMS of 16-bit little-endian mono PCM, in sample units (full scale 32767). */
+    static double calculateRMS(byte[] buffer, int length) {
         if (length < 2) return 0.0;
         double sum = 0.0;
         int samples = length / 2;

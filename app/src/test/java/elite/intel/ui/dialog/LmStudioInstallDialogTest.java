@@ -28,6 +28,16 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class LmStudioInstallDialogTest {
 
+    @Test
+    void anLmStudioTheAppDidNotInstallThatCannotLoadTheModelIsToldToUpdate() {
+        assertEquals("lmStudioInstall.result.updateLmStudio",
+                LmStudioInstallDialog.tryAgainKey(LmStudioSetupOffer.SET_UP_EXISTING, InstallStep.LOAD));
+        assertEquals("lmStudioInstall.result.tryAgain",
+                LmStudioInstallDialog.tryAgainKey(LmStudioSetupOffer.SET_UP_EXISTING, InstallStep.DOWNLOAD));
+        assertEquals("lmStudioInstall.result.tryAgain",
+                LmStudioInstallDialog.tryAgainKey(LmStudioSetupOffer.INSTALL, InstallStep.LOAD));
+    }
+
     /**
      * Every bundle key written in the source, not only those inside {@code getText(...)}: the intro and most step
      * states reach it through a variable.
