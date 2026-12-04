@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 8,
+  "contributors": 9,
   "sets": [
     {
       "provider": {
@@ -340,6 +340,46 @@
         "low": 3,
         "high": 3,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Delkar",
+        "systemAddress": 1178725255531,
+        "coords": [
+          67.813,
+          32.656,
+          35.25
+        ],
+        "factions": [
+          "Freedom Party of Delkar"
+        ],
+        "stations": [
+          "Invergary"
+        ]
+      },
+      "target": {
+        "system": "Komovoy",
+        "systemAddress": 11666876147129,
+        "coords": [
+          70.031,
+          30.531,
+          44.156
+        ],
+        "factions": [
+          "Komovoy Crimson Posse"
+        ]
+      },
+      "distanceLy": 9.42,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-01",
+      "resourceSites": {
+        "standard": 3,
+        "low": 1,
+        "high": 1,
+        "hazardous": 5
       },
       "indexed": true
     },
@@ -979,7 +1019,7 @@
       "distanceLy": 9.49,
       "stackDepth": 7,
       "reporters": 1,
-      "lastSeen": "2026-11-26",
+      "lastSeen": "2026-12-04",
       "resourceSites": {
         "standard": 2,
         "low": 0,
@@ -1025,7 +1065,7 @@
       "distanceLy": 9.41,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-11-26",
+      "lastSeen": "2026-12-04",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -1669,6 +1709,46 @@
         "low": 1,
         "high": 1,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Solati",
+        "systemAddress": 1458376315610,
+        "coords": [
+          66.531,
+          29.188,
+          34.688
+        ],
+        "factions": [
+          "New Solati Liberals"
+        ],
+        "stations": [
+          "Solati Reach"
+        ]
+      },
+      "target": {
+        "system": "Pemoeri",
+        "systemAddress": 3618266679659,
+        "coords": [
+          68.719,
+          32.75,
+          41.031
+        ],
+        "factions": [
+          "Crew of Pemoeri"
+        ]
+      },
+      "distanceLy": 7.6,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-11-29",
+      "resourceSites": {
+        "standard": 2,
+        "low": 3,
+        "high": 3,
+        "hazardous": 4
       },
       "indexed": true
     },
