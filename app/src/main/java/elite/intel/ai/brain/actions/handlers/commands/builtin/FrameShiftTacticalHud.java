@@ -30,6 +30,7 @@ final class FrameShiftTacticalHud {
     private static String refused(String code) {
         return switch (code == null ? "" : code) {
             case "not_ready" -> StringUtls.localizedResponse("handler.frameshift.hud.notReady");
+            case "emergency_hidden" -> StringUtls.localizedResponse("handler.frameshift.hud.emergencyHidden");
             default -> StringUtls.localizedResponse("handler.frameshift.hud.refused");
         };
     }

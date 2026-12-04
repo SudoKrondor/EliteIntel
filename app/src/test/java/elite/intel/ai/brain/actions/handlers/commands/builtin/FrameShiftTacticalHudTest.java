@@ -45,6 +45,8 @@ class FrameShiftTacticalHudTest {
     void refusalsAreSpokenByCodeNeverByFrameShiftsWords() {
         assertEquals(line("handler.frameshift.hud.notReady"),
                 FrameShiftTacticalHud.spoken(new HudResult.Refused("not_ready", "secret words")));
+        assertEquals(line("handler.frameshift.hud.emergencyHidden"),
+                FrameShiftTacticalHud.spoken(new HudResult.Refused("emergency_hidden", "secret words")));
         String other = FrameShiftTacticalHud.spoken(new HudResult.Refused("hud_failed", "secret words"));
         assertEquals(line("handler.frameshift.hud.refused"), other);
         assertFalse(other.contains("secret"));

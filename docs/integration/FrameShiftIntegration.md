@@ -612,7 +612,10 @@ the renderer to start and report drawing before it answers. No `fid`: the HUD is
 either boolean is refused as `invalid_result`. The call uses the 5-second page timeout.
 
 FrameShift's refusals: `invalid_arguments`, `not_ready` (settings still loading, or FrameShift running outside its
-desktop app) and `hud_failed` (the setting could not be saved). Their messages are logged, never spoken.
+desktop app), `hud_failed` (the setting could not be saved) and `emergency_hidden` (turning it on saved the setting,
+but an Emergency hide could not be cleared and still keeps the HUD off screen: the user presses **Resume when
+eligible** on FrameShift's Tactical HUD page). Their messages are logged (`elite.intel.integration` logs at info),
+never spoken.
 
 | user says | command |
 |---|---|
@@ -628,6 +631,7 @@ another app.
 | on, drawing | `handler.frameshift.hud.on` |
 | on, not drawing yet | `handler.frameshift.hud.onWhenAllowed`: it appears once this screen allows it |
 | `not_ready` | `handler.frameshift.hud.notReady` |
+| `emergency_hidden` | `handler.frameshift.hud.emergencyHidden`: on, but Emergency hide keeps it off screen; press Resume when eligible in FrameShift |
 | any other refusal | `handler.frameshift.hud.refused` |
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
 
