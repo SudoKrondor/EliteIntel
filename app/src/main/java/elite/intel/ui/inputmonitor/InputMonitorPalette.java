@@ -17,7 +17,18 @@ public final class InputMonitorPalette {
     private InputMonitorPalette() {
     }
 
-    public static final Color DESCRIPTION_TEXT = HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT;
-    public static final Color STATUS_PENDING_TEXT = HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT;
-    public static final Color STATUS_UNAVAILABLE_TEXT = HudPalette.HUD_COLOR_ROLE_DANGER;
+    // WHY methods, not constants: a theme applies live, and a constant would keep the colour of the theme the app
+    // started in.
+
+    public static Color descriptionText() {
+        return HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT;
+    }
+
+    public static Color statusPendingText() {
+        return HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT;
+    }
+
+    public static Color statusUnavailableText() {
+        return HudPalette.HUD_COLOR_ROLE_DANGER;
+    }
 }

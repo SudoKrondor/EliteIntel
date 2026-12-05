@@ -51,6 +51,8 @@ final class ControllerIcons {
             "gamepad|game ?pad|xbox|dualshock|dualsense|wireless controller|game controller|\\bcontroller\\b");
 
     private static final Map<Kind, Map<Integer, Icon>> CACHE = new EnumMap<>(Kind.class);
+    /** The tint the cached icons were drawn in. WHY: a theme applies live, and the cache must not outlive it. */
+    private static Color cachedTint;
 
     private ControllerIcons() {
     }
@@ -70,10 +72,15 @@ final class ControllerIcons {
 
     /** The picture at {@code size} pixels, tinted to the theme; {@code null} if the image is missing. On the EDT. */
     static Icon icon(Kind kind, int size) {
+        Color tint = HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT;
+        if (!tint.equals(cachedTint)) {
+            CACHE.clear();
+            cachedTint = tint;
+        }
         return CACHE.computeIfAbsent(kind, k -> new java.util.HashMap<>()).computeIfAbsent(size, s -> {
             if (ControllerIcons.class.getResource(kind.resource) == null) return null;
             ImageIcon source = HudGlyphs.scaledIcon(ControllerIcons.class, kind.resource, s);
-            return HudGlyphs.tintIcon(source, s, s, HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
+            return HudGlyphs.tintIcon(source, s, s, tint);
         });
     }
 

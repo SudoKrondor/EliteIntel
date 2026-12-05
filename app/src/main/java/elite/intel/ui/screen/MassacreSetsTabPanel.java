@@ -61,6 +61,11 @@ public class MassacreSetsTabPanel extends JPanel {
         UiBus.register(this);
     }
 
+    /** Leaves the UI bus: the window is being rebuilt (a language or colour theme change). On the EDT. */
+    public void dispose() {
+        UiBus.unregister(this);
+    }
+
     private void buildUi() {
         setLayout(new BorderLayout());
         setOpaque(false);

@@ -3,7 +3,8 @@
 **Status:** built 2026-11-14, slices 1 to 6, on `V1.2`. Not yet clicked through in the real app.
 
 The commander picks, makes, imports and exports color themes for the app window. The tab is the last one under
-**Commander**, named **Color Themes**. Applying a theme takes effect when the app restarts.
+**Commander**, named **Color Themes**. Applying a theme switches the app to it at once, without a restart
+(since 2026-12-05, V2.0; before that it took effect on the next start).
 
 The **HUD overlay is not part of this.** Its colors stay where they are, in the overlay settings dialog, and they
 can already change live. Nor are the Input Monitor's readout windows, whose colors are set in their own dialogs. **Fonts are not part of a theme** and cannot be changed from the interface.
@@ -26,10 +27,10 @@ everyone at once, so the rest is up to the commander's own eyes and screen.
 
 | Question | Decision |
 |---|---|
-| Applying a theme | Save it, then **ask** whether to restart now or later. Never restart on its own. |
-| Switching live | No. `HudPalette` stays `static final`, and filling it once at startup avoids a large refactor. |
-| Preview | Rendered by a short-lived second Java process from the real widgets, and clickable (see Preview). |
-| Preview refresh | After each color is picked, not while the picker is dragged. A delay of about a second is fine. |
+| Applying a theme | Save it and switch to it at once: the window is rebuilt in its colors. No restart, no prompt (2026-12-05). |
+| Switching live | Yes, since 2026-12-05. It was "no" at first, to keep `HudPalette` `static final`; the language change had already made the window rebuildable, so a live switch cost little more (see Applying). |
+| Preview | The app's real components, with sample data, shown in the draft theme inside the editor, and clickable (see Preview). A second Java process drew a picture of them until 2026-12-05. |
+| Preview refresh | After each color is picked, not while the picker is dragged. A build takes some tens of milliseconds. |
 | Built-in themes | **Default** (the tuned palette), **High contrast**, **Clockwork Orange**, **Coffee**, **Hackers Green**, **Purple Rain** and **FrameShift** (added later; FrameShift Command's colours, sampled from its window on 2026-11-26). All read-only, so editing one makes a copy first. |
 | Scope | One choice for the user, the same whichever commander is loaded: it is the same eyes. |
 | Storage | Each theme is a JSON file, so it can be exported and shared. Only the active choice is in the database. |
@@ -56,8 +57,7 @@ everyone at once, so the rest is up to the commander's own eyes and screen.
 Built in slice 4 (`elite.intel.ui.screen.colorthemes.ColorThemesTabPanel`, the last tab under Commander). The
 View-as switch and the contrast warnings come in slice 5.
 
-* The list marks the theme the app is drawn in ("in use") and, once another is applied, that one too ("after
-  restart"). Marking the applied theme "in use" before a restart was wrong: the app still drew the old one. Selecting a theme shows it in the preview without applying it. A
+* The list marks the theme the app is drawn in ("in use"). Selecting a theme shows it in the preview without applying it. A
   theme with unsaved changes asks before another is selected.
 * **Pointing** at a part of the preview, or at a swatch, dims everything else (`RoleMap.spotlight`, veiled in the
   modal scrim color) so where that color is used stands out. A tint over the part was tried first and barely
@@ -75,7 +75,7 @@ View-as switch and the contrast warnings come in slice 5.
   backgrounds *are* shown, since the question is "what does this color paint?". A swatch the preview cannot show
   at all names its parts in plain words instead ("Not in the preview: Credit balance, Ship name in the top bar",
   `themes.part.<wireName>`). The tooltip counted a part the preview had no picture of, which read as a
-  contradiction (2026-11-14). `ThemePreviewProcessTest` fails if a part the preview stops drawing has no name. Pointing at the
+  contradiction (2026-11-14). `ThemePreviewSampleTest` fails if a part the preview stops drawing has no name. Pointing at the
   preview itself, and at a contrast warning, still dims.
 * **Colors** is every distinct color in the theme as a `HudColorSwatch`, with the number of parts using it as its
   tooltip, in two groups: **Backgrounds** and **Text and lines** (`ThemeRole.Kind`). A color both kinds show is a
@@ -86,16 +86,15 @@ View-as switch and the contrast warnings come in slice 5.
   (above), which has no picture to find it by.
 * **Revert** discards unsaved edits. **Save** writes the theme without making it the one in use (added in the
   build: a commander making a theme to share should not have to switch to it). **Apply** saves, makes it the one in
-  use, and asks "Restart now / Later" - only when `AppRelauncher.canRelaunch()`. With no launcher to start (a run
-  from the IDE) the button could not work, so the dialog only says to restart by hand. Until the app restarts, the footer says the
-  theme in use changes on restart.
+  use, and switches the app to it: the window is rebuilt in its colors and stays on Commander → Color Themes. No
+  message: the window changing color says it.
 * **Built-in themes:** the first change to one creates the copy straight away ("Default copy"), selects it, and
   says so. The change then goes into the copy.
 * **Export** writes the theme as it looks now, unsaved changes included: what the commander sees is what they share.
 * **Rename** changes only the name inside the file. The file name, which is the id the active-theme setting
   stores, stays, so renaming the theme in use does not lose it (`ThemeLibrary`).
-* The preview renders only while the tab is showing: the Commander screen builds every tab at startup, and the
-  two render processes must not start on every app start.
+* The preview is built only while the tab is showing: the Commander screen builds every tab at startup, and
+  building the sample then would slow every start for a tab the commander may never open.
 * A picked color keeps the alpha of the color it replaces (`ThemeDraft`): the color picker has no alpha, and the
   see-through accent would otherwise turn solid.
 
@@ -120,57 +119,61 @@ has already split apart.
 
 ## Preview
 
-### Why a second process
-
-The widgets read their colors from `HudPalette` and from the `UIManager` defaults that `AppView` installs, and
-both are fixed for the life of the process. The running app therefore cannot draw a real widget in a draft palette.
-
-* A hand-painted mock would be a second copy of every widget's drawing code, and it drifts.
-* Loading the widget classes a second time in their own classloader still shares the global `UIManager`, so
-  parts of each control would show the live theme. Each rebuild could also leak a classloader.
-
 ### How it works
 
-Built in slice 3 (`elite.intel.ui.theme.preview`). `ThemePreviewProcess` starts `ThemePreviewRenderer` as a second
-process on `java.home`'s own `java` (not this process's command: the installed app is started by a native launcher)
-and `java.class.path`, headless, with:
+The preview is the app's own components (`ThemePreviewSample`), filled with sample data, shown in the editor in the
+draft theme while the rest of the app stays in the theme in use. It needs the live switch (see Applying), and
+replaced on 2026-12-05 a second Java process that drew a picture of the same sample (slice 3), about a second a
+render. The palette and the `UIManager` defaults are global, so the draft is put in place only around the
+preview's own work, on the event thread, and the theme in use is put back after, even on a failure:
 
-* `-Dlog4j2.configurationFile=log4j2-theme-preview.xml`: errors to stderr only. **Never the app's `log4j2.xml`**,
-  which rolls the app's log on every start and keeps three, so a preview on every color pick would push the
-  commander's log history out within minutes;
-* `-Delite.intel.db.url` pointing at a throwaway in-memory database, so a widget that reached for the database by
-  mistake could never touch the commander's data;
-* the request as arguments (`ThemePreviewRequest`: preview or role map, language, text anti-aliasing, LCD
-  contrast, screen scale), and the draft theme's JSON on stdin. The PNG comes back on stdout.
+* **Building** (`ActiveTheme.buildIn`): the draft's palette and defaults, so each component takes the draft's
+  colors as it is built - the ones set at construction, and the ones a look-and-feel delegate reads as it installs.
+* **Painting** (`ActiveTheme.paintIn`): the draft's palette alone, since components also read the palette as they
+  paint. The sample sits in a `JLayer` (`ThemePreviewPane`), and every repaint of a component inside goes through
+  the layer (`isPaintingOrigin`), so none paints in the app's palette - the chat's caret blink included. The
+  defaults stay the app's: `ThemePreviewSampleTest` checks that a sample painted with the draft palette alone
+  matches one painted with the whole draft, so a part that read a default as it painted would show up.
 
-The renderer installs the draft theme, then the look and feel through `HudLookAndFeel`, the one setup the app
-uses too (moved out of `App` and `AppView` for this). It builds `ThemePreviewSample` and paints it, at the
-screen's scale, onto an opaque image. One render takes about a second, JVM start included.
-
-**Matching the app pixel for pixel.** A headless process gets no desktop text hints, so its text came out
-heavier: 0.55% of the pixels differed, all of them text. The editor passes the app's own text anti-aliasing hint
-(`UIManager`'s `KEY_TEXT_ANTIALIASING`, LCD on most desktops) and the renderer installs it. With that, a headless
-render and the app's own were **identical, 0 of 774,076 pixels apart** (spike, 2026-11-14). LCD text needs an
-opaque image, so the preview is never drawn with transparency.
+The sample is shown, not used. The layer's glass pane takes the mouse - a click picks a role, it does not press
+a button - and no part takes keyboard focus. The wheel over the sample scrolls the preview, not the sample's
+table or chat. A burst of changes builds the sample once, for the latest draft: some tens of milliseconds, about
+170 the first time.
 
 **The sample** (`ThemePreviewSample`) is built from the real factories, in the app's language (passed in:
 the plain `getText` would ask the database): the main and section tab rows, fields (at rest and disabled), a
 combo, checkboxes, a segmented control, a slider, buttons (at rest, hovered, pressed, subtle, disabled), the five
 status badges, a telemetry readout, the chat and the system log, a table with a selected row, and a dialog.
 The dialog is added after the dark-palette pass, as real dialogs are. No widget in it may need the database or a
-session.
+session: the sample is the same for every commander.
 
-**The role map** is the same sample rendered with every role in its own opaque code color (`RoleMap`: a grid
-of four levels per channel) and text anti-aliasing off. It does not depend on the theme, so it is drawn once per
-language and screen. A click reads the code under it, and on an anti-aliased edge takes the code most pixels
-within 2 px carry. In the spike, 98.7% of the pixels mapped exactly.
+**The role map** is the same sample drawn offscreen with every role in its own opaque code color (`RoleMap`: a
+grid of four levels per channel), at the screen's scale, with text anti-aliasing off. It does not depend on the
+theme, so it is drawn once per language and screen. **A click is read off the role map, never off the component
+under the pointer**: a component knows it was clicked, not whether the click landed on its frame line, its
+underline or its text. A click reads the code under it, and on an anti-aliased edge takes the code most pixels
+within 2 px carry. In the spike, 98.7% of the pixels mapped exactly. This holds only while the components shown
+and the map are laid out alike, so (found 2026-12-05, when a spotlight on the table lit up the row above):
+
+* **The map's sample goes through the window too.** Some components finish setting themselves up only once they
+  are in a window: a table puts its header row in its scroll pane then. A map drawn from a sample never shown put
+  every part under the table a header row off. The pane now adds the map's sample beside the one shown, hidden and
+  at the same place, lets Swing lay it out, draws the map, and takes it out (`ThemePreviewPane.drawRoleMap`). The
+  sample's table also puts its header in by hand and is sized to its rows, so a picture drawn where no window is
+  (the tests) has it too.
+* **Painted, never printed.** A table leaves its selection out when it prints, so a printed map had no selected
+  row under the one on screen. `ThemePreviewSample.picture` paints, and so may not run while Swing paints (the
+  component would draw through the window's back buffer): the View as picture is made when the sample or the
+  simulation changes, not as the layer paints.
+* The pane pins the sample at its preferred size, the size the map is drawn at, and `ThemePreviewSampleTest`
+  checks the two sizes match and that a picture shows a table's selection.
 
 **39 of the 49 roles can be clicked in the preview.** The other 10 are edited from the swatches only. (Three more,
 `radioTransmissionLogText`, `streamOverlayBackground` and `warningPanelBackground`, were painted by nothing at all
 and were deleted on 2026-11-14.)
 
 * needing the database or a session: `shipNameText` (top status bar), `creditsText` (commander block);
-* impossible without a real screen: `inputFocus` (keyboard focus), `selectionBackground` (text selected by mouse),
+* not shown, as the sample is not used: `inputFocus` (keyboard focus), `selectionBackground` (text selected by mouse),
   `modalScrim` (the veil over the window while a dialog is open);
 * only in one specialised dialog: `assignedInputBackground` (bindings capture);
 * drawn only blended: `commanderMarker` (the chat rail is see-through);
@@ -183,8 +186,9 @@ Colors a widget derives from a role, such as `HudButton`'s glow, show up blended
 ### View as
 
 The **View as** switch (a segmented control beside the preview's hint) puts the preview image through the
-Machado 2009 simulation for deuteranopia, protanopia or tritanopia (`ColorVisionSimulation`, in linear light). It
-costs no new render, and clicks still find their roles. It is the same model used to tune the default palette:
+Machado 2009 simulation for deuteranopia, protanopia or tritanopia (`ColorVisionSimulation`, in linear light).
+The simulation works on pixels, so while it is on the sample is drawn onto an image in the draft, when the sample
+or the simulation changes, and the image is shown; clicks still find their roles. It is the same model used to tune the default palette:
 `ColorVisionSimulationTest` pins it to the values that tuning was measured with.
 
 ### Contrast warnings
@@ -231,7 +235,8 @@ contrast have none.
 * for text roles, the background role it is drawn on, for the contrast warnings. That is added in slice 5, with
   the warnings.
 
-Each `HudPalette` role is `ActiveTheme.color(ThemeRole.X)` and stays `public static final`.
+Each `HudPalette` role is read from `ActiveTheme.color(ThemeRole.X)`, when the class loads and again on a switch
+(`HudPalette.reload`), so the roles are `public static` but not `final` (see Applying).
 `HUD_COLOR_ROLE_DISABLED_ICON` is the one role a theme does not set: it stays derived from
 `HUD_COLOR_ROLE_DISABLED` at half alpha. `HUD_COLOR_ROLE_SELECTION_BACKGROUND` became a role of its own
 (`selectionBackground`, the frame blue at half alpha by default). So did the commander's chat lane
@@ -289,7 +294,7 @@ The shared migration `12025__ui_theme.sql` adds `game_session.uiTheme TEXT NOT N
 * `''` means Default, `builtin:high-contrast` means the built-in, and anything else is a file name in `themes/`.
 * **The app always starts.** A missing or unreadable theme falls back to Default and logs why. It does not
   clear the setting, because a file may only be missing for now.
-* Deleting the active theme sets the choice back to Default and says that it takes effect on restart.
+* Deleting the active theme sets the choice back to Default and switches the app to Default at once.
 
 ### Startup
 
@@ -299,6 +304,36 @@ read right after `Database.init` and handed to `ActiveTheme` before anything tou
 **To verify while building:** nothing touches `HudPalette` before that point (a restore notice, a setup dialog,
 a splash). A guard in `ActiveTheme` should log loudly if `HudPalette` initializes before a theme was installed,
 so such a regression shows up as a log line instead of a silently wrong theme.
+
+### Applying
+
+Apply publishes `ColorThemeAppliedEvent`. `AppView` then, in one task on the event thread:
+
+1. `ActiveTheme.switchTo(theme)`: `HudPalette.reload()` reads every role again, and
+   `HudLookAndFeel.installHudDefaults()` writes the `UIManager` colors again (the developer defaults, which
+   outlive the look and feel's own, so running it twice is safe);
+2. `rebuildUi()`, the rebuild a language change already used: every tab is disposed and built again, so it takes
+   the new colors, whatever it set at construction;
+3. selects the main tab and the Commander section the commander was on.
+
+No `FlatLaf.updateUI()`: it would put back the look and feel's own UI on every component the app gave a UI of its
+own (`HudTabbedPane` and others), and the rebuild makes it unnecessary.
+
+**What a switch does not reach**, by design: a window that is open at the moment and not part of the main window
+(nothing but the Color Themes tab can apply, so in practice none), the HUD overlay and the Input Monitor readouts
+(not part of a theme). The first-run wizard runs before the main window, in the theme the app starts in.
+
+**Rules that keep it working:**
+
+* **Never copy a palette role into a static** (a `static` field, or an enum constant's argument). It keeps the
+  color of the theme the app started in. Read the role where it is used, or keep a supplier of it
+  (`StatusBadge.State`, `HudLogArea.Style`). `PaletteCopiesTest` fails on a copy.
+* **A cache of tinted images keys on the color** (`HudGlyphs`' bug glyphs) or empties when it changes
+  (`ControllerIcons`).
+* **A tab that joins a bus has a `dispose()`**, and `AppView.rebuildUi` calls it. A tab left subscribed after a
+  rebuild keeps running its handlers for a window no one sees, once per switch. The switch brought to light five
+  that never left (Commander with Exo Mastery, Massacre Sets and Bookmarks, Jukebox with its play-head timer, and
+  Audio services), fixed with it.
 
 ---
 
@@ -371,3 +406,8 @@ Slice 1 (done 2026-11-14) swept the whole app for colors that do not come from `
 6. **Site.** Done 2026-11-14 on `gh-pages-1.2` (screenshot `ui-tab-commander-color-themes.png` is on the
    `SCREENSHOTS.md` list). A Color Themes section on `UI-Commander-Tab.html` in all six locales, plus a line on the
    home page that the default palette is tuned for color blindness.
+7. **Live switch.** Done 2026-12-05 on V2.0 (`V2.0-ui-refactoring`): see Applying. The restart prompt and its
+   bundle keys are gone; the site still says a theme applies on restart, to correct when V2.0's pages are written.
+8. **The preview in-process.** Done 2026-12-05 on V2.0: the sample's components shown in the editor in the draft
+   (see Preview, How it works). `ThemePreviewProcess`, `ThemePreviewRenderer`, `ThemePreviewRequest` and
+   `log4j2-theme-preview.xml` are gone.

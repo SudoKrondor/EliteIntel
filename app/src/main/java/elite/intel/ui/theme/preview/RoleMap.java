@@ -57,6 +57,11 @@ public final class RoleMap {
         this.surfaces = surfaces(areas, image);
     }
 
+    /** The map's size in device pixels: the sample's at the scale it was drawn at. */
+    Dimension size() {
+        return new Dimension(image.getWidth(), image.getHeight());
+    }
+
     /** Whether a role paints any pixel of the preview. Ten roles never do: they are edited from the swatches only. */
     public boolean paints(ThemeRole role) {
         return areas.containsKey(role);

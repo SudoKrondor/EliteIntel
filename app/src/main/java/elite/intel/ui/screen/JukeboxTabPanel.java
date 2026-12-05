@@ -72,12 +72,6 @@ public class JukeboxTabPanel extends JPanel {
      */
     private static final int TRANSPORT_ICON = HudPalette.HUD_ICON_NAV;
 
-    /**
-     * The discs take the button's text colour, so the knocked-out symbol shows the fill through it and
-     * stays readable at rest, hovered and pressed - the three fills a primary HUD button paints.
-     */
-    private static final Color TRANSPORT_TINT = HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT;
-
     private final JukeboxManager library = JukeboxManager.getInstance();
     private final JukeboxPlayer player = JukeboxPlayer.getInstance();
 
@@ -86,10 +80,14 @@ public class JukeboxTabPanel extends JPanel {
     private JTextField folderField;
     private JLabel statusLabel;
     private JButton playPauseButton;
-    private final ImageIcon playIcon = HudTransportIcons.play(TRANSPORT_ICON, TRANSPORT_TINT);
-    private final ImageIcon pauseIcon = HudTransportIcons.pause(TRANSPORT_ICON, TRANSPORT_TINT);
+    // The discs take the button's text colour, so the knocked-out symbol shows the fill through it and
+    // stays readable at rest, hovered and pressed - the three fills a primary HUD button paints.
+    private final ImageIcon playIcon = HudTransportIcons.play(TRANSPORT_ICON, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT);
+    private final ImageIcon pauseIcon = HudTransportIcons.pause(TRANSPORT_ICON, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT);
     private HudSlider volumeSlider;
     private HudSlider seekBar;
+    /** Moves the seek bar with the player; stopped when the window is rebuilt ({@link #dispose()}). */
+    private javax.swing.Timer playHeadTimer;
     private HudSegmentedControl orderControl;
 
     private Long nowPlayingId;
@@ -111,6 +109,15 @@ public class JukeboxTabPanel extends JPanel {
         TagScanner.getInstance().start();
         refreshPlaylist();
         syncFromPlayer();
+    }
+
+    /**
+     * Leaves the UI bus and stops following the play-head: the window is being rebuilt (a language or colour theme
+     * change). The player and the tag scanner are the app's, not this panel's, so the music plays on. On the EDT.
+     */
+    public void dispose() {
+        UiBus.unregister(this);
+        playHeadTimer.stop();
     }
 
     // ---------------------------------------------------------------- layout
@@ -171,14 +178,14 @@ public class JukeboxTabPanel extends JPanel {
 
         JPanel transport = new JPanel(new FlowLayout(FlowLayout.LEFT, HudPalette.HUD_GAP, 0));
         transport.setOpaque(false);
-        transport.add(transportButton(HudTransportIcons.rewind(TRANSPORT_ICON, TRANSPORT_TINT),
+        transport.add(transportButton(HudTransportIcons.rewind(TRANSPORT_ICON, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT),
                 getText("jukebox.previous"), player::previous));
         playPauseButton = transportButton(playIcon, getText("jukebox.play"), player::togglePlayPause);
         setPlayPauseIcon(false);
         transport.add(playPauseButton);
-        transport.add(transportButton(HudTransportIcons.stop(TRANSPORT_ICON, TRANSPORT_TINT),
+        transport.add(transportButton(HudTransportIcons.stop(TRANSPORT_ICON, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT),
                 getText("jukebox.stop"), player::stop));
-        transport.add(transportButton(HudTransportIcons.forward(TRANSPORT_ICON, TRANSPORT_TINT),
+        transport.add(transportButton(HudTransportIcons.forward(TRANSPORT_ICON, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT),
                 getText("jukebox.next"), player::next));
 
         orderControl = new HudSegmentedControl(
@@ -220,7 +227,8 @@ public class JukeboxTabPanel extends JPanel {
             if (followingThePlayer || seekBar.isAdjusting()) return;
             player.seekTo(seekBar.getValue() * 1000L);
         });
-        new javax.swing.Timer(PLAY_HEAD_REFRESH_MS, e -> followPlayHead()).start();
+        playHeadTimer = new javax.swing.Timer(PLAY_HEAD_REFRESH_MS, e -> followPlayHead());
+        playHeadTimer.start();
         return seekBar;
     }
 

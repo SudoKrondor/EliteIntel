@@ -1,17 +1,18 @@
 package elite.intel.ui.screen.colorthemes;
 
 import elite.intel.i18n.Language;
+import elite.intel.ui.theme.ActiveTheme;
 import elite.intel.ui.theme.ColorTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.theme.ThemeRole;
 import elite.intel.ui.theme.preview.ColorVisionSimulation;
 import elite.intel.ui.theme.preview.RoleMap;
-import elite.intel.ui.theme.preview.ThemePreviewProcess;
-import elite.intel.ui.theme.preview.ThemePreviewRequest;
+import elite.intel.ui.theme.preview.ThemePreviewSample;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import javax.swing.*;
+import javax.swing.plaf.LayerUI;
 import java.awt.*;
 import java.awt.event.HierarchyEvent;
 import java.awt.event.MouseAdapter;
@@ -20,19 +21,26 @@ import java.awt.image.BufferedImage;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * The theme preview: the app's own widgets drawn in the theme being edited, by a second process
- * ({@link ThemePreviewProcess}). A click on any part reports the colour role that painted it; pointing at a part
- * dims everything not painted in the same role, and pointing at a swatch hides everything not painted in its colour.
+ * The theme preview: the app's own components ({@link ThemePreviewSample}, sample data only) shown in the theme being
+ * edited, while the rest of the app stays in the theme in use.
  * <p>
- * A render takes about a second and runs off the event thread. Changes made while one runs are folded into one more
- * render of the latest draft, so a burst of edits never queues a render per edit.
+ * The components sit in a {@link JLayer}, which every repaint of theirs goes through ({@code isPaintingOrigin}), so the
+ * layer paints them in the draft's palette and puts the app's back after ({@link ActiveTheme#paintIn}). They took the
+ * draft's other colours when they were built. The layer's glass pane keeps the mouse: the sample is shown, not used.
+ * <p>
+ * A click reports the colour role that painted the pixel under it - a frame's line, a tab's underline, a glyph - read
+ * from the role map ({@link ThemePreviewSample#roleMap}), not from the component under the pointer. The map is the same
+ * sample at the same size, so a point means the same part on both. Pointing at a part dims everything not painted in
+ * the same role, and pointing at a swatch hides everything not painted in its colour.
+ * <p>
+ * Building the sample takes some tens of milliseconds on the event thread. A burst of changes builds it once, for the
+ * latest draft.
  */
 final class ThemePreviewPane extends JComponent {
 
@@ -48,13 +56,16 @@ final class ThemePreviewPane extends JComponent {
 
     private final Language language;
     private final Consumer<ThemeRole> onRolePicked;
+    private final DraftLayer layerUi = new DraftLayer();
 
-    private ThemePreviewRequest request;
+    /** The sample in its layer, once built; null before, and after a build failed. */
+    private JLayer<JComponent> layer;
     private RoleMap roleMap;
-    private BufferedImage image;
-    /** {@link #image} as {@link #simulation} sees it, made when first needed after either changes. */
-    private BufferedImage simulated;
+    /** The screen scale {@link #roleMap} was drawn at. */
+    private double roleMapScale;
     private ColorVisionSimulation simulation = ColorVisionSimulation.NORMAL;
+    /** The sample as {@link #simulation} sees it, made whenever either changes; null for normal vision. */
+    private BufferedImage simulated;
     private BufferedImage highlight;
     /**
      * While a swatch whose roles the preview cannot show is pointed at, what the preview says instead - naming those
@@ -62,8 +73,9 @@ final class ThemePreviewPane extends JComponent {
      */
     private String notShown;
     private ColorTheme wanted;
-    private ColorTheme rendering;
-    private ColorTheme rendered;
+    /** The theme the sample was built in, and so is painted in. */
+    private ColorTheme built;
+    private boolean buildQueued;
     private String message;
 
     /**
@@ -73,18 +85,17 @@ final class ThemePreviewPane extends JComponent {
     ThemePreviewPane(Language language, Consumer<ThemeRole> onRolePicked) {
         this.language = language;
         this.onRolePicked = onRolePicked;
-        this.message = getText("themes.preview.loading");
+        setLayout(null);
         setOpaque(true);
-        installMouse();
         addHierarchyListener(e -> {
-            if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0) renderIfDue();
+            if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0) buildIfDue();
         });
     }
 
-    /** Draws the preview in {@code theme}, now or as soon as the render in progress finishes. */
+    /** Shows the preview in {@code theme}, once the changes in progress settle. */
     void show(ColorTheme theme) {
         wanted = theme;
-        renderIfDue();
+        buildIfDue();
     }
 
     /**
@@ -121,100 +132,118 @@ final class ThemePreviewPane extends JComponent {
     /** Shows the preview as a kind of colour vision sees it. The role map and clicks are unaffected. */
     void simulate(ColorVisionSimulation vision) {
         simulation = vision;
-        simulated = null;
+        simulate();
         repaint();
     }
 
     /**
-     * WHY only while showing: the Commander screen builds every tab at startup, and a pane that rendered then would
-     * start two processes on each app start for a tab the commander may never open. The screen's scale is known only
-     * once the pane is on one, too.
+     * WHY only while showing: the Commander screen builds every tab at startup, and building the sample then would
+     * slow every start for a tab the commander may never open. The screen's scale is known only once the pane is on
+     * one, too. WHY later: a burst of changes - an import, a revert - then builds once, for the last of them.
      */
-    private void renderIfDue() {
-        if (rendering == null && isShowing() && wanted != null && wanted != rendered) renderNext();
+    private void buildIfDue() {
+        if (buildQueued || !isShowing() || wanted == null || wanted == built) return;
+        buildQueued = true;
+        SwingUtilities.invokeLater(this::build);
+    }
+
+    private void build() {
+        buildQueued = false;
+        if (!isShowing() || wanted == null || wanted == built) return;
+        ColorTheme theme = wanted;
+        built = theme;
+        try {
+            showSample(ThemePreviewSample.build(theme, language));
+            // WHY now: the role map and a simulated picture are drawn from the sample as Swing lays it out in the window.
+            validate();
+            double scale = scale();
+            if (roleMap == null || roleMapScale != scale) {
+                roleMap = drawRoleMap(scale);
+                roleMapScale = scale;
+            }
+            simulate();
+            message = null;
+        } catch (RuntimeException e) {
+            log.error("Could not draw the colour theme preview", e);
+            removeSample();
+            simulated = null;
+            message = getText("themes.preview.failed");
+        }
+        highlight = null;
+        notShown = null;
+        revalidate();
+        repaint();
+    }
+
+    private void showSample(JComponent sample) {
+        if (layer == null) {
+            layer = new JLayer<>(sample, layerUi);
+            installMouse(layer.getGlassPane());
+            add(layer);
+        } else {
+            layer.setView(sample);
+        }
+        layer.setBounds(new Rectangle(new Point(0, 0), layer.getPreferredSize()));
+    }
+
+    /**
+     * Draws the role map from a sample put in the window beside the one shown, hidden and at the same place, so Swing
+     * sets both up and lays both out alike ({@link ThemePreviewSample#buildRoleMapSample}). Taken out again after.
+     */
+    private RoleMap drawRoleMap(double scale) {
+        JComponent codes = ThemePreviewSample.buildRoleMapSample(language);
+        codes.setVisible(false);
+        add(codes);
+        try {
+            codes.setBounds(layer.getBounds());
+            validate();
+            return ThemePreviewSample.roleMap(codes, scale);
+        } finally {
+            remove(codes);
+        }
+    }
+
+    private void removeSample() {
+        if (layer == null) return;
+        remove(layer);
+        layer = null;
     }
 
     @Override
     public Dimension getPreferredSize() {
-        if (image == null) return PLACEHOLDER_SIZE;
-        return new Dimension((int) Math.round(image.getWidth() / scale()), (int) Math.round(image.getHeight() / scale()));
+        return layer == null ? PLACEHOLDER_SIZE : layer.getPreferredSize();
+    }
+
+    /**
+     * WHY pinned at its preferred size, whatever room the pane is given: the role map was drawn at that size, and a
+     * sample stretched wider would put its parts where the map has others.
+     */
+    @Override
+    public void doLayout() {
+        for (Component child : getComponents()) child.setBounds(new Rectangle(new Point(0, 0), child.getPreferredSize()));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         g.setColor(HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
         g.fillRect(0, 0, getWidth(), getHeight());
-        if (image == null) {
-            paintMessage(g);
-            return;
-        }
-        Dimension size = getPreferredSize();
-        if (notShown != null) {
-            paintNotShown(g, size);
-            return;
-        }
-        g.drawImage(shownImage(), 0, 0, size.width, size.height, null);
-        if (highlight != null) g.drawImage(highlight, 0, 0, size.width, size.height, null);
+        if (layer == null) paintMessage(g);
     }
 
-    private void paintNotShown(Graphics g, Dimension size) {
-        smoothText(g);
-        g.setColor(HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
-        FontMetrics metrics = g.getFontMetrics();
-        g.drawString(notShown, Math.max(0, (size.width - metrics.stringWidth(notShown)) / 2), size.height / 2);
+    /**
+     * The sample as {@link #simulation} sees it: drawn onto an image in the draft, every pixel then simulated. WHY made
+     * here and not as the layer paints: a picture cannot be drawn while Swing paints ({@link ThemePreviewSample#picture}).
+     */
+    private void simulate() {
+        simulated = null;
+        if (simulation == ColorVisionSimulation.NORMAL || layer == null) return;
+        double scale = roleMapScale > 0 ? roleMapScale : 1.0;
+        BufferedImage[] picture = new BufferedImage[1];
+        ActiveTheme.paintIn(built, () -> picture[0] = ThemePreviewSample.picture(layer.getView(), scale));
+        simulated = simulation.apply(picture[0]);
     }
 
-    private BufferedImage shownImage() {
-        if (simulated == null) simulated = simulation.apply(image);
-        return simulated;
-    }
-
-    private void renderNext() {
-        if (request == null) request = ThemePreviewProcess.requestFor(language, getGraphicsConfiguration());
-        rendering = wanted;
-        ColorTheme theme = rendering;
-        ThemePreviewRequest forScreen = request;
-        boolean needsRoleMap = roleMap == null;
-        new SwingWorker<Rendered, Void>() {
-            @Override
-            protected Rendered doInBackground() throws Exception {
-                RoleMap map = needsRoleMap ? ThemePreviewProcess.roleMap(forScreen) : null;
-                return new Rendered(ThemePreviewProcess.preview(forScreen, theme), map);
-            }
-
-            @Override
-            protected void done() {
-                finished(this);
-            }
-        }.execute();
-    }
-
-    private void finished(SwingWorker<Rendered, Void> worker) {
-        try {
-            Rendered result = worker.get();
-            image = result.preview();
-            simulated = null;
-            if (result.roleMap() != null) roleMap = result.roleMap();
-            message = null;
-        } catch (ExecutionException e) {
-            log.error("Could not draw the colour theme preview", e.getCause());
-            image = null;
-            simulated = null;
-            message = getText("themes.preview.failed");
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return;
-        }
-        rendered = rendering;
-        rendering = null;
-        highlight = null;
-        notShown = null;
-        revalidate();
-        repaint();
-        renderIfDue();
-    }
-
-    private void installMouse() {
+    private void installMouse(Component glass) {
         MouseAdapter mouse = new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -224,7 +253,7 @@ final class ThemePreviewPane extends JComponent {
             @Override
             public void mouseMoved(MouseEvent e) {
                 Optional<ThemeRole> role = roleAt(e);
-                setCursor(Cursor.getPredefinedCursor(role.isPresent() ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR));
+                glass.setCursor(Cursor.getPredefinedCursor(role.isPresent() ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR));
                 highlight(role.map(List::of).orElse(List.of()));
             }
 
@@ -233,18 +262,26 @@ final class ThemePreviewPane extends JComponent {
                 highlight(List.of());
             }
         };
-        addMouseListener(mouse);
-        addMouseMotionListener(mouse);
+        glass.addMouseListener(mouse);
+        glass.addMouseMotionListener(mouse);
+        // WHY: Swing gives a wheel event to the innermost pane that scrolls, and the sample's table and chat are in
+        // scroll panes of their own. The wheel over the preview scrolls the preview, as everywhere else.
+        glass.addMouseWheelListener(e -> {
+            Component scroll = SwingUtilities.getAncestorOfClass(JScrollPane.class, this);
+            if (scroll != null) scroll.dispatchEvent(SwingUtilities.convertMouseEvent(glass, e, scroll));
+        });
+        glass.setVisible(true);
     }
 
     private Optional<ThemeRole> roleAt(MouseEvent e) {
-        if (roleMap == null || image == null) return Optional.empty();
-        return roleMap.roleAt((int) (e.getX() * scale()), (int) (e.getY() * scale()),
-                (int) Math.round(POINTER_REACH * scale()));
+        if (roleMap == null || layer == null) return Optional.empty();
+        return roleMap.roleAt((int) (e.getX() * roleMapScale), (int) (e.getY() * roleMapScale),
+                (int) Math.round(POINTER_REACH * roleMapScale));
     }
 
     private double scale() {
-        return request == null ? 1.0 : request.scale();
+        GraphicsConfiguration screen = getGraphicsConfiguration();
+        return screen == null ? 1.0 : screen.getDefaultTransform().getScaleX();
     }
 
     private void paintMessage(Graphics g) {
@@ -265,6 +302,32 @@ final class ThemePreviewPane extends JComponent {
                 hint != null ? hint : RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     }
 
-    private record Rendered(BufferedImage preview, RoleMap roleMap) {
+    /**
+     * Paints the sample in the draft, then the pointing overlay over it. Every repaint of a sample component comes
+     * through here, so none of them paints in the app's own palette.
+     */
+    private final class DraftLayer extends LayerUI<JComponent> {
+        @Override
+        public void paint(Graphics g, JComponent c) {
+            if (notShown != null) {
+                paintNotShown(g, c);
+                return;
+            }
+            if (simulated == null) {
+                ActiveTheme.paintIn(built, () -> super.paint(g, c));
+            } else {
+                g.drawImage(simulated, 0, 0, c.getWidth(), c.getHeight(), null);
+            }
+            if (highlight != null) g.drawImage(highlight, 0, 0, c.getWidth(), c.getHeight(), null);
+        }
+
+        private void paintNotShown(Graphics g, JComponent c) {
+            g.setColor(HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
+            g.fillRect(0, 0, c.getWidth(), c.getHeight());
+            smoothText(g);
+            g.setColor(HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
+            FontMetrics metrics = g.getFontMetrics();
+            g.drawString(notShown, Math.max(0, (c.getWidth() - metrics.stringWidth(notShown)) / 2), c.getHeight() / 2);
+        }
     }
 }

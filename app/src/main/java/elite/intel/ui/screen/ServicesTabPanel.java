@@ -34,6 +34,7 @@ public class ServicesTabPanel extends JPanel {
     }
 
     public void dispose() {
+        audioPanel.dispose();
         inputPanel.dispose();
         if (updateAppButton != null) updateAppButton.dispose();
     }

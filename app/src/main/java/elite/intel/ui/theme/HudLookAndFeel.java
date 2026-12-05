@@ -17,9 +17,8 @@ import java.io.InputStream;
  * The app's look and feel: FlatLaf, the app's fonts, and the UI defaults that dress the components Swing builds for
  * us in the HUD palette.
  * <p>
- * One place, because two processes need exactly the same setup: the app itself, and the colour theme preview
- * ({@code ThemePreviewRenderer}), which draws the real widgets in a second process. A difference between the two
- * would show the commander a preview the app does not draw.
+ * The colour theme preview builds its sample components in a draft theme by running {@link #installHudDefaults} under
+ * that theme ({@link ActiveTheme#buildIn}), so the defaults here are what the preview shows as well.
  */
 public final class HudLookAndFeel {
 
@@ -51,23 +50,9 @@ public final class HudLookAndFeel {
         } catch (UnsupportedLookAndFeelException e) {
             log.error("Could not install the FlatLaf look and feel", e);
         }
-        // FlatLaf paints hover/pressed over the renderer; neutralise it here.
-        UIManager.put("TableHeader.hoverBackground", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
-        UIManager.put("TableHeader.hoverForeground", HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
-        UIManager.put("TableHeader.pressedBackground", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
-        UIManager.put("TableHeader.pressedForeground", HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
         Font mono = installFonts();
         installHudDefaults();
         return mono;
-    }
-
-    /**
-     * Sets how text is anti-aliased, for a process with no desktop to ask. WHY: a headless process gets no desktop
-     * text hints, so it would draw text differently from the app on screen. Passing the app's own hint makes the
-     * preview match the app pixel for pixel. Call it after {@link #install()}.
-     */
-    public static void useTextAntialiasing(Object textAntialiasingHint) {
-        UIManager.put(RenderingHints.KEY_TEXT_ANTIALIASING, textAntialiasingHint);
     }
 
     private static Font installFonts() {
@@ -84,7 +69,17 @@ public final class HudLookAndFeel {
         }
     }
 
-    private static void installHudDefaults() {
+    /**
+     * The UI defaults that dress the components Swing builds for us, in the palette's colours. WHY its own entry:
+     * {@link ActiveTheme#switchTo} runs it again when the commander applies another theme. {@code UIManager.put}
+     * writes the developer defaults, which outlive the look and feel's own, so running it twice is safe.
+     */
+    static void installHudDefaults() {
+        // FlatLaf paints hover/pressed over the renderer; neutralise it here.
+        UIManager.put("TableHeader.hoverBackground", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
+        UIManager.put("TableHeader.hoverForeground", HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
+        UIManager.put("TableHeader.pressedBackground", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
+        UIManager.put("TableHeader.pressedForeground", HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
         UIManager.put("Panel.background", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
         UIManager.put("OptionPane.background", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
         UIManager.put("TabbedPane.background", HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);

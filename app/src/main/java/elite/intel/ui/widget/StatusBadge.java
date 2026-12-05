@@ -5,6 +5,7 @@ import elite.intel.ui.theme.HudPalette;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.util.function.Supplier;
 
 /**
  * Compact status pill for HUD strips and future telemetry cards.
@@ -12,19 +13,24 @@ import java.awt.*;
 public class StatusBadge extends JLabel {
 
     public enum State {
-        OK(HudPalette.HUD_COLOR_ROLE_SUCCESS),
-        STANDBY(HudPalette.HUD_COLOR_ROLE_WARNING),
-        OFFLINE(HudPalette.HUD_COLOR_ROLE_DANGER),
-        INFO(HudPalette.HUD_COLOR_ROLE_INFORMATION),
+        OK(() -> HudPalette.HUD_COLOR_ROLE_SUCCESS),
+        STANDBY(() -> HudPalette.HUD_COLOR_ROLE_WARNING),
+        OFFLINE(() -> HudPalette.HUD_COLOR_ROLE_DANGER),
+        INFO(() -> HudPalette.HUD_COLOR_ROLE_INFORMATION),
         /**
          * Muted/inactive: the service is off, or waiting on a gate to open - no action required.
          */
-        IDLE(HudPalette.HUD_COLOR_ROLE_DISABLED);
+        IDLE(() -> HudPalette.HUD_COLOR_ROLE_DISABLED);
 
-        private final Color color;
+        /** WHY a supplier: a theme applies live, and an enum constant would keep the colour it was built with. */
+        private final Supplier<Color> color;
 
-        State(Color color) {
+        State(Supplier<Color> color) {
             this.color = color;
+        }
+
+        private Color color() {
+            return color.get();
         }
     }
 
@@ -40,7 +46,7 @@ public class StatusBadge extends JLabel {
         super(label == null ? "" : label.toUpperCase(), SwingConstants.CENTER);
         this.state = state == null ? State.INFO : state;
         setOpaque(false);
-        setForeground(this.state.color);
+        setForeground(this.state.color());
         setFont(getFont().deriveFont(Font.BOLD, HudPalette.HUD_FONT_BADGE_ROLE));
         setBorder(new EmptyBorder(2, 10, 2, 10));
         setMinimumSize(new Dimension(68, HudPalette.HUD_BADGE_HEIGHT));
@@ -56,7 +62,7 @@ public class StatusBadge extends JLabel {
     public void setStatus(String label, State state) {
         this.state = state == null ? State.INFO : state;
         setText(label == null ? "" : label.toUpperCase());
-        setForeground(this.state.color);
+        setForeground(this.state.color());
         updatePreferredSize();
         revalidate();
         repaint();
@@ -76,10 +82,10 @@ public class StatusBadge extends JLabel {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             int w = getWidth();
             int h = getHeight();
-            Color fill = new Color(state.color.getRed(), state.color.getGreen(), state.color.getBlue(), 24);
+            Color fill = new Color(state.color().getRed(), state.color().getGreen(), state.color().getBlue(), 24);
             g2.setColor(fill);
             g2.fillRoundRect(0, 0, Math.max(0, w - 1), Math.max(0, h - 1), 10, 10);
-            g2.setColor(state.color);
+            g2.setColor(state.color());
             g2.drawRoundRect(0, 0, Math.max(0, w - 1), Math.max(0, h - 1), 10, 10);
         } finally {
             g2.dispose();

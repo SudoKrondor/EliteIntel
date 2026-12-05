@@ -21,6 +21,7 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 
 /**
  * Canvas-rendered HUD readout that displays messages bottom-up with a typewriter animation.
@@ -40,27 +41,36 @@ public class HudLogArea extends JPanel implements Scrollable {
         /**
          * Pilot command input: {@code "} marker in muted orange; amber body text.
          */
-        USER_INPUT("»", HudPalette.HUD_COLOR_ROLE_COMMANDER_MARKER, HudPalette.HUD_COLOR_ROLE_USER_INPUT_LOG_TEXT),
+        USER_INPUT("»", () -> HudPalette.HUD_COLOR_ROLE_COMMANDER_MARKER, () -> HudPalette.HUD_COLOR_ROLE_USER_INPUT_LOG_TEXT),
         /**
          * Ship-computer response stream: {@code "} marker in cyan; soft blue-grey body text.
          */
-        AI_RESPONSE("»", HudPalette.HUD_COLOR_ROLE_INFORMATION_MARK, HudPalette.HUD_COLOR_ROLE_ASSISTANT_RESPONSE_LOG_TEXT),
+        AI_RESPONSE("»", () -> HudPalette.HUD_COLOR_ROLE_INFORMATION_MARK, () -> HudPalette.HUD_COLOR_ROLE_ASSISTANT_RESPONSE_LOG_TEXT),
         /**
          * System diagnostics readout: {@code -} marker in subdued gray; dim neutral-grey body text.
          */
-        SYSTEM_LOG("·", HudPalette.HUD_COLOR_ROLE_DISABLED, HudPalette.HUD_COLOR_ROLE_SYSTEM_LOG_TEXT);
+        SYSTEM_LOG("·", () -> HudPalette.HUD_COLOR_ROLE_DISABLED, () -> HudPalette.HUD_COLOR_ROLE_SYSTEM_LOG_TEXT);
 
         final String marker;
-        final Color markerColor;
+        /** WHY suppliers: a theme applies live, and an enum constant would keep the colours it was built with. */
+        private final Supplier<Color> markerColor;
         /**
          * Body text color for this role; SYSTEM_LOG timestamps use their own semantic alias.
          */
-        final Color textColor;
+        private final Supplier<Color> textColor;
 
-        Style(String marker, Color markerColor, Color textColor) {
+        Style(String marker, Supplier<Color> markerColor, Supplier<Color> textColor) {
             this.marker = marker;
             this.markerColor = markerColor;
             this.textColor = textColor;
+        }
+
+        Color markerColor() {
+            return markerColor.get();
+        }
+
+        Color textColor() {
+            return textColor.get();
         }
     }
 
@@ -686,7 +696,7 @@ public class HudLogArea extends JPanel implements Scrollable {
 
                 Message msg = messages.get(line.messageIndex());
                 if (line.lineIndex() == 0) {
-                    g2.setColor(style.markerColor);
+                    g2.setColor(style.markerColor());
                     g2.drawString(style.marker, PAD_X, line.topY() + fm.getAscent());
                 }
                 paintSystemLine(g2, msg, line, fm);
@@ -697,7 +707,7 @@ public class HudLogArea extends JPanel implements Scrollable {
                 if (!msg.complete && line.messageIndex() == messages.size() - 1 && lastLine
                         && (System.currentTimeMillis() / 500) % 2 == 0) {
                     int cx = line.x() + fm.stringWidth(line.text());
-                    HudGlyphs.paintHudTextCaret(g2, cx + 1, line.topY() + fm.getAscent(), fm, style.textColor);
+                    HudGlyphs.paintHudTextCaret(g2, cx + 1, line.topY() + fm.getAscent(), fm, style.textColor());
                 }
             }
         }
@@ -735,7 +745,7 @@ public class HudLogArea extends JPanel implements Scrollable {
         if (text.isEmpty()) return;
         AttributedString attributed = new AttributedString(text);
         attributed.addAttribute(TextAttribute.FONT, g2.getFont());
-        attributed.addAttribute(TextAttribute.FOREGROUND, style.textColor);
+        attributed.addAttribute(TextAttribute.FOREGROUND, style.textColor());
 
         if (style == Style.SYSTEM_LOG && line.lineIndex() == 0 && message.prefixLen > 0) {
             int timestampEnd = Math.min(message.prefixLen, text.length());
@@ -870,7 +880,7 @@ public class HudLogArea extends JPanel implements Scrollable {
         g2.fillRect(m.rightRailX(), y, CHAT_RAIL_W, cardH);
         drawTimestamp(g2, msg, m.tsFont(), m.tsFm(), m.rightTextEnd(), y + m.tsFm().getAscent(), true);
         g2.setFont(m.font());
-        g2.setColor(msg.style.textColor);
+        g2.setColor(msg.style.textColor());
         int textTop = y + m.tsH() + CHAT_TS_GAP;
         for (int li = 0; li < lines.size(); li++) {
             String line = lines.get(li);
@@ -885,7 +895,7 @@ public class HudLogArea extends JPanel implements Scrollable {
         g2.fillRect(PAD_X, y, CHAT_RAIL_W, cardH);
         drawTimestamp(g2, msg, m.tsFont(), m.tsFm(), m.leftTextX(), y + m.tsFm().getAscent(), false);
         g2.setFont(m.font());
-        g2.setColor(msg.style.textColor);
+        g2.setColor(msg.style.textColor());
         int textTop = y + m.tsH() + CHAT_TS_GAP;
         for (int li = 0; li < lines.size(); li++) {
             g2.drawString(lines.get(li), m.leftTextX(), textTop + li * m.lineH() + m.fm().getAscent());
@@ -902,18 +912,18 @@ public class HudLogArea extends JPanel implements Scrollable {
         if (animating) {
             int n = activeLines.size();
             int blockTop = inputRowTop - (n - 1) * m.lineH();
-            g2.setColor(style.markerColor);
+            g2.setColor(style.markerColor());
             g2.drawString(style.marker, PAD_X, blockTop + fm.getAscent());
-            g2.setColor(style.textColor);
+            g2.setColor(style.textColor());
             for (int li = 0; li < n; li++) {
                 g2.drawString(activeLines.get(li), promptTextX, blockTop + li * m.lineH() + fm.getAscent());
             }
             int cx = promptTextX + fm.stringWidth(activeLines.get(n - 1));
             if ((System.currentTimeMillis() / 500) % 2 == 0) {
-                HudGlyphs.paintHudTextCaret(g2, cx + 1, inputBaseline, fm, style.textColor);
+                HudGlyphs.paintHudTextCaret(g2, cx + 1, inputBaseline, fm, style.textColor());
             }
         } else {
-            g2.setColor(style.markerColor);
+            g2.setColor(style.markerColor());
             g2.drawString(style.marker, PAD_X, inputBaseline);
             if (caretVisible) {
                 HudGlyphs.paintHudTextCaret(g2, promptTextX, inputBaseline, fm,

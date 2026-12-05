@@ -1,7 +1,9 @@
 package elite.intel.ui.theme.preview;
 
 import elite.intel.i18n.Language;
+import elite.intel.ui.theme.ActiveTheme;
 import elite.intel.ui.theme.AppTheme;
+import elite.intel.ui.theme.ColorTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudLogArea;
 import elite.intel.ui.widget.HudModalScaffold;
@@ -17,30 +19,32 @@ import elite.intel.ui.widget.StatusBadge;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.util.function.Supplier;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * The panel the colour theme preview shows: the app's own widgets, built by the same factories the screens use, in
- * the states a commander meets them in - at rest, disabled, selected, hovered and pressed.
+ * The panel the colour theme preview shows: the app's own components, built by the same factories the screens use, in
+ * the states a commander meets them in - at rest, disabled, selected, hovered and pressed - and filled with sample
+ * data, never the commander's own. They are actual components, shown in the editor in the draft theme; they are not
+ * used, so none takes keyboard focus, and the preview keeps the mouse for itself.
  * <p>
- * Every widget here must draw without the database or a session: the preview is rendered in a second process that
- * never opens the commander's data. That rules out the top status bar and the commander block, so the ship name and
- * credits colours are chosen from the swatches only. Keyboard focus cannot be shown either - a headless process has
- * no focus to give - so neither can the input focus colour.
+ * Every part here draws without the database or a session: the sample is the same for every commander. That leaves out
+ * the top status bar and the commander block, so the ship name and credits colours are chosen from the swatches only.
+ * Keyboard focus is not shown either, so neither is the input focus colour.
  * <p>
  * Its text is in the app's language, passed in, because the plain {@code getText} would ask the database for it.
  */
-final class ThemePreviewSample {
+public final class ThemePreviewSample {
 
     private static final int GAP = HudPalette.HUD_GAP;
     private static final int CHAT_HEIGHT = 170;
     private static final int SYSTEM_LOG_HEIGHT = 40;
     private static final int READOUT_ROWS = 5;
-    private static final int TABLE_HEIGHT = 120;
 
     private final Language language;
 
@@ -48,9 +52,98 @@ final class ThemePreviewSample {
         this.language = language;
     }
 
-    /** Builds the sample, already dressed in the active theme. */
-    static JComponent build(Language language) {
-        return new ThemePreviewSample(language).root();
+    /**
+     * The sample as components, built in {@code theme}'s colours and laid out at their preferred size - the size the
+     * role map is drawn at, so a point on one is the same part on the other. They read the palette as they paint, so
+     * whoever shows them paints them in {@code theme} too ({@link ActiveTheme#paintIn}). On the event thread.
+     */
+    public static JComponent build(ColorTheme theme, Language language) {
+        JComponent sample = ActiveTheme.buildIn(theme, () -> new ThemePreviewSample(language).root());
+        layOut(sample);
+        unfocusable(sample);
+        return sample;
+    }
+
+    /**
+     * The sample the role map is drawn from: the same sample with every role in its own code colour
+     * ({@link RoleMap#codeTheme}). WHY text anti-aliasing off: an anti-aliased glyph's edge is a fringe of blended
+     * colours, and a blend is no role's code.
+     * <p>
+     * WHY a sample of its own, and why the caller puts it in the window hidden, beside the one shown, before drawing
+     * the map: some components finish setting themselves up only once they are in a window - a table puts its header
+     * row in its scroll pane then - so a map drawn from a sample never shown put every part below that a header row
+     * off from what the commander sees (2026-12-05). In the window, both go through the same steps.
+     */
+    public static JComponent buildRoleMapSample(Language language) {
+        return withoutTextAntialiasing(() -> build(RoleMap.codeTheme(), language));
+    }
+
+    /**
+     * The role map, drawn from {@code roleMapSample} ({@link #buildRoleMapSample}) as it is laid out now, at
+     * {@code scale} - the screen's, so a pixel of the map is a pixel on screen. It is the same for every theme, so draw
+     * it once per language and screen. On the event thread.
+     */
+    public static RoleMap roleMap(JComponent roleMapSample, double scale) {
+        return new RoleMap(withoutTextAntialiasing(
+                () -> ActiveTheme.buildIn(RoleMap.codeTheme(), () -> picture(roleMapSample, scale))));
+    }
+
+    /**
+     * WHY around both the build and the paint: a component takes the hint when its look is installed, and the
+     * app's own painting code reads it as it paints.
+     */
+    private static <T> T withoutTextAntialiasing(Supplier<T> task) {
+        Object textHint = UIManager.get(RenderingHints.KEY_TEXT_ANTIALIASING);
+        UIManager.put(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
+        try {
+            return task.get();
+        } finally {
+            UIManager.put(RenderingHints.KEY_TEXT_ANTIALIASING, textHint);
+        }
+    }
+
+    /**
+     * {@code component} drawn onto an image at {@code scale}, as it is laid out now, in whatever palette is in use
+     * while it runs. WHY an opaque image: LCD text anti-aliasing, which the app uses on a desktop that asks for it,
+     * cannot be drawn onto an image with transparency, and would fall back to something the app never draws.
+     * <p>
+     * WHY painted, not printed: a table leaves its selection out when it prints, so a printed role map had no selected
+     * row where the sample shown has one (2026-12-05). WHY not while Swing paints: a component painted then draws
+     * through the window's back buffer, not onto this image. Call it from a task of its own on the event thread.
+     */
+    public static BufferedImage picture(JComponent component, double scale) {
+        Dimension size = component.getSize();
+        BufferedImage image = new BufferedImage(
+                (int) Math.ceil(size.width * scale), (int) Math.ceil(size.height * scale), BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = image.createGraphics();
+        try {
+            g.scale(scale, scale);
+            component.paint(g);
+        } finally {
+            g.dispose();
+        }
+        return image;
+    }
+
+    /** At its preferred size. WHY by hand: a component never shown in a window is never laid out by Swing. */
+    private static void layOut(JComponent component) {
+        component.setSize(component.getPreferredSize());
+        layOutTree(component);
+    }
+
+    private static void layOutTree(Component component) {
+        component.doLayout();
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) layOutTree(child);
+        }
+    }
+
+    /** WHY: the sample is shown, not used. Tab must not walk into its fields, nor typing change them. */
+    private static void unfocusable(Component component) {
+        component.setFocusable(false);
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) unfocusable(child);
+        }
     }
 
     private JComponent root() {
@@ -198,7 +291,13 @@ final class ThemePreviewSample {
         AppTheme.styleTable(table);
         table.setRowSelectionInterval(1, 1);
         JScrollPane scroll = AppTheme.hudScrollPane(table);
-        scroll.setPreferredSize(new Dimension(0, TABLE_HEIGHT));
+        // WHY by hand: a table puts its header row in its scroll pane only once it is in a window, and the sample is
+        // also drawn where it never is (the tests). WHY sized to its rows: with a fixed height the header pushed the
+        // last row out, and the table scrolled (2026-12-05).
+        scroll.setColumnHeaderView(table.getTableHeader());
+        Insets insets = scroll.getInsets();
+        scroll.setPreferredSize(new Dimension(0, table.getTableHeader().getPreferredSize().height
+                + table.getPreferredSize().height + insets.top + insets.bottom));
         return scroll;
     }
 

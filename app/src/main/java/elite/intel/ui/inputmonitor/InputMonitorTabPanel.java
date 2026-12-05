@@ -69,7 +69,7 @@ public class InputMonitorTabPanel extends JPanel {
         JLabel desc = new JLabel("<html><body style='width:420px'>"
                 + getText("inputMonitor.description")
                 + "</body></html>");
-        desc.setForeground(InputMonitorPalette.DESCRIPTION_TEXT);
+        desc.setForeground(InputMonitorPalette.descriptionText());
         add(desc, gbc);
 
         // Spacer
@@ -91,7 +91,7 @@ public class InputMonitorTabPanel extends JPanel {
         gbc.gridx = 0; gbc.gridwidth = 2; gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         statusLabel = new JLabel(" ");
-        statusLabel.setForeground(InputMonitorPalette.STATUS_PENDING_TEXT);
+        statusLabel.setForeground(InputMonitorPalette.statusPendingText());
         add(statusLabel, gbc);
 
         // Push everything up
@@ -111,7 +111,7 @@ public class InputMonitorTabPanel extends JPanel {
     private void activate() {
         if (!DeviceService.getInstance().isAvailable()) {
             statusLabel.setText(getText("inputMonitor.sdl.unavailable"));
-            statusLabel.setForeground(InputMonitorPalette.STATUS_UNAVAILABLE_TEXT);
+            statusLabel.setForeground(InputMonitorPalette.statusUnavailableText());
         } else {
             statusLabel.setText(" ");
         }
@@ -172,7 +172,7 @@ public class InputMonitorTabPanel extends JPanel {
         SwingUtilities.invokeLater(() -> {
             if (!event.available()) {
                 statusLabel.setText(getText("inputMonitor.sdl.unavailable"));
-                statusLabel.setForeground(InputMonitorPalette.STATUS_UNAVAILABLE_TEXT);
+                statusLabel.setForeground(InputMonitorPalette.statusUnavailableText());
             } else if (active) {
                 statusLabel.setText(" ");
             }

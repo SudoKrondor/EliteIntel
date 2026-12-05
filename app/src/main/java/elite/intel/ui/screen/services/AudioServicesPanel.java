@@ -57,6 +57,11 @@ public class AudioServicesPanel extends JPanel {
         UiBus.register(this);
     }
 
+    /** Leaves the UI bus: the window is being rebuilt (a language or colour theme change). On the EDT. */
+    public void dispose() {
+        UiBus.unregister(this);
+    }
+
     /**
      * The radio switch moved - by the Commander tab's checkbox or the spoken toggle command, which runs off
      * the Swing thread - so the slider follows it while this panel is showing, not only on the next show.

@@ -59,11 +59,6 @@ public class LocationBookmarksTabPanel extends JPanel {
 
     private static final Logger log = LogManager.getLogger(LocationBookmarksTabPanel.class);
 
-    /**
-     * The colour of the line drawn between overlay pages.
-     */
-    private static final Color PAGE_BREAK = HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION;
-
     private final LocationBookmarkManager bookmarks = LocationBookmarkManager.getInstance();
     private final BookmarkTableModel tableModel = new BookmarkTableModel();
     private JTable table;
@@ -76,6 +71,11 @@ public class LocationBookmarksTabPanel extends JPanel {
         buildUi();
         UiBus.register(this);
         initData();
+    }
+
+    /** Leaves the UI bus: the window is being rebuilt (a language or colour theme change). On the EDT. */
+    public void dispose() {
+        UiBus.unregister(this);
     }
 
     @Subscribe
@@ -250,7 +250,8 @@ public class LocationBookmarksTabPanel extends JPanel {
      * commander sees what lands on which page of the card without counting rows.
      */
     private static void paintPageBreaks(JTable table, Graphics g) {
-        g.setColor(PAGE_BREAK);
+        // The line drawn between overlay pages.
+        g.setColor(HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION);
         for (int row = LocationBookmarkCard.PAGE_SIZE; row < table.getRowCount(); row += LocationBookmarkCard.PAGE_SIZE) {
             int y = table.getCellRect(row, 0, true).y;
             g.fillRect(0, y - 1, table.getWidth(), 2);

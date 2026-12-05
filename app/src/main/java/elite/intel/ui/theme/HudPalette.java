@@ -15,70 +15,75 @@ public final class HudPalette {
 
     // -- HUD semantic color roles ---------------------------------------------
     // 60-30-10: dark blue-grey surfaces, cool grey lines and text, and one cyan accent.
-    // Each role takes its colour from the active theme (ActiveTheme), once, when this class loads. The shipped
-    // colours, and the names a theme file uses, are in ThemeRole: that is the only place a colour literal lives.
+    // Each role takes its colour from the active theme (ActiveTheme): when this class loads, and again when the
+    // commander applies another theme (reload). The shipped colours, and the names a theme file uses, are in
+    // ThemeRole: that is the only place a colour literal lives.
+    //
+    // WHY not final: a theme applies without a restart. The roles change only on the event thread, in reload, and
+    // the window is rebuilt right after (AppView), so every component reads them again. A class that copies a role
+    // into a static of its own would keep the old colour: read the role where it is used (PaletteCopiesTest).
 
-    public static final Color HUD_COLOR_ROLE_APPLICATION_BACKGROUND = ActiveTheme.color(ThemeRole.APPLICATION_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_PANEL_BACKGROUND = ActiveTheme.color(ThemeRole.PANEL_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND = ActiveTheme.color(ThemeRole.TABLE_CELL_BACKGROUND);
+    public static Color HUD_COLOR_ROLE_APPLICATION_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_PANEL_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND;
     /**
      * Text cell of an input outside a grid: text fields, text areas, combos. A grid's combo stays on the table cell's.
      */
-    public static final Color HUD_COLOR_ROLE_FIELD_BACKGROUND = ActiveTheme.color(ThemeRole.FIELD_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_LOG_BACKGROUND = ActiveTheme.color(ThemeRole.LOG_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_PRIMARY_TEXT = ActiveTheme.color(ThemeRole.PRIMARY_TEXT);
+    public static Color HUD_COLOR_ROLE_FIELD_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_LOG_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_PRIMARY_TEXT;
     /** Ship name readout in the top status bar. */
-    public static final Color HUD_COLOR_ROLE_SHIP_NAME_TEXT = ActiveTheme.color(ThemeRole.SHIP_NAME_TEXT);
-    public static final Color HUD_COLOR_ROLE_DIALOG_TITLE_TEXT = ActiveTheme.color(ThemeRole.DIALOG_TITLE_TEXT);
-    public static final Color HUD_COLOR_ROLE_BUTTON_TEXT = ActiveTheme.color(ThemeRole.BUTTON_TEXT);
-    public static final Color HUD_COLOR_ROLE_SECONDARY_TEXT = ActiveTheme.color(ThemeRole.SECONDARY_TEXT);
+    public static Color HUD_COLOR_ROLE_SHIP_NAME_TEXT;
+    public static Color HUD_COLOR_ROLE_DIALOG_TITLE_TEXT;
+    public static Color HUD_COLOR_ROLE_BUTTON_TEXT;
+    public static Color HUD_COLOR_ROLE_SECONDARY_TEXT;
     /**
      * Muted key label in key→value readouts and telemetry blocks (§7). A step quieter than the secondary text.
      */
-    public static final Color HUD_COLOR_ROLE_READOUT_LABEL = ActiveTheme.color(ThemeRole.READOUT_LABEL);
+    public static Color HUD_COLOR_ROLE_READOUT_LABEL;
     /**
      * CMDR credit-balance readout (e.g. commander block, §7).
      */
-    public static final Color HUD_COLOR_ROLE_CREDITS_TEXT = ActiveTheme.color(ThemeRole.CREDITS_TEXT);
+    public static Color HUD_COLOR_ROLE_CREDITS_TEXT;
     /** The accent as text, lines, frames and marks. Where the accent fills an area, that is {@link #HUD_COLOR_ROLE_ACCENT_FILL}. */
-    public static final Color HUD_COLOR_ROLE_PRIMARY_ACTION = ActiveTheme.color(ThemeRole.PRIMARY_ACTION);
+    public static Color HUD_COLOR_ROLE_PRIMARY_ACTION;
     /**
      * The accent as a fill under {@link #HUD_COLOR_ROLE_SELECTED_TEXT}: the selected segment, selected rows and items
      * in tables, lists and combos, selected text in fields, pressed subtle buttons and steppers, selected toggles,
      * held keys. A theme that leaves it unset shows the accent here ({@link ThemeRole#follows()}).
      */
-    public static final Color HUD_COLOR_ROLE_ACCENT_FILL = ActiveTheme.color(ThemeRole.ACCENT_FILL);
+    public static Color HUD_COLOR_ROLE_ACCENT_FILL;
     /**
      * A value at rest: field and combo text, table cells, read-only readouts. Neutral so the accent stays for what is active or selected.
      */
-    public static final Color HUD_COLOR_ROLE_VALUE_TEXT = ActiveTheme.color(ThemeRole.VALUE_TEXT);
-    public static final Color HUD_COLOR_ROLE_MONOSPACE_TEXT = ActiveTheme.color(ThemeRole.MONOSPACE_TEXT);
-    public static final Color HUD_COLOR_ROLE_SELECTED_TEXT = ActiveTheme.color(ThemeRole.SELECTED_TEXT);
+    public static Color HUD_COLOR_ROLE_VALUE_TEXT;
+    public static Color HUD_COLOR_ROLE_MONOSPACE_TEXT;
+    public static Color HUD_COLOR_ROLE_SELECTED_TEXT;
     /** Semi-transparent dark veil placed on the owner window glass pane while a modal dialog is open. */
-    public static final Color HUD_COLOR_ROLE_MODAL_SCRIM = ActiveTheme.color(ThemeRole.MODAL_SCRIM);
-    public static final Color HUD_COLOR_ROLE_SECONDARY_PANEL_BACKGROUND = ActiveTheme.color(ThemeRole.SECONDARY_PANEL_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_DIALOG_BODY_BACKGROUND = ActiveTheme.color(ThemeRole.DIALOG_BODY_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_DIALOG_HEADER_BACKGROUND = ActiveTheme.color(ThemeRole.DIALOG_HEADER_BACKGROUND);
+    public static Color HUD_COLOR_ROLE_MODAL_SCRIM;
+    public static Color HUD_COLOR_ROLE_SECONDARY_PANEL_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_DIALOG_BODY_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_DIALOG_HEADER_BACKGROUND;
     /**
      * Frame around an undecorated modal dialog window (section 7.2).
      */
-    public static final Color HUD_COLOR_ROLE_DIALOG_FRAME_BORDER = ActiveTheme.color(ThemeRole.DIALOG_FRAME_BORDER);
-    public static final Color HUD_COLOR_ROLE_FRAME_BORDER = ActiveTheme.color(ThemeRole.FRAME_BORDER);
-    public static final Color HUD_COLOR_ROLE_SECONDARY_BORDER = ActiveTheme.color(ThemeRole.SECONDARY_BORDER);
-    public static final Color HUD_COLOR_ROLE_CONTROL_DECORATION = ActiveTheme.color(ThemeRole.CONTROL_DECORATION);
+    public static Color HUD_COLOR_ROLE_DIALOG_FRAME_BORDER;
+    public static Color HUD_COLOR_ROLE_FRAME_BORDER;
+    public static Color HUD_COLOR_ROLE_SECONDARY_BORDER;
+    public static Color HUD_COLOR_ROLE_CONTROL_DECORATION;
     /** Semi-transparent selection surface: the standard HUD frame blue at half alpha. */
-    public static final Color HUD_COLOR_ROLE_SELECTION_BACKGROUND = ActiveTheme.color(ThemeRole.SELECTION_BACKGROUND);
+    public static Color HUD_COLOR_ROLE_SELECTION_BACKGROUND;
     /** Bright accent painted on an input frame and its corner marks while it holds keyboard focus. */
-    public static final Color HUD_COLOR_ROLE_INPUT_FOCUS = ActiveTheme.color(ThemeRole.INPUT_FOCUS);
-    public static final Color HUD_COLOR_ROLE_PANEL_SEPARATOR = ActiveTheme.color(ThemeRole.PANEL_SEPARATOR);
-    public static final Color HUD_COLOR_ROLE_PRIMARY_BUTTON_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_PRIMARY_BUTTON_HOVER_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_HOVER_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_PRIMARY_BUTTON_PRESSED_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_PRESSED_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_INFORMATION = ActiveTheme.color(ThemeRole.INFORMATION);
+    public static Color HUD_COLOR_ROLE_INPUT_FOCUS;
+    public static Color HUD_COLOR_ROLE_PANEL_SEPARATOR;
+    public static Color HUD_COLOR_ROLE_PRIMARY_BUTTON_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_PRIMARY_BUTTON_HOVER_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_PRIMARY_BUTTON_PRESSED_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_INFORMATION;
     /**
      * Background of an input a binding holds right now, in the bindings capture dialog: the HUD frame blue.
      */
-    public static final Color HUD_COLOR_ROLE_ASSIGNED_INPUT_BACKGROUND = ActiveTheme.color(ThemeRole.ASSIGNED_INPUT_BACKGROUND);
+    public static Color HUD_COLOR_ROLE_ASSIGNED_INPUT_BACKGROUND;
     /*
      * The three state colours are tuned for colour-blind commanders, not only picked by eye. Red-green colour
      * blindness turns any green and red into two olives that differ only in brightness, and an ageing eye loses
@@ -88,32 +93,93 @@ public final class HudPalette {
      * protanopia and tritanopia, and each reads at 5:1 or better on the application background.
      * Retune them as a set, re-checking all three simulations.
      */
-    public static final Color HUD_COLOR_ROLE_SUCCESS = ActiveTheme.color(ThemeRole.SUCCESS);
-    public static final Color HUD_COLOR_ROLE_WARNING = ActiveTheme.color(ThemeRole.WARNING);
-    public static final Color HUD_COLOR_ROLE_DANGER = ActiveTheme.color(ThemeRole.DANGER);
-    public static final Color HUD_COLOR_ROLE_DISABLED = ActiveTheme.color(ThemeRole.DISABLED);
+    public static Color HUD_COLOR_ROLE_SUCCESS;
+    public static Color HUD_COLOR_ROLE_WARNING;
+    public static Color HUD_COLOR_ROLE_DANGER;
+    public static Color HUD_COLOR_ROLE_DISABLED;
     /** More receded disabled tint for icon affordances, derived from the shared disabled role. */
-    public static final Color HUD_COLOR_ROLE_DISABLED_ICON = new Color(
-            HUD_COLOR_ROLE_DISABLED.getRed(), HUD_COLOR_ROLE_DISABLED.getGreen(), HUD_COLOR_ROLE_DISABLED.getBlue(), 128);
-    public static final Color HUD_COLOR_ROLE_TABLE_CELL_HOVER_BACKGROUND = ActiveTheme.color(ThemeRole.TABLE_CELL_HOVER_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_INFORMATION_MARK = ActiveTheme.color(ThemeRole.INFORMATION_MARK);
-    public static final Color HUD_COLOR_ROLE_MAIN_TAB_ACTIVE_BACKGROUND = ActiveTheme.color(ThemeRole.MAIN_TAB_ACTIVE_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_BACKGROUND = ActiveTheme.color(ThemeRole.SECTION_TAB_ACTIVE_BACKGROUND);
-    public static final Color HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_UNDERLINE = ActiveTheme.color(ThemeRole.SECTION_TAB_ACTIVE_UNDERLINE);
+    public static Color HUD_COLOR_ROLE_DISABLED_ICON;
+    public static Color HUD_COLOR_ROLE_TABLE_CELL_HOVER_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_INFORMATION_MARK;
+    public static Color HUD_COLOR_ROLE_MAIN_TAB_ACTIVE_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_BACKGROUND;
+    public static Color HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_UNDERLINE;
     /** Active left-of-thumb portion of a HudSlider track; this is a level indicator, not a danger signal. */
-    public static final Color HUD_COLOR_ROLE_SLIDER_VALUE_TRACK = ActiveTheme.color(ThemeRole.SLIDER_VALUE_TRACK);
+    public static Color HUD_COLOR_ROLE_SLIDER_VALUE_TRACK;
     /**
      * Plaque behind a HudSlider track, on which the rail and value fill are drawn.
      */
-    public static final Color HUD_COLOR_ROLE_SLIDER_TRACK_BACKGROUND = ActiveTheme.color(ThemeRole.SLIDER_TRACK_BACKGROUND);
+    public static Color HUD_COLOR_ROLE_SLIDER_TRACK_BACKGROUND;
     /** Commander chat lane text (left cards + input caret). Green, distinct from the AI (blue) lane. */
-    public static final Color HUD_COLOR_ROLE_USER_INPUT_LOG_TEXT = ActiveTheme.color(ThemeRole.USER_INPUT_LOG_TEXT);
+    public static Color HUD_COLOR_ROLE_USER_INPUT_LOG_TEXT;
     /** Commander chat lane marker/rail (left rail + bottom prompt glyph); own role so it can diverge from text. */
-    public static final Color HUD_COLOR_ROLE_COMMANDER_MARKER = ActiveTheme.color(ThemeRole.COMMANDER_MARKER);
-    public static final Color HUD_COLOR_ROLE_ASSISTANT_RESPONSE_LOG_TEXT = ActiveTheme.color(ThemeRole.ASSISTANT_RESPONSE_LOG_TEXT);
+    public static Color HUD_COLOR_ROLE_COMMANDER_MARKER;
+    public static Color HUD_COLOR_ROLE_ASSISTANT_RESPONSE_LOG_TEXT;
     /** Quiet, but still readable text: 5:1 on the application background, the floor for body text being 4.5:1. */
-    public static final Color HUD_COLOR_ROLE_SYSTEM_LOG_TEXT = ActiveTheme.color(ThemeRole.SYSTEM_LOG_TEXT);
-    public static final Color HUD_COLOR_ROLE_SYSTEM_LOG_TIMESTAMP_TEXT = ActiveTheme.color(ThemeRole.SYSTEM_LOG_TIMESTAMP_TEXT);
+    public static Color HUD_COLOR_ROLE_SYSTEM_LOG_TEXT;
+    public static Color HUD_COLOR_ROLE_SYSTEM_LOG_TIMESTAMP_TEXT;
+
+    static {
+        reload();
+    }
+
+    /**
+     * Reads every colour role from the active theme again. {@link ActiveTheme#switchTo} calls it; the components
+     * already built keep the colours they were given until they are built again.
+     */
+    static void reload() {
+        HUD_COLOR_ROLE_APPLICATION_BACKGROUND = ActiveTheme.color(ThemeRole.APPLICATION_BACKGROUND);
+        HUD_COLOR_ROLE_PANEL_BACKGROUND = ActiveTheme.color(ThemeRole.PANEL_BACKGROUND);
+        HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND = ActiveTheme.color(ThemeRole.TABLE_CELL_BACKGROUND);
+        HUD_COLOR_ROLE_FIELD_BACKGROUND = ActiveTheme.color(ThemeRole.FIELD_BACKGROUND);
+        HUD_COLOR_ROLE_LOG_BACKGROUND = ActiveTheme.color(ThemeRole.LOG_BACKGROUND);
+        HUD_COLOR_ROLE_PRIMARY_TEXT = ActiveTheme.color(ThemeRole.PRIMARY_TEXT);
+        HUD_COLOR_ROLE_SHIP_NAME_TEXT = ActiveTheme.color(ThemeRole.SHIP_NAME_TEXT);
+        HUD_COLOR_ROLE_DIALOG_TITLE_TEXT = ActiveTheme.color(ThemeRole.DIALOG_TITLE_TEXT);
+        HUD_COLOR_ROLE_BUTTON_TEXT = ActiveTheme.color(ThemeRole.BUTTON_TEXT);
+        HUD_COLOR_ROLE_SECONDARY_TEXT = ActiveTheme.color(ThemeRole.SECONDARY_TEXT);
+        HUD_COLOR_ROLE_READOUT_LABEL = ActiveTheme.color(ThemeRole.READOUT_LABEL);
+        HUD_COLOR_ROLE_CREDITS_TEXT = ActiveTheme.color(ThemeRole.CREDITS_TEXT);
+        HUD_COLOR_ROLE_PRIMARY_ACTION = ActiveTheme.color(ThemeRole.PRIMARY_ACTION);
+        HUD_COLOR_ROLE_ACCENT_FILL = ActiveTheme.color(ThemeRole.ACCENT_FILL);
+        HUD_COLOR_ROLE_VALUE_TEXT = ActiveTheme.color(ThemeRole.VALUE_TEXT);
+        HUD_COLOR_ROLE_MONOSPACE_TEXT = ActiveTheme.color(ThemeRole.MONOSPACE_TEXT);
+        HUD_COLOR_ROLE_SELECTED_TEXT = ActiveTheme.color(ThemeRole.SELECTED_TEXT);
+        HUD_COLOR_ROLE_MODAL_SCRIM = ActiveTheme.color(ThemeRole.MODAL_SCRIM);
+        HUD_COLOR_ROLE_SECONDARY_PANEL_BACKGROUND = ActiveTheme.color(ThemeRole.SECONDARY_PANEL_BACKGROUND);
+        HUD_COLOR_ROLE_DIALOG_BODY_BACKGROUND = ActiveTheme.color(ThemeRole.DIALOG_BODY_BACKGROUND);
+        HUD_COLOR_ROLE_DIALOG_HEADER_BACKGROUND = ActiveTheme.color(ThemeRole.DIALOG_HEADER_BACKGROUND);
+        HUD_COLOR_ROLE_DIALOG_FRAME_BORDER = ActiveTheme.color(ThemeRole.DIALOG_FRAME_BORDER);
+        HUD_COLOR_ROLE_FRAME_BORDER = ActiveTheme.color(ThemeRole.FRAME_BORDER);
+        HUD_COLOR_ROLE_SECONDARY_BORDER = ActiveTheme.color(ThemeRole.SECONDARY_BORDER);
+        HUD_COLOR_ROLE_CONTROL_DECORATION = ActiveTheme.color(ThemeRole.CONTROL_DECORATION);
+        HUD_COLOR_ROLE_SELECTION_BACKGROUND = ActiveTheme.color(ThemeRole.SELECTION_BACKGROUND);
+        HUD_COLOR_ROLE_INPUT_FOCUS = ActiveTheme.color(ThemeRole.INPUT_FOCUS);
+        HUD_COLOR_ROLE_PANEL_SEPARATOR = ActiveTheme.color(ThemeRole.PANEL_SEPARATOR);
+        HUD_COLOR_ROLE_PRIMARY_BUTTON_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_BACKGROUND);
+        HUD_COLOR_ROLE_PRIMARY_BUTTON_HOVER_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_HOVER_BACKGROUND);
+        HUD_COLOR_ROLE_PRIMARY_BUTTON_PRESSED_BACKGROUND = ActiveTheme.color(ThemeRole.PRIMARY_BUTTON_PRESSED_BACKGROUND);
+        HUD_COLOR_ROLE_INFORMATION = ActiveTheme.color(ThemeRole.INFORMATION);
+        HUD_COLOR_ROLE_ASSIGNED_INPUT_BACKGROUND = ActiveTheme.color(ThemeRole.ASSIGNED_INPUT_BACKGROUND);
+        HUD_COLOR_ROLE_SUCCESS = ActiveTheme.color(ThemeRole.SUCCESS);
+        HUD_COLOR_ROLE_WARNING = ActiveTheme.color(ThemeRole.WARNING);
+        HUD_COLOR_ROLE_DANGER = ActiveTheme.color(ThemeRole.DANGER);
+        HUD_COLOR_ROLE_DISABLED = ActiveTheme.color(ThemeRole.DISABLED);
+        HUD_COLOR_ROLE_TABLE_CELL_HOVER_BACKGROUND = ActiveTheme.color(ThemeRole.TABLE_CELL_HOVER_BACKGROUND);
+        HUD_COLOR_ROLE_INFORMATION_MARK = ActiveTheme.color(ThemeRole.INFORMATION_MARK);
+        HUD_COLOR_ROLE_MAIN_TAB_ACTIVE_BACKGROUND = ActiveTheme.color(ThemeRole.MAIN_TAB_ACTIVE_BACKGROUND);
+        HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_BACKGROUND = ActiveTheme.color(ThemeRole.SECTION_TAB_ACTIVE_BACKGROUND);
+        HUD_COLOR_ROLE_SECTION_TAB_ACTIVE_UNDERLINE = ActiveTheme.color(ThemeRole.SECTION_TAB_ACTIVE_UNDERLINE);
+        HUD_COLOR_ROLE_SLIDER_VALUE_TRACK = ActiveTheme.color(ThemeRole.SLIDER_VALUE_TRACK);
+        HUD_COLOR_ROLE_SLIDER_TRACK_BACKGROUND = ActiveTheme.color(ThemeRole.SLIDER_TRACK_BACKGROUND);
+        HUD_COLOR_ROLE_USER_INPUT_LOG_TEXT = ActiveTheme.color(ThemeRole.USER_INPUT_LOG_TEXT);
+        HUD_COLOR_ROLE_COMMANDER_MARKER = ActiveTheme.color(ThemeRole.COMMANDER_MARKER);
+        HUD_COLOR_ROLE_ASSISTANT_RESPONSE_LOG_TEXT = ActiveTheme.color(ThemeRole.ASSISTANT_RESPONSE_LOG_TEXT);
+        HUD_COLOR_ROLE_SYSTEM_LOG_TEXT = ActiveTheme.color(ThemeRole.SYSTEM_LOG_TEXT);
+        HUD_COLOR_ROLE_SYSTEM_LOG_TIMESTAMP_TEXT = ActiveTheme.color(ThemeRole.SYSTEM_LOG_TIMESTAMP_TEXT);
+        HUD_COLOR_ROLE_DISABLED_ICON = new Color(
+                HUD_COLOR_ROLE_DISABLED.getRed(), HUD_COLOR_ROLE_DISABLED.getGreen(), HUD_COLOR_ROLE_DISABLED.getBlue(), 128);
+    }
 
     public static final int HUD_GAP = 8;
     /** Tight gap between adjacent compact controls (e.g. icon actions in a section header). */

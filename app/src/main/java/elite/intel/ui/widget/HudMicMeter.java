@@ -73,9 +73,6 @@ public class HudMicMeter extends JComponent {
      */
     private static final double MARGINAL_BAND_DB = 1.2;
 
-    /** Grey peak-hold trail (dimmed white toward the background). */
-    private static final Color PEAK_TRAIL = mix(HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT, HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND, 0.60);
-
     // Frame state, all in dBFS - written on the audio-monitor bus thread, read on the EDT.
     private volatile double currentRmsDb = Double.NEGATIVE_INFINITY;
     private volatile double noiseFloorDb = Double.NEGATIVE_INFINITY;
@@ -252,7 +249,7 @@ public class HudMicMeter extends JComponent {
                 if (i <= peakSeg) {
                     peakColor = (i == peakSeg)
                             ? ((clipping || peakDb >= CLIP_DBFS) ? HudPalette.HUD_COLOR_ROLE_DANGER : HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT)
-                            : PEAK_TRAIL;
+                            : peakTrail();
                 } else {
                     peakColor = HudPalette.HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND;
                 }
@@ -346,4 +343,10 @@ public class HudMicMeter extends JComponent {
         g2.fillRect(scaleW, y, meterRight - scaleW, HudPalette.HUD_BORDER_THICKNESS);
         g2.drawString(label, scaleW - fm.stringWidth(label) - HudPalette.HUD_GAP, y + fm.getAscent() / 2);
     }
+
+    /** Grey peak-hold trail (dimmed white toward the background). WHY read on use: a theme applies live. */
+    private static Color peakTrail() {
+        return mix(HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT, HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND, 0.60);
+    }
+
 }

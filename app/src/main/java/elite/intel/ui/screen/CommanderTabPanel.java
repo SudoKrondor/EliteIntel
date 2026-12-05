@@ -166,6 +166,9 @@ public class CommanderTabPanel extends JPanel {
     private ToggleTreePanel announcementsPanel;
     private ExoMasteryTabPanel exoMasteryPanel;
     private MassacreSetsTabPanel massacreSetsPanel;
+    private LocationBookmarksTabPanel bookmarksPanel;
+    /** The section tabs, read and set across a rebuild for a colour theme ({@link #selectedSection}). */
+    private JTabbedPane sectionTabs;
     private JTable fleetTable;
     private FleetTableModel fleetTableModel;
     /**
@@ -180,6 +183,24 @@ public class CommanderTabPanel extends JPanel {
     public CommanderTabPanel() {
         buildUi();
         UiBus.register(this);
+    }
+
+    /** Leaves the UI bus, with the sections that joined it: the window is being rebuilt. On the EDT. */
+    public void dispose() {
+        UiBus.unregister(this);
+        exoMasteryPanel.dispose();
+        massacreSetsPanel.dispose();
+        bookmarksPanel.dispose();
+    }
+
+    /** The section showing, so a rebuild for a colour theme can come back to it. On the EDT. */
+    public int selectedSection() {
+        return sectionTabs.getSelectedIndex();
+    }
+
+    /** Shows the section {@link #selectedSection} gave, if this build has it. On the EDT. */
+    public void selectSection(int index) {
+        if (index >= 0 && index < sectionTabs.getTabCount()) sectionTabs.setSelectedIndex(index);
     }
 
     /**
@@ -308,6 +329,7 @@ public class CommanderTabPanel extends JPanel {
         // The fleet grid is the one that grows with the window, so the tabs take the centre and the
         // toggle pages sit at the top of theirs.
         JTabbedPane tabs = AppTheme.makeSectionTabs();
+        sectionTabs = tabs;
         tabs.setTabPlacement(JTabbedPane.TOP);
         tabs.addTab(getText("player.tab.fleetManagement"), fleetTab);
         tabs.addTab(getText("player.tab.globalShipSettings"), HudScrollingPage.scrollPane(buildShipSettingsPanel()));
@@ -317,7 +339,8 @@ public class CommanderTabPanel extends JPanel {
         massacreSetsPanel = new MassacreSetsTabPanel();
         tabs.addTab(getText("player.tab.massacreSets"), HudScrollingPage.scrollPane(massacreSetsPanel));
         // Like the fleet grid, a table that grows with the window: no scrolling page around it.
-        tabs.addTab(getText("player.tab.bookmarks"), new LocationBookmarksTabPanel());
+        bookmarksPanel = new LocationBookmarksTabPanel();
+        tabs.addTab(getText("player.tab.bookmarks"), bookmarksPanel);
         colorThemesTab().ifPresent(tab -> tabs.addTab(getText("player.tab.colorThemes"), tab));
 
         JPanel tabsHolder = transparentPanel(new BorderLayout());

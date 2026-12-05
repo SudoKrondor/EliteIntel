@@ -11,6 +11,7 @@ import elite.intel.ui.event.*;
 import elite.intel.ui.inputmonitor.InputMonitorTabPanel;
 import elite.intel.ui.screen.bindings.LeavePrompt;
 import elite.intel.ui.support.GameClockWarning;
+import elite.intel.ui.theme.ActiveTheme;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudGlyphs;
 import elite.intel.ui.theme.HudLookAndFeel;
@@ -307,11 +308,30 @@ public class AppView extends JFrame implements AppViewInterface {
         SwingUtilities.invokeLater(this::rebuildUi);
     }
 
+    /**
+     * The commander applied a colour theme: the palette takes its colours and the window is built again in them, in
+     * one task on the event thread so nothing paints half-switched. WHY a rebuild: most components take their colours
+     * when they are built. The commander stays where they were - on Commander → Color Themes, where they clicked Apply.
+     */
+    @Subscribe
+    public void onColorThemeApplied(ColorThemeAppliedEvent event) {
+        SwingUtilities.invokeLater(() -> {
+            int mainTab = mainTabs.getSelectedIndex();
+            int commanderSection = commanderTabPanel.selectedSection();
+            ActiveTheme.switchTo(event.theme());
+            rebuildUi();
+            if (mainTab >= 0 && mainTab < mainTabs.getTabCount()) mainTabs.setSelectedIndex(mainTab);
+            commanderTabPanel.selectSection(commanderSection);
+        });
+    }
+
     private void rebuildUi() {
         // Rebuilt panels/controllers register with EventBus; dispose old instances first to avoid duplicate subscribers.
         if (topStatusBar != null) topStatusBar.dispose();
         if (aiTabController != null) aiTabController.dispose();
         if (aiTabPanel != null) aiTabPanel.dispose();
+        if (commanderTabPanel != null) commanderTabPanel.dispose();
+        if (jukeboxTabPanel != null) jukeboxTabPanel.dispose();
         if (bindingsTabPanel != null) bindingsTabPanel.dispose();
         if (servicesTabPanel != null) servicesTabPanel.dispose();
         if (usageStatsTabPanel != null) usageStatsTabPanel.dispose();

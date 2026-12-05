@@ -4,7 +4,7 @@ import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.dialog.HudColorChooserDialog;
 import elite.intel.ui.dialog.HudConfirmDialog;
-import elite.intel.ui.event.RelaunchRequestedEvent;
+import elite.intel.ui.event.ColorThemeAppliedEvent;
 import elite.intel.ui.i18n.MultiLingualTextProvider;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.ColorTheme;
@@ -23,7 +23,6 @@ import elite.intel.ui.widget.HudColorSwatch;
 import elite.intel.ui.widget.HudFooter;
 import elite.intel.ui.widget.HudPanel;
 import elite.intel.ui.widget.HudSection;
-import elite.intel.util.AppRelauncher;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -50,8 +49,8 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * in the middle (click any part to change its colour), its colours on the right, and Revert, Save and Apply below.
  * <p>
  * The built-in themes cannot be changed: the first change to one goes into a copy, which the list then selects.
- * Applying a theme stores it as the one in use and offers to restart, because the app reads its colours once, at
- * startup ({@code ActiveTheme}). See {@code docs/COLOR_THEMES.md}.
+ * Applying a theme stores it as the one in use and switches the app to it at once: the window is rebuilt in its
+ * colours ({@link ColorThemeAppliedEvent}), this tab with it. See {@code docs/COLOR_THEMES.md}.
  */
 public final class ColorThemesTabPanel extends JPanel {
 
@@ -67,8 +66,6 @@ public final class ColorThemesTabPanel extends JPanel {
 
     private final ThemeLibrary library;
     private final SystemSession session = SystemSession.getInstance();
-    /** WHY kept: the app draws in the theme it started with until it restarts, whatever is chosen since. */
-    private final String startedWithId;
 
     private final DefaultListModel<Entry> listModel = new DefaultListModel<>();
     private final JList<Entry> list = new JList<>(listModel);
@@ -77,7 +74,6 @@ public final class ColorThemesTabPanel extends JPanel {
     private final JPanel contrastWarnings = transparentPanel(new GridLayout(0, 1, 0, GAP / 2));
     /** WHY hidden when there are no warnings: a "hard to read" heading over an all-clear line contradicts it. */
     private final JComponent contrastTitle = hint(getText("themes.contrast.title"), 0);
-    private final JLabel status = new JLabel();
 
     private final JButton renameButton = makeButtonSubtle(getText("themes.button.rename"));
     private final JButton deleteButton = makeButtonSubtle(getText("themes.button.delete"));
@@ -85,7 +81,7 @@ public final class ColorThemesTabPanel extends JPanel {
     private final JButton saveButton = makeButtonSubtle(getText("themes.button.save"));
     private final JButton applyButton = makeButton(getText("themes.button.apply"));
 
-    /** The theme in use as stored, read again whenever it may have changed: the list marks it on every repaint. */
+    /** The theme in use, which the app is drawn in: the list marks it on every repaint. */
     private String activeId;
     private Entry selected;
     private ThemeDraft draft;
@@ -98,11 +94,10 @@ public final class ColorThemesTabPanel extends JPanel {
         super(new BorderLayout(GAP, GAP));
         setOpaque(false);
         this.library = new ThemeLibrary(themesFolder);
-        this.startedWithId = session.getUiTheme();
-        this.activeId = startedWithId;
+        this.activeId = session.getUiTheme();
         this.preview = new ThemePreviewPane(session.getLanguage(), this::changeRole);
         buildUi();
-        reload(startedWithId);
+        reload(activeId);
     }
 
     // -- Layout ----------------------------------------------------------------
@@ -111,9 +106,7 @@ public final class ColorThemesTabPanel extends JPanel {
         add(listSection(), BorderLayout.WEST);
         add(previewSection(), BorderLayout.CENTER);
         add(colorsSection(), BorderLayout.EAST);
-        status.setForeground(HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
-        status.putClientProperty(AppTheme.HUD_LOCKED_FOREGROUND, Boolean.TRUE);
-        add(HudFooter.build(false, null, status, List.of(revertButton, saveButton, applyButton)), BorderLayout.SOUTH);
+        add(HudFooter.build(false, null, null, List.of(revertButton, saveButton, applyButton)), BorderLayout.SOUTH);
         revertButton.addActionListener(e -> revert());
         saveButton.addActionListener(e -> save());
         applyButton.addActionListener(e -> apply());
@@ -292,25 +285,15 @@ public final class ColorThemesTabPanel extends JPanel {
         }
     }
 
-    /** Saves the theme, makes it the one in use, and offers to restart: the app reads its colours at startup. */
+    /**
+     * Saves the theme, makes it the one in use, and switches the app to it. WHY no message: the window changes colour
+     * in front of the commander, which says it better.
+     */
     private void apply() {
         if (!save()) return;
         setActive(selected.id());
-        reload(selected.id());
-        String chosen = getText("themes.apply.message", displayName(selected));
-        if (!AppRelauncher.canRelaunch()) {
-            HudConfirmDialog.info(this, getText("themes.apply.title"),
-                    chosen + "\n\n" + getText("themes.apply.restartByHand"), getText("button.ok"));
-            return;
-        }
-        HudConfirmDialog.Result answer = HudConfirmDialog.show(this, getText("themes.apply.title"), chosen,
-                getText("themes.apply.restartNow"), null, getText("themes.apply.later"));
-        if (answer == HudConfirmDialog.Result.PRIMARY) restart();
-    }
-
-    private void restart() {
-        UiBus.publish(new RelaunchRequestedEvent(() -> HudConfirmDialog.info(this, getText("themes.apply.title"),
-                getText("themes.apply.restartByHand"), getText("button.ok"))));
+        // WHY no reload here: the rebuild makes this tab again, on the theme now in use.
+        UiBus.publish(new ColorThemeAppliedEvent(selected.theme()));
     }
 
     // -- The list's actions ----------------------------------------------------
@@ -356,9 +339,10 @@ public final class ColorThemesTabPanel extends JPanel {
         }
         try {
             library.delete(selected);
-            if (inUse) setActive(ThemeStore.DEFAULT_ID);
             draft = null;
+            if (inUse) setActive(ThemeStore.DEFAULT_ID);
             reload(ThemeStore.DEFAULT_ID);
+            if (inUse) UiBus.publish(new ColorThemeAppliedEvent(ColorTheme.DEFAULT));
         } catch (IOException e) {
             log.error("Could not delete colour theme {}", selected.id(), e);
             error("themes.error.save", e);
@@ -434,7 +418,6 @@ public final class ColorThemesTabPanel extends JPanel {
         revertButton.setEnabled(dirty);
         saveButton.setEnabled(own && dirty);
         applyButton.setEnabled(dirty || !selected.id().equals(activeId));
-        status.setText(startedWithId.equals(activeId) ? "" : getText("themes.status.pendingRestart"));
         list.repaint();
     }
 
@@ -612,20 +595,15 @@ public final class ColorThemesTabPanel extends JPanel {
         return label;
     }
 
-    /**
-     * A theme's name, and a mark on the one the app is drawn in ("in use") and on one applied since, which the app
-     * draws from its next start ("after restart").
-     */
+    /** A theme's name, and a mark on the one the app is drawn in ("in use"). */
     private final class EntryRenderer extends DefaultListCellRenderer {
         @Override
         public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected,
                                                       boolean cellHasFocus) {
             Entry entry = (Entry) value;
             String text = displayName(entry);
-            if (entry.id().equals(startedWithId)) {
+            if (entry.id().equals(activeId)) {
                 text += "  ·  " + MultiLingualTextProvider.getText("themes.list.inUse");
-            } else if (entry.id().equals(activeId)) {
-                text += "  ·  " + MultiLingualTextProvider.getText("themes.list.afterRestart");
             }
             return super.getListCellRendererComponent(list, text, index, isSelected, cellHasFocus);
         }
