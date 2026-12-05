@@ -7,6 +7,7 @@ import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.util.Ranks;
+import elite.intel.util.SpokenName;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -126,7 +127,7 @@ public class PromptFactory implements AiPromptFactory {
         StringBuilder sb = new StringBuilder();
         String carrierName = playerSession.getFleetCarrierData() != null ? playerSession.getFleetCarrierData().getCarrierName() : null;
         if (carrierName != null && !carrierName.isEmpty()) {
-            sb.append("Our home base ").append(carrierName);
+            sb.append("Our home base ").append(SpokenName.of(carrierName));
         }
         appendContext(sb, "me");
         return sb.toString();

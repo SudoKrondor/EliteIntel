@@ -8,6 +8,7 @@ import elite.intel.gameapi.journal.events.DockingGrantedEvent;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
+import elite.intel.util.SpokenName;
 
 import java.util.Optional;
 
@@ -32,7 +33,8 @@ public class DockingRequestGrantedSubscriber {
             String carrierName = carrier.getCarrierName();
             GameEventBus.publish(new RadioTransmissionEvent(
                     localizedEvent("event.docking.trafficControl",
-                            carrierName,
+                            // The game writes a carrier's name in capitals, which the voice spells (#138).
+                            SpokenName.of(carrierName),
                             event.getLandingPad(),
                             localizedEvent("event.docking.welcomeHome", playerName)),
                     language,

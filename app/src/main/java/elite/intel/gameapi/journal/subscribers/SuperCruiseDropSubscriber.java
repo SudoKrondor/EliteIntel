@@ -6,6 +6,7 @@ import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.gameapi.journal.events.SupercruiseDestinationDropEvent;
 import elite.intel.session.PlayerSession;
+import elite.intel.util.SpokenName;
 import elite.intel.util.StringUtls;
 
 public class SuperCruiseDropSubscriber {
@@ -30,7 +31,7 @@ public class SuperCruiseDropSubscriber {
 
             String carrierName = playerSession.getFleetCarrierData().getCarrierName();
             if (carrierName != null && event.getType().toUpperCase().startsWith(carrierName.toUpperCase())) {
-                EventNarrator.say(StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", StringUtls.capitalizeWords(carrierName)));
+                EventNarrator.say(StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", SpokenName.of(carrierName)));
             }
         });
     }

@@ -15,6 +15,7 @@ import elite.intel.gameapi.i18n.EventsTextProvider;
 import elite.intel.gameapi.journal.events.ReceiveTextEvent;
 import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSession;
+import elite.intel.util.SpokenName;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -96,7 +97,9 @@ public class TransmissionReceivedSubscriber {
                         // the client's language too: one line, one language, read in it.
                         GameEventBus.publish(new RadioTransmissionEvent(
                                 EventsTextProvider.getText(clientLanguage, "event.transmission.trafficControl",
-                                        source, event.getMessageLocalised()),
+                                        // A carrier signs in capitals ("LONE WOLF GHY-L8X"), which the
+                                        // voice spells (#138). The label keeps the game's spelling.
+                                        SpokenName.of(source), event.getMessageLocalised()),
                                 clientLanguage,
                                 localizedEvent("event.trafficControl.speaker", source),
                                 voice, reserved, pilot));

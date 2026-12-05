@@ -120,7 +120,7 @@ public class StringUtls {
         String spokenName = spokenNameOrCommander(language);
         String safeShipName = shipName == null || shipName.isBlank()
                 ? MultiLingualTextProvider.getText(language, "speech.shipFallback")
-                : shipName;
+                : SpokenName.of(shipName);
         // WHY: the intro no longer carries an honorific. The honorific lookup resolves only for English
         // (its maps are keyed by English rank names while the rank map is localized), so every non-English
         // locale rendered a trailing "null". Dropping the title keeps the greeting clean in all languages.
@@ -141,7 +141,7 @@ public class StringUtls {
         String spokenName = spokenNameOrCommander(language);
         String safeCarrierName = carrierName == null || carrierName.isBlank()
                 ? MultiLingualTextProvider.getText(language, "speech.shipFallback")
-                : carrierName;
+                : SpokenName.of(carrierName);
         return MultiLingualTextProvider.getText(
                 language,
                 "speech.carrierTrafficControl",

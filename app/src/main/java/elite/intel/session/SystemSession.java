@@ -14,6 +14,7 @@ import elite.intel.db.managers.ShipManager;
 import elite.intel.db.util.Database;
 import elite.intel.i18n.Language;
 import elite.intel.util.Cypher;
+import elite.intel.util.SpokenName;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -392,7 +393,7 @@ public class SystemSession {
      */
     public String getDesignation() {
         ShipDao.Ship ship = shipManager.getShip();
-        return ship == null ? null : ship.getShipName();
+        return ship == null ? null : SpokenName.of(ship.getShipName());
     }
 
 

@@ -9,6 +9,7 @@ import elite.intel.gameapi.journal.events.dto.BioSampleDto;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Position;
 import elite.intel.session.Status;
+import elite.intel.util.SpokenName;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
@@ -104,6 +105,6 @@ public class BioSampleTrackingSubscriber {
     private String shipName() {
         var loadout = playerSession.getShipLoadout();
         String name = loadout == null ? null : loadout.getShipName();
-        return name == null || name.isBlank() ? "The ship" : name;
+        return name == null || name.isBlank() ? "The ship" : SpokenName.of(name);
     }
 }
