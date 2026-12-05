@@ -68,30 +68,100 @@ public class UINavigator {
         }
 
         tracker.notifyEliteIntelOpeningPanel(panel);
-        // Only send the open keystroke if the game doesn't already report this panel open.
-        // openPanel() is a toggle - sending it while the panel is open would close it.
-        if (status.getGuiFocus() != panel) {
-            for (int attempt = 1; attempt <= PANEL_OPEN_MAX_ATTEMPTS; attempt++) {
-                boolean bound = openPanel(panel);
-                if (waitForPanel(panel)) break;
-                if (!bound) {
-                    // The panel key is unbound in the game: retrying only re-sends the same key and
-                    // re-announces "key binding not found" (InputSequenceExecutor already announced once).
-                    // A missing binding is permanent, so fail fast instead of spamming attempts.
-                    log.warn("Panel {} key is unbound; aborting after one attempt", panel);
-                    break;
-                }
-                log.warn("Panel {} did not open after {}ms (attempt {}/{}), retrying",
-                        panel, PANEL_OPEN_TIMEOUT_MS, attempt, PANEL_OPEN_MAX_ATTEMPTS);
-            }
-            sleep(PANEL_SETTLE_MS);
-        }
+        pressOpenUntilShown(panel);
 
         // Panel is now open. Per design contract it is always on the default tab.
         state.resetToDefault();
 
         navigateToTargetTab(panel, target);
         inputDelay(250);
+    }
+
+    /**
+     * Opens a panel and leaves it on whatever tab the game shows, touching no tab and assuming none.
+     * <p>
+     * WHY: the game reopens a panel on the tab it was last left on, which only Elite-Intel's own closes keep
+     * at the default. A caller that cannot afford a wrong guess (the docking request) opens it this way and moves
+     * only from a tab the tracker knows ({@link #navigateIfTabKnown}).
+     *
+     * @return true once the game reports the panel open
+     */
+    public boolean openOnRememberedTab(GuiFocus panel) {
+        if (tracker.getState(panel) == null) {
+            throw new IllegalArgumentException("No tab-tracked panel for GuiFocus: " + panel);
+        }
+        tracker.notifyEliteIntelOpeningPanel(panel);
+        pressOpenUntilShown(panel);
+        return status.getGuiFocus() == panel;
+    }
+
+    /**
+     * Moves an open panel to a tab when the tracker knows which tab it is on, and does nothing otherwise.
+     *
+     * @return true if the tracker knew the tab and the steps were sent
+     */
+    public boolean navigateIfTabKnown(GuiFocus panel, PanelTab target) {
+        PanelState<?> state = tracker.getState(panel);
+        if (state == null || !state.isKnown()) {
+            return false;
+        }
+        navigateToTargetTab(panel, target);
+        return true;
+    }
+
+    /**
+     * Records that an open panel is proven to be on the given tab, so {@link #closeAndRestore} can step back
+     * to the default from there.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void confirmTab(GuiFocus panel, PanelTab tab) {
+        PanelState state = tracker.getState(panel);
+        if (state != null) {
+            state.recordTab((Enum & PanelTab) tab);
+        }
+    }
+
+    /**
+     * Closes a panel whose tab is not known, leaving it where it is and the tracker saying so.
+     * Sends the panel key only while the game reports the panel open, since that key is a toggle.
+     */
+    public void closeOnUnknownTab(GuiFocus panel) {
+        PanelState<?> state = tracker.getState(panel);
+        if (status.getGuiFocus() == panel) {
+            closePanel(panel);
+            inputDelay(RANDOM_MAX);
+        }
+        tracker.notifyEliteIntelClosedPanel();
+        if (state != null) {
+            state.markUnknown();
+        }
+    }
+
+    /**
+     * Sends the panel's open key until the game reports it open, unless it already does.
+     * openPanel() is a toggle - sending it while the panel is open would close it.
+     */
+    private void pressOpenUntilShown(GuiFocus panel) {
+        if (status.getGuiFocus() == panel) {
+            tracker.notifyEliteIntelOpenSettled();
+            return;
+        }
+        for (int attempt = 1; attempt <= PANEL_OPEN_MAX_ATTEMPTS; attempt++) {
+            boolean bound = openPanel(panel);
+            if (waitForPanel(panel)) break;
+            if (!bound) {
+                // The panel key is unbound in the game: retrying only re-sends the same key and
+                // re-announces "key binding not found" (InputSequenceExecutor already announced once).
+                // A missing binding is permanent, so fail fast instead of spamming attempts.
+                log.warn("Panel {} key is unbound; aborting after one attempt", panel);
+                break;
+            }
+            log.warn("Panel {} did not open after {}ms (attempt {}/{}), retrying",
+                    panel, PANEL_OPEN_TIMEOUT_MS, attempt, PANEL_OPEN_MAX_ATTEMPTS);
+        }
+        // The tracker has seen the panel arrive by now (it hears GuiFocus before Status does), or never will.
+        tracker.notifyEliteIntelOpenSettled();
+        sleep(PANEL_SETTLE_MS);
     }
 
 
@@ -288,6 +358,7 @@ public class UINavigator {
     }
 
     private void closePanel(GuiFocus panel) {
+        tracker.notifyEliteIntelClosingPanel(panel);
         // Pressing the panel's own open key again closes it
         openPanel(panel);
     }

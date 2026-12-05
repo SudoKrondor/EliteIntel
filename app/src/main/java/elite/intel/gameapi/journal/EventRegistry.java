@@ -56,6 +56,8 @@ public class EventRegistry {
         registerEvent("Docked", DockedEvent.class);
         registerEvent("Undocked", UndockedEvent.class);
         registerEvent("DockingGranted", DockingGrantedEvent.class);
+        registerEvent("DockingRequested", DockingRequestedEvent.class);
+        registerEvent("DockingDenied", DockingDeniedEvent.class);
         registerEvent("DockSRV", DockSRVEvent.class);
         registerEvent("LaunchSRV", LaunchSRVEvent.class);
         registerEvent("LaunchVessel", LaunchVesselEvent.class);
