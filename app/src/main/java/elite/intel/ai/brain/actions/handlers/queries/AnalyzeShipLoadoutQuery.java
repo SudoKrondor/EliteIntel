@@ -6,6 +6,7 @@ import elite.intel.gameapi.journal.events.dto.shiploadout.EngineeringDto;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ModuleDto;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
 import elite.intel.session.PlayerSession;
+import elite.intel.util.SpokenName;
 import elite.intel.util.StringUtls;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
@@ -173,7 +174,7 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
             }
 
             facts.put("shipMake", loadout.getShipMake());
-            facts.put("shipName", loadout.getShipName());
+            facts.put("shipName", SpokenName.of(loadout.getShipName()));
             facts.put("shipIdent", loadout.getShipIdent());
             facts.put("maxJumpRange", loadout.getMaxJumpRange());
             facts.put("cargoCapacity", loadout.getCargoCapacity());

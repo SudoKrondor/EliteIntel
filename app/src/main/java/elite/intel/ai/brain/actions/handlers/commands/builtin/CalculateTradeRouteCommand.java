@@ -11,6 +11,7 @@ import elite.intel.gameapi.search.spansh.traderoute.TradeRouteSearchCriteria;
 import elite.intel.gameapi.search.spansh.traderoute.TradeRouteTransaction;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
+import elite.intel.util.SpokenName;
 import elite.intel.util.StringUtls;
 import elite.intel.util.TTSFriendlyNumberConverter;
 
@@ -59,17 +60,17 @@ public final class CalculateTradeRouteCommand implements IntelCommand {
         VegaRuntime.narrator().filler(StringUtls.localizedResponse("handler.tradeRoute.calculating", criteria.getStation()), false);
 
         if (criteria.getStartingCapital() == 0) {
-            String shipName = playerSession.getShipLoadout().getShipName();
+            String shipName = SpokenName.of(playerSession.getShipLoadout().getShipName());
             return StringUtls.localizedResponse("handler.tradeRoute.noProfile", shipName);
         }
 
         if (criteria.getMaxJumps() == 0) {
-            String shipName = playerSession.getShipLoadout().getShipName();
+            String shipName = SpokenName.of(playerSession.getShipLoadout().getShipName());
             return StringUtls.localizedResponse("handler.tradeRoute.noStops", shipName);
         }
 
         if (criteria.getMaxLsFromArrival() == 0) {
-            String shipName = playerSession.getShipLoadout().getShipName();
+            String shipName = SpokenName.of(playerSession.getShipLoadout().getShipName());
             return StringUtls.localizedResponse("handler.tradeRoute.noDistance", shipName);
         }
 
