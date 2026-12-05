@@ -21,10 +21,19 @@ public class PanelStateTracker {
     private final PanelState<CenterPanel> centrePanel = new PanelState<>(CenterPanel.COMMANDER);
     private final PanelState<RightPanel> rightPanel = new PanelState<>(RightPanel.MAIN);
 
-    // True while EliteIntel is the one who opened the current panel.
-    // Set by UINavigator before dispatching the open keystroke.
-    // Cleared here when GuiFocus returns to NO_FOCUS.
-    private volatile boolean eliteIntelOpenedPanel = false;
+    // The panel EliteIntel is opening right now: set just before the open keystroke, and cleared once the game
+    // has shown it (or failed to). Only this one transition is ours; any other arrival at a panel is the player's.
+    // WHY not a flag held for as long as our panel stays open: a panel a command leaves open (show contacts) is
+    // the player's to close and reopen, and a flag still set then took the player's tab changes for ours.
+    private volatile GuiFocus openingPanel = null;
+
+    // The panel EliteIntel is closing right now: set just before the close keystroke, consumed when the game
+    // shows the panel gone. A stale one is harmless - the player can only close a panel they or we opened
+    // since, and either opening already settled what the tab is.
+    private volatile GuiFocus closingPanel = null;
+
+    // The focus the game last reported, so leaving a panel can be told apart from arriving at one.
+    private volatile GuiFocus lastFocus = GuiFocus.NO_FOCUS;
 
     // The panel EliteIntel most recently opened. Used by ClosePanelHandler
     // so a generic "close" command knows which panel to restore and close
@@ -51,22 +60,31 @@ public class PanelStateTracker {
 
     /**
      * Must be called whenever GuiFocus changes in the status event loop.
-     * If the player opened the panel (not EliteIntel), marks that panel's
-     * tab position as unknown since we can't observe where they navigated.
+     * A panel the player opened, or closed, has an unknown tab from then on: we cannot observe where they
+     * navigated while it was in their hands - including a panel a command opened and left open for them.
      */
     public void onGuiFocusChanged(GuiFocus newFocus) {
-        if (newFocus == GuiFocus.NO_FOCUS) {
-            //eliteIntelOpenedPanel = false;
+        GuiFocus left = lastFocus;
+        lastFocus = newFocus;
+        PanelState<?> leftState = getState(left);
+        if (leftState != null) {
+            if (closingPanel == left) {
+                closingPanel = null;
+            } else {
+                leftState.markUnknown();
+            }
+        }
+
+        PanelState<?> state = getState(newFocus);
+        if (state == null) {
             return;
         }
-        if (!eliteIntelOpenedPanel) {
-            // Player opened the panel - tab position is now unknown
-            PanelState<?> state = getState(newFocus);
-            if (state == null) {
-                return;
-            }
-            state.markUnknown();
+        if (openingPanel == newFocus) {
+            openingPanel = null;
+            return;
         }
+        // Player opened the panel - tab position is now unknown
+        state.markUnknown();
     }
 
     // -------------------------------------------------------------------------
@@ -77,15 +95,31 @@ public class PanelStateTracker {
      * Called by UINavigator just before it sends the open-panel keystroke.
      */
     public void notifyEliteIntelOpeningPanel(GuiFocus panel) {
-        eliteIntelOpenedPanel = true;
+        openingPanel = panel;
+        closingPanel = null;
         lastOpenedPanel = panel;
+    }
+
+    /**
+     * Called by UINavigator once the game has shown the panel it was opening, or given up on it, so a later
+     * opening of that panel counts as the player's.
+     */
+    public void notifyEliteIntelOpenSettled() {
+        openingPanel = null;
+    }
+
+    /**
+     * Called by UINavigator just before it sends the close-panel keystroke, so the panel going away is not
+     * taken for the player closing it.
+     */
+    public void notifyEliteIntelClosingPanel(GuiFocus panel) {
+        closingPanel = panel;
     }
 
     /**
      * Called by UINavigator just after it sends the close-panel keystroke.
      */
     public void notifyEliteIntelClosedPanel() {
-        eliteIntelOpenedPanel = false;
         lastOpenedPanel = null;
     }
 
@@ -114,10 +148,6 @@ public class PanelStateTracker {
      */
     public GuiFocus getLastOpenedPanel() {
         return lastOpenedPanel;
-    }
-
-    public boolean isEliteIntelOpenedPanel() {
-        return eliteIntelOpenedPanel;
     }
 
     public PanelState<?> getState(GuiFocus panel) {

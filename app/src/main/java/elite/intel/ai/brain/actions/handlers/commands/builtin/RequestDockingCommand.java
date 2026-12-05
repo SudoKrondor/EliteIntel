@@ -8,9 +8,8 @@ import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
-import elite.intel.session.StatusFlags;
-import elite.intel.session.ui.LeftPanel;
 import elite.intel.session.ui.UINavigator;
+import elite.intel.util.StringUtls;
 
 /**
  * Stage-4b self-describing command for "request docking".
@@ -41,21 +40,8 @@ public final class RequestDockingCommand implements IntelCommand {
 
     @Override
     public String execute(JsonObject params, String responseText) {
-        if(status.isInMainShip()){
-            navigator.assumeDefaultState(StatusFlags.GuiFocus.EXTERNAL_PANEL);
-            // Open contacts before navigating to the station docking request.
-            navigator.openAndNavigate(StatusFlags.GuiFocus.EXTERNAL_PANEL, LeftPanel.CONTACTS);
-            GameControllerBus.publish(GameInputSequenceEvent.of(
-                    // Navigate within contacts to the station entry.
-                    GameInputStep.bindingTap(Bindings.GameCommand.BINDING_UI_DOWN.getGameBinding()),
-                    GameInputStep.bindingHold(Bindings.GameCommand.BINDING_UI_UP.getGameBinding(), 700), // scroll up to the top (and hope our station is there)
-                    GameInputStep.bindingTap(Bindings.GameCommand.BINDING_UI_RIGHT.getGameBinding()),
-                    GameInputStep.delay(700),
-                    // Request docking.
-                    GameInputStep.bindingHold(Bindings.GameCommand.BINDING_UI_SELECT.getGameBinding(), 120)
-            ));
-            // Exit the panel and restore the assumed UI state.
-            navigator.closeAndRestore(StatusFlags.GuiFocus.EXTERNAL_PANEL);
+        if (status.isInMainShip()) {
+            return requestFromLeftPanel();
         }
         else {
             // The Nomad and the Rhino report as an SRV, and their panels answer the SRV's keys, not the fighter's.
@@ -72,5 +58,22 @@ public final class RequestDockingCommand implements IntelCommand {
             ));
         }
         return null;
+    }
+
+    /**
+     * Requests docking from the left panel, proven by the journal - see {@link LeftPanelDockingRequest}.
+     * A request that went out needs no line of ours: the station's grant or refusal is voiced as its radio.
+     */
+    private String requestFromLeftPanel() {
+        LeftPanelDockingRequest.Outcome outcome;
+        try (DockingReplyWatch replies = new DockingReplyWatch()) {
+            outcome = new LeftPanelDockingRequest(new ShipLeftPanelControls(navigator, replies)).run();
+        }
+        return switch (outcome) {
+            case SENT -> null;
+            case NOT_SENT -> StringUtls.localizedResponse("handler.docking.notSent");
+            case NOT_SENT_TAB_ASSUMED -> StringUtls.localizedResponse("handler.docking.notSentTabAssumed");
+            case LOST_THE_PANEL -> StringUtls.localizedResponse("handler.docking.panelLost");
+        };
     }
 }
