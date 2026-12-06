@@ -3,6 +3,7 @@ package elite.intel.ai.brain.vega.mind;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
 import elite.intel.session.LiveStatusFlags;
+import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.AIConstants;
 import elite.intel.ai.brain.vega.VegaConfig;
@@ -31,8 +32,12 @@ import elite.intel.ai.brain.vega.tools.SpeakFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionProvider;
 import elite.intel.gameapi.journal.events.BaseEvent;
 import elite.intel.i18n.Language;
+import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.event.AppLogEvent;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,6 +48,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -798,27 +804,49 @@ class ThoughtDispatcherTest {
         dispatcher.stop();
     }
 
-    @Test
-    void aFailingThoughtDoesNotKillTheLane() {
-        // A reducer that always throws makes every thought fail during prompt assembly.
+    /**
+     * What a reducer can throw during prompt assembly. The Error is a Windows commander's tokenizer native library
+     * that failed to load (2026-12-06): it slipped past a RuntimeException-only catch, so VEGA said nothing at all.
+     */
+    static Stream<Throwable> turnFailures() {
+        return Stream.of(
+                new RuntimeException("boom"),
+                new NoClassDefFoundError("Could not initialize class LibUtils"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("turnFailures")
+    void aFailingTurnStillAnswersAndTheLaneSurvives(Throwable failure) {
         AtomicInteger reducerCalls = new AtomicInteger();
+        FakeSpeech speech = new FakeSpeech();
         ThoughtDependencies dependencies = new ThoughtDependencies(
-                new TerminatingLlm(), new FakeSpeech(), new FakeExecution(), memory,
+                new TerminatingLlm(), speech, new FakeExecution(), memory,
                 new PromptComposer(), new IntelActionAccessPolicy(), new SystemFunctionProvider(),
                 (categories, currentInput) -> {
                     reducerCalls.incrementAndGet();
-                    throw new RuntimeException("boom");
+                    if (failure instanceof Error error) throw error;
+                    throw (RuntimeException) failure;
                 }, new VegaState(),
                 invocation -> false, new ConfirmationCoordinator());
         ThoughtDispatcher dispatcher = new ThoughtDispatcher(dependencies);
-        dispatcher.start();
-
-        dispatcher.submitCommanderInput("first");
-        dispatcher.submitCommanderInput("second");
-        dispatcher.stop();
+        HeadlineLog headlines = new HeadlineLog();
+        UiBus.register(headlines);
+        try {
+            dispatcher.start();
+            dispatcher.submitCommanderInput("what is my current star system");
+            dispatcher.submitCommanderInput("turn lights on");
+            dispatcher.stop();
+        } finally {
+            UiBus.unregister(headlines);
+        }
 
         assertEquals(2, reducerCalls.get(), "the lane survives the first failure and attempts the second turn");
+        assertEquals(List.of(Thought.executionFailurePhrase(), Thought.executionFailurePhrase()),
+                speech.requests.stream().map(SpeechRequest::text).toList(), "each failed turn says so");
         assertTrue(memory.writes.isEmpty(), "failed turns form no dialogue pairs");
+        String failedLine = "failed: " + failure.getClass().getSimpleName();
+        assertEquals(2, headlines.lines.stream().filter(line -> line.contains(failedLine)).count(),
+                "each failed turn leaves a headline naming the failure, not a quiet \"done\"");
     }
 
     // --- helpers ---
@@ -831,6 +859,16 @@ class ThoughtDispatcherTest {
     }
 
     // --- fakes ---
+
+    /** Collects the always-visible VEGA diagnostic lines, the ones a support bundle carries. */
+    private static final class HeadlineLog {
+        private final List<String> lines = new CopyOnWriteArrayList<>();
+
+        @Subscribe
+        public void onAppLog(AppLogEvent event) {
+            lines.add(event.getData());
+        }
+    }
 
     /**
      * Settles every turn immediately with speak, so a thought commits one dialogue pair and stops.

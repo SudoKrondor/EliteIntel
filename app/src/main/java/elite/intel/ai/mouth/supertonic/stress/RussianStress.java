@@ -60,21 +60,38 @@ public final class RussianStress {
 
     private static synchronized Accentuator loaded() {
         if (accentuator != null || unavailable) return accentuator;
-        Path modelDir = AppPaths.getTtsModelDir().resolve(MODEL_DIR);
+        accentuator = loadOrNull(AppPaths.getTtsModelDir().resolve(MODEL_DIR), Accentuator::new);
+        unavailable = accentuator == null;
+        return accentuator;
+    }
+
+    /**
+     * Loads the models from {@code modelDir}, or returns {@code null} when they cannot be loaded (logged here).
+     * <p>
+     * WHY: see mark() - Russian is spoken unmarked for the rest of the session rather than not at all.
+     * DJL reports a tokenizer native that will not load either way: a RuntimeException, or a LinkageError -
+     * {@link UnsatisfiedLinkError} on the first load, {@link NoClassDefFoundError} on every later one (Windows,
+     * 2026-12-06). Uncaught, the Error stopped the local voice from being built at all.
+     */
+    static Accentuator loadOrNull(Path modelDir, AccentuatorLoader loader) {
         try {
             if (!Files.isDirectory(modelDir))
                 throw new IOException("not found - run the installer to download TTS models");
             DjlTokenizerNatives.configure();
             long started = System.nanoTime();
-            accentuator = new Accentuator(modelDir);
+            Accentuator loaded = loader.load(modelDir);
             log.info("Russian stress models loaded from {} in {} ms", modelDir, (System.nanoTime() - started) / 1_000_000);
-        } catch (IOException | OrtException | RuntimeException e) {
-            // WHY: see mark() - Russian is spoken unmarked for the rest of the session rather than not at all.
-            // RuntimeException too, because that is how DJL reports a tokenizer native that will not load.
-            unavailable = true;
+            return loaded;
+        } catch (IOException | OrtException | RuntimeException | LinkageError e) {
             log.error("Russian stress models unavailable at {}, Russian is spoken without stress marks: {}",
-                    modelDir, e.getMessage());
+                    modelDir, e.toString());
+            return null;
         }
-        return accentuator;
+    }
+
+    /** Builds the {@link Accentuator} from its model folder; the seam that lets a test fail the load. */
+    @FunctionalInterface
+    interface AccentuatorLoader {
+        Accentuator load(Path modelDir) throws IOException, OrtException;
     }
 }

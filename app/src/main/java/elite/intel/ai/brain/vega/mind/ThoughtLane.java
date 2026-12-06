@@ -173,8 +173,39 @@ final class ThoughtLane {
             log.error("VEGA thought failed on lane {}", laneThread, failure);
         }
         log.info("Lane {}: {} thought finished in {} ms", laneThread, thought.source(), runMillis);
-        VegaDiagnostics.debug(thought.trace(), "done",
-                "run=" + runMillis + " ms turn=" + thought.elapsedSinceAcceptanceMillis() + " ms");
+        String timing = "run=" + runMillis + " ms turn=" + thought.elapsedSinceAcceptanceMillis() + " ms";
+        String failed = failureSummary(failure);
+        if (failed == null) {
+            VegaDiagnostics.debug(thought.trace(), "done", timing);
+        } else {
+            // WHY a headline, not "done": a support bundle showed "done" after every failed turn, which pointed the
+            // commander at the last unrelated line above it instead of at the failure (2026-12-06).
+            VegaDiagnostics.info(thought.trace(), "failed", failed + " " + timing);
+        }
+    }
+
+    /**
+     * What a finished thought's failure was, as one diagnostic phrase ({@code NoClassDefFoundError: Could not ...}),
+     * or {@code null} when it ended cleanly or was cancelled - an interrupted thought cancels its own work, and that
+     * is not a failure to report.
+     */
+    static String failureSummary(Throwable failure) {
+        Throwable cause = rootOf(failure);
+        if (cause == null || cause instanceof CancellationException) {
+            return null;
+        }
+        String message = VegaDiagnostics.truncate(cause.getMessage());
+        String type = cause.getClass().getSimpleName();
+        return message.isEmpty() ? type : type + ": " + message;
+    }
+
+    /** The failure a lifecycle future carries, unwrapped from {@link CompletionException}, or null for success. */
+    private static Throwable rootOf(Throwable failure) {
+        Throwable cause = failure;
+        while (cause instanceof CompletionException && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        return cause;
     }
 
     private void drain() {
