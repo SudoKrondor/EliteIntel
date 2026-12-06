@@ -74,20 +74,52 @@ public final class CustomCommandValidator {
             List<CustomCommandDefinition> existingCustomCommands,
             String originalActionKey
     ) {
+        return validate(candidate, existingCustomCommands, originalActionKey, builtIns());
+    }
+
+    /**
+     * As {@link #validate(CustomCommandDefinition, List, String)}, against built-ins the caller read once with
+     * {@link #builtIns()} - for validating many commands in a row, such as every entry of an import.
+     */
+    static List<String> validate(
+            CustomCommandDefinition candidate,
+            List<CustomCommandDefinition> existingCustomCommands,
+            String originalActionKey,
+            BuiltIns builtIns
+    ) {
         List<String> errors = new ArrayList<>();
         if (candidate == null) {
             return List.of("CustomCommand is missing.");
         }
-        validateIdentity(candidate, existingCustomCommands, originalActionKey, errors);
-        validatePhrases(candidate, existingCustomCommands, originalActionKey, errors);
+        validateIdentity(candidate, existingCustomCommands, originalActionKey, builtIns, errors);
+        validatePhrases(candidate, existingCustomCommands, originalActionKey, builtIns, errors);
         validateSteps(candidate, errors);
         return List.copyOf(errors);
+    }
+
+    /**
+     * The built-in command ids and alias phrases (in the current language) a custom command must not reuse,
+     * normalized. Reading them walks every built-in action and its aliases.
+     */
+    static BuiltIns builtIns() {
+        return new BuiltIns(builtInCommandIds(), builtInPhrases());
+    }
+
+    /**
+     * What {@link #builtIns()} read: normalized built-in command ids and alias phrases.
+     */
+    record BuiltIns(Set<String> commandIds, Set<String> phrases) {
+        BuiltIns {
+            commandIds = Set.copyOf(commandIds);
+            phrases = Set.copyOf(phrases);
+        }
     }
 
     private static void validateIdentity(
             CustomCommandDefinition candidate,
             List<CustomCommandDefinition> existingCustomCommands,
             String originalActionKey,
+            BuiltIns builtIns,
             List<String> errors
     ) {
         String actionKey = candidate.getActionKey();
@@ -95,7 +127,7 @@ public final class CustomCommandValidator {
             errors.add("Action key is required.");
         } else {
             appendActionKeyFormatErrors(actionKey, errors);
-            if (builtInCommandIds().contains(normalize(actionKey))) {
+            if (builtIns.commandIds().contains(normalize(actionKey))) {
                 errors.add("Action key collides with a built-in command.");
             }
             for (CustomCommandDefinition customCommand : safeCustomCommands(existingCustomCommands)) {
@@ -129,6 +161,7 @@ public final class CustomCommandValidator {
             CustomCommandDefinition candidate,
             List<CustomCommandDefinition> existingCustomCommands,
             String originalActionKey,
+            BuiltIns builtIns,
             List<String> errors
     ) {
         List<String> phrases = AiActionLocalizations.splitPhraseGroup(candidate.getPhrases());
@@ -137,7 +170,7 @@ public final class CustomCommandValidator {
             return;
         }
 
-        Set<String> builtInPhrases = builtInPhrases();
+        Set<String> builtInPhrases = builtIns.phrases();
         Set<String> seen = new HashSet<>();
         for (String phrase : phrases) {
             String normalized = normalize(phrase);
@@ -153,13 +186,48 @@ public final class CustomCommandValidator {
             if (sameId(customCommand.getActionKey(), originalActionKey)) {
                 continue;
             }
-            Set<String> otherPhrases = normalizedPhrases(customCommand);
-            for (String phrase : phrases) {
-                if (otherPhrases.contains(normalize(phrase))) {
-                    errors.add("Phrase collides with another custom command: " + phrase);
-                }
+            for (String phrase : phrasesUsedBy(phrases, customCommand)) {
+                errors.add("Phrase collides with another custom command: " + phrase);
             }
         }
+    }
+
+    /**
+     * Finds the first trigger phrase of {@code candidate} that one of {@code others} already uses, compared the
+     * same way {@link #validate} compares phrases (trimmed, case-insensitive). Unlike {@code validate}, which
+     * only reports that a collision exists, this names the phrase and the command that owns it, so an import
+     * can tell the user exactly why a command was rejected.
+     */
+    public static Optional<PhraseCollision> findPhraseCollision(
+            CustomCommandDefinition candidate,
+            List<CustomCommandDefinition> others
+    ) {
+        if (candidate == null) {
+            return Optional.empty();
+        }
+        List<String> phrases = AiActionLocalizations.splitPhraseGroup(candidate.getPhrases());
+        for (CustomCommandDefinition other : safeCustomCommands(others)) {
+            List<String> used = phrasesUsedBy(phrases, other);
+            if (!used.isEmpty()) {
+                return Optional.of(new PhraseCollision(used.getFirst().trim(), other));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * The phrases of {@code phrases}, as written, that {@code other} also uses: the one phrase comparison
+     * (trimmed, case-insensitive) behind both {@link #validate} and {@link #findPhraseCollision}.
+     */
+    private static List<String> phrasesUsedBy(List<String> phrases, CustomCommandDefinition other) {
+        Set<String> otherPhrases = normalizedPhrases(other);
+        return phrases.stream().filter(phrase -> otherPhrases.contains(normalize(phrase))).toList();
+    }
+
+    /**
+     * A trigger phrase that {@code owner} already uses.
+     */
+    public record PhraseCollision(String phrase, CustomCommandDefinition owner) {
     }
 
     private static void validateSteps(CustomCommandDefinition candidate, List<String> errors) {
@@ -242,7 +310,11 @@ public final class CustomCommandValidator {
         return normalize(left).equals(normalize(right));
     }
 
-    private static String normalize(String value) {
+    /**
+     * How action keys, ids and phrases are compared: trimmed and lower-cased with {@link Locale#ROOT}.
+     * Package-private so the import's "same command" check compares exactly as the editor does.
+     */
+    static String normalize(String value) {
         return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
     }
 }

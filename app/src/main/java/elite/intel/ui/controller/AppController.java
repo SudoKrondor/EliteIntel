@@ -260,23 +260,32 @@ public class AppController {
     /**
      * Starts the app's own LM Studio when the settings now call for it - an install that just finished saved them -
      * and stops it when they no longer do, such as a switch to a cloud model. Left alone when nothing changed for it,
-     * since stopping and starting it reloads the model.
+     * since stopping and starting it reloads the model. An LM Studio an install run left up with no host is stopped
+     * too when the brain has moved off this PC.
      */
     private void matchLocalLlmHostToSettings() {
         ServiceHolder host = services.get(ServiceType.LOCAL_LLM_HOST);
         if (host == null) return;
         boolean wanted = LmStudioHost.isWanted();
-        if (wanted == host.isStarted()) return;
-        if (wanted) {
+        if (wanted && !host.isStarted()) {
             host.start();
-        } else {
-            host.stop();
+        } else if (!wanted) {
+            if (host.isStarted()) {
+                host.stop();
+                LmStudioHost.reportStoppedIfBrainMovedAway();
+            }
+            LmStudioHost.stopIfBrainMovedAway();
         }
     }
 
     private void restartBrainService() {
         synchronized (lifecycleLock) {
-            if (!isServiceRunning()) return;
+            if (!isServiceRunning()) {
+                // WHY: with the services stopped there is no brain to restart, but an install run may have left the
+                // app's own LM Studio up, and a move off this PC should free its model now, not at exit.
+                LmStudioHost.stopIfBrainMovedAway();
+                return;
+            }
             // VEGA subsystem is the LLM service; restart it so an LLM source (local/cloud) change is
             // picked up.
             ServiceHolder brain = services.get(ServiceType.VEGA);

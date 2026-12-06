@@ -6,6 +6,8 @@ import elite.intel.ui.event.LocalModelLoadEvent;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -176,6 +178,71 @@ class LmStudioHostTest {
         assertFalse(LmStudioHost.shouldRun(Optional.of(install(true)), false, local), "the brain is in the cloud");
         assertFalse(LmStudioHost.shouldRun(Optional.of(install(true)), true,
                 "http://192.168.1.20:1234/v1/chat/completions"), "the brain is on another machine");
+    }
+
+    @Test
+    void theBrainStaysOnThisPcOnlyWhileLocalAndAddressedHere() {
+        assertTrue(LmStudioHost.brainStaysOnThisPc(true, LmStudioDefaults.ADDRESS));
+        assertTrue(LmStudioHost.brainStaysOnThisPc(true, ""), "a blank Address is filled with the local default");
+        assertFalse(LmStudioHost.brainStaysOnThisPc(false, LmStudioDefaults.ADDRESS), "the brain is in the cloud");
+        assertFalse(LmStudioHost.brainStaysOnThisPc(true, "http://10.0.1.103:1234/v1/chat/completions"),
+                "the brain is on another machine");
+    }
+
+    @Test
+    void lmStudioLeftUpByAnInstallStopsWhenTheBrainMovesToTheCloud() throws IOException {
+        List<String> stopped = armedByAnInstallRun();
+
+        assertTrue(LmStudioHost.stopIfBrainMovedAway(false, false, LmStudioDefaults.ADDRESS, exitStop));
+
+        assertEquals(List.of("install"), stopped);
+        assertFalse(exitStop.isArmed(), "stopped now, so not again at exit");
+    }
+
+    @Test
+    void lmStudioLeftUpByAnInstallStopsWhenTheBrainMovesToAnotherMachine() throws IOException {
+        List<String> stopped = armedByAnInstallRun();
+
+        assertTrue(LmStudioHost.stopIfBrainMovedAway(false, true,
+                "http://192.168.1.20:1234/v1/chat/completions", exitStop));
+
+        assertEquals(List.of("install"), stopped);
+    }
+
+    @Test
+    void nothingIsStoppedWhileTheBrainStaysOnThisPc() throws IOException {
+        List<String> stopped = armedByAnInstallRun();
+
+        assertFalse(LmStudioHost.stopIfBrainMovedAway(false, true, LmStudioDefaults.ADDRESS, exitStop),
+                "an unfinished install here is resumed with Continue setup");
+
+        assertTrue(stopped.isEmpty());
+        assertTrue(exitStop.isArmed(), "still stopped at exit");
+    }
+
+    @Test
+    void nothingIsStoppedWhileASetupRunsEvenWithTheBrainMovedAway() throws IOException {
+        List<String> stopped = armedByAnInstallRun();
+
+        assertFalse(LmStudioHost.stopIfBrainMovedAway(true, false, LmStudioDefaults.ADDRESS, exitStop),
+                "an install the commander is watching is not stopped behind their back");
+
+        assertTrue(stopped.isEmpty());
+        assertTrue(exitStop.isArmed());
+    }
+
+    @Test
+    void movingTheBrainAwayWithNothingArmedStopsNothing() {
+        assertFalse(LmStudioHost.stopIfBrainMovedAway(false, false, LmStudioDefaults.ADDRESS, exitStop));
+    }
+
+    /** An install run's exit stop, as {@code LmStudioInstaller} arms it, recording when it runs. */
+    private List<String> armedByAnInstallRun() throws IOException {
+        Path lms = Files.createDirectories(home.resolve("bin")).resolve("lms");
+        Files.createFile(lms);
+        List<String> stopped = new ArrayList<>();
+        exitStop.arm(lms, () -> stopped.add("install"));
+        return stopped;
     }
 
     private Install install(boolean setupComplete) {

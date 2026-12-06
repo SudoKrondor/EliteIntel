@@ -69,14 +69,11 @@ class ShippedCustomCommandFilesTest {
         try {
             for (Path file : shippedFiles()) {
                 List<CustomCommandExportImportService.ImportCandidate> candidates =
-                        CustomCommandExportImportService.parseImport(read(file), List.of());
+                        classifyShipped(file);
                 assertFalse(candidates.isEmpty(), () -> file.getFileName() + " parsed to no entries");
                 for (CustomCommandExportImportService.ImportCandidate candidate : candidates) {
-                    assertTrue(candidate.isValid(),
-                            () -> file.getFileName() + " is not importable: " + candidate.validationErrors());
-                    List<String> errors = CustomCommandValidator.validate(candidate.definition(), List.of(), null);
-                    assertTrue(errors.isEmpty(),
-                            () -> language + " rejects " + file.getFileName() + ": " + errors);
+                    assertTrue(candidate.isAccepted(),
+                            () -> language + " rejects " + file.getFileName() + ": " + candidate.rejection());
                 }
             }
         } finally {
@@ -92,7 +89,7 @@ class ShippedCustomCommandFilesTest {
     @Test
     void noShippedDefinitionRepeatsAPhrase() throws IOException {
         for (Path file : shippedFiles()) {
-            for (var candidate : CustomCommandExportImportService.parseImport(read(file), List.of())) {
+            for (var candidate : classifyShipped(file)) {
                 Set<String> seen = new HashSet<>();
                 for (String phrase : AiActionLocalizations.splitPhraseGroup(candidate.definition().getPhrases())) {
                     String normalized = phrase.trim().toLowerCase(Locale.ROOT);
@@ -114,7 +111,7 @@ class ShippedCustomCommandFilesTest {
             known.add(command.getGameBinding());
         }
         for (Path file : shippedFiles()) {
-            for (var candidate : CustomCommandExportImportService.parseImport(read(file), List.of())) {
+            for (var candidate : classifyShipped(file)) {
                 for (String bindingId : candidate.definition().distinctBindingIds()) {
                     assertTrue(known.contains(bindingId),
                             () -> file.getFileName() + " names unknown binding \"" + bindingId + "\"");
@@ -129,8 +126,7 @@ class ShippedCustomCommandFilesTest {
      */
     @Test
     void theExternalCameraDefinitionCoversTheReportedUtterances() throws IOException {
-        CustomCommandDefinition camera = CustomCommandExportImportService
-                .parseImport(read(SHIPPED_DIR.resolve("external-camera.json")), List.of())
+        CustomCommandDefinition camera = classifyShipped(SHIPPED_DIR.resolve("external-camera.json"))
                 .get(0).definition();
 
         assertEquals("external_camera", camera.getActionKey());
@@ -156,6 +152,11 @@ class ShippedCustomCommandFilesTest {
         try (var stream = Files.list(SHIPPED_DIR)) {
             return stream.filter(path -> path.getFileName().toString().endsWith(".json")).sorted().toList();
         }
+    }
+
+    /** A shipped file as the app reads it for an import: parsed, then classified against no commands of the user's. */
+    private static List<CustomCommandExportImportService.ImportCandidate> classifyShipped(Path file) throws IOException {
+        return CustomCommandExportImportService.classify(CustomCommandExportImportService.parse(read(file)), List.of());
     }
 
     private static String read(Path file) throws IOException {

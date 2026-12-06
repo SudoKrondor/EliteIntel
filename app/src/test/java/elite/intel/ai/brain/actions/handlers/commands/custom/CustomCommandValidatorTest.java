@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,6 +38,20 @@ class CustomCommandValidatorTest {
 
         assertFalse(CustomCommandValidator.validate(unsafe, List.of(), null).isEmpty());
         assertFalse(CustomCommandValidator.validate(builtIn, List.of(), null).isEmpty());
+    }
+
+    @Test
+    void builtInsReadOnceAreTheOnesCheckedAgainst() {
+        // An import reads the built-ins once and passes them in; the validator must use those, not read its own.
+        CustomCommandDefinition candidate = customCommand("custom_command_passed_in", "Passed In", "Passed Phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        var builtIns = new CustomCommandValidator.BuiltIns(Set.of("custom_command_passed_in"), Set.of("passed phrase"));
+
+        List<String> errors = CustomCommandValidator.validate(candidate, List.of(), null, builtIns);
+
+        assertTrue(errors.contains("Action key collides with a built-in command."), () -> errors.toString());
+        assertTrue(errors.contains("Phrase collides with a built-in action alias: Passed Phrase"), () -> errors.toString());
+        assertTrue(CustomCommandValidator.validate(candidate, List.of(), null).isEmpty(), "not real built-ins");
     }
 
     @Test

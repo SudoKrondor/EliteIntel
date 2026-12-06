@@ -255,6 +255,15 @@ nothing.
   starts when the settings now call for it, which is how an install that just finished gets its host, and stops
   when they no longer do, such as a switch to the cloud. It is left alone when nothing changed for it, because a
   restart reloads the model.
+- **Moving the brain off this PC** (2026-12-05): when the LLM settings change to the cloud or to an Address on
+  another machine, an LM Studio that an install run left up with no host - the services were stopped, or the install
+  ended part-way - is stopped too (`LmStudioHost.stopIfBrainMovedAway`, through the exit hook's own stop), so its
+  model frees the graphics card now rather than at exit. This runs even with the services stopped. This stop, and a
+  running host the brain restart stops for the same move, puts "Local LM Studio stopped: the LLM no longer runs on this
+  PC." in the app log, so the commander sees it happen (Alan, 2026-12-05). A host stopped while the brain stays on this
+  PC - its install record or marker gone - does not get that line (`LmStudioHost.reportStoppedIfBrainMovedAway`). It is skipped
+  while a setup is running, and only ever reaches the app's own install: the exit hook is armed for nothing else, so
+  an LM Studio the commander runs themselves, or one **Set up LM Studio** loaded a model into, keeps running.
 
 Nothing is set to start at login.
 
