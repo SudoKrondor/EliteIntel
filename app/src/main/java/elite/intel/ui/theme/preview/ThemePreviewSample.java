@@ -20,6 +20,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
@@ -45,6 +46,9 @@ public final class ThemePreviewSample {
     private static final int CHAT_HEIGHT = 170;
     private static final int SYSTEM_LOG_HEIGHT = 40;
     private static final int READOUT_ROWS = 5;
+    /** The time every line in the sample is stamped with: see {@link #chat()}. */
+    private static final Instant SAMPLE_TIME =
+            LocalDate.of(3311, 1, 1).atTime(LocalTime.of(20, 15)).atZone(ZoneId.systemDefault()).toInstant();
 
     private final Language language;
 
@@ -260,22 +264,24 @@ public final class ThemePreviewSample {
         return block;
     }
 
+    /**
+     * WHY a fixed time, here and in the system log: each card carries a clock, and a preview that changed with the
+     * second would redraw pixels no colour changed. Two samples built a second apart then differed, which failed the
+     * palette-alone test on a slow CI runner (2026-12-06).
+     */
     private JComponent chat() {
         HudLogArea chat = HudLogArea.chat(0);
-        chat.addMessage(text("themes.preview.commanderLine"), HudLogArea.Style.USER_INPUT, HudLogArea.Align.LEFT);
-        chat.addMessage(text("themes.preview.vegaLine"), HudLogArea.Style.AI_RESPONSE, HudLogArea.Align.RIGHT);
+        chat.addMessage(text("themes.preview.commanderLine"), HudLogArea.Style.USER_INPUT, HudLogArea.Align.LEFT,
+                SAMPLE_TIME);
+        chat.addMessage(text("themes.preview.vegaLine"), HudLogArea.Style.AI_RESPONSE, HudLogArea.Align.RIGHT,
+                SAMPLE_TIME);
         chat.finishTyping();
         return inScrollPane(chat, CHAT_HEIGHT);
     }
 
-    /**
-     * WHY a fixed time: the line carries a clock, and a preview that changed with the minute would redraw pixels no
-     * colour changed.
-     */
     private JComponent systemLog() {
         HudLogArea log = new HudLogArea(0, HudLogArea.Style.SYSTEM_LOG);
-        log.addSystemLogEntry(LocalDate.of(3311, 1, 1).atTime(LocalTime.of(20, 15)).atZone(ZoneId.systemDefault()).toInstant(),
-                text("themes.preview.systemLine"));
+        log.addSystemLogEntry(SAMPLE_TIME, text("themes.preview.systemLine"));
         log.finishTyping();
         return inScrollPane(log, SYSTEM_LOG_HEIGHT);
     }

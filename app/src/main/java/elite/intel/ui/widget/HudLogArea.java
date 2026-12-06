@@ -421,7 +421,12 @@ public class HudLogArea extends JPanel implements Scrollable {
      * timestamp is stamped now, when the message is added.
      */
     public void addMessage(String text, Style style, Align align) {
-        addMessageInternal(text, 0, text, style, align, Instant.now());
+        addMessage(text, style, align, Instant.now());
+    }
+
+    /** Chat-mode append, as {@link #addMessage(String, Style, Align)}, with the card stamped {@code timestamp}. */
+    public void addMessage(String text, Style style, Align align, Instant timestamp) {
+        addMessageInternal(text, 0, text, style, align, timestamp);
     }
 
     /**
