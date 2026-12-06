@@ -185,6 +185,7 @@ sourceSets {
             include '**/scripts/*.sh'
             include '**/scripts/*.bat'
             include 'version.txt'
+            include 'support/support-bundle-key-*.pem'
             include '**/native/**/*.so'
             include '**/native/**/*.dll'
         }
@@ -318,6 +319,18 @@ tasks.register('embeddingTest', Test) {
         exceptionFormat = 'full'
         showStandardStreams = true // surface the printed cosine matrix
     }
+}
+
+// Run with: ./gradlew unlockSupportBundle -Pbundle=~/Downloads/elite_intel_support_<ts>_LOCKED.zip [-PkeyDir=<folder>]
+// Opens a locked Support Bundle with the team key's unlocked working copy (~/.config/elite-intel by default).
+// See docs/SUPPORT_BUNDLE_LOCKING.md. Give an absolute path or one from ~; a relative one is read from the repo root.
+tasks.register('unlockSupportBundle', JavaExec) {
+    description = 'Unlocks a _LOCKED.zip Support Bundle with the team key. -Pbundle=<file> [-PkeyDir=<folder>]'
+    group = 'support'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'elite.intel.ui.support.SupportBundleUnlock'
+    workingDir = rootProject.projectDir
+    args = [project.findProperty('bundle') ?: '', project.findProperty('keyDir') ?: '']
 }
 
 // Ensure only the fat JAR is produced and used by assemble/build

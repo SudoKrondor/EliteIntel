@@ -17,6 +17,7 @@ import elite.intel.ui.overlay.HudOverlayPresence;
 import elite.intel.ui.overlay.HudOverlaySettingsDialog;
 import elite.intel.ui.support.AiSetupReport;
 import elite.intel.ui.support.SupportBundle;
+import elite.intel.ui.support.SupportBundleLock;
 import elite.intel.ui.support.SupportReportUpload;
 import elite.intel.ui.telemetry.LlmSessionStatsSnapshot;
 import elite.intel.ui.telemetry.LlmSessionStatsTracker;
@@ -343,8 +344,13 @@ public class AiTabPanel extends JPanel {
     }
 
     /**
-     * Builds the diagnostics bundle in the temp folder and uploads it with the commander's words. Both run off the
-     * EDT, for the reason {@link #saveSupportBundle()} gives, and every outcome is a SYSTEM LOG line.
+     * Builds the diagnostics bundle in the temp folder, locks it, and uploads the locked copy with the commander's
+     * words. Both run off the EDT, for the reason {@link #saveSupportBundle()} gives, and every outcome is a SYSTEM
+     * LOG line.
+     * <p>
+     * WHY locked, though the room it lands in is private: the code is public, and a reader of it cannot know who
+     * can open that room. A bundle only the team key opens needs no such trust. Nothing unlocked is ever sent: if
+     * locking fails, the report fails, and the commander is told where the bundle is.
      */
     private void sendBugReport(String description, String email) {
         SupportBundle.Sources sources = bundleSources();
@@ -353,46 +359,60 @@ public class AiTabPanel extends JPanel {
         UiBus.publish(new AppLogEvent(getText("ai.section.systemMessages.report.sending")));
         Thread.ofVirtual().name("bug-report").start(() -> {
             Path bundle = Path.of(System.getProperty("java.io.tmpdir"), defaultBundleFileName());
+            Path locked = SupportBundleLock.lockedCopyOf(bundle);
             try {
                 SupportBundle.writeTo(bundle, sources);
-                SupportReportUpload.Report report = new SupportReportUpload.Report(description, email, os, version, bundle);
-                reportUploadOutcome(new SupportReportUpload().send(report), bundle);
+                SupportBundleLock.lock(bundle, locked);
+                SupportReportUpload.Report report = new SupportReportUpload.Report(description, email, os, version, locked);
+                reportUploadOutcome(new SupportReportUpload().send(report), bundle, locked);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                reportUploadFailure(bundle, e.toString());
+                reportUploadFailure(bundle, locked, e.toString());
             } catch (IOException | RuntimeException e) {
                 // WHY: the broad catch is this thread's boundary, as in writeBundle: anything escaping it dies in
                 // silence, and the commander would never learn that the report did not go.
                 log.warn("Bug report failed: {}", bundle, e);
-                reportUploadFailure(bundle, String.valueOf(e.getMessage()));
+                reportUploadFailure(bundle, locked, String.valueOf(e.getMessage()));
             }
         });
     }
 
     /**
-     * Says how the upload went. A sent report's bundle is deleted; any other outcome keeps it and names where it is,
-     * so the commander can still post it by hand.
+     * Says how the upload went. A sent report's bundle and its locked copy are deleted; any other outcome keeps both
+     * and names the locked one, the copy to post by hand.
      */
-    private static void reportUploadOutcome(SupportReportUpload.Outcome outcome, Path bundle) throws IOException {
+    private static void reportUploadOutcome(SupportReportUpload.Outcome outcome, Path bundle, Path locked)
+            throws IOException {
         switch (outcome) {
             case SupportReportUpload.Outcome.Sent sent -> {
+                Files.deleteIfExists(locked);
                 Files.deleteIfExists(bundle);
                 UiBus.publish(new AppLogEvent(getText("ai.section.systemMessages.report.sent", sent.reportId())));
             }
             case SupportReportUpload.Outcome.TooLarge ignored -> UiBus.publish(new AppLogEvent(
-                    getText("ai.section.systemMessages.report.tooLarge", bundle.toString())));
+                    getText("ai.section.systemMessages.report.tooLarge", locked.toString())));
             case SupportReportUpload.Outcome.RateLimited ignored -> UiBus.publish(new AppLogEvent(
-                    getText("ai.section.systemMessages.report.rateLimited", bundle.toString())));
+                    getText("ai.section.systemMessages.report.rateLimited", locked.toString())));
             case SupportReportUpload.Outcome.Refused refused -> {
                 log.warn("Bug report refused by the relay: HTTP {} {}", refused.status(), refused.error());
-                reportUploadFailure(bundle, "HTTP " + refused.status() + " " + refused.error());
+                reportUploadFailure(bundle, locked, "HTTP " + refused.status() + " " + refused.error());
             }
         }
     }
 
-    private static void reportUploadFailure(Path bundle, String reason) {
-        String message = Files.exists(bundle)
-                ? getText("ai.section.systemMessages.report.failedKept", reason.strip(), bundle.toString())
+    /**
+     * Names the copy of an unsent bundle a commander should post by hand: the locked one, because "post it" may well
+     * mean a public GitHub issue or chat room.
+     * <p>
+     * WHY the readable bundle is named instead when there is no locked copy: locking itself failed, the report has
+     * failed with it, and a message naming no file at all would leave the commander with nothing to send. Locking
+     * can fail only on a full disk or a broken build (the key is shipped in the jar), and the warning keeps the
+     * cause.
+     */
+    private static void reportUploadFailure(Path bundle, Path locked, String reason) {
+        Path toPost = Files.exists(locked) ? locked : Files.exists(bundle) ? bundle : null;
+        String message = toPost != null
+                ? getText("ai.section.systemMessages.report.failedKept", reason.strip(), toPost.toString())
                 : getText("ai.section.systemMessages.report.failed", reason.strip());
         UiBus.publish(new AppLogEvent(message));
     }
@@ -474,28 +494,46 @@ public class AiTabPanel extends JPanel {
     }
 
     /**
-     * Runs on the bundle worker, so it reports every outcome and lets nothing escape.
+     * Runs on the bundle worker, so it reports every outcome and lets nothing escape. Writes the readable bundle the
+     * commander chose, then its locked copy beside it ({@link SupportBundleLock}) - the one to attach to a GitHub
+     * issue.
      * <p>
      * The broad catch is the deliberate kind: this is a thread boundary, and an exception leaving it kills
      * the worker in silence. The commander would watch the file chooser close and never learn whether a
      * bundle exists - in the one feature whose whole job is explaining a failure.
      */
     private void writeBundle(File target, SupportBundle.Sources sources) {
+        SupportBundle.Result result;
         try {
-            SupportBundle.Result result = SupportBundle.writeTo(target.toPath(), sources);
-            // The file exists either way, so it is always reported as saved. What could not be collected
-            // goes in the same line rather than in a separate "nothing worked" message that would have to
-            // contradict the zip sitting on disk.
-            String message = result.omitted().isEmpty()
-                    ? getText("ai.section.systemMessages.save.success", target.getName())
-                    : getText("ai.section.systemMessages.save.partial",
-                    target.getName(), String.join("; ", result.omitted()));
-            UiBus.publish(new AppLogEvent(message));
+            result = SupportBundle.writeTo(target.toPath(), sources);
         } catch (IOException | RuntimeException e) {
             log.warn("Diagnostics bundle failed: {}", target, e);
             UiBus.publish(new AppLogEvent(
                     getText("ai.section.systemMessages.save.error", String.valueOf(e.getMessage()))));
+            return;
         }
+        // The file exists either way, so it is always reported as saved. What could not be collected
+        // goes in the same line rather than in a separate "nothing worked" message that would have to
+        // contradict the zip sitting on disk.
+        String omitted = String.join("; ", result.omitted());
+        Path locked = SupportBundleLock.lockedCopyOf(target.toPath());
+        try {
+            SupportBundleLock.lock(target.toPath(), locked);
+        } catch (IOException | RuntimeException e) {
+            // WHY: the readable bundle is the commander's either way, so it is still reported as saved - but never
+            // with a locked copy that does not exist, and with a warning not to post the readable one.
+            log.warn("Could not make the locked copy of {}", target, e);
+            UiBus.publish(new AppLogEvent(result.omitted().isEmpty()
+                    ? getText("ai.section.systemMessages.save.success", target.getName())
+                    : getText("ai.section.systemMessages.save.partial", target.getName(), omitted)));
+            UiBus.publish(new AppLogEvent(getText("ai.section.systemMessages.save.lockFailed",
+                    String.valueOf(e.getMessage()), target.getName())));
+            return;
+        }
+        UiBus.publish(new AppLogEvent(result.omitted().isEmpty()
+                ? getText("ai.section.systemMessages.save.successLocked", target.getName(), locked.getFileName().toString())
+                : getText("ai.section.systemMessages.save.partialLocked",
+                target.getName(), locked.getFileName().toString(), omitted)));
     }
 
     /**

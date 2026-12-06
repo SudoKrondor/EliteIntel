@@ -63,6 +63,10 @@ SKIP_BARE_COMMANDER = SKIP_TERMINOLOGY + (
     'docs/CROWDSOURCED_MASSACRE_SETS.md',   # Krondor's, describing his own feature (Alan, 2026-11-13)
     'docs/COLOR_THEMES.md',                 # Krondor's, describing his own feature (2026-11-14)
     'docs/EDDN_UPLOAD.md',                  # Krondor's, describing his own feature (2026-11-19)
+    'docs/REFUEL_STOPS.md',                 # Krondor's, describing his own feature (2026-12-01)
+    'docs/FIRST_RUN_WIZARD.md',             # Krondor's, describing his own feature (2026-12-03)
+    'docs/PRONUNCIATION.md',                # Krondor's own feature (2026-12-05)
+    'docs/SUPPORT_BUNDLE_LOCKING.md',       # Krondor's own feature (2026-12-05)
     'docs/00-overview/input-environment.md',  # defines the terms
     'CLAUDE.md',                            # defines the terms, and quotes the code vocabulary
 )

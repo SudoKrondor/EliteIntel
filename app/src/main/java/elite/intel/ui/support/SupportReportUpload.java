@@ -19,8 +19,11 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Sends a bug report - the commander's description and a {@link SupportBundle} - to the report relay, which posts
- * both to the team's private Matrix room.
+ * Sends a bug report - the commander's description and the locked copy of a {@link SupportBundle} - to the report
+ * relay, which posts both to the team's private Matrix room.
+ * <p>
+ * The bundle goes locked ({@link SupportBundleLock}) although the room is private: who can open that room is not
+ * something a reader of this code can check, and a bundle only the team key opens does not ask them to.
  * <p>
  * The relay holds the Matrix bot's token, so the app knows only the relay's address and nothing secret ships in
  * it. The relay is a Cloudflare Worker kept outside this repository ({@code elite-intel-report-relay}); its form
@@ -46,7 +49,7 @@ public final class SupportReportUpload {
      * @param email       where the team can answer, or blank for no answer
      * @param os          {@code windows}, {@code linux}, {@code macos} or {@code other}
      * @param version     the app version
-     * @param bundle      the Support Bundle zip
+     * @param bundle      the locked copy of the Support Bundle ({@code <name>_LOCKED.zip})
      */
     public record Report(String description, String email, String os, String version, Path bundle) {
         public Report {
@@ -145,7 +148,7 @@ public final class SupportReportUpload {
         textPart(body, boundary, "os", report.os());
         textPart(body, boundary, "version", report.version());
         write(body, "--" + boundary + "\r\n"
-                + "Content-Disposition: form-data; name=\"bundle\"; filename=\"support-bundle.zip\"\r\n"
+                + "Content-Disposition: form-data; name=\"bundle\"; filename=\"support-bundle_LOCKED.zip\"\r\n"
                 + "Content-Type: application/zip\r\n\r\n");
         body.write(Files.readAllBytes(report.bundle()));
         write(body, "\r\n--" + boundary + "--\r\n");

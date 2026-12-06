@@ -72,7 +72,7 @@ class SupportReportUploadTest {
         assertTrue(body.contains("name=\"contact\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\ncmdr@example.com\r\n"));
         assertTrue(body.contains("name=\"os\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nlinux\r\n"));
         assertTrue(body.contains("name=\"version\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n1.2.0001\r\n"));
-        assertTrue(body.contains("name=\"bundle\"; filename=\"support-bundle.zip\"\r\nContent-Type: application/zip\r\n\r\nPK zip bytes\r\n"));
+        assertTrue(body.contains("name=\"bundle\"; filename=\"support-bundle_LOCKED.zip\"\r\nContent-Type: application/zip\r\n\r\nPK zip bytes\r\n"));
     }
 
     @Test
