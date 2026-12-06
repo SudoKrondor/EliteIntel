@@ -21,7 +21,8 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * <p>
  * The description is required: a Support Bundle with no word on what to look for is the hardest report to act
  * on. The email is optional, because sending a report must never need an account or an address. The commander
- * can also save the bundle to a file instead, for anyone who would rather post it themselves.
+ * can also save the bundle to a file instead - a readable copy and a locked one ({@code SupportBundleLock}) - for
+ * anyone who would rather post it themselves.
  */
 public final class BugReportDialog extends JDialog {
 
@@ -102,7 +103,7 @@ public final class BugReportDialog extends JDialog {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(5, 0, 5, HudPalette.HUD_GAP);
 
-        panel.add(explanation(getText("support.report.explanation")), gbc);
+        panel.add(explanation(getText("support.report.explanation") + " " + getText("support.report.explanation.saved")), gbc);
 
         gbc.gridy++;
         panel.add(AppTheme.hudReadoutLabel(getText("support.report.description")), gbc);
