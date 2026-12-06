@@ -1,0 +1,263 @@
+# Mobile HUD Protocol
+
+**Status:** V2.0, draft written 2026-12-06. Nothing is built yet, so anything here may still change before
+protocol version 1 is frozen. What the feature is for, and how the Android app looks and behaves, is in
+[../MOBILE_HUD.md](../MOBILE_HUD.md).
+
+This is how a phone or tablet receives what Elite Intel's HUD overlay shows: the cards, the colours, and the
+conversation lines. We build the Android client. This document is also the **API for anyone who wants to build
+another client**, for example for iOS. A client written from this document alone should work.
+
+**It is display-only.** A client receives and draws. No message a client may send changes anything in Elite Intel,
+starts anything, or reaches the game. The server ignores everything a client sends except the messages listed in
+[Client messages](#client-messages), and closes the connection on anything it does not understand.
+
+---
+
+## Transport
+
+- **WebSocket over TLS** (`wss://`), on port **7498** (proposed), on the PC's LAN addresses.
+- The server listens **only while the user has turned it on** ("Show the HUD on my phone", in the overlay settings
+  dialog). When it is off, nothing listens, and a connection is refused.
+- This is a different socket from the partner integration socket on `ws://127.0.0.1:7497`
+  ([README.md](README.md)). That one stays on loopback and is not reachable from a phone.
+- Every message is one JSON object, UTF-8, in one text frame, with `"version": 1` and a `type`.
+
+### The certificate
+
+The server's certificate is self-signed. It is made once, when the user first turns the feature on, and kept. A
+client trusts **exactly that certificate**, identified by the SHA-256 fingerprint it got from the QR code, and
+nothing else: no system trust store, no hostname check. A connection whose certificate has a different fingerprint
+is refused by the client, which tells the user to scan the code again.
+
+---
+
+## Pairing
+
+### The QR code
+
+The overlay settings dialog shows a QR code holding one URI:
+
+```
+eliteintel-hud://pair?v=1&a=192.168.1.20,10.0.0.5&p=7498&c=K7Q2-9XFM&f=3A:5F:...:C1&n=Battlestation
+```
+
+| Field | Meaning |
+|---|---|
+| `v` | Protocol version the PC speaks |
+| `a` | The PC's LAN addresses, comma-separated, in the order to try. A PC can have several (wired, Wi-Fi, VPN). IPv6 addresses are in brackets |
+| `p` | The port |
+| `c` | A one-time pairing code. It works once, and only while the dialog showing it stays open |
+| `f` | SHA-256 fingerprint of the server's certificate, colon-separated hex |
+| `n` | The PC's name, for the client to show the user |
+
+### The first connection
+
+The client connects to the first address in `a` that answers and sends `hud.pair`:
+
+```json
+{"version": 1, "type": "hud.pair", "code": "K7Q2-9XFM", "device": "Pixel 7", "client": "elite-intel-android", "clientVersion": "1.0.0"}
+```
+
+`device` is the name the user sees in the list of paired devices, so make it one they recognise. The server answers
+`hud.paired` with this device's own token, then continues as for an ordinary connection, starting with
+`hud.welcome`:
+
+```json
+{"version": 1, "type": "hud.paired", "token": "b64url-32-random-bytes"}
+```
+
+Keep the token, the addresses, the port and the fingerprint. The server keeps only a hash of the token. The user
+can **forget** a device on the PC, which revokes its token alone.
+
+### Later connections
+
+The client connects and sends `hud.hello` first:
+
+```json
+{"version": 1, "type": "hud.hello", "token": "b64url-32-random-bytes", "client": "elite-intel-android", "clientVersion": "1.0.0"}
+```
+
+If the PC's address changed, the client may look for it with mDNS (DNS-SD service type `_eliteintel-hud._tcp`, with
+the certificate fingerprint in the TXT record `f`) before it asks the user to scan again. A server that cannot
+advertise yet is still reachable by the addresses from the QR code.
+
+---
+
+## Server messages
+
+### `hud.welcome`
+
+Sent once, right after a good `hud.hello` or `hud.paired`.
+
+```json
+{"version": 1, "type": "hud.welcome", "server": "elite-intel", "serverVersion": "2.0.0000", "language": "DE", "pc": "Battlestation"}
+```
+
+`language` is Elite Intel's own language, one of `EN RU UK DE FR ES PT PTBZ IT`. The cards already arrive in that
+language. A client should use it for its own words too, so the phone and the PC agree.
+
+The welcome is followed at once by `hud.palette`, `hud.state`, `hud.cards`, and the last few `hud.line`s, so a
+client that just connected has a full screen without waiting for anything to change.
+
+### `hud.palette`
+
+The overlay's colours, as `RRGGBB` with no `#`. Sent after the welcome and whenever the user changes them.
+
+```json
+{"version": 1, "type": "hud.palette", "colors": {"primary": "FF7100", "success": "4FC56B", "warning": "FFB000", "danger": "D94F4F", "disabled": "6E4A28", "user": "4FC56B", "ai": "72A2B4"}}
+```
+
+A role the client does not know can be ignored. A role that is missing keeps its last value, or the default above.
+
+### `hud.state`
+
+What the game is doing, as much as a display needs. Sent after the welcome and whenever it changes.
+
+```json
+{"version": 1, "type": "hud.state", "inGame": true}
+```
+
+With `inGame` false, the game is not running or is at its main menu. The Android client then shows its standby
+screen.
+
+### `hud.cards`
+
+**Every card that has something to show, in rank order, and which one is live.** Sent after the welcome and whenever
+any card changes. It always carries the whole set. There are no partial updates, because cards are small.
+
+```json
+{
+  "version": 1,
+  "type": "hud.cards",
+  "live": "mission",
+  "cards": [
+    {
+      "id": "mission",
+      "title": "MASSACRE",
+      "subtitle": "LHS 1234",
+      "rows": [
+        {"kind": "value", "label": "TARGET", "value": "Pirates", "state": "normal"},
+        {"kind": "progress", "label": "KILLS", "current": 18, "max": 40, "state": "warn"},
+        {"kind": "track", "label": "STACK", "value": "4", "track": ["good", "good", "warn", "critical"], "state": "normal"}
+      ],
+      "page": {"first": 0, "size": 8}
+    },
+    {
+      "id": "route",
+      "title": "ROUTE",
+      "subtitle": "",
+      "rows": [{"kind": "value", "label": "NEXT", "value": "Shinrarta Dezhra", "state": "normal"}]
+    }
+  ]
+}
+```
+
+- **`id`** is stable for as long as the card exists, so a client can keep its place across updates. A card whose id
+  disappears has nothing left to show.
+- **`live`** is the card the overlay is showing: one the user called up by voice, if any, and otherwise the
+  highest-ranked. It is `null` when there are no cards.
+- **The order is the rank**, highest first.
+- **`rows` is the whole list**, even when the overlay shows it a page at a time.
+- **`page`** appears only on a card the overlay pages. It says which rows the overlay shows now: the user turned to
+  them by voice, so a client should bring them into view.
+- **Text is final.** Labels, values and titles are already localised and formatted, numbers included. Draw them as
+  given. Upper-case labels are already upper case.
+
+#### Rows
+
+| `kind` | Fields | Draw it as |
+|---|---|---|
+| `value` | `label`, `value`, `state` | Label on the left, value on the right, the value coloured by `state` |
+| `progress` | `label`, `current`, `max`, `state` | Label, a bar filled `current / max`, and the readout `current / max` |
+| `track` | `label`, `value`, `track`, `state` | Label and value with a line of dots between them, one per entry in `track`, the first nearest the label, each coloured by its own state. At most 7 |
+
+#### States
+
+| `state` | Colour |
+|---|---|
+| `normal` | palette `primary` |
+| `good` | palette `success` |
+| `warn` | palette `warning` |
+| `critical` | palette `danger` |
+| `blue` | a fixed bright blue (`3D8BFF`), kept clear of cyan so it never reads as green |
+| `white` | a fixed white |
+
+A client that meets a state it does not know draws it as `normal`.
+
+### `hud.line`
+
+One line of conversation, sent as it is said.
+
+```json
+{"version": 1, "type": "hud.line", "id": 4127, "speaker": "ai", "name": "", "text": "Docking granted at Jameson Memorial, pad 12."}
+```
+
+```json
+{"version": 1, "type": "hud.line", "id": 4126, "speaker": "user", "name": "CMDR", "text": "request docking"}
+```
+
+- **`speaker`** is `ai` (VEGA, the ship's AI) or `user` (what the speech recognition heard, word for word). Colour
+  each with the palette role of the same name. Radio and NPC lines are never sent.
+- **`id`** rises with every line, so a client that reconnects can tell the replayed lines it already has.
+- **`name`** is what to label the line with. It may be empty.
+- **`text`** is at most 900 bytes of UTF-8. Longer text was cut and ends with `…`.
+
+### `hud.ping`
+
+Sent every 5 seconds. Answer with `hud.pong`. A client that hears nothing from the server for 15 seconds should
+treat the link as lost and reconnect.
+
+```json
+{"version": 1, "type": "hud.ping", "t": 1765000000000}
+```
+
+---
+
+## Client messages
+
+These are the only messages a client may send. Anything else closes the connection.
+
+| `type` | When |
+|---|---|
+| `hud.pair` | The first message of a pairing connection |
+| `hud.hello` | The first message of every other connection |
+| `hud.pong` | In answer to `hud.ping`, echoing its `t` |
+
+```json
+{"version": 1, "type": "hud.pong", "t": 1765000000000}
+```
+
+---
+
+## Refusals
+
+The server closes the connection with a WebSocket close code and a reason a client can show:
+
+| Code | Reason | What the client tells the user |
+|---|---|---|
+| `4001` | `unknown token` | This device was forgotten on the PC. Scan the code again |
+| `4002` | `pairing code expired` | Open the settings dialog on the PC and scan its code again |
+| `4003` | `version` | The two sides speak different protocol versions. The reason names both, so the client can say which one to update |
+| `4004` | `bad message` | (A bug in the client) |
+| `4005` | `turned off` | The user turned the feature off while the client was connected |
+
+A close with no code, or a connection that cannot be made at all, is a network problem. The Android client works
+out which one from what it can see and says so. See
+[Signal lost, and why](../MOBILE_HUD.md#signal-lost-and-why).
+
+---
+
+## Versions
+
+`version` is the protocol version, 1 for everything in this document. It changes only when a message changes in a
+way an older client would misread. Adding a field, a row `kind`, a state or a palette role does **not** change it:
+a client must ignore fields it does not know, draw an unknown state as `normal`, and skip a row whose `kind` it does
+not know.
+
+---
+
+## Test fixtures
+
+Every example message in this document also exists as a JSON file in the repository, and both the desktop's tests
+and the Android app's tests read them. A client in another language can use them to test its parser.

@@ -1,0 +1,291 @@
+# Mobile HUD (Android App)
+
+**Status:** V2.0. Spec written 2026-12-06 from a brainstorm, nothing built. The wire protocol, which is also the
+API for anyone who wants to build an iOS client, is [integration/MobileHudProtocol.md](integration/MobileHudProtocol.md).
+
+An Android app that shows the HUD overlay's cards full screen on a phone or tablet next to the commander's
+controls. It is for commanders who like what the overlay tells them but want a clean HUD in the game. It **only
+displays**. It never controls Elite-Intel, never sends a command, never presses a key.
+
+---
+
+## Why
+
+Many commanders love the overlay. Some want nothing drawn over the game, and today they have to choose between a
+clean HUD and the information. An old phone in a drawer, mounted by the HOTAS, gives them both.
+
+---
+
+## What it looks like
+
+It must look like part of a cockpit, not like an app. **No stock Android widgets anywhere**, the pairing screen and
+the app's own menu included. Everything is drawn on a Compose `Canvas`: a black background, glowing text and lines,
+and animation everywhere it helps. We are building this for gamers, and they expect flashy visuals. The target is
+a ship's display from two thousand years in the future.
+
+It is our own look, inspired by a cockpit. It ships no Frontier font, logo or HUD art.
+
+### Font
+
+**Exo 2** (SIL Open Font License), bundled in the APK. It covers Latin and Cyrillic, so all nine app languages
+render the same on every phone, whatever fonts the phone has. We never depend on a font the device provides.
+
+### Colours
+
+The phone uses the **overlay's palette** (`HudOverlayColor`: primary, success, warning, danger, disabled, user, ai),
+sent by the desktop when the phone connects and again whenever the commander changes it. A commander who recoloured
+the overlay sees the same colours on the phone. The radio role is not sent, because radio lines are not shown.
+
+### Effects by Android version
+
+Android 9 (API 28) is the lowest the app installs on. Each tier is the fallback of the one above it, so an older
+phone shows the same screen with less light on it.
+
+| Android | Example phones | Effects |
+|---|---|---|
+| 13 and up (API 33+) | Pixel 5 (its last update is 14), Pixel 7, most phones since 2021 | Full set: an AGSL shader pass for bloom, scanlines, faint flicker, noise and colour fringing at the edges |
+| 12 (API 31-32) | | Bloom from `RenderEffect` blur, no shader pass |
+| 9 to 11 (API 28-30) | Drawer phones from 2018-2020 | Glow from `BlurMaskFilter` on text and lines |
+
+### Animation
+
+A blank cheque, within one rule: **nothing flashes faster than three times a second**, so the app is safe for
+photosensitive players. The list to build from:
+
+- **Boot.** A start-up sequence when the app opens, then "LINK ESTABLISHED" when the desktop answers.
+- **Card arrival.** A scan-line wipe draws a card in. A swipe between cards is a holographic shear or a colour split,
+  not a slide.
+- **Values.** Numbers roll to their new value. Bars fill, with a spark at the leading edge. A track's stops light up
+  one after another.
+- **State changes.** A row that turns WARN pulses once. A row that turns CRITICAL keeps a slow pulse.
+- **The live card.** A pulsing "LIVE" beacon in its header. See [Swiping](#swiping-and-the-live-card).
+- **Ambient.** A slow sweep line, faint noise, and a barely moving star field behind the cards, so the screen looks
+  alive when nothing changes.
+- **Transcript.** VEGA's lines type in.
+- **Signal lost.** Static and glitch, then a reconnect sweep. See [Signal lost](#signal-lost-and-why).
+
+### OLED burn-in
+
+Static lines in one colour for a four-hour session will burn into an OLED screen. So:
+
+- the whole frame drifts a few pixels every few minutes;
+- the frame and other static chrome draw dimmer than the data;
+- the background is true black, which also saves battery.
+
+### Screen
+
+Full screen with the system bars hidden (immersive), and the screen kept on while connected. Landscape and portrait
+both work, with a layout for each. Brightness is set inside the app, because a dark room wants the display dimmer
+than the phone's own setting allows.
+
+---
+
+## What it shows
+
+### Cards
+
+**Every card that has something to say**, not only the one the overlay shows. The overlay picks one card, the
+temporary card if one is open and otherwise the highest-priority source (`NativeHudOverlay.highestPriority`). The
+phone gets all of them, ranked the same way, and the one the overlay would pick is marked **live**.
+
+A card the commander called up by voice (`TemporaryHudCard`: bookmarks, ship builds, HGE candidates, FrameShift
+routes) is the live card for as long as it is open, exactly as on the overlay.
+
+### Swiping and the live card
+
+Swiping is easier than aiming at a button on a touch screen in the middle of a fight. So:
+
+- **Horizontal swipe** moves between cards. **Vertical scroll** moves within a card.
+- **A card has no pages on the phone.** The overlay pages bookmarks and ship builds because it is small. On the
+  phone the whole list is one scrolling column. When the commander pages the overlay by voice ("next page"), the
+  phone scrolls to the same rows.
+- **The live card is marked.** It has a pulsing "LIVE" beacon in its header, and its dot glows in the page strip at
+  the bottom.
+- **The way back is shown.** On any other card, the screen edge facing the live card pulses with a slow chevron.
+- **It goes back by itself.** After about 20 seconds with no touch, the pager glides back to the live card. When
+  the live card changes while the commander is not touching the screen, the pager moves to the new one with the
+  card-arrival animation. If they touched it recently, only the edge pulses, so the card is never pulled out from
+  under them.
+- **Double-tap anywhere** goes to the live card at once. It needs no aim.
+- **There is no setting** for the delay. We pick a good one.
+
+### Transcript
+
+A strip along the bottom that stays in place across swipes:
+
+- **VEGA's lines**, so the commander can read back the name of the port to dock at.
+- **The commander's own lines**, dimmer, exactly as the speech recognition heard them. When Parakeet gets a word
+  wrong, seeing what VEGA was actually sent is the quickest way to know why it answered as it did.
+- **No radio or NPC lines.** The overlay drops them too, in V2.0 (see [Related change](#related-change-no-radio-lines-on-the-overlay)).
+
+The newest line stays until another replaces it rather than fading, because the commander comes back to it. A few
+older lines show above it, dimmed.
+
+### Standby
+
+Connected, but the game is not running: the phone shows a standby screen, the ship's display at rest, instead of an
+empty pager.
+
+---
+
+## Turning it on and pairing
+
+It is **off by design**. Nothing listens on the network until the commander turns it on.
+
+**Where:** a **Mobile App** section in the overlay settings dialog (`HudOverlaySettingsDialog`), next to the options
+already there. The dialog must be reachable with the overlay turned off, because the commanders this is for are the
+ones who turned the overlay off.
+
+**The section holds:**
+
+- **A switch**, "Show the HUD on my phone", off by default.
+- **A QR code** to pair a phone, shown while the switch is on.
+- **The paired devices**, by the name each phone gave, each with a **Forget** button.
+- **Its status**, in plain words: listening on which address, which phone is connected, and any problem it can see
+  (see [Signal lost](#signal-lost-and-why)).
+
+**Pairing:**
+
+1. The commander turns the switch on. The dialog shows a QR code.
+2. They open the app on the phone. Its first screen is a camera view drawn in the HUD's frame. They point it at the
+   code.
+3. The phone connects, and the dialog shows "Pixel 7 paired". From then on the phone connects by itself whenever
+   Elite-Intel is running with the switch on.
+
+The QR code holds the PC's addresses, the port, a one-time pairing code that expires when the dialog closes, and the
+fingerprint of the desktop's certificate. Pairing gives each phone its own token, so one phone can be forgotten
+without the others. The details are in the [protocol spec](integration/MobileHudProtocol.md#pairing).
+
+Several phones and tablets may be connected at once.
+
+---
+
+## Signal lost, and why
+
+When the phone cannot connect, it says **why**, in plain words, on its signal-lost screen. A commander who sees
+the reason fixes it instead of reporting a bug we cannot trace.
+
+| What the phone sees | What it says |
+|---|---|
+| No Wi-Fi on the phone, or only mobile data | Connect the phone to the same Wi-Fi as your PC |
+| The phone's network does not match any of the PC's addresses | The phone is on a different network than the PC (a guest Wi-Fi?) |
+| The PC answers, but nothing listens on the port | Elite-Intel is not running, or "Show the HUD on my phone" is off |
+| No answer at all | Something on the PC is blocking the connection, usually Windows Firewall, or the router keeps Wi-Fi devices apart |
+| The certificate does not match the one it paired with | This PC has changed. Scan the code again |
+| The token is refused | This phone was forgotten on the PC. Scan the code again |
+| The protocol version differs | Update the app, or update Elite-Intel (it names which) |
+
+**The desktop side** shows what it can see in the Mobile App section:
+
+- whether it is listening, and on which addresses;
+- **on Windows, a network marked Public**, which a firewall rule for private networks does not cover;
+- the last failed attempt it saw, for example a phone that tried a forgotten token.
+
+### Windows Firewall
+
+The first time Elite-Intel listens on the network, Windows asks whether to allow it. That happens only at the
+moment the commander turns the switch on, so a commander with no phone never sees the prompt and never gets a rule
+they did not want. It is opt-in without any installer change.
+
+Before the switch turns on, the dialog says what is coming in one sentence: Windows will ask whether Elite-Intel may
+accept connections from your network; choose **Allow**. A commander who clicked Cancel anyway gets a signal-lost
+screen that names the firewall.
+
+The alternative, kept in reserve: install4j has an **Add a Windows firewall rule** action (since install4j 10; we
+use 12.0.5), which could sit behind an installer checkbox with an explanation. It needs administrator rights, and
+our installer installs per user without asking for them. Only consider it if the prompt confuses commanders in
+practice.
+
+---
+
+## Desktop changes
+
+The phone needs the cards **whether or not the overlay is on**, and today the ranking and the poll live inside
+`NativeHudOverlay`, which runs only while the overlay does. So:
+
+- **A shared HUD feed.** Move the source list, the poll, the temporary card and the ranking out of
+  `NativeHudOverlay` into one feed that runs while either display is on. It publishes all the cards with the live
+  one marked, the palette, and the transcript lines. The overlay takes the live card from it, and the phone server
+  takes everything.
+- **Cards give the whole list.** `ShipBuildsCard` and the bookmark card cut their rows into pages themselves
+  (`PAGE_SIZE`). They give the whole list instead, plus which page the commander last turned to, and each display
+  pages or scrolls it. A card that does not page is unchanged.
+- **The phone server**, separate from `IntegrationSocket`, which stays on loopback. It listens on the LAN only while
+  the switch is on, carries only the messages in the protocol spec, and accepts no message that changes anything.
+- **Paired devices** in the shared database, in a new `20XXX` migration: name, a hash of the token (never the token
+  itself), when it was paired and when it was last seen.
+
+---
+
+## The Android project
+
+- **In this repo, in `android/`, as its own Gradle build** with its own wrapper. It is not in the root
+  `settings.gradle`. A developer who never touches the phone app needs no Android SDK. An Android Gradle Plugin
+  upgrade can never force the desktop build onto a new Gradle version (today 8.14.6) before we choose to move.
+- **Kotlin and Jetpack Compose**, one activity, all drawing on `Canvas`.
+- **Shared fixtures.** The protocol's example messages live as JSON files that both test suites read, the desktop's
+  to check what it writes and the phone's to check what it parses, so the two ends cannot drift. This is the same
+  reason `OverlayProtocol` is tested apart from the C renderer.
+- **The app's own words** (pairing, signal lost, standby, the menu) are in all nine app languages and follow
+  **Elite-Intel's language**, which the desktop sends when it connects, not the phone's. Before the first pairing it
+  uses the phone's language if the app has it, and English otherwise. The cards arrive already in the right language.
+- **CI**: its own workflow that builds and tests `android/` only when files there change. It joins the push branch
+  list in `.github/workflows/tests.yml` like the others when the train rolls.
+- **Its own version number.** The phone and the desktop release separately. The protocol version decides whether
+  they can talk.
+
+---
+
+## Distribution
+
+**Google Play.** Testers install it from Play's closed testing track, so nobody sideloads:
+
+- A new personal developer account must keep a closed test running with **at least 12 testers opted in for 14
+  days in a row** before it can apply for production. The Matrix testers channel supplies them. More Android
+  testers get recruited if the current pool is short.
+- **Open the Play Console account early.** Identity verification and the 14-day clock are the slow parts, and they
+  can run while the app is being built.
+- **Developer verification.** Google is rolling out a rule that certified phones install only apps from verified
+  developers: four countries since September 2026, everywhere in 2027. A Play account is verified, and an app
+  published through it is registered, so this costs us nothing. It is one more reason not to hand out loose APKs.
+- **The store listing** must not suggest any link with Frontier. **The data safety form** is short: the app collects
+  nothing and talks only to the commander's own PC.
+- **A yearly update** at least, because Play requires apps to target a recent Android version.
+
+---
+
+## Build slices
+
+1. **Shared HUD feed.** Move the ranking and the poll out of `NativeHudOverlay`. Paged cards give their whole list.
+   Drop radio lines from the overlay. The overlay behaves exactly as before, and its tests prove it.
+2. **Phone server.** The LAN listener, TLS, pairing, device tokens, the migration, the messages, the protocol
+   fixtures, and the Mobile App section of the settings dialog with its QR code and status.
+3. **Android skeleton.** `android/`, its CI, pairing by camera, connecting, and plain drawing of the cards and the
+   transcript with no effects. The signal-lost screen with its reasons. Tested on the Pixel 7 and on an API 28
+   emulator.
+4. **The cockpit look.** The font, the three effect tiers, the animations, the live beacon, the edge pulse, going
+   back by itself, double-tap, burn-in drift.
+5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network
+   warning, polishing reconnection, and the nine languages.
+6. **Release.** Play App Signing, the listing, the closed test, the gh-pages page, then production. Opening the
+   account can start at any time, and should start early.
+
+---
+
+## Related change: no radio lines on the overlay
+
+The overlay stops showing radio (NPC) lines in V2.0, as part of slice 1. Only the commander's lines and VEGA's are
+shown, on the overlay and on the phone. The `radio` colour role in the overlay settings goes with them.
+
+---
+
+## Open questions
+
+- **The app's name, and its Play application ID.** The ID can never change once published.
+- **The port.** `7498` is proposed, next to the integration socket's `7497`.
+- **The certificate.** Making a self-signed certificate in Java needs BouncyCastle (`bcpkix`), or the JDK's
+  `keytool`, which the bundled runtime may not include.
+- **Local network permission.** Newer Android versions are adding a permission for apps that talk to the local
+  network. Check what the target SDK requires when slice 3 starts.
+- **The app's menu** (brightness, pair again, forget this PC, about): opened by a long press, drawn like everything
+  else.

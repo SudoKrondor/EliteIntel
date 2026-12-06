@@ -11,3 +11,7 @@ Each partner integration has one spec here:
 | Partner | Spec | What it does |
 |---|---|---|
 | FrameShift Command | [FrameShiftIntegration.md](FrameShiftIntegration.md) | Opens FrameShift pages by voice, and speaks FrameShift's announcements in the ship's voice |
+
+One integration does not use this socket. The **Mobile HUD** sends the overlay's cards to a phone on the LAN, display
+only, through its own TLS socket that listens only while the user turns it on:
+[MobileHudProtocol.md](MobileHudProtocol.md).
