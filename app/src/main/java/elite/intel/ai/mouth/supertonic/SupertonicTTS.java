@@ -6,6 +6,7 @@ import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.ai.mouth.VoiceTuning;
 import elite.intel.ai.mouth.sherpa.SherpaOnnxTTS;
 import elite.intel.ai.mouth.supertonic.stress.RussianStress;
+import elite.intel.db.managers.PronunciationManager;
 import elite.intel.db.managers.SupertonicVoiceTuningManager;
 import elite.intel.i18n.Language;
 import elite.intel.util.AppPaths;
@@ -150,9 +151,10 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     @Override
     protected OfflineTts buildOfflineTts() {
-        // WHY here: the synthesis thread asks for a voice's tuning on every sentence, and must not be the one
-        // that reads the table the first time.
+        // WHY here: the synthesis thread asks for a voice's tuning on every sentence, and every request is respelled
+        // by the pronunciation list as it arrives. Neither should wait on its table the first time.
         SupertonicVoiceTuningManager.getInstance().load();
+        PronunciationManager.getInstance().load();
         if (systemSession.getLanguage() == Language.RU || RadioVoicing.transmissionLanguage() == Language.RU) {
             RussianStress.warmUp();
         }

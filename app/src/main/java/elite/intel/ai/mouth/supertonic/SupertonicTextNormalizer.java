@@ -3,6 +3,7 @@ package elite.intel.ai.mouth.supertonic;
 import elite.intel.i18n.Language;
 import elite.intel.util.NumberWords;
 import elite.intel.util.SignedAndDecimalNumbers;
+import elite.intel.util.StringUtls;
 
 import java.util.List;
 import java.util.Locale;
@@ -38,12 +39,18 @@ final class SupertonicTextNormalizer {
     private static final String ROMAN_II_TO_V = "III|IV|II|V";
     // WHY the written-out "mark" takes no I and an upper case numeral only: "mark I" and "mark v" are ordinary text.
     private static final Pattern MARK_NUMBER = Pattern.compile(WORD_START + "(?:"
-            + "(?iu:(?:mk|мк)\\.?\\s*(" + ROMAN_II_TO_V + "|I))"
+            + "(?iu:(?:mk|мк)[.-]?\\s*(" + ROMAN_II_TO_V + "|I))"
             + "|(?iu:mark|марк)\\s+(" + ROMAN_II_TO_V + "))" + WORD_END);
     // WHY I needs no lower case word after it: "you are Elite I can help" is the pronoun, not the rank.
     private static final Pattern ELITE_RANK_NUMBER = Pattern.compile(
             WORD_START + "((?iu:elite|élite|элита|еліта)\\s+)"
                     + "(" + ROMAN_II_TO_V + "|I(?!\\s+\\p{Ll}))" + WORD_END);
+    // "°C", or "ºC" (the ordinal sign Spanish and Portuguese keyboards offer for it), with or without a space.
+    private static final Pattern DEGREES_CELSIUS = Pattern.compile("\\s?[°º]\\s?C(?![\\p{L}\\p{N}])");
+    private static final Pattern DEGREE_SIGN_BEFORE_WORD = Pattern.compile("°(?=[\\p{L}\\p{N}])");
+    // A dash with space on both sides, which the model writes as a pause ("Surface temperature - 150").
+    private static final Pattern DASH_AS_PAUSE = Pattern.compile("\\s+-+(?=\\s)");
+    private static final Pattern REPEATED_COMMA = Pattern.compile(",(?:\\s*,)+");
     private static final Pattern ITALIAN_CLASS_LETTER =
             Pattern.compile("(?<=\\b(?iu:classe)\\s)([A-Z])(?![\\p{L}])");
     private static final Map<String, String> ITALIAN_SPOKEN_REPLACEMENTS = Map.ofEntries(
@@ -115,13 +122,18 @@ final class SupertonicTextNormalizer {
     }
 
     static String normalize(String text, Language language) {
+        String withDegrees = degreesInWords(text, language);
         // WHY first: left as Roman numerals the acronym pass spells them ("eye eye eye"). As digits, the
         // whole-number pass below says them in the voice's language.
-        String withMarkNumbers = markNumbersToSpokenForm(text, language);
+        String withMarkNumbers = markNumbersToSpokenForm(withDegrees, language);
         String withEliteRanks = eliteRankNumeralsToDigits(withMarkNumbers);
         String withSectorCodes = sectorCodesInWords(withEliteRanks, language);
         String withSpokenCodes = letterHyphenatedNumbersInWords(withSectorCodes, language);
-        String withGroupedNumbers = groupedNumbersInWords(withSpokenCodes, language);
+        // WHY here: Supertonic can read a hyphen as "minus". The codes above have said their dashes as words, the
+        // number passes below say a sign as "minus", and a hyphen joining two words or numbers, or standing as a
+        // pause, is gone before they run.
+        String withHyphensResolved = StringUtls.joiningHyphensAsSpaces(dashPausesAsCommas(withSpokenCodes));
+        String withGroupedNumbers = groupedNumbersInWords(withHyphensResolved, language);
         String withDecimalUnits = decimalUnitsInWords(withGroupedNumbers, language);
         String spoken = SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(
                 commaDecimalsInWords(withDecimalUnits, language),
@@ -132,6 +144,35 @@ final class SupertonicTextNormalizer {
                 : withAcronyms;
         String withBodyLetters = bodyLettersAfterNumbers(withItalianFixes, language);
         return singleUppercaseLettersBeforePunctuation(withBodyLetters, language);
+    }
+
+    /**
+     * "°C" said in the voice's language, and any other degree sign dropped, as the sanitizer used to drop them all.
+     */
+    private static String degreesInWords(String text, Language language) {
+        String withCelsius = DEGREES_CELSIUS.matcher(text).replaceAll(Matcher.quoteReplacement(" " + celsius(language)));
+        return DEGREE_SIGN_BEFORE_WORD.matcher(withCelsius).replaceAll(" ").replace("°", "");
+    }
+
+    /**
+     * WHY these words: each is said the same whatever the number. Russian and Ukrainian name the scale ("по
+     * Цельсию") because their word for degrees changes with the number before it.
+     */
+    private static String celsius(Language language) {
+        return switch (language) {
+            case EN -> "degrees Celsius";
+            case DE -> "Grad Celsius";
+            case FR -> "degrés Celsius";
+            case ES -> "grados Celsius";
+            case IT -> "gradi Celsius";
+            case PT, PTBZ -> "graus Celsius";
+            case RU -> "по Цельсию";
+            case UK -> "за Цельсієм";
+        };
+    }
+
+    private static String dashPausesAsCommas(String text) {
+        return REPEATED_COMMA.matcher(DASH_AS_PAUSE.matcher(text).replaceAll(",")).replaceAll(",");
     }
 
     private static String bodyLettersAfterNumbers(String text, Language language) {

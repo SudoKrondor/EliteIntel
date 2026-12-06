@@ -140,13 +140,30 @@ public final class SupportBundle {
      *                          was said, which is often the answer to "why did it do that". Deferred so it is taken
      *                          when the bundle is written, not when the dialog opened. Null when the caller has no
      *                          VEGA to ask.
+     * @param pronunciation     the commander's pronunciation list and what it changed (see
+     *                          {@link PronunciationReport}). Deferred for the same reason as {@code micDiagnostics}: it
+     *                          reads the database. Null when the caller has no list to report.
      */
     public record Sources(String appVersion, String sessionLog,
                           @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
                           @Nullable Supplier<String> micDiagnostics, @Nullable Path customCommands,
                           @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
                           @Nullable Supplier<BindForgeSupport.Contents> bindForge,
-                          @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory) {
+                          @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
+                          @Nullable Supplier<String> pronunciation) {
+
+        /**
+         * Sources with no pronunciation list to carry.
+         */
+        public Sources(String appVersion, String sessionLog,
+                       @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
+                       @Nullable Supplier<String> micDiagnostics, @Nullable Path customCommands,
+                       @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
+                       @Nullable Supplier<BindForgeSupport.Contents> bindForge,
+                       @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory) {
+            this(appVersion, sessionLog, appLog, journalDir, bindingsDir, micDiagnostics, customCommands, aiSetup,
+                    bindingsBackupDir, bindForge, lmStudio, vegaMemory, null);
+        }
 
         /**
          * Sources with no VEGA memory to carry.
@@ -281,6 +298,8 @@ public final class SupportBundle {
             writeBindForge(zip, sources.bindForge(), included, omitted);
             writeReport(zip, LmStudioSupport.REPORT_ENTRY, "LM Studio report", sources.lmStudio(), included, omitted);
             writeReport(zip, VegaMemoryDump.REPORT_ENTRY, "VEGA memory", sources.vegaMemory(), included, omitted);
+            writeReport(zip, PronunciationReport.REPORT_ENTRY, "pronunciation list", sources.pronunciation(),
+                    included, omitted);
 
             writeEntry(zip, INFO_ENTRY, manifest(sources, included, omitted).getBytes(StandardCharsets.UTF_8));
         }
@@ -323,7 +342,8 @@ public final class SupportBundle {
     }
 
     /**
-     * Adds a computed text report - the microphone's, LM Studio's, VEGA's memory - or records why there is none.
+     * Adds a computed text report - the microphone's, LM Studio's, VEGA's memory, the pronunciation list - or records
+     * why there is none.
      * <p>
      * The supplier is called inside the try because these sources are computed rather than read: the microphone's
      * probes the machine's audio devices, and a machine whose audio subsystem is broken enough to swallow the

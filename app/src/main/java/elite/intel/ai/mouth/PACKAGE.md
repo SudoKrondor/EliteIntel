@@ -124,6 +124,7 @@ Models load from `AppPaths.getTtsModelDir()` via the sherpa-onnx JNI library. Th
 
 ```
 onVoiceProcessEvent()
+    │  sanitizeTts, emotes, then the pronunciation list (not on an audition)
     │  split text into sentences
     │  push SynthesisTask per sentence → synthesisQueue (BlockingQueue)
     │
@@ -192,6 +193,18 @@ What differs:
   `textForSynthesis`): two-to-four-letter capitalised words are spelled letter by letter in the voice's language
   (`FSD`, `SRV`), decimals with a unit letter and comma decimals are read as numbers, thousands grouping is read the right way round whatever the separator, procedural sector codes (`XO-R b19-3`) are spelled whole, a ship's mark is said as the word "mark" and a number (`Mk III`, `MkIII`, `Mk. III`, `Mark III`), an Elite rank's Roman numeral is read as a number (`Elite II`), and whole numbers
   are spelled through `SignedAndDecimalNumbers.inWordsIncludingWholeNumbers` - only this voice asks for whole numbers. Italian also spells a class letter (`classe A`).
+- **Hyphens are resolved before the model reads them**, because Supertonic can read a bare one as "minus"
+  ("Temperature - 150" heard as negative). `StringUtls.sanitizeTts` leaves every hyphen in place for this voice and
+  turns a colon into a comma (it was a dash). The normalizer then says the meaningful ones - a sector code's dash as
+  a word, a number's sign as "minus", even after a bracket (`(-211`) - turns a dash written as a pause (a space on
+  both sides) into a comma, and a hyphen joining two words or numbers into a space
+  (`StringUtls.joiningHyphensAsSpaces`, which Google's path uses too). A hyphen with a space on one side only and
+  no number after it is left as written. A pronunciation respelling cannot hold one: `Pronunciation.clean` drops a
+  hyphen at either end. The number words of a sector or letter code lose their hyphens with the rest ("thirty
+  four"). Those the number passes after them write keep theirs ("eighty-five"): Supertonic has always read those
+  right.
+- **"°C" is said in words** in the voice's language ("degrees Celsius", "Grad Celsius", "по Цельсию"), so "-211°C"
+  is no longer "minus two hundred eleven see". Any other degree sign is dropped.
 - **Russian gets its stress
   marked** (`supertonic/stress/RussianStress`, last step of `textForSynthesis`, `RU` only). Supertonic guesses Russian stress from the letters and gets homographs wrong (`голоса`: го́лоса / голоса́). A combining acute (U+0301) after the vowel moves it, because the model decomposes its input and learned that token from é and á. A Java port of RUAccent's tiny pipeline (`Accentuator`) puts one on every word, and ё back where it was dropped (`все` -> `всё`): ё dictionary and model, then homographs judged against the sentence, then the stress dictionary or the character model. Models and dictionaries live in `distribution/tts/ruaccent-tiny2.1` (MIT), load once - at `buildOfflineTts` when the commander or the game client is Russian, else on first use - in about a second, and cost a few ms a sentence. The port only inserts marks and ё: RUAccent's own pipeline deletes characters it does not know and reflows spacing. Missing or failing models fail open to unmarked text, logged.
   `AccentuatorTest` pins the port to the Python original's output.
@@ -202,6 +215,17 @@ What differs:
   `supertonic_voice_tuning` table (migration `12016`, one row per tuned voice) and are read through
   `SupertonicVoiceTuningManager`, which holds the table in memory: the synthesis thread asks once per sentence and never touches the database. The commander sets them in `SupertonicVoiceTuningDialog` (Settings / Speech, always available because Supertonic voices the radio for a Google commander too). Its Test button publishes a
   `LocalVoiceAuditionEvent`, which Supertonic claims in either role and plays clean, and Google ignores. There is no global speech speed for Supertonic: `game_session.googleSpeechSpeed` drives Google alone.
+- **The commander's pronunciation list respells words before the normalizer** (`Pronunciation`, `PronunciationList`,
+  spec `docs/PRONUNCIATION.md`): "Gray" said as "Grey", "Achenar" as "ack en ar". `SherpaOnnxTTS.respelledForVoice`,
+  called from `onVoiceProcessEvent`, applies it once per request in the request's language, after the AI log has its
+  text and after the emotes, so the respelling is only ever heard. One list per voice language, in the shared
+  `pronunciation` table (migration `20002`), held in memory by `PronunciationManager` and edited in
+  `PronunciationDialog` (Services / Speech, beside Voice Tuning). A row this version cannot read (a language since
+  removed, text a stricter rule refuses, a second row for one word) is skipped and logged: it costs that respelling,
+  never the voice. Google never uses the list. A `LocalVoiceAuditionEvent` is played without it, and may name its
+  text's language, so the dialog can play a word as the voice says it today and then its respelling. What the list
+  changed since the app started is kept in memory by `PronunciationTrail`, which only the voice records into, for
+  the support bundle's `pronunciation.txt`.
 - **The model folder is checked at load** (`validateModelAssets`): a missing `voice.bin` or `unicode_indexer.bin` is
   named, with the fix, rather than failing inside the native loader.
 
@@ -417,6 +441,8 @@ The `SPEAK` custom command blocks the command executor thread on the handle's `C
 | `supertonic/SupertonicTTS` | Offline backend; sherpa-onnx Supertonic 3 (int8); main mouth and radio, every language |
 | `supertonic/SupertonicVoices` | 45 Supertonic voice enum with sid values |
 | `supertonic/stress/RussianStress` | Stress marks and ё on Russian text before Supertonic reads it (RUAccent port, `Accentuator`) |
+| `Pronunciation` / `PronunciationList` | The commander's respellings for the local voice: one entry, and one language's list |
+| `PronunciationTrail` | What the list changed since the app started, in memory, for the support bundle's `pronunciation.txt` |
 | `RadioVoicing` | Which engine voices radio (Supertonic, for every client) and in which language |
 | `TtsProvider` | The stored engine choice |
 | `google/GoogleTTSImpl` | Cloud backend; Google Cloud TTS API |

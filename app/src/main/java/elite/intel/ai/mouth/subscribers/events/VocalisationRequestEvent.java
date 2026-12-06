@@ -48,6 +48,16 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     }
 
     /**
+     * A Supertonic voice played from a dialog, not radio, in the language its text is written in (see
+     * {@link LocalVoiceAuditionEvent}).
+     */
+    public static VocalisationRequestEvent localVoiceAudition(LocalVoiceAuditionEvent event) {
+        return new VocalisationRequestEvent(UUID.randomUUID().toString(), event.getText(), event.getVoiceName(),
+                LocalVoiceAuditionEvent.class, true, false, null, null, Set.of(), null, false,
+                event.getTextLanguage());
+    }
+
+    /**
      * Used when a completion signal is required (e.g. when routing a customCommand SPEAK request).
      */
     public VocalisationRequestEvent(String textToVoice, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
@@ -150,8 +160,9 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     }
 
     /**
-     * True for a Supertonic voice played from the voice tuning dialog. Supertonic speaks it in either role, clean
-     * (no radio processing), and Google leaves it alone.
+     * True for a Supertonic voice played from a dialog (voice tuning, pronunciation, the first-run wizard).
+     * Supertonic speaks it in either role, clean (no radio processing, no pronunciation list), and Google leaves it
+     * alone.
      */
     public boolean isLocalVoiceAudition() {
         return originType == LocalVoiceAuditionEvent.class;

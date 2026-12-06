@@ -13,6 +13,7 @@ import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.ai.mouth.subscribers.events.TTSInterruptEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
 import elite.intel.ai.mouth.supertonic.SupertonicBoost;
+import elite.intel.db.managers.PronunciationManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.i18n.Language;
@@ -330,11 +331,13 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             // WHY never on radio: the emotes are VEGA's, asked for by her personality - a stranger's
             // transmission has no reason to carry one, and nothing would have asked for it.
             String spokenText = event.isRadio() ? shownText : SpeechEmotes.voice(sanitizedText);
+            Language language = languageOf(event);
+            String respelledText = respelledForVoice(event, spokenText, language);
 
             GameEventBus.publish(new PlayBeepEvent(AudioPlayer.BEEP_2));
             UiBus.publish(new AiResponseLogEvent(shownText, event.getSpeaker()));
 
-            String[] allSentences = spokenText.split(sentenceBoundary());
+            String[] allSentences = respelledText.split(sentenceBoundary());
             List<String> sentences = new ArrayList<>();
             for (String sentence : allSentences) {
                 if (sentence.isBlank()) continue;
@@ -355,7 +358,6 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             // One voice for the whole transmission: the draw happens here, not per sentence, or a station
             // would change speaker mid-message.
             String voiceName = resolveVoiceName(event);
-            Language language = languageOf(event);
             // WHY opt-in, and decided once per request: the ship voice used to be filtered whenever the commander
             // left the main ship, and the effect varied too much across voices and audio hardware - subtle on one,
             // unintelligible on another. Now it is the commander's choice, and one message never changes treatment
@@ -374,6 +376,20 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             handle.fail(failure);
             log.warn("Failed to enqueue {} request", engineName, failure);
         }
+    }
+
+    /**
+     * {@code spokenText} with the commander's pronunciation list applied in {@code language}, noted in the
+     * {@link PronunciationTrail} for the support bundle.
+     * <p>
+     * WHY an audition is left as it is: it plays its text exactly as written, which is how the pronunciation dialog
+     * lets the commander hear a word as the voice says it without the list.
+     */
+    static String respelledForVoice(VocalisationRequestEvent event, String spokenText, Language language) {
+        if (event.isLocalVoiceAudition()) return spokenText;
+        PronunciationList.Respelling respelling = PronunciationManager.getInstance().respelling(spokenText, language);
+        PronunciationTrail.getInstance().record(language, respelling);
+        return respelling.text();
     }
 
     private void interruptRequests(String requestId) {

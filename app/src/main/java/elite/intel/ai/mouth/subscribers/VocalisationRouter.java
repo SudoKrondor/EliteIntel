@@ -35,13 +35,12 @@ public class VocalisationRouter {
     }
 
     /**
-     * A Supertonic voice played from the voice tuning dialog: not radio, so it is heard without the
-     * transmission filter and the EQ can be judged on its own.
+     * A Supertonic voice played from a dialog: not radio, so it is heard without the transmission filter and the EQ
+     * can be judged on its own.
      */
     @Subscribe
     public void onLocalVoiceAuditionEvent(LocalVoiceAuditionEvent event) {
-        publishToMouth(new VocalisationRequestEvent(
-                event.getText(), event.getVoiceName(), LocalVoiceAuditionEvent.class, true, false, null));
+        publishToMouth(VocalisationRequestEvent.localVoiceAudition(event));
     }
 
     // VEGA no longer routes any speech through here: spontaneous callouts and command/query/macro

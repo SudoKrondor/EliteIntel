@@ -191,6 +191,17 @@ class SupportBundleTest {
     }
 
     @Test
+    void carriesThePronunciationListWhenItIsSupplied(@TempDir Path tmp) throws IOException {
+        Path zip = tmp.resolve("bundle.zip");
+
+        SupportBundle.Result result = SupportBundle.writeTo(zip, new SupportBundle.Sources("1.2.0", "log",
+                null, null, null, null, null, null, null, null, null, null, () -> "Entries: none"));
+
+        assertEquals("Entries: none", unzip(zip).get(PronunciationReport.REPORT_ENTRY));
+        assertTrue(result.included().contains(PronunciationReport.REPORT_ENTRY), result.toString());
+    }
+
+    @Test
     void aStoppedVegaCostsOnlyItsMemory(@TempDir Path tmp) throws IOException {
         Path zip = tmp.resolve("bundle.zip");
 

@@ -1,6 +1,7 @@
 package elite.intel.ai.mouth.supertonic;
 
 import elite.intel.i18n.Language;
+import elite.intel.util.StringUtls;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -125,7 +126,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void spellsNumbersInHyphenatedSystemCodes() {
-        assertEquals("see twelve dash thirty-four",
+        assertEquals("see twelve dash thirty four",
                 SupertonicTextNormalizer.normalize("c12-34", Language.EN));
         assertEquals("ci dodici trattino trentaquattro",
                 SupertonicTextNormalizer.normalize("c12-34", Language.IT));
@@ -201,7 +202,7 @@ class SupertonicTextNormalizerTest {
                 SupertonicTextNormalizer.normalize("Synuefe XO-R b19-3", Language.EN));
         assertEquals("Swoilz ay ay dash ay aitch zero",
                 SupertonicTextNormalizer.normalize("Swoilz AA-A h0", Language.EN));
-        assertEquals("Col two hundred eighty-five Sector ex why dash zee see twelve dash thirty-four",
+        assertEquals("Col two hundred eighty-five Sector ex why dash zee see twelve dash thirty four",
                 SupertonicTextNormalizer.normalize("Col 285 Sector XY-Z c12-34", Language.EN));
         assertEquals("Synuefe iks oh Bindestrich err beh neunzehn Bindestrich drei",
                 SupertonicTextNormalizer.normalize("Synuefe XO-R b19-3", Language.DE));
@@ -256,7 +257,6 @@ class SupertonicTextNormalizerTest {
     static Stream<Arguments> singleLettersJoinedToAWord() {
         return Stream.of(
                 Arguments.of("I'm plotting a route. I'll tell you.", Language.EN),
-                Arguments.of("A-rated", Language.EN),
                 Arguments.of("L'unico mercato. C'è un problema. D'accordo", Language.IT),
                 Arguments.of("L’astronave", Language.IT),
                 Arguments.of("C'est fait. J'ai trouvé l'équipage.", Language.FR));
@@ -299,5 +299,84 @@ class SupertonicTextNormalizerTest {
     void leavesItalianWordsAloneInOtherLanguages() {
         String text = "riattivati anomalie binding BindForge scegline prenderti fermati attivala";
         assertEquals(text, SupertonicTextNormalizer.normalize(text, Language.EN));
+    }
+
+    /**
+     * "A-rated" also guards that the letter is not spelled out: it stands before a space, not before punctuation.
+     */
+    @Test
+    void aHyphenThatJoinsWordsOrNumbersIsReadAsASpace() {
+        assertEquals("Ninety five percent, A rated, five ten jumps, Type nine.",
+                SupertonicTextNormalizer.normalize("Ninety-five percent, A-rated, 5-10 jumps, Type-9.", Language.EN));
+    }
+
+    @Test
+    void aNumberAfterABracketKeepsItsSign() {
+        assertEquals("Cold world (minus two hundred eleven Celsius)",
+                SupertonicTextNormalizer.normalize("Cold world (-211 Celsius)", Language.EN));
+    }
+
+    /**
+     * Supertonic can read a bare dash as "minus": "Surface temperature - 150" would be heard as a negative one.
+     */
+    @Test
+    void aDashUsedAsAPauseIsReadAsAComma() {
+        assertEquals("Surface temperature, one hundred fifty Celsius.",
+                SupertonicTextNormalizer.normalize("Surface temperature - 150 Celsius.", Language.EN));
+        assertEquals("Materials, iron, nickel.",
+                SupertonicTextNormalizer.normalize("Materials, - iron - nickel.", Language.EN));
+    }
+
+    @Test
+    void degreesCelsiusAreSaidInTheVoicesLanguage() {
+        assertEquals("The surface is minus two hundred eleven degrees Celsius.",
+                SupertonicTextNormalizer.normalize("The surface is -211°C.", Language.EN));
+        assertEquals("Oberfläche minus zweihundertelf Grad Celsius.",
+                SupertonicTextNormalizer.normalize("Oberfläche -211 °C.", Language.DE));
+        assertEquals("Поверхность минус двести одиннадцать по Цельсию.",
+                SupertonicTextNormalizer.normalize("Поверхность -211 °C.", Language.RU));
+        assertEquals("Superficie menos doscientos once grados Celsius.",
+                SupertonicTextNormalizer.normalize("Superficie -211 ºC.", Language.ES));
+    }
+
+    @Test
+    void anyOtherDegreeSignIsNotRead() {
+        assertEquals("Heading two hundred seventy.", SupertonicTextNormalizer.normalize("Heading 270°.", Language.EN));
+    }
+
+    @Test
+    void aMarkWrittenWithAHyphenIsStillAMark() {
+        assertEquals("Cobra mark three", SupertonicTextNormalizer.normalize("Cobra Mk-III", Language.EN));
+    }
+
+    /**
+     * The approach announcement goes through the LLM, so the voice gets whatever form it wrote the temperature in.
+     * Each must be heard with its sign and its unit: the sanitizer runs first, as in the voice.
+     */
+    @ParameterizedTest
+    @MethodSource("temperatureLines")
+    void aTemperatureLineIsHeardWithItsSign(Language language, String written, String heard) {
+        assertEquals(heard, SupertonicTextNormalizer.normalize(StringUtls.sanitizeTts(written), language));
+    }
+
+    static Stream<Arguments> temperatureLines() {
+        return Stream.of(
+                Arguments.of(Language.EN, "Surface Temperature: -211 Celsius.",
+                        "Surface Temperature, minus two hundred eleven Celsius."),
+                Arguments.of(Language.EN, "Surface Temperature: 150 Celsius.",
+                        "Surface Temperature, one hundred fifty Celsius."),
+                Arguments.of(Language.EN, "Cold world (-211 °C), gravity 0.3 G.",
+                        "Cold world (minus two hundred eleven degrees Celsius), gravity zero point three gee."),
+                Arguments.of(Language.EN, "Temperature:-211.5 Celsius.",
+                        "Temperature, minus two hundred eleven point five Celsius."),
+                Arguments.of(Language.DE, "Oberflächentemperatur: -211 Grad Celsius.",
+                        "Oberflächentemperatur, minus zweihundertelf Grad Celsius."));
+    }
+
+    @Test
+    void aSectorCodeReachesTheNormalizerWhole() {
+        assertEquals("Jumping to Synuefe ex oh dash ar bee nineteen dash three.",
+                SupertonicTextNormalizer.normalize(StringUtls.sanitizeTts("Jumping to Synuefe XO-R b19-3."),
+                        Language.EN));
     }
 }

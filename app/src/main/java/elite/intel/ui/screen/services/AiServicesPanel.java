@@ -13,6 +13,7 @@ import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.dialog.LmStudioInstallDialog;
+import elite.intel.ui.dialog.PronunciationDialog;
 import elite.intel.ui.dialog.SupertonicVoiceTuningDialog;
 import elite.intel.ui.event.AppLogEvent;
 import elite.intel.ui.event.RestartBrainEvent;
@@ -235,8 +236,14 @@ public class AiServicesPanel extends JPanel {
         // voices are worth tuning whichever engine speaks for VEGA.
         JButton voiceTuningButton = makeButtonSubtle(getText("settings.ai.voice.tuning.button"));
         voiceTuningButton.addActionListener(e -> SupertonicVoiceTuningDialog.open(this));
+        // WHY beside it, and only here: the pronunciation list is Supertonic's alone. Google says the words well,
+        // and a respelling made for Supertonic would make it say them wrong (docs/PRONUNCIATION.md).
+        JButton pronunciationButton = makeButtonSubtle(getText("settings.ai.voice.pronunciation.button"));
+        pronunciationButton.addActionListener(e -> PronunciationDialog.open(this));
         JPanel voiceTuningRow = transparentPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         voiceTuningRow.add(voiceTuningButton);
+        voiceTuningRow.add(Box.createHorizontalStrut(HUD_GAP));
+        voiceTuningRow.add(pronunciationButton);
         ttsLeftCol.add(voiceTuningRow, BorderLayout.CENTER);
 
         JPanel ttsRightCol = transparentPanel(new BorderLayout(0, HUD_GAP));

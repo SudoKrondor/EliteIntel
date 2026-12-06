@@ -4,6 +4,7 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.ears.IsSpeakingEvent;
 import elite.intel.ai.mouth.subscribers.events.AiVoxDemoEvent;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.ai.mouth.subscribers.events.LocalVoiceAuditionEvent;
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
@@ -102,6 +103,28 @@ class VocalisationRouterTest {
         assertEquals(Language.IT, request.getTextLanguage());
         assertTrue(request.isRadio());
         assertEquals(RadioTransmissionEvent.class, request.getOriginType());
+    }
+
+    /**
+     * The pronunciation dialog plays a word from another language's list in that language, so a Russian entry is
+     * heard as the Russian radio will say it whatever language the app is in.
+     */
+    @Test
+    void aLocalVoiceAuditionCarriesTheLanguageItWasAskedIn() {
+        FakeMouth mouth = register(new FakeMouth());
+
+        router.onLocalVoiceAuditionEvent(new LocalVoiceAuditionEvent("Лаве", "F1", Language.RU));
+
+        assertEquals(Language.RU, mouth.request.getTextLanguage());
+        assertEquals("F1", mouth.request.getVoiceName());
+        assertTrue(mouth.request.isLocalVoiceAudition());
+        assertFalse(mouth.request.isRadio());
+        mouth.request.handle().complete();
+
+        router.onLocalVoiceAuditionEvent(new LocalVoiceAuditionEvent("Voice test", "F1"));
+
+        assertNull(mouth.request.getTextLanguage(), "the voice tuning test reads in the commander's language");
+        mouth.request.handle().complete();
     }
 
     @Test

@@ -2,6 +2,7 @@ package elite.intel.util;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -72,6 +73,31 @@ class StringUtlsSanitizeTtsTest {
         assertTrue(result.contains("!"), "Google path keeps '!', got: " + result);
         assertTrue(result.contains(":"), "Google path keeps ':', got: " + result);
         assertTrue(result.contains("..."), "Google path keeps '...', got: " + result);
+    }
+
+    @Test
+    void theLocalVoiceKeepsEveryHyphenForItsNormalizer() {
+        // The normalizer says what each one is: a sector code's dash, the sign of a number.
+        assertEquals("Jumping to Synuefe XO-R b19-3, at -211 Celsius.",
+                StringUtls.sanitizeTts("Jumping to Synuefe XO-R b19-3, at -211 Celsius."));
+    }
+
+    @Test
+    void theLocalVoiceHearsAColonAsAPauseNeverAsADash() {
+        // A bare dash can be read as "minus": a positive temperature would be heard as a negative one.
+        assertEquals("Surface Temperature, 150 Celsius.", StringUtls.sanitizeTts("Surface Temperature: 150 Celsius."));
+    }
+
+    @Test
+    void googleKeepsTheSignOfANumberAfterABracket() {
+        assertEquals("Cold world (-211 °C), ninety five percent.",
+                StringUtls.sanitizeTts("Cold world (-211 °C), ninety-five percent.", false));
+    }
+
+    @Test
+    void theDegreeSignIsKept() {
+        assertTrue(StringUtls.sanitizeTts("The surface is -211°C.").contains("-211°C"));
+        assertTrue(StringUtls.sanitizeTts("The surface is -211°C.", false).contains("-211°C"));
     }
 
     @Test

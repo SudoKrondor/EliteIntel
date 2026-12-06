@@ -304,15 +304,16 @@ public class StringUtls {
     /**
      * Cleans LLM text for speech synthesis.
      * <p>
-     * When {@code hardenForEspeak} is true (the no-arg overload, used by the offline Supertonic path),
-     * punctuation that crashed or misread in the espeak-ng phonemizer of the engine Supertonic replaced is
-     * flattened ("!" → ". ", ":" → " - ", "..." → space).
+     * When {@code localVoice} is true (the no-arg overload, used by the offline Supertonic path), punctuation that
+     * crashed or misread in the espeak-ng phonemizer of the engine Supertonic replaced is flattened ("!" → ". ",
+     * "..." → space), a colon becomes a comma, and every hyphen is left for {@code SupertonicTextNormalizer}, which
+     * says what each one is.
      * When false (the Google path), that punctuation is preserved so the neural voice can use it for intonation
-     * and {@code GoogleSsml} can turn it into explicit pauses ({@code GoogleSsml} then normalizes "!" to "."). All
-     * other cleanup is identical and the ordering is preserved, so the no-arg overload reproduces the previous
-     * output exactly.
+     * and {@code GoogleSsml} can turn it into explicit pauses ({@code GoogleSsml} then normalizes "!" to "."), and
+     * a hyphen joining two words or numbers becomes a space ({@link #joiningHyphensAsSpaces}). All other cleanup is
+     * identical.
      */
-    public static String sanitizeTts(String input, boolean hardenForEspeak) {
+    public static String sanitizeTts(String input, boolean localVoice) {
         if (input == null) return "";
         // NFC first: fold any decomposed accents (e + combining acute) into single precomposed
         // letters so legitimate German/French/Russian/Ukrainian/Spanish characters survive the
@@ -325,23 +326,42 @@ public class StringUtls {
                 .replaceAll("(?m)^#{1,6}\\s*", "")              // # headings → remove marker
                 .replaceAll("(?m)^>\\s?", "")                   // > blockquotes → remove marker
                 .replace("\\n", " ").replace("\\r", " ")        // literal escape sequences from LLM
-                .replaceAll("[\\r\\n]+", " ")                    // actual newline characters → space
-                .replaceAll("(?<=\\S)-(?=\\S)", " ");            // "ninety-five" → "ninety five" (hyphen between chars)
-        if (hardenForEspeak) s = s.replace("!", ". ");          // espeak-ng stof crash on exclamatory sentences
+                .replaceAll("[\\r\\n]+", " ");                   // actual newline characters → space
+        // WHY not for the local voice: its normalizer must still see a sector code's dash ("XO-R b19-3") to spell it,
+        // and resolves every hyphen itself.
+        if (!localVoice) s = joiningHyphensAsSpaces(s);
+        if (localVoice) s = s.replace("!", ". ");               // espeak-ng stof crash on exclamatory sentences
         s = s.replace("*", " ")                                 // any stray asterisks
                 .replace("`", "")                               // any stray backticks
                 .replace("\"", "")
                 .replace(". .", ".")
                 .replace("[", "").replace("]", "")
                 .replace("ETA", ". E.T.A.");
-        if (hardenForEspeak) s = s.replace(":", " - ");
-        s = s.replaceAll("[\\p{C}\\p{So}\\p{Sk}]+", " ")         // drop controls, emojis, and standalone symbols
+        // WHY a comma: this was a dash, which Supertonic can read as "minus", so "Temperature: 150" could be heard
+        // as a negative one.
+        if (localVoice) s = s.replaceAll("\\s*:\\s*", ", ");
+        // WHY the degree sign is kept: "°C" is "degrees Celsius", which Google reads from it and the local voice's
+        // normalizer says in words. Dropped, "-211°C" was read "minus two hundred eleven see".
+        s = s.replaceAll("[\\p{C}\\p{So}\\p{Sk}&&[^\\u00B0]]+", " ") // drop controls, emojis, and standalone symbols
                 .replaceAll("\\p{M}+", "");                      // drop stray combining marks (e.g. IPA U+0329) NFC couldn't compose; precomposed accents are \p{L} and survive
-        if (hardenForEspeak) s = s.replaceAll("\\.{2,}", " ");  // "..." → space (espeak-ng stof crash on multi-dot sequences)
+        if (localVoice) s = s.replaceAll("\\.{2,}", " ");     // "..." → space (espeak-ng stof crash on multi-dot sequences)
         s = tidyAddressPunctuation(personalizeGenericAddress(s.replaceAll("\\s{2,}", " "))) // collapse repeated spaces
                 .trim();
         return s;
     }
+
+    /**
+     * Every hyphen that joins two words or numbers as a space: "ninety-five" is "ninety five", "5-10" is "5 10". The
+     * sign of a number is not one: in "(-211" or ":-5" the hyphen is kept, so the number is still read as negative.
+     */
+    public static String joiningHyphensAsSpaces(String text) {
+        return JOINING_HYPHEN.matcher(text).replaceAll(" ");
+    }
+
+    // WHY two cases: after a letter or digit a hyphen always joins. After anything else it joins only when no
+    // digit follows, since a hyphen in front of a number is its sign.
+    private static final Pattern JOINING_HYPHEN =
+            Pattern.compile("(?<=[\\p{L}\\p{N}])-(?=\\S)|(?<=[^\\s\\p{L}\\p{N}])-(?=[^\\s\\d])");
 
     /**
      * Closes the gap an absent address leaves in a sentence written around one.
