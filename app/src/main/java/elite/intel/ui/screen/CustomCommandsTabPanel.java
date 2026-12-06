@@ -10,11 +10,13 @@ import elite.intel.ui.dialog.*;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.render.HudCommandNameCellRenderer;
 import elite.intel.ui.support.BindingSlotDisplayFormatter;
+import elite.intel.ui.support.CustomCommandImportText;
 import elite.intel.ui.support.CustomCommandStepPickerItem;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudSearchToolbar;
 import elite.intel.ui.widget.HudTable;
+import elite.intel.io.AtomicFiles;
 import elite.intel.util.AppPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,7 +49,7 @@ public class CustomCommandsTabPanel extends JPanel {
 
     private static final Logger log = LogManager.getLogger(CustomCommandsTabPanel.class);
     /**
-     * How many timestamped pre-import backups to retain; older ones are pruned.
+     * How many timestamped backups (taken before an import or a restore) to retain; older ones are pruned.
      */
     private static final int MAX_BACKUPS = 10;
     private static final DateTimeFormatter BACKUP_STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HHmmss");
@@ -291,7 +293,7 @@ public class CustomCommandsTabPanel extends JPanel {
             return;
         }
         List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().getCustomCommands();
-        if (!confirmRestore(title, current.size(), restored.size())) {
+        if (!confirmRestore(title, current.size(), restored.size(), rejected)) {
             return;
         }
         Path backup = backupCurrentSet(current);
@@ -319,38 +321,51 @@ public class CustomCommandsTabPanel extends JPanel {
     }
 
     /**
-     * Confirms replacing the current set with a backup, stating the counts. Skips the prompt when there is
-     * nothing to lose (no existing commands).
+     * Confirms replacing the current set with a backup, stating the counts and naming each backup entry that
+     * will be left out, with its reason, so the commander knows before their set is replaced. Skips the prompt
+     * when there is nothing to lose (no existing commands); the result message still names what was left out.
      */
-    private boolean confirmRestore(String title, int currentCount, int restoreCount) {
+    private boolean confirmRestore(String title, int currentCount, int restoreCount,
+                                   List<CustomCommandExportImportService.ImportCandidate> rejected) {
         if (currentCount == 0) {
             return true;
         }
-        return HudConfirmDialog.confirm(this, title,
-                getText("actions.customCommands.restore.confirm", currentCount, restoreCount),
+        String message = joinParagraphs(
+                rejectedSummary(rejected),
+                getText("actions.customCommands.restore.confirm", currentCount, restoreCount));
+        return HudConfirmDialog.confirm(this, title, message,
                 getText("button.continue"), getText("button.cancel"));
     }
 
     /**
-     * Writes a durable, timestamped copy of {@code current} to the backups folder and prunes old ones.
-     * Returns the backup file, or {@code null} when there was nothing to back up or the write failed
-     * (import still proceeds - the backup is best-effort safety, not a hard dependency).
+     * Writes a durable, timestamped copy of {@code current} to the backups folder, then prunes old ones.
+     * Returns the backup file, or {@code null} when there was nothing to back up or the write failed.
+     * <p>
+     * WHY the import or restore still proceeds without a backup: the backup is a safety net for undoing the
+     * change, not part of it, and the result message only offers "Restore from backup" when one was written.
      */
     private Path backupCurrentSet(List<CustomCommandDefinition> current) {
         if (current == null || current.isEmpty()) {
             return null;
         }
+        Path dir;
+        Path file;
         try {
-            Path dir = AppPaths.getCustomCommandsBackupDir();
-            Path file = dir.resolve("custom_commands_" + LocalDateTime.now().format(BACKUP_STAMP) + ".json");
-            Files.writeString(file, CustomCommandExportImportService.toJson(current), StandardCharsets.UTF_8);
-            pruneBackups(dir);
-            log.info("Backed up {} custom command(s) to {} before import", current.size(), file);
-            return file;
-        } catch (Exception e) {
-            log.warn("Could not back up custom commands before import - proceeding anyway: {}", e.getMessage());
+            dir = AppPaths.getCustomCommandsBackupDir();
+            file = dir.resolve("custom_commands_" + LocalDateTime.now().format(BACKUP_STAMP) + ".json");
+            // WHY atomic: a crash mid-write must not leave a truncated file that looks like a backup to restore.
+            AtomicFiles.write(file, CustomCommandExportImportService.toJson(current).getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            log.error("Could not back up {} custom command(s); continuing without a backup", current.size(), e);
             return null;
         }
+        try {
+            pruneBackups(dir);
+        } catch (IOException e) {
+            // WHY not a failed backup: the new one is written; an old one left over only costs disk space.
+            log.error("Backed up custom commands to {}, but could not prune old backups in {}", file, dir, e);
+        }
+        return file;
     }
 
     /**
@@ -417,8 +432,8 @@ public class CustomCommandsTabPanel extends JPanel {
         }
         String lines = rejected.stream()
                 .limit(MAX_REJECTED_LISTED)
-                .map(candidate -> "- " + CustomCommandImportDialog.displayName(candidate) + ": "
-                        + CustomCommandImportDialog.describe(candidate.rejection()))
+                .map(candidate -> "- " + CustomCommandImportText.displayName(candidate) + ": "
+                        + CustomCommandImportText.reason(candidate.rejection()))
                 .collect(Collectors.joining("\n"));
         if (rejected.size() > MAX_REJECTED_LISTED) {
             lines += "\n" + getText("actions.customCommands.import.result.more", rejected.size() - MAX_REJECTED_LISTED);

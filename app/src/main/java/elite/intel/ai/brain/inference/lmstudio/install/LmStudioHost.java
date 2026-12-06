@@ -99,20 +99,40 @@ public final class LmStudioHost implements ManagedService {
      * unfinished install there is resumed with Continue setup, and stopping its LM Studio would gain nothing.
      */
     public static void stopIfBrainMovedAway() {
-        if (LmStudioSetupState.isRunning()) return;
         SystemSession session = SystemSession.getInstance();
-        if (brainStaysOnThisPc(session.useLocalCommandLlm(), session.getLmStudioAddress())) return;
-        if (LmStudioExitStop.INSTANCE.stopNow()) {
+        if (stopIfBrainMovedAway(LmStudioSetupState.isRunning(), session.useLocalCommandLlm(),
+                session.getLmStudioAddress(), LmStudioExitStop.INSTANCE)) {
             appLog(STOPPED_OFF_THIS_PC);
         }
     }
 
     /**
-     * Says in the app log, and the LM Studio log, that the brain restart stopped the running host because the LLM
-     * settings no longer call for it - so the commander sees their graphics card being freed (Alan, 2026-12-05).
+     * {@link #stopIfBrainMovedAway()}'s decision, with its inputs passed in.
+     *
+     * @return true when the exit stop's LM Studio was stopped now
      */
-    public static void reportStoppedOffThisPc() {
-        appLog(STOPPED_OFF_THIS_PC);
+    static boolean stopIfBrainMovedAway(boolean setupRunning, boolean localLlm, String address,
+                                        LmStudioExitStop exitStop) {
+        if (setupRunning) return false;
+        if (brainStaysOnThisPc(localLlm, address)) return false;
+        return exitStop.stopNow();
+    }
+
+    /**
+     * Says in the app log, and the LM Studio log, that the brain restart stopped the running host because the LLM
+     * moved to the cloud or to another machine - so the commander sees their graphics card being freed (Alan,
+     * 2026-12-05). Says nothing when the brain is still on this PC: the host was then stopped for another reason, such
+     * as its install record or marker going missing, and the line would be wrong.
+     */
+    public static void reportStoppedIfBrainMovedAway() {
+        if (brainMovedAway()) {
+            appLog(STOPPED_OFF_THIS_PC);
+        }
+    }
+
+    private static boolean brainMovedAway() {
+        SystemSession session = SystemSession.getInstance();
+        return !brainStaysOnThisPc(session.useLocalCommandLlm(), session.getLmStudioAddress());
     }
 
     static boolean brainStaysOnThisPc(boolean localLlm, String address) {

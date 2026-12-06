@@ -22,6 +22,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class CustomCommandExportImportServiceTest {
 
+    private static final List<CustomCommandStep> SPEAK_STEP =
+            List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello"));
+
     private static final CustomCommandDefinition EXISTING = command(
             "open_cargo_hatch_custom", "Open Cargo Hatch", "open the cargo hatch, cargo hatch please");
 
@@ -52,6 +55,66 @@ class CustomCommandExportImportServiceTest {
 
         AlreadyExists rejection = assertInstanceOf(AlreadyExists.class, candidate.rejection());
         assertSame(EXISTING, rejection.existing());
+    }
+
+    @Test
+    void theSameIdUnderAnotherActionKeyAndPhrasesIsRejectedAsAlreadyExists() {
+        // The user's copy was edited since it was exported: new phrases, a regenerated key, the same storage id.
+        CustomCommandDefinition edited = new CustomCommandDefinition("3c8aa017-c37c-4058-8aa2-0f8515e419f4",
+                "ship_camera_toggle", "Camera", "", "toggle the ship camera", SPEAK_STEP);
+        CustomCommandDefinition oldExport = new CustomCommandDefinition("3C8AA017-C37C-4058-8AA2-0F8515E419F4",
+                "external_camera", "External Camera", "", "external camera", SPEAK_STEP);
+
+        ImportCandidate candidate = single(oldExport, List.of(edited));
+
+        AlreadyExists rejection = assertInstanceOf(AlreadyExists.class, candidate.rejection());
+        assertSame(edited, rejection.existing());
+    }
+
+    @Test
+    void theLaterOfTwoEntriesWithTheSameIdInOneFileIsRejected() {
+        CustomCommandDefinition first = new CustomCommandDefinition("shared-id", "hail_the_station", "Hail",
+                "", "hail the station", SPEAK_STEP);
+        CustomCommandDefinition second = new CustomCommandDefinition("shared-id", "greet_the_tower", "Greet",
+                "", "greet the tower", SPEAK_STEP);
+
+        List<ImportCandidate> candidates = CustomCommandExportImportService.classify(List.of(first, second), List.of());
+
+        assertTrue(candidates.get(0).isAccepted());
+        DuplicateInFile rejection = assertInstanceOf(DuplicateInFile.class, candidates.get(1).rejection());
+        assertEquals(1, rejection.entryNumber());
+        assertSame(first, rejection.other());
+    }
+
+    @Test
+    void aNullEntryInTheFileIsRejectedAsInvalid() {
+        String withNull = "[null]";
+
+        ImportCandidate candidate = classifyJson(withNull, List.of()).getFirst();
+
+        assertNull(candidate.definition());
+        assertInstanceOf(Invalid.class, candidate.rejection());
+    }
+
+    @Test
+    void anExistingActionKeyIsReportedAsAlreadyExistsEvenWhenTheEntryIsAlsoInvalid() {
+        // The user's own copy may fail a rule added since it was exported; "already exists" is the plainer reason.
+        CustomCommandDefinition reExportedButBroken = command("open_cargo_hatch_custom", " ", "open the cargo hatch");
+
+        ImportCandidate candidate = single(reExportedButBroken, List.of(EXISTING));
+
+        AlreadyExists rejection = assertInstanceOf(AlreadyExists.class, candidate.rejection());
+        assertSame(EXISTING, rejection.existing());
+    }
+
+    @Test
+    void aStructurallyBrokenEntryGivesOneReasonNotTheEditorsRestatementToo() {
+        CustomCommandDefinition nameless = command("nameless_command", " ", "nameless phrase");
+
+        ImportCandidate candidate = single(nameless, List.of());
+
+        Invalid rejection = assertInstanceOf(Invalid.class, candidate.rejection());
+        assertEquals(1, rejection.errors().size(), () -> "expected one reason, got " + rejection.errors());
     }
 
     @Test
@@ -112,7 +175,7 @@ class CustomCommandExportImportServiceTest {
         List<CustomCommandDefinition> existing = new ArrayList<>(List.of(EXISTING));
         String json = CustomCommandExportImportService.toJson(List.of(clean, alreadyThere, overlapping, alsoClean));
 
-        List<ImportCandidate> candidates = CustomCommandExportImportService.parseImport(json, existing);
+        List<ImportCandidate> candidates = classifyJson(json, existing);
 
         assertEquals(List.of("toggle_night_lights", "flash_beacon"), candidates.stream()
                 .filter(ImportCandidate::isAccepted)
@@ -132,10 +195,15 @@ class CustomCommandExportImportServiceTest {
                   "steps": [{"type": "SPEAK", "durationMs": 0, "text": "hello"}]}]
                 """;
 
-        ImportCandidate candidate = CustomCommandExportImportService.parseImport(olderExport, List.of()).getFirst();
+        ImportCandidate candidate = classifyJson(olderExport, List.of()).getFirst();
 
         assertTrue(candidate.isAccepted(), () -> "rejected: " + candidate.rejection());
         assertEquals("legacy_command_key", candidate.definition().getActionKey());
+    }
+
+    /** A file's text as the app reads it for an import: parsed, then classified against {@code existing}. */
+    private static List<ImportCandidate> classifyJson(String json, List<CustomCommandDefinition> existing) {
+        return CustomCommandExportImportService.classify(CustomCommandExportImportService.parse(json), existing);
     }
 
     private static ImportCandidate single(CustomCommandDefinition definition, List<CustomCommandDefinition> existing) {
@@ -143,7 +211,6 @@ class CustomCommandExportImportServiceTest {
     }
 
     private static CustomCommandDefinition command(String actionKey, String name, String phrases) {
-        return new CustomCommandDefinition(actionKey, actionKey, name, "", phrases,
-                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        return new CustomCommandDefinition(actionKey, actionKey, name, "", phrases, SPEAK_STEP);
     }
 }

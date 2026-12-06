@@ -9,18 +9,15 @@ import org.apache.logging.log4j.Logger;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
-import java.util.Set;
 
 /**
  * Stateless utilities for exporting and importing custom command definitions to/from JSON.
  * <p>
  * Export serializes a caller-supplied subset of commands to a pretty-printed JSON string.
- * Import parses a JSON string and classifies each entry as accepted or rejected relative to the
- * user's current commands. Importing only ever <em>adds</em>: a command that would change or shadow
+ * Import is two steps: {@link #parse} reads a JSON string into its entries, and {@link #classify} marks each
+ * entry accepted or rejected relative to the user's current commands. Importing only ever <em>adds</em>: a command that would change or shadow
  * one the user already has is rejected, never merged over it.
  */
 public final class CustomCommandExportImportService {
@@ -36,18 +33,6 @@ public final class CustomCommandExportImportService {
      */
     public static String toJson(List<CustomCommandDefinition> commands) {
         return GSON.toJson(commands);
-    }
-
-    /**
-     * Parses a JSON export string and classifies each entry relative to {@code existing} commands.
-     *
-     * @param json     contents of a custom commands export file
-     * @param existing the user's current commands; nothing that conflicts with one of them is accepted
-     * @return one {@link ImportCandidate} per array element in the file, in file order; never null
-     * @throws IllegalArgumentException if the JSON is malformed or its top-level is not an array
-     */
-    public static List<ImportCandidate> parseImport(String json, List<CustomCommandDefinition> existing) {
-        return classify(parse(json), existing);
     }
 
     /**
@@ -74,12 +59,12 @@ public final class CustomCommandExportImportService {
      * Classifies {@code incoming} against every one of {@code existing}, and each entry against the entries
      * before it that were accepted. An entry is rejected when it:
      * <ul>
-     *   <li>has the same action key as an existing command ({@link AlreadyExists});</li>
+     *   <li>is an existing command: the same action key, or the same storage id ({@link AlreadyExists});</li>
      *   <li>fails structural or format validation, including a collision with a built-in command or a built-in
      *       alias ({@link Invalid});</li>
      *   <li>shares a trigger phrase with an existing command ({@link PhraseInUse});</li>
-     *   <li>has the same action key as, or shares a phrase with, an earlier accepted entry of the same import
-     *       ({@link DuplicateInFile}, {@link PhraseInFile}).</li>
+     *   <li>is the same command as (same action key or id), or shares a phrase with, an earlier accepted entry of
+     *       the same import ({@link DuplicateInFile}, {@link PhraseInFile}).</li>
      * </ul>
      * The validation rules are {@link CustomCommandValidator}'s, so an import accepts exactly what the editor
      * would let the user save. Also used to re-check a selection just before it is saved, in case the user's
@@ -92,11 +77,13 @@ public final class CustomCommandExportImportService {
             List<CustomCommandDefinition> existing
     ) {
         List<CustomCommandDefinition> safeExisting = existing == null ? List.of() : existing;
+        // WHY once here: reading the built-ins walks every built-in action and its aliases, too much per entry.
+        CustomCommandValidator.BuiltIns builtIns = CustomCommandValidator.builtIns();
         List<FileEntry> acceptedEarlier = new ArrayList<>();
         List<ImportCandidate> candidates = new ArrayList<>(incoming.size());
         for (int i = 0; i < incoming.size(); i++) {
             CustomCommandDefinition definition = incoming.get(i);
-            Rejection rejection = rejectionFor(definition, safeExisting, acceptedEarlier);
+            Rejection rejection = rejectionFor(definition, safeExisting, acceptedEarlier, builtIns);
             candidates.add(new ImportCandidate(definition, rejection));
             if (rejection == null) {
                 acceptedEarlier.add(new FileEntry(i + 1, definition));
@@ -113,16 +100,17 @@ public final class CustomCommandExportImportService {
     private static Rejection rejectionFor(
             CustomCommandDefinition definition,
             List<CustomCommandDefinition> existing,
-            List<FileEntry> acceptedEarlier
+            List<FileEntry> acceptedEarlier,
+            CustomCommandValidator.BuiltIns builtIns
     ) {
         if (definition == null) {
             return new Invalid(List.of("Entry is null"));
         }
-        Optional<CustomCommandDefinition> sameKey = findSameActionKey(definition, existing);
-        if (sameKey.isPresent()) {
-            return new AlreadyExists(sameKey.get());
+        Optional<CustomCommandDefinition> sameCommand = findSameCommand(definition, existing);
+        if (sameCommand.isPresent()) {
+            return new AlreadyExists(sameCommand.get());
         }
-        List<String> errors = validationErrors(definition);
+        List<String> errors = validationErrors(definition, builtIns);
         if (!errors.isEmpty()) {
             return new Invalid(errors);
         }
@@ -136,7 +124,7 @@ public final class CustomCommandExportImportService {
 
     private static Rejection rejectionWithinFile(CustomCommandDefinition definition, List<FileEntry> acceptedEarlier) {
         for (FileEntry earlier : acceptedEarlier) {
-            if (sameActionKey(earlier.definition(), definition)) {
+            if (sameCommand(earlier.definition(), definition)) {
                 return new DuplicateInFile(earlier.number(), earlier.definition());
             }
             Optional<CustomCommandValidator.PhraseCollision> collision =
@@ -149,34 +137,43 @@ public final class CustomCommandExportImportService {
     }
 
     /**
-     * Structural checks ({@link CustomCommandDefinition#validate()}) and the editor's own rules
+     * Structural checks ({@link CustomCommandDefinition#validate()}), then the editor's own rules
      * ({@link CustomCommandValidator#validate} with no other commands - cross-command conflicts are
      * classified separately so they can be named).
+     * <p>
+     * WHY the editor's rules only once the structure holds: they restate a blank name, phrase list or step list
+     * in their own words, so running both would give the user every such reason twice.
      */
-    private static List<String> validationErrors(CustomCommandDefinition definition) {
-        Set<String> errors = new LinkedHashSet<>();
+    private static List<String> validationErrors(CustomCommandDefinition definition,
+                                                 CustomCommandValidator.BuiltIns builtIns) {
         try {
             definition.validate();
         } catch (IllegalArgumentException e) {
-            errors.add(e.getMessage());
+            return List.of(e.getMessage());
         }
-        errors.addAll(CustomCommandValidator.validate(definition, List.of(), null));
-        return List.copyOf(errors);
+        return CustomCommandValidator.validate(definition, List.of(), null, builtIns);
     }
 
-    private static Optional<CustomCommandDefinition> findSameActionKey(
+    private static Optional<CustomCommandDefinition> findSameCommand(
             CustomCommandDefinition definition, List<CustomCommandDefinition> others) {
-        return others.stream().filter(other -> sameActionKey(other, definition)).findFirst();
+        return others.stream().filter(other -> sameCommand(other, definition)).findFirst();
     }
 
-    private static boolean sameActionKey(CustomCommandDefinition left, CustomCommandDefinition right) {
-        String leftKey = normalizedActionKey(left);
-        return !leftKey.isEmpty() && leftKey.equals(normalizedActionKey(right));
+    /**
+     * Whether the two are the same command: the same action key, or the same storage id.
+     * <p>
+     * WHY the id too: the commands tab edits and deletes by id, so two commands sharing one would be edited and
+     * deleted together. An exported command whose phrases and key were changed since keeps its id, and re-importing
+     * the export would otherwise add it a second time.
+     */
+    private static boolean sameCommand(CustomCommandDefinition left, CustomCommandDefinition right) {
+        return sameNonBlank(left.getActionKey(), right.getActionKey()) || sameNonBlank(left.getId(), right.getId());
     }
 
-    private static String normalizedActionKey(CustomCommandDefinition definition) {
-        String key = definition == null ? null : definition.getActionKey();
-        return key == null ? "" : key.trim().toLowerCase(Locale.ROOT);
+    /** Compared as the editor compares them ({@link CustomCommandValidator#normalize}); a blank value matches nothing. */
+    private static boolean sameNonBlank(String left, String right) {
+        String normalizedLeft = CustomCommandValidator.normalize(left);
+        return !normalizedLeft.isEmpty() && normalizedLeft.equals(CustomCommandValidator.normalize(right));
     }
 
     /** An entry already accepted from the same import, with its 1-based position in the file. */
@@ -199,7 +196,7 @@ public final class CustomCommandExportImportService {
     public sealed interface Rejection
             permits AlreadyExists, PhraseInUse, Invalid, DuplicateInFile, PhraseInFile {}
 
-    /** A command with the same action key (case-insensitive) is already in the user's set. */
+    /** A command with the same action key or the same id (case-insensitive) is already in the user's set. */
     public record AlreadyExists(CustomCommandDefinition existing) implements Rejection {}
 
     /** {@code phrase} is already a trigger phrase of the user's {@code owner} command. */
@@ -212,7 +209,7 @@ public final class CustomCommandExportImportService {
         }
     }
 
-    /** Entry {@code entryNumber} of the same import, already accepted, has the same action key. */
+    /** Entry {@code entryNumber} of the same import, already accepted, has the same action key or the same id. */
     public record DuplicateInFile(int entryNumber, CustomCommandDefinition other) implements Rejection {}
 
     /** Entry {@code entryNumber} of the same import, already accepted, also uses {@code phrase}. */

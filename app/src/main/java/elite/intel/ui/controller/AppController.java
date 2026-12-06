@@ -272,7 +272,7 @@ public class AppController {
         } else if (!wanted) {
             if (host.isStarted()) {
                 host.stop();
-                LmStudioHost.reportStoppedOffThisPc();
+                LmStudioHost.reportStoppedIfBrainMovedAway();
             }
             LmStudioHost.stopIfBrainMovedAway();
         }

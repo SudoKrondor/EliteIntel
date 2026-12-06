@@ -2,16 +2,11 @@ package elite.intel.ui.dialog;
 
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.AlreadyExists;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.DuplicateInFile;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.ImportCandidate;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Invalid;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInFile;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInUse;
-import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Rejection;
 import elite.intel.ui.render.HudBooleanCellEditor;
 import elite.intel.ui.render.HudBooleanCellRenderer;
 import elite.intel.ui.render.HudCheckBoxHeaderRenderer;
+import elite.intel.ui.support.CustomCommandImportText;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -114,48 +109,6 @@ public final class CustomCommandImportDialog extends JDialog {
             return null;
         }
         return fromFile;
-    }
-
-    /** The entry's command name for messages, or a placeholder when the entry has none. */
-    public static String displayName(ImportCandidate candidate) {
-        CustomCommandDefinition definition = candidate.definition();
-        if (definition == null || definition.getName() == null || definition.getName().isBlank()) {
-            return getText("actions.customCommands.import.unnamedEntry");
-        }
-        return definition.getName();
-    }
-
-    /** A human-readable sentence saying why {@code rejection} keeps an entry out, naming what it conflicts with. */
-    public static String describe(Rejection rejection) {
-        return switch (rejection) {
-            case AlreadyExists r -> getText("actions.customCommands.import.reason.exists",
-                    r.existing().getName(), r.existing().getActionKey());
-            case PhraseInUse r -> getText("actions.customCommands.import.reason.phraseInUse",
-                    r.phrase(), r.owner().getName(), r.owner().getActionKey());
-            case Invalid r -> getText("actions.customCommands.import.invalid.description",
-                    String.join("; ", r.errors()));
-            case DuplicateInFile r -> getText("actions.customCommands.import.reason.fileDuplicate",
-                    r.entryNumber(), r.other().getName());
-            case PhraseInFile r -> getText("actions.customCommands.import.reason.filePhrase",
-                    r.phrase(), r.entryNumber(), r.other().getName());
-        };
-    }
-
-    private static String statusText(ImportCandidate candidate) {
-        if (candidate.isAccepted()) {
-            return getText("actions.customCommands.import.status.ok");
-        }
-        Rejection rejection = candidate.rejection();
-        if (rejection instanceof AlreadyExists) {
-            return getText("actions.customCommands.import.status.exists");
-        }
-        if (rejection instanceof PhraseInUse) {
-            return getText("actions.customCommands.import.status.phraseInUse");
-        }
-        if (rejection instanceof Invalid) {
-            return getText("actions.customCommands.import.status.invalid");
-        }
-        return getText("actions.customCommands.import.status.fileClash");
     }
 
     private void buildUi() {
@@ -278,7 +231,7 @@ public final class CustomCommandImportDialog extends JDialog {
             JLabel label = (JLabel) super.getTableCellRendererComponent(
                     table, caps ? text.toUpperCase(Locale.ROOT) : text, isSelected, hasFocus, row, column);
             ImportCandidate candidate = tableModel.candidate(row);
-            label.setToolTipText(candidate.isAccepted() ? null : describe(candidate.rejection()));
+            label.setToolTipText(candidate.isAccepted() ? null : CustomCommandImportText.reason(candidate.rejection()));
             if (!isSelected && !candidate.isAccepted()) {
                 label.setForeground(HudPalette.HUD_COLOR_ROLE_DISABLED);
             }
@@ -298,7 +251,7 @@ public final class CustomCommandImportDialog extends JDialog {
                     table, display, isSelected, hasFocus, row, column);
             label.setIcon(null);
             ImportCandidate candidate = tableModel.candidate(row);
-            label.setToolTipText(candidate.isAccepted() ? null : describe(candidate.rejection()));
+            label.setToolTipText(candidate.isAccepted() ? null : CustomCommandImportText.reason(candidate.rejection()));
             if (isSelected) {
                 label.setForeground(HudPalette.HUD_COLOR_ROLE_SELECTED_TEXT);
             } else {
@@ -396,10 +349,10 @@ public final class CustomCommandImportDialog extends JDialog {
             ImportCandidate c = candidates.get(row);
             return switch (col) {
                 case COL_SELECTED   -> selected[row];
-                case COL_NAME       -> displayName(c);
+                case COL_NAME       -> CustomCommandImportText.displayName(c);
                 case COL_ACTION_KEY -> c.definition() != null ? c.definition().getActionKey() : "";
-                case COL_STATUS     -> statusText(c);
-                case COL_REASON     -> c.isAccepted() ? "" : describe(c.rejection());
+                case COL_STATUS     -> CustomCommandImportText.status(c);
+                case COL_REASON     -> c.isAccepted() ? "" : CustomCommandImportText.reason(c.rejection());
                 default -> null;
             };
         }
