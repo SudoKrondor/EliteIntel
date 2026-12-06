@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 9,
+  "contributors": 11,
   "sets": [
     {
       "provider": {
@@ -305,6 +305,88 @@
     },
     {
       "provider": {
+        "system": "Cennicenino",
+        "systemAddress": 4752154823011,
+        "coords": [
+          128.531,
+          -4.094,
+          -54.75
+        ],
+        "factions": [
+          "Cennicenino Services",
+          "New Cennicenino Liberty Party",
+          "Revolutionary Cennicenino Revolutionary Party"
+        ],
+        "stations": [
+          "Morrison Prospect"
+        ]
+      },
+      "target": {
+        "system": "Lanciansene",
+        "systemAddress": 2557955019466,
+        "coords": [
+          125.094,
+          0.25,
+          -60.687
+        ],
+        "factions": [
+          "Lanciansene Jet Organisation"
+        ]
+      },
+      "distanceLy": 8.12,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2026-11-08",
+      "resourceSites": {
+        "standard": 0,
+        "low": 3,
+        "high": 0,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Col 285 Sector LH-M c7-10",
+        "systemAddress": 2832631435978,
+        "coords": [
+          12.906,
+          -217.125,
+          -62.781
+        ],
+        "factions": [
+          "HIP 11241 Patrons of Law"
+        ],
+        "stations": [
+          "Gloss Gateway"
+        ]
+      },
+      "target": {
+        "system": "Mainani",
+        "systemAddress": 3107509342922,
+        "coords": [
+          10.406,
+          -219.812,
+          -64.219
+        ],
+        "factions": [
+          "Brothers of Mainani"
+        ]
+      },
+      "distanceLy": 3.94,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-23",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 0,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Col 285 Sector RO-Q d5-54",
         "systemAddress": 1865920055667,
         "coords": [
@@ -514,6 +596,126 @@
     },
     {
       "provider": {
+        "system": "Fjorgyn",
+        "systemAddress": 1281804454251,
+        "coords": [
+          38.375,
+          -43.719,
+          42.125
+        ],
+        "factions": [
+          "Fjorgyn Crimson Public Ltd"
+        ],
+        "stations": [
+          "Harper Plant"
+        ]
+      },
+      "target": {
+        "system": "HR 8526",
+        "systemAddress": 2656193988971,
+        "coords": [
+          41.781,
+          -47.437,
+          40.688
+        ],
+        "factions": [
+          "HR 8526 Silver Crew"
+        ]
+      },
+      "distanceLy": 5.24,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-25",
+      "resourceSites": {
+        "standard": 0,
+        "low": 2,
+        "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Fjorgyn",
+        "systemAddress": 1281804454251,
+        "coords": [
+          38.375,
+          -43.719,
+          42.125
+        ],
+        "factions": [
+          "Fjorgyn Crimson Public Ltd"
+        ],
+        "stations": [
+          "Harper Plant"
+        ]
+      },
+      "target": {
+        "system": "LTT 8456",
+        "systemAddress": 671222801849,
+        "coords": [
+          29.063,
+          -42.281,
+          42.781
+        ],
+        "factions": [
+          "LTT 8456 Crimson Partnership"
+        ]
+      },
+      "distanceLy": 9.45,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-25",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Fjorgyn",
+        "systemAddress": 1281804454251,
+        "coords": [
+          38.375,
+          -43.719,
+          42.125
+        ],
+        "factions": [
+          "Fjorgyn Crimson Public Ltd"
+        ],
+        "stations": [
+          "Harper Plant"
+        ]
+      },
+      "target": {
+        "system": "Samequit",
+        "systemAddress": 5371393362808,
+        "coords": [
+          36.906,
+          -34.312,
+          45.125
+        ],
+        "factions": [
+          "Samequit Purple Gang"
+        ]
+      },
+      "distanceLy": 9.98,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-25",
+      "resourceSites": {
+        "standard": 1,
+        "low": 3,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "G 5-32",
         "systemAddress": 7267755697553,
         "coords": [
@@ -676,6 +878,86 @@
         "low": 1,
         "high": 2,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HR 8061",
+        "systemAddress": 2553114773867,
+        "coords": [
+          33.469,
+          -37.937,
+          39.938
+        ],
+        "factions": [
+          "Revolutionary Party of HR 8061"
+        ],
+        "stations": [
+          "Frimout Gateway"
+        ]
+      },
+      "target": {
+        "system": "LTT 8456",
+        "systemAddress": 671222801849,
+        "coords": [
+          29.063,
+          -42.281,
+          42.781
+        ],
+        "factions": [
+          "LTT 8456 Crimson Partnership"
+        ]
+      },
+      "distanceLy": 6.81,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-25",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HR 8061",
+        "systemAddress": 2553114773867,
+        "coords": [
+          33.469,
+          -37.937,
+          39.938
+        ],
+        "factions": [
+          "HR 8061 Justice Party"
+        ],
+        "stations": [
+          "Frimout Gateway"
+        ]
+      },
+      "target": {
+        "system": "Samequit",
+        "systemAddress": 5371393362808,
+        "coords": [
+          36.906,
+          -34.312,
+          45.125
+        ],
+        "factions": [
+          "Samequit Purple Gang"
+        ]
+      },
+      "distanceLy": 7.2,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-25",
+      "resourceSites": {
+        "standard": 1,
+        "low": 3,
+        "high": 1,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -1550,6 +1832,46 @@
     },
     {
       "provider": {
+        "system": "Muang",
+        "systemAddress": 4481966019282,
+        "coords": [
+          17.031,
+          -172.781,
+          -3.469
+        ],
+        "factions": [
+          "Muang Constitution Party"
+        ],
+        "stations": [
+          "Al-Khujandi Enterprise"
+        ]
+      },
+      "target": {
+        "system": "Hloca",
+        "systemAddress": 5069268854185,
+        "coords": [
+          16.625,
+          -179.531,
+          3.375
+        ],
+        "factions": [
+          "Hloca Partnership"
+        ]
+      },
+      "distanceLy": 9.62,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-11-07",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Nuenets",
         "systemAddress": 3240309557611,
         "coords": [
@@ -1749,6 +2071,86 @@
         "low": 3,
         "high": 3,
         "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Wolf 359",
+        "systemAddress": 24860210308521,
+        "coords": [
+          3.875,
+          6.469,
+          -1.906
+        ],
+        "factions": [
+          "Union of Wolf 359 Labour"
+        ],
+        "stations": [
+          "Lomas Orbiter"
+        ]
+      },
+      "target": {
+        "system": "Luyten's Star",
+        "systemAddress": 7268024264097,
+        "coords": [
+          6.563,
+          2.344,
+          -10.25
+        ],
+        "factions": [
+          "Pirates of Luyten's Star"
+        ]
+      },
+      "distanceLy": 9.69,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-10-24",
+      "resourceSites": {
+        "standard": 8,
+        "low": 10,
+        "high": 2,
+        "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Wolf 483",
+        "systemAddress": 3932076184274,
+        "coords": [
+          -32.687,
+          60.813,
+          -13.937
+        ],
+        "factions": [
+          "Alioth Independents"
+        ],
+        "stations": [
+          "Usachov Depot"
+        ]
+      },
+      "target": {
+        "system": "LP 131-55",
+        "systemAddress": 670417823137,
+        "coords": [
+          -25.344,
+          63.813,
+          -17.687
+        ],
+        "factions": [
+          "LP 131-55 Jet Rats"
+        ]
+      },
+      "distanceLy": 8.77,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-11-09",
+      "resourceSites": {
+        "standard": 3,
+        "low": 1,
+        "high": 1,
+        "hazardous": 0
       },
       "indexed": true
     },
