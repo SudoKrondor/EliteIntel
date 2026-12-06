@@ -57,9 +57,12 @@ public final class SemanticCatalogWarmer {
         Thread.ofPlatform().daemon().name("semantic-catalog-warmer").start(() -> {
             try {
                 new SemanticCatalogWarmer().warm();
-            } catch (RuntimeException failure) {
+            } catch (RuntimeException | LinkageError failure) {
                 // A failed warm only means the first turn embeds lazily, as it always used to.
-                log.warn("Semantic catalog warm-up failed; phrases will be embedded on first use", failure);
+                // WHY LinkageError too: this is the warm-up thread's last line of defence. The model's own native
+                // failure is already handled by SemanticSearchProvider; this catches anything else that is not.
+                // WHY error, not warn: elite.intel logs at error, and a warn here would never reach the log file.
+                log.error("Semantic catalog warm-up failed; phrases will be embedded on first use", failure);
             }
         });
     }

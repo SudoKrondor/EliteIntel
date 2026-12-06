@@ -3,6 +3,8 @@ package elite.intel.ai.embed;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.function.Supplier;
+
 /**
  * Process-wide owner of the single embedding model used for meaning-based matching. Loads the model lazily on
  * first use and hands out one shared {@link SemanticPhraseMatcher}, so every consumer - command selection (the
@@ -45,18 +47,32 @@ public final class SemanticSearchProvider {
                 return null;
             }
             if (matcher == null) {
-                try {
-                    log.info("Loading embedding model for semantic search");
-                    matcher = new SemanticPhraseMatcher(new OnnxTextEmbedder());
-                } catch (RuntimeException e) {
-                    // WHY: an absent or broken embedding model is a degraded optional backend, not a reason to
-                    // break recall/routing; degrade to word matching for the rest of the session.
+                matcher = loadOrNull(() -> new SemanticPhraseMatcher(new OnnxTextEmbedder()));
+                if (matcher == null) {
                     unavailable = true;
-                    log.warn("Embedding model unavailable; semantic search disabled for this session", e);
-                    return null;
                 }
             }
             return matcher;
+        }
+    }
+
+    /**
+     * Loads a matcher, or returns {@code null} when the model cannot be loaded (logged here).
+     * <p>
+     * WHY it catches {@link LinkageError} too: the tokenizer's native library failing to load is an Error, not an
+     * exception. Uncaught, it threw on every commander turn and VEGA answered nothing (Windows, 2026-12-06).
+     */
+    static SemanticPhraseMatcher loadOrNull(Supplier<SemanticPhraseMatcher> loader) {
+        try {
+            log.info("Loading embedding model for semantic search");
+            return loader.get();
+        } catch (RuntimeException | LinkageError e) {
+            // WHY: an absent or broken embedding model is a degraded optional backend, not a reason to
+            // break recall/routing; degrade to word matching for the rest of the session.
+            // WHY error, not warn: elite.intel logs at error, and a commander whose VEGA routes worse needs this
+            // line in the support bundle. It is written at most once per session.
+            log.error("Embedding model unavailable; semantic search disabled for this session", e);
+            return null;
         }
     }
 }

@@ -134,9 +134,11 @@ public final class CommanderThought extends Thought {
 
             // Execute the validated settling calls, one after another, and end.
             return executeBatch(tools, calls);
-        } catch (RuntimeException unexpected) {
+        } catch (RuntimeException | LinkageError unexpected) {
             // An unexpected failure (e.g. during prompt assembly) is diagnosed and voiced, but is not dialogue.
             // It is ours, not the provider's, so it keeps the plain execution-failure phrase.
+            // WHY LinkageError too: a native library that failed to load throws one on every turn, and catching
+            // only RuntimeException left a Windows commander with no answer and no word for any sentence (2026-12-06).
             onUnusableResponse(null);
             throw unexpected;
         }
@@ -240,7 +242,7 @@ public final class CommanderThought extends Thought {
     private void reportUnsettledCall(LlmToolInvocation call, Throwable failure) {
         Throwable cause = failure.getCause() != null ? failure.getCause() : failure;
         VegaDiagnostics.debug(trace(), "settle",
-                call.name() + " did not settle: " + VegaDiagnostics.truncate(String.valueOf(cause.getMessage())));
+                call.name() + " did not settle: " + VegaDiagnostics.truncate(cause.getMessage()));
         if (cause instanceof CancellationException) {
             return; // an interrupted turn cancels its own work; that is not a failure to report
         }
