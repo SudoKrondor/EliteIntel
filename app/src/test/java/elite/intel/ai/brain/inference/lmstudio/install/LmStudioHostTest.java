@@ -178,6 +178,15 @@ class LmStudioHostTest {
                 "http://192.168.1.20:1234/v1/chat/completions"), "the brain is on another machine");
     }
 
+    @Test
+    void theBrainStaysOnThisPcOnlyWhileLocalAndAddressedHere() {
+        assertTrue(LmStudioHost.brainStaysOnThisPc(true, LmStudioDefaults.ADDRESS));
+        assertTrue(LmStudioHost.brainStaysOnThisPc(true, ""), "a blank Address is filled with the local default");
+        assertFalse(LmStudioHost.brainStaysOnThisPc(false, LmStudioDefaults.ADDRESS), "the brain is in the cloud");
+        assertFalse(LmStudioHost.brainStaysOnThisPc(true, "http://10.0.1.103:1234/v1/chat/completions"),
+                "the brain is on another machine");
+    }
+
     private Install install(boolean setupComplete) {
         return new Install(UUID.randomUUID(), home, false, setupComplete, Instant.now());
     }

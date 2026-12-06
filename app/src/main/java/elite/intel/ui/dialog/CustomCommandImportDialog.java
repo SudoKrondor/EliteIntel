@@ -2,7 +2,13 @@ package elite.intel.ui.dialog;
 
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService;
-import elite.intel.ui.i18n.MultiLingualTextProvider;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.AlreadyExists;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.DuplicateInFile;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.ImportCandidate;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Invalid;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInFile;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInUse;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Rejection;
 import elite.intel.ui.render.HudBooleanCellEditor;
 import elite.intel.ui.render.HudBooleanCellRenderer;
 import elite.intel.ui.render.HudCheckBoxHeaderRenderer;
@@ -13,6 +19,7 @@ import elite.intel.ui.widget.HudSection;
 import elite.intel.ui.widget.HudTable;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.AbstractTableModel;
 import java.awt.*;
@@ -21,6 +28,7 @@ import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -28,22 +36,19 @@ import java.util.Locale;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * Modal dialog for reviewing and importing custom commands from a JSON export file.
+ * Modal dialog for reviewing custom commands from a JSON export file before they are added.
  * <p>
- * Invalid entries are shown in a muted color and cannot be selected. Conflicting entries
- * (same actionKey as an existing command) are pre-selected and shown in orange; importing
- * them will overwrite the existing command. The checkbox column header acts as a toggle-all
- * control (operates on valid entries only). Use {@link #showImportFlow} as the entry point.
+ * Importing only adds. Every entry is checked against all of the user's current commands and the entries
+ * before it in the same file; an entry that already exists, reuses a phrase, is invalid or clashes within the
+ * file is shown greyed out with its reason and cannot be ticked. Only conflict-free entries are selectable,
+ * start ticked, and are what the checkbox header toggles. Use {@link #showImportFlow} as the entry point.
  */
 public final class CustomCommandImportDialog extends JDialog {
 
     private final ImportTableModel tableModel;
     private List<CustomCommandDefinition> result;  // null = cancelled
 
-    private CustomCommandImportDialog(
-            Component parent,
-            List<CustomCommandExportImportService.ImportCandidate> candidates
-    ) {
+    private CustomCommandImportDialog(Component parent, List<ImportCandidate> candidates) {
         super(
             SwingUtilities.getWindowAncestor(parent),
             getText("actions.customCommands.import.title"),
@@ -51,29 +56,43 @@ public final class CustomCommandImportDialog extends JDialog {
         );
         setUndecorated(true);
         this.tableModel = new ImportTableModel(candidates);
-        buildUi(candidates);
+        buildUi();
         pack();
-        setMinimumSize(new Dimension(820, 420));
+        setMinimumSize(new Dimension(980, 420));
         setLocationRelativeTo(parent);
     }
 
     /**
-     * Opens a file picker, parses the chosen file, then shows the import selection dialog.
+     * Opens a file picker, classifies the chosen file against {@code existing}, then shows the review dialog.
      *
-     * @return the definitions selected for import, or {@code null} if the user cancelled at any step
+     * @param existing the user's current commands; entries conflicting with any of them are rejected
+     * @return the ticked definitions and every entry the file had that could not be imported, or {@code null}
+     *         if the user cancelled or the file could not be read
      */
-    public static List<CustomCommandDefinition> showImportFlow(Component parent, List<CustomCommandDefinition> existing) {
-        return showImportFlow(parent, existing, null);
+    public static ImportSelection showImportFlow(Component parent, List<CustomCommandDefinition> existing) {
+        String title = getText("actions.customCommands.import.title");
+        List<CustomCommandDefinition> fromFile = chooseCommandsFile(parent, title, null);
+        if (fromFile == null) {
+            return null;
+        }
+        List<ImportCandidate> candidates = CustomCommandExportImportService.classify(fromFile, existing);
+        CustomCommandImportDialog dialog = new CustomCommandImportDialog(parent, candidates);
+        dialog.setVisible(true);
+        if (dialog.result == null) {
+            return null;
+        }
+        List<ImportCandidate> rejected = candidates.stream().filter(c -> !c.isAccepted()).toList();
+        return new ImportSelection(dialog.result, rejected);
     }
 
     /**
-     * As {@link #showImportFlow(Component, List)} but opens the file picker in {@code startDir} when
-     * non-null - used by "Restore from backup" to land the chooser in the backups folder.
+     * Opens a file picker in {@code startDir} (when non-null) and parses the chosen custom commands file.
+     * Tells the user and returns {@code null} when they cancel, the file cannot be read, or it holds no commands.
+     * Shared by import and "Restore from backup", which read the same file format.
      */
-    public static List<CustomCommandDefinition> showImportFlow(
-            Component parent, List<CustomCommandDefinition> existing, java.nio.file.Path startDir) {
+    public static List<CustomCommandDefinition> chooseCommandsFile(Component parent, String title, Path startDir) {
         JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle(getText("actions.customCommands.import.title"));
+        chooser.setDialogTitle(title);
         chooser.setFileFilter(new FileNameExtensionFilter("JSON (*.json)", "json"));
         if (startDir != null && Files.isDirectory(startDir)) {
             chooser.setCurrentDirectory(startDir.toFile());
@@ -82,44 +101,80 @@ public final class CustomCommandImportDialog extends JDialog {
             return null;
         }
 
-        String json;
+        List<CustomCommandDefinition> fromFile;
         try {
-            json = Files.readString(chooser.getSelectedFile().toPath(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            HudConfirmDialog.info(parent, getText("actions.customCommands.import.title"),
-                    getText("actions.customCommands.import.error"), getText("button.close"));
+            String json = Files.readString(chooser.getSelectedFile().toPath(), StandardCharsets.UTF_8);
+            fromFile = CustomCommandExportImportService.parse(json);
+        } catch (IOException | IllegalArgumentException e) {
+            HudConfirmDialog.info(parent, title, getText("actions.customCommands.import.error"), getText("button.close"));
             return null;
         }
-
-        List<CustomCommandExportImportService.ImportCandidate> candidates;
-        try {
-            candidates = CustomCommandExportImportService.parseImport(json, existing);
-        } catch (IllegalArgumentException e) {
-            HudConfirmDialog.info(parent, getText("actions.customCommands.import.title"),
-                    getText("actions.customCommands.import.error"), getText("button.close"));
+        if (fromFile.isEmpty()) {
+            HudConfirmDialog.info(parent, title, getText("actions.customCommands.import.empty"), getText("button.close"));
             return null;
         }
-
-        if (candidates.isEmpty()) {
-            HudConfirmDialog.info(parent, getText("actions.customCommands.import.title"),
-                    getText("actions.customCommands.import.empty"), getText("button.close"));
-            return List.of();
-        }
-
-        CustomCommandImportDialog dialog = new CustomCommandImportDialog(parent, candidates);
-        dialog.setVisible(true);
-        return dialog.result;
+        return fromFile;
     }
 
-    private void buildUi(List<CustomCommandExportImportService.ImportCandidate> candidates) {
+    /** The entry's command name for messages, or a placeholder when the entry has none. */
+    public static String displayName(ImportCandidate candidate) {
+        CustomCommandDefinition definition = candidate.definition();
+        if (definition == null || definition.getName() == null || definition.getName().isBlank()) {
+            return getText("actions.customCommands.import.unnamedEntry");
+        }
+        return definition.getName();
+    }
+
+    /** A human-readable sentence saying why {@code rejection} keeps an entry out, naming what it conflicts with. */
+    public static String describe(Rejection rejection) {
+        return switch (rejection) {
+            case AlreadyExists r -> getText("actions.customCommands.import.reason.exists",
+                    r.existing().getName(), r.existing().getActionKey());
+            case PhraseInUse r -> getText("actions.customCommands.import.reason.phraseInUse",
+                    r.phrase(), r.owner().getName(), r.owner().getActionKey());
+            case Invalid r -> getText("actions.customCommands.import.invalid.description",
+                    String.join("; ", r.errors()));
+            case DuplicateInFile r -> getText("actions.customCommands.import.reason.fileDuplicate",
+                    r.entryNumber(), r.other().getName());
+            case PhraseInFile r -> getText("actions.customCommands.import.reason.filePhrase",
+                    r.phrase(), r.entryNumber(), r.other().getName());
+        };
+    }
+
+    private static String statusText(ImportCandidate candidate) {
+        if (candidate.isAccepted()) {
+            return getText("actions.customCommands.import.status.ok");
+        }
+        Rejection rejection = candidate.rejection();
+        if (rejection instanceof AlreadyExists) {
+            return getText("actions.customCommands.import.status.exists");
+        }
+        if (rejection instanceof PhraseInUse) {
+            return getText("actions.customCommands.import.status.phraseInUse");
+        }
+        if (rejection instanceof Invalid) {
+            return getText("actions.customCommands.import.status.invalid");
+        }
+        return getText("actions.customCommands.import.status.fileClash");
+    }
+
+    private void buildUi() {
         HudSection importSection = HudSection.flat(
                 getText("actions.customCommands.import.section.review"), new BorderLayout());
-        importSection.body().add(buildScrollPane(candidates), BorderLayout.CENTER);
+        importSection.body().add(buildScrollPane(), BorderLayout.CENTER);
 
         JButton importBtn = AppTheme.makeButton(getText("actions.customCommands.import.button"));
         importBtn.addActionListener(e -> doImport());
         JButton back = AppTheme.makeButtonSubtle(getText("button.back"));
         back.addActionListener(e -> dispose());
+
+        if (!tableModel.hasAcceptedEntry()) {
+            importBtn.setEnabled(false);
+            JLabel nothing = AppTheme.hudReadoutValue(
+                    getText("actions.customCommands.import.nothingImportable"), HudPalette.HUD_COLOR_ROLE_WARNING);
+            nothing.setBorder(new EmptyBorder(0, 0, HudPalette.HUD_GAP, 0));
+            importSection.body().add(nothing, BorderLayout.NORTH);
+        }
 
         HudModalSpec spec = HudModalSpec.builder()
                 .title(getText("actions.customCommands.import.title"))
@@ -135,7 +190,7 @@ public final class CustomCommandImportDialog extends JDialog {
         getRootPane().setDefaultButton(importBtn);
     }
 
-    private JScrollPane buildScrollPane(List<CustomCommandExportImportService.ImportCandidate> candidates) {
+    private JScrollPane buildScrollPane() {
         JTable table = new JTable(tableModel);
         HudTable.style(table);
         table.setShowVerticalLines(false);
@@ -146,33 +201,32 @@ public final class CustomCommandImportDialog extends JDialog {
 
         table.getColumnModel().getColumn(ImportTableModel.COL_SELECTED).setMaxWidth(40);
         table.getColumnModel().getColumn(ImportTableModel.COL_SELECTED).setPreferredWidth(40);
-        table.getColumnModel().getColumn(ImportTableModel.COL_NAME).setPreferredWidth(220);
-        table.getColumnModel().getColumn(ImportTableModel.COL_ACTION_KEY).setPreferredWidth(280);
-        table.getColumnModel().getColumn(ImportTableModel.COL_STATUS).setPreferredWidth(120);
+        table.getColumnModel().getColumn(ImportTableModel.COL_NAME).setPreferredWidth(200);
+        table.getColumnModel().getColumn(ImportTableModel.COL_ACTION_KEY).setPreferredWidth(220);
+        table.getColumnModel().getColumn(ImportTableModel.COL_STATUS).setPreferredWidth(130);
+        table.getColumnModel().getColumn(ImportTableModel.COL_REASON).setPreferredWidth(390);
 
-        // Checkbox column: HUD renderer and single-click editor, no native LAF checkbox
+        // Checkbox column: HUD renderer and single-click editor, no native LAF checkbox.
+        // The renderer draws a rejected (non-editable) row's box in the disabled colour.
         table.getColumnModel().getColumn(ImportTableModel.COL_SELECTED)
                 .setCellRenderer(new HudBooleanCellRenderer());
         table.getColumnModel().getColumn(ImportTableModel.COL_SELECTED)
                 .setCellEditor(new HudBooleanCellEditor());
         table.getColumnModel().getColumn(ImportTableModel.COL_SELECTED)
-                .setHeaderRenderer(new HudCheckBoxHeaderRenderer(tableModel::areAllValidSelected));
+                .setHeaderRenderer(new HudCheckBoxHeaderRenderer(tableModel::areAllAcceptedSelected));
 
-        // Name and action-key columns: caps + HUD_COLOR_ROLE_PRIMARY_ACTION colour
-        var nameRenderer = new HudTable.ValueCellRenderer();
-        table.getColumnModel().getColumn(ImportTableModel.COL_NAME).setCellRenderer(nameRenderer);
-        table.getColumnModel().getColumn(ImportTableModel.COL_ACTION_KEY).setCellRenderer(nameRenderer);
+        // Name and action-key columns in caps; reason as written. Rejected rows are greyed out.
+        table.getColumnModel().getColumn(ImportTableModel.COL_NAME).setCellRenderer(new RowCellRenderer(true));
+        table.getColumnModel().getColumn(ImportTableModel.COL_ACTION_KEY).setCellRenderer(new RowCellRenderer(true));
+        table.getColumnModel().getColumn(ImportTableModel.COL_REASON).setCellRenderer(new RowCellRenderer(false));
+        table.getColumnModel().getColumn(ImportTableModel.COL_STATUS).setCellRenderer(new StatusCellRenderer());
 
-        // Status column: caps + status-specific colour (danger / warn / ok)
-        table.getColumnModel().getColumn(ImportTableModel.COL_STATUS)
-                .setCellRenderer(new StatusCellRenderer(candidates));
-
-        // Header checkbox click toggles all valid rows
+        // Header checkbox click toggles all accepted rows
         table.getTableHeader().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (table.columnAtPoint(e.getPoint()) == ImportTableModel.COL_SELECTED) {
-                    tableModel.setAllSelected(!tableModel.areAllValidSelected());
+                    tableModel.setAllSelected(!tableModel.areAllAcceptedSelected());
                     table.getTableHeader().repaint();
                 }
             }
@@ -192,16 +246,48 @@ public final class CustomCommandImportDialog extends JDialog {
         dispose();
     }
 
+    /**
+     * What the user chose to import, and the entries of the file that could not be imported.
+     *
+     * @param selected the ticked, conflict-free definitions, in file order
+     * @param rejected every entry of the file that was rejected, for the result message
+     */
+    public record ImportSelection(List<CustomCommandDefinition> selected, List<ImportCandidate> rejected) {
+        public ImportSelection {
+            selected = List.copyOf(selected);
+            rejected = List.copyOf(rejected);
+        }
+    }
+
     // -------------------------------------------------------------------------
 
-    /** Caps status text and applies danger/warn/ok foreground by candidate validity. */
-    private static final class StatusCellRenderer extends HudTable.CellRenderer {
+    /** Name, action key and reason cells: rejected rows in the disabled colour, the reason also as tooltip. */
+    private final class RowCellRenderer extends HudTable.CellRenderer {
 
-        private final List<CustomCommandExportImportService.ImportCandidate> candidates;
+        private final boolean caps;
 
-        StatusCellRenderer(List<CustomCommandExportImportService.ImportCandidate> candidates) {
-            this.candidates = candidates;
+        RowCellRenderer(boolean caps) {
+            this.caps = caps;
         }
+
+        @Override
+        public Component getTableCellRendererComponent(
+                JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column
+        ) {
+            String text = value == null ? "" : value.toString();
+            JLabel label = (JLabel) super.getTableCellRendererComponent(
+                    table, caps ? text.toUpperCase(Locale.ROOT) : text, isSelected, hasFocus, row, column);
+            ImportCandidate candidate = tableModel.candidate(row);
+            label.setToolTipText(candidate.isAccepted() ? null : describe(candidate.rejection()));
+            if (!isSelected && !candidate.isAccepted()) {
+                label.setForeground(HudPalette.HUD_COLOR_ROLE_DISABLED);
+            }
+            return label;
+        }
+    }
+
+    /** Status in caps: green when the entry can be imported, red when it is rejected. */
+    private final class StatusCellRenderer extends HudTable.CellRenderer {
 
         @Override
         public Component getTableCellRendererComponent(
@@ -210,31 +296,15 @@ public final class CustomCommandImportDialog extends JDialog {
             Object display = value == null ? "" : value.toString().toUpperCase(Locale.ROOT);
             JLabel label = (JLabel) super.getTableCellRendererComponent(
                     table, display, isSelected, hasFocus, row, column);
-            label.setToolTipText(null);
             label.setIcon(null);
-
-            if (row >= candidates.size()) return label;
-            CustomCommandExportImportService.ImportCandidate c = candidates.get(row);
-
-            // On selected rows keep HUD_COLOR_ROLE_SELECTED_TEXT; coloured status text is only for unselected rows.
+            ImportCandidate candidate = tableModel.candidate(row);
+            label.setToolTipText(candidate.isAccepted() ? null : describe(candidate.rejection()));
             if (isSelected) {
                 label.setForeground(HudPalette.HUD_COLOR_ROLE_SELECTED_TEXT);
-            } else if (!c.isValid()) {
-                label.setForeground(HudPalette.HUD_COLOR_ROLE_DANGER);
-            } else if (c.hasConflict()) {
-                label.setForeground(HudPalette.HUD_COLOR_ROLE_WARNING);
             } else {
-                label.setForeground(HudPalette.HUD_COLOR_ROLE_SUCCESS);
-            }
-
-            if (!c.isValid()) {
-                label.setToolTipText(MultiLingualTextProvider.getText(
-                        "actions.customCommands.import.invalid.description",
-                        String.join("; ", c.validationErrors())));
-            } else if (c.hasConflict()) {
-                label.setToolTipText(MultiLingualTextProvider.getText(
-                        "actions.customCommands.import.conflict.description",
-                        c.definition().getActionKey()));
+                label.setForeground(candidate.isAccepted()
+                        ? HudPalette.HUD_COLOR_ROLE_SUCCESS
+                        : HudPalette.HUD_COLOR_ROLE_DANGER);
             }
             return label;
         }
@@ -247,46 +317,58 @@ public final class CustomCommandImportDialog extends JDialog {
         static final int COL_NAME = 1;
         static final int COL_ACTION_KEY = 2;
         static final int COL_STATUS = 3;
+        static final int COL_REASON = 4;
 
-        private final List<CustomCommandExportImportService.ImportCandidate> candidates;
+        private final List<ImportCandidate> candidates;
         private final boolean[] selected;
 
-        ImportTableModel(List<CustomCommandExportImportService.ImportCandidate> candidates) {
-            this.candidates = candidates;
+        ImportTableModel(List<ImportCandidate> candidates) {
+            this.candidates = List.copyOf(candidates);
             this.selected = new boolean[candidates.size()];
-            for (int i = 0; i < candidates.size(); i++) {
-                selected[i] = candidates.get(i).isValid();
-            }
-        }
-
-        /** True when all valid entries are selected. */
-        boolean areAllValidSelected() {
             for (int i = 0; i < selected.length; i++) {
-                if (candidates.get(i).isValid() && !selected[i]) return false;
+                selected[i] = this.candidates.get(i).isAccepted();
             }
-            return true;
         }
 
-        /** Toggles selection on all valid entries; invalid entries are unaffected. */
+        ImportCandidate candidate(int row) {
+            return candidates.get(row);
+        }
+
+        boolean hasAcceptedEntry() {
+            return candidates.stream().anyMatch(ImportCandidate::isAccepted);
+        }
+
+        /** True when every accepted entry is ticked and there is at least one. */
+        boolean areAllAcceptedSelected() {
+            boolean any = false;
+            for (int i = 0; i < selected.length; i++) {
+                if (!candidates.get(i).isAccepted()) continue;
+                if (!selected[i]) return false;
+                any = true;
+            }
+            return any;
+        }
+
+        /** Ticks or unticks every accepted entry; rejected entries are never ticked. */
         void setAllSelected(boolean value) {
             for (int i = 0; i < selected.length; i++) {
-                if (candidates.get(i).isValid()) selected[i] = value;
+                if (candidates.get(i).isAccepted()) selected[i] = value;
             }
             fireTableDataChanged();
         }
 
         List<CustomCommandDefinition> selectedDefinitions() {
-            List<CustomCommandDefinition> result = new ArrayList<>();
-            for (int i = 0; i < candidates.size(); i++) {
-                if (selected[i] && candidates.get(i).isValid()) {
-                    result.add(candidates.get(i).definition());
+            List<CustomCommandDefinition> chosen = new ArrayList<>();
+            for (int i = 0; i < selected.length; i++) {
+                if (selected[i] && candidates.get(i).isAccepted()) {
+                    chosen.add(candidates.get(i).definition());
                 }
             }
-            return result;
+            return chosen;
         }
 
         @Override public int getRowCount() { return candidates.size(); }
-        @Override public int getColumnCount() { return 4; }
+        @Override public int getColumnCount() { return 5; }
 
         @Override
         public Class<?> getColumnClass(int col) {
@@ -295,7 +377,7 @@ public final class CustomCommandImportDialog extends JDialog {
 
         @Override
         public boolean isCellEditable(int row, int col) {
-            return col == COL_SELECTED && candidates.get(row).isValid();
+            return col == COL_SELECTED && candidates.get(row).isAccepted();
         }
 
         @Override
@@ -304,29 +386,27 @@ public final class CustomCommandImportDialog extends JDialog {
                 case COL_NAME       -> getText("actions.customCommands.column.name");
                 case COL_ACTION_KEY -> getText("actions.customCommands.editor.actionKey");
                 case COL_STATUS     -> getText("actions.customCommands.import.column.status");
+                case COL_REASON     -> getText("actions.customCommands.import.column.reason");
                 default -> "";
             };
         }
 
         @Override
         public Object getValueAt(int row, int col) {
-            CustomCommandExportImportService.ImportCandidate c = candidates.get(row);
+            ImportCandidate c = candidates.get(row);
             return switch (col) {
                 case COL_SELECTED   -> selected[row];
-                case COL_NAME       -> c.definition() != null ? c.definition().getName() : "(null)";
+                case COL_NAME       -> displayName(c);
                 case COL_ACTION_KEY -> c.definition() != null ? c.definition().getActionKey() : "";
-                case COL_STATUS -> {
-                    if (!c.isValid())    yield getText("actions.customCommands.import.status.invalid");
-                    if (c.hasConflict()) yield getText("actions.customCommands.import.status.conflict");
-                    yield getText("actions.customCommands.import.status.ok");
-                }
+                case COL_STATUS     -> statusText(c);
+                case COL_REASON     -> c.isAccepted() ? "" : describe(c.rejection());
                 default -> null;
             };
         }
 
         @Override
         public void setValueAt(Object value, int row, int col) {
-            if (col == COL_SELECTED && candidates.get(row).isValid()) {
+            if (isCellEditable(row, col)) {
                 selected[row] = Boolean.TRUE.equals(value);
                 fireTableCellUpdated(row, col);
             }

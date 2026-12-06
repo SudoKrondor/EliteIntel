@@ -51,6 +51,10 @@ public class CustomCommandsTabPanel extends JPanel {
      */
     private static final int MAX_BACKUPS = 10;
     private static final DateTimeFormatter BACKUP_STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HHmmss");
+    /**
+     * How many rejected entries the import result names one by one before summarising the rest.
+     */
+    private static final int MAX_REJECTED_LISTED = 10;
 
     private final CommandCatalog commandCatalog = new CommandCatalog();
     private final CustomCommandRepository customCommandRepository = new CustomCommandRepository();
@@ -230,56 +234,100 @@ public class CustomCommandsTabPanel extends JPanel {
         new CustomCommandExportDialog(this, commands).showDialog();
     }
 
+    /**
+     * Adds the commands of an export file to the current set. Never changes or removes an existing command:
+     * an entry that already exists or conflicts with one is rejected and reported. The selection is checked
+     * again against the live set just before saving, in case it changed while the review dialog was open.
+     */
     private void importCustomCommands() {
-        importFrom(null);
+        CustomCommandImportDialog.ImportSelection selection = CustomCommandImportDialog.showImportFlow(
+                this, CustomCommandRegistry.getInstance().getCustomCommands());
+        if (selection == null) {
+            return;
+        }
+        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().getCustomCommands();
+        List<CustomCommandExportImportService.ImportCandidate> recheck =
+                CustomCommandExportImportService.classify(selection.selected(), current);
+        List<CustomCommandDefinition> accepted = acceptedDefinitions(recheck);
+        List<CustomCommandExportImportService.ImportCandidate> rejected = new ArrayList<>(selection.rejected());
+        recheck.stream().filter(candidate -> !candidate.isAccepted()).forEach(rejected::add);
+
+        Path backup = null;
+        if (!accepted.isEmpty()) {
+            backup = backupCurrentSet(current);
+            List<CustomCommandDefinition> merged = new ArrayList<>(current);
+            merged.addAll(accepted);
+            if (!persistAndRefresh(merged)) {
+                return;
+            }
+        }
+        showImportResult(accepted.size(), rejected, backup);
+        warnAboutUnboundControls(accepted);
     }
 
     /**
-     * Restores a previously backed-up set: the import flow with the file picker landed in the backups folder.
+     * Restores a backed-up set in full, <em>replacing</em> the current one after a confirmation. This is a
+     * restore, not an import: the backup is taken as the whole set rather than merged. The current set is
+     * itself backed up first, so a regretted restore can be undone the same way.
      */
     private void restoreFromBackup() {
-        Path startDir = null;
+        String title = getText("actions.customCommands.restore.title");
+        List<CustomCommandDefinition> fromFile = CustomCommandImportDialog.chooseCommandsFile(
+                this, title, backupsDirOrNull());
+        if (fromFile == null) {
+            return;
+        }
+        // WHY: classified against no existing commands - the backup replaces the set, so only its own
+        // validity and internal clashes can keep an entry out.
+        List<CustomCommandExportImportService.ImportCandidate> candidates =
+                CustomCommandExportImportService.classify(fromFile, List.of());
+        List<CustomCommandDefinition> restored = acceptedDefinitions(candidates);
+        List<CustomCommandExportImportService.ImportCandidate> rejected =
+                candidates.stream().filter(candidate -> !candidate.isAccepted()).toList();
+        if (restored.isEmpty()) {
+            HudConfirmDialog.info(this, title,
+                    joinParagraphs(getText("actions.customCommands.restore.nothing"), rejectedSummary(rejected)),
+                    getText("button.close"));
+            return;
+        }
+        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().getCustomCommands();
+        if (!confirmRestore(title, current.size(), restored.size())) {
+            return;
+        }
+        Path backup = backupCurrentSet(current);
+        if (persistAndRefresh(restored)) {
+            showRestoreResult(title, restored.size(), rejected, backup);
+            warnAboutUnboundControls(restored);
+        }
+    }
+
+    private Path backupsDirOrNull() {
         try {
-            startDir = AppPaths.getCustomCommandsBackupDir();
+            return AppPaths.getCustomCommandsBackupDir();
         } catch (IOException e) {
             log.warn("Could not resolve custom command backups folder for restore", e);
-        }
-        importFrom(startDir);
-    }
-
-    /**
-     * Imports a custom command set, <em>replacing</em> the current one (not merging). The current set
-     * is written to a durable timestamped backup first so a regretted import can be undone via
-     * "Restore from backup". {@code startDir} optionally lands the file picker in a specific folder.
-     */
-    private void importFrom(Path startDir) {
-        List<CustomCommandDefinition> existing = CustomCommandRegistry.getInstance().getCustomCommands();
-        // Replace semantics: the chosen file becomes the whole set, so per-command conflicts against
-        // the existing set are irrelevant - pass no existing-set for conflict classification.
-        List<CustomCommandDefinition> toImport = CustomCommandImportDialog.showImportFlow(this, List.of(), startDir);
-        if (toImport == null || toImport.isEmpty()) {
-            return;
-        }
-        if (!confirmReplace(existing.size(), toImport.size())) {
-            return;
-        }
-        Path backup = backupCurrentSet(existing);
-        if (persistAndRefresh(toImport)) {
-            showImportSuccess(toImport.size(), backup);
-            warnAboutUnboundControls(toImport);
+            return null;
         }
     }
 
+    private static List<CustomCommandDefinition> acceptedDefinitions(
+            List<CustomCommandExportImportService.ImportCandidate> candidates) {
+        return candidates.stream()
+                .filter(CustomCommandExportImportService.ImportCandidate::isAccepted)
+                .map(CustomCommandExportImportService.ImportCandidate::definition)
+                .toList();
+    }
+
     /**
-     * Confirms a destructive replace, stating the counts. Skips the prompt when there is nothing to
-     * lose (no existing commands).
+     * Confirms replacing the current set with a backup, stating the counts. Skips the prompt when there is
+     * nothing to lose (no existing commands).
      */
-    private boolean confirmReplace(int currentCount, int importCount) {
+    private boolean confirmRestore(String title, int currentCount, int restoreCount) {
         if (currentCount == 0) {
             return true;
         }
-        return HudConfirmDialog.confirm(this, getText("actions.customCommands.import.title"),
-                getText("actions.customCommands.import.replaceConfirm", currentCount, importCount),
+        return HudConfirmDialog.confirm(this, title,
+                getText("actions.customCommands.restore.confirm", currentCount, restoreCount),
                 getText("button.continue"), getText("button.cancel"));
     }
 
@@ -323,18 +371,63 @@ public class CustomCommandsTabPanel extends JPanel {
         }
     }
 
-    private void showImportSuccess(int count, Path backup) {
+    /**
+     * Tells the user how many commands were added and how many were rejected, naming each rejected one with
+     * its reason, plus the backup note when a backup was written.
+     */
+    private void showImportResult(int added, List<CustomCommandExportImportService.ImportCandidate> rejected,
+                                  Path backup) {
+        String message = joinParagraphs(
+                getText("actions.customCommands.import.result", added, rejected.size()),
+                rejectedSummary(rejected),
+                backup == null ? "" : getText("actions.customCommands.import.result.backup"));
+        showWithBackupFolderOption(getText("actions.customCommands.import.title"), message, backup);
+    }
+
+    private void showRestoreResult(String title, int restored,
+                                   List<CustomCommandExportImportService.ImportCandidate> rejected, Path backup) {
+        String message = joinParagraphs(
+                getText(backup == null
+                        ? "actions.customCommands.restore.success"
+                        : "actions.customCommands.restore.successBackup", restored),
+                rejectedSummary(rejected));
+        showWithBackupFolderOption(title, message, backup);
+    }
+
+    /** Shows {@code message}, offering to open the backups folder when {@code backup} was written. */
+    private void showWithBackupFolderOption(String title, String message, Path backup) {
         if (backup == null) {
-            HudConfirmDialog.info(this, getText("actions.customCommands.import.title"),
-                    getText("actions.customCommands.import.success", count), getText("button.close"));
+            HudConfirmDialog.info(this, title, message, getText("button.close"));
             return;
         }
-        HudConfirmDialog.Result choice = HudConfirmDialog.show(this, getText("actions.customCommands.import.title"),
-                getText("actions.customCommands.import.successBackup", count), getText("button.close"),
+        HudConfirmDialog.Result choice = HudConfirmDialog.show(this, title, message, getText("button.close"),
                 getText("actions.customCommands.backup.openFolder"), null);
         if (choice == HudConfirmDialog.Result.EXTRA) {
             openBackupsFolder();
         }
+    }
+
+    /**
+     * One line per rejected entry, "name: reason", capped at {@link #MAX_REJECTED_LISTED} so a large file
+     * cannot push the dialog off screen. Empty when nothing was rejected.
+     */
+    private static String rejectedSummary(List<CustomCommandExportImportService.ImportCandidate> rejected) {
+        if (rejected.isEmpty()) {
+            return "";
+        }
+        String lines = rejected.stream()
+                .limit(MAX_REJECTED_LISTED)
+                .map(candidate -> "- " + CustomCommandImportDialog.displayName(candidate) + ": "
+                        + CustomCommandImportDialog.describe(candidate.rejection()))
+                .collect(Collectors.joining("\n"));
+        if (rejected.size() > MAX_REJECTED_LISTED) {
+            lines += "\n" + getText("actions.customCommands.import.result.more", rejected.size() - MAX_REJECTED_LISTED);
+        }
+        return getText("actions.customCommands.import.result.rejected", lines);
+    }
+
+    private static String joinParagraphs(String... paragraphs) {
+        return Arrays.stream(paragraphs).filter(p -> !p.isBlank()).collect(Collectors.joining("\n\n"));
     }
 
     private void openBackupsFolder() {

@@ -72,11 +72,8 @@ class ShippedCustomCommandFilesTest {
                         CustomCommandExportImportService.parseImport(read(file), List.of());
                 assertFalse(candidates.isEmpty(), () -> file.getFileName() + " parsed to no entries");
                 for (CustomCommandExportImportService.ImportCandidate candidate : candidates) {
-                    assertTrue(candidate.isValid(),
-                            () -> file.getFileName() + " is not importable: " + candidate.validationErrors());
-                    List<String> errors = CustomCommandValidator.validate(candidate.definition(), List.of(), null);
-                    assertTrue(errors.isEmpty(),
-                            () -> language + " rejects " + file.getFileName() + ": " + errors);
+                    assertTrue(candidate.isAccepted(),
+                            () -> language + " rejects " + file.getFileName() + ": " + candidate.rejection());
                 }
             }
         } finally {

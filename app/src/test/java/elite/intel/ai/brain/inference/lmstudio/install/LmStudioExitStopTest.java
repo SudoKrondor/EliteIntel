@@ -80,6 +80,45 @@ class LmStudioExitStopTest {
         assertFalse(exiting.isArmed());
     }
 
+    @Test
+    void stoppingNowRunsTheArmedStopOnceAndTakesTheHookBack() throws IOException {
+        Path lms = Files.createFile(home.resolve("lms"));
+        List<String> stopped = new ArrayList<>();
+        exitStop.arm(lms, () -> stopped.add("install"));
+
+        assertTrue(exitStop.stopNow());
+        runHooks();
+
+        assertEquals(List.of("install"), stopped, "stopped now, and not again at exit");
+        assertTrue(hooks.isEmpty());
+        assertFalse(exitStop.isArmed());
+    }
+
+    @Test
+    void stoppingNowWithNothingArmedStopsNothing() {
+        assertFalse(exitStop.stopNow());
+    }
+
+    @Test
+    void stoppingNowSkipsAnLmStudioDeletedSince() {
+        List<String> stopped = new ArrayList<>();
+        exitStop.arm(home.resolve("uninstalled").resolve("lms"), () -> stopped.add("stop"));
+
+        exitStop.stopNow();
+
+        assertTrue(stopped.isEmpty(), "an uninstall already stopped it and took its lms away");
+    }
+
+    @Test
+    void stoppingNowWhileTheAppExitsLeavesItToTheHook() throws IOException {
+        LmStudioExitStop exiting = new LmStudioExitStop(hooks::add, hook -> {
+            throw new IllegalStateException("Shutdown in progress");
+        });
+        exiting.arm(Files.createFile(home.resolve("lms")), () -> fail("the hook is stopping it"));
+
+        assertFalse(exiting.stopNow());
+    }
+
     private void runHooks() {
         for (Thread hook : hooks) {
             hook.run();

@@ -162,6 +162,37 @@ public final class CustomCommandValidator {
         }
     }
 
+    /**
+     * Finds the first trigger phrase of {@code candidate} that one of {@code others} already uses, compared the
+     * same way {@link #validate} compares phrases (trimmed, case-insensitive). Unlike {@code validate}, which
+     * only reports that a collision exists, this names the phrase and the command that owns it, so an import
+     * can tell the user exactly why a command was rejected.
+     */
+    public static Optional<PhraseCollision> findPhraseCollision(
+            CustomCommandDefinition candidate,
+            List<CustomCommandDefinition> others
+    ) {
+        if (candidate == null) {
+            return Optional.empty();
+        }
+        List<String> phrases = AiActionLocalizations.splitPhraseGroup(candidate.getPhrases());
+        for (CustomCommandDefinition other : safeCustomCommands(others)) {
+            Set<String> otherPhrases = normalizedPhrases(other);
+            for (String phrase : phrases) {
+                if (otherPhrases.contains(normalize(phrase))) {
+                    return Optional.of(new PhraseCollision(phrase.trim(), other));
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * A trigger phrase that {@code owner} already uses.
+     */
+    public record PhraseCollision(String phrase, CustomCommandDefinition owner) {
+    }
+
     private static void validateSteps(CustomCommandDefinition candidate, List<String> errors) {
         List<CustomCommandStep> steps = candidate.getSteps();
         if (steps.isEmpty()) {

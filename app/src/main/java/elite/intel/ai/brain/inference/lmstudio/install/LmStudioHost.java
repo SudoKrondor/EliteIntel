@@ -27,6 +27,8 @@ public final class LmStudioHost implements ManagedService {
     private static final Logger log = LogManager.getLogger(LmStudioHost.class);
 
     private static final String MODEL = LmStudioDefaults.MODEL;
+    /** What the app log says when a move of the brain off this PC stopped the app's own LM Studio. */
+    private static final String STOPPED_OFF_THIS_PC = "Local LM Studio stopped: the LLM no longer runs on this PC.";
 
     private final Path lms;
     private final LmStudioMachine machine;
@@ -86,13 +88,44 @@ public final class LmStudioHost implements ManagedService {
         return shouldRun(LmStudioSetupOffer.ownedInstall());
     }
 
+    /**
+     * Stops the app's own LM Studio when an install run left it up with no host to stop it - the services were
+     * stopped, or the install ended part-way - and the commander has since moved the brain to the cloud or to another
+     * machine, so its model frees the graphics card now rather than when the app exits. A running host is stopped by
+     * the service registry instead; this reaches only what the exit stop is still holding.
+     * <p>
+     * WHY not while a setup runs: the install's own save restarts the brain before it marks itself finished, and an
+     * install the commander is watching is not stopped behind their back. WHY not while the brain stays on this PC: an
+     * unfinished install there is resumed with Continue setup, and stopping its LM Studio would gain nothing.
+     */
+    public static void stopIfBrainMovedAway() {
+        if (LmStudioSetupState.isRunning()) return;
+        SystemSession session = SystemSession.getInstance();
+        if (brainStaysOnThisPc(session.useLocalCommandLlm(), session.getLmStudioAddress())) return;
+        if (LmStudioExitStop.INSTANCE.stopNow()) {
+            appLog(STOPPED_OFF_THIS_PC);
+        }
+    }
+
+    /**
+     * Says in the app log, and the LM Studio log, that the brain restart stopped the running host because the LLM
+     * settings no longer call for it - so the commander sees their graphics card being freed (Alan, 2026-12-05).
+     */
+    public static void reportStoppedOffThisPc() {
+        appLog(STOPPED_OFF_THIS_PC);
+    }
+
+    static boolean brainStaysOnThisPc(boolean localLlm, String address) {
+        return localLlm && LmStudioSetupOffer.isOnThisPc(address);
+    }
+
     private static boolean shouldRun(Optional<Install> owned) {
         SystemSession session = SystemSession.getInstance();
         return shouldRun(owned, session.useLocalCommandLlm(), session.getLmStudioAddress());
     }
 
     static boolean shouldRun(Optional<Install> owned, boolean localLlm, String address) {
-        return owned.isPresent() && owned.get().setupComplete() && localLlm && LmStudioSetupOffer.isOnThisPc(address);
+        return owned.isPresent() && owned.get().setupComplete() && brainStaysOnThisPc(localLlm, address);
     }
 
     /**

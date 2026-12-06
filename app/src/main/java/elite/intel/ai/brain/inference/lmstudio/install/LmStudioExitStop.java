@@ -21,6 +21,8 @@ final class LmStudioExitStop {
     private final Consumer<Thread> addHook;
     private final Predicate<Thread> removeHook;
     private Thread hook;
+    /** What {@link #hook} runs, kept so {@link #stopNow()} can run it early. */
+    private Runnable armedStop;
 
     /**
      * @param addHook    registers a thread to run at exit; throws {@link IllegalStateException} once the app is exiting
@@ -37,9 +39,10 @@ final class LmStudioExitStop {
      */
     synchronized void arm(Path lms, Runnable stop) {
         if (hook != null) return;
-        Thread next = new Thread(() -> {
+        Runnable stopIfPresent = () -> {
             if (Files.exists(lms)) stop.run();
-        }, "lm-studio-shutdown");
+        };
+        Thread next = new Thread(stopIfPresent, "lm-studio-shutdown");
         try {
             addHook.accept(next);
         } catch (IllegalStateException exiting) {
@@ -47,6 +50,27 @@ final class LmStudioExitStop {
             return;
         }
         hook = next;
+        armedStop = stopIfPresent;
+    }
+
+    /**
+     * Stops the armed LM Studio now rather than at exit, and takes the exit stop back.
+     * <p>
+     * WHY: the commander moved the brain off this PC while an install run's LM Studio was still up with no host to
+     * stop it, and its model would otherwise hold the graphics card's memory until the app closes.
+     *
+     * @return false when nothing was armed, or the app is already exiting and the hook is stopping LM Studio itself
+     */
+    boolean stopNow() {
+        Runnable stop;
+        synchronized (this) {
+            if (hook == null) return false;
+            stop = armedStop;
+            if (!disarm()) return false;
+        }
+        // WHY outside the lock: lms takes seconds to unload and stop, and arm() must not wait on it.
+        stop.run();
+        return true;
     }
 
     /**
@@ -62,6 +86,7 @@ final class LmStudioExitStop {
             return false;
         }
         hook = null;
+        armedStop = null;
         return true;
     }
 

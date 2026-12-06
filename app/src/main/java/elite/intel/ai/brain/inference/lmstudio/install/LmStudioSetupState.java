@@ -29,11 +29,18 @@ public final class LmStudioSetupState {
     }
 
     /**
+     * Whether a setup is running now.
+     */
+    static boolean isRunning() {
+        return RUNNING.get() > 0;
+    }
+
+    /**
      * Whether a setup is running, or the LM Studio at {@code address} is the app's own install with its setup
      * unfinished. Reads the install record and its marker, so call it off the event thread.
      */
     public static boolean isUnfinished(String address) {
-        if (RUNNING.get() > 0) return true;
+        if (isRunning()) return true;
         return LmStudioSetupOffer.isOnThisPc(address)
                 && LmStudioSetupOffer.ownedInstall().map(owned -> !owned.setupComplete()).orElse(false);
     }
