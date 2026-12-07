@@ -43,14 +43,14 @@ how it draws the HUD, what kind of network it is on (Wi-Fi, mobile data, VPN), w
 permission, which of the PC's addresses answered and how it found it, and how many attempts to connect had failed
 since the last one that worked, and why. Elite Intel keeps the latest of these for each phone, on your PC, and puts
 them in its support report, with the phone numbered instead of named. The report leaves your PC only when you send
-it to us (**Send Report** in Elite Intel); we use it only to fix what went wrong. **Forget** deletes these too.
+it to us (**Send Report** in Elite Intel); we use it only to fix what went wrong, and delete it once that is done. **Forget** deletes these too.
 
 <a id="delete"></a>
 ## Deleting your data
 
 - **On the phone:** **Forget this PC** in the app's menu deletes the pairing, the language and the colours. Uninstalling the app deletes everything it kept.
 - **On your PC:** **Forget** next to the phone in Elite Intel's Mobile App section deletes everything the PC kept about it: its name, the hash of its token, when it paired and last connected, and its diagnostics.
-- **A support report you sent us:** ask on [Matrix](https://app.element.io/#/room/#krondor:matrix.org) or open an issue on [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), with the day you sent it, and we delete it. We hold nothing else about you.
+- **A support report you sent us:** we keep it only until the problem it reports is resolved, then delete it, along with the messages about it. To have it deleted sooner, ask on [Matrix](https://app.element.io/#/room/#krondor:matrix.org) or open an issue on [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), with the day you sent it. We hold nothing else about you.
 
 ## Permissions
 
