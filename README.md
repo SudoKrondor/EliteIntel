@@ -6,6 +6,7 @@
 
 ---
 
+
 Elite Intel connects your voice to your ship. There are no command lists to memorize and no syntax to learn: say what
 you mean, and the AI works out what you want and does it. It handles ship systems, route plotting, trade, exploration,
 exobiology, colonisation and pirate massacre missions. It also gives you real analysis, such as a breakdown of your
