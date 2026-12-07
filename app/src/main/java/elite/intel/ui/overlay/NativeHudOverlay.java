@@ -564,6 +564,7 @@ public class NativeHudOverlay {
         else colorOverrides.put(role, color);
         send(OverlayProtocol.colors(colorOverrides));
         saveLayout();
+        feed.publishPalette(colorOverrides);
     }
 
     /**
@@ -578,6 +579,7 @@ public class NativeHudOverlay {
         colorOverrides.clear();
         send(OverlayProtocol.colors(colorOverrides));
         saveLayout();
+        feed.publishPalette(colorOverrides);
     }
 
     /**

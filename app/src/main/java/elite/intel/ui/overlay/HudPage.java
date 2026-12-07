@@ -28,6 +28,27 @@ public record HudPage(int index) {
     }
 
     /**
+     * The page the overlay actually shows of this many rows, from 0: {@link #index} brought back inside the list.
+     */
+    public int shown(int rowCount) {
+        return Math.clamp(index, 0, count(rowCount) - 1);
+    }
+
+    /**
+     * Where that page starts in the list.
+     */
+    public int firstRow(int rowCount) {
+        return shown(rowCount) * ROWS;
+    }
+
+    /**
+     * How many rows that page holds: {@link #ROWS}, or what is left on the last page.
+     */
+    public int rowsShown(int rowCount) {
+        return Math.min(ROWS, rowCount - firstRow(rowCount));
+    }
+
+    /**
      * What the overlay shows of a card: the card itself when it has no pages, otherwise the rows of its page, with
      * the page number in the subtitle after the card's own subtitle, if it has one.
      */
@@ -35,9 +56,9 @@ public record HudPage(int index) {
         HudPage page = card.page();
         if (page == null) return card;
         int pages = count(card.rows().size());
-        int shown = Math.clamp(page.index(), 0, pages - 1);
+        int shown = page.shown(card.rows().size());
         int from = shown * ROWS;
-        List<HudRow> rows = card.rows().subList(from, Math.min(from + ROWS, card.rows().size()));
+        List<HudRow> rows = card.rows().subList(from, from + page.rowsShown(card.rows().size()));
         String number = String.valueOf(shown + 1);
         String of = String.valueOf(pages);
         // WHY these two keys: they are the page subtitles the paged cards wrote before the overlay did the paging.

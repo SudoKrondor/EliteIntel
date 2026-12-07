@@ -134,6 +134,14 @@ dependencies {
     // WebSocket server for external integrations
     implementation 'org.java-websocket:Java-WebSocket:1.5.7'
 
+    // The phone HUD's TLS certificate (V2.0, docs/MOBILE_HUD.md). MIT-style licence. The JDK can sign a
+    // certificate but has no public API to build one, so BouncyCastle's builder lays it out and the JDK's own
+    // crypto signs it: no BouncyCastle security provider is registered. Brings bcprov and bcutil with it.
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.80'
+
+    // The QR code a phone scans to pair with the PC. MIT, one small class, no dependencies.
+    implementation 'io.nayuki:qrcodegen:1.8.0'
+
     // LWJGL3 with SDL3 bindings — joystick/HOTAS/gamepad/pedal input for the input-monitor overlays.
     // API JARs: compile + runtime.  Native JARs: kept in the fat JAR as a last-resort fallback,
     // AND extracted to distribution/native/lwjgl/ at build time (see extractLwjglNatives task)
@@ -237,6 +245,8 @@ test {
     // developer's desktop. Run headless everywhere so that difference shows up
     // locally instead of on the build server.
     systemProperty 'java.awt.headless', 'true'
+    // The phone HUD protocol's example messages, which the Android app's tests read too.
+    systemProperty 'elite.intel.mobilehud.fixtures', "${rootProject.projectDir}/docs/integration/mobile-hud-fixtures"
     // Without this Gradle prints only the exception type and line for a failed
     // assertion, so a message built to name the culprit - "the payload was: ..."
     // - never reaches the CI log, and the only copy is in an HTML report that

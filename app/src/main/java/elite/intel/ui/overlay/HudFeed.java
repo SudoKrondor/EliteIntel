@@ -6,13 +6,19 @@ import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.NormalizedUserInputEvent;
 import elite.intel.session.PlayerSession;
+import elite.intel.session.SystemSession;
 import elite.intel.ui.event.AiResponseLogEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.awt.Color;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Deque;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,23 +26,29 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 /**
  * What the HUD displays show, worked out once for all of them: every card that has something to show, which one is
- * live, and the conversation as it happens.
+ * live, the conversation as it happens, and the colours to draw it all in.
  * <p>
  * The overlay and the phone both draw from it, and either may run without the other - the commanders the phone is
  * for are the ones who turned the overlay off - so neither of them owns the poll. It runs while at least one display
  * listens, and stops when the last one leaves.
  * <p>
  * Cards are delivered on the feed's one poll thread, one poll at a time, so a display sees them in order. A
- * conversation line is delivered on the thread that published it.
+ * conversation line is delivered on the thread that published it, and a palette change on the thread that made it.
  */
 public final class HudFeed {
 
     private static final Logger log = LogManager.getLogger(HudFeed.class);
     private static final int POLL_MS = 1000;
+    /**
+     * How many of the latest lines are kept for a display that has just opened, so it is not blank until somebody
+     * speaks. Enough to read back the port VEGA just named.
+     */
+    static final int RECENT_LINES = 6;
 
     /**
      * A display drawing from the feed. The feed holds none of its own locks while it calls one, so a display may
@@ -50,12 +62,20 @@ public final class HudFeed {
         void cardsChanged(HudDeck cards);
 
         void lineSaid(HudLine line);
+
+        /**
+         * The commander recoloured the overlay. Every role is in the map. Only a display that draws in the overlay's
+         * colours, rather than being the overlay, needs this.
+         */
+        default void paletteChanged(Map<HudOverlayColor, Color> palette) {
+        }
     }
 
     private final List<HudObjectiveSource> sources;
     private final Supplier<Optional<HudObjective>> temporaryCard;
     private final Supplier<String> commanderName;
     private final Supplier<String> shipName;
+    private final Supplier<Map<HudOverlayColor, Color>> storedColors;
 
     private final List<Listener> listeners = new CopyOnWriteArrayList<>();
     /**
@@ -68,6 +88,15 @@ public final class HudFeed {
      */
     private final Object pollLock = new Object();
     private volatile HudDeck lastCards;
+    private final AtomicLong lineIds = new AtomicLong();
+    /**
+     * Guarded by itself.
+     */
+    private final Deque<HudLine> recentLines = new ArrayDeque<>();
+    /**
+     * Every role, resolved. Null until first asked for, then read from the stored settings.
+     */
+    private volatile Map<HudOverlayColor, Color> palette;
     /**
      * Guarded by {@code this}. Null while no display listens.
      */
@@ -77,7 +106,8 @@ public final class HudFeed {
         private static final HudFeed INSTANCE = new HudFeed(defaultSources(),
                 () -> TemporaryHudCard.getInstance().current(),
                 () -> PlayerSession.getInstance().getPlayerName(),
-                HudFeed::currentShipName);
+                HudFeed::currentShipName,
+                () -> HudOverlayColor.parseOverrides(SystemSession.getInstance().getHudOverlayLayout().colors()));
     }
 
     public static HudFeed getInstance() {
@@ -85,14 +115,17 @@ public final class HudFeed {
     }
 
     /**
-     * Seam for tests.
+     * A feed over the given sources rather than the app's own. A seam for tests, public because the displays it
+     * feeds live in other packages and are tested against it there.
      */
-    HudFeed(List<HudObjectiveSource> sources, Supplier<Optional<HudObjective>> temporaryCard,
-            Supplier<String> commanderName, Supplier<String> shipName) {
+    public HudFeed(List<HudObjectiveSource> sources, Supplier<Optional<HudObjective>> temporaryCard,
+            Supplier<String> commanderName, Supplier<String> shipName,
+            Supplier<Map<HudOverlayColor, Color>> storedColors) {
         this.sources = List.copyOf(sources);
         this.temporaryCard = temporaryCard;
         this.commanderName = commanderName;
         this.shipName = shipName;
+        this.storedColors = storedColors;
     }
 
     /**
@@ -269,7 +302,7 @@ public final class HudFeed {
 
     Optional<HudLine> commanderLine(String text) {
         if (text == null || text.isBlank()) return Optional.empty();
-        return Optional.of(new HudLine(HudLine.Speaker.COMMANDER, commanderName.get(), text));
+        return Optional.of(new HudLine(lineIds.incrementAndGet(), HudLine.Speaker.COMMANDER, commanderName.get(), text));
     }
 
     /**
@@ -279,10 +312,23 @@ public final class HudFeed {
     Optional<HudLine> aiLine(String text, String radioSpeaker) {
         if (text == null || text.isBlank()) return Optional.empty();
         if (radioSpeaker != null && !radioSpeaker.isBlank()) return Optional.empty();
-        return Optional.of(new HudLine(HudLine.Speaker.AI, shipName.get(), text));
+        return Optional.of(new HudLine(lineIds.incrementAndGet(), HudLine.Speaker.AI, shipName.get(), text));
+    }
+
+    /**
+     * The latest lines, oldest first, for a display that has just opened.
+     */
+    public List<HudLine> recentLines() {
+        synchronized (recentLines) {
+            return List.copyOf(recentLines);
+        }
     }
 
     private void say(HudLine line) {
+        synchronized (recentLines) {
+            recentLines.addLast(line);
+            while (recentLines.size() > RECENT_LINES) recentLines.removeFirst();
+        }
         for (Listener listener : listeners) {
             try {
                 listener.lineSaid(line);
@@ -290,6 +336,43 @@ public final class HudFeed {
                 log.warn("A HUD display failed to take a line, continuing: {}", e.toString());
             }
         }
+    }
+
+    // -- colours ----------------------------------------------------------------
+
+    /**
+     * The overlay's colours, every role: the commander's where they chose one, the shipped one elsewhere.
+     */
+    public Map<HudOverlayColor, Color> palette() {
+        Map<HudOverlayColor, Color> known = palette;
+        if (known == null) {
+            known = resolve(storedColors.get());
+            palette = known;
+        }
+        return known;
+    }
+
+    /**
+     * The commander recoloured the overlay: {@code overrides} are the roles they changed. Every display is told.
+     */
+    public void publishPalette(Map<HudOverlayColor, Color> overrides) {
+        Map<HudOverlayColor, Color> resolved = resolve(overrides);
+        palette = resolved;
+        for (Listener listener : listeners) {
+            try {
+                listener.paletteChanged(resolved);
+            } catch (RuntimeException e) {
+                log.warn("A HUD display failed to take the colours, continuing: {}", e.toString());
+            }
+        }
+    }
+
+    static Map<HudOverlayColor, Color> resolve(Map<HudOverlayColor, Color> overrides) {
+        Map<HudOverlayColor, Color> resolved = new EnumMap<>(HudOverlayColor.class);
+        for (HudOverlayColor role : HudOverlayColor.values()) {
+            resolved.put(role, overrides.getOrDefault(role, role.defaultColor()));
+        }
+        return Map.copyOf(resolved);
     }
 
     /**

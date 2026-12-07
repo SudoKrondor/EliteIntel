@@ -3,7 +3,9 @@ package elite.intel.ui.overlay;
 import elite.intel.ui.event.AiResponseLogEvent;
 import org.junit.jupiter.api.Test;
 
+import java.awt.Color;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -61,14 +63,19 @@ class HudFeedTest {
 
     @Test
     void theCommandersLineIsLabelledWithTheirName() {
-        assertEquals(new HudLine(HudLine.Speaker.COMMANDER, "CMDR Krait", "request docking"),
-                feed(List.of()).commanderLine("request docking").orElseThrow());
+        HudLine line = feed(List.of()).commanderLine("request docking").orElseThrow();
+
+        assertEquals(HudLine.Speaker.COMMANDER, line.speaker());
+        assertEquals("CMDR Krait", line.name());
+        assertEquals("request docking", line.text());
     }
 
     @Test
     void theAiSpeaksAsTheShip() {
-        assertEquals(new HudLine(HudLine.Speaker.AI, "Nomad", "Docking granted."),
-                feed(List.of()).aiLine("Docking granted.", null).orElseThrow());
+        HudLine line = feed(List.of()).aiLine("Docking granted.", null).orElseThrow();
+
+        assertEquals(HudLine.Speaker.AI, line.speaker());
+        assertEquals("Nomad", line.name());
     }
 
     @Test
@@ -141,8 +148,50 @@ class HudFeedTest {
         assertTrue(display.lines.isEmpty());
     }
 
+    @Test
+    void aDisplayThatOpensLateGetsTheLastFewLinesWithRisingIds() {
+        HudFeed feed = feed(List.of());
+        Recorder display = new Recorder();
+        try {
+            feed.subscribe(display);
+            for (int i = 1; i <= HudFeed.RECENT_LINES + 2; i++) feed.onAiResponse(new AiResponseLogEvent("Line " + i));
+        } finally {
+            feed.unsubscribe(display);
+        }
+
+        List<HudLine> recent = feed.recentLines();
+        assertEquals(HudFeed.RECENT_LINES, recent.size());
+        assertEquals("Line 3", recent.getFirst().text(), "the oldest lines make room");
+        assertEquals("Line " + (HudFeed.RECENT_LINES + 2), recent.getLast().text());
+        assertTrue(recent.getFirst().id() < recent.getLast().id());
+    }
+
+    @Test
+    void thePaletteNamesEveryRoleAndFollowsTheCommandersChanges() throws InterruptedException {
+        HudFeed feed = new HudFeed(List.of(), Optional::empty, () -> "", () -> "",
+                () -> Map.of(HudOverlayColor.AI, new Color(0x102030)));
+        assertEquals(new Color(0x102030), feed.palette().get(HudOverlayColor.AI), "the stored choice");
+        assertEquals(HudOverlayColor.PRIMARY.defaultColor(), feed.palette().get(HudOverlayColor.PRIMARY),
+                "the shipped colour where there is no choice");
+
+        Recorder display = new Recorder();
+        try {
+            feed.subscribe(display);
+            feed.publishPalette(Map.of(HudOverlayColor.PRIMARY, Color.WHITE));
+        } finally {
+            feed.unsubscribe(display);
+        }
+
+        Map<HudOverlayColor, Color> told = display.palettes.poll(2, TimeUnit.SECONDS);
+        assertNotNull(told);
+        assertEquals(HudOverlayColor.values().length, told.size());
+        assertEquals(Color.WHITE, told.get(HudOverlayColor.PRIMARY));
+        assertEquals(HudOverlayColor.AI.defaultColor(), told.get(HudOverlayColor.AI), "a reset role is back to its default");
+        assertEquals(told, feed.palette());
+    }
+
     private static HudFeed feed(List<HudObjectiveSource> sources) {
-        return new HudFeed(sources, Optional::empty, () -> "CMDR Krait", () -> "Nomad");
+        return new HudFeed(sources, Optional::empty, () -> "CMDR Krait", () -> "Nomad", Map::of);
     }
 
     private static HudObjectiveSource source(HudObjective objective) {
@@ -160,6 +209,12 @@ class HudFeedTest {
     private static final class Recorder implements HudFeed.Listener {
         final BlockingQueue<HudDeck> cards = new LinkedBlockingQueue<>();
         final BlockingQueue<HudLine> lines = new LinkedBlockingQueue<>();
+        final BlockingQueue<Map<HudOverlayColor, Color>> palettes = new LinkedBlockingQueue<>();
+
+        @Override
+        public void paletteChanged(Map<HudOverlayColor, Color> palette) {
+            palettes.add(palette);
+        }
 
         @Override
         public void cardsChanged(HudDeck delivered) {

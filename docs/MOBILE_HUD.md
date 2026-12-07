@@ -136,21 +136,29 @@ It is **off by design**. Nothing listens on the network until the commander turn
 already there. The dialog must be reachable with the overlay turned off, because the commanders this is for are the
 ones who turned the overlay off.
 
-**The section holds:**
+**The section holds** (`MobileHudSection`, built in slice 2):
 
 - **A switch**, "Show the HUD on my phone", off by default.
-- **A QR code** to pair a phone, shown while the switch is on.
-- **The paired devices**, by the name each phone gave, each with a **Forget** button.
-- **Its status**, in plain words: listening on which address, which phone is connected, and any problem it can see
-  (see [Signal lost](#signal-lost-and-why)).
+- **On Windows, while the switch is off,** one sentence on the firewall prompt to come (see
+  [Windows Firewall](#windows-firewall)).
+- **Its status**, in plain words, while the switch is on: the addresses and port phones can connect to, which phones
+  are connected now, and any problem it can see: the port taken by another program, no network address, or the last
+  phone it turned away and why (see [Signal lost](#signal-lost-and-why)).
+- **A Pair a phone button**, while the switch is on, which opens the pairing dialog with the QR code.
+- **The paired devices**, by the name each phone gave, with when each last connected and a **Forget** button.
+
+The QR code lives in a dialog of its own (`MobileHudPairingDialog`) rather than in the section, so the pairing code
+inside it lives exactly as long as that dialog: opening it makes a code, closing it withdraws the code. It also keeps
+a large QR code out of a settings form most commanders open for other things.
 
 **Pairing:**
 
-1. The commander turns the switch on. The dialog shows a QR code.
+1. The commander turns the switch on, and presses **Pair a phone**. The dialog shows a QR code.
 2. They open the app on the phone. Its first screen is a camera view drawn in the HUD's frame. They point it at the
    code.
-3. The phone connects, and the dialog shows "Pixel 7 paired". From then on the phone connects by itself whenever
-   Elite-Intel is running with the switch on.
+3. The phone connects, and the dialog shows "Pixel 7 is paired" with a fresh code, so a second phone can pair without
+   opening the dialog again. From then on the phone connects by itself whenever Elite-Intel is running with the
+   switch on.
 
 The QR code holds the PC's addresses, the port, a one-time pairing code that expires when the dialog closes, and the
 fingerprint of the desktop's certificate. Pairing gives each phone its own token, so one phone can be forgotten
@@ -211,12 +219,21 @@ The phone needs the cards **whether or not the overlay is on**, and the ranking 
   to cut their rows into pages themselves. They now give every row, plus the page the commander turned to
   (`HudPage`), and the overlay cuts that page out (`HudPage.overlayView`), so it looks exactly as before. A card that
   does not page is unchanged.
-- **Still owed by slice 2:** the palette, which the overlay keeps to itself today, and the last few lines for a phone
-  that has just connected. Both are only needed once there is a phone to send them to.
-- **The phone server**, separate from `IntegrationSocket`, which stays on loopback. It listens on the LAN only while
-  the switch is on, carries only the messages in the protocol spec, and accepts no message that changes anything.
-- **Paired devices** in the shared database, in a new `20XXX` migration: name, a hash of the token (never the token
-  itself), when it was paired and when it was last seen.
+Slice 2, built 2026-12-06:
+
+- **The feed carries the colours and the last lines.** `HudFeed.palette()` is every colour role, the commander's
+  choice or the shipped one, and the overlay tells the feed when the commander changes one (`publishPalette`).
+  `HudFeed.recentLines()` keeps the last 6 lines, each with a rising id, for a phone that has just connected.
+- **The phone server, `MobileHudServer`** (package `elite.intel.mobilehud`), separate from `IntegrationSocket`, which
+  stays on loopback. It listens on every interface, port 7498, over TLS, only while the switch is on, and starts with
+  the app if the commander left it on. It carries only the messages in the protocol spec, and closes any connection
+  that sends anything else. It subscribes to the feed only while a paired phone is connected. The message format is
+  `MobileHudMessages`, tested against the protocol's example files.
+- **The certificate, `MobileHudIdentity`.** EC P-256, self-signed, valid 30 years, made the first time the switch is
+  turned on. BouncyCastle's builder lays it out and the JDK signs it; no BouncyCastle security provider is installed.
+- **Stored in the shared database**, migration `20003__mobile_hud.sql`, so a settings backup carries it and a restored
+  PC keeps its paired phones: `mobile_hud` (the switch and the certificate as a PKCS12 keystore) and
+  `mobile_hud_device` (name, the SHA-256 of the token, never the token itself, when it was paired and last seen).
 
 ---
 
@@ -264,7 +281,7 @@ The phone needs the cards **whether or not the overlay is on**, and the ranking 
    2026-12-06.**
 2. **Phone server.** The LAN listener, TLS, pairing, device tokens, the migration, the messages, the protocol
    fixtures, and the Mobile App section of the settings dialog with its QR code and status. The palette and the
-   last few lines join the feed here.
+   last few lines join the feed here. **Built 2026-12-06.**
 3. **Android skeleton.** `android/`, its CI, pairing by camera, connecting, and plain drawing of the cards and the
    transcript with no effects. The signal-lost screen with its reasons. Tested on real phones: a Pixel 7 and a
    Samsung on Android 13, both in the top effects tier. No phone at hand runs Android 9-11, so an API 28 emulator
@@ -288,9 +305,6 @@ shown, on the overlay and on the phone. The `radio` colour role in the overlay s
 ## Open questions
 
 - **The app's name, and its Play application ID.** The ID can never change once published.
-- **The port.** `7498` is proposed, next to the integration socket's `7497`.
-- **The certificate.** Making a self-signed certificate in Java needs BouncyCastle (`bcpkix`), or the JDK's
-  `keytool`, which the bundled runtime may not include.
 - **Local network permission.** Newer Android versions are adding a permission for apps that talk to the local
   network. Check what the target SDK requires when slice 3 starts.
 - **The app's menu** (brightness, pair again, forget this PC, about): opened by a long press, drawn like everything

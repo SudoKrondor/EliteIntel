@@ -51,7 +51,7 @@ public class HudOverlaySettingsDialog extends JDialog {
      * Text width for the wrapped VR hint, inside the scaffold's side insets and
      * the row insets.
      */
-    private static final int HINT_TEXT_WIDTH = DIALOG_WIDTH - 90;
+    static final int HINT_TEXT_WIDTH = DIALOG_WIDTH - 90;
 
     /**
      * Font scale resizes the overlay, so a drag is coalesced into one write once
@@ -77,6 +77,7 @@ public class HudOverlaySettingsDialog extends JDialog {
     private Timer scaleCommit;
     private final Map<HudOverlayColor, HudColorSwatch> swatches = new EnumMap<>(HudOverlayColor.class);
     private JButton resetColors;
+    private MobileHudSection mobileHud;
 
     private HudOverlaySettingsDialog(Window owner, NativeHudOverlay overlay) {
         super(owner, getText("overlay.settings.title"), ModalityType.APPLICATION_MODAL);
@@ -197,6 +198,10 @@ public class HudOverlaySettingsDialog extends JDialog {
         gbc.gridy++;
         HudForms.addSpanComponent(root, colorGrid(), gbc);
         showResetState();
+
+        // Last, and reachable with the overlay off: the phone is for the commanders who turned the overlay off.
+        mobileHud = new MobileHudSection(this, this::fitToContent);
+        mobileHud.addTo(root, gbc);
         return root;
     }
 
@@ -277,7 +282,7 @@ public class HudOverlaySettingsDialog extends JDialog {
      * honoured here. This wraps to whatever width the row gives it, in every
      * language, which is the whole requirement.
      */
-    private static JTextArea wrappedNote(String text) {
+    static JTextArea wrappedNote(String text) {
         JTextArea note = new JTextArea(text);
         note.setLineWrap(true);
         note.setWrapStyleWord(true);
@@ -325,6 +330,7 @@ public class HudOverlaySettingsDialog extends JDialog {
      */
     @Override
     public void dispose() {
+        if (mobileHud != null) mobileHud.dispose();
         if (scaleCommit != null && scaleCommit.isRunning()) {
             scaleCommit.stop();
             overlay.setFontScale(scaleSlider.getValue() / 100d);

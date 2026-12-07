@@ -1,7 +1,7 @@
 # Mobile HUD Protocol
 
-**Status:** V2.0, draft written 2026-12-06. Nothing is built yet, so anything here may still change before
-protocol version 1 is frozen. What the feature is for, and how the Android app looks and behaves, is in
+**Status:** V2.0. The desktop side was built 2026-12-06 (`elite.intel.mobilehud`). Protocol version 1 is frozen
+when the Android client ships, so until then anything here may still change. What the feature is for, and how the Android app looks and behaves, is in
 [../MOBILE_HUD.md](../MOBILE_HUD.md).
 
 This is how a phone or tablet receives what Elite Intel's HUD overlay shows: the cards, the colours, and the
@@ -16,16 +16,20 @@ starts anything, or reaches the game. The server ignores everything a client sen
 
 ## Transport
 
-- **WebSocket over TLS** (`wss://`), on port **7498** (proposed), on the PC's LAN addresses.
+- **WebSocket over TLS** (`wss://`), on port **7498**, on the PC's LAN addresses.
 - The server listens **only while the user has turned it on** ("Show the HUD on my phone", in the overlay settings
   dialog). When it is off, nothing listens, and a connection is refused.
 - This is a different socket from the partner integration socket on `ws://127.0.0.1:7497`
   ([README.md](README.md)). That one stays on loopback and is not reachable from a phone.
 - Every message is one JSON object, UTF-8, in one text frame, with `"version": 1` and a `type`.
+- A client must send `hud.pair` or `hud.hello` within **10 seconds** of connecting, or it is closed with `4004`.
+- The server also sends WebSocket ping frames, and drops a connection that has not answered one for 30 seconds: a
+  phone that left Wi-Fi range without closing. Every WebSocket library answers those by itself.
 
 ### The certificate
 
-The server's certificate is self-signed. It is made once, when the user first turns the feature on, and kept. A
+The server's certificate is self-signed, with an EC P-256 key, valid for 30 years so it never expires under a paired
+phone. Its name means nothing. It is made once, when the user first turns the feature on, and kept. A
 client trusts **exactly that certificate**, identified by the SHA-256 fingerprint it got from the QR code, and
 nothing else: no system trust store, no hostname check. A connection whose certificate has a different fingerprint
 is refused by the client, which tells the user to scan the code again.
@@ -36,7 +40,7 @@ is refused by the client, which tells the user to scan the code again.
 
 ### The QR code
 
-The overlay settings dialog shows a QR code holding one URI:
+The **Pair a phone** dialog, opened from the overlay settings dialog, shows a QR code holding one URI:
 
 ```
 eliteintel-hud://pair?v=1&a=192.168.1.20,10.0.0.5&p=7498&c=K7Q2-9XFM&f=3A:5F:...:C1&n=Battlestation
@@ -47,9 +51,9 @@ eliteintel-hud://pair?v=1&a=192.168.1.20,10.0.0.5&p=7498&c=K7Q2-9XFM&f=3A:5F:...
 | `v` | Protocol version the PC speaks |
 | `a` | The PC's LAN addresses, comma-separated, in the order to try. A PC can have several (wired, Wi-Fi, VPN). IPv6 addresses are in brackets |
 | `p` | The port |
-| `c` | A one-time pairing code. It works once, and only while the dialog showing it stays open |
+| `c` | A one-time pairing code, two groups of four from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`. It works once, and only while the dialog showing it stays open |
 | `f` | SHA-256 fingerprint of the server's certificate, colon-separated hex |
-| `n` | The PC's name, for the client to show the user |
+| `n` | The PC's name, for the client to show the user. URL-encoded |
 
 ### The first connection
 
@@ -141,7 +145,7 @@ any card changes. It always carries the whole set. There are no partial updates,
         {"kind": "progress", "label": "KILLS", "current": 18, "max": 40, "state": "warn"},
         {"kind": "track", "label": "STACK", "value": "4", "track": ["good", "good", "warn", "critical"], "state": "normal"}
       ],
-      "page": {"first": 0, "size": 8}
+      "page": {"first": 0, "size": 3}
     },
     {
       "id": "route",
@@ -159,8 +163,9 @@ any card changes. It always carries the whole set. There are no partial updates,
   highest-ranked. It is `null` when there are no cards.
 - **The live card comes first**, then the others by rank, highest first.
 - **`rows` is the whole list**, even when the overlay shows it a page at a time.
-- **`page`** appears only on a card the overlay pages. It says which rows the overlay shows now: the user turned to
-  them by voice, so a client should bring them into view.
+- **`page`** appears only on a card the overlay pages. It says which rows the overlay shows now, `size` rows from
+  row `first`: the user turned to them by voice, so a client should bring them into view. A page holds 8 rows, and
+  the last page fewer.
 - **Text is final.** Labels, values and titles are already localised and formatted, numbers included. Draw them as
   given. Upper-case labels are already upper case.
 
@@ -239,7 +244,7 @@ The server closes the connection with a WebSocket close code and a reason a clie
 | `4001` | `unknown token` | This device was forgotten on the PC. Scan the code again |
 | `4002` | `pairing code expired` | Open the settings dialog on the PC and scan its code again |
 | `4003` | `version` | The two sides speak different protocol versions. The reason names both, so the client can say which one to update |
-| `4004` | `bad message` | (A bug in the client) |
+| `4004` | `bad message`, or `no hello` | (A bug in the client) |
 | `4005` | `turned off` | The user turned the feature off while the client was connected |
 
 A close with no code, or a connection that cannot be made at all, is a network problem. The Android client works
@@ -259,5 +264,8 @@ not know.
 
 ## Test fixtures
 
-Every example message in this document also exists as a JSON file in the repository, and both the desktop's tests
-and the Android app's tests read them. A client in another language can use them to test its parser.
+Every example message in this document also exists as a JSON file in
+[`mobile-hud-fixtures/`](mobile-hud-fixtures/), plus `cards-empty.json` for a HUD with nothing to show. The
+desktop's tests build each server message and compare it with its file (`MobileHudMessagesTest`), and parse the
+client ones. The Android app's tests read the same files. A client in another language can use them to test its
+parser.

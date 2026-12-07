@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "type": "hud.cards",
+  "live": "mission",
+  "cards": [
+    {
+      "id": "mission",
+      "title": "MASSACRE",
+      "subtitle": "LHS 1234",
+      "rows": [
+        {"kind": "value", "label": "TARGET", "value": "Pirates", "state": "normal"},
+        {"kind": "progress", "label": "KILLS", "current": 18, "max": 40, "state": "warn"},
+        {"kind": "track", "label": "STACK", "value": "4", "track": ["good", "good", "warn", "critical"], "state": "normal"}
+      ],
+      "page": {"first": 0, "size": 3}
+    },
+    {
+      "id": "route",
+      "title": "ROUTE",
+      "subtitle": "",
+      "rows": [{"kind": "value", "label": "NEXT", "value": "Shinrarta Dezhra", "state": "normal"}]
+    }
+  ]
+}
