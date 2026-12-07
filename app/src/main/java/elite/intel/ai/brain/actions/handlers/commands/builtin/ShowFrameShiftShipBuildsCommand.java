@@ -7,7 +7,7 @@ import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.BuildsResult;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.session.Status;
-import elite.intel.ui.overlay.NativeHudOverlay;
+import elite.intel.ui.overlay.HudFeed;
 import elite.intel.ui.overlay.ShipBuildsCard;
 import elite.intel.util.StringUtls;
 
@@ -32,19 +32,19 @@ public final class ShowFrameShiftShipBuildsCommand implements IntelCommand {
 
     private final FrameShiftLink link;
     private final ShipBuildsCard card;
-    private final BooleanSupplier overlayShowing;
+    private final BooleanSupplier hudShowing;
     private final Supplier<Integer> currentShipId;
 
     public ShowFrameShiftShipBuildsCommand() {
-        this(FrameShiftLink.getInstance(), ShipBuildsCard.getInstance(), NativeHudOverlay::isShowing,
+        this(FrameShiftLink.getInstance(), ShipBuildsCard.getInstance(), HudFeed::anyDisplayShowing,
                 FrameShiftBuildShopping::currentShipId);
     }
 
-    ShowFrameShiftShipBuildsCommand(FrameShiftLink link, ShipBuildsCard card, BooleanSupplier overlayShowing,
+    ShowFrameShiftShipBuildsCommand(FrameShiftLink link, ShipBuildsCard card, BooleanSupplier hudShowing,
                                     Supplier<Integer> currentShipId) {
         this.link = link;
         this.card = card;
-        this.overlayShowing = overlayShowing;
+        this.hudShowing = hudShowing;
         this.currentShipId = currentShipId;
     }
 
@@ -79,7 +79,7 @@ public final class ShowFrameShiftShipBuildsCommand implements IntelCommand {
         card.show(thisShipFirst(builds, currentShipId.get()));
         if (builds.isEmpty()) return StringUtls.localizedResponse("handler.frameshift.builds.none");
         String count = String.valueOf(builds.size());
-        return overlayShowing.getAsBoolean()
+        return hudShowing.getAsBoolean()
                 ? StringUtls.localizedResponse("handler.frameshift.builds.listed", count)
                 : StringUtls.localizedResponse("handler.frameshift.builds.listedOverlayOff", count);
     }

@@ -144,6 +144,20 @@ public final class HudFeed {
     }
 
     /**
+     * Whether any display is showing the cards now: the overlay while it runs, the phone app while a paired phone is
+     * connected. A command that opens a list card asks this, not whether the overlay runs, so a commander who
+     * uses only the phone is not told to turn the overlay on.
+     */
+    public static boolean anyDisplayShowing() {
+        return getInstance().hasDisplays();
+    }
+
+    /** Whether any display is subscribed to this feed. */
+    public boolean hasDisplays() {
+        return !listeners.isEmpty();
+    }
+
+    /**
      * Stops feeding a display, and stops the poll when it was the last one. Never waits for a poll in flight.
      */
     public synchronized void unsubscribe(Listener listener) {

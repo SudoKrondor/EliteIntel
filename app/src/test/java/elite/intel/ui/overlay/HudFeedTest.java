@@ -120,6 +120,25 @@ class HudFeedTest {
     }
 
     @Test
+    void theFeedKnowsWhetherAnyDisplayIsShowingItsCards() {
+        HudFeed feed = feed(List.of());
+        Recorder overlay = new Recorder();
+        Recorder phone = new Recorder();
+        assertFalse(feed.hasDisplays());
+        try {
+            feed.subscribe(phone);
+            assertTrue(feed.hasDisplays(), "a connected phone alone is a display, so a list card is worth opening");
+            feed.subscribe(overlay);
+            feed.unsubscribe(phone);
+            assertTrue(feed.hasDisplays());
+        } finally {
+            feed.unsubscribe(overlay);
+            feed.unsubscribe(phone);
+        }
+        assertFalse(feed.hasDisplays());
+    }
+
+    @Test
     void linesReachEveryDisplayButRadioReachesNone() throws InterruptedException {
         HudFeed feed = feed(List.of());
         Recorder display = new Recorder();

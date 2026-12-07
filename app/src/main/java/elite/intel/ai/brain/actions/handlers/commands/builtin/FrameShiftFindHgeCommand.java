@@ -11,7 +11,7 @@ import elite.intel.integration.FrameShiftLink.HgeResult;
 import elite.intel.integration.FrameShiftLink.HgeSearch;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.HgeCandidatesCard;
-import elite.intel.ui.overlay.NativeHudOverlay;
+import elite.intel.ui.overlay.HudFeed;
 import elite.intel.util.SpokenNumbers;
 import elite.intel.util.StringUtls;
 
@@ -38,19 +38,19 @@ public final class FrameShiftFindHgeCommand implements IntelCommand {
 
     private final FrameShiftLink link;
     private final HgeCandidatesCard card;
-    private final BooleanSupplier overlayShowing;
+    private final BooleanSupplier hudShowing;
     private final Consumer<String> filler;
 
     public FrameShiftFindHgeCommand() {
-        this(FrameShiftLink.getInstance(), HgeCandidatesCard.getInstance(), NativeHudOverlay::isShowing,
+        this(FrameShiftLink.getInstance(), HgeCandidatesCard.getInstance(), HudFeed::anyDisplayShowing,
                 text -> VegaRuntime.narrator().filler(text, false));
     }
 
-    FrameShiftFindHgeCommand(FrameShiftLink link, HgeCandidatesCard card, BooleanSupplier overlayShowing,
+    FrameShiftFindHgeCommand(FrameShiftLink link, HgeCandidatesCard card, BooleanSupplier hudShowing,
                              Consumer<String> filler) {
         this.link = link;
         this.card = card;
-        this.overlayShowing = overlayShowing;
+        this.hudShowing = hudShowing;
         this.filler = filler;
     }
 
@@ -106,7 +106,7 @@ public final class FrameShiftFindHgeCommand implements IntelCommand {
         if (search.systems().isEmpty()) return StringUtls.localizedResponse("handler.frameshift.hge.none", range);
         // WHY the search still counts with the overlay off: FrameShift shows the list on its own page, and the
         // numbers still pick from it.
-        return overlayShowing.getAsBoolean()
+        return hudShowing.getAsBoolean()
                 ? StringUtls.localizedResponse("handler.frameshift.hge.found", range)
                 : StringUtls.localizedResponse("handler.frameshift.hge.foundOverlayOff", range);
     }

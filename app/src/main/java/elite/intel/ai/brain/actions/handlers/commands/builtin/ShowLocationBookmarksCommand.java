@@ -5,8 +5,8 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.db.managers.LocationBookmarkManager;
 import elite.intel.session.Status;
+import elite.intel.ui.overlay.HudFeed;
 import elite.intel.ui.overlay.LocationBookmarkCard;
-import elite.intel.ui.overlay.NativeHudOverlay;
 import elite.intel.util.StringUtls;
 
 /**
@@ -39,7 +39,7 @@ public final class ShowLocationBookmarksCommand implements IntelCommand {
 
     @Override
     public String execute(JsonObject params, String responseText) {
-        if (!NativeHudOverlay.isShowing()) return StringUtls.localizedResponse("handler.bookmark.overlayOff");
+        if (!HudFeed.anyDisplayShowing()) return StringUtls.localizedResponse("handler.bookmark.overlayOff");
         if (LocationBookmarkManager.getInstance().count() == 0)
             return StringUtls.localizedResponse("handler.bookmark.none");
         LocationBookmarkCard.getInstance().open();

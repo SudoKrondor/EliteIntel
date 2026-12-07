@@ -8,7 +8,7 @@ import elite.intel.integration.FrameShiftLink.RoutesResult;
 import elite.intel.integration.FrameShiftLink.SavedRoute;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.FrameShiftRoutesCard;
-import elite.intel.ui.overlay.NativeHudOverlay;
+import elite.intel.ui.overlay.HudFeed;
 import elite.intel.util.StringUtls;
 
 import java.util.List;
@@ -28,16 +28,16 @@ public final class ShowFrameShiftRoutesCommand implements IntelCommand {
 
     private final FrameShiftLink link;
     private final FrameShiftRoutesCard card;
-    private final BooleanSupplier overlayShowing;
+    private final BooleanSupplier hudShowing;
 
     public ShowFrameShiftRoutesCommand() {
-        this(FrameShiftLink.getInstance(), FrameShiftRoutesCard.getInstance(), NativeHudOverlay::isShowing);
+        this(FrameShiftLink.getInstance(), FrameShiftRoutesCard.getInstance(), HudFeed::anyDisplayShowing);
     }
 
-    ShowFrameShiftRoutesCommand(FrameShiftLink link, FrameShiftRoutesCard card, BooleanSupplier overlayShowing) {
+    ShowFrameShiftRoutesCommand(FrameShiftLink link, FrameShiftRoutesCard card, BooleanSupplier hudShowing) {
         this.link = link;
         this.card = card;
-        this.overlayShowing = overlayShowing;
+        this.hudShowing = hudShowing;
     }
 
     @Override
@@ -71,7 +71,7 @@ public final class ShowFrameShiftRoutesCommand implements IntelCommand {
         card.show(routes);
         if (routes.isEmpty()) return StringUtls.localizedResponse("handler.frameshift.routes.none");
         String count = String.valueOf(routes.size());
-        return overlayShowing.getAsBoolean()
+        return hudShowing.getAsBoolean()
                 ? StringUtls.localizedResponse("handler.frameshift.routes.listed", count)
                 : StringUtls.localizedResponse("handler.frameshift.routes.listedOverlayOff", count);
     }

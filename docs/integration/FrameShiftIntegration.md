@@ -272,12 +272,14 @@ FrameShift gives up at 25 seconds and answers `search_timeout`, so the user hear
 
 ### What the user hears and sees
 
-`FrameShiftFindHgeCommand` first says it is asking FrameShift (`handler.frameshift.hge.searching`), then one line:
+`FrameShiftFindHgeCommand` first says it is asking FrameShift (`handler.frameshift.hge.searching`), then one line. A
+HUD display is the overlay or V2.0's phone app with a phone connected (`HudFeed.anyDisplayShowing`), and the same
+test decides every list card's wording (ship builds, routes) and whether bookmarks and the HGE list open at all:
 
 | outcome | line |
 |---|---|
-| systems found, overlay on | `found`: the range, and that they are on the overlay |
-| systems found, overlay off | `foundOverlayOff`: they are on FrameShift's HGE Finder page |
+| systems found, a HUD display on | `found`: the range, and that they are on screen |
+| systems found, no HUD display | `foundOverlayOff`: they are on FrameShift's HGE Finder page |
 | none in range | `none` |
 | `searches_disabled` / `location_unknown` | `searchesOff` / `locationUnknown`: the two the user can fix |
 | any other refusal | `refused`; the code and message are logged |

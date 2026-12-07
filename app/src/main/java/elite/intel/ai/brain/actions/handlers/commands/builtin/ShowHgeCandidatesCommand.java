@@ -5,7 +5,7 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.HgeCandidatesCard;
-import elite.intel.ui.overlay.NativeHudOverlay;
+import elite.intel.ui.overlay.HudFeed;
 import elite.intel.util.StringUtls;
 
 /**
@@ -35,7 +35,7 @@ public final class ShowHgeCandidatesCommand implements IntelCommand {
 
     @Override
     public String execute(JsonObject params, String responseText) {
-        if (!NativeHudOverlay.isShowing()) return StringUtls.localizedResponse("handler.hge.overlayOff");
+        if (!HudFeed.anyDisplayShowing()) return StringUtls.localizedResponse("handler.hge.overlayOff");
         return HgeCandidatesCard.getInstance().reopen()
                 ? StringUtls.localizedResponse("handler.hge.showing")
                 : StringUtls.localizedResponse("handler.hge.none");
