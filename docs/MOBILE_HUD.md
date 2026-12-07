@@ -176,12 +176,21 @@ the reason fixes it instead of reporting a bug we cannot trace.
 | What the phone sees | What it says |
 |---|---|
 | No Wi-Fi on the phone, or only mobile data | Connect the phone to the same Wi-Fi as your PC |
+| Android 17+ and the local network permission refused | Allow the app to find devices on the local network (a tap asks again, or opens its settings) |
 | The phone's network does not match any of the PC's addresses | The phone is on a different network than the PC (a guest Wi-Fi?) |
 | The PC answers, but nothing listens on the port | Elite-Intel is not running, or "Show the HUD on my phone" is off |
 | No answer at all | Something on the PC is blocking the connection, usually Windows Firewall, or the router keeps Wi-Fi devices apart |
 | The certificate does not match the one it paired with | This PC has changed. Scan the code again |
 | The token is refused | This phone was forgotten on the PC. Scan the code again |
 | The protocol version differs | Update the app, or update Elite-Intel (it names which) |
+| The PC closed the link: switch off, or a pairing code that expired | The switch is off / Scan a fresh code |
+| A link that was up went quiet (no ping for 15 s) | The link was lost, trying again |
+
+The phone works the reason out in that order (`SignalDiagnosis`): what it knows of itself first, then what the PC's
+answer proves (a different certificate, a refusal), and only then guesses from silence. A refused permission on
+Android 17 looks exactly like a firewall, a connection that times out, so it is checked before the firewall is
+blamed. A reason the commander has to act on (forgotten, PC changed, expired, versions) stops the retries; the others
+keep trying by themselves (1, 2, 4, 8 seconds, then every 10) while the app is on screen, and a tap tries at once.
 
 **The desktop side** shows what it can see in the Mobile App section:
 
@@ -249,8 +258,27 @@ Slice 2, built 2026-12-06:
 - **The app's own words** (pairing, signal lost, standby, the menu) are in all nine app languages and follow
   **Elite-Intel's language**, which the desktop sends when it connects, not the phone's. Before the first pairing it
   uses the phone's language if the app has it, and English otherwise. The cards arrive already in the right language.
-- **CI**: its own workflow that builds and tests `android/` only when files there change. It joins the push branch
-  list in `.github/workflows/tests.yml` like the others when the train rolls.
+- **CI**: `.github/workflows/android.yml` runs the unit tests and a debug build only when `android/`, the fixtures or
+  the workflow change. Its push branch list rolls with `tests.yml`'s.
+- **Toolchain** (slice 3): Android Gradle Plugin 9.5 with its built-in Kotlin, Kotlin 2.5, Gradle 9.9.3 (its own
+  wrapper, checksum pinned), Compose BOM 2026.12, CameraX for the camera, ZXing core to read the QR code, OkHttp for
+  the WebSocket, kotlinx.serialization for the messages. `compileSdk` is **37.2** (current Compose needs 37.1 or
+  later), `targetSdk` 37, `minSdk` 28. Kotlin package `elite.intel.hud`.
+- **Local network permission.** Android 17 (API 37) makes an app that targets it ask for `ACCESS_LOCAL_NETWORK`
+  (in the Nearby devices group) before it may open a connection to the LAN; without it the connection just times
+  out. The app targets 37, so it asks at runtime, once, the first time it connects, and the signal-lost screen
+  names a refusal. Phones on Android 16 and older are not asked.
+- **The pairing link.** The QR code holds an `eliteintel-hud://pair?...` link, and the app takes that link too, so
+  a commander who scans with the phone's own camera app lands in the app paired. A start from the link never shows
+  the camera screen, so it never asks for the camera permission it does not need.
+- **Tokens stay on the phone**: the pairing is kept out of cloud backups and device transfers, so a new phone pairs
+  afresh rather than arriving with a copy of the old one's token.
+- **The demo server.** `./gradlew mobileHudDemo` (from the repo root) runs the real phone server with made-up cards
+  and conversation, no game and no Elite-Intel needed, with its own database under `app/build/`. It prints the
+  pairing QR code in the terminal and the link for `adb shell am start -d '<link>'`; typed commands start and stop
+  the game, recolour, turn a page, and make a new code. With the phone on USB, `adb reverse tcp:7498 tcp:7498` and
+  the link with `a=127.0.0.1` test everything but the Wi-Fi.
+- **Open it in Android Studio** as the `android/` folder, never the repo root, which is the desktop's Gradle build.
 - **Its own version number.** The phone and the desktop release separately. The protocol version decides whether
   they can talk.
 
@@ -285,7 +313,12 @@ Slice 2, built 2026-12-06:
 3. **Android skeleton.** `android/`, its CI, pairing by camera, connecting, and plain drawing of the cards and the
    transcript with no effects. The signal-lost screen with its reasons. Tested on real phones: a Pixel 7 and a
    Samsung on Android 13, both in the top effects tier. No phone at hand runs Android 9-11, so an API 28 emulator
-   (or an old phone) is used once, only to check the fallback glow.
+   (or an old phone) is used once, only to check the fallback glow. **Built 2026-12-06**, English only, and checked
+   against the demo server on the Samsung (Galaxy A53, Android 13) and a Pixel 7 Pro (Android 17), both over Wi-Fi
+   at once: pairing by link, cards, paging, recolouring, standby, the transcript in both orientations, signal lost
+   and reconnecting by itself, and on the Pixel the local network permission asked, refused for good (the screen
+   names it and a tap opens the app's settings page) and allowed again. Pairing by camera, from the QR code the demo server prints in a terminal, checked by hand. Until the menu exists, a long press anywhere goes back to the
+   camera to pair again.
 4. **The cockpit look.** The font, the three effect tiers, the animations, the live beacon, the edge pulse, going
    back by itself, double-tap, burn-in drift.
 5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network
@@ -304,8 +337,7 @@ shown, on the overlay and on the phone. The `radio` colour role in the overlay s
 
 ## Open questions
 
-- **The app's name, and its Play application ID.** The ID can never change once published.
-- **Local network permission.** Newer Android versions are adding a permission for apps that talk to the local
-  network. Check what the target SDK requires when slice 3 starts.
+- **The app's name, and its Play application ID.** The ID can never change once published. Slice 3 builds with a
+  placeholder, `io.github.sudokrondor.eliteintel.hud`, and the name "Elite Intel HUD".
 - **The app's menu** (brightness, pair again, forget this PC, about): opened by a long press, drawn like everything
   else.

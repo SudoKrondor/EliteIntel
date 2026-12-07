@@ -245,6 +245,11 @@ test {
     // developer's desktop. Run headless everywhere so that difference shows up
     // locally instead of on the build server.
     systemProperty 'java.awt.headless', 'true'
+    // Java-WebSocket's TLS channel asserts the handshake is still running at a point where TLS 1.3 legitimately
+    // reports it finished early (the library's issue #190, which the very next line of its code handles). Tests run
+    // with assertions on, so that false alarm killed the phone HUD server's thread and made its tests flaky; the app
+    // runs with assertions off, as here for that one library.
+    jvmArgs '-da:org.java_websocket...'
     // The phone HUD protocol's example messages, which the Android app's tests read too.
     systemProperty 'elite.intel.mobilehud.fixtures', "${rootProject.projectDir}/docs/integration/mobile-hud-fixtures"
     // Without this Gradle prints only the exception type and line for a failed
@@ -300,6 +305,25 @@ tasks.register('subscriberTest', Test) {
 
 // Run with: ./gradlew localIntegrationTest
 // Requires: LM Studio (or configured cloud LLM) running, app DB populated from at least one normal run
+// The real phone HUD server fed with made-up cards and conversation, for working on the Android app (android/)
+// without the game. Prints a pairing QR code; type p/s/c/n/q and Enter (see MobileHudDemoServer). Its database is
+// its own, under build/, so a paired phone stays paired across runs and the real settings are never touched.
+tasks.register('mobileHudDemo', JavaExec) {
+    description = 'Runs the phone HUD server with made-up cards, for working on the Android app without the game.'
+    group = 'application'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'elite.intel.mobilehud.MobileHudDemoServer'
+    standardInput = System.in
+    def demoDir = layout.buildDirectory.dir('mobilehud-demo').get().asFile
+    doFirst { demoDir.mkdirs() }
+    systemProperty 'elite.intel.db.url', "jdbc:sqlite:${demoDir}/database.db"
+    systemProperty 'elite.intel.db.commander.url', "${demoDir}/cmdr_{fid}.db"
+    systemProperty 'elite.intel.db.pool.size', '1'
+    systemProperty 'java.awt.headless', 'true'
+    // SQLite loads its native library: say so, rather than a page of warnings above the QR code.
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
 tasks.register('localIntegrationTest', Test) {
     description = 'Routing sanity check against live LLM. Not for CI.'
     group = 'verification'

@@ -1,0 +1,14 @@
+# Android Studio opens android/ as its own project, so its settings land here, apart from IntelliJ's at the
+# repository root (whose .idea/* pattern is anchored to the root and does not reach this folder).
+/.idea/
+/local.properties
+/.gradle/
+/.kotlin/
+/build/
+/app/build/
+/captures/
+*.iml
+# Signing material never enters the repository.
+*.jks
+*.keystore
+keystore.properties

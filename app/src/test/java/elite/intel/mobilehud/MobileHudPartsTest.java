@@ -68,6 +68,16 @@ class MobileHudPartsTest {
     }
 
     @Test
+    void theWiredAddressComesBeforeTheWiFiOneWhateverOrderTheSystemListsThem() throws UnknownHostException {
+        List<LanAddresses.Candidate> candidates = List.of(
+                candidate("wlo1", "wlo1", "10.1.1.3"),
+                candidate("enp39s0", "enp39s0", "10.1.1.2"),
+                candidate("eth1", "Intel(R) Wi-Fi 6 AX201 160MHz", "10.1.1.4"));
+
+        assertEquals(List.of("10.1.1.2", "10.1.1.3", "10.1.1.4"), LanAddresses.order(candidates));
+    }
+
+    @Test
     void homeNetworkAddressesComeFirstAndBridgesIntoThisPcAreLeftOut() throws UnknownHostException {
         List<LanAddresses.Candidate> candidates = List.of(
                 candidate("docker0", "docker0", "172.17.0.1"),

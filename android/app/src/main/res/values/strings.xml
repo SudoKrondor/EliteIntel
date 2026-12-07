@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Elite Intel HUD</string>
+
+    <string name="scan_instructions">On your PC, open Elite Intel: HUD overlay settings, Mobile App, Pair a phone. Point the camera at the code it shows.</string>
+    <string name="scan_camera_needed">The camera is needed to scan the pairing code. Tap to allow it.</string>
+    <string name="scan_not_ours">That is not an Elite Intel pairing code.</string>
+    <string name="scan_update_app">That code needs a newer version of this app. Update it, then scan again.</string>
+    <string name="scan_back">Back returns to your paired PC</string>
+
+    <string name="connecting">CONNECTING</string>
+    <string name="connecting_pairing">PAIRING</string>
+    <string name="link_established">LINK ESTABLISHED</string>
+    <string name="standby">STANDBY</string>
+    <string name="standby_waiting">Waiting for Elite Dangerous</string>
+    <string name="hint_pair_again">Long-press anywhere to pair again</string>
+
+    <string name="cockpit_live">LIVE</string>
+    <string name="cockpit_no_cards">Nothing to show yet. Cards appear here as Elite Intel has something to tell you.</string>
+
+    <string name="signal_lost">SIGNAL LOST</string>
+    <string name="lost_retrying">Trying again by itself. Tap to try now.</string>
+    <string name="lost_tap_scan">Tap to scan the code again</string>
+    <string name="lost_tap_allow">Tap to allow it</string>
+
+    <string name="lost_no_wifi">Not on Wi-Fi</string>
+    <string name="lost_no_wifi_body">Connect the phone to the same Wi-Fi as your PC. Mobile data cannot reach it.</string>
+    <string name="lost_permission">Local network not allowed</string>
+    <string name="lost_permission_body">Android asks before an app may reach devices on your network. Allow it for this app, or it cannot reach your PC.</string>
+    <string name="lost_different_network">Different network</string>
+    <string name="lost_different_network_body">The phone is on a different network than the PC. Is it on a guest Wi-Fi?</string>
+    <string name="lost_not_listening">Elite Intel is not listening</string>
+    <string name="lost_not_listening_body">The PC answers, but Elite Intel is not running, or \"Show the HUD on my phone\" is off in its HUD overlay settings.</string>
+    <string name="lost_blocked">No answer from the PC</string>
+    <string name="lost_blocked_body">Something on the PC is blocking the connection, usually its firewall. Or the router keeps Wi-Fi devices apart from each other.</string>
+    <string name="lost_pc_changed">This PC has changed</string>
+    <string name="lost_pc_changed_body">The PC answered, but not as the one this phone paired with. Scan the code again.</string>
+    <string name="lost_forgotten">This phone was forgotten</string>
+    <string name="lost_forgotten_body">It was removed from the paired phones on the PC. Scan the code again.</string>
+    <string name="lost_pairing_expired">The pairing code expired</string>
+    <string name="lost_pairing_expired_body">It was already used, or its window on the PC was closed. Open Pair a phone on the PC and scan the new code.</string>
+    <string name="lost_update_app">Update this app</string>
+    <string name="lost_update_app_body">Elite Intel on your PC is newer than this app. Update the app from Google Play.</string>
+    <string name="lost_update_pc">Update Elite Intel</string>
+    <string name="lost_update_pc_body">This app is newer than Elite Intel on your PC. Update Elite Intel.</string>
+    <string name="lost_turned_off">Turned off on the PC</string>
+    <string name="lost_turned_off_body">\"Show the HUD on my phone\" was turned off. The phone reconnects by itself when it is turned on again.</string>
+    <string name="lost_link">Link lost</string>
+    <string name="lost_link_body">The connection to the PC dropped.</string>
+    <string name="lost_client_bug">The PC refused this app</string>
+    <string name="lost_client_bug_body">This app sent something Elite Intel does not accept. Please report it.</string>
+    <string name="lost_unknown">Cannot reach the PC</string>
+    <string name="lost_unknown_body">The PC could not be reached, and the reason is not clear. Check that Elite Intel is running.</string>
+</resources>

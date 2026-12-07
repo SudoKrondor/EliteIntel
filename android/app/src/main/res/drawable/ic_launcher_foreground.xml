@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sight: four corner brackets and a chevron, in the overlay's orange. A placeholder until the store listing. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M36,47 V36 H47 M61,36 H72 V47 M36,61 V72 H47 M72,61 V72 H61"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FF7100"
+        android:strokeLineCap="square" />
+    <path
+        android:pathData="M45,59 L54,50 L63,59"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FF7100"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -63,8 +63,11 @@ final class LanAddresses {
     }
 
     /**
-     * Private IPv4 addresses first (a home network), then other IPv4, then IPv6. Loopback, link-local and the
-     * virtual bridges are dropped. Pure, so it can be tested without this PC's interfaces.
+     * Private IPv4 addresses first (a home network), wired before Wi-Fi, then other IPv4, then IPv6. Loopback,
+     * link-local and the virtual bridges are dropped. Pure, so it can be tested without this PC's interfaces.
+     * <p>
+     * WHY wired first: a PC with both is usually on the cable for a reason, and a phone that tries the steadier
+     * address first connects at once.
      */
     static List<String> order(List<Candidate> candidates) {
         return candidates.stream()
@@ -84,8 +87,21 @@ final class LanAddresses {
 
     private static int rank(Candidate candidate) {
         InetAddress address = candidate.address();
-        if (address instanceof Inet4Address) return address.isSiteLocalAddress() ? 0 : 1;
-        return 2;
+        if (address instanceof Inet4Address) {
+            if (!address.isSiteLocalAddress()) return 2;
+            return isWireless(candidate) ? 1 : 0;
+        }
+        return 3;
+    }
+
+    /**
+     * Linux names Wi-Fi interfaces {@code wl...}; Windows says so in the display name.
+     */
+    private static boolean isWireless(Candidate candidate) {
+        String name = candidate.name() == null ? "" : candidate.name().toLowerCase(Locale.ROOT);
+        String display = candidate.displayName() == null ? "" : candidate.displayName().toLowerCase(Locale.ROOT);
+        return name.startsWith("wl") || display.contains("wi-fi") || display.contains("wireless")
+                || display.contains("wlan") || display.contains("802.11");
     }
 
     private static String text(InetAddress address) {
