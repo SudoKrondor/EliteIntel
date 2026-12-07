@@ -79,6 +79,8 @@ SAY <speaker> <kind> <text>
 
 Appends a conversation line. `kind` says who is speaking and selects the colour: `0` commander (green), `1` ship AI (blue), `2` radio traffic — station control, carriers, other commanders (violet). An unrecognised value is drawn as the AI, so a newer app never loses a line on an older overlay.
 
+Since V2.0 the app sends only `0` and `1`: radio traffic is no longer shown on the HUD, and the app no longer sends `col_radio` either. The overlay still draws a `2` line, and still takes `col_radio`, so a hand-driven feed (`test-feed.sh`) keeps working.
+
 `kind` extends the `0`/`1` flag it replaced instead of redefining it, which is why adding radio did not bump the protocol version: an overlay built before `2` existed reads it as a non-zero "is AI" and colours the line exactly as it used to.
 
 The overlay owns the typewriter animation - the app sends whole lines and never streams characters, so the animation never depends on pipe timing.

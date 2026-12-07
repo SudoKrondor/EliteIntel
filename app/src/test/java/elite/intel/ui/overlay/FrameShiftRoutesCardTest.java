@@ -33,7 +33,7 @@ class FrameShiftRoutesCardTest {
 
     @Test
     void eachRowIsTheNumberTheNameAndTheKind() {
-        HudObjective objective = FrameShiftRoutesCard.card(routes(2), 0).orElseThrow();
+        HudObjective objective = HudPage.overlayView(FrameShiftRoutesCard.card(routes(2), 0).orElseThrow());
 
         assertEquals("SAVED ROUTES", objective.title());
         assertEquals("PAGE 1 OF 1", objective.subtitle());
@@ -44,7 +44,7 @@ class FrameShiftRoutesCardTest {
 
     @Test
     void theThirdPageCarriesOnTheNumberingAndPagesStopAtBothEnds() {
-        assertEquals("17", FrameShiftRoutesCard.card(routes(20), 2).orElseThrow().rows().getFirst().label());
+        assertEquals("17", HudPage.overlayView(FrameShiftRoutesCard.card(routes(20), 2).orElseThrow()).rows().getFirst().label());
         card.show(routes(20));
         assertFalse(card.previousPage());
         assertTrue(card.nextPage());

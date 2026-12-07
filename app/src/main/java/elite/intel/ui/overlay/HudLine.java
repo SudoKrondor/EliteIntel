@@ -1,0 +1,26 @@
+package elite.intel.ui.overlay;
+
+/**
+ * One line of the conversation, as the HUD displays show it.
+ * <p>
+ * Only the commander and the ship's AI speak on the HUD. Radio traffic - stations, carriers, other commanders - is
+ * heard but never shown: it filled the card's few conversation lines with chatter the commander had not asked
+ * for, and pushed out the line they look back for, such as the port VEGA just named.
+ *
+ * @param speaker who said it, which is what the line is coloured by
+ * @param name    what to label the line with: the commander's name, or the ship's
+ * @param text    what was said
+ */
+public record HudLine(Speaker speaker, String name, String text) {
+
+    public enum Speaker {
+        /**
+         * The commander, word for word as the speech recognition heard them.
+         */
+        COMMANDER,
+        /**
+         * VEGA, the ship's AI.
+         */
+        AI
+    }
+}

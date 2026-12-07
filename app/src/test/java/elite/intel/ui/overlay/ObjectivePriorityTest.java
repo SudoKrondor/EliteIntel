@@ -16,7 +16,7 @@ class ObjectivePriorityTest {
 
     @Test
     void anAcceptedMissionBeatsAVolunteeredSamplingList() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 source(card("exobiology", HudObjective.PRIORITY_AMBIENT)),
                 source(card("mission", HudObjective.PRIORITY_STANDING))));
 
@@ -25,7 +25,7 @@ class ObjectivePriorityTest {
 
     @Test
     void aPlottedRouteAlsoBeatsASamplingList() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 source(card("trade-route", HudObjective.PRIORITY_STANDING)),
                 source(card("exobiology", HudObjective.PRIORITY_AMBIENT))));
 
@@ -37,7 +37,7 @@ class ObjectivePriorityTest {
      */
     @Test
     void theSamplingListShowsWhenNothingElseDoes() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 source(null),
                 source(card("exobiology", HudObjective.PRIORITY_AMBIENT))));
 
@@ -46,7 +46,7 @@ class ObjectivePriorityTest {
 
     @Test
     void aSpecialisedCardStillOutranksTheGenericOneItReplaces() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 source(card("mission", HudObjective.PRIORITY_STANDING)),
                 source(card("massacre-stack", HudObjective.PRIORITY_SPECIALISED))));
 
@@ -55,7 +55,7 @@ class ObjectivePriorityTest {
 
     @Test
     void aQuietHudShowsNothing() {
-        assertTrue(NativeHudOverlay.highestPriority(List.of(source(null), source(null))).isEmpty());
+        assertTrue(HudFeed.highestPriority(List.of(source(null), source(null))).isEmpty());
     }
 
     private static HudObjectiveSource source(HudObjective objective) {

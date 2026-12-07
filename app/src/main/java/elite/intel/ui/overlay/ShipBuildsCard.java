@@ -16,9 +16,6 @@ import java.util.Optional;
  */
 public final class ShipBuildsCard implements HudObjectiveSource {
 
-    /** A row per slot the renderer has - {@code MAX_ROWS} in {@code overlay/src/hud.h}. */
-    public static final int PAGE_SIZE = 8;
-
     private static final ShipBuildsCard INSTANCE = new ShipBuildsCard(TemporaryHudCard.getInstance());
 
     private final TemporaryHudCard slot;
@@ -73,7 +70,7 @@ public final class ShipBuildsCard implements HudObjectiveSource {
 
     private boolean turn(int step) {
         slot.touch();
-        int wanted = Math.clamp(page + step, 0, pageCount(builds.size()) - 1);
+        int wanted = Math.clamp(page + step, 0, HudPage.count(builds.size()) - 1);
         if (wanted == page) return false;
         page = wanted;
         return true;
@@ -84,28 +81,23 @@ public final class ShipBuildsCard implements HudObjectiveSource {
         return card(builds, page);
     }
 
-    /** The card for one page of the list. Pure, so it can be tested without the overlay. */
+    /**
+     * The card: every build, and the page the commander turned to, which is all the overlay shows of it (see
+     * {@link HudPage}). Pure, so it can be tested without the overlay.
+     */
     static Optional<HudObjective> card(List<ShipBuild> builds, int page) {
         if (builds.isEmpty()) return Optional.empty();
-        int pages = pageCount(builds.size());
-        int shown = Math.clamp(page, 0, pages - 1);
-        int from = shown * PAGE_SIZE;
         List<HudRow> rows = new ArrayList<>();
-        for (int i = from; i < Math.min(from + PAGE_SIZE, builds.size()); i++) {
+        for (int i = 0; i < builds.size(); i++) {
             ShipBuild build = builds.get(i);
             rows.add(HudRow.of(HudText.count(i + 1), build.name() + "  " + hullLabel(build.hull())));
         }
-        String subtitle = HudText.get("overlay.card.subtitle.bookmarkPage", String.valueOf(shown + 1), String.valueOf(pages));
         return Optional.of(new HudObjective("shipBuilds", HudText.get("overlay.card.title.shipBuilds"),
-                subtitle, rows, HudObjective.PRIORITY_ACTIVE));
+                null, rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
     }
 
     /** FrameShift's hull key as the card shows it: {@code cobra_mk_iii} reads {@code COBRA MK III}. */
     static String hullLabel(String hull) {
         return hull.replace('_', ' ').toUpperCase(Locale.ROOT);
-    }
-
-    private static int pageCount(int count) {
-        return Math.max(1, (count + PAGE_SIZE - 1) / PAGE_SIZE);
     }
 }

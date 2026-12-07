@@ -82,7 +82,7 @@ public final class OverlayProtocol {
      * {@link HudDisplayMode#BOTH} is coloured by the same line as the first one.
      * <p>
      * One line rather than one per role, because the overlay reads at most 16
-     * tab-separated fields per line and eight colours plus the verb is nine.
+     * tab-separated fields per line and seven colours plus the verb is eight.
      */
     public static String colors(Map<HudOverlayColor, Color> palette) {
         StringBuilder line = new StringBuilder("CFG");
@@ -169,15 +169,12 @@ public final class OverlayProtocol {
     /**
      * Who a conversation line is from, which is all the overlay needs to colour it.
      * <p>
-     * The wire codes extend the {@code 0}/{@code 1} boolean this field used to carry rather than replacing it,
-     * so an overlay binary built before radio existed reads {@link #RADIO} as a non-zero "is AI" and draws it
-     * in the AI colour - which is exactly what it did before. That keeps the protocol version at 1: a stale
-     * binary renders the old way instead of refusing to start.
+     * The wire codes are the {@code 0}/{@code 1} boolean this field once was. The overlay also knows {@code 2},
+     * radio traffic, from when the app sent it. It no longer does: radio is never shown (see {@link HudLine}).
      */
     public enum Speaker {
         COMMANDER(0),
-        AI(1),
-        RADIO(2);
+        AI(1);
 
         private final int code;
 

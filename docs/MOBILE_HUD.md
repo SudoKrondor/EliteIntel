@@ -85,8 +85,8 @@ than the phone's own setting allows.
 ### Cards
 
 **Every card that has something to say**, not only the one the overlay shows. The overlay picks one card, the
-temporary card if one is open and otherwise the highest-priority source (`NativeHudOverlay.highestPriority`). The
-phone gets all of them, ranked the same way, and the one the overlay would pick is marked **live**.
+temporary card if one is open and otherwise the highest-priority source. The phone gets all of them from the same
+ranking (`HudFeed`): the live card first, the one the overlay shows, then the rest by priority.
 
 A card the commander called up by voice (`TemporaryHudCard`: bookmarks, ship builds, HGE candidates, FrameShift
 routes) is the live card for as long as it is open, exactly as on the overlay.
@@ -200,16 +200,19 @@ practice.
 
 ## Desktop changes
 
-The phone needs the cards **whether or not the overlay is on**, and today the ranking and the poll live inside
-`NativeHudOverlay`, which runs only while the overlay does. So:
+The phone needs the cards **whether or not the overlay is on**, and the ranking and the poll used to live inside
+`NativeHudOverlay`, which runs only while the overlay does. So (slice 1, built 2026-12-06):
 
-- **A shared HUD feed.** Move the source list, the poll, the temporary card and the ranking out of
-  `NativeHudOverlay` into one feed that runs while either display is on. It publishes all the cards with the live
-  one marked, the palette, and the transcript lines. The overlay takes the live card from it, and the phone server
-  takes everything.
-- **Cards give the whole list.** `ShipBuildsCard` and the bookmark card cut their rows into pages themselves
-  (`PAGE_SIZE`). They give the whole list instead, plus which page the commander last turned to, and each display
-  pages or scrolls it. A card that does not page is unchanged.
+- **A shared HUD feed, `HudFeed`.** It holds the source list (`HudFeed.defaultSources()`), the poll, the temporary
+  card and the ranking, and runs while at least one display listens. It publishes a `HudDeck`, every card with
+  something to show, live card first, and the conversation as `HudLine`s, the commander's and VEGA's, never radio.
+  The overlay takes the live card from it. The phone server takes everything.
+- **Cards give the whole list.** The four paged cards (bookmarks, ship builds, HGE candidates, FrameShift routes) used
+  to cut their rows into pages themselves. They now give every row, plus the page the commander turned to
+  (`HudPage`), and the overlay cuts that page out (`HudPage.overlayView`), so it looks exactly as before. A card that
+  does not page is unchanged.
+- **Still owed by slice 2:** the palette, which the overlay keeps to itself today, and the last few lines for a phone
+  that has just connected. Both are only needed once there is a phone to send them to.
 - **The phone server**, separate from `IntegrationSocket`, which stays on loopback. It listens on the LAN only while
   the switch is on, carries only the messages in the protocol spec, and accepts no message that changes anything.
 - **Paired devices** in the shared database, in a new `20XXX` migration: name, a hash of the token (never the token
@@ -257,12 +260,15 @@ The phone needs the cards **whether or not the overlay is on**, and today the ra
 ## Build slices
 
 1. **Shared HUD feed.** Move the ranking and the poll out of `NativeHudOverlay`. Paged cards give their whole list.
-   Drop radio lines from the overlay. The overlay behaves exactly as before, and its tests prove it.
+   Drop radio lines from the overlay. The overlay behaves exactly as before, and its tests prove it. **Built
+   2026-12-06.**
 2. **Phone server.** The LAN listener, TLS, pairing, device tokens, the migration, the messages, the protocol
-   fixtures, and the Mobile App section of the settings dialog with its QR code and status.
+   fixtures, and the Mobile App section of the settings dialog with its QR code and status. The palette and the
+   last few lines join the feed here.
 3. **Android skeleton.** `android/`, its CI, pairing by camera, connecting, and plain drawing of the cards and the
-   transcript with no effects. The signal-lost screen with its reasons. Tested on the Pixel 7 and on an API 28
-   emulator.
+   transcript with no effects. The signal-lost screen with its reasons. Tested on real phones: a Pixel 7 and a
+   Samsung on Android 13, both in the top effects tier. No phone at hand runs Android 9-11, so an API 28 emulator
+   (or an old phone) is used once, only to check the fallback glow.
 4. **The cockpit look.** The font, the three effect tiers, the animations, the live beacon, the edge pulse, going
    back by itself, double-tap, burn-in drift.
 5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network

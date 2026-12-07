@@ -22,12 +22,6 @@ import java.util.function.Supplier;
  */
 public final class LocationBookmarkCard implements HudObjectiveSource {
 
-    /**
-     * One bookmark per row and a row per slot the renderer has - {@code MAX_ROWS} in {@code overlay/src/hud.h}.
-     * The page number goes in the subtitle so it costs no row.
-     */
-    public static final int PAGE_SIZE = 8;
-
     private static final LocationBookmarkCard INSTANCE =
             new LocationBookmarkCard(LocationBookmarkManager.getInstance()::inOrder, TemporaryHudCard.getInstance());
 
@@ -81,7 +75,7 @@ public final class LocationBookmarkCard implements HudObjectiveSource {
 
     private Turn turn(int step) {
         slot.touch();
-        int last = pageCount(bookmarks.get().size()) - 1;
+        int last = HudPage.count(bookmarks.get().size()) - 1;
         int wanted = Math.clamp(page + step, 0, last);
         if (wanted == page) return Turn.AT_END;
         page = wanted;
@@ -94,22 +88,17 @@ public final class LocationBookmarkCard implements HudObjectiveSource {
     }
 
     /**
-     * The card for one page of the list. Pure so it can be tested without a database; a page past the end of
-     * a list that shrank shows the last page instead.
+     * The card: every bookmark, one per row, and the page the commander turned to, which is all the overlay shows
+     * of it (see {@link HudPage}). Pure so it can be tested without a database.
      */
     static Optional<HudObjective> card(List<LocationBookmark> all, int page) {
         if (all.isEmpty()) return Optional.empty();
-        int pages = pageCount(all.size());
-        int shown = Math.clamp(page, 0, pages - 1);
-        int from = shown * PAGE_SIZE;
         List<HudRow> rows = new ArrayList<>();
-        for (int i = from; i < Math.min(from + PAGE_SIZE, all.size()); i++) {
+        for (int i = 0; i < all.size(); i++) {
             rows.add(HudRow.of(HudText.count(i + 1), label(all.get(i))));
         }
-        String subtitle = HudText.get("overlay.card.subtitle.bookmarkPage",
-                String.valueOf(shown + 1), String.valueOf(pages));
-        return Optional.of(new HudObjective("bookmarks", HudText.get("overlay.card.title.bookmarks"), subtitle,
-                rows, HudObjective.PRIORITY_ACTIVE));
+        return Optional.of(new HudObjective("bookmarks", HudText.get("overlay.card.title.bookmarks"), null,
+                rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
     }
 
     /**
@@ -136,9 +125,5 @@ public final class LocationBookmarkCard implements HudObjectiveSource {
         format.setMaximumFractionDigits(4);
         format.setGroupingUsed(false);
         return format.format(value);
-    }
-
-    private static int pageCount(int bookmarkCount) {
-        return Math.max(1, (bookmarkCount + PAGE_SIZE - 1) / PAGE_SIZE);
     }
 }

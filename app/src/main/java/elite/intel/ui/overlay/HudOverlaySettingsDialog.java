@@ -61,7 +61,7 @@ public class HudOverlaySettingsDialog extends JDialog {
     private static final int SCALE_COMMIT_MS = 200;
 
     /**
-     * Colour roles laid out in two columns, so eight of them cost four rows.
+     * Colour roles laid out in two columns, so seven of them cost four rows.
      */
     private static final int COLOR_COLUMNS = 2;
 
@@ -203,7 +203,7 @@ public class HudOverlaySettingsDialog extends JDialog {
     /**
      * One swatch per colour role, in two columns.
      * <p>
-     * Every role is offered, including the three conversation lanes, because the
+     * Every role is offered, including both conversation lanes, because the
      * point of the whole control is a commander who cannot tell two of them apart
      * - and which two that is, is not ours to guess.
      */

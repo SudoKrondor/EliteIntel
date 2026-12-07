@@ -10,6 +10,7 @@ import elite.intel.ui.dialog.LocationBookmarkDialog;
 import elite.intel.ui.dialog.LocationBookmarkImportDialog;
 import elite.intel.ui.event.CommanderChangedEvent;
 import elite.intel.ui.event.LocationBookmarksChangedEvent;
+import elite.intel.ui.overlay.HudPage;
 import elite.intel.ui.overlay.LocationBookmarkCard;
 import elite.intel.ui.render.HudBooleanCellEditor;
 import elite.intel.ui.render.HudBooleanCellRenderer;
@@ -252,7 +253,7 @@ public class LocationBookmarksTabPanel extends JPanel {
     private static void paintPageBreaks(JTable table, Graphics g) {
         // The line drawn between overlay pages.
         g.setColor(HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION);
-        for (int row = LocationBookmarkCard.PAGE_SIZE; row < table.getRowCount(); row += LocationBookmarkCard.PAGE_SIZE) {
+        for (int row = HudPage.ROWS; row < table.getRowCount(); row += HudPage.ROWS) {
             int y = table.getCellRect(row, 0, true).y;
             g.fillRect(0, y - 1, table.getWidth(), 2);
         }

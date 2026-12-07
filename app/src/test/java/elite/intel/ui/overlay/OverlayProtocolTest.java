@@ -97,23 +97,6 @@ class OverlayProtocolTest {
                 .startsWith("SAY\tCMDR\t0\t"));
         assertTrue(OverlayProtocol.say("Nomad", "hello", OverlayProtocol.Speaker.AI)
                 .startsWith("SAY\tNomad\t1\t"));
-        assertTrue(OverlayProtocol.say("Jameson Memorial traffic control", "hello", OverlayProtocol.Speaker.RADIO)
-                .startsWith("SAY\tJameson Memorial traffic control\t2\t"));
-    }
-
-    /**
-     * The codes extend the 0/1 flag this field used to be rather than replacing it, which is what lets radio
-     * ship without a protocol version bump: an overlay built before radio existed reads 2 as a non-zero
-     * "is AI" and draws the line in the AI colour, exactly as it did before.
-     */
-    @Test
-    void radioStaysTruthyForAnOverlayThatOnlyKnowsTheOldFlag() {
-        String line = OverlayProtocol.say("Jameson Memorial traffic control", "hello",
-                OverlayProtocol.Speaker.RADIO);
-
-        int legacyFlag = Integer.parseInt(line.split("\t", -1)[2]);
-        assertTrue(legacyFlag != 0, "an old binary must still read radio as \"not the commander\"");
-        assertEquals(1, OverlayProtocol.VERSION, "extending the field must not need a new protocol version");
     }
 
     @Test
@@ -265,7 +248,7 @@ class OverlayProtocolTest {
 
     @Test
     void theWholePaletteTravelsOnOneLine() {
-        String line = OverlayProtocol.colors(Map.of(HudOverlayColor.RADIO, new Color(0x102030)));
+        String line = OverlayProtocol.colors(Map.of(HudOverlayColor.AI, new Color(0x102030)));
 
         String[] fields = line.split("\t", -1);
         assertEquals("CFG", fields[0]);
@@ -275,7 +258,8 @@ class OverlayProtocolTest {
         // rest of the line in the last one, so a palette that outgrew that would
         // arrive as a colour with several colours glued onto it.
         assertTrue(fields.length <= 16, "a CFG line is read as at most 16 fields");
-        assertTrue(line.contains("\tcol_radio=102030"), line);
+        assertTrue(line.contains("\tcol_ai=102030"), line);
+        assertFalse(line.contains("col_radio"), "radio is no longer shown, so it has no colour to send");
     }
 
     @Test
@@ -295,13 +279,19 @@ class OverlayProtocolTest {
      * table for anything it does not recognise. A role renamed on one side only
      * would leave that colour silently stuck at the default, with nothing logged
      * and only the commander's own eyes to catch it.
+     * <p>
+     * The overlay knows one role more than the app: {@code radio}. The app stopped showing radio traffic in V2.0,
+     * but the binary still draws it for a hand-driven feed ({@code overlay/test-feed.sh}), so it keeps the colour.
      */
     @Test
     void everyColorRoleIsOneTheOverlayKnows() {
-        assertEquals(
-                Arrays.stream(HudOverlayColor.values()).map(HudOverlayColor::wireName).toList(),
-                namesFromTheCSide("HUD_COLOR_NAMES[HUD_COL_COUNT]", cSource("hud_model.c")),
-                "HUD_COLOR_NAMES in overlay/src/hud_model.c must match HudOverlayColor, in order");
+        List<String> app = Arrays.stream(HudOverlayColor.values()).map(HudOverlayColor::wireName).toList();
+        List<String> overlay = namesFromTheCSide("HUD_COLOR_NAMES[HUD_COL_COUNT]", cSource("hud_model.c"));
+
+        assertEquals(app, overlay.subList(0, Math.min(app.size(), overlay.size())),
+                "HUD_COLOR_NAMES in overlay/src/hud_model.c must start with HudOverlayColor's roles, in order");
+        assertEquals(List.of("radio"), overlay.subList(app.size(), overlay.size()),
+                "the only role the overlay knows beyond the app's is radio");
     }
 
     /**

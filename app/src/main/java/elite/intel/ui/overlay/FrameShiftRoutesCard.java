@@ -16,9 +16,6 @@ import java.util.Optional;
  */
 public final class FrameShiftRoutesCard implements HudObjectiveSource {
 
-    /** A row per slot the renderer has - {@code MAX_ROWS} in {@code overlay/src/hud.h}. */
-    public static final int PAGE_SIZE = 8;
-
     private static final FrameShiftRoutesCard INSTANCE = new FrameShiftRoutesCard(TemporaryHudCard.getInstance());
 
     private final TemporaryHudCard slot;
@@ -73,7 +70,7 @@ public final class FrameShiftRoutesCard implements HudObjectiveSource {
 
     private boolean turn(int step) {
         slot.touch();
-        int wanted = Math.clamp(page + step, 0, pageCount(routes.size()) - 1);
+        int wanted = Math.clamp(page + step, 0, HudPage.count(routes.size()) - 1);
         if (wanted == page) return false;
         page = wanted;
         return true;
@@ -84,27 +81,22 @@ public final class FrameShiftRoutesCard implements HudObjectiveSource {
         return card(routes, page);
     }
 
-    /** The card for one page of the list. Pure, so it can be tested without the overlay. */
+    /**
+     * The card: every route, and the page the commander turned to, which is all the overlay shows of it (see
+     * {@link HudPage}). Pure, so it can be tested without the overlay.
+     */
     static Optional<HudObjective> card(List<SavedRoute> routes, int page) {
         if (routes.isEmpty()) return Optional.empty();
-        int pages = pageCount(routes.size());
-        int shown = Math.clamp(page, 0, pages - 1);
-        int from = shown * PAGE_SIZE;
         List<HudRow> rows = new ArrayList<>();
-        for (int i = from; i < Math.min(from + PAGE_SIZE, routes.size()); i++) {
+        for (int i = 0; i < routes.size(); i++) {
             SavedRoute route = routes.get(i);
             rows.add(HudRow.of(HudText.count(i + 1), route.name() + "  " + kindLabel(route.kind())));
         }
-        String subtitle = HudText.get("overlay.card.subtitle.bookmarkPage", String.valueOf(shown + 1), String.valueOf(pages));
         return Optional.of(new HudObjective("frameShiftRoutes", HudText.get("overlay.card.title.frameShiftRoutes"),
-                subtitle, rows, HudObjective.PRIORITY_ACTIVE));
+                null, rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
     }
 
     private static String kindLabel(RouteKind kind) {
         return HudText.get(kind == RouteKind.CARRIER ? "overlay.card.row.routeCarrier" : "overlay.card.row.routeNeutron");
-    }
-
-    private static int pageCount(int count) {
-        return Math.max(1, (count + PAGE_SIZE - 1) / PAGE_SIZE);
     }
 }

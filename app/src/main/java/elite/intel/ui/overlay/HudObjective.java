@@ -13,10 +13,12 @@ import java.util.List;
  *                 same id replaces the previous one rather than stacking
  * @param title    headline, e.g. the mission name or the organic species
  * @param subtitle context line, e.g. system and station; may be {@code null}
- * @param rows     detail lines, rendered in order
+ * @param rows     detail lines, rendered in order. A paged card carries all of them, not just its page
  * @param priority higher wins when several sources are active at once
+ * @param page     for a list longer than the overlay has room for, the page the commander turned to; {@code null}
+ *                 for every other card. See {@link HudPage}
  */
-public record HudObjective(String id, String title, String subtitle, List<HudRow> rows, int priority) {
+public record HudObjective(String id, String title, String subtitle, List<HudRow> rows, int priority, HudPage page) {
 
     /**
      * Priority for objectives tied to something the commander is doing right now.
@@ -42,6 +44,13 @@ public record HudObjective(String id, String title, String subtitle, List<HudRow
 
     public HudObjective {
         rows = rows == null ? List.of() : List.copyOf(rows);
+    }
+
+    /**
+     * A card that fits the overlay whole, so it has no pages.
+     */
+    public HudObjective(String id, String title, String subtitle, List<HudRow> rows, int priority) {
+        this(id, title, subtitle, rows, priority, null);
     }
 
     public HudObjective(String id, String title, String subtitle, List<HudRow> rows) {

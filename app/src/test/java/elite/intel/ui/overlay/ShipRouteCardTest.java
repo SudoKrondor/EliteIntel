@@ -145,7 +145,7 @@ class ShipRouteCardTest {
      */
     @Test
     void aMissionTakesTheCard() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 source("Colonia", "HIP 12345"),
                 () -> Optional.of(new HudObjective("mission", "MISSION", null, List.of(),
                         HudObjective.PRIORITY_STANDING))));
@@ -155,7 +155,7 @@ class ShipRouteCardTest {
 
     @Test
     void withNoMissionTheRouteIsTheCard() {
-        Optional<HudObjective> shown = NativeHudOverlay.highestPriority(List.of(
+        Optional<HudObjective> shown = HudFeed.highestPriority(List.of(
                 Optional::empty,
                 source("Colonia", "HIP 12345")));
 

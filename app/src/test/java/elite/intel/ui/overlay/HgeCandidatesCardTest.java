@@ -34,7 +34,7 @@ class HgeCandidatesCardTest {
 
     @Test
     void eachRowIsTheNumberTheSystemAndItsDistance() {
-        HudObjective objective = HgeCandidatesCard.card(search(2), 0).orElseThrow();
+        HudObjective objective = HudPage.overlayView(HgeCandidatesCard.card(search(2), 0).orElseThrow());
 
         assertEquals("HGE CANDIDATES", objective.title());
         assertEquals("PHARMACEUTICAL ISOLATORS - PAGE 1 OF 1", objective.subtitle());
@@ -44,7 +44,7 @@ class HgeCandidatesCardTest {
 
     @Test
     void theSecondPageCarriesOnTheNumbering() {
-        HudObjective objective = HgeCandidatesCard.card(search(12), 1).orElseThrow();
+        HudObjective objective = HudPage.overlayView(HgeCandidatesCard.card(search(12), 1).orElseThrow());
 
         assertEquals(4, objective.rows().size());
         assertEquals("9", objective.rows().getFirst().label());

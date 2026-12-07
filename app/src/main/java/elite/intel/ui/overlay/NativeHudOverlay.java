@@ -1,13 +1,6 @@
 package elite.intel.ui.overlay;
 
-import com.google.common.eventbus.Subscribe;
-import elite.intel.db.managers.ShipManager;
-import elite.intel.eventbus.GameEventBus;
-import elite.intel.eventbus.UiBus;
-import elite.intel.gameapi.NormalizedUserInputEvent;
-import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
-import elite.intel.ui.event.AiResponseLogEvent;
 import elite.intel.util.AppPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,8 +13,6 @@ import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermission;
 import java.util.*;
 import java.util.List;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
@@ -31,8 +22,8 @@ import java.util.function.Supplier;
  * <p>
  * The overlay renders in its own process because AWT cannot draw a per-pixel
  * translucent window without strobing on every repaint. The Java side stays a
- * pure producer: it projects app state into {@link HudObjective} cards and
- * conversation lines, writes them as protocol lines to the children's stdin, and
+ * pure producer: it takes the live card and the conversation from the
+ * {@link HudFeed}, writes them as protocol lines to the children's stdin, and
  * knows nothing about rendering.
  * <p>
  * Whole lines are sent, never characters - the overlay owns the typewriter
@@ -47,7 +38,6 @@ import java.util.function.Supplier;
 public class NativeHudOverlay {
 
     private static final Logger log = LogManager.getLogger(NativeHudOverlay.class);
-    private static final int OBJECTIVE_POLL_MS = 1000;
 
     /**
      * The overlay that is feeding a window right now, for {@link #isShowing()}. One per app in practice - the AI
@@ -55,12 +45,24 @@ public class NativeHudOverlay {
      */
     private static final AtomicReference<NativeHudOverlay> live = new AtomicReference<>();
 
-    private final List<HudObjectiveSource> sources = new ArrayList<>();
-    private final PlayerSession playerSession = PlayerSession.getInstance();
-    private final ShipManager shipManager = ShipManager.getInstance();
+    private final HudFeed feed;
+    /**
+     * How this overlay listens to the feed. A field rather than the overlay itself, so the listener's methods do not
+     * become part of the overlay's public face.
+     */
+    private final HudFeed.Listener feedListener = new HudFeed.Listener() {
+        @Override
+        public void cardsChanged(HudDeck cards) {
+            showLiveCard(cards);
+        }
+
+        @Override
+        public void lineSaid(HudLine line) {
+            say(line);
+        }
+    };
 
     private final List<Child> children = new ArrayList<>();
-    private ScheduledExecutorService objectivePoll;
     /** Takes the running overlay off screen and back by the commander's rules. One per start. */
     private HudAutoHide autoHide;
     private volatile HudObjective lastObjective;
@@ -114,13 +116,15 @@ public class NativeHudOverlay {
      * Seam for tests.
      */
     NativeHudOverlay(Supplier<Path> binaryLocator) {
+        this(binaryLocator, HudFeed.getInstance());
+    }
+
+    /**
+     * Seam for tests.
+     */
+    NativeHudOverlay(Supplier<Path> binaryLocator, HudFeed feed) {
         this.binaryLocator = binaryLocator;
-        // The highest priority wins each poll, and a source with nothing to say
-        // returns empty and never competes - so order only decides ties. Mining
-        // is listed ahead of exobiology because both are ambient: a commander in
-        // a ring is working the ring, not the sampling list of the system it
-        // happens to sit in.
-        sources.addAll(defaultSources());
+        this.feed = feed;
 
         SystemSession.HudOverlayLayout stored = systemSession.getHudOverlayLayout();
         backgroundAlpha = stored.alpha();
@@ -160,10 +164,6 @@ public class NativeHudOverlay {
             log.warn("Unknown HUD overlay display mode {}, using DESKTOP", stored);
             return HudDisplayMode.DESKTOP;
         }
-    }
-
-    public void addSource(HudObjectiveSource source) {
-        sources.add(source);
     }
 
     /**
@@ -253,12 +253,7 @@ public class NativeHudOverlay {
         children.forEach(this::startOutputReader);
         children.forEach(this::startErrorReader);
 
-        // Two buses on purpose: commander speech (NormalizedUserInputEvent)
-        // travels on the game bus, the AI's reply (AiResponseLogEvent) on the
-        // UI bus. Registering on only one silently drops half the exchange.
-        GameEventBus.register(this);
-        UiBus.register(this);
-        startObjectivePolling();
+        feed.subscribe(feedListener);
         autoHide = new HudAutoHide(hidden -> send(OverlayProtocol.hidden(hidden)));
         autoHide.start();
         live.set(this);
@@ -317,17 +312,13 @@ public class NativeHudOverlay {
     }
 
     public synchronized void stop() {
-        if (objectivePoll != null) {
-            // Not awaited: a poll already in flight may be blocked on this very
-            // monitor inside send(), and waiting for it here would deadlock until
-            // the timeout. It writes into a writer this method is about to clear,
-            // and send() re-checks that under the same lock, so a late poll is a
-            // no-op rather than a write to a dead pipe.
-            objectivePoll.shutdownNow();
-            objectivePoll = null;
-        }
+        // Never waits for a delivery in flight: one may be blocked on this very
+        // monitor inside send(), and waiting for it here would deadlock. It writes
+        // into a writer this method is about to clear, and send() re-checks that
+        // under the same lock, so a late card or line is a no-op rather than a
+        // write to a dead pipe.
+        feed.unsubscribe(feedListener);
         stopAutoHide();
-        unregisterBuses();
         if (!children.isEmpty()) {
             send(OverlayProtocol.quit());
             for (Child child : children) {
@@ -361,26 +352,6 @@ public class NativeHudOverlay {
         }
         // Outside the overlay's lock: reloading evaluates, and evaluating sends, which takes that lock again.
         if (current != null) current.reloadRules();
-    }
-
-    /**
-     * Unregistering is idempotent, so a double stop() is harmless.
-     */
-    private void unregisterBuses() {
-        unregisterFromGameBus(this);
-        try {
-            UiBus.unregister(this);
-        } catch (RuntimeException e) {
-            log.debug("Overlay already unregistered from UI bus: {}", e.getMessage());
-        }
-    }
-
-    private static void unregisterFromGameBus(Object listener) {
-        try {
-            GameEventBus.unregister(listener);
-        } catch (RuntimeException e) {
-            log.debug("Overlay listener already unregistered from game bus: {}", e.getMessage());
-        }
     }
 
     private boolean waitForExit(Child child) {
@@ -662,73 +633,12 @@ public class NativeHudOverlay {
 
     // -- feed ----------------------------------------------------------------
 
-    @Subscribe
-    public void onUserInput(NormalizedUserInputEvent event) {
-        if (event.getText() == null || event.getText().isBlank()) return;
-        send(OverlayProtocol.say(playerSession.getPlayerName(), event.getText(),
-                OverlayProtocol.Speaker.COMMANDER));
-    }
-
-    @Subscribe
-    public void onAiResponse(AiResponseLogEvent event) {
-        if (event.getData() == null || event.getData().isBlank()) return;
-        // A named speaker is a radio transmission: the AI is the only voice that speaks unattributed.
-        OverlayProtocol.Speaker kind = isRadio(event)
-                ? OverlayProtocol.Speaker.RADIO
-                : OverlayProtocol.Speaker.AI;
-        send(OverlayProtocol.say(speakerOf(event), event.getData(), kind));
-    }
-
-    private static boolean isRadio(AiResponseLogEvent event) {
-        return event.getSpeaker() != null && !event.getSpeaker().isBlank();
-    }
-
     /**
-     * The ship speaks for the AI, but a radio transmission is somebody else on the
-     * channel - a station, a carrier, another commander - so it is named after its
-     * own source. Attributing it to the ship put words in the AI's mouth that it
-     * never said.
+     * Shows the card the feed marks live - one page of it, if it is a long list -
+     * and only when that changed: an idle overlay costs nothing on the pipe.
      */
-    private String speakerOf(AiResponseLogEvent event) {
-        if (isRadio(event)) return event.getSpeaker();
-        return shipManager.getShip() == null ? "AI" : shipManager.getShip().getShipName();
-    }
-
-    /**
-     * Polls off the EDT, on one daemon thread of its own.
-     * <p>
-     * WHY not a Swing timer: every source reads the database - missions, bounties,
-     * routes, scanned bodies, samples - so a poll is a handful of SQLite round
-     * trips, some of them scans of tables that only grow with playtime. On the
-     * EDT that cost lands on the commander's UI once a second, and grows
-     * invisibly. Nothing here touches a Swing component, and {@link #send} is
-     * synchronized, so the work has no business being on the EDT at all.
-     */
-    private void startObjectivePolling() {
-        objectivePoll = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread thread = new Thread(r, "hud-overlay-objectives");
-            thread.setDaemon(true);
-            return thread;
-        });
-        objectivePoll.scheduleWithFixedDelay(
-                this::pushObjectiveIfChanged, 0, OBJECTIVE_POLL_MS, TimeUnit.MILLISECONDS);
-    }
-
-    private void pushObjectiveIfChanged() {
-        // Deliberate catch-all boundary: a scheduled task that throws is silently
-        // cancelled, so one bad row in one source would stop the card updating for
-        // the rest of the session with nothing on screen to say why. Log it and
-        // keep polling; the next poll re-derives from scratch anyway.
-        try {
-            pushObjective();
-        } catch (RuntimeException e) {
-            log.warn("HUD overlay objective poll failed, continuing: {}", e.toString());
-        }
-    }
-
-    private void pushObjective() {
-        HudObjective next = pollObjective().orElse(null);
-        // Only write on change: an idle overlay costs nothing on the pipe.
+    private void showLiveCard(HudDeck cards) {
+        HudObjective next = cards.live().map(HudPage::overlayView).orElse(null);
         if (Objects.equals(next, lastObjective)) return;
         lastObjective = next;
         if (next == null) {
@@ -738,65 +648,12 @@ public class NativeHudOverlay {
         }
     }
 
-    /**
-     * A card the commander called up by voice, else the winner of the ranking. See {@link TemporaryHudCard}.
-     */
-    private Optional<HudObjective> pollObjective() {
-        return TemporaryHudCard.getInstance().current().or(() -> highestPriority(sources));
-    }
-
-    /**
-     * The one card to show. Only one fits on screen, so this is where a
-     * volunteered objective loses to work the commander actually took on - an
-     * accepted mission beats an exobiology sampling list, whatever else is
-     * happening. Ties keep the earlier source, so registration order is the
-     * tie-break.
-     */
-    /**
-     * The sources the overlay runs, in the order they compete. Priority decides first; this order is only the
-     * tie-break, which is what separates the equally-ranked ambient cards from each other. Visible so a test
-     * can assert the ladder against the real order instead of a copy that can drift from it.
-     */
-    static List<HudObjectiveSource> defaultSources() {
-        return List.of(
-                new MassacreObjectiveSource(),
-                new MissionObjectiveSource(),
-                new TradeRouteObjectiveSource(),
-                new MonetizedRouteObjectiveSource(),
-                new MiningObjectiveSource(),
-                new ConstructionSiteObjectiveSource(),
-                // After the construction card: it describes the same journey the route card does, plus what
-                // the commander is flying there to buy, so it beats that one - but a build being hauled to
-                // says more than one leg of the shopping for it, and ties go to whoever is registered first.
-                new CommoditySearchObjectiveSource(),
-                // The FrameShift ship-build shopping list: real work the commander asked for, standing until the last
-                // part is bought, and after the commodity card for the same reason that one follows construction.
-                BuildPartsCard.getInstance(),
-                // Ahead of exobiology, its equal in rank: in a system the commander discovered, the survey
-                // as a whole is the card in supercruise. It stands aside by itself when the ship is at a
-                // body with sampling to do, which is when the exobiology card says more.
-                new DiscoveryObjectiveSource(),
-                new ExobiologyObjectiveSource(),
-                // Ahead of the route card and behind everything else: a hunt is real work the commander
-                // is doing right now, but they never accepted it the way they accept a contract. The
-                // route it beats is usually the one back to the station to cash the vouchers in, which
-                // is part of the hunt rather than a reason to stop showing it.
-                new BountyHuntObjectiveSource(),
-                // Its twin for a faction war: same rank, same reasoning, and never both at once - a
-                // ship is in a resource site or in a conflict zone, not both.
-                new ConflictZoneObjectiveSource(),
-                // Last and weakest: where the commander is pointed, which is worth showing when nothing
-                // else is and worth nothing next to what they are actually doing. A destination the app
-                // worked out (material trader, broker, factors) enriches this card rather than competing
-                // with it, so a stale errand can never claim the screen on its own.
-                new ShipRouteObjectiveSource());
-    }
-
-    static Optional<HudObjective> highestPriority(List<HudObjectiveSource> sources) {
-        return sources.stream()
-                .map(HudObjectiveSource::currentObjective)
-                .flatMap(Optional::stream)
-                .max(Comparator.comparingInt(HudObjective::priority));
+    private void say(HudLine line) {
+        OverlayProtocol.Speaker kind = switch (line.speaker()) {
+            case COMMANDER -> OverlayProtocol.Speaker.COMMANDER;
+            case AI -> OverlayProtocol.Speaker.AI;
+        };
+        send(OverlayProtocol.say(line.name(), line.text(), kind));
     }
 
     // -- transport -----------------------------------------------------------
@@ -830,13 +687,11 @@ public class NativeHudOverlay {
      * start a fresh overlay rather than writing into dead processes.
      */
     private void shutdownAfterLastChild() {
-        log.warn("No HUD overlay process left; shutting the feed down");
-        // shutdown(), not shutdownNow(): this can be reached from the poll
-        // thread itself, which must be allowed to finish rather than interrupt
-        // itself mid-teardown.
-        if (objectivePoll != null) objectivePoll.shutdown();
+        log.warn("No HUD overlay process left; leaving the feed");
+        // This can be reached from the feed's poll thread itself; unsubscribe
+        // never waits for that poll, so it is safe here.
+        feed.unsubscribe(feedListener);
         stopAutoHide();
-        unregisterBuses();
         live.compareAndSet(this, null);
     }
 }

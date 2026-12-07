@@ -38,7 +38,7 @@ class LocationBookmarkCardTest {
     void eachRowIsTheNumberAndTheName() {
         bookmarks.addAll(systems(2));
 
-        HudObjective objective = LocationBookmarkCard.card(bookmarks, 0).orElseThrow();
+        HudObjective objective = HudPage.overlayView(LocationBookmarkCard.card(bookmarks, 0).orElseThrow());
 
         assertEquals("BOOKMARKS", objective.title());
         assertEquals("PAGE 1 OF 1", objective.subtitle());
@@ -48,7 +48,7 @@ class LocationBookmarkCardTest {
 
     @Test
     void theSecondPageCarriesOnTheNumbering() {
-        HudObjective objective = LocationBookmarkCard.card(systems(10), 1).orElseThrow();
+        HudObjective objective = HudPage.overlayView(LocationBookmarkCard.card(systems(10), 1).orElseThrow());
 
         assertEquals(2, objective.rows().size());
         assertEquals("9", objective.rows().getFirst().label());
@@ -63,12 +63,12 @@ class LocationBookmarkCardTest {
         assertEquals(LocationBookmarkCard.Turn.AT_END, card.previousPage());
         assertEquals(LocationBookmarkCard.Turn.MOVED, card.nextPage());
         assertEquals(LocationBookmarkCard.Turn.AT_END, card.nextPage());
-        assertEquals("PAGE 2 OF 2", card.currentObjective().orElseThrow().subtitle());
+        assertEquals("PAGE 2 OF 2", HudPage.overlayView(card.currentObjective().orElseThrow()).subtitle());
     }
 
     @Test
     void aListThatShrankUnderThePageShowsItsLastPage() {
-        HudObjective objective = LocationBookmarkCard.card(systems(3), 4).orElseThrow();
+        HudObjective objective = HudPage.overlayView(LocationBookmarkCard.card(systems(3), 4).orElseThrow());
 
         assertEquals("PAGE 1 OF 1", objective.subtitle());
         assertEquals(3, objective.rows().size());

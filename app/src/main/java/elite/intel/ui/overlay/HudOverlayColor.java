@@ -52,19 +52,15 @@ public enum HudOverlayColor {
     /**
      * The ship AI's reply.
      */
-    AI("ai", 0x72A2B4, "overlay.settings.color.ai"),
-    /**
-     * Radio traffic: station control, carriers, other commanders.
-     */
-    RADIO("radio", 0xB78CD9, "overlay.settings.color.radio");
+    AI("ai", 0x72A2B4, "overlay.settings.color.ai");
 
     private static final Logger log = LogManager.getLogger(HudOverlayColor.class);
 
     /**
-     * Separators for the stored form, {@code primary=FF7100;radio=B78CD9}.
+     * Separators for the stored form, {@code primary=FF7100;ai=72A2B4}.
      * <p>
      * A string in one column rather than a column per role: the palette is read
-     * and written whole, never a role at a time, and eight more columns on
+     * and written whole, never a role at a time, and seven more columns on
      * {@code game_session} would need a migration every time a role is added.
      */
     private static final String ENTRY_SEPARATOR = ";";

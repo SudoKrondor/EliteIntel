@@ -19,10 +19,10 @@ class HudOverlayColorTest {
     @Test
     void onlyTheRolesTheCommanderChangedAreStored() {
         Map<HudOverlayColor, Color> palette = new EnumMap<>(HudOverlayColor.class);
-        palette.put(HudOverlayColor.RADIO, new Color(0x102030));
+        palette.put(HudOverlayColor.DANGER, new Color(0x102030));
         palette.put(HudOverlayColor.AI, HudOverlayColor.AI.defaultColor());
 
-        assertEquals("radio=102030", HudOverlayColor.formatOverrides(palette),
+        assertEquals("danger=102030", HudOverlayColor.formatOverrides(palette),
                 "a role set back to its own default is not an override");
     }
 
@@ -51,11 +51,21 @@ class HudOverlayColorTest {
     @Test
     void anUnreadableEntryCostsOnlyItsOwnColor() {
         Map<HudOverlayColor, Color> parsed =
-                HudOverlayColor.parseOverrides("ai=72A2B4;cockpit=FFFFFF;user=GGGGGG;radio=102030;danger");
+                HudOverlayColor.parseOverrides("ai=72A2B4;cockpit=FFFFFF;user=GGGGGG;warning=102030;danger");
 
         assertEquals(Map.of(HudOverlayColor.AI, new Color(0x72A2B4),
-                        HudOverlayColor.RADIO, new Color(0x102030)),
+                        HudOverlayColor.WARNING, new Color(0x102030)),
                 parsed);
+    }
+
+    /**
+     * Before V2.0 the overlay coloured radio traffic, and a commander may have picked that colour. Radio is no
+     * longer shown, so the stored role is dropped on read, and every other colour they chose survives it.
+     */
+    @Test
+    void aRadioColourStoredBeforeV20IsDropped() {
+        assertEquals(Map.of(HudOverlayColor.PRIMARY, new Color(0x00FF00)),
+                HudOverlayColor.parseOverrides("primary=00FF00;radio=B78CD9"));
     }
 
     @Test

@@ -31,7 +31,7 @@ class ShipBuildsCardTest {
 
     @Test
     void eachRowIsTheNumberTheNameAndTheHull() {
-        HudObjective objective = ShipBuildsCard.card(builds(2), 0).orElseThrow();
+        HudObjective objective = HudPage.overlayView(ShipBuildsCard.card(builds(2), 0).orElseThrow());
 
         assertEquals("SHIP BUILDS", objective.title());
         assertEquals("PAGE 1 OF 1", objective.subtitle());
@@ -41,7 +41,7 @@ class ShipBuildsCardTest {
 
     @Test
     void theSecondPageCarriesOnTheNumberingAndPagesStopAtBothEnds() {
-        assertEquals("9", ShipBuildsCard.card(builds(10), 1).orElseThrow().rows().getFirst().label());
+        assertEquals("9", HudPage.overlayView(ShipBuildsCard.card(builds(10), 1).orElseThrow()).rows().getFirst().label());
         card.show(builds(10));
         assertFalse(card.previousPage());
         assertTrue(card.nextPage());

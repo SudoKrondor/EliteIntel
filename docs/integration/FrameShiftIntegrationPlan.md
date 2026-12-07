@@ -125,7 +125,7 @@ The same steps every time, in this order. The protocol is written first, so both
 - The commands, `@RegisterCommand` under `commands/builtin`, offered only while the tool is declared, plus their
   aliases in every `ai_action_aliases*.properties` and their lines (`handler.frameshift.<topic>.*`) in every
   `responses*.properties`.
-- A card, when the slice has one: a `HudObjectiveSource` registered in `NativeHudOverlay.defaultSources()`, with
+- A card, when the slice has one: a `HudObjectiveSource` registered in `HudFeed.defaultSources()`, with
   its labels localized and a test beside `ShipBuildsCardTest`.
 - Journal tick-off, when the slice has one: a subscriber, as `BuildPartsPurchaseSubscriber` is.
 - `./gradlew app:test`, the whole suite.

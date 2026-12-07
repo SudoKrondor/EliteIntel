@@ -127,7 +127,7 @@ class CardPrecedenceTest {
 
     @Test
     void aQuietHudShowsNothing() {
-        assertTrue(NativeHudOverlay.highestPriority(List.of()).isEmpty());
+        assertTrue(HudFeed.highestPriority(List.of()).isEmpty());
     }
 
     /**
@@ -137,13 +137,13 @@ class CardPrecedenceTest {
     private static String winnerOf(String... speaking) {
         List<String> talkative = List.of(speaking);
         List<HudObjectiveSource> sources = new ArrayList<>();
-        for (HudObjectiveSource real : NativeHudOverlay.defaultSources()) {
+        for (HudObjectiveSource real : HudFeed.defaultSources()) {
             String id = idOf(real);
             sources.add(talkative.contains(id)
                     ? () -> Optional.of(new HudObjective(id, id, null, List.of(), priorityOf(id)))
                     : Optional::empty);
         }
-        return NativeHudOverlay.highestPriority(sources).orElseThrow().id();
+        return HudFeed.highestPriority(sources).orElseThrow().id();
     }
 
     /**

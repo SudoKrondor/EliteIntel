@@ -23,9 +23,6 @@ import java.util.Optional;
  */
 public final class HgeCandidatesCard implements HudObjectiveSource {
 
-    /** A row per slot the renderer has - {@code MAX_ROWS} in {@code overlay/src/hud.h}. */
-    public static final int PAGE_SIZE = 8;
-
     private static final HgeCandidatesCard INSTANCE = new HgeCandidatesCard(TemporaryHudCard.getInstance());
 
     private final TemporaryHudCard slot;
@@ -91,7 +88,7 @@ public final class HgeCandidatesCard implements HudObjectiveSource {
         slot.touch();
         HgeSearch held = search;
         if (held == null) return false;
-        int wanted = Math.clamp(page + step, 0, pageCount(held.systems().size()) - 1);
+        int wanted = Math.clamp(page + step, 0, HudPage.count(held.systems().size()) - 1);
         if (wanted == page) return false;
         page = wanted;
         return true;
@@ -103,22 +100,20 @@ public final class HgeCandidatesCard implements HudObjectiveSource {
         return held == null ? Optional.empty() : card(held, page);
     }
 
-    /** The card for one page of a search. Pure, so it can be tested without the overlay. */
+    /**
+     * The card: every system the search found, under the material searched for, and the page the commander turned
+     * to, which is all the overlay shows of it (see {@link HudPage}). Pure, so it can be tested without the overlay.
+     */
     static Optional<HudObjective> card(HgeSearch found, int page) {
         List<HgeSystem> systems = found.systems();
         if (systems.isEmpty()) return Optional.empty();
-        int pages = pageCount(systems.size());
-        int shown = Math.clamp(page, 0, pages - 1);
-        int from = shown * PAGE_SIZE;
         List<HudRow> rows = new ArrayList<>();
-        for (int i = from; i < Math.min(from + PAGE_SIZE, systems.size()); i++) {
+        for (int i = 0; i < systems.size(); i++) {
             HgeSystem system = systems.get(i);
             rows.add(HudRow.of(HudText.count(i + 1), system.name() + "  " + lightYears(system.distanceLy())));
         }
-        String subtitle = HudText.get("overlay.card.subtitle.hgePage", found.material().toUpperCase(Locale.ROOT),
-                String.valueOf(shown + 1), String.valueOf(pages));
         return Optional.of(new HudObjective("hgeCandidates", HudText.get("overlay.card.title.hgeCandidates"),
-                subtitle, rows, HudObjective.PRIORITY_ACTIVE));
+                found.material().toUpperCase(Locale.ROOT), rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
     }
 
     /** A distance the way FrameShift shows one: a single decimal place, in the app language's digits. */
@@ -127,9 +122,5 @@ public final class HgeCandidatesCard implements HudObjectiveSource {
         format.setMinimumFractionDigits(1);
         format.setMaximumFractionDigits(1);
         return format.format(distance) + " " + HudText.get("overlay.card.unit.lightYears");
-    }
-
-    private static int pageCount(int systemCount) {
-        return Math.max(1, (systemCount + PAGE_SIZE - 1) / PAGE_SIZE);
     }
 }

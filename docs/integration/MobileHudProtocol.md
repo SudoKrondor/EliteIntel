@@ -157,7 +157,7 @@ any card changes. It always carries the whole set. There are no partial updates,
   disappears has nothing left to show.
 - **`live`** is the card the overlay is showing: one the user called up by voice, if any, and otherwise the
   highest-ranked. It is `null` when there are no cards.
-- **The order is the rank**, highest first.
+- **The live card comes first**, then the others by rank, highest first.
 - **`rows` is the whole list**, even when the overlay shows it a page at a time.
 - **`page`** appears only on a card the overlay pages. It says which rows the overlay shows now: the user turned to
   them by voice, so a client should bring them into view.
