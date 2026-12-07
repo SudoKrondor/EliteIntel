@@ -125,6 +125,15 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Matrix-How-To.html"/>
   </url>
   <url>
+    <loc>https://www.elite-intel.org/Mobile-HUD-Privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Mobile-HUD-Privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Mobile-HUD-Privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Mobile-HUD-Privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Mobile-HUD-Privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Mobile-HUD-Privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Mobile-HUD-Privacy.html"/>
+  </url>
+  <url>
     <loc>https://www.elite-intel.org/Navigation-Assistance.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Navigation-Assistance.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Navigation-Assistance.html"/>
