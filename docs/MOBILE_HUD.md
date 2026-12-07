@@ -47,10 +47,17 @@ phone shows the same screen with less light on it.
 | 12 (API 31-32) | | Bloom from `RenderEffect` blur, no shader pass |
 | 9 to 11 (API 28-30) | Drawer phones from 2018-2020 | Glow from `BlurMaskFilter` on text and lines |
 
+How it is built (slice 4, `ui.fx`): the tier is chosen once at start (`Effects`). On 12 and up the bloom is the
+screen blurred and added back over itself, on one layer that draws its own black, so black stays true black. On 13 and
+up the AGSL pass chains after it; everything in it multiplies the picture, so the grain never lights the black. A
+phone whose driver will not build the shader keeps the bloom. A debug build can be started on a lower tier to see the
+fallbacks on a new phone: `adb shell am start -n <package>/elite.intel.hud.ui.MainActivity --es tier glow` (or
+`bloom`). The app asks for 60 Hz, so a 120 Hz phone does not draw every frame twice for nothing anyone could see.
+
 ### Animation
 
 A blank cheque, within one rule: **nothing flashes faster than three times a second**, so the app is safe for
-photosensitive players. The list to build from:
+photosensitive players. Every period that brightens and dims lives in `Motion`, and a test holds each of them to the rule. The list to build from:
 
 - **Boot.** A start-up sequence when the app opens, then "LINK ESTABLISHED" when the desktop answers.
 - **Card arrival.** A scan-line wipe draws a card in. A swipe between cards is a holographic shear or a colour split,
@@ -68,7 +75,8 @@ photosensitive players. The list to build from:
 
 Static lines in one colour for a four-hour session will burn into an OLED screen. So:
 
-- the whole frame drifts a few pixels every few minutes;
+- the whole frame drifts a few pixels every few minutes (`BurnInDrift`: a loop of spots at most 3 dp out, one
+  every 150 seconds, gliding there over 4);
 - the frame and other static chrome draw dimmer than the data;
 - the background is true black, which also saves battery.
 
@@ -317,10 +325,17 @@ Slice 2, built 2026-12-06:
    against the demo server on the Samsung (Galaxy A53, Android 13) and a Pixel 7 Pro (Android 17), both over Wi-Fi
    at once: pairing by link, cards, paging, recolouring, standby, the transcript in both orientations, signal lost
    and reconnecting by itself, and on the Pixel the local network permission asked, refused for good (the screen
-   names it and a tap opens the app's settings page) and allowed again. Pairing by camera, from the QR code the demo server prints in a terminal, checked by hand. Until the menu exists, a long press anywhere goes back to the
+   names it and a tap opens the app's settings page) and allowed again. Pairing by camera, from the QR code the
+   demo server prints in a terminal, checked by hand. Until the menu exists, a long press anywhere goes back to the
    camera to pair again.
 4. **The cockpit look.** The font, the three effect tiers, the animations, the live beacon, the edge pulse, going
-   back by itself, double-tap, burn-in drift.
+   back by itself, double-tap, burn-in drift. **Built 2026-12-06** (`ui.fx`, `CockpitScreen`, `Ceremony`,
+   `Ambient`), and checked against the demo server on the Pixel 7 Pro, with each tier forced in turn, and on the
+   Samsung: the boot sequence, the three tiers, card arrival, the colour-split swipe, the edge chevron, going back
+   by itself after 20 seconds, double-tap, typing, a WARN row's one pulse and a CRITICAL row's slow one, signal lost
+   and "LINK ESTABLISHED", in both orientations, keeping the card on screen as the phone turns. The full tier holds
+   60 frames a second on the Samsung's mid-range GPU (median 11 ms of GPU time a frame, 1.5% janky). Brightness inside the
+   app waits for the menu (an open question).
 5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network
    warning, polishing reconnection, and the nine languages.
 6. **Release.** Play App Signing, the listing, the closed test, the gh-pages page, then production. Opening the

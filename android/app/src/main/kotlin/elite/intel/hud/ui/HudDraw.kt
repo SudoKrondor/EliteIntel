@@ -1,5 +1,7 @@
 package elite.intel.hud.ui
 
+import elite.intel.hud.R
+import elite.intel.hud.ui.fx.glowing
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -8,26 +10,34 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 
-/**
- * Plain drawing for slice 3: text and lines on black, no glow yet. Every screen draws through these, so the cockpit
- * look (slice 4) changes them in one place.
- */
+/** Exo 2 (SIL Open Font License), bundled: Latin and Cyrillic, the same on every phone whatever fonts it has. */
+private fun exo(weight: Int) = Font(
+    R.font.exo2,
+    FontWeight(weight),
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+)
+
+val Exo2 = FontFamily(exo(400), exo(500), exo(600), exo(700))
+
+/** Every text style the HUD draws with. Each screen draws through [text], so the look changes in one place. */
 object HudType {
-    val title = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = 2.sp)
-    val subtitle = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 14.sp, letterSpacing = 1.sp)
-    val row = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 17.sp)
-    val rowLabel = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 15.sp, letterSpacing = 1.sp)
-    val transcript = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 16.sp)
-    val banner = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 30.sp, letterSpacing = 6.sp)
-    val body = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 17.sp, textAlign = TextAlign.Center)
-    val hint = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 14.sp, textAlign = TextAlign.Center)
+    val title = TextStyle(fontFamily = Exo2, fontWeight = FontWeight.Bold, fontSize = 23.sp, letterSpacing = 2.5.sp)
+    val subtitle = TextStyle(fontFamily = Exo2, fontWeight = FontWeight.Medium, fontSize = 13.sp, letterSpacing = 2.sp)
+    val row = TextStyle(fontFamily = Exo2, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+    val rowLabel = TextStyle(fontFamily = Exo2, fontWeight = FontWeight.Medium, fontSize = 14.sp, letterSpacing = 1.5.sp)
+    val transcript = TextStyle(fontFamily = Exo2, fontSize = 16.sp)
+    val banner = TextStyle(fontFamily = Exo2, fontWeight = FontWeight.Bold, fontSize = 30.sp, letterSpacing = 7.sp)
+    val body = TextStyle(fontFamily = Exo2, fontSize = 17.sp, textAlign = TextAlign.Center)
+    val hint = TextStyle(fontFamily = Exo2, fontSize = 13.sp, letterSpacing = 0.5.sp, textAlign = TextAlign.Center)
 }
 
 enum class Anchor { START, CENTER, END }
@@ -42,7 +52,7 @@ fun TextMeasurer.layout(
     maxLines: Int = 1,
 ): TextLayoutResult = measure(
     text = text,
-    style = style.copy(color = color),
+    style = style.copy(color = color).glowing(color),
     overflow = TextOverflow.Ellipsis,
     maxLines = maxLines,
     constraints = Constraints(maxWidth = maxWidth.toInt().coerceAtLeast(1)),

@@ -64,7 +64,8 @@ public final class MobileHudDemoServer {
                 HudRow.progress("KILLS", kills.get(), 40, kills.get() > 30 ? HudRow.State.GOOD : HudRow.State.WARN),
                 HudRow.track("STACK", "4", List.of(HudRow.State.GOOD, HudRow.State.GOOD, HudRow.State.WARN,
                         HudRow.State.CRITICAL)),
-                HudRow.of("REWARD", "48.2 M CR", HudRow.State.GOOD)), HudObjective.PRIORITY_STANDING + 10));
+                HudRow.of("REWARD", "48.2 M CR", HudRow.State.GOOD),
+                HudRow.of("SHIELDS", "OFFLINE", HudRow.State.CRITICAL)), HudObjective.PRIORITY_STANDING + 10));
         HudObjectiveSource route = () -> Optional.of(new HudObjective("route", "ROUTE", "4 JUMPS", List.of(
                 HudRow.of("NEXT", "Shinrarta Dezhra"),
                 HudRow.of("STAR", "K (scoopable)", HudRow.State.GOOD),

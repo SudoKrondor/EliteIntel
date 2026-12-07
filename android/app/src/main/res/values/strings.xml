@@ -8,6 +8,10 @@
     <string name="scan_update_app">That code needs a newer version of this app. Update it, then scan again.</string>
     <string name="scan_back">Back returns to your paired PC</string>
 
+    <string name="boot_title">ELITE INTEL</string>
+    <string name="boot_line_display">DISPLAY SYSTEMS ONLINE</string>
+    <string name="boot_line_link">SEEKING SHIP LINK</string>
+
     <string name="connecting">CONNECTING</string>
     <string name="connecting_pairing">PAIRING</string>
     <string name="link_established">LINK ESTABLISHED</string>
