@@ -45,6 +45,13 @@ de red local, qué dirección del PC respondió y cómo la encontró, y cuántos
 informe de soporte, con el teléfono numerado en lugar de nombrado. El informe solo sale de tu PC cuando nos lo
 envías (**Send Report** en Elite Intel); solo lo usamos para arreglar lo que falló. **Olvidar** también los borra.
 
+<a id="delete"></a>
+## Borrar tus datos
+
+- **En el teléfono:** **Olvidar este PC** en el menú de la app borra la vinculación, el idioma y los colores. Desinstalar la app borra todo lo que guardaba.
+- **En tu PC:** **Olvidar**, junto al teléfono en la sección App móvil de Elite Intel, borra todo lo que el PC guardaba sobre él: su nombre, el hash de su token, cuándo se vinculó y se conectó por última vez, y sus datos de diagnóstico.
+- **Un informe de soporte que nos enviaste:** pídelo en el [chat de Matrix](https://app.element.io/#/room/#krondor:matrix.org) o abre una incidencia en [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), con el día en que lo enviaste, y lo borramos. No guardamos nada más sobre ti.
+
 ## Permisos
 
 - **Cámara**: solo para leer el código QR de vinculación. La imagen se lee en el teléfono y nunca se guarda ni se

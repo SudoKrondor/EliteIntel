@@ -48,6 +48,13 @@ neuesten dieser Angaben für jedes Handy auf deinem PC und nimmt sie in seinen S
 nummeriert statt benannt. Der Bericht verlässt deinen PC nur, wenn du ihn uns schickst (**Send Report** in Elite
 Intel); wir nutzen ihn nur, um den Fehler zu beheben. **Vergessen** löscht auch diese Angaben.
 
+<a id="delete"></a>
+## Deine Daten löschen
+
+- **Auf dem Handy:** **Diesen PC vergessen** im Menü der App löscht die Kopplung, die Sprache und die Farben. Das Deinstallieren der App löscht alles, was sie gespeichert hat.
+- **Auf deinem PC:** **Vergessen** neben dem Handy im Abschnitt Mobile App von Elite Intel löscht alles, was der PC darüber gespeichert hat: seinen Namen, den Hash seines Tokens, wann es gekoppelt wurde und sich zuletzt verbunden hat, und seine Diagnoseangaben.
+- **Ein Support-Bericht, den du uns geschickt hast:** frag im [Matrix-Chat](https://app.element.io/#/room/#krondor:matrix.org) oder eröffne ein Issue auf [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), mit dem Tag, an dem du ihn geschickt hast, und wir löschen ihn. Sonst speichern wir nichts über dich.
+
 ## Berechtigungen
 
 - **Kamera**: nur, um den QR-Code zum Koppeln zu lesen. Das Bild wird auf dem Handy gelesen und nie gespeichert

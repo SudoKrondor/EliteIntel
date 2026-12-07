@@ -45,6 +45,13 @@ since the last one that worked, and why. Elite Intel keeps the latest of these f
 them in its support report, with the phone numbered instead of named. The report leaves your PC only when you send
 it to us (**Send Report** in Elite Intel); we use it only to fix what went wrong. **Forget** deletes these too.
 
+<a id="delete"></a>
+## Deleting your data
+
+- **On the phone:** **Forget this PC** in the app's menu deletes the pairing, the language and the colours. Uninstalling the app deletes everything it kept.
+- **On your PC:** **Forget** next to the phone in Elite Intel's Mobile App section deletes everything the PC kept about it: its name, the hash of its token, when it paired and last connected, and its diagnostics.
+- **A support report you sent us:** ask on [Matrix](https://app.element.io/#/room/#krondor:matrix.org) or open an issue on [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), with the day you sent it, and we delete it. We hold nothing else about you.
+
 ## Permissions
 
 - **Camera**: only to read the pairing QR code. The picture is read on the phone and never stored or sent.

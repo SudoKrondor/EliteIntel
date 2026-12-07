@@ -48,6 +48,13 @@ récentes de ces informations pour chaque téléphone, sur votre PC, et les met 
 téléphone y étant numéroté et non nommé. Le rapport ne quitte votre PC que si vous nous l'envoyez (**Send Report**
 dans Elite Intel) ; nous ne l'utilisons que pour corriger le problème. **Oublier** les efface aussi.
 
+<a id="delete"></a>
+## Supprimer vos données
+
+- **Sur le téléphone :** **Oublier ce PC** dans le menu de l'appli efface l'appairage, la langue et les couleurs. Désinstaller l'appli efface tout ce qu'elle gardait.
+- **Sur votre PC :** **Oublier**, à côté du téléphone dans la section Appli mobile d'Elite Intel, efface tout ce que le PC gardait sur lui : son nom, l'empreinte (hash) de son jeton, les dates de son appairage et de sa dernière connexion, et ses informations de diagnostic.
+- **Un rapport d'assistance que vous nous avez envoyé :** demandez sur le [chat Matrix](https://app.element.io/#/room/#krondor:matrix.org) ou ouvrez un ticket sur [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), en indiquant le jour de l'envoi, et nous le supprimons. Nous ne gardons rien d'autre sur vous.
+
 ## Autorisations
 
 - **Appareil photo** : uniquement pour lire le QR code d'appairage. L'image est lue sur le téléphone, jamais
