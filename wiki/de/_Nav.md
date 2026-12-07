@@ -22,6 +22,7 @@ UI-Settings-Tab: Reiter Dienste
 UI-Jukebox-Tab: Reiter Jukebox
 UI-Stats-Tab: Reiter Statistik
 UI-HUD-Overlay: HUD-Overlay
+Mobile-HUD: HUD-App fürs Handy
 installing-local-llms: LLM auswählen
 cloud-llm-options: Cloud-LLM
 Install-LM-Studio-Linux: LM Studio  Linux

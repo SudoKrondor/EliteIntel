@@ -1,33 +1,42 @@
 # Installation
 
-Elite Intel **V1.2** ist die aktuelle Version.
+Elite Intel **V2.0** ist die aktuelle Version.
 
 ---
 
 ## <img src="images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="images/windows.png" class="inline" height="20" alt="Windows"> Windows
 
-1. Den [👉**Installer**👈](https://github.com/stone-alex/EliteIntel/releases) herunterladen.
+1. Den [👉**Installer**👈](https://github.com/SudoKrondor/EliteIntel/releases) herunterladen.
 2. Den Installer ausführen und den Anweisungen auf dem Bildschirm folgen.
-3. Ein LLM einrichten. **Ohne LLM läuft Elite Intel nicht.** Zwei Optionen stehen zur Verfügung:
-   - **Lokales LLM** (kostenlos, offline): Siehe die [**Lokale LLM-Anleitung**](installing-local-llms).
-     Erfordert leistungsfähige GPU-Hardware.
-   - **Cloud-LLM** (kostenpflichtig und einfacher einzurichten): Siehe
-     [**Cloud-LLM-Optionen**](cloud-llm-options), um einen API-Schlüssel zu bekommen, und trage ihn
-     dann unter [**Dienste → KI-Dienste**](UI-Settings-Tab) ein.
+3. Elite Intel starten. **Beim ersten Start führt dich ein Einrichtungsassistent durch alles**, was er nicht
+   selbst herausfinden kann.
 
 Setup abgeschlossen. Weiter mit [**der Benutzeroberfläche, Reiter für Reiter**](UI).
 
-### Checkliste für den ersten Start
+### Der Einrichtungsassistent
 
-Elite Intel spricht diese Warnungen beim Start der Dienste laut aus, du erfährst also von allem,
-was fehlt — es lohnt sich aber, das vorab zu erledigen:
+Der Assistent öffnet sich nur bei einer frischen Installation, vor dem Hauptfenster. Er fragt nur, was er nicht
+selbst herausfinden kann, zeigt einen grünen Haken für alles, was er gefunden hat, und spricht nichts laut aus.
+**Zurück** funktioniert auf jedem Bildschirm, und wenn du mittendrin aufhörst, macht er beim nächsten Mal dort
+weiter.
 
-| Schritt | Wo |
-|------|-------|
-| Auf ein Sprachmodell verweisen | [Dienste → KI-Dienste](UI-Settings-Tab) |
-| Journal-Ordner prüfen | [Reiter Kommandant](UI-Commander-Tab) |
-| BindForge einrichten lassen und Vega die nötigen Tasten geben | [Reiter BindForge](UI-Bindings-Tab) |
-| Audio kalibrieren | [Vega-Reiter](UI-Vega-Tab) → **AUDIO KALIBRIEREN** |
+| Bildschirm | Was er tut |
+|---|---|
+| **Sprache** | Jede Sprache steht in ihren eigenen Worten da, die Sprache deines Computers ist schon gewählt. |
+| **Elite Dangerous** | Findet das Spiel: Steam, Epic, Frontier oder Oculus. Nicht gefunden? **Selbst suchen**: Jeder Ordner in der Nähe des Spiels genügt. |
+| **Spieldateien** | Nur zu sehen, wenn etwas fehlt. Neu im Spiel? Starte es einmal; der Assistent merkt es und macht weiter. |
+| **Mikrofon** | Wähle das Mikrofon, dessen Balken sich beim Sprechen bewegt, dann **Mikrofon testen**: still sein, dann bis 12 zählen. |
+| **KI** | Kann dein Computer Spiel und KI zusammen ausführen, bietet er LM Studio an, das sich in einem eigenen Fenster installiert, während du weitermachst. Sonst Claude online, etwa 1–3 $ pro 100 Stunden Spielzeit: **Claude Console öffnen**, einen Schlüssel erstellen, einfügen, **Testen**. Andere Online-Dienste und dein eigener KI-Server stehen auch zur Wahl. |
+| **Steuerung** | Legt die Steuerungen, die VEGA drückt, auf freie Tasten. Nichts, was du jetzt benutzt, ändert sich. Auf einem Standard-Preset des Spiels wird deine Steuerung erst als eigenes Preset gespeichert, **Elite-Intel**, und eine Sicherung erstellt. |
+| **Fertig** | Wie du VEGA weckst (*„wach auf“*) und schlafen schickst (*„geh schlafen“*), dass Befehle nur bei Spielfenster im Vordergrund wirken, Push-to-Talk und eine Teststimme. Unter Windows ein Kästchen zum Ausführen als Administrator. |
+
+Ein Claude.ai-Abo (Pro oder Max) ist kein Schlüssel: Du brauchst einen aus der
+[Claude Console](https://platform.claude.com). Läuft das Spiel, während die Steuerungen hinzugefügt werden,
+öffne im Spiel *Optionen → Steuerung* und schließe es wieder, oder starte das Spiel neu.
+
+Alles, was der Assistent einstellt, lässt sich später ändern: die KI unter [Dienste → KI-Dienste](UI-Settings-Tab),
+die Steuerung im [Reiter BindForge](UI-Bindings-Tab), das Mikrofon im [Vega-Reiter](UI-Vega-Tab) →
+**AUDIO KALIBRIEREN**.
 
 ---
 
@@ -44,8 +53,8 @@ trägt **Adresse** und **Modell** für dich ein. Danach startet es LM Studio mit
 beendet es, wenn du sie stoppst oder die App schließt – das Modell belegt den Speicher deiner
 Grafikkarte also nur, solange Elite Intel läuft. **LM Studio deinstallieren** entfernt es wieder.
 
-Die Schaltfläche erscheint nur, wenn deine Grafikkarten Spiel und Modell zusammen fassen: eine NVIDIA
-RTX 3090 mit 24 GB oder besser, zwei neuere NVIDIA-Karten mit zusammen etwa 20 GB oder AMD-Karten mit
+Die Schaltfläche erscheint nur, wenn deine Grafikkarten Spiel und Modell zusammen fassen: eine NVIDIA-Karte
+ab der RTX-30-Serie mit 16 GB, zwei solche Karten mit zusammen 16 GB oder AMD-Karten mit
 gleich viel Speicher, als Beta. Details stehen in der [Lokale LLM-Anleitung](installing-local-llms).
 Nutzt du LM Studio auch für anderes, installiere es selbst: Elite Intel fügt dann nur das Modell hinzu
 und füllt die Felder aus, und startet, stoppt oder entfernt dein LM Studio nie.

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUD-застосунок для телефона  EliteIntel</title>
+    <meta name="description" content="Elite Intel HUD показує картки HUD-накладки на вашому телефоні чи планшеті, щоб екран гри лишався чистим.">
+    <link rel="canonical" href="https://www.elite-intel.org/uk/Mobile-HUD.html">
+    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Mobile-HUD.html">
+    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Mobile-HUD.html">
+    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Mobile-HUD.html">
+    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Mobile-HUD.html">
+    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Mobile-HUD.html">
+    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Mobile-HUD.html">
+    <meta property="og:title" content="HUD-застосунок для телефона  EliteIntel">
+    <meta property="og:description" content="Elite Intel HUD показує картки HUD-накладки на вашому телефоні чи планшеті, щоб екран гри лишався чистим.">
+    <meta property="og:url" content="https://www.elite-intel.org/uk/Mobile-HUD.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
+    <nav class="header-actions">
+        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
+        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
+        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
+        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
+        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
+        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
+        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
+        <div class="locale-switcher"><a href="../Mobile-HUD.html" class="locale-link">EN</a><a href="../fr/Mobile-HUD.html" class="locale-link">FR</a><a href="../es/Mobile-HUD.html" class="locale-link">ES</a><a href="../de/Mobile-HUD.html" class="locale-link">DE</a><span class="locale-current">UK</span><a href="../ru/Mobile-HUD.html" class="locale-link">RU</a></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
+        <nav class="wiki-nav">
+
+            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Головна</a>
+            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
+
+            <div class="nav-section">Застосунок</div>
+            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Встановлення</a>
+            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Інтерфейс</a>
+            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Вкладка «Вега»</a>
+            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Вкладка «Командир»</a>
+            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Колірні теми</a>
+            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Вкладка «Дії»</a>
+            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
+            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Вкладка «Сервіси»</a>
+            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Вкладка «Музика»</a>
+            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Вкладка «Статистика»</a>
+            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-накладка</a>
+            <a href="Mobile-HUD.html" class="nav-link nav-sub active"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-застосунок для телефона</a>
+
+            <div class="nav-section">FrameShift Command</div>
+            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
+            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
+            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
+            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
+            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
+            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
+            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
+
+            <div class="nav-section">Вікі</div>
+            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Обрати LLM</a>
+            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Хмарний LLM</a>
+            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
+            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
+            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
+            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Сервер Ubuntu без GUI</a>
+
+            <div class="nav-section">Як це зробити?</div>
+            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Загальне використання</a>
+            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Всі команди</a>
+            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Системні команди</a>
+            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Власні команди</a>
+            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Торгівля та прибуток</a>
+            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Пошук по галактиці</a>
+            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Дослідження</a>
+            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Колонізація</a>
+            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Навігація</a>
+            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Піратські місії</a>
+
+            <div class="nav-section">Спільнота</div>
+            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Чат Matrix ↗</a>
+            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ Уперше в Matrix? Почніть тут</a>
+            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
+            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
+
+            <a href="Privacy.html" class="nav-link">🔒 Політика конфіденційності</a>
+            <a href="Contact.html" class="nav-link">📧 Зв&#39;язатися з розробником</a>
+        </nav>
+    </aside>
+    <main class="content" id="content" role="main">
+        <div class="content-inner markdown-body" id="content-inner">
+<h1>HUD-застосунок для телефона</h1>
+<p><strong>Elite Intel HUD</strong> показує картки HUD-накладки на вашому телефоні чи планшеті, щоб екран гри лишався чистим.
+Поставте його поруч із монітором, і він стане дисплеєм кабіни: ваша місія, маршрут і закладки, а також те, що ви
+й Вега щойно сказали, — наживо.</p>
+<p><img src="../images/mobile-hud-cockpit.png" alt="HUD на телефоні з карткою місії на знищення"></p>
+<p>Це <strong>лише дисплей</strong>. Він ніколи не надсилає команд і не керує ні ПК, ні грою. Він спілкується лише з Elite Intel
+на вашому ПК, домашньою мережею, із шифруванням.</p>
+<h2>Що потрібно</h2>
+<ul>
+<li>Elite Intel 2.0 або новіший на ПК з Windows чи Linux.</li>
+<li>Телефон або планшет з Android 9 чи новішим у тій самій мережі, що й ПК.</li>
+<li>Застосунок <strong>Elite Intel HUD</strong> з Google Play. Зараз він на тестуванні: напишіть у
+<a href="https://app.element.io/#/room/#krondor:matrix.org">чат Matrix</a>, щоб приєднатися.</li>
+</ul>
+<h2>Підключення</h2>
+<ol>
+<li>На ПК відкрийте <a href="UI-Vega-Tab.html">вкладку «Вега»</a>, потім <strong>НАЛАШТУВАННЯ ОВЕРЛЕЮ</strong>. Сама накладка може лишатися
+вимкненою.</li>
+<li>У розділі <strong>МОБІЛЬНИЙ ЗАСТОСУНОК</strong> увімкніть <strong>«Показувати HUD на телефоні»</strong>. У Windows брандмауер спитає, чи
+може Elite Intel приймати підключення з вашої мережі: виберіть <strong>«Дозволити»</strong>, інакше телефон не зможе
+підключитися.</li>
+<li>Натисніть <strong>«Підключити телефон»</strong>. З&#39;явиться QR-код.</li>
+<li>Відкрийте застосунок на телефоні й наведіть його на код. Звичайна камера телефона теж підійде.</li>
+</ol>
+<p>Далі телефон підключається сам, коли Elite Intel запущено з увімкненим перемикачем. Можна підключити кілька
+телефонів і планшетів, і кожен можна прибрати окремо кнопкою <strong>«Забути»</strong> в тому самому розділі.</p>
+<h2>Як користуватися</h2>
+<ul>
+<li><strong>Гортайте</strong> між картками. У поточної картки, тієї, яку показала б накладка, пульсує мітка <strong>ЗАРАЗ</strong>, а на
+будь-якій іншій пульсує край екрана, що вказує на неї.</li>
+<li><strong>Торкніться двічі</strong> будь-де, щоб повернутися до поточної картки. Якщо не чіпати телефон 20 секунд, він
+повернеться сам.</li>
+<li><strong>Довге натискання</strong> будь-де відкриває меню: підключити знову, забути цей ПК, яскравість і про застосунок.</li>
+<li>Коли гру не запущено, телефон показує <strong>ОЧІКУВАННЯ</strong>.</li>
+<li>Поверніть телефон горизонтально, щоб бачити картки й розмову поруч.</li>
+</ul>
+<p><img src="../images/mobile-hud-landscape.png" alt="HUD на телефоні в горизонтальній орієнтації"></p>
+<p>Застосунок говорить мовою Elite Intel, а не телефона, і бере кольори накладки. Змініть одне чи інше на ПК, і
+телефон підлаштується.</p>
+<h2>Якщо не вдається підключитися</h2>
+<p>Екран «Немає сигналу» простими словами скаже чому: телефон не в Wi-Fi, він в іншій мережі, ніж ПК, Elite Intel не
+запущено або перемикач вимкнено, або щось на ПК блокує підключення. Він сам пробує далі; торкніться, щоб спробувати
+одразу.</p>
+<p><img src="../images/mobile-hud-signal-lost.png" alt="Екран «Немає сигналу» з причиною"></p>
+<ul>
+<li>Під час короткого обриву картки лишаються на екрані, притемнені під написом <strong>ПЕРЕПІДКЛЮЧЕННЯ</strong>, доки зв&#39;язок
+не повернеться.</li>
+<li>Якщо адреса ПК змінилася, наприклад після перезавантаження роутера, телефон сам знайде його знову.</li>
+<li><strong>Windows:</strong> якщо мережу позначено як <strong>загальнодоступну</strong>, розділ «Мобільний застосунок» про це скаже.
+Брандмауер Windows у такій мережі зазвичай блокує телефони. У Параметрах Windows, «Мережа та Інтернет», відкрийте
+цю мережу й виберіть <strong>«Приватна мережа»</strong>.</li>
+<li>Якщо ПК перевстановлено чи замінено, підключіться знову через меню.</li>
+</ul>
+<h2>Конфіденційність</h2>
+<p>Застосунок нічого не надсилає нам; він повідомляє ПК трохи відомостей для звіту підтримки Elite Intel. Подробиці — в його <a href="Mobile-HUD-Privacy.html">політиці конфіденційності</a>.</p>
+<p>Elite Intel HUD не пов&#39;язаний із Frontier Developments plc і не схвалений нею. Elite Dangerous — торговельна марка
+Frontier Developments plc.</p>
+
+        </div>
+    </main>
+</div>
+
+<script>
+(function(){
+    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
+    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
+    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
+    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
+    o.addEventListener('click',close);
+    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
+})();
+</script>
+</body>
+</html>

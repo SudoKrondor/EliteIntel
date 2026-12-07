@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Installation  EliteIntel</title>
-    <meta name="description" content="Elite Intel V1.2 ist die aktuelle Version.">
+    <meta name="description" content="Elite Intel V2.0 ist die aktuelle Version.">
     <link rel="canonical" href="https://www.elite-intel.org/de/Installation.html">
     <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Installation.html">
     <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Installation.html">
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Installation.html">
     <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Installation.html">
     <meta property="og:title" content="Installation  EliteIntel">
-    <meta property="og:description" content="Elite Intel V1.2 ist die aktuelle Version.">
+    <meta property="og:description" content="Elite Intel V2.0 ist die aktuelle Version.">
     <meta property="og:url" content="https://www.elite-intel.org/de/Installation.html">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
@@ -64,6 +64,7 @@
             <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Reiter Jukebox</a>
             <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Reiter Statistik</a>
             <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-Overlay</a>
+            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-App fürs Handy</a>
 
             <div class="nav-section">FrameShift Command</div>
             <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
@@ -107,49 +108,63 @@
     <main class="content" id="content" role="main">
         <div class="content-inner markdown-body" id="content-inner">
 <h1>Installation</h1>
-<p>Elite Intel <strong>V1.2</strong> ist die aktuelle Version.</p>
+<p>Elite Intel <strong>V2.0</strong> ist die aktuelle Version.</p>
 <hr>
 <h2><img src="../images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="../images/windows.png" class="inline" height="20" alt="Windows"> Windows</h2>
 <ol>
-<li>Den <a href="https://github.com/stone-alex/EliteIntel/releases">👉<strong>Installer</strong>👈</a> herunterladen.</li>
+<li>Den <a href="https://github.com/SudoKrondor/EliteIntel/releases">👉<strong>Installer</strong>👈</a> herunterladen.</li>
 <li>Den Installer ausführen und den Anweisungen auf dem Bildschirm folgen.</li>
-<li>Ein LLM einrichten. <strong>Ohne LLM läuft Elite Intel nicht.</strong> Zwei Optionen stehen zur Verfügung:<ul>
-<li><strong>Lokales LLM</strong> (kostenlos, offline): Siehe die <a href="installing-local-llms.html"><strong>Lokale LLM-Anleitung</strong></a>.
-Erfordert leistungsfähige GPU-Hardware.</li>
-<li><strong>Cloud-LLM</strong> (kostenpflichtig und einfacher einzurichten): Siehe
-<a href="cloud-llm-options.html"><strong>Cloud-LLM-Optionen</strong></a>, um einen API-Schlüssel zu bekommen, und trage ihn
-dann unter <a href="UI-Settings-Tab.html"><strong>Dienste → KI-Dienste</strong></a> ein.</li>
-</ul>
-</li>
+<li>Elite Intel starten. <strong>Beim ersten Start führt dich ein Einrichtungsassistent durch alles</strong>, was er nicht
+selbst herausfinden kann.</li>
 </ol>
 <p>Setup abgeschlossen. Weiter mit <a href="UI.html"><strong>der Benutzeroberfläche, Reiter für Reiter</strong></a>.</p>
-<h3>Checkliste für den ersten Start</h3>
-<p>Elite Intel spricht diese Warnungen beim Start der Dienste laut aus, du erfährst also von allem,
-was fehlt — es lohnt sich aber, das vorab zu erledigen:</p>
+<h3>Der Einrichtungsassistent</h3>
+<p>Der Assistent öffnet sich nur bei einer frischen Installation, vor dem Hauptfenster. Er fragt nur, was er nicht
+selbst herausfinden kann, zeigt einen grünen Haken für alles, was er gefunden hat, und spricht nichts laut aus.
+<strong>Zurück</strong> funktioniert auf jedem Bildschirm, und wenn du mittendrin aufhörst, macht er beim nächsten Mal dort
+weiter.</p>
 <table>
 <thead>
 <tr>
-<th>Schritt</th>
-<th>Wo</th>
+<th>Bildschirm</th>
+<th>Was er tut</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Auf ein Sprachmodell verweisen</td>
-<td><a href="UI-Settings-Tab.html">Dienste → KI-Dienste</a></td>
+<td><strong>Sprache</strong></td>
+<td>Jede Sprache steht in ihren eigenen Worten da, die Sprache deines Computers ist schon gewählt.</td>
 </tr>
 <tr>
-<td>Journal-Ordner prüfen</td>
-<td><a href="UI-Commander-Tab.html">Reiter Kommandant</a></td>
+<td><strong>Elite Dangerous</strong></td>
+<td>Findet das Spiel: Steam, Epic, Frontier oder Oculus. Nicht gefunden? <strong>Selbst suchen</strong>: Jeder Ordner in der Nähe des Spiels genügt.</td>
 </tr>
 <tr>
-<td>BindForge einrichten lassen und Vega die nötigen Tasten geben</td>
-<td><a href="UI-Bindings-Tab.html">Reiter BindForge</a></td>
+<td><strong>Spieldateien</strong></td>
+<td>Nur zu sehen, wenn etwas fehlt. Neu im Spiel? Starte es einmal; der Assistent merkt es und macht weiter.</td>
 </tr>
 <tr>
-<td>Audio kalibrieren</td>
-<td><a href="UI-Vega-Tab.html">Vega-Reiter</a> → <strong>AUDIO KALIBRIEREN</strong></td>
+<td><strong>Mikrofon</strong></td>
+<td>Wähle das Mikrofon, dessen Balken sich beim Sprechen bewegt, dann <strong>Mikrofon testen</strong>: still sein, dann bis 12 zählen.</td>
+</tr>
+<tr>
+<td><strong>KI</strong></td>
+<td>Kann dein Computer Spiel und KI zusammen ausführen, bietet er LM Studio an, das sich in einem eigenen Fenster installiert, während du weitermachst. Sonst Claude online, etwa 1–3 $ pro 100 Stunden Spielzeit: <strong>Claude Console öffnen</strong>, einen Schlüssel erstellen, einfügen, <strong>Testen</strong>. Andere Online-Dienste und dein eigener KI-Server stehen auch zur Wahl.</td>
+</tr>
+<tr>
+<td><strong>Steuerung</strong></td>
+<td>Legt die Steuerungen, die VEGA drückt, auf freie Tasten. Nichts, was du jetzt benutzt, ändert sich. Auf einem Standard-Preset des Spiels wird deine Steuerung erst als eigenes Preset gespeichert, <strong>Elite-Intel</strong>, und eine Sicherung erstellt.</td>
+</tr>
+<tr>
+<td><strong>Fertig</strong></td>
+<td>Wie du VEGA weckst (<em>„wach auf“</em>) und schlafen schickst (<em>„geh schlafen“</em>), dass Befehle nur bei Spielfenster im Vordergrund wirken, Push-to-Talk und eine Teststimme. Unter Windows ein Kästchen zum Ausführen als Administrator.</td>
 </tr>
 </tbody></table>
+<p>Ein Claude.ai-Abo (Pro oder Max) ist kein Schlüssel: Du brauchst einen aus der
+<a href="https://platform.claude.com">Claude Console</a>. Läuft das Spiel, während die Steuerungen hinzugefügt werden,
+öffne im Spiel <em>Optionen → Steuerung</em> und schließe es wieder, oder starte das Spiel neu.</p>
+<p>Alles, was der Assistent einstellt, lässt sich später ändern: die KI unter <a href="UI-Settings-Tab.html">Dienste → KI-Dienste</a>,
+die Steuerung im <a href="UI-Bindings-Tab.html">Reiter BindForge</a>, das Mikrofon im <a href="UI-Vega-Tab.html">Vega-Reiter</a> →
+<strong>AUDIO KALIBRIEREN</strong>.</p>
 <hr>
 <h2>Was Elite Intel für dich einrichtet</h2>
 <p>Drei Dinge, die du bei einer frischen Installation vorab kennen solltest.</p>
@@ -160,8 +175,8 @@ Weg.</strong> Drücke <strong>LM Studio installieren</strong> unter <a href="UI-
 trägt <strong>Adresse</strong> und <strong>Modell</strong> für dich ein. Danach startet es LM Studio mit seinen Diensten und
 beendet es, wenn du sie stoppst oder die App schließt – das Modell belegt den Speicher deiner
 Grafikkarte also nur, solange Elite Intel läuft. <strong>LM Studio deinstallieren</strong> entfernt es wieder.</p>
-<p>Die Schaltfläche erscheint nur, wenn deine Grafikkarten Spiel und Modell zusammen fassen: eine NVIDIA
-RTX 3090 mit 24 GB oder besser, zwei neuere NVIDIA-Karten mit zusammen etwa 20 GB oder AMD-Karten mit
+<p>Die Schaltfläche erscheint nur, wenn deine Grafikkarten Spiel und Modell zusammen fassen: eine NVIDIA-Karte
+ab der RTX-30-Serie mit 16 GB, zwei solche Karten mit zusammen 16 GB oder AMD-Karten mit
 gleich viel Speicher, als Beta. Details stehen in der <a href="installing-local-llms.html">Lokale LLM-Anleitung</a>.
 Nutzt du LM Studio auch für anderes, installiere es selbst: Elite Intel fügt dann nur das Modell hinzu
 und füllt die Felder aus, und startet, stoppt oder entfernt dein LM Studio nie.</p>

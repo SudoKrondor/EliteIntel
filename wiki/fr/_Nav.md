@@ -22,6 +22,7 @@ UI-Settings-Tab: Onglet Services
 UI-Jukebox-Tab: Onglet Jukebox
 UI-Stats-Tab: Onglet Statistiques
 UI-HUD-Overlay: Overlay HUD
+Mobile-HUD: Appli HUD pour téléphone
 installing-local-llms: Choisir votre LLM
 cloud-llm-options: LLM cloud
 Install-LM-Studio-Linux: LM Studio  Linux

@@ -1,33 +1,41 @@
 # Instalación
 
-Elite Intel **V1.2** es la versión actual.
+Elite Intel **V2.0** es la versión actual.
 
 ---
 
 ## <img src="images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="images/windows.png" class="inline" height="20" alt="Windows"> Windows
 
-1. Descarga el [👉**instalador**👈](https://github.com/stone-alex/EliteIntel/releases).
+1. Descarga el [👉**instalador**👈](https://github.com/SudoKrondor/EliteIntel/releases).
 2. Ejecuta el instalador y sigue las instrucciones en pantalla.
-3. Configurar un modelo de lenguaje. **Elite Intel no puede funcionar sin uno.** Dos opciones:
-   - **LLM local** (gratis, sin conexión): consulta la [**guía de LLM local**](installing-local-llms).
-     Requiere hardware de GPU capaz.
-   - **LLM en la nube** (de pago y más fácil de configurar): consulta
-     [**Opciones de LLM en la nube**](cloud-llm-options) para obtener una clave API, y después
-     introdúcela en [**Servicios → Servicios de IA**](UI-Settings-Tab).
+3. Arranca Elite Intel. **La primera vez, un asistente de configuración te guía por todo** lo que no puede
+   averiguar por sí mismo.
 
 Configuración completada. Siguiente: [**la interfaz, pestaña a pestaña**](UI).
 
-### Lista de comprobación del primer arranque
+### El asistente de configuración
 
-Elite Intel dice estos avisos en voz alta al arrancar los servicios, así que te enterarás de
-cualquier cosa que falte, pero conviene hacerlos de antemano:
+El asistente solo se abre en una instalación nueva, antes de la ventana principal. Solo pregunta lo que no puede
+averiguar por sí mismo, muestra una marca verde por todo lo que encontró y no dice nada en voz alta. **Atrás**
+funciona en cada pantalla, y si lo dejas a medias, la próxima vez sigue desde donde lo dejaste.
 
-| Paso | Dónde |
-|------|-------|
-| Apuntarlo a un modelo de lenguaje | [Servicios → Servicios de IA](UI-Settings-Tab) |
-| Comprobar la carpeta del diario | [Pestaña Comandante](UI-Commander-Tab) |
-| Dejar que BindForge se configure y dar a Vega las teclas que necesita | [Pestaña BindForge](UI-Bindings-Tab) |
-| Calibrar el audio | [Pestaña Vega](UI-Vega-Tab) → **CALIBRAR AUDIO** |
+| Pantalla | Qué hace |
+|---|---|
+| **Idioma** | Cada idioma aparece con su propio nombre, y el idioma de tu ordenador ya está elegido. |
+| **Elite Dangerous** | Encuentra el juego: Steam, Epic, Frontier u Oculus. ¿No lo encuentra? **Buscarlo yo**: sirve cualquier carpeta cerca del juego. |
+| **Archivos del juego** | Solo aparece si falta algo. ¿Nuevo en el juego? Arráncalo una vez; el asistente lo nota y sigue. |
+| **Micrófono** | Elige el micrófono cuya barra se mueve al hablar y después **Probar mi micrófono**: guarda silencio y luego cuenta hasta 12. |
+| **IA** | Si tu ordenador puede con el juego y la IA a la vez, ofrece LM Studio, que se instala en su propia ventana mientras sigues. Si no, Claude en línea, unos 1-3 $ por cada 100 horas de juego: **Abrir la Claude Console**, crear una clave, pegarla, **Probar**. También están otros servicios en línea y tu propio servidor de IA. |
+| **Controles** | Asigna a teclas libres los controles que pulsa VEGA. Nada de lo que usas ahora cambia. Con un preset de serie del juego, tus controles se guardan antes como un preset propio, **Elite-Intel**, y se hace una copia de seguridad. |
+| **Listo** | Qué decir para despertar a VEGA (*"despierta"*) y para que duerma (*"vete a dormir"*), que los comandos solo funcionan con la ventana del juego delante, pulsar para hablar y una voz de prueba. En Windows, una casilla sobre ejecutar como administrador. |
+
+Una suscripción a Claude.ai (Pro o Max) no es una clave: necesitas una de la
+[Claude Console](https://platform.claude.com). Si el juego está abierto cuando se añaden los controles, abre
+*Opciones → Controles* en el juego y ciérralo, o reinicia el juego.
+
+Todo lo que configura el asistente se puede cambiar después: la IA en [Servicios → Servicios de IA](UI-Settings-Tab),
+los controles en la [pestaña BindForge](UI-Bindings-Tab), el micrófono en la [pestaña Vega](UI-Vega-Tab) →
+**CALIBRAR AUDIO**.
 
 ---
 
@@ -44,8 +52,8 @@ ti. A partir de ahí arranca LM Studio con sus servicios y lo detiene cuando los
 aplicación, así que el modelo usa la memoria de tu tarjeta gráfica solo mientras Elite Intel está en
 marcha. **Desinstalar LM Studio** lo quita de nuevo.
 
-El botón solo aparece cuando tus tarjetas gráficas pueden con el juego y el modelo a la vez: una
-NVIDIA RTX 3090 de 24 GB o superior, dos tarjetas NVIDIA recientes con unos 20 GB entre las dos, o
+El botón solo aparece cuando tus tarjetas gráficas pueden con el juego y el modelo a la vez: una NVIDIA
+de la serie RTX 30 o posterior con 16 GB, dos de esas tarjetas con 16 GB entre las dos, o
 tarjetas AMD con la misma memoria, en beta. La [guía de LLM local](installing-local-llms) tiene los
 detalles. Si también usas LM Studio para otras cosas, instálalo tú: Elite Intel solo añade el modelo y
 rellena los campos, y nunca arranca, detiene ni quita tu LM Studio.

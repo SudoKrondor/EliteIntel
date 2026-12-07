@@ -1,0 +1,68 @@
+# HUD-App fürs Handy
+
+**Elite Intel HUD** zeigt die Karten des HUD-Overlays auf deinem Handy oder Tablet, damit dein Spielbildschirm frei
+bleibt. Stell es neben deinen Monitor, und es wird zum Cockpit-Display: deine Mission, Route und Lesezeichen und
+was du und Vega gerade gesagt habt, live.
+
+![Das Handy-HUD mit einer Massaker-Missionskarte](images/mobile-hud-cockpit.png)
+
+Es ist **nur ein Display**. Es sendet nie Befehle und steuert weder deinen PC noch das Spiel. Es spricht nur mit
+Elite Intel auf deinem eigenen PC, über dein Heimnetz, verschlüsselt.
+
+## Was du brauchst
+
+- Elite Intel 2.0 oder neuer auf deinem Windows- oder Linux-PC.
+- Ein Android-Handy oder -Tablet ab Android 9 im selben Netzwerk wie der PC.
+- Die App **Elite Intel HUD** aus Google Play. Sie ist gerade im Test: Frag im
+  [Matrix-Chat](https://app.element.io/#/room/#krondor:matrix.org), um mitzumachen.
+
+## Koppeln
+
+1. Öffne am PC den [Reiter Vega](UI-Vega-Tab), dann **OVERLAY-EINSTELLUNGEN**. Das Overlay selbst kann aus bleiben.
+2. Schalte unter **MOBILE APP** die Option **HUD auf meinem Handy zeigen** ein. Unter Windows fragt die Firewall,
+   ob Elite Intel Verbindungen aus deinem Netzwerk annehmen darf: Wähle **Zulassen**, sonst kann sich dein Handy
+   nicht verbinden.
+3. Drücke **Handy koppeln**. Ein QR-Code erscheint.
+4. Öffne die App auf dem Handy und richte sie auf den Code. Die Kamera-App des Handys geht auch.
+
+Danach verbindet sich das Handy von selbst, wann immer Elite Intel mit eingeschaltetem Schalter läuft. Mehrere
+Handys und Tablets lassen sich koppeln, und jedes kann im selben Abschnitt mit **Vergessen** einzeln entfernt
+werden.
+
+## Bedienung
+
+- **Wische** zwischen den Karten. Die aktuelle Karte, die das Overlay zeigen würde, hat ein pulsierendes
+  **LIVE**-Signal, und auf jeder anderen Karte pulsiert der Bildschirmrand, der zu ihr zeigt.
+- **Tippe doppelt** irgendwo, um zur aktuellen Karte zurückzukehren. Bleibt das Handy 20 Sekunden unberührt, kehrt
+  es von selbst zurück.
+- **Drücke lange** irgendwo für das Menü: neu koppeln, diesen PC vergessen, Helligkeit und Über die App.
+- Läuft das Spiel nicht, zeigt das Handy **BEREITSCHAFT**.
+- Dreh das Handy quer, um Karten und Gespräch nebeneinander zu sehen.
+
+![Das Handy-HUD im Querformat](images/mobile-hud-landscape.png)
+
+Die App spricht die Sprache von Elite Intel, nicht die des Handys, und nutzt die Farben des Overlays. Ändere
+eins davon am PC, und das Handy folgt.
+
+## Wenn es keine Verbindung bekommt
+
+Der Bildschirm „Kein Signal“ sagt in klaren Worten, warum: Das Handy ist nicht im WLAN, es ist in einem anderen
+Netzwerk als der PC, Elite Intel läuft nicht oder der Schalter ist aus, oder etwas auf dem PC blockiert die
+Verbindung. Es versucht es von selbst weiter; tippe, um es sofort zu versuchen.
+
+![Der Bildschirm „Kein Signal“ mit dem Grund](images/mobile-hud-signal-lost.png)
+
+- Bei einem kurzen Aussetzer bleiben die Karten gedimmt unter **VERBINDE ERNEUT** stehen, bis die Verbindung
+  zurück ist.
+- Ändert sich die Adresse des PCs, etwa nach einem Router-Neustart, findet das Handy ihn von selbst wieder.
+- **Windows:** Ist das Netzwerk als **Öffentlich** markiert, sagt der Abschnitt Mobile App das. Die
+  Windows-Firewall blockiert Handys dort meist. Öffne in den Windows-Einstellungen unter Netzwerk und Internet
+  dieses Netzwerk und wähle **Privates Netzwerk**.
+- Wurde der PC neu installiert oder ersetzt, kopple neu über das Menü.
+
+## Datenschutz
+
+Die App sendet uns nichts; sie nennt deinem PC ein paar Angaben für den Support-Bericht von Elite Intel. Die Einzelheiten stehen in ihrer [Datenschutzrichtlinie](Mobile-HUD-Privacy).
+
+Elite Intel HUD ist nicht mit Frontier Developments plc verbunden und wird nicht von ihr unterstützt. Elite
+Dangerous ist eine Marke von Frontier Developments plc.

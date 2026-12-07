@@ -22,6 +22,7 @@ Matrix-How-To: ❓ Впервые в Matrix? Начните здесь
 UI-Jukebox-Tab: Вкладка «Музыка»
 UI-Stats-Tab: Вкладка «Статистика»
 UI-HUD-Overlay: HUD-оверлей
+Mobile-HUD: HUD-приложение для телефона
 installing-local-llms: Выбрать LLM
 cloud-llm-options: Облачный LLM
 Install-LM-Studio-Linux: LM Studio  Linux

@@ -6,28 +6,36 @@ Elite Intel **V2.0** is the current release.
 
 ## <img src="images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="images/windows.png" class="inline" height="20" alt="Windows"> Windows
 
-1. Download the [👉**installer**👈](https://github.com/stone-alex/EliteIntel/releases).
+1. Download the [👉**installer**👈](https://github.com/SudoKrondor/EliteIntel/releases).
 2. Run the installer and follow the on-screen prompts.
-3. Set up a language model. **Elite Intel cannot run without one.** Two options:
-   - **Local LLM** (free, offline): see the [**Local LLM guide**](installing-local-llms).
-     Requires capable GPU hardware.
-   - **Cloud LLM** (paid, and easier to set up): see
-     [**Cloud LLM options**](cloud-llm-options) for how to get an API key, then enter it in
-     [**Services → AI Services**](UI-Settings-Tab).
+3. Start Elite Intel. **The first time, a setup wizard walks you through everything** it cannot work out
+   for itself.
 
 Setup complete. Next: [**the user interface, tab by tab**](UI).
 
-### First-run checklist
+### The setup wizard
 
-Elite Intel speaks these warnings out loud when services start, so you will hear about anything
-missing — but they are worth doing up front:
+The wizard opens only on a fresh install, before the main window. It asks only what it cannot work out for
+itself, shows a green tick for everything it found, and says nothing out loud. **Back** works on every screen,
+and if you quit part way, it picks up where you left off the next time.
 
-| Step | Where |
-|------|-------|
-| Point it at a language model | [Services → AI Services](UI-Settings-Tab) |
-| Check the journal folder | [Commander tab](UI-Commander-Tab) |
-| Let BindForge set up, then give Vega the keys she needs | [BindForge tab](UI-Bindings-Tab) |
-| Calibrate audio | [Vega tab](UI-Vega-Tab) → **CALIBRATE AUDIO** |
+| Screen | What it does |
+|---|---|
+| **Language** | Each language is named in its own words, and your computer's language is already chosen. |
+| **Elite Dangerous** | Finds the game: Steam, Epic, Frontier or Oculus. Not found? **Find it myself**: any folder near the game will do. |
+| **Game files** | Shown only when something is missing. New to the game? Start it once; the wizard notices and moves on. |
+| **Microphone** | Pick the microphone whose bar moves when you speak, then **Test my microphone**: stay quiet, then count to 12. |
+| **AI** | If your computer can run the game and the AI together, it offers LM Studio, which installs in its own window while you carry on. Otherwise Claude online, about $1–3 per 100 hours of play: **Open the Claude Console**, create a key, paste it, **Test**. Other online services and your own AI server are there too. |
+| **Controls** | Adds the controls VEGA presses to free keys. Nothing you use now changes. On one of the game's stock presets, your controls are first saved as a preset of your own, **Elite-Intel**, and a backup is made. |
+| **Ready** | How to wake VEGA (*"wake up"*) and send it to sleep (*"go to sleep"*), that commands work only while the game window is in front, push-to-talk, and a test voice. On Windows, one box to tick about running as administrator. |
+
+A Claude.ai subscription (Pro or Max) is not a key: you need one from the
+[Claude Console](https://platform.claude.com). If the game is running when the controls are added, open
+*Options → Controls* in the game and close it, or restart the game.
+
+Everything the wizard sets can be changed later: the AI in [Services → AI Services](UI-Settings-Tab), the
+controls in the [BindForge tab](UI-Bindings-Tab), the microphone in the [Vega tab](UI-Vega-Tab) →
+**CALIBRATE AUDIO**.
 
 ---
 
@@ -44,8 +52,8 @@ in **Address** and **Model** for you. From then on it starts LM Studio with its 
 when you stop them or close the app, so the model uses your graphics card's memory only while Elite
 Intel runs. **Uninstall LM Studio** removes it again.
 
-The button appears only when your graphics cards can hold the game and the model together: an
-NVIDIA RTX 3090 with 24 GB or better, two newer NVIDIA cards with about 20 GB between them, or AMD
+The button appears only when your graphics cards can hold the game and the model together: a 16 GB
+NVIDIA card from the RTX 30 series or newer, two such cards with 16 GB between them, or AMD
 cards with the same memory, as a beta. The [Local LLM guide](installing-local-llms) has the details.
 If you use LM Studio for other things as well, install it yourself; Elite Intel then only adds the
 model and fills in the fields, and never starts, stops or removes your LM Studio.

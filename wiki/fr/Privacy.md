@@ -2,17 +2,19 @@
 
 Cette politique explique quelles données sont traitées, comment elles sont utilisées, et quels choix sont disponibles.
 
-*Dernière mise à jour : 14 novembre 2026*
+*Dernière mise à jour : 6 décembre 2026*
+
+L'appli pour téléphone Elite Intel HUD a [sa propre politique de confidentialité](Mobile-HUD-Privacy).
 
 ## Vue d'ensemble
 
-EliteIntel est une application open source disponible sur [GitHub](https://github.com/stone-alex/EliteIntel). Elle utilise la reconnaissance vocale (STT), la synthèse vocale (TTS) et des grands modèles de langage (LLM) pour traiter les données du jeu.
+EliteIntel est une application open source disponible sur [GitHub](https://github.com/SudoKrondor/EliteIntel). Elle utilise la reconnaissance vocale (STT), la synthèse vocale (TTS) et des grands modèles de langage (LLM) pour traiter les données du jeu.
 
-L'application peut fonctionner entièrement hors ligne en utilisant un STT local (NVIDIA Parakeet), un LLM local (LM Studio) et un TTS local (Supertonic TTS). Dans cette configuration, rien ne quitte la machine à part le décompte quotidien des installations décrit ci-dessous. Lorsque des services cloud sont utilisés, les données sont transmises comme décrit ci-dessous.
+L'application peut fonctionner entièrement hors ligne en utilisant un STT local (NVIDIA Parakeet), un LLM local (LM Studio) et un TTS local (Supertonic TTS). Dans cette configuration, rien ne quitte la machine à part le décompte quotidien des installations décrit ci-dessous. Lorsque des services cloud sont utilisés, les données sont transmises comme décrit ci-dessous. Un rapport d'assistance ne quitte la machine que si vous l'envoyez.
 
 ## Quelles données sont traitées ?
 
-Aucune information personnelle n'est collectée, y compris les noms, adresses ou données de localisation. Les types de données suivants sont traités :
+En usage normal, aucune information personnelle n'est collectée, y compris les noms, adresses ou données de localisation. La seule exception est un rapport d'assistance, qui ne quitte votre ordinateur que si vous l'envoyez (voir plus bas). Les types de données suivants sont traités :
 
 - **Clés API** : Utilisées pour authentifier les requêtes vers les services TTS et LLM cloud. Stockées de manière chiffrée dans une base de données SQLite locale. Transmises uniquement dans les en-têtes de requête aux services concernés (Google pour TTS ; xAI, OpenAI ou Anthropic pour LLM).
 
@@ -23,6 +25,8 @@ Aucune information personnelle n'est collectée, y compris les noms, adresses ou
 - **Statistiques d'installation** : Une fois par jour, l'application envoie son numéro de version et son système d'exploitation (Windows ou Linux) à Google Firebase, sous un identifiant anonyme aléatoire créé pour cette installation. Rien d'autre n'est envoyé : ni nom de Commander, ni données de jeu, ni réglages. Cela sert uniquement à compter combien d'installations sont actives, et avec quelle version et quel système d'exploitation.
 
 - **Ensembles de massacre (sur consentement)** : Uniquement lorsque le partage est activé (onglet Commandant, page Ensembles de massacre, désactivé par défaut), l'application envoie les ensembles de missions de massacre de pirates qu'elle a appris des journaux : noms des systèmes stellaires, des factions et des stations, nombre de sites d'extraction de ressources, et le jour où un ensemble a été vu pour la dernière fois. Aucun nom de Commander, identifiant de mission, récompense ni rien d'autre permettant d'identifier un joueur n'est envoyé. Les ensembles de toutes les installations sont vérifiés et publiés sur [elite-intel.org/data/massacre-sets.json](https://www.elite-intel.org/data/massacre-sets.json), sans indiquer qui les a signalés.
+
+- **Rapports d'assistance (seulement si vous en envoyez un)** : La fenêtre **Signaler un bug** envoie ce que vous écrivez, votre adresse e-mail si vous en donnez une, votre système d'exploitation et la version de l'application, ainsi qu'un paquet d'assistance. Le paquet contient les journaux de l'application, votre journal de jeu le plus récent, les fichiers d'état du jeu (cargaison, marché, itinéraire, etc.), vos assignations de touches, vos commandes personnalisées et des rapports sur votre configuration : micro, manettes, LM Studio, réglages d'IA (les clés API et les mots de passe n'y figurent jamais), la mémoire de VEGA, votre liste de prononciation et vos téléphones appairés. Le journal de jeu contient votre nom de commandant et votre identifiant, les noms de vos vaisseaux, les lieux où vous êtes allé et le chat reçu en jeu, messages des autres joueurs compris. Les journaux de l'application peuvent contenir le dossier utilisateur de votre ordinateur, qui est souvent votre nom. **Enregistrer dans un fichier** écrit le paquet sur votre propre disque et n'envoie rien.
 
 ## Comment ces données sont-elles utilisées ?
 
@@ -40,22 +44,24 @@ Aucune information personnelle n'est collectée, y compris les noms, adresses ou
 
 - **Google Firebase (statistiques d'installation et ensembles de massacre)** : Stockés dans Google Cloud Firestore sous l'identifiant anonyme de l'installation. Chaque installation ne peut écrire que ses propres enregistrements, et rien ne peut être relu par l'application. Une tâche nocturne gérée par les mainteneurs d'EliteIntel les lit pour publier les décomptes combinés et les ensembles vérifiés. Comme pour toute requête internet, Google voit l'adresse IP de connexion, régie par la [Politique de confidentialité de Google](https://policies.google.com/privacy). EliteIntel ne la conserve pas.
 
-- **Nulle part ailleurs** : Aucune donnée n'est vendue ou partagée avec des tiers. Le code source complet est disponible sur [github.com/stone-alex/EliteIntel](https://github.com/stone-alex/EliteIntel).
+- **Rapports d'assistance (Cloudflare et matrix.org)** : Envoyés par une connexion chiffrée à un relais hébergé chez Cloudflare, qui publie le rapport dans un salon privé sur matrix.org que seuls les mainteneurs d'EliteIntel peuvent ouvrir. Le paquet est verrouillé avant de quitter votre ordinateur, et seule la clé des mainteneurs l'ouvre : ni Cloudflare ni matrix.org ne peuvent le lire. Votre description, votre adresse e-mail, votre système d'exploitation et la version ne sont pas verrouillés et sont stockés lisibles dans ce salon. Les mainteneurs n'utilisent un rapport que pour trouver et corriger le problème, et peuvent se faire aider d'un assistant IA pour le lire.
+
+- **Nulle part ailleurs** : Aucune donnée n'est vendue ou partagée avec des tiers. Le code source complet est disponible sur [github.com/SudoKrondor/EliteIntel](https://github.com/SudoKrondor/EliteIntel).
 
 ## Droits et choix
 
 - **Inspecter le code** : Le code source complet est disponible sur GitHub.
-- **Passer entièrement hors ligne** : Utilisez Parakeet, LM Studio et Supertonic TTS. À part le décompte quotidien des installations, aucune donnée n'est transmise dans cette configuration.
+- **Passer entièrement hors ligne** : Utilisez Parakeet, LM Studio et Supertonic TTS. À part le décompte quotidien des installations, aucune donnée n'est transmise dans cette configuration. Un rapport d'assistance n'est envoyé que si vous en envoyez un.
 - **Configurer les fournisseurs** : Sélectionnez le LLM cloud à utiliser, le cas échéant. Les clés API sont gérées dans la base de données locale.
-- **Supprimer vos données** : Désactiver le partage des ensembles de massacre supprime de Firebase les ensembles de cette installation. Les statistiques d'installation ne contiennent aucune donnée personnelle. Pour les données détenues par Google, xAI, OpenAI ou Anthropic, référez-vous à leurs politiques respectives.
+- **Supprimer vos données** : Désactiver le partage des ensembles de massacre supprime de Firebase les ensembles de cette installation. Les statistiques d'installation ne contiennent aucune donnée personnelle. Pour les données détenues par Google, xAI, OpenAI ou Anthropic, référez-vous à leurs politiques respectives. Pour faire supprimer un rapport d'assistance que vous avez envoyé, demandez sur Matrix ou GitHub.
 
 ## Sécurité
 
-Les clés API sont stockées de manière chiffrée dans une base de données locale et transmises uniquement dans les en-têtes de requête. L'application respecte les Conditions d'utilisation d'Elite Dangerous. Elle ne lit pas la mémoire du jeu et n'utilise pas d'overlays. Le code source ouvert permet la révision par la communauté.
+Les clés API sont stockées de manière chiffrée dans une base de données locale et transmises uniquement dans les en-têtes de requête. L'application respecte les Conditions d'utilisation d'Elite Dangerous. Elle ne lit pas la mémoire du jeu et n'injecte rien dans le jeu : son overlay HUD est une fenêtre distincte affichée par-dessus le jeu, pas un crochet dans celui-ci. Le code source ouvert permet la révision par la communauté.
 
 ## Modifications de cette politique
 
-Les mises à jour de la politique sont mentionnées dans le dépôt GitHub et peuvent apparaître dans l'application. Suivez [github.com/stone-alex/EliteIntel](https://github.com/stone-alex/EliteIntel) pour les changements.
+Les mises à jour de la politique sont mentionnées dans le dépôt GitHub et peuvent apparaître dans l'application. Suivez [github.com/SudoKrondor/EliteIntel](https://github.com/SudoKrondor/EliteIntel) pour les changements.
 
 ## Questions
 

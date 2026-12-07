@@ -64,6 +64,7 @@
             <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="images/speaker.png" class="inline" height="20" alt=""> Jukebox Tab</a>
             <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="images/stats.png" class="inline" height="20" alt=""> Stats Tab</a>
             <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> HUD Overlay</a>
+            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> Phone HUD App</a>
 
             <div class="nav-section">FrameShift Command</div>
             <a href="FrameShift-Command.html" class="nav-link"><img src="images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
@@ -111,45 +112,58 @@
 <hr>
 <h2><img src="images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="images/windows.png" class="inline" height="20" alt="Windows"> Windows</h2>
 <ol>
-<li>Download the <a href="https://github.com/stone-alex/EliteIntel/releases">👉<strong>installer</strong>👈</a>.</li>
+<li>Download the <a href="https://github.com/SudoKrondor/EliteIntel/releases">👉<strong>installer</strong>👈</a>.</li>
 <li>Run the installer and follow the on-screen prompts.</li>
-<li>Set up a language model. <strong>Elite Intel cannot run without one.</strong> Two options:<ul>
-<li><strong>Local LLM</strong> (free, offline): see the <a href="installing-local-llms.html"><strong>Local LLM guide</strong></a>.
-Requires capable GPU hardware.</li>
-<li><strong>Cloud LLM</strong> (paid, and easier to set up): see
-<a href="cloud-llm-options.html"><strong>Cloud LLM options</strong></a> for how to get an API key, then enter it in
-<a href="UI-Settings-Tab.html"><strong>Services → AI Services</strong></a>.</li>
-</ul>
-</li>
+<li>Start Elite Intel. <strong>The first time, a setup wizard walks you through everything</strong> it cannot work out
+for itself.</li>
 </ol>
 <p>Setup complete. Next: <a href="UI.html"><strong>the user interface, tab by tab</strong></a>.</p>
-<h3>First-run checklist</h3>
-<p>Elite Intel speaks these warnings out loud when services start, so you will hear about anything
-missing — but they are worth doing up front:</p>
+<h3>The setup wizard</h3>
+<p>The wizard opens only on a fresh install, before the main window. It asks only what it cannot work out for
+itself, shows a green tick for everything it found, and says nothing out loud. <strong>Back</strong> works on every screen,
+and if you quit part way, it picks up where you left off the next time.</p>
 <table>
 <thead>
 <tr>
-<th>Step</th>
-<th>Where</th>
+<th>Screen</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Point it at a language model</td>
-<td><a href="UI-Settings-Tab.html">Services → AI Services</a></td>
+<td><strong>Language</strong></td>
+<td>Each language is named in its own words, and your computer&#39;s language is already chosen.</td>
 </tr>
 <tr>
-<td>Check the journal folder</td>
-<td><a href="UI-Commander-Tab.html">Commander tab</a></td>
+<td><strong>Elite Dangerous</strong></td>
+<td>Finds the game: Steam, Epic, Frontier or Oculus. Not found? <strong>Find it myself</strong>: any folder near the game will do.</td>
 </tr>
 <tr>
-<td>Let BindForge set up, then give Vega the keys she needs</td>
-<td><a href="UI-Bindings-Tab.html">BindForge tab</a></td>
+<td><strong>Game files</strong></td>
+<td>Shown only when something is missing. New to the game? Start it once; the wizard notices and moves on.</td>
 </tr>
 <tr>
-<td>Calibrate audio</td>
-<td><a href="UI-Vega-Tab.html">Vega tab</a> → <strong>CALIBRATE AUDIO</strong></td>
+<td><strong>Microphone</strong></td>
+<td>Pick the microphone whose bar moves when you speak, then <strong>Test my microphone</strong>: stay quiet, then count to 12.</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>If your computer can run the game and the AI together, it offers LM Studio, which installs in its own window while you carry on. Otherwise Claude online, about $1–3 per 100 hours of play: <strong>Open the Claude Console</strong>, create a key, paste it, <strong>Test</strong>. Other online services and your own AI server are there too.</td>
+</tr>
+<tr>
+<td><strong>Controls</strong></td>
+<td>Adds the controls VEGA presses to free keys. Nothing you use now changes. On one of the game&#39;s stock presets, your controls are first saved as a preset of your own, <strong>Elite-Intel</strong>, and a backup is made.</td>
+</tr>
+<tr>
+<td><strong>Ready</strong></td>
+<td>How to wake VEGA (<em>&quot;wake up&quot;</em>) and send it to sleep (<em>&quot;go to sleep&quot;</em>), that commands work only while the game window is in front, push-to-talk, and a test voice. On Windows, one box to tick about running as administrator.</td>
 </tr>
 </tbody></table>
+<p>A Claude.ai subscription (Pro or Max) is not a key: you need one from the
+<a href="https://platform.claude.com">Claude Console</a>. If the game is running when the controls are added, open
+<em>Options → Controls</em> in the game and close it, or restart the game.</p>
+<p>Everything the wizard sets can be changed later: the AI in <a href="UI-Settings-Tab.html">Services → AI Services</a>, the
+controls in the <a href="UI-Bindings-Tab.html">BindForge tab</a>, the microphone in the <a href="UI-Vega-Tab.html">Vega tab</a> →
+<strong>CALIBRATE AUDIO</strong>.</p>
 <hr>
 <h2>What Elite Intel sets up for you</h2>
 <p>Three things on a fresh install are worth knowing about before you start.</p>
@@ -160,8 +174,8 @@ preferred way.</strong> Press <strong>Install LM Studio</strong> under <a href="
 in <strong>Address</strong> and <strong>Model</strong> for you. From then on it starts LM Studio with its services and stops it
 when you stop them or close the app, so the model uses your graphics card&#39;s memory only while Elite
 Intel runs. <strong>Uninstall LM Studio</strong> removes it again.</p>
-<p>The button appears only when your graphics cards can hold the game and the model together: an
-NVIDIA RTX 3090 with 24 GB or better, two newer NVIDIA cards with about 20 GB between them, or AMD
+<p>The button appears only when your graphics cards can hold the game and the model together: a 16 GB
+NVIDIA card from the RTX 30 series or newer, two such cards with 16 GB between them, or AMD
 cards with the same memory, as a beta. The <a href="installing-local-llms.html">Local LLM guide</a> has the details.
 If you use LM Studio for other things as well, install it yourself; Elite Intel then only adds the
 model and fills in the fields, and never starts, stops or removes your LM Studio.</p>

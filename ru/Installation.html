@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Установка  EliteIntel</title>
-    <meta name="description" content="Elite Intel V1.2 — текущая версия.">
+    <meta name="description" content="Elite Intel V2.0 — текущая версия.">
     <link rel="canonical" href="https://www.elite-intel.org/ru/Installation.html">
     <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Installation.html">
     <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Installation.html">
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Installation.html">
     <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Installation.html">
     <meta property="og:title" content="Установка  EliteIntel">
-    <meta property="og:description" content="Elite Intel V1.2 — текущая версия.">
+    <meta property="og:description" content="Elite Intel V2.0 — текущая версия.">
     <meta property="og:url" content="https://www.elite-intel.org/ru/Installation.html">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
@@ -64,6 +64,7 @@
             <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Вкладка «Музыка»</a>
             <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Вкладка «Статистика»</a>
             <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-оверлей</a>
+            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-приложение для телефона</a>
 
             <div class="nav-section">FrameShift Command</div>
             <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
@@ -107,49 +108,62 @@
     <main class="content" id="content" role="main">
         <div class="content-inner markdown-body" id="content-inner">
 <h1>Установка</h1>
-<p>Elite Intel <strong>V1.2</strong> — текущая версия.</p>
+<p>Elite Intel <strong>V2.0</strong> — текущая версия.</p>
 <hr>
 <h2><img src="../images/linux.png" class="inline" height="20" alt="Linux"> Linux <img src="../images/windows.png" class="inline" height="20" alt="Windows"> Windows</h2>
 <ol>
-<li>Скачайте <a href="https://github.com/stone-alex/EliteIntel/releases">👉<strong>установщик</strong>👈</a>.</li>
+<li>Скачайте <a href="https://github.com/SudoKrondor/EliteIntel/releases">👉<strong>установщик</strong>👈</a>.</li>
 <li>Запустите установщик и следуйте инструкциям на экране.</li>
-<li>Настроить языковую модель. <strong>Без неё Elite Intel не работает.</strong> Два варианта:<ul>
-<li><strong>Локальная LLM</strong> (бесплатно, офлайн): см. <a href="installing-local-llms.html"><strong>руководство по локальной LLM</strong></a>.
-Требуется производительная видеокарта.</li>
-<li><strong>Облачная LLM</strong> (платно, настроить проще): см.
-<a href="cloud-llm-options.html"><strong>Варианты облачных LLM</strong></a>, чтобы получить API-ключ, а затем введите его в
-<a href="UI-Settings-Tab.html"><strong>Сервисы → Сервисы ИИ</strong></a>.</li>
-</ul>
-</li>
+<li>Запустите Elite Intel. <strong>При первом запуске мастер настройки проведёт вас через всё</strong>, что он не может
+выяснить сам.</li>
 </ol>
 <p>Установка завершена. Далее: <a href="UI.html"><strong>интерфейс, вкладка за вкладкой</strong></a>.</p>
-<h3>Контрольный список первого запуска</h3>
-<p>При старте сервисов Elite Intel произносит эти предупреждения вслух, так что вы услышите обо всём,
-чего не хватает, — но лучше сделать это заранее:</p>
+<h3>Мастер настройки</h3>
+<p>Мастер открывается только после новой установки, до главного окна. Он спрашивает только то, чего не может
+выяснить сам, ставит зелёную галочку всему, что нашёл, и ничего не произносит вслух. <strong>Назад</strong> работает на
+каждом экране, а если прервать настройку на полпути, в следующий раз мастер продолжит с того же места.</p>
 <table>
 <thead>
 <tr>
-<th>Шаг</th>
-<th>Где</th>
+<th>Экран</th>
+<th>Что он делает</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Указать языковую модель</td>
-<td><a href="UI-Settings-Tab.html">Сервисы → Сервисы ИИ</a></td>
+<td><strong>Язык</strong></td>
+<td>Каждый язык назван на нём самом, а язык вашего компьютера уже выбран.</td>
 </tr>
 <tr>
-<td>Проверить папку журнала</td>
-<td><a href="UI-Commander-Tab.html">Вкладка «Командир»</a></td>
+<td><strong>Elite Dangerous</strong></td>
+<td>Находит игру: Steam, Epic, Frontier или Oculus. Не нашёл? <strong>Найти вручную</strong>: подойдёт любая папка рядом с игрой.</td>
 </tr>
 <tr>
-<td>Дать BindForge настроиться и выдать «Веге» нужные клавиши</td>
-<td><a href="UI-Bindings-Tab.html">Вкладка BindForge</a></td>
+<td><strong>Файлы игры</strong></td>
+<td>Показывается, только если чего-то не хватает. Впервые в игре? Запустите её один раз — мастер это заметит и продолжит.</td>
 </tr>
 <tr>
-<td>Откалибровать звук</td>
-<td><a href="UI-Vega-Tab.html">Вкладка «Вега»</a> → <strong>КАЛИБРОВКА ЗВУКА</strong></td>
+<td><strong>Микрофон</strong></td>
+<td>Выберите микрофон, полоска которого движется, когда вы говорите, затем <strong>Проверить микрофон</strong>: помолчите, потом посчитайте до 12.</td>
+</tr>
+<tr>
+<td><strong>ИИ</strong></td>
+<td>Если компьютер тянет игру и ИИ одновременно, мастер предложит LM Studio — он установится в отдельном окне, пока вы продолжаете. Иначе Claude онлайн, примерно 1–3 $ за 100 часов игры: <strong>Открыть Claude Console</strong>, создать ключ, вставить, <strong>Проверить</strong>. Можно выбрать и другие онлайн-сервисы или свой ИИ-сервер.</td>
+</tr>
+<tr>
+<td><strong>Управление</strong></td>
+<td>Назначает на свободные клавиши действия, которые нажимает VEGA. Ничего из того, чем вы пользуетесь, не меняется. Если стоит стандартный пресет игры, ваше управление сначала сохраняется как собственный пресет <strong>Elite-Intel</strong>, и делается резервная копия.</td>
+</tr>
+<tr>
+<td><strong>Готово</strong></td>
+<td>Как разбудить VEGA (<em>«проснись»</em>) и отправить спать (<em>«иди спать»</em>), что команды работают, только когда окно игры на переднем плане, push-to-talk и тестовый голос. В Windows — одна галочка о запуске от имени администратора.</td>
 </tr>
 </tbody></table>
+<p>Подписка Claude.ai (Pro или Max) — это не ключ: нужен ключ из
+<a href="https://platform.claude.com">Claude Console</a>. Если игра запущена, когда добавляется управление, откройте в
+игре <em>Параметры → Управление</em> и закройте их или перезапустите игру.</p>
+<p>Всё, что настраивает мастер, можно изменить позже: ИИ — в <a href="UI-Settings-Tab.html">Сервисы → Сервисы ИИ</a>,
+управление — на <a href="UI-Bindings-Tab.html">вкладке BindForge</a>, микрофон — на <a href="UI-Vega-Tab.html">вкладке «Вега»</a> →
+<strong>КАЛИБРОВКА ЗВУКА</strong>.</p>
 <hr>
 <h2>Что Elite Intel настраивает за вас</h2>
 <p>Три вещи, которые стоит знать перед началом на свежей установке.</p>
@@ -160,8 +174,8 @@
 <strong>Адрес</strong> и <strong>Модель</strong> за вас. Дальше он запускает LM Studio вместе со своими сервисами и
 останавливает, когда вы их останавливаете или закрываете приложение, так что модель занимает память
 видеокарты, только пока работает Elite Intel. <strong>Удалить LM Studio</strong> убирает его.</p>
-<p>Кнопка появляется, только если ваши видеокарты вмещают игру и модель одновременно: NVIDIA RTX 3090 на
-24 ГБ или лучше, две новые карты NVIDIA примерно с 20 ГБ на двоих или карты AMD с такой же памятью, в
+<p>Кнопка появляется, только если ваши видеокарты вмещают игру и модель одновременно: NVIDIA серии RTX 30
+или новее на 16 ГБ, две такие карты с 16 ГБ на двоих или карты AMD с такой же памятью, в
 бета-режиме. Подробности — в <a href="installing-local-llms.html">руководстве по локальной LLM</a>. Если вы
 используете LM Studio ещё для чего-то, установите его сами: тогда Elite Intel только добавит модель и
 заполнит поля, и никогда не будет запускать, останавливать или удалять ваш LM Studio.</p>

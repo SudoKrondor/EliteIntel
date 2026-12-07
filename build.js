@@ -220,6 +220,7 @@ const DEFAULT_NAV = {
     'UI-Jukebox-Tab':                  'Jukebox Tab',
     'UI-Stats-Tab':                    'Stats Tab',
     'UI-HUD-Overlay':                  'HUD Overlay',
+    'Mobile-HUD':                      'Phone HUD App',
     'installing-local-llms':           'Choose your LLM',
     'cloud-llm-options':               'Cloud LLM',
     'Install-LM-Studio-Linux':         'LM Studio  Linux',
@@ -317,6 +318,7 @@ function buildSidebar(activePage, assetBase, nav, titleMap, localePages) {
             ${lnk('UI-Jukebox-Tab',    'speaker.png',     ' nav-sub')}
             ${lnk('UI-Stats-Tab',      'stats.png',       ' nav-sub')}
             ${lnk('UI-HUD-Overlay',    'microchip-ai.png',' nav-sub')}
+            ${lnk('Mobile-HUD',        'microchip-ai.png',' nav-sub')}
 
             ${sec('section_frameshift')}
             ${lnk('FrameShift-Command',       'frameshift-command.png')}

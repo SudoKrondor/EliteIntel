@@ -22,6 +22,7 @@ UI-Settings-Tab: Pestaña Servicios
 UI-Jukebox-Tab: Pestaña Jukebox
 UI-Stats-Tab: Pestaña Estadísticas
 UI-HUD-Overlay: Overlay HUD
+Mobile-HUD: App de HUD para el teléfono
 installing-local-llms: Elegir tu LLM
 cloud-llm-options: LLM en la nube
 Install-LM-Studio-Linux: LM Studio  Linux

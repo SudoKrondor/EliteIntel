@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de HUD para el teléfono  EliteIntel</title>
+    <meta name="description" content="Elite Intel HUD muestra las tarjetas del overlay del HUD en tu teléfono o tableta, para que la pantalla del">
+    <link rel="canonical" href="https://www.elite-intel.org/es/Mobile-HUD.html">
+    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Mobile-HUD.html">
+    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Mobile-HUD.html">
+    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Mobile-HUD.html">
+    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Mobile-HUD.html">
+    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Mobile-HUD.html">
+    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Mobile-HUD.html">
+    <meta property="og:title" content="App de HUD para el teléfono  EliteIntel">
+    <meta property="og:description" content="Elite Intel HUD muestra las tarjetas del overlay del HUD en tu teléfono o tableta, para que la pantalla del">
+    <meta property="og:url" content="https://www.elite-intel.org/es/Mobile-HUD.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
+    <nav class="header-actions">
+        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
+        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
+        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
+        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
+        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
+        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
+        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
+        <div class="locale-switcher"><a href="../Mobile-HUD.html" class="locale-link">EN</a><a href="../fr/Mobile-HUD.html" class="locale-link">FR</a><span class="locale-current">ES</span><a href="../de/Mobile-HUD.html" class="locale-link">DE</a><a href="../uk/Mobile-HUD.html" class="locale-link">UK</a><a href="../ru/Mobile-HUD.html" class="locale-link">RU</a></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
+        <nav class="wiki-nav">
+
+            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Inicio</a>
+            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
+
+            <div class="nav-section">Aplicación</div>
+            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Instalación</a>
+            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interfaz</a>
+            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Pestaña Vega</a>
+            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Pestaña Comandante</a>
+            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Temas de color</a>
+            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Pestaña Acciones</a>
+            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
+            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Pestaña Servicios</a>
+            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Pestaña Jukebox</a>
+            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Pestaña Estadísticas</a>
+            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
+            <a href="Mobile-HUD.html" class="nav-link nav-sub active"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> App de HUD para el teléfono</a>
+
+            <div class="nav-section">FrameShift Command</div>
+            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
+            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
+            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
+            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
+            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
+            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
+            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
+
+            <div class="nav-section">Wiki</div>
+            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Elegir tu LLM</a>
+            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM en la nube</a>
+            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
+            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
+            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
+            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Servidor Ubuntu headless</a>
+
+            <div class="nav-section">¿Cómo hago...?</div>
+            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Operación general</a>
+            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Todos los comandos</a>
+            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Comandos del sistema</a>
+            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Crear tus propios comandos</a>
+            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Comercio y beneficio</a>
+            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorar la galaxia</a>
+            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploración &amp; Exobiología</a>
+            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonización</a>
+            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navegación</a>
+            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Misiones pirata</a>
+
+            <div class="nav-section">Comunidad</div>
+            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
+            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ ¿Nuevo en Matrix? Empieza aquí</a>
+            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
+            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
+
+            <a href="Privacy.html" class="nav-link">🔒 Política de privacidad</a>
+            <a href="Contact.html" class="nav-link">📧 Contactar al desarrollador</a>
+        </nav>
+    </aside>
+    <main class="content" id="content" role="main">
+        <div class="content-inner markdown-body" id="content-inner">
+<h1>App de HUD para el teléfono</h1>
+<p><strong>Elite Intel HUD</strong> muestra las tarjetas del overlay del HUD en tu teléfono o tableta, para que la pantalla del
+juego quede limpia. Ponlo junto a tu monitor y se convierte en una pantalla de cabina: tu misión, tu ruta y tus
+marcadores, y lo que tú y Vega acabáis de decir, en directo.</p>
+<p><img src="../images/mobile-hud-cockpit.png" alt="El HUD en el teléfono con una tarjeta de misión de masacre"></p>
+<p>Es <strong>solo una pantalla</strong>. Nunca envía órdenes ni controla tu PC o el juego. Solo habla con Elite Intel en tu
+propio PC, por tu red doméstica, cifrado.</p>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Elite Intel 2.0 o posterior en tu PC con Windows o Linux.</li>
+<li>Un teléfono o tableta Android, Android 9 o posterior, en la misma red que el PC.</li>
+<li>La app <strong>Elite Intel HUD</strong> de Google Play. Está en pruebas: pregunta en el
+<a href="https://app.element.io/#/room/#krondor:matrix.org">chat de Matrix</a> para unirte.</li>
+</ul>
+<h2>Vincular</h2>
+<ol>
+<li>En el PC, abre la <a href="UI-Vega-Tab.html">pestaña Vega</a> y luego <strong>AJUSTES DE OVERLAY</strong>. El overlay puede seguir apagado.</li>
+<li>En <strong>APP MÓVIL</strong>, activa <strong>Mostrar el HUD en mi teléfono</strong>. En Windows, el firewall pregunta si Elite Intel
+puede aceptar conexiones de tu red: elige <strong>Permitir</strong>, o tu teléfono no podrá conectarse.</li>
+<li>Pulsa <strong>Vincular un teléfono</strong>. Aparece un código QR.</li>
+<li>Abre la app en el teléfono y apúntala al código. La cámara del propio teléfono también sirve.</li>
+</ol>
+<p>A partir de ahí, el teléfono se conecta solo cada vez que Elite Intel está abierto con la opción activada. Se
+pueden vincular varios teléfonos y tabletas, y cada uno se puede olvidar por separado con <strong>Olvidar</strong> en la misma
+sección.</p>
+<h2>Uso</h2>
+<ul>
+<li><strong>Desliza</strong> entre tarjetas. La tarjeta activa, la que mostraría el overlay, tiene una baliza <strong>EN VIVO</strong> que
+late, y en cualquier otra tarjeta late el borde de la pantalla que apunta hacia ella.</li>
+<li><strong>Toca dos veces</strong> en cualquier sitio para volver a la tarjeta activa. Si no tocas el teléfono en 20 segundos,
+vuelve solo.</li>
+<li><strong>Mantén pulsado</strong> en cualquier sitio para abrir el menú: volver a vincular, olvidar este PC, brillo y acerca de.</li>
+<li>Cuando el juego no está abierto, el teléfono muestra <strong>EN ESPERA</strong>.</li>
+<li>Gira el teléfono en horizontal para ver las tarjetas y la conversación lado a lado.</li>
+</ul>
+<p><img src="../images/mobile-hud-landscape.png" alt="El HUD en el teléfono en horizontal"></p>
+<p>La app habla el idioma de Elite Intel, no el del teléfono, y usa los colores del overlay. Cambia cualquiera de los
+dos en el PC y el teléfono lo sigue.</p>
+<h2>Cuando no puede conectarse</h2>
+<p>La pantalla «Sin señal» dice por qué, con palabras claras: el teléfono no está en Wi-Fi, está en otra red que el
+PC, Elite Intel no está abierto o la opción está apagada, o algo en el PC bloquea la conexión. Sigue intentándolo
+solo; toca para intentarlo ya.</p>
+<p><img src="../images/mobile-hud-signal-lost.png" alt="La pantalla «Sin señal» con el motivo"></p>
+<ul>
+<li>Un corte breve deja las tarjetas en pantalla, atenuadas bajo <strong>RECONECTANDO</strong>, hasta que vuelve el enlace.</li>
+<li>Si cambia la dirección del PC, por ejemplo tras reiniciar el router, el teléfono lo vuelve a encontrar solo.</li>
+<li><strong>Windows:</strong> si la red está marcada como <strong>Pública</strong>, la sección App móvil lo dice. El firewall de Windows suele
+bloquear ahí los teléfonos. En Configuración de Windows, Red e Internet, abre esa red y elige <strong>Red privada</strong>.</li>
+<li>Si el PC se reinstaló o se cambió, vuelve a vincular desde el menú.</li>
+</ul>
+<h2>Privacidad</h2>
+<p>La app no nos envía nada; le cuenta a tu PC algunos datos para el informe de soporte de Elite Intel. Los detalles están en su <a href="Mobile-HUD-Privacy.html">política de privacidad</a>.</p>
+<p>Elite Intel HUD no tiene relación con Frontier Developments plc ni está respaldada por ella. Elite Dangerous es una
+marca de Frontier Developments plc.</p>
+
+        </div>
+    </main>
+</div>
+
+<script>
+(function(){
+    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
+    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
+    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
+    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
+    o.addEventListener('click',close);
+    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
+})();
+</script>
+</body>
+</html>
