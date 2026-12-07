@@ -74,6 +74,8 @@
 
         <Logger name="org.apache" level="off"/>
         <Logger name="org.sqlite" level="off"/>
+        <!-- mDNS for the phone HUD: probing and conflicts are routine, and it says so at WARN. -->
+        <Logger name="javax.jmdns" level="error"/>
         <Logger name="org.sqlite.core" level="off"/>
         <Logger name="org.sqlite.jdbc" level="off"/>
         <Logger name="org.jdbi.v3.core" level="off"/>

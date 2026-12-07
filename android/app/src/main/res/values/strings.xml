@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- English, and every language the app does not have. The desktop labels quoted here (Vega, the overlay settings, the Mobile App section, its switch and its pair button) are copied from Elite Intel's gui.properties: change them together. -->
 <resources>
-    <string name="app_name">Elite Intel HUD</string>
+    <!-- Names, never translated. -->
+    <string name="app_name" translatable="false">Elite Intel HUD</string>
+    <string name="boot_title" translatable="false">ELITE INTEL</string>
 
-    <string name="scan_instructions">On your PC, open Elite Intel: HUD overlay settings, Mobile App, Pair a phone. Point the camera at the code it shows.</string>
+    <string name="scan_instructions">On your PC, in Elite Intel, open Vega, then OVERLAY SETUP. Under MOBILE APP, press Pair a phone and point the camera at the code it shows.</string>
     <string name="scan_camera_needed">The camera is needed to scan the pairing code. Tap to allow it.</string>
     <string name="scan_not_ours">That is not an Elite Intel pairing code.</string>
     <string name="scan_update_app">That code needs a newer version of this app. Update it, then scan again.</string>
     <string name="scan_back">Back returns to your paired PC</string>
 
-    <string name="boot_title">ELITE INTEL</string>
     <string name="boot_line_display">DISPLAY SYSTEMS ONLINE</string>
     <string name="boot_line_link">SEEKING SHIP LINK</string>
 
@@ -21,6 +23,7 @@
 
     <string name="cockpit_live">LIVE</string>
     <string name="cockpit_no_cards">Nothing to show yet. Cards appear here as Elite Intel has something to tell you.</string>
+    <string name="cockpit_reconnecting">RECONNECTING</string>
 
     <string name="signal_lost">SIGNAL LOST</string>
     <string name="lost_retrying">Trying again by itself. Tap to try now.</string>
@@ -34,7 +37,7 @@
     <string name="lost_different_network">Different network</string>
     <string name="lost_different_network_body">The phone is on a different network than the PC. Is it on a guest Wi-Fi?</string>
     <string name="lost_not_listening">Elite Intel is not listening</string>
-    <string name="lost_not_listening_body">The PC answers, but Elite Intel is not running, or \"Show the HUD on my phone\" is off in its HUD overlay settings.</string>
+    <string name="lost_not_listening_body">The PC answers, but Elite Intel is not running, or \"Show the HUD on my phone\" is off in its OVERLAY SETUP.</string>
     <string name="lost_blocked">No answer from the PC</string>
     <string name="lost_blocked_body">Something on the PC is blocking the connection, usually its firewall. Or the router keeps Wi-Fi devices apart from each other.</string>
     <string name="lost_pc_changed">This PC has changed</string>
@@ -42,7 +45,7 @@
     <string name="lost_forgotten">This phone was forgotten</string>
     <string name="lost_forgotten_body">It was removed from the paired phones on the PC. Scan the code again.</string>
     <string name="lost_pairing_expired">The pairing code expired</string>
-    <string name="lost_pairing_expired_body">It was already used, or its window on the PC was closed. Open Pair a phone on the PC and scan the new code.</string>
+    <string name="lost_pairing_expired_body">It was already used, or its window on the PC was closed. Press Pair a phone on the PC and scan the new code.</string>
     <string name="lost_update_app">Update this app</string>
     <string name="lost_update_app_body">Elite Intel on your PC is newer than this app. Update the app from Google Play.</string>
     <string name="lost_update_pc">Update Elite Intel</string>

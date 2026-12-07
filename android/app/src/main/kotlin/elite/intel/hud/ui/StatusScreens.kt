@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -210,4 +211,27 @@ private fun lostText(reason: LostReason): Pair<String, String> {
         LostReason.UNKNOWN -> R.string.lost_unknown to R.string.lost_unknown_body
     }
     return stringResource(title) to stringResource(body)
+}
+
+/**
+ * A band across the middle of the dimmed cockpit while a link that dropped a moment ago is tried again: the cards
+ * under it are the last ones known, so the commander should see they are not live, but need not lose them for a blip.
+ */
+@Composable
+fun ReconnectingBand(palette: HudPalette, modifier: Modifier = Modifier) {
+    val measurer = rememberTextMeasurer()
+    val time = LocalHudTime.current
+    val label = stringResource(R.string.cockpit_reconnecting)
+    Canvas(modifier.fillMaxSize()) {
+        val warning = palette[PaletteRole.WARNING].asColor()
+        val glow = 0.55f + 0.45f * Motion.wave(time.floatValue, Motion.RECONNECTING_PERIOD)
+        val height = 64.dp.toPx()
+        val top = (size.height - height) / 2f
+        drawRect(Color.Black.copy(alpha = 0.85f), Offset(0f, top), Size(size.width, height))
+        val line = 1.dp.toPx()
+        drawLine(warning.copy(alpha = glow), Offset(0f, top), Offset(size.width, top), line)
+        drawLine(warning.copy(alpha = glow), Offset(0f, top + height), Offset(size.width, top + height), line)
+        val layout = measurer.layout(label, HudType.title, warning.copy(alpha = glow), size.width - 32.dp.toPx())
+        drawText(layout, topLeft = Offset((size.width - layout.size.width) / 2f, top + (height - layout.size.height) / 2f))
+    }
 }

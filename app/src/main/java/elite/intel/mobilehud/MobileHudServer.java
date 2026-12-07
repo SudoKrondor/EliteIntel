@@ -62,6 +62,12 @@ public final class MobileHudServer {
      */
     private static final int ADDRESSES_EVERY_TICKS = 30;
 
+    /**
+     * Windows' network categories are read this often, and whenever the addresses move. Asking PowerShell takes a
+     * second, and a category changes only when the network does or the commander changes it in Settings.
+     */
+    private static final int PROFILES_EVERY_TICKS = 120;
+
     public static final int CLOSE_UNKNOWN_TOKEN = 4001;
     public static final int CLOSE_PAIRING_EXPIRED = 4002;
     public static final int CLOSE_VERSION = 4003;
@@ -94,12 +100,14 @@ public final class MobileHudServer {
      * @param connected the names of the phones connected now
      * @param connectedDevices the {@link Device#tokenHash}es of the phones connected now
      * @param refusal   the last phone turned away, if any
+     * @param publicNetworks on Windows, the networks this PC is on that Windows treats as Public, where its firewall
+     *                  usually drops phones
      * @param devicesRevision changes whenever a phone pairs, is forgotten or connects, so a list of {@link #devices}
      *                  needs reading again only when it moved
      */
     public record State(boolean enabled, boolean listening, Problem problem, int port, List<String> addresses,
                         List<String> connected, Set<String> connectedDevices, Optional<Refusal> refusal,
-                        long devicesRevision) {
+                        long devicesRevision, List<String> publicNetworks) {
     }
 
     public enum Problem {
@@ -128,6 +136,8 @@ public final class MobileHudServer {
     private final BooleanSupplier inGame;
     private final Supplier<String> language;
     private final Supplier<String> appVersion;
+    /** Null in tests, which must not announce themselves on the network. */
+    private final MobileHudAdvertiser advertiser;
 
     private final PairingCode pairing = new PairingCode();
     private final Map<WebSocket, Session> sessions = new ConcurrentHashMap<>();
@@ -156,6 +166,9 @@ public final class MobileHudServer {
     private volatile String lastCards;
     private volatile Boolean lastInGame;
     private volatile List<String> addresses = List.of();
+    private volatile List<String> publicNetworks = List.of();
+    /** Asked on the next tick: the server just started, or the PC's addresses moved. */
+    private volatile boolean profilesDue = true;
     /**
      * The stored switch, read once and then kept, since only {@link #setEnabled} changes it.
      */
@@ -203,10 +216,16 @@ public final class MobileHudServer {
     }
 
     /**
-     * Seam for tests.
+     * Seam for tests: no mDNS.
      */
     MobileHudServer(MobileHudManager store, HudFeed feed, int port, BooleanSupplier inGame, Supplier<String> language,
                     Supplier<String> appVersion) {
+        this(store, feed, port, inGame, language, appVersion, null);
+    }
+
+    MobileHudServer(MobileHudManager store, HudFeed feed, int port, BooleanSupplier inGame, Supplier<String> language,
+                    Supplier<String> appVersion, MobileHudAdvertiser advertiser) {
+        this.advertiser = advertiser;
         this.store = store;
         this.feed = feed;
         this.port = port;
@@ -222,7 +241,8 @@ public final class MobileHudServer {
                     instance = new MobileHudServer(MobileHudManager.getInstance(), HudFeed.getInstance(), PORT,
                             () -> Status.getInstance().isInGame(),
                             () -> SystemSession.getInstance().getLanguage().name(),
-                            () -> SystemSession.getInstance().readVersionFromResources());
+                            () -> SystemSession.getInstance().readVersionFromResources(),
+                            new MobileHudAdvertiser());
                 }
             }
         }
@@ -266,6 +286,7 @@ public final class MobileHudServer {
     synchronized void start() {
         if (server != null) return;
         problem = null;
+        profilesDue = true;
         try {
             identity = loadOrCreateIdentity();
             WebSocketServer socket = newSocket();
@@ -320,6 +341,7 @@ public final class MobileHudServer {
             stopFeeding();
         }
         listening = false;
+        if (advertiser != null) advertiser.stop();
     }
 
     private MobileHudIdentity loadOrCreateIdentity() throws GeneralSecurityException {
@@ -395,7 +417,7 @@ public final class MobileHudServer {
         return new State(on, listening, on ? problem : null, port, listening ? addresses : List.of(),
                 paired.stream().map(Session::name).toList(),
                 paired.stream().map(Session::tokenHash).collect(Collectors.toUnmodifiableSet()),
-                Optional.ofNullable(lastRefusal), devicesRevision.get());
+                Optional.ofNullable(lastRefusal), devicesRevision.get(), listening ? publicNetworks : List.of());
     }
 
     // -- the socket ---------------------------------------------------------------
@@ -441,6 +463,7 @@ public final class MobileHudServer {
                 addresses = LanAddresses.find();
                 listening = true;
                 log.info("Phone HUD listening on port {}", getPort());
+                advertise();
             }
         };
     }
@@ -450,6 +473,14 @@ public final class MobileHudServer {
      */
     synchronized int boundPort() {
         return server == null ? -1 : server.getPort();
+    }
+
+    private void advertise() {
+        String fingerprint = fingerprint();
+        int bound = boundPort();
+        if (advertiser != null && fingerprint != null && bound > 0) {
+            advertiser.advertise(addresses, bound, fingerprint, pcName());
+        }
     }
 
     synchronized String fingerprint() {
@@ -582,7 +613,17 @@ public final class MobileHudServer {
                 }
                 if (++ticks % PING_EVERY_TICKS == 0) broadcast(MobileHudMessages.ping(System.currentTimeMillis()));
             }
-            if (ticks % ADDRESSES_EVERY_TICKS == 0) addresses = LanAddresses.find();
+            if (ticks % ADDRESSES_EVERY_TICKS == 0) {
+                List<String> found = LanAddresses.find();
+                if (!found.equals(addresses)) profilesDue = true;
+                addresses = found;
+                // The same addresses change nothing; a new lease moves the advertisement with it.
+                advertise();
+            }
+            if (profilesDue || ticks % PROFILES_EVERY_TICKS == 0) {
+                profilesDue = false;
+                publicNetworks = WindowsNetworkProfiles.publicNetworks();
+            }
             long cutoff = System.currentTimeMillis() - HELLO_LIMIT_MS;
             sessions.forEach((conn, session) -> {
                 if (!session.paired() && session.openedAt() < cutoff) refuse(conn, CLOSE_BAD_MESSAGE, "no hello");

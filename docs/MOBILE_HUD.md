@@ -199,11 +199,30 @@ answer proves (a different certificate, a refusal), and only then guesses from s
 Android 17 looks exactly like a firewall, a connection that times out, so it is checked before the firewall is
 blamed. A reason the commander has to act on (forgotten, PC changed, expired, versions) stops the retries; the others
 keep trying by themselves (1, 2, 4, 8 seconds, then every 10) while the app is on screen, and a tap tries at once.
+The signal-lost screen stays up between attempts rather than going back to the connecting screen each time, and a
+phone that joins Wi-Fi tries at once rather than at the end of its pause.
+
+**A blip keeps the cockpit.** When a link that was up drops (silence, or the socket failing), the phone keeps the
+last cards on screen, dimmed under a RECONNECTING band, for up to 8 seconds while it tries again (`Reconnect`). That
+covers Elite-Intel restarting and Wi-Fi roaming between access points. Only after that, or at once for a reason the
+commander must act on, does the signal-lost screen say why. A deliberate close by the PC (the switch turned off) shows
+at once.
+
+**A PC that moved is found again.** When the PC does not answer where it used to (silence, nothing listening, another
+network, or another certificate at the old address, which two PCs in one house swapping leases would give), the phone
+looks for it with mDNS before the screen changes (`Rediscovery`, `NsdPcFinder`): Android's own DNS-SD, 4 seconds, at
+most every 30. It takes only the service whose fingerprint it pinned at pairing, and the connection still checks the
+certificate, so a stranger advertising the same name gets nowhere. The addresses it was found at go first in the
+saved pairing, the old ones after them, six at most. The PC advertises while the switch is on (`MobileHudAdvertiser`,
+JmDNS, one responder per subnet on its best address); the details are in the
+[protocol spec](integration/MobileHudProtocol.md#later-connections).
 
 **The desktop side** shows what it can see in the Mobile App section:
 
 - whether it is listening, and on which addresses;
-- **on Windows, a network marked Public**, which a firewall rule for private networks does not cover;
+- **on Windows, a network marked Public**, which a firewall rule for private networks does not cover, named, with
+  where in Windows Settings to make it Private (`WindowsNetworkProfiles`: PowerShell's `Get-NetConnectionProfile`,
+  asked on the server's own thread when it starts, when the PC's addresses move, and every two minutes);
 - the last failed attempt it saw, for example a phone that tried a forgotten token.
 
 ### Windows Firewall
@@ -266,6 +285,13 @@ Slice 2, built 2026-12-06:
 - **The app's own words** (pairing, signal lost, standby, the menu) are in all nine app languages and follow
   **Elite-Intel's language**, which the desktop sends when it connects, not the phone's. Before the first pairing it
   uses the phone's language if the app has it, and English otherwise. The cards arrive already in the right language.
+  Built in slice 5: `res/values-xx` for each language, European Portuguese in `values-pt` and Brazilian in
+  `values-pt-rBR`, as Elite-Intel keeps PT and PTBZ apart. `InLanguage` gives the screens a context in the PC's
+  language, and `PcLookStore` keeps the PC's language and colours, so the next start speaks and looks like the PC
+  before it answers. Scanning a different PC's code forgets them. Where the phone names something on the PC (the Vega
+  tab, the overlay settings button, the Mobile App section, its switch, Pair a phone), it quotes the desktop's own
+  label in that language, and `AppStringsTest` reads the desktop's `gui*.properties` to keep them the same. Google
+  Play's language split is off, or a phone in English would never get the other languages.
 - **CI**: `.github/workflows/android.yml` runs the unit tests and a debug build only when `android/`, the fixtures or
   the workflow change. Its push branch list rolls with `tests.yml`'s.
 - **Toolchain** (slice 3): Android Gradle Plugin 9.5 with its built-in Kotlin, Kotlin 2.5, Gradle 9.9.3 (its own
@@ -284,7 +310,8 @@ Slice 2, built 2026-12-06:
 - **The demo server.** `./gradlew mobileHudDemo` (from the repo root) runs the real phone server with made-up cards
   and conversation, no game and no Elite-Intel needed, with its own database under `app/build/`. It prints the
   pairing QR code in the terminal and the link for `adb shell am start -d '<link>'`; typed commands start and stop
-  the game, recolour, turn a page, and make a new code. With the phone on USB, `adb reverse tcp:7498 tcp:7498` and
+  the game, recolour, turn a page, make a new code, and move to the next language (the server restarts, so the
+  phones hear it in their welcome). With the phone on USB, `adb reverse tcp:7498 tcp:7498` and
   the link with `a=127.0.0.1` test everything but the Wi-Fi.
 - **Open it in Android Studio** as the `android/` folder, never the repo root, which is the desktop's Gradle build.
 - **Its own version number.** The phone and the desktop release separately. The protocol version decides whether
@@ -337,7 +364,13 @@ Slice 2, built 2026-12-06:
    60 frames a second on the Samsung's mid-range GPU (median 11 ms of GPU time a frame, 1.5% janky). Brightness inside the
    app waits for the menu (an open question).
 5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network
-   warning, polishing reconnection, and the nine languages.
+   warning, polishing reconnection, and the nine languages. **Built 2026-12-06**, and checked against the demo server:
+   on the Pixel 7 Pro, a saved address made dead by hand was replaced by the PC's real one, found over mDNS, within
+   5 seconds of the app starting; both phones switched to Russian and Ukrainian with the PC's welcome; a server
+   killed outright left the cockpit dimmed under RECONNECTING, then the signal-lost screen at 8 seconds, and on the
+   Samsung a server back within 8 seconds went straight back to live cards. Not checked: trying again at once when
+   Wi-Fi comes back (turning Wi-Fi off would have cut the wireless debugging), and the Public-network warning, which
+   needs Windows.
 6. **Release.** Play App Signing, the listing, the closed test, the gh-pages page, then production. Opening the
    account can start at any time, and should start early.
 

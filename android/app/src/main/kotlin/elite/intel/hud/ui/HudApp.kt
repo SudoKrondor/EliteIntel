@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -68,68 +69,78 @@ fun HudApp(viewModel: HudViewModel) {
     // Raised by each double-tap: the cockpit goes to the live card.
     var goLive by remember { mutableIntStateOf(0) }
     val currentState by rememberUpdatedState(linkState)
-    val palette = (linkState as? LinkState.Connected)?.hud?.palette ?: HudPalette()
+    val look by viewModel.look.collectAsStateWithLifecycle()
+    // The PC's colours while it is connected, and the ones it had last time while it is not.
+    val palette = (linkState as? LinkState.Connected)?.hud?.palette ?: look.palette
 
-    CompositionLocalProvider(LocalHudTime provides time) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black)
-                .windowInsetsPadding(WindowInsets.displayCutout)
-        ) {
-            when (val screen = ui) {
-                is HudUi.Scan -> ScanScreen(screen.problem, screen.canGoBack, viewModel::offer, viewModel::leaveScan)
-                is HudUi.Link -> Box(
-                    Modifier
-                        .fillMaxSize()
-                        // The light pass draws the black itself, so black stays true black under the bloom.
-                        .hudLight()
-                        .background(Color.Black)
-                        // WHY keyed on nothing: the state changes with every HUD update, and restarting the detector
-                        // each time dropped a double-tap or a long press half way through.
-                        .pointerInput(Unit) {
-                            detectTapGestures(
-                                onLongPress = { viewModel.scanAgain() },
-                                onDoubleTap = { if (currentState is LinkState.Connected) goLive++ },
-                                onTap = {
-                                    val state = currentState
-                                    if (state !is LinkState.Lost) return@detectTapGestures
-                                    when {
-                                        state.reason == LostReason.LOCAL_NETWORK_PERMISSION ->
-                                            askLocalNetwork.askOrOpenSettings()
+    InLanguage(look.language) {
+        CompositionLocalProvider(LocalHudTime provides time) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .windowInsetsPadding(WindowInsets.displayCutout)
+            ) {
+                when (val screen = ui) {
+                    is HudUi.Scan -> ScanScreen(screen.problem, screen.canGoBack, viewModel::offer, viewModel::leaveScan)
+                    is HudUi.Link -> Box(
+                        Modifier
+                            .fillMaxSize()
+                            // The light pass draws the black itself, so black stays true black under the bloom.
+                            .hudLight()
+                            .background(Color.Black)
+                            // WHY keyed on nothing: the state changes with every HUD update, and restarting the detector
+                            // each time dropped a double-tap or a long press half way through.
+                            .pointerInput(Unit) {
+                                detectTapGestures(
+                                    onLongPress = { viewModel.scanAgain() },
+                                    onDoubleTap = { if (currentState is LinkState.Connected) goLive++ },
+                                    onTap = {
+                                        val state = currentState
+                                        if (state !is LinkState.Lost) return@detectTapGestures
+                                        when {
+                                            state.reason == LostReason.LOCAL_NETWORK_PERMISSION ->
+                                                askLocalNetwork.askOrOpenSettings()
 
-                                        state.retrying -> viewModel.retryNow()
-                                        else -> viewModel.scanAgain()
-                                    }
-                                },
-                            )
+                                            state.retrying -> viewModel.retryNow()
+                                            else -> viewModel.scanAgain()
+                                        }
+                                    },
+                                )
+                            }
+                    ) {
+                        // The whole frame drifts a few pixels every few minutes, against OLED burn-in.
+                        Box(Modifier.fillMaxSize().offset {
+                            val (x, y) = BurnInDrift.at(time.floatValue)
+                            IntOffset(x.dp.roundToPx(), y.dp.roundToPx())
+                        }) {
+                            LinkScreen(screen.state, goLive, palette)
+                            if (linkFlash > 0) LinkFlash(linkFlash, palette)
                         }
-                ) {
-                    // The whole frame drifts a few pixels every few minutes, against OLED burn-in.
-                    Box(Modifier.fillMaxSize().offset {
-                        val (x, y) = BurnInDrift.at(time.floatValue)
-                        IntOffset(x.dp.roundToPx(), y.dp.roundToPx())
-                    }) {
-                        LinkScreen(screen.state, goLive)
-                        if (linkFlash > 0) LinkFlash(linkFlash, palette)
                     }
                 }
+                if (!booted) BootSequence(palette) { booted = true }
             }
-            if (!booted) BootSequence(palette) { booted = true }
         }
     }
 }
 
 @Composable
-private fun LinkScreen(state: LinkState, goLive: Int) {
+private fun LinkScreen(state: LinkState, goLive: Int, palette: HudPalette) {
     when (state) {
         LinkState.Idle -> Unit
-        is LinkState.Connecting -> ConnectingScreen(state.pc, state.pairing, HudPalette())
-        is LinkState.Lost -> SignalLostScreen(state.reason, state.pc, state.retrying, HudPalette())
-        is LinkState.Connected -> when (state.hud.inGame) {
-            null -> LinkEstablishedScreen(state.hud.pc, state.hud.palette)
-            false -> StandbyScreen(state.hud.pc, state.hud.palette)
-            true -> CockpitScreen(state.hud, goLive)
+        is LinkState.Connecting -> ConnectingScreen(state.pc, state.pairing, palette)
+        is LinkState.Lost -> SignalLostScreen(state.reason, state.pc, state.retrying, palette)
+        is LinkState.Connected -> Box(Modifier.fillMaxSize()) {
+            // Dimmed while reconnecting: what is on screen is the last thing known, not live.
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (state.reconnecting) 0.35f else 1f }) {
+                when (state.hud.inGame) {
+                    null -> LinkEstablishedScreen(state.hud.pc, state.hud.palette)
+                    false -> StandbyScreen(state.hud.pc, state.hud.palette)
+                    true -> CockpitScreen(state.hud, goLive)
+                }
+            }
+            if (state.reconnecting) ReconnectingBand(state.hud.palette)
         }
     }
 }

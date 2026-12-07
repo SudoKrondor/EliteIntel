@@ -156,6 +156,10 @@ final class MobileHudSection {
         }
         state.refusal().ifPresent(refusal -> text.append(' ').append(getText("overlay.settings.mobile.status.refused",
                 refusal.from(), when(refusal.at()), getText(refusalKey(refusal.code())))));
+        if (!state.publicNetworks().isEmpty()) {
+            text.append(' ').append(getText("overlay.settings.mobile.status.publicNetwork",
+                    String.join(", ", state.publicNetworks())));
+        }
         return text.toString();
     }
 

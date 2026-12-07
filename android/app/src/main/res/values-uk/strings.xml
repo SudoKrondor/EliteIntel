@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ukrainian. The desktop labels quoted here (Vega, the overlay settings, the Mobile App section, its switch and its pair button) are copied from Elite Intel's gui_uk.properties: change them together. -->
+<resources>
+
+    <string name="scan_instructions">На ПК в Elite Intel відкрийте вкладку Вега, потім НАЛАШТУВАННЯ ОВЕРЛЕЮ. У розділі МОБІЛЬНИЙ ЗАСТОСУНОК натисніть «Підключити телефон» і наведіть камеру на код, що з\'явиться.</string>
+    <string name="scan_camera_needed">Щоб відсканувати код підключення, потрібна камера. Торкніться, щоб дозволити.</string>
+    <string name="scan_not_ours">Це не код підключення Elite Intel.</string>
+    <string name="scan_update_app">Для цього коду потрібна новіша версія застосунку. Оновіть його і відскануйте знову.</string>
+    <string name="scan_back">«Назад» повертає до підключеного ПК</string>
+
+    <string name="boot_line_display">СИСТЕМИ ДИСПЛЕЯ АКТИВНІ</string>
+    <string name="boot_line_link">ПОШУК ЗВ\'ЯЗКУ З КОРАБЛЕМ</string>
+
+    <string name="connecting">ПІДКЛЮЧЕННЯ</string>
+    <string name="connecting_pairing">СПОЛУЧЕННЯ</string>
+    <string name="link_established">ЗВ\'ЯЗОК Є</string>
+    <string name="standby">ОЧІКУВАННЯ</string>
+    <string name="standby_waiting">Чекаємо на Elite Dangerous</string>
+    <string name="hint_pair_again">Довге натискання будь-де — підключити знову</string>
+
+    <string name="cockpit_live">ЗАРАЗ</string>
+    <string name="cockpit_no_cards">Поки нічого показати. Картки з\'являться тут, коли Elite Intel матиме що вам сказати.</string>
+    <string name="cockpit_reconnecting">ПЕРЕПІДКЛЮЧЕННЯ</string>
+
+    <string name="signal_lost">НЕМАЄ СИГНАЛУ</string>
+    <string name="lost_retrying">Повторює спроби сам. Торкніться, щоб спробувати зараз.</string>
+    <string name="lost_tap_scan">Торкніться, щоб відсканувати код знову</string>
+    <string name="lost_tap_allow">Торкніться, щоб дозволити</string>
+
+    <string name="lost_no_wifi">Немає Wi-Fi</string>
+    <string name="lost_no_wifi_body">Підключіть телефон до тієї ж мережі Wi-Fi, що й ПК. Мобільний інтернет до нього не дістане.</string>
+    <string name="lost_permission">Локальну мережу не дозволено</string>
+    <string name="lost_permission_body">Android питає, перш ніж застосунок отримає доступ до пристроїв вашої мережі. Дозвольте це застосунку, інакше він не знайде ПК.</string>
+    <string name="lost_different_network">Інша мережа</string>
+    <string name="lost_different_network_body">Телефон в іншій мережі, ніж ПК. Можливо, він у гостьовій мережі Wi-Fi?</string>
+    <string name="lost_not_listening">Elite Intel не відповідає</string>
+    <string name="lost_not_listening_body">ПК відповідає, але Elite Intel не запущено, або «Показувати HUD на телефоні» вимкнено в НАЛАШТУВАННЯХ ОВЕРЛЕЮ.</string>
+    <string name="lost_blocked">ПК не відповідає</string>
+    <string name="lost_blocked_body">Щось на ПК блокує підключення, зазвичай брандмауер. Або роутер ізолює пристрої Wi-Fi один від одного.</string>
+    <string name="lost_pc_changed">Цей ПК змінився</string>
+    <string name="lost_pc_changed_body">ПК відповів, але не як той, з яким сполучено телефон. Відскануйте код знову.</string>
+    <string name="lost_forgotten">Цей телефон забуто</string>
+    <string name="lost_forgotten_body">Його прибрали з підключених телефонів на ПК. Відскануйте код знову.</string>
+    <string name="lost_pairing_expired">Код підключення застарів</string>
+    <string name="lost_pairing_expired_body">Його вже використано, або його вікно на ПК закрито. Натисніть на ПК «Підключити телефон» і відскануйте новий код.</string>
+    <string name="lost_update_app">Оновіть застосунок</string>
+    <string name="lost_update_app_body">Elite Intel на ПК новіший за цей застосунок. Оновіть застосунок у Google Play.</string>
+    <string name="lost_update_pc">Оновіть Elite Intel</string>
+    <string name="lost_update_pc_body">Цей застосунок новіший за Elite Intel на ПК. Оновіть Elite Intel.</string>
+    <string name="lost_turned_off">Вимкнено на ПК</string>
+    <string name="lost_turned_off_body">«Показувати HUD на телефоні» вимкнено. Телефон підключиться сам, коли це знову ввімкнуть.</string>
+    <string name="lost_link">Зв\'язок втрачено</string>
+    <string name="lost_link_body">З\'єднання з ПК обірвалося.</string>
+    <string name="lost_client_bug">ПК відхилив застосунок</string>
+    <string name="lost_client_bug_body">Застосунок надіслав те, що Elite Intel не приймає. Будь ласка, повідомте про це.</string>
+    <string name="lost_unknown">ПК недоступний</string>
+    <string name="lost_unknown_body">Не вдалося зв\'язатися з ПК, і причина незрозуміла. Перевірте, що Elite Intel запущено.</string>
+</resources>

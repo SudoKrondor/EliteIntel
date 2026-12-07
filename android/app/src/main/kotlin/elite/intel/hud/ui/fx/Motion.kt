@@ -31,6 +31,9 @@ object Motion {
     /** The connecting screen's radar sweep. */
     const val RADAR_PERIOD = 2.5f
 
+    /** The reconnecting strip over the cockpit while a dropped link is tried again. */
+    const val RECONNECTING_PERIOD = 1.8f
+
     /** The ambient sweep line, top to bottom. */
     const val SWEEP_PERIOD = 9.0f
 
@@ -46,7 +49,7 @@ object Motion {
     /** Everything above that repeats or pulses: the test's list. */
     val PULSE_PERIODS = listOf(
         LIVE_BEACON_PERIOD, CRITICAL_PERIOD, WARN_PULSE_SECONDS, EDGE_PULSE_PERIOD, STANDBY_BREATH_PERIOD,
-        GLITCH_INTERVAL, RADAR_PERIOD, SWEEP_PERIOD, FLICKER_PERIOD, STAR_TWINKLE_MIN,
+        GLITCH_INTERVAL, RADAR_PERIOD, RECONNECTING_PERIOD, SWEEP_PERIOD, FLICKER_PERIOD, STAR_TWINKLE_MIN,
     )
 
     /** 0 to 1 and back, once per [period] seconds. */

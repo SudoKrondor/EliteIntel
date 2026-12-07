@@ -142,6 +142,10 @@ dependencies {
     // The QR code a phone scans to pair with the PC. MIT, one small class, no dependencies.
     implementation 'io.nayuki:qrcodegen:1.8.0'
 
+    // mDNS, so a paired phone finds the PC again when its address changes (docs/MOBILE_HUD.md). Apache 2.0, pure Java,
+    // logs through slf4j, which log4j-slf4j2-impl already routes.
+    implementation 'org.jmdns:jmdns:3.6.5'
+
     // LWJGL3 with SDL3 bindings — joystick/HOTAS/gamepad/pedal input for the input-monitor overlays.
     // API JARs: compile + runtime.  Native JARs: kept in the fat JAR as a last-resort fallback,
     // AND extracted to distribution/native/lwjgl/ at build time (see extractLwjglNatives task)

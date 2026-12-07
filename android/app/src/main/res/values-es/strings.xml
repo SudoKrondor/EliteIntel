@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish. The desktop labels quoted here (Vega, the overlay settings, the Mobile App section, its switch and its pair button) are copied from Elite Intel's gui_es.properties: change them together. -->
+<resources>
+
+    <string name="scan_instructions">En tu PC, en Elite Intel, abre Vega y luego AJUSTES DE OVERLAY. En APP MÓVIL, pulsa Vincular un teléfono y apunta la cámara al código que aparece.</string>
+    <string name="scan_camera_needed">Se necesita la cámara para escanear el código de vinculación. Toca para permitirla.</string>
+    <string name="scan_not_ours">Ese no es un código de vinculación de Elite Intel.</string>
+    <string name="scan_update_app">Ese código necesita una versión más reciente de esta app. Actualízala y vuelve a escanear.</string>
+    <string name="scan_back">Atrás vuelve a tu PC vinculado</string>
+
+    <string name="boot_line_display">SISTEMAS DE PANTALLA EN LÍNEA</string>
+    <string name="boot_line_link">BUSCANDO ENLACE CON LA NAVE</string>
+
+    <string name="connecting">CONECTANDO</string>
+    <string name="connecting_pairing">VINCULANDO</string>
+    <string name="link_established">ENLACE ACTIVO</string>
+    <string name="standby">EN ESPERA</string>
+    <string name="standby_waiting">Esperando a Elite Dangerous</string>
+    <string name="hint_pair_again">Mantén pulsado en cualquier sitio para volver a vincular</string>
+
+    <string name="cockpit_live">EN VIVO</string>
+    <string name="cockpit_no_cards">Nada que mostrar todavía. Las tarjetas aparecen aquí cuando Elite Intel tiene algo que decirte.</string>
+    <string name="cockpit_reconnecting">RECONECTANDO</string>
+
+    <string name="signal_lost">SIN SEÑAL</string>
+    <string name="lost_retrying">Lo reintenta por sí solo. Toca para intentarlo ahora.</string>
+    <string name="lost_tap_scan">Toca para volver a escanear el código</string>
+    <string name="lost_tap_allow">Toca para permitirlo</string>
+
+    <string name="lost_no_wifi">Sin Wi-Fi</string>
+    <string name="lost_no_wifi_body">Conecta el teléfono a la misma Wi-Fi que tu PC. Los datos móviles no llegan a él.</string>
+    <string name="lost_permission">Red local no permitida</string>
+    <string name="lost_permission_body">Android pregunta antes de que una app pueda llegar a los dispositivos de tu red. Permíteselo a esta app, o no podrá llegar a tu PC.</string>
+    <string name="lost_different_network">Otra red</string>
+    <string name="lost_different_network_body">El teléfono está en otra red que el PC. ¿Está en una Wi-Fi de invitados?</string>
+    <string name="lost_not_listening">Elite Intel no escucha</string>
+    <string name="lost_not_listening_body">El PC responde, pero Elite Intel no está abierto, o «Mostrar el HUD en mi teléfono» está desactivado en sus AJUSTES DE OVERLAY.</string>
+    <string name="lost_blocked">El PC no responde</string>
+    <string name="lost_blocked_body">Algo en el PC bloquea la conexión, normalmente su firewall. O el router mantiene separados los dispositivos Wi-Fi.</string>
+    <string name="lost_pc_changed">Este PC ha cambiado</string>
+    <string name="lost_pc_changed_body">El PC respondió, pero no como el que se vinculó con este teléfono. Vuelve a escanear el código.</string>
+    <string name="lost_forgotten">Este teléfono fue olvidado</string>
+    <string name="lost_forgotten_body">Se quitó de los teléfonos vinculados en el PC. Vuelve a escanear el código.</string>
+    <string name="lost_pairing_expired">El código de vinculación caducó</string>
+    <string name="lost_pairing_expired_body">Ya se usó, o su ventana en el PC se cerró. Pulsa Vincular un teléfono en el PC y escanea el código nuevo.</string>
+    <string name="lost_update_app">Actualiza esta app</string>
+    <string name="lost_update_app_body">Elite Intel en tu PC es más reciente que esta app. Actualiza la app desde Google Play.</string>
+    <string name="lost_update_pc">Actualiza Elite Intel</string>
+    <string name="lost_update_pc_body">Esta app es más reciente que Elite Intel en tu PC. Actualiza Elite Intel.</string>
+    <string name="lost_turned_off">Desactivado en el PC</string>
+    <string name="lost_turned_off_body">«Mostrar el HUD en mi teléfono» se desactivó. El teléfono se reconecta solo cuando se vuelva a activar.</string>
+    <string name="lost_link">Enlace perdido</string>
+    <string name="lost_link_body">La conexión con el PC se cortó.</string>
+    <string name="lost_client_bug">El PC rechazó esta app</string>
+    <string name="lost_client_bug_body">Esta app envió algo que Elite Intel no acepta. Por favor, infórmalo.</string>
+    <string name="lost_unknown">No se puede llegar al PC</string>
+    <string name="lost_unknown_body">No se pudo llegar al PC, y el motivo no está claro. Comprueba que Elite Intel esté abierto.</string>
+</resources>

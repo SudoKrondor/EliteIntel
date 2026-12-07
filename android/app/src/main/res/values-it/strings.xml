@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. The desktop labels quoted here (Vega, the overlay settings, the Mobile App section, its switch and its pair button) are copied from Elite Intel's gui_it.properties: change them together. -->
+<resources>
+
+    <string name="scan_instructions">Sul PC, in Elite Intel, apri Vega e poi IMPOSTAZIONI OVERLAY. In APP MOBILE, premi Associa un telefono e inquadra il codice che appare.</string>
+    <string name="scan_camera_needed">Serve la fotocamera per leggere il codice di associazione. Tocca per consentirla.</string>
+    <string name="scan_not_ours">Questo non è un codice di associazione di Elite Intel.</string>
+    <string name="scan_update_app">Questo codice richiede una versione più recente di questa app. Aggiornala, poi inquadra di nuovo.</string>
+    <string name="scan_back">Indietro torna al PC associato</string>
+
+    <string name="boot_line_display">SISTEMI DI VISUALIZZAZIONE ATTIVI</string>
+    <string name="boot_line_link">RICERCA COLLEGAMENTO NAVE</string>
+
+    <string name="connecting">CONNESSIONE</string>
+    <string name="connecting_pairing">ASSOCIAZIONE</string>
+    <string name="link_established">LINK STABILITO</string>
+    <string name="standby">STANDBY</string>
+    <string name="standby_waiting">In attesa di Elite Dangerous</string>
+    <string name="hint_pair_again">Tieni premuto ovunque per associare di nuovo</string>
+
+    <string name="cockpit_live">LIVE</string>
+    <string name="cockpit_no_cards">Ancora niente da mostrare. Le schede compaiono qui quando Elite Intel ha qualcosa da dirti.</string>
+    <string name="cockpit_reconnecting">RICONNESSIONE</string>
+
+    <string name="signal_lost">SEGNALE PERSO</string>
+    <string name="lost_retrying">Riprova da solo. Tocca per riprovare ora.</string>
+    <string name="lost_tap_scan">Tocca per inquadrare di nuovo il codice</string>
+    <string name="lost_tap_allow">Tocca per consentirlo</string>
+
+    <string name="lost_no_wifi">Niente Wi-Fi</string>
+    <string name="lost_no_wifi_body">Collega il telefono alla stessa Wi-Fi del PC. I dati mobili non possono raggiungerlo.</string>
+    <string name="lost_permission">Rete locale non consentita</string>
+    <string name="lost_permission_body">Android chiede prima che un\'app possa raggiungere i dispositivi della tua rete. Consentilo a questa app, altrimenti non può raggiungere il PC.</string>
+    <string name="lost_different_network">Rete diversa</string>
+    <string name="lost_different_network_body">Il telefono è su una rete diversa da quella del PC. È sulla Wi-Fi degli ospiti?</string>
+    <string name="lost_not_listening">Elite Intel non è in ascolto</string>
+    <string name="lost_not_listening_body">Il PC risponde, ma Elite Intel non è avviato, oppure «Mostra l\'HUD sul mio telefono» è spento nelle sue IMPOSTAZIONI OVERLAY.</string>
+    <string name="lost_blocked">Nessuna risposta dal PC</string>
+    <string name="lost_blocked_body">Qualcosa sul PC blocca la connessione, di solito il firewall. Oppure il router tiene separati i dispositivi Wi-Fi.</string>
+    <string name="lost_pc_changed">Questo PC è cambiato</string>
+    <string name="lost_pc_changed_body">Il PC ha risposto, ma non come quello associato a questo telefono. Inquadra di nuovo il codice.</string>
+    <string name="lost_forgotten">Questo telefono è stato dimenticato</string>
+    <string name="lost_forgotten_body">È stato tolto dai telefoni associati sul PC. Inquadra di nuovo il codice.</string>
+    <string name="lost_pairing_expired">Il codice di associazione è scaduto</string>
+    <string name="lost_pairing_expired_body">È già stato usato, o la sua finestra sul PC è stata chiusa. Premi Associa un telefono sul PC e inquadra il nuovo codice.</string>
+    <string name="lost_update_app">Aggiorna questa app</string>
+    <string name="lost_update_app_body">Elite Intel sul PC è più recente di questa app. Aggiorna l\'app da Google Play.</string>
+    <string name="lost_update_pc">Aggiorna Elite Intel</string>
+    <string name="lost_update_pc_body">Questa app è più recente di Elite Intel sul PC. Aggiorna Elite Intel.</string>
+    <string name="lost_turned_off">Spento sul PC</string>
+    <string name="lost_turned_off_body">«Mostra l\'HUD sul mio telefono» è stato spento. Il telefono si ricollega da solo quando viene riacceso.</string>
+    <string name="lost_link">Collegamento perso</string>
+    <string name="lost_link_body">La connessione con il PC si è interrotta.</string>
+    <string name="lost_client_bug">Il PC ha rifiutato questa app</string>
+    <string name="lost_client_bug_body">Questa app ha inviato qualcosa che Elite Intel non accetta. Per favore segnalalo.</string>
+    <string name="lost_unknown">PC non raggiungibile</string>
+    <string name="lost_unknown_body">Non è stato possibile raggiungere il PC, e il motivo non è chiaro. Controlla che Elite Intel sia avviato.</string>
+</resources>

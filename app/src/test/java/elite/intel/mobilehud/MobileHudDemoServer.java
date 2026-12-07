@@ -38,6 +38,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *     <li>{@code s} - the game starts or stops (standby on the phone)</li>
  *     <li>{@code c} - recolour the overlay, or put the colours back</li>
  *     <li>{@code n} - turn the page of the bookmarks card, as "next page" does</li>
+ *     <li>{@code l} - the next of Elite Intel's languages; the server restarts so the phones hear it in the welcome</li>
  *     <li>{@code q} - quit</li>
  * </ul>
  * The same role as {@code overlay/test-feed.sh} for the overlay.
@@ -51,6 +52,9 @@ public final class MobileHudDemoServer {
             "how much fuel do we have", "Fuel at 72 percent. Enough for 9 more jumps.",
     };
 
+    /** Elite Intel's languages, as the welcome names them. */
+    private static final List<String> LANGUAGES = List.of("EN", "RU", "UK", "DE", "FR", "ES", "PT", "PTBZ", "IT");
+
     private MobileHudDemoServer() {
     }
 
@@ -58,6 +62,7 @@ public final class MobileHudDemoServer {
         AtomicBoolean inGame = new AtomicBoolean(true);
         AtomicInteger kills = new AtomicInteger(11);
         AtomicInteger page = new AtomicInteger();
+        AtomicInteger language = new AtomicInteger();
 
         HudObjectiveSource mission = () -> Optional.of(new HudObjective("mission", "MASSACRE", "HIP 21991", List.of(
                 HudRow.of("TARGET", "Pirates"),
@@ -80,7 +85,7 @@ public final class MobileHudDemoServer {
         HudFeed feed = new HudFeed(List.of(mission, route, bookmarks), Optional::empty, () -> "CMDR Demo",
                 () -> "Nomad", Map::of);
         MobileHudServer server = new MobileHudServer(MobileHudManager.getInstance(), feed, MobileHudServer.PORT,
-                inGame::get, () -> "EN", () -> "demo");
+                inGame::get, () -> LANGUAGES.get(language.get()), () -> "demo", new MobileHudAdvertiser());
         server.start();
         for (int i = 0; i < 50 && !server.state().listening(); i++) Thread.sleep(100);
         if (!server.state().listening()) {
@@ -102,7 +107,8 @@ public final class MobileHudDemoServer {
             feed.onAiResponse(new AiResponseLogEvent(SAYINGS[at + 1]));
         }, 2, 12, TimeUnit.SECONDS);
 
-        System.out.println("Commands: p = new code, s = game on/off, c = colours, n = next page, q = quit");
+        System.out.println("Commands: p = new code, s = game on/off, c = colours, n = next page, l = next language, "
+                + "q = quit");
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         boolean recoloured = false;
         String line;
@@ -116,11 +122,17 @@ public final class MobileHudDemoServer {
                     System.out.println(recoloured ? "Recoloured" : "Colours back");
                 }
                 case "n" -> System.out.println("Bookmarks page " + (page.updateAndGet(p -> (p + 1) % 3) + 1));
+                case "l" -> {
+                    String now = LANGUAGES.get(language.updateAndGet(l -> (l + 1) % LANGUAGES.size()));
+                    server.stop();
+                    server.start();
+                    System.out.println("Language " + now);
+                }
                 case "q" -> {
                     server.stop();
                     System.exit(0);
                 }
-                default -> System.out.println("p, s, c, n or q");
+                default -> System.out.println("p, s, c, n, l or q");
             }
         }
     }

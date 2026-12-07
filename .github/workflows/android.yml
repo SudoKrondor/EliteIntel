@@ -2,7 +2,8 @@ name: Android HUD app
 
 # The phone HUD app (android/): its unit tests and a debug build, on the release-train branches and every pull
 # request - but only when something it is built from changed: its own folder, the protocol's example messages its
-# tests share with the desktop (docs/integration/mobile-hud-fixtures), or this file. Everything else is tests.yml.
+# tests share with the desktop (docs/integration/mobile-hud-fixtures), the desktop labels its strings quote
+# (app/src/main/resources/i18n/gui*.properties), or this file. Everything else is tests.yml.
 # When the train rolls, update the branch list below along with tests.yml and CLAUDE.md.
 # Nothing leaves the runner: no artifact, no signing, no Play upload. Releases to Google Play are made by hand.
 
@@ -15,11 +16,13 @@ on:
     paths:
       - 'android/**'
       - 'docs/integration/mobile-hud-fixtures/**'
+      - 'app/src/main/resources/i18n/gui*.properties'
       - '.github/workflows/android.yml'
   pull_request:
     paths:
       - 'android/**'
       - 'docs/integration/mobile-hud-fixtures/**'
+      - 'app/src/main/resources/i18n/gui*.properties'
       - '.github/workflows/android.yml'
 
 concurrency:

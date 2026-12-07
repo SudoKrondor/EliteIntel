@@ -36,6 +36,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // WHY no language split: the app speaks the PC's language, not the phone's. Split by language, Google Play would
+    // install only the phone's strings, and a phone in English could never show Russian.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         compose = true
     }
@@ -46,6 +54,12 @@ android {
             it.systemProperty(
                 "elite.intel.mobilehud.fixtures",
                 rootProject.projectDir.resolve("../docs/integration/mobile-hud-fixtures").canonicalPath,
+            )
+            // The app's own strings, and the desktop's labels they quote, so a renamed button on the PC fails here.
+            it.systemProperty("elite.intel.hud.res", projectDir.resolve("src/main/res").canonicalPath)
+            it.systemProperty(
+                "elite.intel.desktop.i18n",
+                rootProject.projectDir.resolve("../app/src/main/resources/i18n").canonicalPath,
             )
         }
     }

@@ -9,6 +9,7 @@ import elite.intel.hud.store.StoredPairing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.Channel.Factory.CONFLATED
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +52,11 @@ sealed interface LinkState {
 
     data class Connecting(val pc: String, val pairing: Boolean) : LinkState
 
-    data class Connected(val hud: HudSnapshot) : LinkState
+    /**
+     * @param reconnecting the link dropped a moment ago and is being tried again: the cards are the last ones known,
+     *                     so a blip of a second or two does not throw the commander out of the cockpit
+     */
+    data class Connected(val hud: HudSnapshot, val reconnecting: Boolean = false) : LinkState
 
     /**
      * @param retrying the phone keeps trying by itself; otherwise the commander has to act first
@@ -71,30 +76,47 @@ class HudLink(
     private val clientVersion: String,
     private val deviceName: String,
     private val networkFacts: () -> NetworkFacts,
+    /** Called when the PC gives a token, and when it is found at a new address: either way, keep it. */
     private val onPaired: (StoredPairing) -> Unit,
+    private val finder: PcFinder,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) {
 
     private val mutableState = MutableStateFlow<LinkState>(LinkState.Idle)
     val state: StateFlow<LinkState> = mutableState.asStateFlow()
 
     private var job: Job? = null
+    private var holdExpiry: Job? = null
     private var target: LinkTarget? = null
 
     /** What the last session knew, so a reconnect starts from it rather than from a blank screen. */
     private var lastHud: HudSnapshot? = null
 
     fun connect(to: LinkTarget) {
+        holdExpiry?.cancel()
         job?.cancel()
         target = to
         job = scope.launch { run(to) }
     }
+
+    /** Wakes a wait between attempts, so the next one is made now. */
+    private val wake = Channel<Unit>(CONFLATED)
 
     /** Tries again at once, without waiting out the pause between attempts. */
     fun retryNow() {
         target?.let(::connect)
     }
 
+    /**
+     * The phone just joined a network: the next attempt is made now rather than after the pause, without going back
+     * to the connecting screen. Does nothing while connected, or when trying again cannot help.
+     */
+    fun networkAvailable() {
+        wake.trySend(Unit)
+    }
+
     fun stop() {
+        holdExpiry?.cancel()
         job?.cancel()
         job = null
         mutableState.value = LinkState.Idle
@@ -103,18 +125,63 @@ class HudLink(
     private suspend fun run(first: LinkTarget) {
         var current = first
         var failures = 0
+        var lastLook: Long? = null
+        // When a link that was up dropped; null while the screen should say why rather than hold the cockpit.
+        var droppedAt: Long? = null
+        // WHY only the first attempt: a retry that showed the connecting screen every time made the lost screen
+        // flicker between the two every few seconds for as long as the PC was away.
+        mutableState.value = LinkState.Connecting(current.pcName, current is LinkTarget.Pairing)
+        wake.tryReceive()
         while (currentCoroutineContext().isActive) {
-            mutableState.value = LinkState.Connecting(current.pcName, current is LinkTarget.Pairing)
             val end = session(current) { paired ->
                 // From now on this PC is a saved one: a retry says hello rather than pairing again.
                 current = LinkTarget.Saved(paired)
                 target = current
             }
-            mutableState.value = LinkState.Lost(end.reason, current.pcName, end.reason.retry)
+            if (end.wasConnected) droppedAt = if (end.reason == LostReason.LINK_LOST) clock() else null
+
+            // WHY before the screen changes: a PC that only moved must not flash "scan the code again" first.
+            val saved = current as? LinkTarget.Saved
+            if (saved != null && Rediscovery.worthLooking(end.reason) && Rediscovery.due(clock(), lastLook)) {
+                lastLook = clock()
+                val moved = lookFor(saved.pairing)
+                if (moved != null) {
+                    onPaired(moved)
+                    current = LinkTarget.Saved(moved)
+                    target = current
+                    failures = 0
+                    continue
+                }
+            }
+
+            val lost = LinkState.Lost(end.reason, current.pcName, end.reason.retry)
+            val dropped = droppedAt
+            val shown = lastHud?.takeIf { dropped != null && Reconnect.holdsCockpit(clock(), dropped, end.reason) }
+            holdExpiry?.cancel()
+            if (shown != null && dropped != null) {
+                val holding = LinkState.Connected(shown, reconnecting = true)
+                mutableState.value = holding
+                // WHY its own deadline: an attempt at an address that does not answer takes seconds to time out, and the
+                // cockpit must not outstay the hold waiting for it. A link back up in the meantime wins.
+                holdExpiry = scope.launch {
+                    delay(Reconnect.HOLD_MS - (clock() - dropped))
+                    mutableState.compareAndSet(holding, lost)
+                }
+            } else {
+                mutableState.value = lost
+                droppedAt = null
+            }
             if (!end.reason.retry) return
             failures = if (end.wasConnected) 1 else failures + 1
-            delay(backoffMs(failures))
+            withTimeoutOrNull(backoffMs(failures)) { wake.receive() }
         }
+    }
+
+    /** The pairing with the addresses the PC answers at now, or null if it was not found or has not moved. */
+    private suspend fun lookFor(pairing: StoredPairing): StoredPairing? {
+        val found = finder.find(pairing.fingerprint, Rediscovery.LOOK_FOR_MS) ?: return null
+        val moved = pairing.copy(addresses = Rediscovery.merge(found.addresses, pairing.addresses), port = found.port)
+        return moved.takeIf { it != pairing }
     }
 
     private class SessionEnd(val reason: LostReason, val wasConnected: Boolean)

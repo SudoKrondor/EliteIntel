@@ -82,9 +82,19 @@ The client connects and sends `hud.hello` first:
 {"version": 1, "type": "hud.hello", "token": "b64url-32-random-bytes", "client": "elite-intel-android", "clientVersion": "1.0.0"}
 ```
 
-If the PC's address changed, the client may look for it with mDNS (DNS-SD service type `_eliteintel-hud._tcp`, with
-the certificate fingerprint in the TXT record `f`) before it asks the user to scan again. A server that cannot
-advertise yet is still reachable by the addresses from the QR code.
+If the PC's address changed, the client may look for it with mDNS before it asks the user to scan again. While it
+listens, the server advertises the DNS-SD service type `_eliteintel-hud._tcp`, instance name the PC's name, on its
+port, with two TXT records:
+
+| Key | Value |
+|---|---|
+| `f` | The certificate fingerprint, as in the QR code |
+| `v` | The protocol version, as in every message |
+
+It answers on one IPv4 address per /24 subnet, the best one (wired before Wi-Fi), so a PC on the same network twice
+answers once. A client takes only a service whose `f` is the fingerprint it pinned, and still checks the certificate
+when it connects: the advertisement says where to look, never whom to trust. A server that cannot advertise is still
+reachable by the addresses from the QR code.
 
 ---
 
