@@ -1,5 +1,6 @@
 package elite.intel.hud.link
 
+import android.annotation.SuppressLint
 import java.security.MessageDigest
 import java.security.cert.Certificate
 import java.security.cert.CertificateException
@@ -14,6 +15,9 @@ class CertificateMismatchException : CertificateException("not the paired PC")
  * Trusts exactly one certificate: the PC's, known by the fingerprint the QR code carried. No certificate authority
  * and no host name is involved: a PC on a home network has neither, and the fingerprint already says which PC it is.
  */
+// WHY suppressed: lint warns of trust managers that skip validation. This one validates more strictly than the default:
+// one certificate, by its SHA-256, refused otherwise.
+@SuppressLint("CustomX509TrustManager")
 class PinnedCertificate(private val fingerprint: String) : X509TrustManager {
 
     override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {

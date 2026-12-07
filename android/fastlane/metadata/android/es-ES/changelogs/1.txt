@@ -1,0 +1,1 @@
+Primera versión: las tarjetas del HUD de Elite Intel en tu teléfono, vinculado a tu PC con un código QR.

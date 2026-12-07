@@ -46,3 +46,38 @@ fun readNetworkFacts(context: Context): NetworkFacts {
     }
     return NetworkFacts(onLocalNetwork, LocalNetworkPermission.granted(context), subnets)
 }
+
+/**
+ * The phone's side of `PhoneDiagnostics`: what it is and what network it is on now. Read when it says hello, so the
+ * network is the one that got through.
+ */
+data class DeviceFacts(
+    val model: String,
+    val android: String,
+    val sdk: Int,
+    val screen: String,
+    val network: List<String>,
+    val localNetwork: Boolean,
+)
+
+fun readDeviceFacts(context: Context): DeviceFacts {
+    val connectivity = context.getSystemService(ConnectivityManager::class.java)
+    val kinds = sortedSetOf<String>()
+    @Suppress("DEPRECATION")
+    for (network in connectivity.allNetworks) {
+        val capabilities = connectivity.getNetworkCapabilities(network) ?: continue
+        if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) kinds += "wifi"
+        if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) kinds += "ethernet"
+        if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) kinds += "cellular"
+        if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) kinds += "vpn"
+    }
+    val metrics = context.resources.displayMetrics
+    return DeviceFacts(
+        model = "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
+        android = Build.VERSION.RELEASE ?: "",
+        sdk = Build.VERSION.SDK_INT,
+        screen = "${metrics.widthPixels}x${metrics.heightPixels} ${metrics.densityDpi}dpi",
+        network = kinds.toList(),
+        localNetwork = LocalNetworkPermission.granted(context),
+    )
+}

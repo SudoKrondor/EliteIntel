@@ -16,6 +16,7 @@ import elite.intel.ui.event.*;
 import elite.intel.ui.overlay.HudOverlayPresence;
 import elite.intel.ui.overlay.HudOverlaySettingsDialog;
 import elite.intel.ui.support.AiSetupReport;
+import elite.intel.mobilehud.MobileHudReport;
 import elite.intel.ui.support.PronunciationReport;
 import elite.intel.ui.support.SupportBundle;
 import elite.intel.ui.support.SupportBundleLock;
@@ -463,7 +464,8 @@ public class AiTabPanel extends JPanel {
                 LmStudioSupport::render,
                 // Taken by the bundle worker, so the memory is what VEGA held when the bundle was written.
                 VegaMemoryDump::render,
-                PronunciationReport::render);
+                PronunciationReport::render,
+                MobileHudReport::render);
     }
 
     /**

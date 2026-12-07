@@ -41,16 +41,10 @@ object AppLanguage {
 /** Draws [content] with the app's strings in [language]; null or unknown keeps the phone's language. */
 @Composable
 fun InLanguage(language: String?, content: @Composable () -> Unit) {
-    val base = LocalContext.current
-    val baseConfiguration = LocalConfiguration.current
-    val locale = AppLanguage.localeOf(language)
-    if (locale == null) {
+    val localized = localizedContext(language)
+    if (localized == null) {
         content()
         return
-    }
-    val localized = remember(base, baseConfiguration, locale) {
-        val configuration = Configuration(baseConfiguration).apply { setLocale(locale) }
-        LocalizedContext(base, base.createConfigurationContext(configuration).resources, configuration)
     }
     CompositionLocalProvider(
         LocalContext provides localized,
@@ -58,6 +52,21 @@ fun InLanguage(language: String?, content: @Composable () -> Unit) {
         LocalResources provides localized.resources,
         content = content,
     )
+}
+
+/** The app's strings in [language], for what must read them outside [InLanguage]. */
+@Composable
+fun resourcesIn(language: String?): Resources = localizedContext(language)?.resources ?: LocalResources.current
+
+@Composable
+private fun localizedContext(language: String?): LocalizedContext? {
+    val base = LocalContext.current
+    val baseConfiguration = LocalConfiguration.current
+    val locale = AppLanguage.localeOf(language) ?: return null
+    return remember(base, baseConfiguration, locale) {
+        val configuration = Configuration(baseConfiguration).apply { setLocale(locale) }
+        LocalizedContext(base, base.createConfigurationContext(configuration).resources, configuration)
+    }
 }
 
 /**

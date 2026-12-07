@@ -119,21 +119,24 @@ object HudMessages {
         }
     }
 
-    fun pair(code: String, device: String, clientVersion: String): String = buildJsonObject {
-        put("version", PROTOCOL_VERSION)
-        put("type", "hud.pair")
-        put("code", code)
-        put("device", device)
-        put("client", CLIENT_NAME)
-        put("clientVersion", clientVersion)
-    }.toString()
+    fun pair(code: String, device: String, clientVersion: String, diagnostics: PhoneDiagnostics? = null): String =
+        buildJsonObject {
+            put("version", PROTOCOL_VERSION)
+            put("type", "hud.pair")
+            put("code", code)
+            put("device", device)
+            put("client", CLIENT_NAME)
+            put("clientVersion", clientVersion)
+            if (diagnostics != null) put("diagnostics", diagnostics.toJson())
+        }.toString()
 
-    fun hello(token: String, clientVersion: String): String = buildJsonObject {
+    fun hello(token: String, clientVersion: String, diagnostics: PhoneDiagnostics? = null): String = buildJsonObject {
         put("version", PROTOCOL_VERSION)
         put("type", "hud.hello")
         put("token", token)
         put("client", CLIENT_NAME)
         put("clientVersion", clientVersion)
+        if (diagnostics != null) put("diagnostics", diagnostics.toJson())
     }.toString()
 
     fun pong(t: Long): String = buildJsonObject {

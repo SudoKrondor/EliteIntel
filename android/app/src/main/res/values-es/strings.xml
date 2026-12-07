@@ -16,7 +16,7 @@
     <string name="link_established">ENLACE ACTIVO</string>
     <string name="standby">EN ESPERA</string>
     <string name="standby_waiting">Esperando a Elite Dangerous</string>
-    <string name="hint_pair_again">Mantén pulsado en cualquier sitio para volver a vincular</string>
+    <string name="hint_menu">Mantén pulsado en cualquier sitio para abrir el menú</string>
 
     <string name="cockpit_live">EN VIVO</string>
     <string name="cockpit_no_cards">Nada que mostrar todavía. Las tarjetas aparecen aquí cuando Elite Intel tiene algo que decirte.</string>
@@ -55,4 +55,47 @@
     <string name="lost_client_bug_body">Esta app envió algo que Elite Intel no acepta. Por favor, infórmalo.</string>
     <string name="lost_unknown">No se puede llegar al PC</string>
     <string name="lost_unknown_body">No se pudo llegar al PC, y el motivo no está claro. Comprueba que Elite Intel esté abierto.</string>
+
+    <string name="menu_pair_again">VOLVER A VINCULAR</string>
+    <string name="menu_forget">OLVIDAR ESTE PC</string>
+    <string name="menu_forget_confirm">TOCA OTRA VEZ PARA OLVIDAR</string>
+    <string name="menu_brightness">BRILLO %1$d %%</string>
+    <string name="menu_about">ACERCA DE</string>
+    <string name="menu_close">CERRAR</string>
+
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_disclaimer">Muestra el HUD de Elite Intel que se ejecuta en tu PC. Sin relación con Frontier Developments plc ni respaldada por ella. Elite Dangerous es una marca de Frontier Developments plc.</string>
+    <string name="about_licences">LICENCIAS DE CÓDIGO ABIERTO</string>
+    <string name="about_back">Toca para volver</string>
+
+    <string name="scan_demo">¿Aún sin PC? Toca aquí para ver una demo</string>
+
+    <string name="menu_end_demo">SALIR DE LA DEMO</string>
+
+    <string name="demo_tag">DEMO · DATOS INVENTADOS</string>
+    <string name="demo_mission">MASACRE</string>
+    <string name="demo_target">OBJETIVO</string>
+    <string name="demo_pirates">Piratas</string>
+    <string name="demo_kills">BAJAS</string>
+    <string name="demo_stack">PILA</string>
+    <string name="demo_reward">RECOMPENSA</string>
+    <string name="demo_reward_value">48,2 M CR</string>
+    <string name="demo_shields">ESCUDOS</string>
+    <string name="demo_shields_up">ACTIVOS</string>
+    <string name="demo_offline">DESACTIVADOS</string>
+    <string name="demo_route">RUTA</string>
+    <string name="demo_jumps">4 SALTOS</string>
+    <string name="demo_next">SIGUIENTE</string>
+    <string name="demo_star">ESTRELLA</string>
+    <string name="demo_scoopable">K (recolectable)</string>
+    <string name="demo_fuel">COMBUSTIBLE</string>
+    <string name="demo_bookmarks">MARCADORES</string>
+    <string name="demo_say_1">solicitar atraque</string>
+    <string name="demo_reply_1">Atraque autorizado en Jameson Memorial, plataforma 12.</string>
+    <string name="demo_say_2">cuánto combustible tenemos</string>
+    <string name="demo_reply_2">Combustible al 72 por ciento. Suficiente para 9 saltos más.</string>
+    <string name="demo_say_3">dónde vendo paladio</string>
+    <string name="demo_reply_3">Mejor precio a menos de 20 años luz: Hutton Orbital, 1,2 millones de créditos la tonelada.</string>
+    <string name="demo_say_4">traza una ruta a Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Ruta trazada: 4 saltos hasta Shinrarta Dezhra.</string>
 </resources>

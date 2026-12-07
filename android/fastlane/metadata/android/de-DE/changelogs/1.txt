@@ -1,0 +1,1 @@
+Erste Version: die HUD-Karten von Elite Intel auf deinem Handy, per QR-Code mit deinem PC gekoppelt.

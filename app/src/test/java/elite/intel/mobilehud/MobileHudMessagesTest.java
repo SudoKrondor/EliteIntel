@@ -113,13 +113,26 @@ class MobileHudMessagesTest {
     void thePhoneMessagesInTheProtocolParse() throws Exception {
         MobileHudMessages.ClientMessage pair = MobileHudMessages.parse(fixture("pair.json"));
         assertEquals(new MobileHudMessages.ClientMessage(1, "hud.pair", "K7Q2-9XFM", null, "Pixel 7",
-                "elite-intel-android", "1.0.0"), pair);
+                "elite-intel-android", "1.0.0", null), pair);
 
         MobileHudMessages.ClientMessage hello = MobileHudMessages.parse(fixture("hello.json"));
         assertEquals("hud.hello", hello.type());
         assertEquals("b64url-32-random-bytes", hello.token());
 
         assertEquals("hud.pong", MobileHudMessages.parse(fixture("pong.json")).type());
+
+        MobileHudMessages.ClientMessage told = MobileHudMessages.parse(fixture("hello-diagnostics.json"));
+        assertEquals("Google Pixel 7 Pro", told.diagnostics().get("model").getAsString());
+        assertEquals(3, told.diagnostics().getAsJsonObject("failures").get("BLOCKED").getAsInt());
+    }
+
+    @Test
+    void diagnosticsThatAreNotAShortObjectAreDropped() throws Exception {
+        String hello = "{\"version\": 1, \"type\": \"hud.hello\", \"token\": \"t\", \"diagnostics\": ";
+        assertNull(MobileHudMessages.parse(hello + "\"text\"}").diagnostics());
+        String huge = "{\"model\": \"" + "x".repeat(MobileHudMessages.DIAGNOSTICS_MAX_CHARS) + "\"}";
+        assertNull(MobileHudMessages.parse(hello + huge + "}").diagnostics());
+        assertEquals("hud.hello", MobileHudMessages.parse(hello + huge + "}").type(), "the hello itself still counts");
     }
 
     @Test

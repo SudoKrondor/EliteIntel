@@ -16,7 +16,7 @@
     <string name="link_established">LIAISON ÉTABLIE</string>
     <string name="standby">EN VEILLE</string>
     <string name="standby_waiting">En attente d\'Elite Dangerous</string>
-    <string name="hint_pair_again">Appui long n\'importe où pour appairer à nouveau</string>
+    <string name="hint_menu">Appui long n\'importe où pour le menu</string>
 
     <string name="cockpit_live">DIRECT</string>
     <string name="cockpit_no_cards">Rien à afficher pour l\'instant. Les cartes apparaissent ici dès qu\'Elite Intel a quelque chose à vous dire.</string>
@@ -55,4 +55,47 @@
     <string name="lost_client_bug_body">Cette appli a envoyé quelque chose qu\'Elite Intel n\'accepte pas. Merci de le signaler.</string>
     <string name="lost_unknown">PC injoignable</string>
     <string name="lost_unknown_body">Le PC n\'a pas pu être joint, et la raison n\'est pas claire. Vérifiez qu\'Elite Intel est lancé.</string>
+
+    <string name="menu_pair_again">APPAIRER À NOUVEAU</string>
+    <string name="menu_forget">OUBLIER CE PC</string>
+    <string name="menu_forget_confirm">TOUCHEZ ENCORE POUR OUBLIER</string>
+    <string name="menu_brightness">LUMINOSITÉ %1$d %%</string>
+    <string name="menu_about">À PROPOS</string>
+    <string name="menu_close">FERMER</string>
+
+    <string name="about_version">Version %1$s</string>
+    <string name="about_disclaimer">Affiche le HUD d\'Elite Intel qui tourne sur votre PC. Ni affiliée à Frontier Developments plc, ni approuvée par elle. Elite Dangerous est une marque de Frontier Developments plc.</string>
+    <string name="about_licences">LICENCES OPEN SOURCE</string>
+    <string name="about_back">Touchez pour revenir</string>
+
+    <string name="scan_demo">Pas encore de PC ? Touchez ici pour une démo</string>
+
+    <string name="menu_end_demo">QUITTER LA DÉMO</string>
+
+    <string name="demo_tag">DÉMO · DONNÉES FICTIVES</string>
+    <string name="demo_mission">MASSACRE</string>
+    <string name="demo_target">CIBLE</string>
+    <string name="demo_pirates">Pirates</string>
+    <string name="demo_kills">ÉLIMINATIONS</string>
+    <string name="demo_stack">PILE</string>
+    <string name="demo_reward">RÉCOMPENSE</string>
+    <string name="demo_reward_value">48,2 M CR</string>
+    <string name="demo_shields">BOUCLIERS</string>
+    <string name="demo_shields_up">ACTIFS</string>
+    <string name="demo_offline">HORS LIGNE</string>
+    <string name="demo_route">ITINÉRAIRE</string>
+    <string name="demo_jumps">4 SAUTS</string>
+    <string name="demo_next">SUIVANT</string>
+    <string name="demo_star">ÉTOILE</string>
+    <string name="demo_scoopable">K (écopable)</string>
+    <string name="demo_fuel">CARBURANT</string>
+    <string name="demo_bookmarks">FAVORIS</string>
+    <string name="demo_say_1">demande d\'appontage</string>
+    <string name="demo_reply_1">Appontage autorisé à Jameson Memorial, plateforme 12.</string>
+    <string name="demo_say_2">combien de carburant nous reste-t-il</string>
+    <string name="demo_reply_2">Carburant à 72 pour cent. Assez pour 9 sauts de plus.</string>
+    <string name="demo_say_3">où vendre du palladium</string>
+    <string name="demo_reply_3">Meilleur prix à moins de 20 années-lumière : Hutton Orbital, 1,2 million de crédits la tonne.</string>
+    <string name="demo_say_4">trace un itinéraire vers Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Itinéraire tracé : 4 sauts jusqu\'à Shinrarta Dezhra.</string>
 </resources>

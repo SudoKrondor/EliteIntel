@@ -194,10 +194,18 @@ public final class MobileHudMessages {
      * @param device        the name the phone gives itself, for {@code hud.pair}
      * @param client        the client program, e.g. {@code elite-intel-android}
      * @param clientVersion that program's version
+     * @param diagnostics   what the phone says about itself, for {@code hud.pair} and {@code hud.hello}: kept for the
+     *                      support bundle, never acted on. Null when absent, not an object, or longer than
+     *                      {@link #DIAGNOSTICS_MAX_CHARS}
      */
     record ClientMessage(int version, String type, String code, String token, String device, String client,
-                         String clientVersion) {
+                         String clientVersion, JsonObject diagnostics) {
     }
+
+    /**
+     * A phone's diagnostics are a dozen short fields. Anything much longer is not a phone of ours, and is not stored.
+     */
+    static final int DIAGNOSTICS_MAX_CHARS = 4096;
 
     /**
      * Thrown for text that is not a message a phone may send. The connection is closed with {@code bad message}.
@@ -226,7 +234,13 @@ public final class MobileHudMessages {
             throw new BadMessage("version is not a number");
         }
         return new ClientMessage(version, type, string(json, "code"), string(json, "token"), string(json, "device"),
-                string(json, "client"), string(json, "clientVersion"));
+                string(json, "client"), string(json, "clientVersion"), diagnostics(json));
+    }
+
+    private static JsonObject diagnostics(JsonObject json) {
+        JsonElement value = json.get("diagnostics");
+        if (value == null || !value.isJsonObject()) return null;
+        return value.toString().length() <= DIAGNOSTICS_MAX_CHARS ? value.getAsJsonObject() : null;
     }
 
     private static String string(JsonObject json, String field) {

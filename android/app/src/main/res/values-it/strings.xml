@@ -16,7 +16,7 @@
     <string name="link_established">LINK STABILITO</string>
     <string name="standby">STANDBY</string>
     <string name="standby_waiting">In attesa di Elite Dangerous</string>
-    <string name="hint_pair_again">Tieni premuto ovunque per associare di nuovo</string>
+    <string name="hint_menu">Tieni premuto ovunque per il menu</string>
 
     <string name="cockpit_live">LIVE</string>
     <string name="cockpit_no_cards">Ancora niente da mostrare. Le schede compaiono qui quando Elite Intel ha qualcosa da dirti.</string>
@@ -55,4 +55,47 @@
     <string name="lost_client_bug_body">Questa app ha inviato qualcosa che Elite Intel non accetta. Per favore segnalalo.</string>
     <string name="lost_unknown">PC non raggiungibile</string>
     <string name="lost_unknown_body">Non è stato possibile raggiungere il PC, e il motivo non è chiaro. Controlla che Elite Intel sia avviato.</string>
+
+    <string name="menu_pair_again">ASSOCIA DI NUOVO</string>
+    <string name="menu_forget">DIMENTICA QUESTO PC</string>
+    <string name="menu_forget_confirm">TOCCA ANCORA PER DIMENTICARE</string>
+    <string name="menu_brightness">LUMINOSITÀ %1$d %%</string>
+    <string name="menu_about">INFORMAZIONI</string>
+    <string name="menu_close">CHIUDI</string>
+
+    <string name="about_version">Versione %1$s</string>
+    <string name="about_disclaimer">Mostra l\'HUD di Elite Intel in esecuzione sul tuo PC. Non affiliata a Frontier Developments plc né approvata da essa. Elite Dangerous è un marchio di Frontier Developments plc.</string>
+    <string name="about_licences">LICENZE OPEN SOURCE</string>
+    <string name="about_back">Tocca per tornare indietro</string>
+
+    <string name="scan_demo">Ancora nessun PC? Tocca qui per una demo</string>
+
+    <string name="menu_end_demo">ESCI DALLA DEMO</string>
+
+    <string name="demo_tag">DEMO · DATI INVENTATI</string>
+    <string name="demo_mission">MASSACRO</string>
+    <string name="demo_target">BERSAGLIO</string>
+    <string name="demo_pirates">Pirati</string>
+    <string name="demo_kills">UCCISIONI</string>
+    <string name="demo_stack">PILA</string>
+    <string name="demo_reward">RICOMPENSA</string>
+    <string name="demo_reward_value">48,2 M CR</string>
+    <string name="demo_shields">SCUDI</string>
+    <string name="demo_shields_up">ATTIVI</string>
+    <string name="demo_offline">DISATTIVATI</string>
+    <string name="demo_route">ROTTA</string>
+    <string name="demo_jumps">4 SALTI</string>
+    <string name="demo_next">PROSSIMO</string>
+    <string name="demo_star">STELLA</string>
+    <string name="demo_scoopable">K (raccoglibile)</string>
+    <string name="demo_fuel">CARBURANTE</string>
+    <string name="demo_bookmarks">SEGNALIBRI</string>
+    <string name="demo_say_1">richiedi attracco</string>
+    <string name="demo_reply_1">Attracco autorizzato a Jameson Memorial, piattaforma 12.</string>
+    <string name="demo_say_2">quanto carburante abbiamo</string>
+    <string name="demo_reply_2">Carburante al 72 percento. Basta per altri 9 salti.</string>
+    <string name="demo_say_3">dove vendo il palladio</string>
+    <string name="demo_reply_3">Prezzo migliore entro 20 anni luce: Hutton Orbital, 1,2 milioni di crediti a tonnellata.</string>
+    <string name="demo_say_4">traccia una rotta per Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Rotta tracciata: 4 salti fino a Shinrarta Dezhra.</string>
 </resources>

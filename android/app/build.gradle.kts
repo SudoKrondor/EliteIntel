@@ -14,20 +14,39 @@ android {
     }
 
     defaultConfig {
-        // Placeholder until the store listing is decided (docs/MOBILE_HUD.md, open questions). It can change freely
-        // until the first upload to Play, and never after.
+        // Final (decided 2026-12-06): Play never lets it change after the first upload.
         applicationId = "io.github.sudokrondor.eliteintel.hud"
         minSdk = 28
         // 37 brings Android 17's local network permission, which the app asks for (see LocalNetworkPermission).
         targetSdk = 37
+        // Raise versionCode by one for every upload to Play, whatever the track: Play refuses a code it has seen.
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        // The upload key. Play App Signing keeps the key the app is really signed with; this one only proves an upload
+        // came from us, and Google can replace it if it is lost. It never enters the repo: its four values come from
+        // ~/.gradle/gradle.properties (see docs/MOBILE_HUD.md, Release).
+        val store = providers.gradleProperty("eliteIntelHud.uploadStoreFile").orNull
+        if (store != null) {
+            create("upload") {
+                storeFile = file(store)
+                storePassword = providers.gradleProperty("eliteIntelHud.uploadStorePassword").get()
+                keyAlias = providers.gradleProperty("eliteIntelHud.uploadKeyAlias").get()
+                keyPassword = providers.gradleProperty("eliteIntelHud.uploadKeyPassword").get()
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // WHY the debug key without an upload key: the minified build can then be installed and tried on a phone
+            // on any machine. Play refuses anything signed with a debug key, so such a build can never be uploaded.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
 

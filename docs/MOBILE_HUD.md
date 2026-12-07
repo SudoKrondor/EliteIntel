@@ -84,7 +84,8 @@ Static lines in one colour for a four-hour session will burn into an OLED screen
 
 Full screen with the system bars hidden (immersive), and the screen kept on while connected. Landscape and portrait
 both work, with a layout for each. Brightness is set inside the app, because a dark room wants the display dimmer
-than the phone's own setting allows.
+than the phone's own setting allows: the menu steps it through 100, 75, 50 and 30 percent by laying black over the
+cockpit, and the phone remembers it.
 
 ---
 
@@ -133,6 +134,26 @@ older lines show above it, dimmed.
 
 Connected, but the game is not running: the phone shows a standby screen, the ship's display at rest, instead of an
 empty pager.
+
+### The menu
+
+A long press anywhere opens the menu, drawn like the rest of the HUD in rows big enough to hit without aiming:
+**pair again** (opens the camera, keeping the current PC until a new one is paired), **forget this PC** (needs a
+second tap within 4 seconds, because only the PC can undo it), **brightness**, **about**, and close. A tap off the
+rows closes it too, as does Back. **About** shows the version, the disclaimer that the app has no link with
+Frontier, and the licences of what it is built from (Apache 2.0, and the SIL Open Font License for Exo 2), with
+their full texts. In the demo, **end demo** takes the place of pair again, and forget this PC is not offered.
+
+### Demo
+
+The camera screen offers a demo ("No PC yet? Tap here to see a demo"), for whoever has no PC to pair: Play's
+reviewers, and a commander deciding whether the app is worth setting up. It works without the camera permission. The
+demo draws the real cockpit from made-up cards - a massacre mission counting kills, a route, bookmarks - and a
+conversation typing in; within each two-minute loop the shields go down for a while (a critical row) and the route
+becomes the live card (the pager follows it). Its words are the app's, in the app's language (`demo_*` strings), and
+**DEMO · MADE-UP DATA** stays on screen above the page dots, so no screenshot of it passes for the real thing. Back
+or end demo goes to the camera; it never connects to anything, and a pairing link opened from the phone's camera
+app ends it. Built from a pure script (`demo.DemoScript`, a function of the step) so a test walks it.
 
 ---
 
@@ -224,6 +245,14 @@ JmDNS, one responder per subnet on its best address); the details are in the
   where in Windows Settings to make it Private (`WindowsNetworkProfiles`: PowerShell's `Get-NetConnectionProfile`,
   asked on the server's own thread when it starts, when the PC's addresses move, and every two minutes);
 - the last failed attempt it saw, for example a phone that tried a forgotten token.
+
+**The support bundle** gets `mobile-hud.txt` (`MobileHudReport`): the switch, the port, the addresses in the QR code
+and those mDNS answers on, any Public networks, the last ten phones turned away and why, and each paired phone with
+what it last said about itself. A phone that fails cannot report anything, so it counts its failed attempts by
+reason and tells the PC in its next hello, with its model, Android version, effects tier, network and which address
+answered (the protocol's [Diagnostics](integration/MobileHudProtocol.md#diagnostics)). The PC keeps the latest per
+phone (`mobile_hud_device.diagnostics`, migration `20004`). Phones are numbered in the bundle, never named: the name
+a phone gives itself is often its owner's.
 
 ### Windows Firewall
 
@@ -331,8 +360,9 @@ Slice 2, built 2026-12-06:
 - **Developer verification.** Google is rolling out a rule that certified phones install only apps from verified
   developers: four countries since September 2026, everywhere in 2027. A Play account is verified, and an app
   published through it is registered, so this costs us nothing. It is one more reason not to hand out loose APKs.
-- **The store listing** must not suggest any link with Frontier. **The data safety form** is short: the app collects
-  nothing and talks only to the commander's own PC.
+- **The store listing** must not suggest any link with Frontier. **The data safety form** declares one thing: the
+  diagnostics the phone tells the PC for its support bundle (see the protocol's *Diagnostics*). The app talks only to
+  the commander's own PC. Every answer is in [MOBILE_HUD_RELEASE.md](MOBILE_HUD_RELEASE.md).
 - **A yearly update** at least, because Play requires apps to target a recent Android version.
 
 ---
@@ -353,8 +383,8 @@ Slice 2, built 2026-12-06:
    at once: pairing by link, cards, paging, recolouring, standby, the transcript in both orientations, signal lost
    and reconnecting by itself, and on the Pixel the local network permission asked, refused for good (the screen
    names it and a tap opens the app's settings page) and allowed again. Pairing by camera, from the QR code the
-   demo server prints in a terminal, checked by hand. Until the menu exists, a long press anywhere goes back to the
-   camera to pair again.
+   demo server prints in a terminal, checked by hand. (A long press went back to the camera until slice 6 gave it
+   the menu.)
 4. **The cockpit look.** The font, the three effect tiers, the animations, the live beacon, the edge pulse, going
    back by itself, double-tap, burn-in drift. **Built 2026-12-06** (`ui.fx`, `CockpitScreen`, `Ceremony`,
    `Ambient`), and checked against the demo server on the Pixel 7 Pro, with each tier forced in turn, and on the
@@ -362,7 +392,7 @@ Slice 2, built 2026-12-06:
    by itself after 20 seconds, double-tap, typing, a WARN row's one pulse and a CRITICAL row's slow one, signal lost
    and "LINK ESTABLISHED", in both orientations, keeping the card on screen as the phone turns. The full tier holds
    60 frames a second on the Samsung's mid-range GPU (median 11 ms of GPU time a frame, 1.5% janky). Brightness inside the
-   app waits for the menu (an open question).
+   app came with the menu in slice 6.
 5. **Staying connected.** Finding the PC again with mDNS when its address changes, the Windows Public-network
    warning, polishing reconnection, and the nine languages. **Built 2026-12-06**, and checked against the demo server:
    on the Pixel 7 Pro, a saved address made dead by hand was replaced by the PC's real one, found over mDNS, within
@@ -372,7 +402,19 @@ Slice 2, built 2026-12-06:
    Wi-Fi comes back (turning Wi-Fi off would have cut the wireless debugging), and the Public-network warning, which
    needs Windows.
 6. **Release.** Play App Signing, the listing, the closed test, the gh-pages page, then production. Opening the
-   account can start at any time, and should start early.
+   account can start at any time, and should start early. The steps and every Play Console answer are in
+   [MOBILE_HUD_RELEASE.md](MOBILE_HUD_RELEASE.md). **In progress.** The Play Console account was opened 2026-12-06,
+   its identity check pending. Built 2026-12-06: the menu (pair again, forget this PC, brightness, about with the
+   licences), release signing with an upload key kept outside the repository, phone backups excluded, the listing
+   in nine languages with its icon, feature graphic and screenshots, and the site's page and privacy policy in six
+   languages (on the V2.0 site branch). Checked on both phones with the R8-shrunk release build against the demo
+   server: the menu in both orientations, brightness stepping and kept across a restart, About scrolling through the
+   licences, Back from About to the menu to the cockpit, and forgetting the PC then pairing again. The demo, built
+   the same day for Play's reviewers, checked on the Pixel in both orientations and in Russian: its button on the
+   camera screen, kills counting, the shields' critical row, the route going live and the pager following it, the
+   conversation typing in, the DEMO tag, end demo and Back to the camera, and Back from there to the paired PC.
+   Also built the same day: the diagnostics a phone tells the PC for the support bundle (see *Signal lost, and
+   why*), which the listing, the privacy policy and the data safety form now declare. Left: the upload key, the Play Console forms, the closed test and production.
 
 ---
 
@@ -385,7 +427,6 @@ shown, on the overlay and on the phone. The `radio` colour role in the overlay s
 
 ## Open questions
 
-- **The app's name, and its Play application ID.** The ID can never change once published. Slice 3 builds with a
-  placeholder, `io.github.sudokrondor.eliteintel.hud`, and the name "Elite Intel HUD".
-- **The app's menu** (brightness, pair again, forget this PC, about): opened by a long press, drawn like everything
-  else.
+Settled 2026-12-06: the name is **Elite Intel HUD** and the application ID `io.github.sudokrondor.eliteintel.hud`
+(permanent from the first upload); the menu was built in slice 6; and a demo answers Play's review of an app that
+needs a desktop program (see Demo).

@@ -16,7 +16,7 @@
     <string name="link_established">СВЯЗЬ ЕСТЬ</string>
     <string name="standby">ОЖИДАНИЕ</string>
     <string name="standby_waiting">Ждём Elite Dangerous</string>
-    <string name="hint_pair_again">Долгое нажатие в любом месте — подключить заново</string>
+    <string name="hint_menu">Долгое нажатие в любом месте — меню</string>
 
     <string name="cockpit_live">СЕЙЧАС</string>
     <string name="cockpit_no_cards">Пока нечего показать. Карточки появятся здесь, когда Elite Intel будет что вам сообщить.</string>
@@ -55,4 +55,47 @@
     <string name="lost_client_bug_body">Приложение отправило то, что Elite Intel не принимает. Пожалуйста, сообщите об этом.</string>
     <string name="lost_unknown">ПК недоступен</string>
     <string name="lost_unknown_body">Не удалось связаться с ПК, и причина неясна. Проверьте, что Elite Intel запущен.</string>
+
+    <string name="menu_pair_again">ПОДКЛЮЧИТЬ ЗАНОВО</string>
+    <string name="menu_forget">ЗАБЫТЬ ЭТОТ ПК</string>
+    <string name="menu_forget_confirm">НАЖМИТЕ ЕЩЁ РАЗ, ЧТОБЫ ЗАБЫТЬ</string>
+    <string name="menu_brightness">ЯРКОСТЬ %1$d %%</string>
+    <string name="menu_about">О ПРИЛОЖЕНИИ</string>
+    <string name="menu_close">ЗАКРЫТЬ</string>
+
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_disclaimer">Показывает HUD Elite Intel, запущенного на вашем ПК. Не связано с Frontier Developments plc и не одобрено ею. Elite Dangerous — товарный знак Frontier Developments plc.</string>
+    <string name="about_licences">ЛИЦЕНЗИИ ОТКРЫТОГО ПО</string>
+    <string name="about_back">Нажмите, чтобы вернуться</string>
+
+    <string name="scan_demo">ПК ещё нет? Нажмите здесь, чтобы увидеть демо</string>
+
+    <string name="menu_end_demo">ВЫЙТИ ИЗ ДЕМО</string>
+
+    <string name="demo_tag">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ</string>
+    <string name="demo_mission">ЗАЧИСТКА</string>
+    <string name="demo_target">ЦЕЛЬ</string>
+    <string name="demo_pirates">Пираты</string>
+    <string name="demo_kills">УБИТО</string>
+    <string name="demo_stack">ПАКЕТ</string>
+    <string name="demo_reward">НАГРАДА</string>
+    <string name="demo_reward_value">48,2 млн CR</string>
+    <string name="demo_shields">ЩИТЫ</string>
+    <string name="demo_shields_up">В НОРМЕ</string>
+    <string name="demo_offline">ОТКЛЮЧЕНЫ</string>
+    <string name="demo_route">МАРШРУТ</string>
+    <string name="demo_jumps">4 ПРЫЖКА</string>
+    <string name="demo_next">ДАЛЕЕ</string>
+    <string name="demo_star">ЗВЕЗДА</string>
+    <string name="demo_scoopable">K (заправка)</string>
+    <string name="demo_fuel">ТОПЛИВО</string>
+    <string name="demo_bookmarks">ЗАКЛАДКИ</string>
+    <string name="demo_say_1">запроси стыковку</string>
+    <string name="demo_reply_1">Стыковка с Jameson Memorial разрешена, площадка 12.</string>
+    <string name="demo_say_2">сколько у нас топлива</string>
+    <string name="demo_reply_2">Топливо на 72 процентах. Хватит ещё на 9 прыжков.</string>
+    <string name="demo_say_3">где продать палладий</string>
+    <string name="demo_reply_3">Лучшая цена в пределах 20 световых лет: Hutton Orbital, 1,2 миллиона кредитов за тонну.</string>
+    <string name="demo_say_4">проложи маршрут до Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Маршрут проложен: 4 прыжка до Shinrarta Dezhra.</string>
 </resources>

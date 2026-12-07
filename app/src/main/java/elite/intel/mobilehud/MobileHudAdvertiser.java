@@ -48,6 +48,9 @@ final class MobileHudAdvertiser {
     private String fingerprint;
     private String pcName;
 
+    /** The addresses answered on, for the support bundle, which reads it from another thread. */
+    private volatile List<String> advertised = List.of();
+
     /** Starts advertising, or follows a change of address; the same addresses again change nothing. */
     void advertise(List<String> addresses, int port, String fingerprint, String pcName) {
         List<String> chosen = onePerSubnet(addresses);
@@ -72,6 +75,12 @@ final class MobileHudAdvertiser {
         for (String address : wanted) {
             if (!responders.containsKey(address)) open(address);
         }
+        advertised = List.copyOf(responders.keySet());
+    }
+
+    /** The addresses a responder runs on now: those it could open, which may be fewer than it was asked for. */
+    List<String> advertised() {
+        return advertised;
     }
 
     private void open(String address) {
@@ -104,8 +113,8 @@ final class MobileHudAdvertiser {
     }
 
     /**
-     * The IPv4 addresses to answer on, the first of each /24 in the order given. IPv6 is left out: every phone on a
-     * home network also has IPv4, and Android's discovery reports both anyway.
+     * The IPv4 addresses to answer on, the first of each /24 in the order given. {@link LanAddresses} gives only IPv4
+     * now; anything else is skipped here all the same.
      */
     static List<String> onePerSubnet(List<String> addresses) {
         Set<String> subnets = new LinkedHashSet<>();

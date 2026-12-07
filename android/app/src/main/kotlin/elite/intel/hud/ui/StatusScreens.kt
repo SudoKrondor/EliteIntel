@@ -148,7 +148,7 @@ fun ConnectingScreen(pc: String, pairing: Boolean, palette: HudPalette) {
         banner = stringResource(if (pairing) R.string.connecting_pairing else R.string.connecting),
         bannerColor = palette[PaletteRole.PRIMARY].asColor(),
         lines = listOf(pc),
-        hint = stringResource(R.string.hint_pair_again),
+        hint = stringResource(R.string.hint_menu),
         palette = palette,
         decor = Decor.RADAR,
     )
@@ -168,7 +168,7 @@ fun StandbyScreen(pc: String, palette: HudPalette) {
         banner = stringResource(R.string.standby),
         bannerColor = palette[PaletteRole.PRIMARY].asColor(),
         lines = listOf(stringResource(R.string.standby_waiting), pc),
-        hint = stringResource(R.string.hint_pair_again),
+        hint = stringResource(R.string.hint_menu),
         palette = palette,
         decor = Decor.BREATH,
     )
@@ -186,7 +186,7 @@ fun SignalLostScreen(reason: LostReason, pc: String, retrying: Boolean, palette:
         banner = stringResource(R.string.signal_lost),
         bannerColor = palette[PaletteRole.DANGER].asColor(),
         lines = listOf(title, body, pc),
-        hint = "$action\n${stringResource(R.string.hint_pair_again)}",
+        hint = "$action\n${stringResource(R.string.hint_menu)}",
         palette = palette,
         decor = Decor.STATIC,
     )

@@ -72,6 +72,16 @@ public final class MobileHudManager {
         });
     }
 
+    /**
+     * What a phone said about itself as it connected, as JSON, kept for the support bundle.
+     */
+    public void setDiagnostics(String tokenHash, String diagnostics) {
+        Database.withDao(MobileHudDao.class, dao -> {
+            dao.setDiagnostics(tokenHash, diagnostics);
+            return null;
+        });
+    }
+
     public void forget(String tokenHash) {
         Database.withDao(MobileHudDao.class, dao -> {
             dao.forget(tokenHash);

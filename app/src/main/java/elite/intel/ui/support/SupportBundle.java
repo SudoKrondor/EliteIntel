@@ -9,6 +9,7 @@ import elite.intel.bindforge.storage.Backups;
 import elite.intel.bindforge.storage.BindForgeSupport;
 import elite.intel.gameapi.GameClock;
 import elite.intel.gameapi.JournalFiles;
+import elite.intel.mobilehud.MobileHudReport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -143,6 +144,9 @@ public final class SupportBundle {
      * @param pronunciation     the commander's pronunciation list and what it changed (see
      *                          {@link PronunciationReport}). Deferred for the same reason as {@code micDiagnostics}: it
      *                          reads the database. Null when the caller has no list to report.
+     * @param mobileHud         the phone HUD's server and paired phones (see {@link MobileHudReport}). Deferred for the
+     *                          same reason as {@code micDiagnostics}: it reads the database. Null when the caller has
+     *                          no phone HUD to report.
      */
     public record Sources(String appVersion, String sessionLog,
                           @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
@@ -150,7 +154,21 @@ public final class SupportBundle {
                           @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
                           @Nullable Supplier<BindForgeSupport.Contents> bindForge,
                           @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
-                          @Nullable Supplier<String> pronunciation) {
+                          @Nullable Supplier<String> pronunciation, @Nullable Supplier<String> mobileHud) {
+
+        /**
+         * Sources with no phone HUD to report.
+         */
+        public Sources(String appVersion, String sessionLog,
+                       @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
+                       @Nullable Supplier<String> micDiagnostics, @Nullable Path customCommands,
+                       @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
+                       @Nullable Supplier<BindForgeSupport.Contents> bindForge,
+                       @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
+                       @Nullable Supplier<String> pronunciation) {
+            this(appVersion, sessionLog, appLog, journalDir, bindingsDir, micDiagnostics, customCommands, aiSetup,
+                    bindingsBackupDir, bindForge, lmStudio, vegaMemory, pronunciation, null);
+        }
 
         /**
          * Sources with no pronunciation list to carry.
@@ -300,6 +318,7 @@ public final class SupportBundle {
             writeReport(zip, VegaMemoryDump.REPORT_ENTRY, "VEGA memory", sources.vegaMemory(), included, omitted);
             writeReport(zip, PronunciationReport.REPORT_ENTRY, "pronunciation list", sources.pronunciation(),
                     included, omitted);
+            writeReport(zip, MobileHudReport.REPORT_ENTRY, "phone HUD report", sources.mobileHud(), included, omitted);
 
             writeEntry(zip, INFO_ENTRY, manifest(sources, included, omitted).getBytes(StandardCharsets.UTF_8));
         }

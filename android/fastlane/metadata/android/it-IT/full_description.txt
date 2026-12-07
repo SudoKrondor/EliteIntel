@@ -1,0 +1,25 @@
+Elite Intel HUD porta l'HUD di Elite Intel, l'assistente vocale per Elite Dangerous, sul tuo telefono o tablet. Mettilo accanto al monitor: lo schermo del gioco resta pulito, e missioni, rotta e segnalibri brillano su un display di cabina tutto loro.
+
+COSA MOSTRA
+• Tutte le schede dell'overlay di Elite Intel, prima quella attiva. Scorri tra le schede, o tocca due volte per tornare a quella attiva.
+• Cosa hai detto e cosa ha risposto l'IA della tua nave, in tempo reale.
+• I colori del tuo overlay, nella lingua di Elite Intel.
+
+COME FUNZIONA
+• In Elite Intel sul PC, apri IMPOSTAZIONI OVERLAY, attiva «Mostra l'HUD sul mio telefono», premi Associa un telefono e inquadra il codice.
+• Il telefono si collega cifrato tramite la tua Wi-Fi solo a quel PC, e lo ritrova da solo se il suo indirizzo cambia.
+• Se il collegamento cade, lo schermo dice perché: niente Wi-Fi, un firewall, Elite Intel non avviato.
+
+SOLO UN DISPLAY
+• Non invia mai comandi e non controlla né il PC né il gioco.
+• Parla solo con Elite Intel sul tuo PC, e gli comunica solo ciò che aiuta a risolvere una connessione fallita (modello del telefono, versione di Android, tipo di rete), per il rapporto di assistenza di Elite Intel. Nessun account, nessuna pubblicità, nessun tracciamento.
+
+TI SERVE
+• Elite Intel 2.0 o successivo sul tuo PC Windows o Linux.
+• Il telefono sulla stessa rete del PC.
+
+Ancora nessun PC? L'app ha una demo con dati inventati, a un tocco dalla sua prima schermata.
+
+Elite Intel è gratuito e open source: www.elite-intel.org
+
+Elite Intel HUD non è affiliata a Frontier Developments plc né approvata da essa. Elite Dangerous è un marchio di Frontier Developments plc.

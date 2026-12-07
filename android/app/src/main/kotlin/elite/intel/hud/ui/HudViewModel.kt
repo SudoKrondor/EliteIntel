@@ -13,12 +13,16 @@ import elite.intel.hud.link.HudLink
 import elite.intel.hud.link.LinkState
 import elite.intel.hud.link.LinkTarget
 import elite.intel.hud.link.NsdPcFinder
+import elite.intel.hud.link.readDeviceFacts
 import elite.intel.hud.link.readNetworkFacts
 import elite.intel.hud.protocol.OfferResult
 import elite.intel.hud.protocol.PairingUri
+import elite.intel.hud.store.Brightness
+import elite.intel.hud.store.DisplaySettings
 import elite.intel.hud.store.PairingStore
 import elite.intel.hud.store.PcLook
 import elite.intel.hud.store.PcLookStore
+import elite.intel.hud.ui.fx.Effects
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +41,9 @@ sealed interface HudUi {
     data class Scan(val problem: ScanProblem?, val canGoBack: Boolean) : HudUi
 
     data class Link(val state: LinkState) : HudUi
+
+    /** Made-up cards with no PC behind them ([elite.intel.hud.demo.DemoScript]), for someone who has none to pair. */
+    data object Demo : HudUi
 }
 
 /**
@@ -59,7 +66,18 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
         networkFacts = { readNetworkFacts(app) },
         onPaired = store::save,
         finder = NsdPcFinder(app),
+        deviceFacts = { readDeviceFacts(app) },
+        effects = { Effects.tier.name to !Effects.shaderBroken },
     )
+
+    private val display = DisplaySettings(app)
+    private val mutableBrightness = MutableStateFlow(display.brightness())
+
+    /** How bright the HUD is drawn (see [Brightness]). */
+    val brightness: StateFlow<Float> = mutableBrightness.asStateFlow()
+
+    /** This app's version, for the About page. */
+    val version: String = appVersion(app)
 
     private val lookStore = PcLookStore(app)
     private val mutableLook = MutableStateFlow(lookStore.load())
@@ -78,6 +96,7 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
     private var watchingNetwork = false
 
     private val scanning = MutableStateFlow(store.load() == null)
+    private var demo = false
     private val scanProblem = MutableStateFlow<ScanProblem?>(null)
 
     /**
@@ -106,8 +125,11 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
         lookStore.save(now)
     }
 
-    private fun currentUi(): HudUi =
-        if (scanning.value) HudUi.Scan(scanProblem.value, canGoBack = store.load() != null) else HudUi.Link(link.state.value)
+    private fun currentUi(): HudUi = when {
+        demo -> HudUi.Demo
+        scanning.value -> HudUi.Scan(scanProblem.value, canGoBack = store.load() != null)
+        else -> HudUi.Link(link.state.value)
+    }
 
     private fun refresh() {
         mutableUi.value = currentUi()
@@ -116,7 +138,7 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
     fun onStart() {
         watchNetwork(true)
         // A pairing that a scan or a link just started is already running: starting the saved one would cancel it.
-        if (scanning.value || link.state.value != LinkState.Idle) return
+        if (demo || scanning.value || link.state.value != LinkState.Idle) return
         store.load()?.let { link.connect(LinkTarget.Saved(it)) }
     }
 
@@ -143,6 +165,8 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
     fun offer(text: String) {
         when (val result = PairingUri.parse(text)) {
             is OfferResult.Ok -> {
+                // A pairing link opened from the phone's camera app ends a demo: the commander has a PC now.
+                demo = false
                 if (store.load()?.fingerprint != result.offer.fingerprint) forgetLook()
                 scanProblem.value = null
                 scanning.value = false
@@ -155,7 +179,17 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
         refresh()
     }
 
+    /** From the camera: no PC, so show what the app would. A real link would only get in its way. */
+    fun startDemo() {
+        link.stop()
+        scanProblem.value = null
+        demo = true
+        refresh()
+    }
+
+    /** Ends the demo too: the camera is where a real PC comes from. */
     fun scanAgain() {
+        demo = false
         link.stop()
         scanProblem.value = null
         scanning.value = true
@@ -164,6 +198,7 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
 
     fun leaveScan() {
         val saved = store.load() ?: return
+        demo = false
         scanning.value = false
         link.connect(LinkTarget.Saved(saved))
         refresh()
@@ -171,6 +206,29 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
 
     fun retryNow() {
         link.retryNow()
+    }
+
+    fun isPaired(): Boolean = store.load() != null
+
+    /** The next brightness level down, and back to full after the dimmest. */
+    fun cycleBrightness() {
+        val next = Brightness.next(mutableBrightness.value)
+        mutableBrightness.value = next
+        display.setBrightness(next)
+    }
+
+    /**
+     * Drops the paired PC from this phone, its token with it, and opens the camera. The PC still lists the phone until
+     * it is forgotten there too, but the token is gone from here, so it is never used again.
+     */
+    fun forgetPc() {
+        demo = false
+        link.stop()
+        store.clear()
+        forgetLook()
+        scanProblem.value = null
+        scanning.value = true
+        refresh()
     }
 
     private fun forgetLook() {

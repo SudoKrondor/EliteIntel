@@ -89,6 +89,18 @@ class HudMessagesTest {
     }
 
     @Test
+    fun theDiagnosticsAPhoneSendsAreTheOnesTheProtocolShows() {
+        val diagnostics = PhoneDiagnostics(
+            model = "Google Pixel 7 Pro", android = "17", sdk = 37, tier = "FULL", shader = true,
+            screen = "1440x3120 560dpi", network = listOf("vpn", "wifi"), localNetwork = true,
+            address = "192.168.1.20", addressIndex = 1, foundBy = "rediscovered",
+            failures = mapOf("BLOCKED" to 3, "LINK_LOST" to 1), failingForS = 42,
+        )
+        assertSameJson(Fixtures.read("hello-diagnostics.json"),
+            HudMessages.hello("b64url-32-random-bytes", "1.0.0", diagnostics))
+    }
+
+    @Test
     fun whatANewerPcAddsIsIgnoredNotRefused() {
         val cards = HudMessages.parse(
             """{"version":1,"type":"hud.cards","live":"a","extra":1,"cards":[{"id":"a","title":"T","rows":[

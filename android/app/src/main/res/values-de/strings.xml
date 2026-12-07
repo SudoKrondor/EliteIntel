@@ -16,7 +16,7 @@
     <string name="link_established">VERBINDUNG STEHT</string>
     <string name="standby">BEREITSCHAFT</string>
     <string name="standby_waiting">Warte auf Elite Dangerous</string>
-    <string name="hint_pair_again">Irgendwo lange drücken, um neu zu koppeln</string>
+    <string name="hint_menu">Irgendwo lange drücken für das Menü</string>
 
     <string name="cockpit_live">LIVE</string>
     <string name="cockpit_no_cards">Noch nichts anzuzeigen. Karten erscheinen hier, sobald Elite Intel dir etwas zu sagen hat.</string>
@@ -55,4 +55,47 @@
     <string name="lost_client_bug_body">Diese App hat etwas gesendet, das Elite Intel nicht annimmt. Bitte melde das.</string>
     <string name="lost_unknown">PC nicht erreichbar</string>
     <string name="lost_unknown_body">Der PC war nicht erreichbar, und der Grund ist unklar. Prüfe, ob Elite Intel läuft.</string>
+
+    <string name="menu_pair_again">NEU KOPPELN</string>
+    <string name="menu_forget">DIESEN PC VERGESSEN</string>
+    <string name="menu_forget_confirm">ZUM VERGESSEN NOCHMAL TIPPEN</string>
+    <string name="menu_brightness">HELLIGKEIT %1$d %%</string>
+    <string name="menu_about">ÜBER DIE APP</string>
+    <string name="menu_close">SCHLIESSEN</string>
+
+    <string name="about_version">Version %1$s</string>
+    <string name="about_disclaimer">Zeigt das HUD von Elite Intel auf deinem PC. Nicht mit Frontier Developments plc verbunden und nicht von ihr unterstützt. Elite Dangerous ist eine Marke von Frontier Developments plc.</string>
+    <string name="about_licences">OPEN-SOURCE-LIZENZEN</string>
+    <string name="about_back">Tippe, um zurückzugehen</string>
+
+    <string name="scan_demo">Noch kein PC? Tippe hier für eine Demo</string>
+
+    <string name="menu_end_demo">DEMO BEENDEN</string>
+
+    <string name="demo_tag">DEMO · ERFUNDENE DATEN</string>
+    <string name="demo_mission">MASSAKER</string>
+    <string name="demo_target">ZIEL</string>
+    <string name="demo_pirates">Piraten</string>
+    <string name="demo_kills">ABSCHÜSSE</string>
+    <string name="demo_stack">STAPEL</string>
+    <string name="demo_reward">BELOHNUNG</string>
+    <string name="demo_reward_value">48,2 Mio. CR</string>
+    <string name="demo_shields">SCHILDE</string>
+    <string name="demo_shields_up">AKTIV</string>
+    <string name="demo_offline">AUSGEFALLEN</string>
+    <string name="demo_route">ROUTE</string>
+    <string name="demo_jumps">4 SPRÜNGE</string>
+    <string name="demo_next">NÄCHSTES</string>
+    <string name="demo_star">STERN</string>
+    <string name="demo_scoopable">K (schöpfbar)</string>
+    <string name="demo_fuel">TREIBSTOFF</string>
+    <string name="demo_bookmarks">LESEZEICHEN</string>
+    <string name="demo_say_1">Andockerlaubnis anfordern</string>
+    <string name="demo_reply_1">Andocken bei Jameson Memorial genehmigt, Landeplatz 12.</string>
+    <string name="demo_say_2">wie viel Treibstoff haben wir</string>
+    <string name="demo_reply_2">Treibstoff bei 72 Prozent. Reicht für 9 weitere Sprünge.</string>
+    <string name="demo_say_3">wo kann ich Palladium verkaufen</string>
+    <string name="demo_reply_3">Bester Preis im Umkreis von 20 Lichtjahren: Hutton Orbital, 1,2 Millionen Credits pro Tonne.</string>
+    <string name="demo_say_4">Route nach Shinrarta Dezhra planen</string>
+    <string name="demo_reply_4">Route geplant: 4 Sprünge bis Shinrarta Dezhra.</string>
 </resources>

@@ -119,6 +119,45 @@ class MobileHudServerTest {
     }
 
     @Test
+    void whatAPhoneSaysAboutItselfIsKeptWithItsAppVersionForTheSupportBundle() throws Exception {
+        String token = pairPhone("Pixel 7");
+        assertEquals(null, server.devices().getFirst().diagnostics(), "the test's pair said nothing about itself");
+
+        Phone phone = connect();
+        phone.send(MobileHudMessagesTest.fixture("hello-diagnostics.json").replace("b64url-32-random-bytes", token));
+        phone.next("hud.welcome");
+
+        JsonObject kept = JsonParser.parseString(server.devices().getFirst().diagnostics()).getAsJsonObject();
+        assertEquals("Google Pixel 7 Pro", kept.get("model").getAsString());
+        assertEquals("1.0.0", kept.get("app").getAsString());
+
+        // A hello that says nothing keeps what was said before.
+        phone.closeBlocking();
+        Phone quiet = connect();
+        quiet.send(hello(token));
+        quiet.next("hud.welcome");
+        assertEquals(kept.toString(), server.devices().getFirst().diagnostics());
+    }
+
+    @Test
+    void refusalsAreKeptNewestFirstWithWhyForTheSupportBundle() throws Exception {
+        for (int i = 0; i < MobileHudServer.REFUSALS_KEPT + 2; i++) {
+            Phone stranger = connect();
+            stranger.send(hello("not-a-token"));
+            stranger.closeCode();
+        }
+        Phone future = connect();
+        future.send("{\"version\": 2, \"type\": \"hud.hello\", \"token\": \"x\"}");
+        future.closeCode();
+
+        List<MobileHudServer.Refusal> refusals = server.recentRefusals();
+        assertEquals(MobileHudServer.REFUSALS_KEPT, refusals.size());
+        assertEquals(MobileHudServer.CLOSE_VERSION, refusals.getFirst().code());
+        assertEquals("version: server 1, client 2", refusals.getFirst().reason());
+        assertEquals(MobileHudServer.CLOSE_UNKNOWN_TOKEN, refusals.get(1).code());
+    }
+
+    @Test
     void aPhoneThatConnectsAfterALineWasSaidGetsItReplayed() throws Exception {
         String token = pairPhone("Pixel 7");
         Phone first = connect();

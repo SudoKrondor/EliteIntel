@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 to 11. Backups are off (allowBackup="false"), and this says the same again: the pairing belongs to this
+     phone, and copied to another it would make two phones one in the PC's list. Android 12 and later read
+     data_extraction_rules.xml. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

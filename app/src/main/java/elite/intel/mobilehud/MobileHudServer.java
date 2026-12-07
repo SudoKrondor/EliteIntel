@@ -1,5 +1,6 @@
 package elite.intel.mobilehud;
 
+import com.google.gson.JsonObject;
 import elite.intel.db.dao.MobileHudDao.Device;
 import elite.intel.db.managers.MobileHudManager;
 import elite.intel.session.Status;
@@ -22,11 +23,13 @@ import java.net.InetSocketAddress;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
+import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -85,9 +88,13 @@ public final class MobileHudServer {
      * @param at   epoch milliseconds
      * @param from the phone's address
      * @param code the close code it was sent, one of the {@code CLOSE_} constants
+     * @param reason the close reason it was sent, which says more than the code for a version mismatch
      */
-    public record Refusal(long at, String from, int code) {
+    public record Refusal(long at, String from, int code, String reason) {
     }
+
+    /** How many refusals the support bundle is given: enough to see a pattern, not a log. */
+    static final int REFUSALS_KEPT = 10;
 
     /**
      * What the settings dialog shows.
@@ -163,6 +170,8 @@ public final class MobileHudServer {
     private volatile boolean listening;
     private volatile Problem problem;
     private volatile Refusal lastRefusal;
+    /** The last {@link #REFUSALS_KEPT} refusals, newest first, for the support bundle. */
+    private final Deque<Refusal> refusals = new ConcurrentLinkedDeque<>();
     private volatile String lastCards;
     private volatile Boolean lastInGame;
     private volatile List<String> addresses = List.of();
@@ -397,6 +406,16 @@ public final class MobileHudServer {
         return store.devices();
     }
 
+    /** The phones turned away lately, newest first. */
+    public List<Refusal> recentRefusals() {
+        return List.copyOf(refusals);
+    }
+
+    /** The addresses mDNS answers on now; empty when not advertising. */
+    public List<String> advertisedOn() {
+        return advertiser == null ? List.of() : advertiser.advertised();
+    }
+
     /**
      * Revokes one phone's token. If it is connected now, it is closed at once, and told why.
      */
@@ -522,6 +541,7 @@ public final class MobileHudServer {
         String hash = DeviceTokens.hash(token);
         String name = deviceName(message.device());
         store.addDevice(hash, name, System.currentTimeMillis());
+        keepDiagnostics(hash, message);
         devicesRevision.incrementAndGet();
         log.info("Phone HUD paired: {}", name);
         conn.send(MobileHudMessages.paired(token));
@@ -540,9 +560,21 @@ public final class MobileHudServer {
             return;
         }
         store.seen(hash, System.currentTimeMillis());
+        keepDiagnostics(hash, message);
         devicesRevision.incrementAndGet();
         log.info("Phone HUD connected: {}", device.get().name());
         admit(conn, hash, device.get().name());
+    }
+
+    /**
+     * Keeps what the phone said about itself for the support bundle (see {@link MobileHudReport}), with its app version.
+     * A phone too old to say anything keeps what it said last.
+     */
+    private void keepDiagnostics(String tokenHash, MobileHudMessages.ClientMessage message) {
+        if (message.diagnostics() == null) return;
+        JsonObject kept = message.diagnostics().deepCopy();
+        kept.addProperty("app", message.clientVersion() == null ? "" : message.clientVersion());
+        store.setDiagnostics(tokenHash, kept.toString());
     }
 
     /**
@@ -568,7 +600,9 @@ public final class MobileHudServer {
     private void refuse(WebSocket conn, int code, String reason) {
         String from = conn.getRemoteSocketAddress() == null ? "?"
                 : conn.getRemoteSocketAddress().getAddress().getHostAddress();
-        lastRefusal = new Refusal(System.currentTimeMillis(), from, code);
+        lastRefusal = new Refusal(System.currentTimeMillis(), from, code, reason);
+        refusals.addFirst(lastRefusal);
+        while (refusals.size() > REFUSALS_KEPT) refusals.pollLast();
         log.warn("Phone HUD refused {}: {}", from, reason);
         conn.close(code, reason);
     }

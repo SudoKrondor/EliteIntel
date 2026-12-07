@@ -4,6 +4,7 @@ import elite.intel.hud.hud.HudSnapshot
 import elite.intel.hud.protocol.BadMessage
 import elite.intel.hud.protocol.HudMessages
 import elite.intel.hud.protocol.PairingOffer
+import elite.intel.hud.protocol.PhoneDiagnostics
 import elite.intel.hud.protocol.ServerMessage
 import elite.intel.hud.store.StoredPairing
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +80,10 @@ class HudLink(
     /** Called when the PC gives a token, and when it is found at a new address: either way, keep it. */
     private val onPaired: (StoredPairing) -> Unit,
     private val finder: PcFinder,
+    /** What the phone is, for the diagnostics it tells the PC; read as each connection opens. */
+    private val deviceFacts: () -> DeviceFacts,
+    /** The effects tier and whether its shader built, for the same. */
+    private val effects: () -> Pair<String, Boolean>,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
 
@@ -91,6 +96,12 @@ class HudLink(
 
     /** What the last session knew, so a reconnect starts from it rather than from a blank screen. */
     private var lastHud: HudSnapshot? = null
+
+    /** What went wrong since the last good connection, for the next hello. Touched on the link's coroutine only. */
+    private val tally = FailureTally()
+
+    /** Where the addresses being tried came from: `code`, `saved` or `rediscovered` (see [PhoneDiagnostics]). */
+    private var foundBy = "saved"
 
     fun connect(to: LinkTarget) {
         holdExpiry?.cancel()
@@ -128,6 +139,7 @@ class HudLink(
         var lastLook: Long? = null
         // When a link that was up dropped; null while the screen should say why rather than hold the cockpit.
         var droppedAt: Long? = null
+        foundBy = if (first is LinkTarget.Pairing) "code" else "saved"
         // WHY only the first attempt: a retry that showed the connecting screen every time made the lost screen
         // flicker between the two every few seconds for as long as the PC was away.
         mutableState.value = LinkState.Connecting(current.pcName, current is LinkTarget.Pairing)
@@ -139,6 +151,7 @@ class HudLink(
                 target = current
             }
             if (end.wasConnected) droppedAt = if (end.reason == LostReason.LINK_LOST) clock() else null
+            tally.record(end.reason, clock())
 
             // WHY before the screen changes: a PC that only moved must not flash "scan the code again" first.
             val saved = current as? LinkTarget.Saved
@@ -147,6 +160,7 @@ class HudLink(
                 val moved = lookFor(saved.pairing)
                 if (moved != null) {
                     onPaired(moved)
+                    foundBy = "rediscovered"
                     current = LinkTarget.Saved(moved)
                     target = current
                     failures = 0
@@ -201,7 +215,8 @@ class HudLink(
             val socket = client.newWebSocket(request, Forwarder(events))
             try {
                 when (val first = withTimeoutOrNull(OPEN_TIMEOUT_MS) { events.receive() }) {
-                    is SocketEvent.Opened -> return converse(target, socket, events, paired)
+                    is SocketEvent.Opened ->
+                        return converse(target, socket, events, paired, diagnostics(address, target.addresses))
                     is SocketEvent.Failure ->
                         failures += SignalDiagnosis.classify(first.error, first.gotHttpResponse)
 
@@ -220,11 +235,12 @@ class HudLink(
         socket: WebSocket,
         events: Channel<SocketEvent>,
         paired: (StoredPairing) -> Unit,
+        diagnostics: PhoneDiagnostics,
     ): SessionEnd {
         socket.send(
             when (target) {
-                is LinkTarget.Saved -> HudMessages.hello(target.pairing.token, clientVersion)
-                is LinkTarget.Pairing -> HudMessages.pair(target.offer.code, deviceName, clientVersion)
+                is LinkTarget.Saved -> HudMessages.hello(target.pairing.token, clientVersion, diagnostics)
+                is LinkTarget.Pairing -> HudMessages.pair(target.offer.code, deviceName, clientVersion, diagnostics)
             }
         )
         var hud = lastHud?.takeIf { it.pc == target.pcName } ?: HudSnapshot(pc = target.pcName)
@@ -245,7 +261,11 @@ class HudLink(
                     when (message) {
                         is ServerMessage.Paired -> paired(saved(target, message.token).also(onPaired))
                         is ServerMessage.Ping -> socket.send(HudMessages.pong(message.t))
-                        is ServerMessage.Welcome -> welcomed = true
+                        is ServerMessage.Welcome -> {
+                            welcomed = true
+                            // The PC has heard about them in the hello it just answered.
+                            tally.clear()
+                        }
                         else -> Unit
                     }
                     hud = hud.apply(message)
@@ -263,6 +283,17 @@ class HudLink(
                 is SocketEvent.Opened -> Unit
             }
         }
+    }
+
+    private fun diagnostics(address: String, addresses: List<String>): PhoneDiagnostics {
+        val facts = deviceFacts()
+        val (tier, shader) = effects()
+        return PhoneDiagnostics(
+            model = facts.model, android = facts.android, sdk = facts.sdk, tier = tier, shader = shader,
+            screen = facts.screen, network = facts.network, localNetwork = facts.localNetwork,
+            address = address, addressIndex = addresses.indexOf(address), foundBy = foundBy,
+            failures = tally.counts(), failingForS = tally.seconds(clock()),
+        )
     }
 
     private fun saved(target: LinkTarget, token: String) =

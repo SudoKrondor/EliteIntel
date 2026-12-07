@@ -49,7 +49,7 @@ eliteintel-hud://pair?v=1&a=192.168.1.20,10.0.0.5&p=7498&c=K7Q2-9XFM&f=3A:5F:...
 | Field | Meaning |
 |---|---|
 | `v` | Protocol version the PC speaks |
-| `a` | The PC's LAN addresses, comma-separated, in the order to try. A PC can have several (wired, Wi-Fi, VPN). IPv6 addresses are in brackets |
+| `a` | The PC's LAN addresses, comma-separated, in the order to try. A PC can have several (wired, Wi-Fi, VPN). IPv6 addresses are in brackets. Elite Intel sends IPv4 only, but a phone should still read IPv6 |
 | `p` | The port |
 | `c` | A one-time pairing code, two groups of four from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`. It works once, and only while the dialog showing it stays open |
 | `f` | SHA-256 fingerprint of the server's certificate, colon-separated hex |
@@ -81,6 +81,33 @@ The client connects and sends `hud.hello` first:
 ```json
 {"version": 1, "type": "hud.hello", "token": "b64url-32-random-bytes", "client": "elite-intel-android", "clientVersion": "1.0.0"}
 ```
+
+### Diagnostics
+
+`hud.pair` and `hud.hello` may carry a `diagnostics` object: what the client is, and how it got here. The server
+keeps the latest per device, with the `clientVersion` added as `app`, for the support bundle (`mobile-hud.txt`), and
+never acts on it. A hello without it keeps what the device said before. An object over 4096 characters, or a value
+that is not an object, is dropped and the message still counts.
+
+```json
+{"version": 1, "type": "hud.hello", "token": "b64url-32-random-bytes", "client": "elite-intel-android", "clientVersion": "1.0.0", "diagnostics": {"model": "Google Pixel 7 Pro", "android": "17", "sdk": 37, "tier": "FULL", "shader": true, "screen": "1440x3120 560dpi", "network": ["vpn", "wifi"], "localNetwork": true, "address": "192.168.1.20", "addressIndex": 1, "foundBy": "rediscovered", "failures": {"BLOCKED": 3, "LINK_LOST": 1}, "failingForS": 42}}
+```
+
+| Field | Meaning |
+|---|---|
+| `model` | Maker and model |
+| `android`, `sdk` | The OS release and its API level |
+| `tier`, `shader` | The effects tier the app draws with, and whether its shader pass built |
+| `screen` | Pixels and density |
+| `network` | The kinds of network the phone is on now: `wifi`, `ethernet`, `cellular`, `vpn` |
+| `localNetwork` | Android 17's local network permission is held (true before Android 17) |
+| `address`, `addressIndex` | The address that answered, and its place in the client's list from 0 |
+| `foundBy` | Where that list came from: `code` (just scanned), `saved`, or `rediscovered` over mDNS |
+| `failures` | Since the last good connection, how many attempts ended for each reason (the client's own names) |
+| `failingForS` | For how many seconds they went on |
+
+Nothing in it may name the user: the device's own name travels only in `hud.pair`'s `device`, which the server shows
+in its settings dialog and leaves out of the support bundle.
 
 If the PC's address changed, the client may look for it with mDNS before it asks the user to scan again. While it
 listens, the server advertises the DNS-SD service type `_eliteintel-hud._tcp`, instance name the PC's name, on its
@@ -235,8 +262,8 @@ These are the only messages a client may send. Anything else closes the connecti
 
 | `type` | When |
 |---|---|
-| `hud.pair` | The first message of a pairing connection |
-| `hud.hello` | The first message of every other connection |
+| `hud.pair` | The first message of a pairing connection, optionally with [diagnostics](#diagnostics) |
+| `hud.hello` | The first message of every other connection, optionally with [diagnostics](#diagnostics) |
 | `hud.pong` | In answer to `hud.ping`, echoing its `t` |
 
 ```json
@@ -275,7 +302,8 @@ not know.
 ## Test fixtures
 
 Every example message in this document also exists as a JSON file in
-[`mobile-hud-fixtures/`](mobile-hud-fixtures/), plus `cards-empty.json` for a HUD with nothing to show. The
+[`mobile-hud-fixtures/`](mobile-hud-fixtures/) (the hello with diagnostics as `hello-diagnostics.json`), plus
+`cards-empty.json` for a HUD with nothing to show. The
 desktop's tests build each server message and compare it with its file (`MobileHudMessagesTest`), and parse the
 client ones. The Android app's tests read the same files. A client in another language can use them to test its
 parser.

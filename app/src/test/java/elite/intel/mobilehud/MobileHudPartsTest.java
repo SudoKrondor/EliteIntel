@@ -78,7 +78,7 @@ class MobileHudPartsTest {
     }
 
     @Test
-    void homeNetworkAddressesComeFirstAndBridgesIntoThisPcAreLeftOut() throws UnknownHostException {
+    void homeNetworkAddressesComeFirstAndBridgesIntoThisPcAndIpv6AreLeftOut() throws UnknownHostException {
         List<LanAddresses.Candidate> candidates = List.of(
                 candidate("docker0", "docker0", "172.17.0.1"),
                 candidate("tun0", "tun0", "100.64.3.7"),
@@ -89,7 +89,7 @@ class MobileHudPartsTest {
                 candidate("lo", "lo", "127.0.0.1"),
                 candidate("wlan0", "wlan0", "10.0.0.5"));
 
-        assertEquals(List.of("192.168.1.20", "10.0.0.5", "100.64.3.7", "[2001:db8:0:0:0:0:0:20]"),
+        assertEquals(List.of("192.168.1.20", "10.0.0.5", "100.64.3.7"),
                 LanAddresses.order(candidates));
     }
 

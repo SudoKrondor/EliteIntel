@@ -19,7 +19,7 @@
     <string name="link_established">LINK ESTABLISHED</string>
     <string name="standby">STANDBY</string>
     <string name="standby_waiting">Waiting for Elite Dangerous</string>
-    <string name="hint_pair_again">Long-press anywhere to pair again</string>
+    <string name="hint_menu">Long-press anywhere for the menu</string>
 
     <string name="cockpit_live">LIVE</string>
     <string name="cockpit_no_cards">Nothing to show yet. Cards appear here as Elite Intel has something to tell you.</string>
@@ -58,4 +58,47 @@
     <string name="lost_client_bug_body">This app sent something Elite Intel does not accept. Please report it.</string>
     <string name="lost_unknown">Cannot reach the PC</string>
     <string name="lost_unknown_body">The PC could not be reached, and the reason is not clear. Check that Elite Intel is running.</string>
+
+    <string name="menu_pair_again">PAIR AGAIN</string>
+    <string name="menu_forget">FORGET THIS PC</string>
+    <string name="menu_forget_confirm">TAP AGAIN TO FORGET</string>
+    <string name="menu_brightness">BRIGHTNESS %1$d %%</string>
+    <string name="menu_about">ABOUT</string>
+    <string name="menu_close">CLOSE</string>
+
+    <string name="about_version">Version %1$s</string>
+    <string name="about_disclaimer">Shows the HUD of Elite Intel running on your PC. Not affiliated with or endorsed by Frontier Developments plc. Elite Dangerous is a trademark of Frontier Developments plc.</string>
+    <string name="about_licences">OPEN-SOURCE LICENCES</string>
+    <string name="about_back">Tap to go back</string>
+
+    <string name="scan_demo">No PC yet? Tap here to see a demo</string>
+
+    <string name="menu_end_demo">END DEMO</string>
+
+    <string name="demo_tag">DEMO · MADE-UP DATA</string>
+    <string name="demo_mission">MASSACRE</string>
+    <string name="demo_target">TARGET</string>
+    <string name="demo_pirates">Pirates</string>
+    <string name="demo_kills">KILLS</string>
+    <string name="demo_stack">STACK</string>
+    <string name="demo_reward">REWARD</string>
+    <string name="demo_reward_value">48.2 M CR</string>
+    <string name="demo_shields">SHIELDS</string>
+    <string name="demo_shields_up">UP</string>
+    <string name="demo_offline">OFFLINE</string>
+    <string name="demo_route">ROUTE</string>
+    <string name="demo_jumps">4 JUMPS</string>
+    <string name="demo_next">NEXT</string>
+    <string name="demo_star">STAR</string>
+    <string name="demo_scoopable">K (scoopable)</string>
+    <string name="demo_fuel">FUEL</string>
+    <string name="demo_bookmarks">BOOKMARKS</string>
+    <string name="demo_say_1">request docking</string>
+    <string name="demo_reply_1">Docking granted at Jameson Memorial, pad 12.</string>
+    <string name="demo_say_2">how much fuel do we have</string>
+    <string name="demo_reply_2">Fuel at 72 percent. Enough for 9 more jumps.</string>
+    <string name="demo_say_3">where can I sell palladium</string>
+    <string name="demo_reply_3">Best price within 20 light years: Hutton Orbital, 1.2 million credits a ton.</string>
+    <string name="demo_say_4">plot a route to Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Route plotted: 4 jumps to Shinrarta Dezhra.</string>
 </resources>
