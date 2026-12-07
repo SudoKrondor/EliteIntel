@@ -2,9 +2,13 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.db.managers.ShipMakeManager;
+import elite.intel.gameapi.journal.events.dto.shiploadout.BlueprintNames;
 import elite.intel.gameapi.journal.events.dto.shiploadout.EngineeringDto;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ModuleDto;
+import elite.intel.gameapi.journal.events.dto.shiploadout.ModuleNames;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
+import elite.intel.gameapi.weapons.ShipDps;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.SpokenName;
 import elite.intel.util.StringUtls;
@@ -22,7 +26,7 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
 
     @Override
     public String llmDescription() {
-        return "Report the current ship's installed modules, weapons and equipment, or whether a specific module (refinery, fuel scoop, shield generator, etc.) is on board.";
+        return "Report the current ship's installed modules, weapons and equipment, its damage per second (DPS), or whether a specific module (refinery, fuel scoop, shield generator, etc.) is on board.";
     }
 
 
@@ -39,7 +43,8 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
         Map<String, Float> damagedModules = new HashMap<>();
         boolean hasEngineeredModules = false;
         List<ModuleDto> modules = shipLoadout.getModules() != null ? shipLoadout.getModules() : java.util.Collections.emptyList();
-        List<String> installedModuleNames = new ArrayList<>();
+        // The module search matches the stored codes; the model is given each module's in-game name.
+        List<String> installedModuleCodes = new ArrayList<>();
         for (ModuleDto module : modules) {
             if (module.getHealthPercentage() < 100.0f) {
                 damagedModules.put(module.getSlot(), module.getHealthPercentage());
@@ -48,12 +53,13 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                 hasEngineeredModules = true;
             }
             if (module.getItem() != null && !ShipFactsExtractor.isCosmeticSlot(module.getSlot())) {
-                installedModuleNames.add(module.getItem());
+                installedModuleCodes.add(module.getItem());
             }
         }
+        List<String> installedModuleNames = installedModuleCodes.stream().map(ModuleNames::readable).toList();
 
         // Pre-compute module presence so the LLM cannot hallucinate yes/no answers
-        String modulePresence = computeModulePresence(originalUserInput, installedModuleNames);
+        String modulePresence = computeModulePresence(originalUserInput, installedModuleCodes);
 
         String instructions = """
                 Answer the user's question about ship loadout, health, or capabilities.
@@ -64,33 +70,36 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                 Data fields:
                 - modulePresence: pre-computed search result for what the user asked about. AUTHORITATIVE.
                 - installedModules: flat list of every module item name fitted on this ship.
-                - data: map of ship modules by slot (moduleName, moduleHealthPercentage, engineering)
-                  - shipModel: the ship's manufacturer model name (e.g. Mandalay, Anaconda). NOT the classification.
+                - data: map of ship modules by slot (moduleName, moduleHealthPercentage, engineering, and dps on each weapon)
+                  - shipName: the ship's own name. shipMake: its hull type (e.g. Krait Phantom). NOT the classification.
+                  - totalDps: raw damage per second of every weapon firing at once, before the target's resistances.
+                    dpsUnknownFor: weapons totalDps leaves out because the build cannot tell their DPS - then say "about totalDps, not counting" them.
+                    Mining tools do no damage to ships; their dps is 0.
                   - maxJumpRange: jump range in light years
                   - cargoCapacity: cargo in tonnes
                 - damagedModules: pre-computed map of slots with health below 100 percent (slot -> healthPercentage)
                 - hasEngineeredModules: true if any module has engineering modifications
 
-                IMPORTANT: shipModel is the hull type, not the role classification.
+                IMPORTANT: shipMake is the hull type, not the role classification.
                 Derive classification by evaluating the installed modules against the priority rules below.
 
                 Ship classification - evaluate in this exact priority order, stop at first match:
 
-                1. PASSENGER: any moduleName contains "Passengercabin" → Passenger. Stop.
+                1. PASSENGER: any moduleName contains "Passenger Cabin" → Passenger. Stop.
 
-                2. MINING: moduleName contains "Refinery" AND at least one hardpoint moduleName contains
-                   "Mining" → Mining. Stop. (Cargo racks on a mining ship store ore, not trade goods.)
+                2. MINING: a "Refinery" AND a mining tool (Mining Laser, Mining Volley Repeater, Abrasion
+                   Blaster, Seismic Charge Launcher, Sub-Surface Displacement Missile) → Mining. Stop. (Cargo racks on a mining ship store ore, not trade goods.)
 
-                3. DISCOVERY: moduleName contains "Detailedsurfacescanner" AND fuel scoop present
+                3. DISCOVERY: moduleName contains "Detailed Surface Scanner" AND fuel scoop present
                    AND maxJumpRange >= 65 → Discovery.
                    Discovery ships may carry weapons for deep-space self-defence - weapons do NOT disqualify.
                    Mining lasers on a discovery ship are for surface material sampling, not mining classification.
                    Stop.
                 
                 4. COMBAT: weapons present in hardpoints (non-mining, non-point-defence hardpoints)
-                   AND no cargo racks (no moduleName contains "Cargorack") → Combat. Stop.
+                   AND no cargo racks (no moduleName contains "Cargo Rack") → Combat. Stop.
                 
-                5. TRADE: moduleName contains "Cargorack" and cargo racks dominate the internal slots
+                5. TRADE: moduleName contains "Cargo Rack" and cargo racks dominate the internal slots
                    → Trade. Defensive weapons are acceptable on a trade ship. Stop.
                 
                 6. HOPPER: no cargo, no DSS, no refinery, no passenger cabins, no dominant weapons.
@@ -102,7 +111,8 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                 1. If the question names a specific module (e.g. fuel scoop, refinery, shield): answer YES or NO first.
                    Then add the module name and class only if fitted.
                 2. General loadout / classification question (no specific module asked): summarise key modules.
-                3. Damage question: use damagedModules. If empty, say no damage detected.
+                3. Damage output question (DPS, firepower, how much damage we deal): give totalDps. Name single weapons' dps only if asked.
+                4. Question about damage taken or module health: use damagedModules. If empty, say no damage detected.
                 """;
 
         return process(new AiDataStruct(instructions, new DataDto(modulePresence, facts, installedModuleNames, damagedModules, hasEngineeredModules)), originalUserInput);
@@ -143,7 +153,7 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                         .filter(m -> m.toLowerCase().contains(keyword))
                         .findFirst();
                 return match.map(s -> entry.getKey() +
-                        ": INSTALLED (" + StringUtls.toReadableModuleName(s) + ")").orElseGet(
+                        ": INSTALLED (" + ModuleNames.readable(s) + ")").orElseGet(
                         () -> entry.getKey() + ": NOT INSTALLED"
                 );
             }
@@ -173,12 +183,30 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                 return facts;
             }
 
-            facts.put("shipMake", loadout.getShipMake());
+            // The readable hull, never the journal code; an unknown make is left out (ShipMakeManager.getDisplayName).
+            String shipMake = ShipMakeManager.getInstance().getDisplayName(loadout.getShipMake());
+            if (shipMake != null) {
+                facts.put("shipMake", shipMake);
+            }
             facts.put("shipName", SpokenName.of(loadout.getShipName()));
             facts.put("shipIdent", loadout.getShipIdent());
             facts.put("maxJumpRange", loadout.getMaxJumpRange());
             facts.put("cargoCapacity", loadout.getCargoCapacity());
             facts.put("unladenMass", loadout.getUnladenMass());
+
+            // Raw DPS per weapon slot (docs/SHIP_DPS.md), handed over as text so "unknown" and the mining zero read
+            // plainly. Left out entirely on a ship with no weapons.
+            ShipDps.Result dps = ShipDps.of(loadout);
+            Map<String, String> weaponDps = new HashMap<>();
+            for (ShipDps.WeaponDps weapon : dps.weapons()) {
+                weaponDps.put(weapon.slot(), dpsText(weapon));
+            }
+            if (!dps.weapons().isEmpty()) {
+                facts.put("totalDps", oneDecimal(dps.total()));
+                if (!dps.complete()) {
+                    facts.put("dpsUnknownFor", dps.unknown().stream().map(w -> ModuleNames.readable(w.item())).toList());
+                }
+            }
 
             if (loadout.getModules() != null) {
                 for (ModuleDto module : loadout.getModules()) {
@@ -186,21 +214,44 @@ public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQ
                     StringBuilder sb = new StringBuilder();
                     EngineeringDto engineering = module.getEngineering();
                     if (engineering != null) {
-                        String bluPrintName = engineering.getBlueprintName();
-                        sb.append("Engineering: ").append(bluPrintName).append(". ");
-                        sb.append(" Modifiers: ");
-                        engineering.getModifiers().forEach(data -> {
-                            sb.append(data.getLabel()).append(", ");
-                        });
+                        sb.append("Engineering: ").append(BlueprintNames.readable(engineering.getBlueprintName()));
+                        if (engineering.getLevel() != null) {
+                            sb.append(", grade ").append(engineering.getLevel());
+                        }
+                        String experimental = engineering.getExperimentalEffectLocalised();
+                        if (experimental != null && !experimental.isBlank()) {
+                            sb.append(", experimental effect ").append(experimental);
+                        }
+                        sb.append(". ");
+                        if (engineering.getModifiers() != null) {
+                            sb.append(" Modifiers: ");
+                            engineering.getModifiers().forEach(data -> {
+                                sb.append(BlueprintNames.modifierWithValue(data)).append(", ");
+                            });
+                        }
                     }
-                    facts.put(module.getSlot(), new ShipModule(module.getItem(), module.getHealthPercentage(), sb.toString()));
+                    facts.put(module.getSlot(), new ShipModule(ModuleNames.readable(module.getItem()), module.getHealthPercentage(),
+                            sb.toString(), weaponDps.get(module.getSlot())));
                 }
             }
             return facts;
         }
+
+        private static String dpsText(ShipDps.WeaponDps weapon) {
+            return switch (weapon.source()) {
+                case UNKNOWN -> "unknown";
+                case NO_SHIP_DAMAGE -> "0 (mining tool)";
+                case JOURNAL, STOCK -> oneDecimal(weapon.dps());
+            };
+        }
+
+        private static String oneDecimal(double value) {
+            return String.format(Locale.ROOT, "%.1f", value);
+        }
     }
 
-    record ShipModule(String moduleName, double moduleHealthPercentage, String engineering) implements ToYamlConvertable {
+    /** {@code dps} is null for a module that is not a counted weapon, so it is left out of the model's data. */
+    record ShipModule(String moduleName, double moduleHealthPercentage, String engineering, String dps) implements ToYamlConvertable {
 
         @Override public String toYaml() {
             return YamlFactory.toYaml(this);

@@ -7,7 +7,10 @@ public class ModifierDto extends BaseJsonDto implements ToJsonConvertible {
 
     private String label;
     private float value;
-    //private float originalValue;
+    /** The stock value the modifier changed. Null in a loadout stored before it was kept, until the next Loadout. */
+    private Float originalValue;
+    /** A text modifier's value ("Kinetic" for DamageType), which then has no numeric value. */
+    private String valueText;
     //private int lessIsGood;
 
     public String getLabel() {
@@ -24,5 +27,21 @@ public class ModifierDto extends BaseJsonDto implements ToJsonConvertible {
 
     public void setValue(float value) {
         this.value = value;
+    }
+
+    public Float getOriginalValue() {
+        return originalValue;
+    }
+
+    public void setOriginalValue(Float originalValue) {
+        this.originalValue = originalValue;
+    }
+
+    public String getValueText() {
+        return valueText;
+    }
+
+    public void setValueText(String valueText) {
+        this.valueText = valueText;
     }
 }

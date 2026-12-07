@@ -1,0 +1,63 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "only interrupt,query_player_profile_rank_progress",
+ "timestamp": "2026-12-07T22-28-58Z",
+ "records": [
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "okay VEGA, quiet please",
+   "dispatched": [
+    "interrupt"
+   ],
+   "pass": true,
+   "note": "dispatched after an early turn-done (cold first turn, startup speaking=false)"
+  },
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "hold on, stop speaking for a moment",
+   "dispatched": [
+    "interrupt"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "enough talking for now",
+   "dispatched": [
+    "interrupt"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "what rank am I in combat and trade",
+   "dispatched": [
+    "query_player_profile_rank_progress"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "how far am I from my next rank",
+   "dispatched": [
+    "query_player_profile_rank_progress"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "give me a rundown of my ranks",
+   "dispatched": [
+    "query_player_profile_rank_progress"
+   ],
+   "pass": true
+  }
+ ]
+}

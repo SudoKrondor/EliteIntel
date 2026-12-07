@@ -91,7 +91,8 @@ final class CommanderSplit {
             "location_bookmark",
             "cartographic_body",
             "cartographic_system",
-            "hunting_ground_scan"
+            "hunting_ground_scan",
+            "ship_build"
     );
 
     /**

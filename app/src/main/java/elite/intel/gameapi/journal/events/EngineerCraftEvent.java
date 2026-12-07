@@ -38,6 +38,14 @@ public class EngineerCraftEvent extends BaseEvent {
     @SerializedName("Quality")
     private float quality;
 
+    /** The module's experimental effect after the craft, by code; absent when it has none. */
+    @SerializedName("ExperimentalEffect")
+    private String experimentalEffect;
+
+    /** The module's experimental effect after the craft, as the game names it; absent when it has none. */
+    @SerializedName("ExperimentalEffect_Localised")
+    private String experimentalEffectLocalised;
+
     @SerializedName("Modifiers")
     private List<Modifier> modifiers;
 
@@ -53,6 +61,8 @@ public class EngineerCraftEvent extends BaseEvent {
         this.blueprintName = event.blueprintName;
         this.level = event.level;
         this.quality = event.quality;
+        this.experimentalEffect = event.experimentalEffect;
+        this.experimentalEffectLocalised = event.experimentalEffectLocalised;
         this.modifiers = event.modifiers;
     }
 
@@ -115,6 +125,14 @@ public class EngineerCraftEvent extends BaseEvent {
 
     public float getQuality() {
         return quality;
+    }
+
+    public String getExperimentalEffect() {
+        return experimentalEffect;
+    }
+
+    public String getExperimentalEffectLocalised() {
+        return experimentalEffectLocalised;
     }
 
     public List<Modifier> getModifiers() {
@@ -182,6 +200,14 @@ public class EngineerCraftEvent extends BaseEvent {
 
         @SerializedName("LessIsGood")
         private int lessIsGood;
+
+        /** A text modifier's value, as the game names it ("Kinetic" for DamageType); such a modifier has no Value. */
+        @SerializedName("ValueStr_Localised")
+        private String valueStrLocalised;
+
+        public String getValueStrLocalised() {
+            return valueStrLocalised;
+        }
 
         public String getLabel() {
             return label;

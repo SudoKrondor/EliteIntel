@@ -11,9 +11,11 @@ public class EngineeringDto extends BaseJsonDto implements ToJsonConvertible {
     //private Integer engineerId;
     //private Integer blueprintId;
     private String blueprintName;
-    //private Integer level;
+    /** The blueprint's grade, 1 to 5. Null in a loadout stored before it was kept, until the next Loadout. */
+    private Integer level;
     private Float quality;
-    //private String experimentalEffect;
+    /** The experimental effect's code ("special_distortion_field"). Null in a loadout stored before it was kept. */
+    private String experimentalEffect;
     private String experimentalEffectLocalised;
     private List<ModifierDto> modifiers;
 
@@ -51,6 +53,14 @@ public class EngineeringDto extends BaseJsonDto implements ToJsonConvertible {
         this.blueprintName = blueprintName;
     }
 
+    public Integer getLevel() {
+        return level;
+    }
+
+    public void setLevel(Integer level) {
+        this.level = level;
+    }
+
     public Float getQuality() {
         return quality;
     }
@@ -63,6 +73,14 @@ public class EngineeringDto extends BaseJsonDto implements ToJsonConvertible {
         return experimentalEffectLocalised;
     }
 
+
+    public String getExperimentalEffect() {
+        return experimentalEffect;
+    }
+
+    public void setExperimentalEffect(String experimentalEffect) {
+        this.experimentalEffect = experimentalEffect;
+    }
 
     public void setExperimentalEffectLocalised(String experimentalEffectLocalised) {
         this.experimentalEffectLocalised = experimentalEffectLocalised;

@@ -1,0 +1,3736 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "full",
+ "timestamp": "2026-12-07T22-16-30Z",
+ "records": [
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "stop talking",
+   "dispatched": [
+    "pause_music_playback"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "okay, that's enough, quiet",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "interrupt",
+   "expectedId": "interrupt",
+   "utterance": "cut it, stop speaking",
+   "dispatched": [
+    "pause_music_playback"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_combat_mode",
+   "expectedId": "switch_to_combat_mode",
+   "utterance": "switch the HUD to combat mode",
+   "dispatched": [
+    "switch_to_combat_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_combat_mode",
+   "expectedId": "switch_to_combat_mode",
+   "utterance": "put us in combat mode",
+   "dispatched": [
+    "switch_to_combat_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_combat_mode",
+   "expectedId": "switch_to_combat_mode",
+   "utterance": "go to combat mode now",
+   "dispatched": [
+    "switch_to_combat_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_analysis_mode",
+   "expectedId": "switch_to_analysis_mode",
+   "utterance": "switch the HUD to analysis mode",
+   "dispatched": [
+    "switch_to_analysis_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_analysis_mode",
+   "expectedId": "switch_to_analysis_mode",
+   "utterance": "flip over to analysis mode",
+   "dispatched": [
+    "switch_to_analysis_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "switch_to_analysis_mode",
+   "expectedId": "switch_to_analysis_mode",
+   "utterance": "put us in analysis mode please",
+   "dispatched": [
+    "switch_to_analysis_mode"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "reset_head_look_ahead",
+   "expectedId": "reset_head_look_ahead",
+   "utterance": "reset my head look",
+   "dispatched": [
+    "reset_head_look_ahead"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "reset_head_look_ahead",
+   "expectedId": "reset_head_look_ahead",
+   "utterance": "recenter my view forward",
+   "dispatched": [
+    "reset_head_look_ahead"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "reset_head_look_ahead",
+   "expectedId": "reset_head_look_ahead",
+   "utterance": "reset the head tracking to look ahead",
+   "dispatched": [
+    "reset_head_look_ahead"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "run_discovery_scan",
+   "expectedId": "run_discovery_scan",
+   "utterance": "honk the system for me",
+   "dispatched": [
+    "run_discovery_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "run_discovery_scan",
+   "expectedId": "run_discovery_scan",
+   "utterance": "fire off a discovery scan",
+   "dispatched": [
+    "run_discovery_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "run_discovery_scan",
+   "expectedId": "run_discovery_scan",
+   "utterance": "give the system a honk",
+   "dispatched": [
+    "run_discovery_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_to_zero_0_stop_ship",
+   "expectedId": "set_speed_to_zero_0_stop_ship",
+   "utterance": "throttle to zero",
+   "dispatched": [
+    "set_speed_to_zero_0_stop_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_to_zero_0_stop_ship",
+   "expectedId": "set_speed_to_zero_0_stop_ship",
+   "utterance": "bring us to a full stop",
+   "dispatched": [
+    "set_speed_to_zero_0_stop_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_to_zero_0_stop_ship",
+   "expectedId": "set_speed_to_zero_0_stop_ship",
+   "utterance": "cut the throttle completely",
+   "dispatched": [
+    "set_speed_to_zero_0_stop_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_25",
+   "expectedId": "set_speed_25",
+   "utterance": "set throttle to twenty-five percent",
+   "dispatched": [
+    "set_speed_25"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_25",
+   "expectedId": "set_speed_25",
+   "utterance": "drop to a quarter throttle",
+   "dispatched": [
+    "set_speed_25"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_25",
+   "expectedId": "set_speed_25",
+   "utterance": "go to quarter speed",
+   "dispatched": [
+    "set_speed_25"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_50",
+   "expectedId": "set_speed_50",
+   "utterance": "set throttle to fifty percent",
+   "dispatched": [
+    "set_speed_50"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_50",
+   "expectedId": "set_speed_50",
+   "utterance": "take us to half throttle",
+   "dispatched": [
+    "set_speed_50"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_50",
+   "expectedId": "set_speed_50",
+   "utterance": "go half speed",
+   "dispatched": [
+    "set_speed_50"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_75",
+   "expectedId": "set_speed_75",
+   "utterance": "set throttle to seventy-five percent",
+   "dispatched": [
+    "set_speed_75"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_75",
+   "expectedId": "set_speed_75",
+   "utterance": "three-quarter throttle please",
+   "dispatched": [
+    "set_speed_75"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_75",
+   "expectedId": "set_speed_75",
+   "utterance": "bump us to seventy five percent speed",
+   "dispatched": [
+    "set_speed_75"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_100",
+   "expectedId": "set_speed_100",
+   "utterance": "throttle to maximum",
+   "dispatched": [
+    "set_speed_100"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_100",
+   "expectedId": "set_speed_100",
+   "utterance": "punch it to full throttle",
+   "dispatched": [
+    "set_speed_100"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_speed_100",
+   "expectedId": "set_speed_100",
+   "utterance": "set throttle to one hundred percent",
+   "dispatched": [
+    "set_speed_100"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "increase_speed",
+   "expectedId": "increase_speed",
+   "utterance": "bump the throttle up by fifteen",
+   "dispatched": [
+    "increase_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "increase_speed",
+   "expectedId": "increase_speed",
+   "utterance": "speed up by 20 percent",
+   "dispatched": [
+    "increase_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "increase_speed",
+   "expectedId": "increase_speed",
+   "utterance": "add ten percent throttle",
+   "dispatched": [
+    "increase_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "decrease_speed",
+   "expectedId": "decrease_speed",
+   "utterance": "ease off the throttle by fifteen",
+   "dispatched": [
+    "decrease_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "decrease_speed",
+   "expectedId": "decrease_speed",
+   "utterance": "slow down by 20 percent",
+   "dispatched": [
+    "decrease_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "decrease_speed",
+   "expectedId": "decrease_speed",
+   "utterance": "take ten percent off the throttle",
+   "dispatched": [
+    "decrease_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_optimal_speed",
+   "expectedId": "set_optimal_speed",
+   "utterance": "set us to the optimal approach speed",
+   "dispatched": [
+    "set_optimal_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_optimal_speed",
+   "expectedId": "set_optimal_speed",
+   "utterance": "match the optimal speed for the approach",
+   "dispatched": [
+    "set_optimal_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_optimal_speed",
+   "expectedId": "set_optimal_speed",
+   "utterance": "go to optimal speed",
+   "dispatched": [
+    "set_optimal_speed"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "jump_to_hyperspace",
+   "expectedId": "jump_to_hyperspace",
+   "utterance": "engage the frame shift drive and jump to the next system",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "jump_to_hyperspace",
+   "expectedId": "jump_to_hyperspace",
+   "utterance": "hyperspace jump now",
+   "dispatched": [
+    "jump_to_hyperspace"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "jump_to_hyperspace",
+   "expectedId": "jump_to_hyperspace",
+   "utterance": "jump us to the next star",
+   "dispatched": [
+    "plot_route_next_neutron_star_waypoint"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "enter_super_cruise",
+   "expectedId": "enter_super_cruise",
+   "utterance": "take us into supercruise",
+   "dispatched": [
+    "enter_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "enter_super_cruise",
+   "expectedId": "enter_super_cruise",
+   "utterance": "spool up the FSD for supercruise",
+   "dispatched": [
+    "enter_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "enter_super_cruise",
+   "expectedId": "enter_super_cruise",
+   "utterance": "go to supercruise",
+   "dispatched": [
+    "enter_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drop_from_super_cruise",
+   "expectedId": "drop_from_super_cruise",
+   "utterance": "drop us out of supercruise",
+   "dispatched": [
+    "drop_from_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drop_from_super_cruise",
+   "expectedId": "drop_from_super_cruise",
+   "utterance": "disengage supercruise here",
+   "dispatched": [
+    "drop_from_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drop_from_super_cruise",
+   "expectedId": "drop_from_super_cruise",
+   "utterance": "drop out now",
+   "dispatched": [
+    "drop_from_super_cruise"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_active_mission",
+   "expectedId": "navigate_to_active_mission",
+   "utterance": "plot a course to our mission destination",
+   "dispatched": [
+    "navigate_to_active_mission"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_active_mission",
+   "expectedId": "navigate_to_active_mission",
+   "utterance": "set a route for the active mission",
+   "dispatched": [
+    "navigate_to_active_mission"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_active_mission",
+   "expectedId": "navigate_to_active_mission",
+   "utterance": "take us to where the mission wants us",
+   "dispatched": [
+    "navigate_to_active_mission"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "plot a route back to our fleet carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "take us home to the carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "set course for my fleet carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_navigation",
+   "expectedId": "cancel_navigation",
+   "utterance": "clear the plotted route",
+   "dispatched": [
+    "confirm:cancel_trade_route"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_navigation",
+   "expectedId": "cancel_navigation",
+   "utterance": "cancel the current course",
+   "dispatched": [
+    "cancel_navigation"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_navigation",
+   "expectedId": "cancel_navigation",
+   "utterance": "forget the route, cancel navigation",
+   "dispatched": [
+    "cancel_navigation"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_landing_zone",
+   "expectedId": "navigate_to_landing_zone",
+   "utterance": "guide me back to the landing zone",
+   "dispatched": [
+    "navigate_to_landing_zone"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_landing_zone",
+   "expectedId": "navigate_to_landing_zone",
+   "utterance": "point me to the LZ",
+   "dispatched": [
+    "navigate_to_landing_zone"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_landing_zone",
+   "expectedId": "navigate_to_landing_zone",
+   "utterance": "how do I get back to the landing site",
+   "dispatched": [
+    "navigate_to_landing_zone"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_destination",
+   "expectedId": "target_destination",
+   "utterance": "lock onto our destination",
+   "dispatched": [
+    "target_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_destination",
+   "expectedId": "target_destination",
+   "utterance": "target the next destination",
+   "dispatched": [
+    "target_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_destination",
+   "expectedId": "target_destination",
+   "utterance": "select the destination as target",
+   "dispatched": [
+    "target_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_active_missions",
+   "expectedId": "clear_active_missions",
+   "utterance": "wipe all the active missions",
+   "dispatched": [
+    "confirm:clear_active_missions"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_active_missions",
+   "expectedId": "clear_active_missions",
+   "utterance": "clear out every active mission",
+   "dispatched": [
+    "confirm:clear_active_missions"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_active_missions",
+   "expectedId": "clear_active_missions",
+   "utterance": "remove all tracked missions",
+   "dispatched": [
+    "confirm:clear_active_missions"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_next_trade_stop",
+   "expectedId": "navigate_to_next_trade_stop",
+   "utterance": "plot a course to the next trade stop",
+   "dispatched": [
+    "navigate_to_next_trade_stop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_next_trade_stop",
+   "expectedId": "navigate_to_next_trade_stop",
+   "utterance": "take us to the next stop on the trade route",
+   "dispatched": [
+    "navigate_to_next_trade_stop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_next_trade_stop",
+   "expectedId": "navigate_to_next_trade_stop",
+   "utterance": "head for the next trading stop",
+   "dispatched": [
+    "navigate_to_next_trade_stop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_landing_gear",
+   "expectedId": "deploy_landing_gear",
+   "utterance": "drop the gear, we're on approach",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_landing_gear",
+   "expectedId": "deploy_landing_gear",
+   "utterance": "put the landing gear down",
+   "dispatched": [
+    "deploy_landing_gear"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_landing_gear",
+   "expectedId": "deploy_landing_gear",
+   "utterance": "deploy the gear",
+   "dispatched": [
+    "deploy_landing_gear"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "retract_landing_gear",
+   "expectedId": "retract_landing_gear",
+   "utterance": "raise the gear",
+   "dispatched": [
+    "retract_landing_gear"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "retract_landing_gear",
+   "expectedId": "retract_landing_gear",
+   "utterance": "pull the landing gear up",
+   "dispatched": [
+    "retract_landing_gear"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "retract_landing_gear",
+   "expectedId": "retract_landing_gear",
+   "utterance": "retract the gear, we're leaving",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "request_docking",
+   "expectedId": "request_docking",
+   "utterance": "request docking permission",
+   "dispatched": [
+    "request_docking"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "request_docking",
+   "expectedId": "request_docking",
+   "utterance": "ask the station for a landing pad",
+   "dispatched": [
+    "request_docking"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "request_docking",
+   "expectedId": "request_docking",
+   "utterance": "call the tower for docking",
+   "dispatched": [
+    "request_docking"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_cargo_scoop",
+   "expectedId": "toggle_cargo_scoop",
+   "utterance": "open up the cargo scoop",
+   "dispatched": [
+    "toggle_cargo_scoop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_cargo_scoop",
+   "expectedId": "toggle_cargo_scoop",
+   "utterance": "deploy the cargo hatch",
+   "dispatched": [
+    "toggle_cargo_scoop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_cargo_scoop",
+   "expectedId": "toggle_cargo_scoop",
+   "utterance": "toggle the cargo scoop",
+   "dispatched": [
+    "toggle_cargo_scoop"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_night_vision_on_off",
+   "expectedId": "toggle_night_vision_on_off",
+   "utterance": "switch on night vision",
+   "dispatched": [
+    "toggle_night_vision_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_night_vision_on_off",
+   "expectedId": "toggle_night_vision_on_off",
+   "utterance": "toggle the night vision",
+   "dispatched": [
+    "toggle_night_vision_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_night_vision_on_off",
+   "expectedId": "toggle_night_vision_on_off",
+   "utterance": "night vision on please",
+   "dispatched": [
+    "toggle_night_vision_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_lights_on_off",
+   "expectedId": "toggle_lights_on_off",
+   "utterance": "flip the ship lights on",
+   "dispatched": [
+    "toggle_lights_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_lights_on_off",
+   "expectedId": "toggle_lights_on_off",
+   "utterance": "toggle our lights",
+   "dispatched": [
+    "toggle_lights_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_lights_on_off",
+   "expectedId": "toggle_lights_on_off",
+   "utterance": "turn the headlights on",
+   "dispatched": [
+    "toggle_lights_on_off"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "dismiss_ship_to_orbit",
+   "expectedId": "dismiss_ship_to_orbit",
+   "utterance": "send the ship up to orbit",
+   "dispatched": [
+    "dismiss_ship_to_orbit"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "dismiss_ship_to_orbit",
+   "expectedId": "dismiss_ship_to_orbit",
+   "utterance": "dismiss my ship",
+   "dispatched": [
+    "dismiss_ship_to_orbit"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "dismiss_ship_to_orbit",
+   "expectedId": "dismiss_ship_to_orbit",
+   "utterance": "send the ship away for now",
+   "dispatched": [
+    "dismiss_ship_to_orbit"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "taxi_to_landing_pad",
+   "expectedId": "taxi_to_landing_pad",
+   "utterance": "let the docking computer take us to the pad",
+   "dispatched": [
+    "taxi_to_landing_pad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "taxi_to_landing_pad",
+   "expectedId": "taxi_to_landing_pad",
+   "utterance": "auto taxi us to the landing pad",
+   "dispatched": [
+    "taxi_to_landing_pad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "taxi_to_landing_pad",
+   "expectedId": "taxi_to_landing_pad",
+   "utterance": "engage the autopilot to land on the pad",
+   "dispatched": [
+    "taxi_to_landing_pad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_hardpoints",
+   "expectedId": "deploy_hardpoints",
+   "utterance": "deploy the hardpoints",
+   "dispatched": [
+    "deploy_hardpoints"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_hardpoints",
+   "expectedId": "deploy_hardpoints",
+   "utterance": "weapons out",
+   "dispatched": [
+    "deploy_hardpoints"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_hardpoints",
+   "expectedId": "deploy_hardpoints",
+   "utterance": "extend the hardpoints, we're fighting",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "retract_hardpoints",
+   "expectedId": "retract_hardpoints",
+   "utterance": "retract the hardpoints",
+   "dispatched": [
+    "retract_hardpoints"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "retract_hardpoints",
+   "expectedId": "retract_hardpoints",
+   "utterance": "put the weapons away",
+   "dispatched": [
+    "retract_hardpoints"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "retract_hardpoints",
+   "expectedId": "retract_hardpoints",
+   "utterance": "stow the hardpoints",
+   "dispatched": [
+    "retract_hardpoints"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_heat_sink",
+   "expectedId": "deploy_heat_sink",
+   "utterance": "throw a heat sink, we're cooking",
+   "dispatched": [
+    "deploy_heat_sink"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_heat_sink",
+   "expectedId": "deploy_heat_sink",
+   "utterance": "pop a heat sink",
+   "dispatched": [
+    "deploy_heat_sink"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_heat_sink",
+   "expectedId": "deploy_heat_sink",
+   "utterance": "fire a heat sink",
+   "dispatched": [
+    "deploy_heat_sink"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_hostile_highest_threat",
+   "expectedId": "target_hostile_highest_threat",
+   "utterance": "target the biggest threat",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_hostile_highest_threat",
+   "expectedId": "target_hostile_highest_threat",
+   "utterance": "lock onto the most dangerous enemy",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_hostile_highest_threat",
+   "expectedId": "target_hostile_highest_threat",
+   "utterance": "select the highest threat hostile",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_shield_cell",
+   "expectedId": "deploy_shield_cell",
+   "utterance": "fire a shield cell",
+   "dispatched": [
+    "deploy_shield_cell"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_shield_cell",
+   "expectedId": "deploy_shield_cell",
+   "utterance": "pop an SCB",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_shield_cell",
+   "expectedId": "deploy_shield_cell",
+   "utterance": "use a shield cell bank now",
+   "dispatched": [
+    "deploy_shield_cell"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_chaff",
+   "expectedId": "deploy_chaff",
+   "utterance": "fire chaff",
+   "dispatched": [
+    "deploy_chaff"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_chaff",
+   "expectedId": "deploy_chaff",
+   "utterance": "pop some chaff",
+   "dispatched": [
+    "deploy_chaff"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_chaff",
+   "expectedId": "deploy_chaff",
+   "utterance": "launch the chaff",
+   "dispatched": [
+    "deploy_chaff"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_shields",
+   "expectedId": "transfer_power_to_shields",
+   "utterance": "four pips to systems",
+   "dispatched": [
+    "transfer_power_to_ship_systems"
+   ],
+   "pass": false,
+   "excluded": "ambiguous utterance (SYS pips); re-run as \"divert everything to the shields\": PASS"
+  },
+  {
+   "intent": "transfer_power_to_shields",
+   "expectedId": "transfer_power_to_shields",
+   "utterance": "put max power into shields",
+   "dispatched": [
+    "transfer_power_to_shields"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_shields",
+   "expectedId": "transfer_power_to_shields",
+   "utterance": "divert power to the shields",
+   "dispatched": [
+    "transfer_power_to_shields"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_engines",
+   "expectedId": "transfer_power_to_engines",
+   "utterance": "four pips to engines",
+   "dispatched": [
+    "transfer_power_to_engines"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_engines",
+   "expectedId": "transfer_power_to_engines",
+   "utterance": "send full power to engines",
+   "dispatched": [
+    "transfer_power_to_engines"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_engines",
+   "expectedId": "transfer_power_to_engines",
+   "utterance": "divert power to the engines",
+   "dispatched": [
+    "transfer_power_to_engines"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_weapons",
+   "expectedId": "transfer_power_to_weapons",
+   "utterance": "four pips to weapons",
+   "dispatched": [
+    "transfer_power_to_weapons"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_weapons",
+   "expectedId": "transfer_power_to_weapons",
+   "utterance": "max power to the weapons",
+   "dispatched": [
+    "transfer_power_to_weapons"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_weapons",
+   "expectedId": "transfer_power_to_weapons",
+   "utterance": "divert power to weapons",
+   "dispatched": [
+    "transfer_power_to_weapons"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "equalize_power",
+   "expectedId": "equalize_power",
+   "utterance": "reset the pips",
+   "dispatched": [
+    "equalize_power"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "equalize_power",
+   "expectedId": "equalize_power",
+   "utterance": "balance the power distributor",
+   "dispatched": [
+    "equalize_power"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "equalize_power",
+   "expectedId": "equalize_power",
+   "utterance": "even out the power",
+   "dispatched": [
+    "transfer_power_to_ship_systems"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "open_fss_scan_system",
+   "expectedId": "open_fss_scan_system",
+   "utterance": "bring up the full spectrum scanner",
+   "dispatched": [
+    "open_fss_scan_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "open_fss_scan_system",
+   "expectedId": "open_fss_scan_system",
+   "utterance": "open the FSS",
+   "dispatched": [
+    "open_fss_scan_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "open_fss_scan_system",
+   "expectedId": "open_fss_scan_system",
+   "utterance": "switch to the FSS scanner",
+   "dispatched": [
+    "open_fss_scan_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_bio_sample_codex_entry",
+   "expectedId": "navigate_to_bio_sample_codex_entry",
+   "utterance": "take me to the next bio sample",
+   "dispatched": [
+    "navigate_to_bio_sample_codex_entry"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_bio_sample_codex_entry",
+   "expectedId": "navigate_to_bio_sample_codex_entry",
+   "utterance": "guide me to the next organic signal",
+   "dispatched": [
+    "navigate_to_bio_sample_codex_entry"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_bio_sample_codex_entry",
+   "expectedId": "navigate_to_bio_sample_codex_entry",
+   "utterance": "navigate to the next exobiology sample",
+   "dispatched": [
+    "navigate_to_bio_sample_codex_entry"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_mining_site",
+   "expectedId": "find_mining_site",
+   "utterance": "find a painite mining hotspot within 200 light years",
+   "dispatched": [
+    "find_mining_site"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_mining_site",
+   "expectedId": "find_mining_site",
+   "utterance": "where can I mine low temperature diamonds within 500 light years",
+   "dispatched": [
+    "find_mining_site"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_mining_site",
+   "expectedId": "find_mining_site",
+   "utterance": "search for a platinum mining site within 100 light years",
+   "dispatched": [
+    "find_mining_site"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "enter_fleet_carrier_destination",
+   "expectedId": "enter_fleet_carrier_destination",
+   "utterance": "set the fleet carrier's next jump destination",
+   "dispatched": [
+    "enter_fleet_carrier_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "enter_fleet_carrier_destination",
+   "expectedId": "enter_fleet_carrier_destination",
+   "utterance": "put in a new destination for the carrier",
+   "dispatched": [
+    "enter_fleet_carrier_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "enter_fleet_carrier_destination",
+   "expectedId": "enter_fleet_carrier_destination",
+   "utterance": "enter the next carrier jump target",
+   "dispatched": [
+    "enter_fleet_carrier_destination"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_nearest_fleet_carrier",
+   "expectedId": "find_nearest_fleet_carrier",
+   "utterance": "where's the closest fleet carrier",
+   "dispatched": [
+    "find_nearest_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_nearest_fleet_carrier",
+   "expectedId": "find_nearest_fleet_carrier",
+   "utterance": "find a fleet carrier near us",
+   "dispatched": [
+    "find_nearest_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_nearest_fleet_carrier",
+   "expectedId": "find_nearest_fleet_carrier",
+   "utterance": "locate the nearest carrier",
+   "dispatched": [
+    "find_nearest_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_fleet_carrier_management_panel",
+   "expectedId": "display_fleet_carrier_management_panel",
+   "utterance": "bring up the carrier management screen",
+   "dispatched": [
+    "display_fleet_carrier_management_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_fleet_carrier_management_panel",
+   "expectedId": "display_fleet_carrier_management_panel",
+   "utterance": "show me the fleet carrier management panel",
+   "dispatched": [
+    "display_fleet_carrier_management_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_fleet_carrier_management_panel",
+   "expectedId": "display_fleet_carrier_management_panel",
+   "utterance": "open carrier management",
+   "dispatched": [
+    "display_fleet_carrier_management_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_squadron_carrier",
+   "expectedId": "navigate_to_squadron_carrier",
+   "utterance": "plot a route to the squadron carrier",
+   "dispatched": [
+    "navigate_to_squadron_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_squadron_carrier",
+   "expectedId": "navigate_to_squadron_carrier",
+   "utterance": "set course for our squadron's carrier",
+   "dispatched": [
+    "navigate_to_squadron_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_squadron_carrier",
+   "expectedId": "navigate_to_squadron_carrier",
+   "utterance": "take us to the squadron carrier",
+   "dispatched": [
+    "navigate_to_squadron_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "calculate_neutron_star_route",
+   "expectedId": "calculate_neutron_star_route",
+   "utterance": "plot a neutron highway route with 40 percent efficiency",
+   "dispatched": [
+    "calculate_neutron_star_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "calculate_neutron_star_route",
+   "expectedId": "calculate_neutron_star_route",
+   "utterance": "work out a neutron star route at 80 efficiency",
+   "dispatched": [
+    "calculate_neutron_star_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "calculate_neutron_star_route",
+   "expectedId": "calculate_neutron_star_route",
+   "utterance": "calculate a neutron route using efficiency 50",
+   "dispatched": [
+    "calculate_neutron_star_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "plot_route_next_neutron_star_waypoint",
+   "expectedId": "plot_route_next_neutron_star_waypoint",
+   "utterance": "plot to the next neutron star on our route",
+   "dispatched": [
+    "plot_route_next_neutron_star_waypoint"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "plot_route_next_neutron_star_waypoint",
+   "expectedId": "plot_route_next_neutron_star_waypoint",
+   "utterance": "next neutron waypoint please",
+   "dispatched": [
+    "plot_route_next_neutron_star_waypoint"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "plot_route_next_neutron_star_waypoint",
+   "expectedId": "plot_route_next_neutron_star_waypoint",
+   "utterance": "set course for the next neutron star",
+   "dispatched": [
+    "plot_route_next_neutron_star_waypoint"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_neutron_route",
+   "expectedId": "clear_neutron_route",
+   "utterance": "delete the neutron star route",
+   "dispatched": [
+    "confirm:clear_neutron_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_neutron_route",
+   "expectedId": "clear_neutron_route",
+   "utterance": "wipe the neutron plot",
+   "dispatched": [
+    "confirm:clear_neutron_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "clear_neutron_route",
+   "expectedId": "clear_neutron_route",
+   "utterance": "forget the neutron highway route",
+   "dispatched": [
+    "confirm:clear_neutron_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status",
+   "expectedId": "query_carrier_status",
+   "utterance": "how's the squadron carrier doing for money",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status",
+   "expectedId": "query_carrier_status",
+   "utterance": "give me the squadron carrier's status",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status",
+   "expectedId": "query_carrier_status",
+   "utterance": "what's the squadron carrier's bank balance",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "what route is the squadron carrier on",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "how many jumps does the squadron carrier have left",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "tell me about the squadron carrier's route",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#2",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "where's the squadron carrier heading",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#2",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "what's the squadron carrier's final stop",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#2",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "which system is the squadron carrier going to",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "when will the squadron carrier get there",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "squadron carrier arrival time",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "how long before the squadron carrier arrives",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier#2",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "head back to the carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier#2",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "plot us a route to the carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_fleet_carrier#2",
+   "expectedId": "navigate_to_fleet_carrier",
+   "utterance": "bring us back to our carrier",
+   "dispatched": [
+    "navigate_to_fleet_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#2",
+   "expectedId": "query_carrier_status",
+   "utterance": "how's our fleet carrier doing",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#2",
+   "expectedId": "query_carrier_status",
+   "utterance": "how much money does the fleet carrier have",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#2",
+   "expectedId": "query_carrier_status",
+   "utterance": "give me the fleet carrier's balance",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_all_announcements",
+   "expectedId": "toggle_all_announcements",
+   "utterance": "turn off all announcements",
+   "dispatched": [
+    "toggle_all_announcements"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_all_announcements",
+   "expectedId": "toggle_all_announcements",
+   "utterance": "mute every announcement",
+   "dispatched": [
+    "toggle_all_announcements"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "toggle_all_announcements",
+   "expectedId": "toggle_all_announcements",
+   "utterance": "stop all the announcements",
+   "dispatched": [
+    "toggle_all_announcements"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_reminder",
+   "expectedId": "set_reminder",
+   "utterance": "remind me to sell the cargo at the next station",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "set_reminder",
+   "expectedId": "set_reminder",
+   "utterance": "set a reminder to buy limpets when we dock",
+   "dispatched": [
+    "set_reminder"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_reminder",
+   "expectedId": "set_reminder",
+   "utterance": "add a reminder to repair the hull at the next port",
+   "dispatched": [
+    "set_reminder"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_galaxy_map",
+   "expectedId": "display_open_galaxy_map",
+   "utterance": "bring up the galaxy map",
+   "dispatched": [
+    "display_open_galaxy_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_galaxy_map",
+   "expectedId": "display_open_galaxy_map",
+   "utterance": "open the galmap",
+   "dispatched": [
+    "display_open_galaxy_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_galaxy_map",
+   "expectedId": "display_open_galaxy_map",
+   "utterance": "show me the galaxy map",
+   "dispatched": [
+    "display_open_galaxy_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_system_map",
+   "expectedId": "display_open_system_map",
+   "utterance": "bring up the system map",
+   "dispatched": [
+    "display_open_system_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_system_map",
+   "expectedId": "display_open_system_map",
+   "utterance": "open the map of this system",
+   "dispatched": [
+    "display_open_system_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "display_open_system_map",
+   "expectedId": "display_open_system_map",
+   "utterance": "show the system map",
+   "dispatched": [
+    "display_open_system_map"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_navigation_panel",
+   "expectedId": "show_navigation_panel",
+   "utterance": "pull up the nav panel",
+   "dispatched": [
+    "show_navigation_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_navigation_panel",
+   "expectedId": "show_navigation_panel",
+   "utterance": "open the left navigation panel",
+   "dispatched": [
+    "show_navigation_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_navigation_panel",
+   "expectedId": "show_navigation_panel",
+   "utterance": "show me the navigation tab",
+   "dispatched": [
+    "show_navigation_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_modules_panel",
+   "expectedId": "show_modules_panel",
+   "utterance": "bring up the modules tab",
+   "dispatched": [
+    "show_modules_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_modules_panel",
+   "expectedId": "show_modules_panel",
+   "utterance": "open the modules screen",
+   "dispatched": [
+    "show_modules_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_modules_panel",
+   "expectedId": "show_modules_panel",
+   "utterance": "show me the modules panel",
+   "dispatched": [
+    "show_modules_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_status_panel",
+   "expectedId": "show_status_panel",
+   "utterance": "bring up the status tab",
+   "dispatched": [
+    "show_status_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_status_panel",
+   "expectedId": "show_status_panel",
+   "utterance": "open the status screen",
+   "dispatched": [
+    "show_status_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_status_panel",
+   "expectedId": "show_status_panel",
+   "utterance": "show me the status panel",
+   "dispatched": [
+    "show_status_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_inventory_panel",
+   "expectedId": "show_inventory_panel",
+   "utterance": "bring up the inventory tab",
+   "dispatched": [
+    "show_inventory_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_inventory_panel",
+   "expectedId": "show_inventory_panel",
+   "utterance": "open the inventory screen",
+   "dispatched": [
+    "show_inventory_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_inventory_panel",
+   "expectedId": "show_inventory_panel",
+   "utterance": "show me the inventory panel",
+   "dispatched": [
+    "show_inventory_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "exit_close",
+   "expectedId": "exit_close",
+   "utterance": "close this panel",
+   "dispatched": [
+    "exit_close"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "exit_close",
+   "expectedId": "exit_close",
+   "utterance": "exit this screen",
+   "dispatched": [
+    "exit_close"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "exit_close",
+   "expectedId": "exit_close",
+   "utterance": "back out of this panel",
+   "dispatched": [
+    "exit_close"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_current_location",
+   "expectedId": "query_current_location",
+   "utterance": "where are we at the moment",
+   "dispatched": [
+    "query_current_location"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_current_location",
+   "expectedId": "query_current_location",
+   "utterance": "what system are we in",
+   "dispatched": [
+    "query_current_location"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_current_location",
+   "expectedId": "query_current_location",
+   "utterance": "tell me our current location",
+   "dispatched": [
+    "query_current_location"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout",
+   "expectedId": "query_ship_loadout",
+   "utterance": "what's fitted on this ship",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout",
+   "expectedId": "query_ship_loadout",
+   "utterance": "tell me about the ship's loadout",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout",
+   "expectedId": "query_ship_loadout",
+   "utterance": "do we have a fuel scoop fitted",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout#dps",
+   "expectedId": "query_ship_loadout",
+   "utterance": "what's our DPS",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout#dps",
+   "expectedId": "query_ship_loadout",
+   "utterance": "how much damage do we do",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_loadout#dps",
+   "expectedId": "query_ship_loadout",
+   "utterance": "how much firepower does this ship have",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_cargo_hold_contents",
+   "expectedId": "query_cargo_hold_contents",
+   "utterance": "what's in the cargo hold",
+   "dispatched": [
+    "query_cargo_hold_contents"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_cargo_hold_contents",
+   "expectedId": "query_cargo_hold_contents",
+   "utterance": "what are we hauling right now",
+   "dispatched": [
+    "query_cargo_hold_contents"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_cargo_hold_contents",
+   "expectedId": "query_cargo_hold_contents",
+   "utterance": "tell me what we've got in cargo",
+   "dispatched": [
+    "query_cargo_hold_contents"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_route_remaining_jumps",
+   "expectedId": "query_ship_route_remaining_jumps",
+   "utterance": "how many jumps are left on the route",
+   "dispatched": [
+    "query_ship_route_remaining_jumps"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_route_remaining_jumps",
+   "expectedId": "query_ship_route_remaining_jumps",
+   "utterance": "how far is the destination in jumps",
+   "dispatched": [
+    "query_ship_route_remaining_jumps"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_ship_route_remaining_jumps",
+   "expectedId": "query_ship_route_remaining_jumps",
+   "utterance": "how many jumps until we arrive",
+   "dispatched": [
+    "query_ship_route_remaining_jumps"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stations",
+   "expectedId": "query_stations",
+   "utterance": "what stations are in this system",
+   "dispatched": [
+    "query_stations"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stations",
+   "expectedId": "query_stations",
+   "utterance": "list the stations here",
+   "dispatched": [
+    "query_stations"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stations",
+   "expectedId": "query_stations",
+   "utterance": "are there any starports in this system",
+   "dispatched": [
+    "query_stations"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stellar_objects",
+   "expectedId": "query_stellar_objects",
+   "utterance": "are there any landable planets here",
+   "dispatched": [
+    "query_stellar_objects"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stellar_objects",
+   "expectedId": "query_stellar_objects",
+   "utterance": "which bodies in this system have rings",
+   "dispatched": [
+    "query_stellar_objects"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_stellar_objects",
+   "expectedId": "query_stellar_objects",
+   "utterance": "what planets can we land on in this system",
+   "dispatched": [
+    "query_stellar_objects"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_signals_in_star_system",
+   "expectedId": "query_signals_in_star_system",
+   "utterance": "what signal sources are in this system",
+   "dispatched": [
+    "query_signals_in_star_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_signals_in_star_system",
+   "expectedId": "query_signals_in_star_system",
+   "utterance": "are there any resource extraction sites here",
+   "dispatched": [
+    "query_signals_in_star_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_signals_in_star_system",
+   "expectedId": "query_signals_in_star_system",
+   "utterance": "list the signals in this system",
+   "dispatched": [
+    "query_signals_in_star_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_bio_scans_and_samples_in_star_system",
+   "expectedId": "query_bio_scans_and_samples_in_star_system",
+   "utterance": "which planets still need exobiology scans",
+   "dispatched": [
+    "query_bio_scans_and_samples_in_star_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_bio_scans_and_samples_in_star_system",
+   "expectedId": "query_bio_scans_and_samples_in_star_system",
+   "utterance": "which bodies still have organics to scan",
+   "dispatched": [
+    "query_exobiology_samples"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "query_bio_scans_and_samples_in_star_system",
+   "expectedId": "query_bio_scans_and_samples_in_star_system",
+   "utterance": "where do we still have bio scans to do in this system",
+   "dispatched": [
+    "query_bio_scans_and_samples_in_star_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exobiology_samples",
+   "expectedId": "query_exobiology_samples",
+   "utterance": "what organics are left to sample on this planet",
+   "dispatched": [
+    "query_exobiology_samples"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exobiology_samples",
+   "expectedId": "query_exobiology_samples",
+   "utterance": "which bio samples have we finished here",
+   "dispatched": [
+    "query_exobiology_samples"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exobiology_samples",
+   "expectedId": "query_exobiology_samples",
+   "utterance": "what exobiology is still left to scan here",
+   "dispatched": [
+    "query_exobiology_samples"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "how are my ranks progressing",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "show my commander profile",
+   "dispatched": [
+    "show_central_panel"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "query_player_profile_rank_progress",
+   "expectedId": "query_player_profile_rank_progress",
+   "utterance": "what are my current ranks",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#3",
+   "expectedId": "query_carrier_status",
+   "utterance": "how far can our fleet carrier jump",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#3",
+   "expectedId": "query_carrier_status",
+   "utterance": "how much tritium does the carrier have",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_status#3",
+   "expectedId": "query_carrier_status",
+   "utterance": "how long can the carrier run on its current funds",
+   "dispatched": [
+    "query_carrier_status"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_carrier",
+   "expectedId": "query_distance_to_carrier",
+   "utterance": "how far away is our carrier",
+   "dispatched": [
+    "query_distance_to_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_carrier",
+   "expectedId": "query_distance_to_carrier",
+   "utterance": "what's the distance to the fleet carrier",
+   "dispatched": [
+    "query_distance_to_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_carrier",
+   "expectedId": "query_distance_to_carrier",
+   "utterance": "how many light years to the carrier",
+   "dispatched": [
+    "query_distance_to_carrier"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_fsd_target",
+   "expectedId": "query_fsd_target",
+   "utterance": "what's our next jump target",
+   "dispatched": [
+    "query_fsd_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_fsd_target",
+   "expectedId": "query_fsd_target",
+   "utterance": "what star is the FSD targeting",
+   "dispatched": [
+    "query_fsd_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_fsd_target",
+   "expectedId": "query_fsd_target",
+   "utterance": "tell me about the next system we're jumping to",
+   "dispatched": [
+    "query_fsd_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exploration_profits",
+   "expectedId": "query_exploration_profits",
+   "utterance": "how much is this system worth for exploration",
+   "dispatched": [
+    "query_exploration_profits"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exploration_profits",
+   "expectedId": "query_exploration_profits",
+   "utterance": "what could we earn exploring this system",
+   "dispatched": [
+    "query_exploration_profits"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_exploration_profits",
+   "expectedId": "query_exploration_profits",
+   "utterance": "is this system worth scanning for cartographic data",
+   "dispatched": [
+    "query_signals_in_star_system"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "query_time",
+   "expectedId": "query_time",
+   "utterance": "what's the time",
+   "dispatched": [
+    "query_time"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_time",
+   "expectedId": "query_time",
+   "utterance": "tell me the current time",
+   "dispatched": [
+    "query_time"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_time",
+   "expectedId": "query_time",
+   "utterance": "what time is it now",
+   "dispatched": [
+    "query_time"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_system_security",
+   "expectedId": "query_system_security",
+   "utterance": "what's the security level here",
+   "dispatched": [
+    "query_system_security"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_system_security",
+   "expectedId": "query_system_security",
+   "utterance": "who runs this system",
+   "dispatched": [
+    "query_system_security"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_system_security",
+   "expectedId": "query_system_security",
+   "utterance": "which faction controls this system",
+   "dispatched": [
+    "query_system_security"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_station_details",
+   "expectedId": "query_station_details",
+   "utterance": "what services does this station have",
+   "dispatched": [
+    "query_station_details"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_station_details",
+   "expectedId": "query_station_details",
+   "utterance": "tell me about this station",
+   "dispatched": [
+    "query_station_details"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_station_details",
+   "expectedId": "query_station_details",
+   "utterance": "does this station have a shipyard",
+   "dispatched": [
+    "query_station_details"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_material_inventory",
+   "expectedId": "query_material_inventory",
+   "utterance": "how much nickel do we have",
+   "dispatched": [
+    "query_material_inventory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_material_inventory",
+   "expectedId": "query_material_inventory",
+   "utterance": "how many units of carbon are in my materials",
+   "dispatched": [
+    "query_material_inventory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_material_inventory",
+   "expectedId": "query_material_inventory",
+   "utterance": "check our tellurium count",
+   "dispatched": [
+    "query_material_inventory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_planet_materials",
+   "expectedId": "query_planet_materials",
+   "utterance": "what materials can I find on this planet",
+   "dispatched": [
+    "query_planet_materials"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_planet_materials",
+   "expectedId": "query_planet_materials",
+   "utterance": "which raw materials does this planet have",
+   "dispatched": [
+    "query_planet_materials"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_planet_materials",
+   "expectedId": "query_planet_materials",
+   "utterance": "what mats are on this body",
+   "dispatched": [
+    "query_planet_materials"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bubble_earth_sol_civilization",
+   "expectedId": "query_distance_to_bubble_earth_sol_civilization",
+   "utterance": "how far are we from Sol",
+   "dispatched": [
+    "query_distance_to_bubble_earth_sol_civilization"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bubble_earth_sol_civilization",
+   "expectedId": "query_distance_to_bubble_earth_sol_civilization",
+   "utterance": "how far to the bubble",
+   "dispatched": [
+    "query_distance_to_bubble_earth_sol_civilization"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bubble_earth_sol_civilization",
+   "expectedId": "query_distance_to_bubble_earth_sol_civilization",
+   "utterance": "what's the distance back to civilization",
+   "dispatched": [
+    "query_distance_to_bubble_earth_sol_civilization"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_last_scan",
+   "expectedId": "query_last_scan",
+   "utterance": "what did the last scan show",
+   "dispatched": [
+    "query_last_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_last_scan",
+   "expectedId": "query_last_scan",
+   "utterance": "analyze the latest scan",
+   "dispatched": [
+    "query_last_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_last_scan",
+   "expectedId": "query_last_scan",
+   "utterance": "tell me about the body we just scanned",
+   "dispatched": [
+    "query_last_scan"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_reminder",
+   "expectedId": "query_reminder",
+   "utterance": "what did I ask you to remind me",
+   "dispatched": [
+    "query_reminder"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_reminder",
+   "expectedId": "query_reminder",
+   "utterance": "do I have any reminders",
+   "dispatched": [
+    "query_reminder"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_reminder",
+   "expectedId": "query_reminder",
+   "utterance": "read me my reminder",
+   "dispatched": [
+    "query_reminder"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta#2",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "when does our fleet carrier arrive",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta#2",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "how long until the fleet carrier jumps",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_departure_eta#2",
+   "expectedId": "query_carrier_departure_eta",
+   "utterance": "fleet carrier ETA please",
+   "dispatched": [
+    "query_carrier_departure_eta"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_geo_signals",
+   "expectedId": "query_geo_signals",
+   "utterance": "are there any geological signals here",
+   "dispatched": [
+    "query_geo_signals"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_geo_signals",
+   "expectedId": "query_geo_signals",
+   "utterance": "any volcanic activity on these planets",
+   "dispatched": [
+    "query_geo_signals"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_geo_signals",
+   "expectedId": "query_geo_signals",
+   "utterance": "which bodies have geo signals",
+   "dispatched": [
+    "query_geo_signals"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_markets",
+   "expectedId": "query_markets",
+   "utterance": "what markets are in this system",
+   "dispatched": [
+    "query_markets"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_markets",
+   "expectedId": "query_markets",
+   "utterance": "list the commodity markets here",
+   "dispatched": [
+    "query_markets"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_markets",
+   "expectedId": "query_markets",
+   "utterance": "which stations here have a market",
+   "dispatched": [
+    "query_markets"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_total_bounties",
+   "expectedId": "query_total_bounties",
+   "utterance": "how much have we earned in bounties",
+   "dispatched": [
+    "query_total_bounties"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_total_bounties",
+   "expectedId": "query_total_bounties",
+   "utterance": "what's our bounty total",
+   "dispatched": [
+    "query_total_bounties"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_total_bounties",
+   "expectedId": "query_total_bounties",
+   "utterance": "how many credits in bounty vouchers do we have",
+   "dispatched": [
+    "query_total_bounties"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_biome_analysis",
+   "expectedId": "query_biome_analysis",
+   "utterance": "analyze the biomes in this system",
+   "dispatched": [
+    "query_biome_analysis"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_biome_analysis",
+   "expectedId": "query_biome_analysis",
+   "utterance": "what life could grow on these planets",
+   "dispatched": [
+    "query_biome_analysis"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_biome_analysis",
+   "expectedId": "query_biome_analysis",
+   "utterance": "run a biome analysis on planet B 2",
+   "dispatched": [
+    "query_biome_analysis"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bio_sample",
+   "expectedId": "query_distance_to_bio_sample",
+   "utterance": "how far are we from the last sample we took",
+   "dispatched": [
+    "query_distance_to_bio_sample"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bio_sample",
+   "expectedId": "query_distance_to_bio_sample",
+   "utterance": "distance to the previous bio sample",
+   "dispatched": [
+    "query_distance_to_bio_sample"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_distance_to_bio_sample",
+   "expectedId": "query_distance_to_bio_sample",
+   "utterance": "are we far enough from the last organic sample",
+   "dispatched": [
+    "query_distance_to_bio_sample"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#3",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "what's the fleet carrier's route",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#3",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "how many jumps is the carrier route",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#3",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "tell me about our carrier's flight plan",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#4",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "where is our fleet carrier going",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#4",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "what's the carrier's destination",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "query_carrier_voyage#4",
+   "expectedId": "query_carrier_voyage",
+   "utterance": "which system is the carrier headed to",
+   "dispatched": [
+    "query_carrier_voyage"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_carrier_fuel_reserve",
+   "expectedId": "set_carrier_fuel_reserve",
+   "utterance": "set the carrier tritium reserve to 8000",
+   "dispatched": [
+    "set_carrier_fuel_reserve"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_carrier_fuel_reserve",
+   "expectedId": "set_carrier_fuel_reserve",
+   "utterance": "keep a fuel reserve of 3000 on the carrier",
+   "dispatched": [
+    "set_carrier_fuel_reserve"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_carrier_fuel_reserve",
+   "expectedId": "set_carrier_fuel_reserve",
+   "utterance": "carrier fuel reserve 12000",
+   "dispatched": [
+    "set_carrier_fuel_reserve"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "disembark",
+   "expectedId": "disembark",
+   "utterance": "I'm getting out",
+   "dispatched": [
+    "disembark"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "disembark",
+   "expectedId": "disembark",
+   "utterance": "disembark the ship",
+   "dispatched": [
+    "disembark"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "disembark",
+   "expectedId": "disembark",
+   "utterance": "let me out of the ship",
+   "dispatched": [
+    "disembark"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_central_panel",
+   "expectedId": "show_central_panel",
+   "utterance": "open the central panel",
+   "dispatched": [
+    "show_central_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_central_panel",
+   "expectedId": "show_central_panel",
+   "utterance": "bring up the commander panel",
+   "dispatched": [
+    "show_central_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_central_panel",
+   "expectedId": "show_central_panel",
+   "utterance": "show me the middle panel",
+   "dispatched": [
+    "show_central_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_fighter_panel",
+   "expectedId": "show_fighter_panel",
+   "utterance": "open the fighter panel",
+   "dispatched": [
+    "show_fighter_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_fighter_panel",
+   "expectedId": "show_fighter_panel",
+   "utterance": "bring up the fighter controls",
+   "dispatched": [
+    "show_fighter_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "show_fighter_panel",
+   "expectedId": "show_fighter_panel",
+   "utterance": "show me the fighter orders panel",
+   "dispatched": [
+    "show_fighter_panel"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_fire_at_will",
+   "expectedId": "fighter_fire_at_will",
+   "utterance": "fighter, engage at will",
+   "dispatched": [
+    "fighter_fire_at_will"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_fire_at_will",
+   "expectedId": "fighter_fire_at_will",
+   "utterance": "tell the fighter to attack anything hostile",
+   "dispatched": [
+    "fighter_attack_target"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_fire_at_will",
+   "expectedId": "fighter_fire_at_will",
+   "utterance": "fighter weapons free",
+   "dispatched": [
+    "deploy_hardpoints"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_attack_target",
+   "expectedId": "fighter_attack_target",
+   "utterance": "fighter, attack my target",
+   "dispatched": [
+    "fighter_attack_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_attack_target",
+   "expectedId": "fighter_attack_target",
+   "utterance": "send the fighter after my target",
+   "dispatched": [
+    "fighter_attack_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_attack_target",
+   "expectedId": "fighter_attack_target",
+   "utterance": "fighter engage my current target",
+   "dispatched": [
+    "fighter_attack_target"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_trade_route",
+   "expectedId": "cancel_trade_route",
+   "utterance": "cancel our trade route",
+   "dispatched": [
+    "confirm:cancel_trade_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_trade_route",
+   "expectedId": "cancel_trade_route",
+   "utterance": "drop the trading route",
+   "dispatched": [
+    "confirm:cancel_trade_route"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "cancel_trade_route",
+   "expectedId": "cancel_trade_route",
+   "utterance": "stop the trade run",
+   "dispatched": [],
+   "pass": false,
+   "excluded": "consumed as the reply to the previous confirmation"
+  },
+  {
+   "intent": "set_home_system",
+   "expectedId": "set_home_system",
+   "utterance": "make this our home system",
+   "dispatched": [
+    "confirm:set_home_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_home_system",
+   "expectedId": "set_home_system",
+   "utterance": "set this star system as home",
+   "dispatched": [
+    "confirm:set_home_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "set_home_system",
+   "expectedId": "set_home_system",
+   "utterance": "remember this system as home base",
+   "dispatched": [
+    "bookmark_current_location"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_home_system",
+   "expectedId": "navigate_to_home_system",
+   "utterance": "plot a route home",
+   "dispatched": [
+    "navigate_to_home_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_home_system",
+   "expectedId": "navigate_to_home_system",
+   "utterance": "take us back to our home system",
+   "dispatched": [
+    "navigate_to_home_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_home_system",
+   "expectedId": "navigate_to_home_system",
+   "utterance": "head home",
+   "dispatched": [
+    "navigate_to_home_system"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_from_memory",
+   "expectedId": "navigate_from_memory",
+   "utterance": "plot a route to the system I copied",
+   "dispatched": [
+    "navigate_from_memory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_from_memory",
+   "expectedId": "navigate_from_memory",
+   "utterance": "navigate to the system in my clipboard",
+   "dispatched": [
+    "navigate_from_memory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_from_memory",
+   "expectedId": "navigate_from_memory",
+   "utterance": "use the clipboard and plot a course",
+   "dispatched": [
+    "navigate_from_memory"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_coordinates",
+   "expectedId": "navigate_to_coordinates",
+   "utterance": "take me to latitude 33.4 longitude minus 120.8",
+   "dispatched": [
+    "navigate_to_coordinates"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_coordinates",
+   "expectedId": "navigate_to_coordinates",
+   "utterance": "head to coordinates lat 10.2 lon 55.6",
+   "dispatched": [
+    "navigate_to_coordinates"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "navigate_to_coordinates",
+   "expectedId": "navigate_to_coordinates",
+   "utterance": "navigate to latitude minus 5 longitude 17.3",
+   "dispatched": [
+    "navigate_to_coordinates"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_ship_detach_from_station",
+   "expectedId": "launch_ship_detach_from_station",
+   "utterance": "launch from the station",
+   "dispatched": [
+    "launch_ship_detach_from_station"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_ship_detach_from_station",
+   "expectedId": "launch_ship_detach_from_station",
+   "utterance": "let's undock",
+   "dispatched": [
+    "launch_ship_detach_from_station"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_ship_detach_from_station",
+   "expectedId": "launch_ship_detach_from_station",
+   "utterance": "take us out of the hangar",
+   "dispatched": [
+    "launch_ship_detach_from_station"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_subsystem",
+   "expectedId": "target_subsystem",
+   "utterance": "target their thrusters",
+   "dispatched": [
+    "target_subsystem"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_subsystem",
+   "expectedId": "target_subsystem",
+   "utterance": "lock onto their shield generator",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": false,
+   "excluded": null
+  },
+  {
+   "intent": "target_subsystem",
+   "expectedId": "target_subsystem",
+   "utterance": "target the enemy's power plant",
+   "dispatched": [
+    "target_subsystem"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "target_wingman_1",
+   "expectedId": "target_wingman_1",
+   "utterance": "target my first wingman",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_1",
+   "expectedId": "target_wingman_1",
+   "utterance": "select wingmate number one",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_1",
+   "expectedId": "target_wingman_1",
+   "utterance": "lock onto wingman one",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_2",
+   "expectedId": "target_wingman_2",
+   "utterance": "target my second wingman",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_2",
+   "expectedId": "target_wingman_2",
+   "utterance": "select wingmate number two",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_2",
+   "expectedId": "target_wingman_2",
+   "utterance": "lock onto wingman two",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_3",
+   "expectedId": "target_wingman_3",
+   "utterance": "target my third wingman",
+   "dispatched": [
+    "target_hostile_highest_threat"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_3",
+   "expectedId": "target_wingman_3",
+   "utterance": "select wingmate number three",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "target_wingman_3",
+   "expectedId": "target_wingman_3",
+   "utterance": "lock onto wingman three",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "wing_nav_lock",
+   "expectedId": "wing_nav_lock",
+   "utterance": "nav lock on my wingman",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "wing_nav_lock",
+   "expectedId": "wing_nav_lock",
+   "utterance": "lock onto my wingmate's jump",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "wing_nav_lock",
+   "expectedId": "wing_nav_lock",
+   "utterance": "engage wing nav lock",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false,
+   "excluded": "never visible: harness cannot simulate a wing"
+  },
+  {
+   "intent": "select_fire_group_by_nato",
+   "expectedId": "select_fire_group_by_nato",
+   "utterance": "switch to fire group delta",
+   "dispatched": [
+    "select_fire_group_by_nato"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "select_fire_group_by_nato",
+   "expectedId": "select_fire_group_by_nato",
+   "utterance": "change to fire group bravo",
+   "dispatched": [
+    "select_fire_group_by_nato"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "select_fire_group_by_nato",
+   "expectedId": "select_fire_group_by_nato",
+   "utterance": "select fire group alpha",
+   "dispatched": [
+    "select_fire_group_by_nato"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_fighter",
+   "expectedId": "deploy_fighter",
+   "utterance": "launch a fighter",
+   "dispatched": [
+    "deploy_fighter"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_fighter",
+   "expectedId": "deploy_fighter",
+   "utterance": "send out the fighter",
+   "dispatched": [
+    "deploy_fighter"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "deploy_fighter",
+   "expectedId": "deploy_fighter",
+   "utterance": "deploy our fighter",
+   "dispatched": [
+    "deploy_fighter"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_defend",
+   "expectedId": "fighter_defend",
+   "utterance": "fighter, defend the ship",
+   "dispatched": [
+    "fighter_defend"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_defend",
+   "expectedId": "fighter_defend",
+   "utterance": "tell the fighter to protect us",
+   "dispatched": [
+    "fighter_defend"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_defend",
+   "expectedId": "fighter_defend",
+   "utterance": "fighter go defensive",
+   "dispatched": [
+    "fighter_defend"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_hold_fire",
+   "expectedId": "fighter_hold_fire",
+   "utterance": "fighter, hold your fire",
+   "dispatched": [
+    "fighter_hold_fire"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_hold_fire",
+   "expectedId": "fighter_hold_fire",
+   "utterance": "tell the fighter to stop shooting",
+   "dispatched": [
+    "fighter_hold_fire"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_hold_fire",
+   "expectedId": "fighter_hold_fire",
+   "utterance": "fighter cease fire",
+   "dispatched": [
+    "fighter_hold_fire"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_return_to_ship",
+   "expectedId": "fighter_return_to_ship",
+   "utterance": "call the fighter back",
+   "dispatched": [
+    "fighter_return_to_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_return_to_ship",
+   "expectedId": "fighter_return_to_ship",
+   "utterance": "fighter, come home and dock",
+   "dispatched": [
+    "fighter_return_to_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "fighter_return_to_ship",
+   "expectedId": "fighter_return_to_ship",
+   "utterance": "recall our fighter",
+   "dispatched": [
+    "fighter_return_to_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drive_assist",
+   "expectedId": "drive_assist",
+   "utterance": "toggle the SRV drive assist",
+   "dispatched": [
+    "drive_assist"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drive_assist",
+   "expectedId": "drive_assist",
+   "utterance": "switch on drive assist",
+   "dispatched": [
+    "drive_assist"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "drive_assist",
+   "expectedId": "drive_assist",
+   "utterance": "turn drive assist off",
+   "dispatched": [
+    "drive_assist"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "recover_srv_vehicle_get_on_board_ship",
+   "expectedId": "recover_srv_vehicle_get_on_board_ship",
+   "utterance": "take the SRV back aboard",
+   "dispatched": [
+    "recover_srv_vehicle_get_on_board_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "recover_srv_vehicle_get_on_board_ship",
+   "expectedId": "recover_srv_vehicle_get_on_board_ship",
+   "utterance": "dock the buggy with the ship",
+   "dispatched": [
+    "recover_srv_vehicle_get_on_board_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "recover_srv_vehicle_get_on_board_ship",
+   "expectedId": "recover_srv_vehicle_get_on_board_ship",
+   "utterance": "board the ship with the SRV",
+   "dispatched": [
+    "recover_srv_vehicle_get_on_board_ship"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_deploy_nomad",
+   "expectedId": "launch_deploy_nomad",
+   "utterance": "deploy the Nomad",
+   "dispatched": [
+    "launch_deploy_nomad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_deploy_nomad",
+   "expectedId": "launch_deploy_nomad",
+   "utterance": "send out the Nomad",
+   "dispatched": [
+    "launch_deploy_nomad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "launch_deploy_nomad",
+   "expectedId": "launch_deploy_nomad",
+   "utterance": "launch our Nomad scout",
+   "dispatched": [
+    "launch_deploy_nomad"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "return_to_surface",
+   "expectedId": "return_to_surface",
+   "utterance": "recall the ship to my position",
+   "dispatched": [
+    "return_to_surface"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "return_to_surface",
+   "expectedId": "return_to_surface",
+   "utterance": "bring the ship back down to me",
+   "dispatched": [
+    "return_to_surface"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "return_to_surface",
+   "expectedId": "return_to_surface",
+   "utterance": "call the ship to land near me",
+   "dispatched": [
+    "return_to_surface"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_raw_material_trader",
+   "expectedId": "find_raw_material_trader",
+   "utterance": "where's the nearest raw materials trader",
+   "dispatched": [
+    "find_raw_material_trader"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_raw_material_trader",
+   "expectedId": "find_raw_material_trader",
+   "utterance": "find a raw mats trader",
+   "dispatched": [
+    "find_raw_material_trader"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "find_raw_material_trader",
+   "expectedId": "find_raw_material_trader",
+   "utterance": "locate a raw material trader near us",
+   "dispatched": [
+    "find_raw_material_trader"
+   ],
+   "pass": true,
+   "excluded": null
+  },
+  {
+   "intent": "transfer_power_to_shields",
+   "expectedId": "transfer_power_to_shields",
+   "utterance": "divert everything to the shields",
+   "dispatched": [
+    "transfer_power_to_shields"
+   ],
+   "pass": true,
+   "excluded": null
+  }
+ ]
+}

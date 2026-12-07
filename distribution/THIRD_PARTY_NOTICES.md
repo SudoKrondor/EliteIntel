@@ -76,6 +76,13 @@ The files are unmodified and distributed as downloaded from
 [ruaccent/accentuator on Hugging Face](https://huggingface.co/ruaccent/accentuator), revision
 `b78ae5ea1e62beaf138bed1865cd8c3b0b5ca855`: the `tiny2.1` homograph model, the character accent model, the ё homograph model and four dictionaries. The rest of the repository (the larger models and dictionaries, and the part-of-speech tools used outside tiny mode) is not bundled.
 
+## coriolis-data weapon figures
+
+`ship-data/weapon-stats.json` inside `elite_intel.jar` holds each stock weapon's damage, fire interval, burst, rounds per shot and charge time, and which experimental effects change a weapon's damage, from which VEGA works out the ship's damage per second. It is trimmed by `scripts/build_weapon_stats.py` from [EDCD's coriolis-data](https://github.com/EDCD/coriolis-data), commit `0db9234b5b9ce8c939ea84133d7ce336eea88e27` (retrieved 2026-10-11), the same data FrameShift Command computes from.
+
+- These are game statistics: Elite Dangerous and its data are the intellectual property of Frontier Developments plc, used under Frontier's terms. EliteIntel is not endorsed by Frontier Developments.
+- coriolis-data's own licence text (Frontier's ownership of the data, and the MIT licence of the Coriolis code) is packaged as `META-INF/licenses/coriolis-data.txt`.
+
 ## Jukebox audio test fixtures
 
 `../app/src/test/resources/jukebox` holds short synthetic MP3, FLAC, M4A/M4B and Ogg Vorbis files - a few seconds at most of a plain sine tone, generated with FFmpeg for this repository. They carry no third-party audio and exist so the decoders, the resampler and the tag reader are tested against real files of each format rather than against mocks. Two of them hold a codec this build deliberately cannot decode, so that refusing such a file is tested too: `lossless-alac.m4a` is Apple Lossless rather than AAC, and `opus-in-ogg.ogg` is Opus rather than Vorbis.

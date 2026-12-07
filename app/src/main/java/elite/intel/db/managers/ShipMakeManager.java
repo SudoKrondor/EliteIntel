@@ -36,7 +36,11 @@ public class ShipMakeManager {
     }
 
     /**
-     * Returns the display name for an internal ship identifier, or null when none is known.
+     * Returns the display name for an internal ship identifier, or null when none is known (or the identifier is
+     * null).
+     * <p>
+     * What the model is given and what is spoken use this null as it is: an unknown make is left out, never handed
+     * over as the journal code ("diamondbackxl"), which the model reads out as one word.
      */
     public String getDisplayName(String shipIdentifier) {
         if (shipIdentifier == null) return null;

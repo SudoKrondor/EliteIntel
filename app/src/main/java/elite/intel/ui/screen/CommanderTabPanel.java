@@ -11,6 +11,7 @@ import elite.intel.ai.mouth.supertonic.SupertonicVoices;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.GlobalSettingsManager;
+import elite.intel.db.managers.ShipLoadoutManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.db.managers.ShipSettingsManager;
 import elite.intel.eventbus.GameEventBus;
@@ -18,6 +19,8 @@ import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.DataDirectoryValidator;
 import elite.intel.gameapi.carrier.OurCarriers;
 import elite.intel.gameapi.journal.events.dto.shiploadout.LoadoutConverter;
+import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
+import elite.intel.gameapi.weapons.Armament;
 import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
@@ -26,6 +29,7 @@ import elite.intel.ui.dialog.JournalImportDialog;
 import elite.intel.ui.event.AppLogEvent;
 import elite.intel.ui.event.CommanderChangedEvent;
 import elite.intel.ui.event.TTSProviderChangedEvent;
+import elite.intel.ui.i18n.LocalizedNumbers;
 import elite.intel.ui.overlay.NativeHudOverlay;
 import elite.intel.ui.screen.settings.SettingsPopup;
 import elite.intel.ui.screen.settings.ShipSettingsPopup;
@@ -70,9 +74,10 @@ public class CommanderTabPanel extends JPanel {
 
     private static final int COL_SHIP = 0;
     private static final int COL_SHIP_MAKE = 1;
-    private static final int COL_VOICE = 2;
-    private static final int COL_PERSONALITY = 3;
-    private static final int COL_GEAR = 4;
+    private static final int COL_DPS = 2;
+    private static final int COL_VOICE = 3;
+    private static final int COL_PERSONALITY = 4;
+    private static final int COL_GEAR = 5;
     private static final int COMMANDER_NAME_COLUMNS = 24;
 
     /**
@@ -309,6 +314,7 @@ public class CommanderTabPanel extends JPanel {
 
         fleetTable.getColumnModel().getColumn(COL_SHIP).setCellRenderer(new HudTable.ValueCellRenderer());
         fleetTable.getColumnModel().getColumn(COL_SHIP_MAKE).setCellRenderer(new HudTable.ValueCellRenderer());
+        fleetTable.getColumnModel().getColumn(COL_DPS).setCellRenderer(new HudTable.ValueCellRenderer());
         fleetTable.getColumnModel().getColumn(COL_VOICE).setCellRenderer(new ComboColumnRenderer(this::voiceLabel));
         fleetTable.getColumnModel().getColumn(COL_PERSONALITY).setCellRenderer(new ComboColumnRenderer(CommanderTabPanel::personalityLabel));
         fleetTable.getColumnModel().getColumn(COL_GEAR).setCellRenderer(new GearButtonRenderer());
@@ -316,6 +322,7 @@ public class CommanderTabPanel extends JPanel {
 
         fleetTable.getColumnModel().getColumn(COL_SHIP).setPreferredWidth(200);
         fleetTable.getColumnModel().getColumn(COL_SHIP_MAKE).setPreferredWidth(150);
+        fleetTable.getColumnModel().getColumn(COL_DPS).setPreferredWidth(110);
         fleetTable.getColumnModel().getColumn(COL_VOICE).setPreferredWidth(160);
         fleetTable.getColumnModel().getColumn(COL_PERSONALITY).setPreferredWidth(160);
         TableColumn gearCol = fleetTable.getColumnModel().getColumn(COL_GEAR);
@@ -478,8 +485,10 @@ public class CommanderTabPanel extends JPanel {
                 : ShipManager.getInstance().getAllShips();
         ships.sort((a, b) -> displayShipName(a).compareToIgnoreCase(displayShipName(b)));
 
+        // Each ship's latest build, kept since builds were first stored: a ship not boarded since has none.
+        Map<Integer, ShipLoadOutDto> builds = ShipLoadoutManager.getInstance().builds();
         List<FleetRow> rows = new ArrayList<>(ships.size() + 2);
-        ships.forEach(ship -> rows.add(new ShipRow(ship)));
+        ships.forEach(ship -> rows.add(new ShipRow(ship, armamentCell(builds.get(ship.getShipId())))));
         // The carriers go last rather than into the name sort: there are at most two of them, and a
         // commander looking for their carrier expects it in the same place every time.
         OurCarriers.known().forEach(carrier -> rows.add(new CarrierRow(carrier)));
@@ -656,6 +665,22 @@ public class CommanderTabPanel extends JPanel {
     // -------------------------------------------------------------------------
 
     /**
+     * The DPS cell for a ship's build: its raw DPS rounded, with a "+" when some weapon's DPS cannot be told (the
+     * figure is then a floor), "?" when none can; otherwise (Mining Rig) or (Civilian). Empty when the ship has
+     * not been boarded since builds were kept.
+     */
+    static String armamentCell(ShipLoadOutDto build) {
+        if (build == null) return "";
+        Armament armament = Armament.of(build);
+        return switch (armament.kind()) {
+            case ARMED -> !armament.hasKnownDps() ? "?"
+                    : LocalizedNumbers.grouped(Math.round(armament.total())) + (armament.complete() ? "" : "+");
+            case MINING_RIG -> getText("player.fleet.dps.miningRig");
+            case CIVILIAN -> getText("player.fleet.dps.civilian");
+        };
+    }
+
+    /**
      * One line of the fleet grid. Ships and carriers share the voice column and nothing else: a carrier is
      * not crewed by VEGA, so it has no personality and no per-ship settings, only the voice its traffic control
      * answers on. See {@link CarrierRow}.
@@ -669,6 +694,11 @@ public class CommanderTabPanel extends JPanel {
         String kind();
 
         String voice();
+
+        /** The DPS column: the ship's raw DPS, or what it is when it carries no weapon. Empty for a carrier. */
+        default String armament() {
+            return "";
+        }
 
         /**
          * Stores the picked voice and returns the line to audition it with.
@@ -684,7 +714,7 @@ public class CommanderTabPanel extends JPanel {
         }
     }
 
-    private record ShipRow(ShipDao.Ship ship) implements FleetRow {
+    private record ShipRow(ShipDao.Ship ship, String armament) implements FleetRow {
         @Override
         public String name() {
             return displayShipName(ship);
@@ -762,6 +792,7 @@ public class CommanderTabPanel extends JPanel {
             columnNames = new String[]{
                     getText("player.fleet.ship"),
                     getText("player.fleet.shipMake"),
+                    getText("player.fleet.dps"),
                     getText("player.fleet.voice"),
                     getText("player.fleet.personality"),
                     ""
@@ -780,7 +811,7 @@ public class CommanderTabPanel extends JPanel {
 
         @Override
         public int getColumnCount() {
-            return 5;
+            return 6;
         }
         @Override public String getColumnName(int col) { return columnNames[col]; }
 
@@ -802,6 +833,7 @@ public class CommanderTabPanel extends JPanel {
             return switch (col) {
                 case COL_SHIP -> fleetRow.name();
                 case COL_SHIP_MAKE -> fleetRow.kind();
+                case COL_DPS -> fleetRow.armament();
                 case COL_VOICE -> fleetRow.voice();
                 case COL_PERSONALITY -> fleetRow.isCarrier() ? "" : fleetRow.ship().getPersonality();
                 case COL_GEAR -> fleetRow.ship();

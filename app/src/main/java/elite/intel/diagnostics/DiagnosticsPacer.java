@@ -12,6 +12,11 @@ import elite.intel.eventbus.GameEventBus;
  * signals progress). {@link #awaitTurnSettled()} then blocks the tailer until the turn has both started and
  * gone quiet.
  * <p>
+ * Only speech that started after the phrase was injected belongs to its turn. Speech already playing then - the
+ * startup announcement, or an earlier turn's reply - is waited out but never taken as this turn's progress: its
+ * end once counted as the turn starting, so a cold first turn (a slow reducer) was marked done before it had
+ * answered, and its dispatch landed in the next phrase's turn.
+ * <p>
  * Singleton because the boot-time tailer and VEGA-time execution gateway are created in different
  * places yet must share one turn state.
  */
@@ -27,8 +32,10 @@ public final class DiagnosticsPacer {
     private volatile boolean speaking;
     private volatile long lastActivityAt;
     private volatile long injectedAt;
+    /** Whether speech has started since the last phrase was injected, so its end is this turn's. */
+    private volatile boolean turnSpoke;
 
-    private DiagnosticsPacer() {
+    DiagnosticsPacer() {
     }
 
     public static DiagnosticsPacer getInstance() {
@@ -43,7 +50,13 @@ public final class DiagnosticsPacer {
     @Subscribe
     public void onSpeaking(IsSpeakingEvent event) {
         speaking = event.isSpeaking();
-        lastActivityAt = System.currentTimeMillis();
+        if (event.isSpeaking()) {
+            turnSpoke = true;
+        }
+        // The end of speech that began before the phrase is not this turn's activity.
+        if (turnSpoke) {
+            lastActivityAt = System.currentTimeMillis();
+        }
     }
 
     /** Records that a tool was dispatched this turn, so a non-speaking turn still counts as activity. */
@@ -55,21 +68,26 @@ public final class DiagnosticsPacer {
     public void markInjected() {
         injectedAt = System.currentTimeMillis();
         lastActivityAt = injectedAt;
+        turnSpoke = false;
     }
 
     /**
-     * Blocks until the turn started by the last injected phrase has begun (speech or a dispatch after
+     * Blocks until the turn started by the last injected phrase has begun (speech starting or a dispatch after
      * injection, else the {@link #START_GRACE_MS} grace) and then stayed quiet for {@link #QUIET_MS}
      * (no speech, no dispatch), bounded overall by {@link #TURN_TIMEOUT_MS}.
      */
     public void awaitTurnSettled() {
-        long startBy = injectedAt + START_GRACE_MS;
+        awaitTurnSettled(START_GRACE_MS, TURN_TIMEOUT_MS);
+    }
+
+    void awaitTurnSettled(long startGraceMs, long turnTimeoutMs) {
+        long startBy = injectedAt + startGraceMs;
         // Phase 1: wait for the turn to start, or give up after the grace (mirrors the routing harness).
-        while (!speaking && lastActivityAt <= injectedAt && System.currentTimeMillis() < startBy) {
+        while (!turnSpoke && lastActivityAt <= injectedAt && System.currentTimeMillis() < startBy) {
             if (!sleep()) return;
         }
         // Phase 2: wait for the turn to finish - not speaking and quiet long enough - or hit the hard timeout.
-        long deadline = System.currentTimeMillis() + TURN_TIMEOUT_MS;
+        long deadline = System.currentTimeMillis() + turnTimeoutMs;
         while ((speaking || System.currentTimeMillis() - lastActivityAt < QUIET_MS)
                 && System.currentTimeMillis() < deadline) {
             if (!sleep()) return;

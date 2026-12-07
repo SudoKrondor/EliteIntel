@@ -299,6 +299,14 @@ public class LoadoutEvent extends BaseEvent {
         @SerializedName("LessIsGood")
         private int lessIsGood;
 
+        /** A text modifier's value, as the game names it ("Kinetic" for DamageType); such a modifier has no Value. */
+        @SerializedName("ValueStr_Localised")
+        private String valueStrLocalised;
+
+        public String getValueStrLocalised() {
+            return valueStrLocalised;
+        }
+
         public String getLabel() {
             return label;
         }

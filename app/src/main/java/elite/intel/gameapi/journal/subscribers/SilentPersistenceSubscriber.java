@@ -9,6 +9,7 @@ import elite.intel.gameapi.journal.ScanBodyClassifier;
 import elite.intel.gameapi.journal.events.*;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
+import elite.intel.gameapi.journal.events.dto.shiploadout.CraftedEngineering;
 import elite.intel.gameapi.journal.events.dto.shiploadout.LoadoutConverter;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
 import elite.intel.session.PlayerSession;
@@ -271,6 +272,15 @@ public class SilentPersistenceSubscriber {
         playerSession.setShipLoadout(loadout);
         playerSession.setCurrentShipName(shipName);
         log.debug("PreScan: saved ship {} ({})", shipName, event.getShipId());
+    }
+
+    /**
+     * Replays an engineering craft onto the loadout replayed before it, so a restart does not bring back the
+     * engineering the module had before - the game seldom writes a Loadout after crafting.
+     */
+    @Subscribe
+    public void onEngineerCraft(EngineerCraftEvent event) {
+        ShipLoadoutManager.getInstance().update(loadout -> CraftedEngineering.apply(loadout, event));
     }
 
     /**

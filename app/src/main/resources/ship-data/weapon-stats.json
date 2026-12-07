@@ -1,0 +1,885 @@
+{
+ "source": "https://github.com/EDCD/coriolis-data",
+ "commit": "0db9234b5b9ce8c939ea84133d7ce336eea88e27",
+ "retrieved": "2026-10-11",
+ "notice": "Game data, property of Frontier Developments plc - see META-INF/licenses/coriolis-data.txt",
+ "damageEffects": [
+  "special_distortion_field",
+  "special_feedback_cascade",
+  "special_feedback_cascade_cooled",
+  "special_fsd_interrupt",
+  "special_high_yield_shell",
+  "special_incendiary_rounds",
+  "special_phasing_sequence",
+  "special_plasma_slug",
+  "special_plasma_slug_cooled",
+  "special_plasma_slug_pa",
+  "special_regeneration_sequence",
+  "special_scramble_spectrum",
+  "special_shiftlock_canister",
+  "special_thermalshock",
+  "special_weapon_damage",
+  "special_weapon_rateoffire"
+ ],
+ "weapons": [
+  {
+   "symbol": "hpt_advancedtorppylon_fixed_large",
+   "damage": 120,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_advancedtorppylon_fixed_medium",
+   "damage": 120,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_advancedtorppylon_fixed_small",
+   "damage": 120,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_fixed_large",
+   "damage": 64,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_fixed_large_v2",
+   "damage": 77,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_fixed_medium",
+   "damage": 64,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_fixed_medium_v2",
+   "damage": 77,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_turret_large",
+   "damage": 64,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_turret_large_v2",
+   "damage": 64,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_turret_medium",
+   "damage": 50,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atdumbfiremissile_turret_medium_v2",
+   "damage": 64,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atmulticannon_fixed_large",
+   "damage": 6.1,
+   "fireint": 0.17
+  },
+  {
+   "symbol": "hpt_atmulticannon_fixed_large_v2",
+   "damage": 7.3,
+   "fireint": 0.17
+  },
+  {
+   "symbol": "hpt_atmulticannon_fixed_medium",
+   "damage": 3.3,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_atmulticannon_fixed_medium_v2",
+   "damage": 3.9,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_atmulticannon_gimbal_large",
+   "damage": 6.3,
+   "fireint": 0.17
+  },
+  {
+   "symbol": "hpt_atmulticannon_gimbal_medium",
+   "damage": 3.7,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_atmulticannon_turret_large",
+   "damage": 3.3,
+   "fireint": 0.16
+  },
+  {
+   "symbol": "hpt_atmulticannon_turret_large_v2",
+   "damage": 3.9,
+   "fireint": 0.16
+  },
+  {
+   "symbol": "hpt_atmulticannon_turret_medium",
+   "damage": 1.7,
+   "fireint": 0.16
+  },
+  {
+   "symbol": "hpt_atmulticannon_turret_medium_v2",
+   "damage": 2,
+   "fireint": 0.16
+  },
+  {
+   "symbol": "hpt_atventdisruptorpylon_fixed_large",
+   "damage": 0,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_atventdisruptorpylon_fixed_medium",
+   "damage": 0,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_basicmissilerack_fixed_large",
+   "damage": 40,
+   "fireint": 3
+  },
+  {
+   "symbol": "hpt_basicmissilerack_fixed_medium",
+   "damage": 40,
+   "fireint": 3
+  },
+  {
+   "symbol": "hpt_basicmissilerack_fixed_small",
+   "damage": 40,
+   "fireint": 3
+  },
+  {
+   "symbol": "hpt_beamlaser_fixed_huge",
+   "damage": 41.38,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_fixed_large",
+   "damage": 25.78,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_fixed_medium",
+   "damage": 15.96,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_fixed_small",
+   "damage": 9.8,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_fixed_small_heat",
+   "damage": 4.9,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_gimbal_huge",
+   "damage": 32.68,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_gimbal_large",
+   "damage": 20.28,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_gimbal_medium",
+   "damage": 12.52,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_gimbal_small",
+   "damage": 7.66,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_turret_large",
+   "damage": 14.34,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_turret_medium",
+   "damage": 8.82,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_beamlaser_turret_small",
+   "damage": 5.4,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_cannon_fixed_huge",
+   "damage": 82.1,
+   "fireint": 2.63
+  },
+  {
+   "symbol": "hpt_cannon_fixed_large",
+   "damage": 54.94,
+   "fireint": 2.38
+  },
+  {
+   "symbol": "hpt_cannon_fixed_medium",
+   "damage": 36.5,
+   "fireint": 2.17
+  },
+  {
+   "symbol": "hpt_cannon_fixed_small",
+   "damage": 22.5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_cannon_gimbal_huge",
+   "damage": 56.58,
+   "fireint": 2.5
+  },
+  {
+   "symbol": "hpt_cannon_gimbal_large",
+   "damage": 37.39,
+   "fireint": 2.27
+  },
+  {
+   "symbol": "hpt_cannon_gimbal_medium",
+   "damage": 24.5,
+   "fireint": 2.08
+  },
+  {
+   "symbol": "hpt_cannon_gimbal_medium_burst",
+   "damage": 14.63,
+   "fireint": 2.26,
+   "burst": 3,
+   "burstrof": 4
+  },
+  {
+   "symbol": "hpt_cannon_gimbal_small",
+   "damage": 16,
+   "fireint": 1.92
+  },
+  {
+   "symbol": "hpt_cannon_turret_large",
+   "damage": 30.4,
+   "fireint": 2.72
+  },
+  {
+   "symbol": "hpt_cannon_turret_medium",
+   "damage": 19.77,
+   "fireint": 2.5
+  },
+  {
+   "symbol": "hpt_cannon_turret_small",
+   "damage": 12.75,
+   "fireint": 2.31
+  },
+  {
+   "symbol": "hpt_causticmissile_fixed_medium",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_drunkmissilerack_fixed_medium",
+   "damage": 7.5,
+   "fireint": 0.5,
+   "roundspershot": 4
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_large",
+   "damage": 50,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_medium",
+   "damage": 50,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_medium_advanced",
+   "damage": 50,
+   "fireint": 2
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_medium_lasso",
+   "damage": 40,
+   "fireint": 3
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_small",
+   "damage": 50,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_dumbfiremissilerack_fixed_small_advanced",
+   "damage": 50,
+   "fireint": 2
+  },
+  {
+   "symbol": "hpt_flakmortar_fixed_medium",
+   "damage": 34,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_flakmortar_turret_medium",
+   "damage": 34,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_flechettelauncher_fixed_medium",
+   "damage": 13,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_flechettelauncher_turret_medium",
+   "damage": 13,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_guardian_gausscannon_fixed_medium",
+   "damage": 38.5,
+   "fireint": 0.83,
+   "burst": 1
+  },
+  {
+   "symbol": "hpt_guardian_gausscannon_fixed_small",
+   "damage": 22,
+   "fireint": 0.83
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_fixed_large",
+   "damage": 7,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_fixed_medium",
+   "damage": 5,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_fixed_small",
+   "damage": 3,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_turret_large",
+   "damage": 6,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_turret_medium",
+   "damage": 4,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_plasmalauncher_turret_small",
+   "damage": 2,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_fixed_large",
+   "damage": 5.2,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_fixed_medium",
+   "damage": 3.7,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_fixed_small",
+   "damage": 2,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_turret_large",
+   "damage": 3.4,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_turret_medium",
+   "damage": 2.4,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_guardian_shardcannon_turret_small",
+   "damage": 1.1,
+   "fireint": 0.6,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_human_extraction_fixed_medium",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_minelauncher_fixed_medium",
+   "damage": 44,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_minelauncher_fixed_small",
+   "damage": 44,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_minelauncher_fixed_small_impulse",
+   "damage": 32,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_mining_abrblstr_fixed_small",
+   "damage": 4,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_mining_abrblstr_turret_small",
+   "damage": 4,
+   "fireint": 0.2
+  },
+  {
+   "symbol": "hpt_mining_seismchrgwarhd_fixed_medium",
+   "damage": 15,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_mining_seismchrgwarhd_turret_medium",
+   "damage": 15,
+   "fireint": 1.0
+  },
+  {
+   "symbol": "hpt_mining_subsurfdispmisle_fixed_medium",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_mining_subsurfdispmisle_fixed_small",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_mining_subsurfdispmisle_turret_medium",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_mining_subsurfdispmisle_turret_small",
+   "damage": 5,
+   "fireint": 2.0
+  },
+  {
+   "symbol": "hpt_mininglaser_fixed_medium",
+   "damage": 4,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_mininglaser_fixed_small",
+   "damage": 2,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_mininglaser_fixed_small_advanced",
+   "damage": 8,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_mininglaser_turret_medium",
+   "damage": 4,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_mininglaser_turret_small",
+   "damage": 2,
+   "continuous": true
+  },
+  {
+   "symbol": "hpt_miningtoolv2_fixed_large",
+   "damage": 0.3,
+   "fireint": 0.05,
+   "burst": 1,
+   "burstrof": 0
+  },
+  {
+   "symbol": "hpt_mkiiplasmashockautocannon_fixed_large",
+   "damage": 13.9,
+   "fireint": 0.406,
+   "burst": 4,
+   "burstrof": 28
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_huge",
+   "damage": 4.625,
+   "fireint": 0.33,
+   "roundspershot": 2
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_large",
+   "damage": 3.925,
+   "fireint": 0.17
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_medium",
+   "damage": 2.19,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_medium_advanced",
+   "damage": 2.19,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_small",
+   "damage": 1.12,
+   "fireint": 0.13
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_small_advanced",
+   "damage": 1.12,
+   "fireint": 0.13
+  },
+  {
+   "symbol": "hpt_multicannon_fixed_small_strong",
+   "damage": 2.9,
+   "fireint": 0.23
+  },
+  {
+   "symbol": "hpt_multicannon_gimbal_huge",
+   "damage": 3.46,
+   "fireint": 0.297,
+   "roundspershot": 2
+  },
+  {
+   "symbol": "hpt_multicannon_gimbal_large",
+   "damage": 2.84,
+   "fireint": 0.15
+  },
+  {
+   "symbol": "hpt_multicannon_gimbal_medium",
+   "damage": 1.64,
+   "fireint": 0.13
+  },
+  {
+   "symbol": "hpt_multicannon_gimbal_small",
+   "damage": 0.82,
+   "fireint": 0.12
+  },
+  {
+   "symbol": "hpt_multicannon_turret_large",
+   "damage": 2.2,
+   "fireint": 0.19
+  },
+  {
+   "symbol": "hpt_multicannon_turret_medium",
+   "damage": 1.17,
+   "fireint": 0.16
+  },
+  {
+   "symbol": "hpt_multicannon_turret_small",
+   "damage": 0.56,
+   "fireint": 0.14
+  },
+  {
+   "symbol": "hpt_plasmaaccelerator_fixed_huge",
+   "damage": 125.2,
+   "fireint": 4.0
+  },
+  {
+   "symbol": "hpt_plasmaaccelerator_fixed_large",
+   "damage": 83.4,
+   "fireint": 3.45
+  },
+  {
+   "symbol": "hpt_plasmaaccelerator_fixed_large_advanced",
+   "damage": 34.5,
+   "fireint": 1.25
+  },
+  {
+   "symbol": "hpt_plasmaaccelerator_fixed_medium",
+   "damage": 54.3,
+   "fireint": 3.03
+  },
+  {
+   "symbol": "hpt_plasmapointdefence_turret_tiny",
+   "damage": 0.2,
+   "fireint": 0.2,
+   "burst": 4,
+   "burstrof": 15
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_fixed_large",
+   "damage": 18.1,
+   "fireint": 0.129,
+   "roundspershot": 0
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_fixed_medium",
+   "damage": 13,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_fixed_small",
+   "damage": 8.6,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_gimbal_large",
+   "damage": 14.9,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_gimbal_medium",
+   "damage": 10.2,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_gimbal_small",
+   "damage": 6.9,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_turret_large",
+   "damage": 12.26,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_turret_medium",
+   "damage": 9,
+   "fireint": 0.129,
+   "roundspershot": 0
+  },
+  {
+   "symbol": "hpt_plasmashockcannon_turret_small",
+   "damage": 4.5,
+   "fireint": 0.129
+  },
+  {
+   "symbol": "hpt_pulselaser_fixed_huge",
+   "damage": 10.24,
+   "fireint": 0.38
+  },
+  {
+   "symbol": "hpt_pulselaser_fixed_large",
+   "damage": 5.98,
+   "fireint": 0.33
+  },
+  {
+   "symbol": "hpt_pulselaser_fixed_medium",
+   "damage": 3.5,
+   "fireint": 0.29
+  },
+  {
+   "symbol": "hpt_pulselaser_fixed_medium_disruptor",
+   "damage": 2.8,
+   "fireint": 0.6
+  },
+  {
+   "symbol": "hpt_pulselaser_fixed_small",
+   "damage": 2.05,
+   "fireint": 0.26
+  },
+  {
+   "symbol": "hpt_pulselaser_gimbal_huge",
+   "damage": 7.82,
+   "fireint": 0.36
+  },
+  {
+   "symbol": "hpt_pulselaser_gimbal_large",
+   "damage": 4.58,
+   "fireint": 0.31
+  },
+  {
+   "symbol": "hpt_pulselaser_gimbal_medium",
+   "damage": 2.68,
+   "fireint": 0.28
+  },
+  {
+   "symbol": "hpt_pulselaser_gimbal_small",
+   "damage": 1.56,
+   "fireint": 0.25
+  },
+  {
+   "symbol": "hpt_pulselaser_turret_large",
+   "damage": 3.5,
+   "fireint": 0.37
+  },
+  {
+   "symbol": "hpt_pulselaser_turret_medium",
+   "damage": 2.05,
+   "fireint": 0.33
+  },
+  {
+   "symbol": "hpt_pulselaser_turret_small",
+   "damage": 1.19,
+   "fireint": 0.3
+  },
+  {
+   "symbol": "hpt_pulselaserburst_fixed_huge",
+   "damage": 20.61,
+   "fireint": 1.25,
+   "burst": 3,
+   "burstrof": 3
+  },
+  {
+   "symbol": "hpt_pulselaserburst_fixed_large",
+   "damage": 7.73,
+   "fireint": 0.83,
+   "burst": 3,
+   "burstrof": 7
+  },
+  {
+   "symbol": "hpt_pulselaserburst_fixed_medium",
+   "damage": 3.53,
+   "fireint": 0.63,
+   "burst": 3,
+   "burstrof": 11
+  },
+  {
+   "symbol": "hpt_pulselaserburst_fixed_small",
+   "damage": 1.72,
+   "fireint": 0.5,
+   "burst": 3,
+   "burstrof": 15
+  },
+  {
+   "symbol": "hpt_pulselaserburst_fixed_small_scatter",
+   "damage": 3.6,
+   "fireint": 0.7,
+   "burst": 8,
+   "burstrof": 20
+  },
+  {
+   "symbol": "hpt_pulselaserburst_gimbal_huge",
+   "damage": 12.09,
+   "fireint": 1.0,
+   "burst": 3,
+   "burstrof": 5
+  },
+  {
+   "symbol": "hpt_pulselaserburst_gimbal_large",
+   "damage": 5.16,
+   "fireint": 0.71,
+   "burst": 3,
+   "burstrof": 9
+  },
+  {
+   "symbol": "hpt_pulselaserburst_gimbal_medium",
+   "damage": 2.45,
+   "fireint": 0.56,
+   "burst": 3,
+   "burstrof": 13
+  },
+  {
+   "symbol": "hpt_pulselaserburst_gimbal_small",
+   "damage": 1.22,
+   "fireint": 0.45,
+   "burst": 3,
+   "burstrof": 17
+  },
+  {
+   "symbol": "hpt_pulselaserburst_turret_large",
+   "damage": 3.53,
+   "fireint": 0.78,
+   "burst": 3,
+   "burstrof": 11
+  },
+  {
+   "symbol": "hpt_pulselaserburst_turret_medium",
+   "damage": 1.72,
+   "fireint": 0.63,
+   "burst": 3,
+   "burstrof": 15
+  },
+  {
+   "symbol": "hpt_pulselaserburst_turret_small",
+   "damage": 0.87,
+   "fireint": 0.52,
+   "burst": 3,
+   "burstrof": 19
+  },
+  {
+   "symbol": "hpt_railgun_fixed_medium",
+   "damage": 41.5,
+   "fireint": 0.83,
+   "charge": 1.2
+  },
+  {
+   "symbol": "hpt_railgun_fixed_medium_burst",
+   "damage": 31.4,
+   "fireint": 0.001,
+   "burst": 3,
+   "burstrof": 6,
+   "charge": 1.2
+  },
+  {
+   "symbol": "hpt_railgun_fixed_small",
+   "damage": 23.25,
+   "fireint": 0.63,
+   "charge": 1.2
+  },
+  {
+   "symbol": "hpt_slugshot_fixed_large",
+   "damage": 4.57,
+   "fireint": 0.22,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_fixed_large_range",
+   "damage": 3.96,
+   "fireint": 0.22,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_fixed_medium",
+   "damage": 3,
+   "fireint": 0.2,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_fixed_small",
+   "damage": 1.43,
+   "fireint": 0.18,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_gimbal_large",
+   "damage": 3.77,
+   "fireint": 0.21,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_gimbal_medium",
+   "damage": 2.275,
+   "fireint": 0.19,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_gimbal_small",
+   "damage": 1.01,
+   "fireint": 0.17,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_turret_large",
+   "damage": 2.98,
+   "fireint": 0.25,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_turret_medium",
+   "damage": 1.7,
+   "fireint": 0.23,
+   "roundspershot": 12
+  },
+  {
+   "symbol": "hpt_slugshot_turret_small",
+   "damage": 0.69,
+   "fireint": 0.21,
+   "roundspershot": 12
+  }
+ ]
+}

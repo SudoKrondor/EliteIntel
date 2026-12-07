@@ -1,6 +1,7 @@
 package elite.intel.session.window;
 
 import com.sun.jna.Platform;
+import elite.intel.diagnostics.DiagnosticsMode;
 
 import java.awt.GraphicsEnvironment;
 
@@ -66,9 +67,11 @@ public interface GameWindowFocus extends AutoCloseable {
 /**
  * Lazy holder: the native connection is opened by the first turn that asks, not at class load. A headless JVM (the
  * test suite) has no desktop to read, so it cannot say - and must not open a connection to the developer's own.
+ * Neither can the diagnostics harness: it simulates the game, so there is no game window, and the developer's own
+ * desktop would otherwise refuse every command it feeds.
  */
 final class SharedFocus {
-    static final GameWindowFocus INSTANCE = GraphicsEnvironment.isHeadless()
+    static final GameWindowFocus INSTANCE = GraphicsEnvironment.isHeadless() || DiagnosticsMode.isEnabled()
             ? GameWindowFocus.unknown()
             : GameWindowFocus.forThisPlatform();
 

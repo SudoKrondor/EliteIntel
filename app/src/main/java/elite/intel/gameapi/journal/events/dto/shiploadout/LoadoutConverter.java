@@ -14,9 +14,13 @@ public class LoadoutConverter {
     public static ShipLoadOutDto toShipLoadOutDto(LoadoutEvent event) {
         ShipLoadOutDto dto = new ShipLoadOutDto();
         dto.setCargoCapacity(event.getCargoCapacity());
-        FuelCapacityDto fuelCapacity = new FuelCapacityDto();
-        fuelCapacity.setMainTank(event.getFuelCapacity().getMain());
-        fuelCapacity.setReserveTank(event.getFuelCapacity().getReserve());
+        // Loadouts written before the game added FuelCapacity (2017 journals) have none; every reader allows for that.
+        FuelCapacityDto fuelCapacity = null;
+        if (event.getFuelCapacity() != null) {
+            fuelCapacity = new FuelCapacityDto();
+            fuelCapacity.setMainTank(event.getFuelCapacity().getMain());
+            fuelCapacity.setReserveTank(event.getFuelCapacity().getReserve());
+        }
         dto.setShipId(event.getShipId());
         dto.setFuelCapacity(fuelCapacity);
         dto.setHullHealth(event.getHullHealth() * 100f);
@@ -105,6 +109,8 @@ public class LoadoutConverter {
         dto.setEngineer(engineering.getEngineer());
         dto.setBlueprintName(toReadableModuleName(engineering.getBlueprintName()));
         dto.setQuality(engineering.getQuality());
+        dto.setLevel(engineering.getLevel());
+        dto.setExperimentalEffect(engineering.getExperimentalEffect());
         dto.setExperimentalEffectLocalised(engineering.getExperimentalEffectLocalised());
         dto.setModifiers(toModifiers(engineering.getModifiers()));
         return dto;
@@ -122,9 +128,17 @@ public class LoadoutConverter {
     }
 
     private static ModifierDto toModifier(LoadoutEvent.Modifier modifier) {
+        return toModifier(modifier.getLabel(), modifier.getValue(), modifier.getOriginalValue(),
+                modifier.getValueStrLocalised());
+    }
+
+    /** One modifier as stored, whichever event it came from ({@code Loadout} or {@code EngineerCraft}). */
+    static ModifierDto toModifier(String label, float value, float originalValue, String valueText) {
         ModifierDto dto = new ModifierDto();
-        dto.setLabel(toReadableModuleName(modifier.getLabel()));
-        dto.setValue((float) Math.round(modifier.getValue() * 100.0) / 100.0f);
+        dto.setLabel(toReadableModuleName(label));
+        dto.setValue((float) Math.round(value * 100.0) / 100.0f);
+        dto.setOriginalValue((float) Math.round(originalValue * 100.0) / 100.0f);
+        dto.setValueText(valueText);
         return dto;
     }
 }
