@@ -427,6 +427,6 @@ shown, on the overlay and on the phone. The `radio` colour role in the overlay s
 
 ## Open questions
 
-Settled 2026-12-06: the name is **Elite Intel HUD** and the application ID `io.github.sudokrondor.eliteintel.hud`
-(permanent from the first upload); the menu was built in slice 6; and a demo answers Play's review of an app that
+Settled 2026-12-06: the name is **Elite Intel HUD** and the application ID `elite.intel.hud` (2026-12-07, to match
+the Play Console app; it was `io.github.sudokrondor.eliteintel.hud` for a day); the menu was built in slice 6; and a demo answers Play's review of an app that
 needs a desktop program (see Demo).

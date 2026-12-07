@@ -14,8 +14,8 @@ android {
     }
 
     defaultConfig {
-        // Final (decided 2026-12-06): Play never lets it change after the first upload.
-        applicationId = "io.github.sudokrondor.eliteintel.hud"
+        // Final: the Play Console app is registered under this name (2026-12-07), and Play never lets it change.
+        applicationId = "elite.intel.hud"
         minSdk = 28
         // 37 brings Android 17's local network permission, which the app asks for (see LocalNetworkPermission).
         targetSdk = 37

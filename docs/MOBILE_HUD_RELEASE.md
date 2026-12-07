@@ -3,8 +3,9 @@
 How the phone app ([MOBILE_HUD.md](MOBILE_HUD.md)) gets onto Google Play, with the answers to every form the Play
 Console asks. Slice 6.
 
-The app's identity is final: application ID `io.github.sudokrondor.eliteintel.hud` (permanent from the first upload),
-name **Elite Intel HUD**, decided 2026-12-06.
+The app's identity is final: application ID `elite.intel.hud`, name **Elite Intel HUD**. The ID was first set to
+`io.github.sudokrondor.eliteintel.hud` (2026-12-06), but the Play Console app was registered as `elite.intel.hud`,
+the code's namespace, and refused the bundle. Play never changes a package name, so the app followed it (2026-12-07).
 
 ---
 
@@ -91,28 +92,38 @@ Each declaration, with the answer and why.
 - **Privacy policy:** `https://www.elite-intel.org/Mobile-HUD-Privacy.html`. It must be live before the first
   review, closed testing included, because the app asks for the camera.
 - **Ads:** No.
-- **App access:** *All or some functionality is restricted*, with instructions, because the app's real data comes
-  from a desktop program the reviewer does not have. There is no login, so no credentials. Instructions:
+- **App access** (the setup checklist calls it *Sign-in details*): **Yes**. Its list names QR codes and "actions to
+  be carried out on another device", and the app's real screen needs a code scanned from the PC, so answering No
+  invites a rejection for an app the reviewer cannot get into. The form is built for logins. Fill it in as:
+  - *Instruction name:* `Demo mode (no PC or account needed)`
+  - *Username* and *Password:* `Not required` (or tick a "none needed" box if the form offers one)
+  - *Any other information* (468 characters; the button and menu text are the app's own English strings):
 
-  > Elite Intel HUD is a second screen for Elite Intel, a free desktop app for Windows and Linux
-  > (https://www.elite-intel.org). No account or login is needed. To see the app working without a PC: on the first
-  > screen (the camera, for scanning the PC's pairing code; the camera permission can be refused), tap "No PC yet?
-  > Tap here to see a demo". The demo shows the HUD with made-up data. Long-press anywhere for the menu; Back
-  > leaves the demo. With a PC: install Elite Intel 2.0 on a PC on the same Wi-Fi network as the phone, open the Vega
-  > tab, then OVERLAY SETUP, turn on "Show the HUD on my phone" under MOBILE APP, press Pair a phone and scan the
-  > code with the app.
+  > There is no account or login. The app is a second screen for Elite Intel, a free desktop app for Windows and
+  > Linux (https://www.elite-intel.org), and normally pairs with it by scanning a QR code shown on the PC. To review
+  > it without a PC: on the first screen (the camera; its permission can be refused), tap "No PC yet? Tap here to see
+  > a demo". The demo shows the HUD with made-up data. Long-press anywhere for the menu. Back, or END DEMO in the
+  > menu, leaves the demo.
 
   The demo exists for this review (see [MOBILE_HUD.md](MOBILE_HUD.md#demo)).
 - **Content rating** (IARC questionnaire): category *All other app types*. No violence, sexuality, language,
   controlled substances, gambling or horror. Users do not interact or exchange content with each other, the app
   shares no location, sells nothing, and has no web browser. Expect the lowest rating everywhere.
-- **Target audience:** 13 and over, not designed for children. Choosing an age under 13 would bring the app under
-  the Families policy, which it has no reason to meet.
+- **Target audience:** tick **13-15, 16-17 and 18 and over** (the groups are checkboxes). Nothing under 13: that
+  would bring the app under the Families policy, which it has no reason to meet. The teen groups are honest, because
+  the game is rated for teenagers. If asked whether the app could unintentionally appeal to children: **No**, it is a
+  utility for a desktop program, with no characters or artwork aimed at children.
 - **Data safety:**
   - *Does your app collect or share any of the required user data types?* **Yes.**
   - *Is all of the user data collected by your app encrypted in transit?* **Yes** (TLS, pinned certificate).
+  - *Account creation:* **My app does not allow users to create an account.** *Can users log in with accounts
+    created outside the app?* **No** (pairing with the commander's own PC is not an account).
   - *Do you provide a way for users to request that their data is deleted?* **Yes**: forgetting the phone in Elite
-    Intel deletes what the PC kept, and a support bundle already sent is deleted on request.
+    Intel deletes what the PC kept. A support bundle sent to the team is kept only until its issue is resolved, then
+    deleted with its posts (Matrix storage is limited), and sooner on request. That is not a fixed 90 days, so not
+    the "deleted within 90 days" answer. The URL Play asks for
+    is the policy's deletion section, `https://www.elite-intel.org/Mobile-HUD-Privacy.html#delete` (the anchor is a
+    raw `<a id="delete">`, because the site's headings get no ids).
   - Data types: **App info and performance → Diagnostics**, and nothing else. Collected, not shared. Not processed
     ephemerally. Required (the app always sends it). Purpose: **Analytics** (how the app performs, to fix it).
   - The reasoning, for when Play asks: Play counts data as collected when it leaves the phone. What leaves goes over
