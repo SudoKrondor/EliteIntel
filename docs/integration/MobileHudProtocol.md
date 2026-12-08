@@ -6,7 +6,9 @@ when the Android client ships, so until then anything here may still change. Wha
 
 This is how a phone or tablet receives what Elite Intel's HUD overlay shows: the cards, the colours, and the
 conversation lines. We build the Android client. This document is also the **API for anyone who wants to build
-another client**, for example for iOS. A client written from this document alone should work.
+another client**, for example for iOS. A client written from this document alone should work. We do not build an
+iOS client ourselves: what differs on Apple's platforms, and the ground rules for someone else's app, are in
+[MobileHudIosClient.md](MobileHudIosClient.md).
 
 **It is display-only.** A client receives and draws. No message a client may send changes anything in Elite Intel,
 starts anything, or reaches the game. The server ignores everything a client sends except the messages listed in
@@ -85,8 +87,10 @@ The client connects and sends `hud.hello` first:
 ### Diagnostics
 
 `hud.pair` and `hud.hello` may carry a `diagnostics` object: what the client is, and how it got here. The server
-keeps the latest per device, with the `clientVersion` added as `app`, for the support bundle (`mobile-hud.txt`), and
-never acts on it. A hello without it keeps what the device said before. An object over 4096 characters, or a value
+keeps the latest per device, with the `client` and `clientVersion` added as `client` and `app`, for the support
+bundle (`mobile-hud.txt`), and never acts on it. A hello without it keeps what the device said before, with `client` and
+`app` brought up to date, so the bundle always says which program a phone runs. A `client` other than
+`elite-intel-android` is marked there as someone else's app. An object over 4096 characters, or a value
 that is not an object, is dropped and the message still counts.
 
 ```json

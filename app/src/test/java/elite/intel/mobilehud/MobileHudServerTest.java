@@ -119,9 +119,12 @@ class MobileHudServerTest {
     }
 
     @Test
-    void whatAPhoneSaysAboutItselfIsKeptWithItsAppVersionForTheSupportBundle() throws Exception {
+    void whatAPhoneSaysAboutItselfIsKeptWithItsClientAndAppVersionForTheSupportBundle() throws Exception {
         String token = pairPhone("Pixel 7");
-        assertEquals(null, server.devices().getFirst().diagnostics(), "the test's pair said nothing about itself");
+        JsonObject paired = JsonParser.parseString(server.devices().getFirst().diagnostics()).getAsJsonObject();
+        assertEquals("test", paired.get("client").getAsString(), "a pair with no diagnostics still names its client");
+        assertEquals("0", paired.get("app").getAsString());
+        assertFalse(paired.has("model"), "the test's pair said nothing more about itself");
 
         Phone phone = connect();
         phone.send(MobileHudMessagesTest.fixture("hello-diagnostics.json").replace("b64url-32-random-bytes", token));
@@ -129,14 +132,18 @@ class MobileHudServerTest {
 
         JsonObject kept = JsonParser.parseString(server.devices().getFirst().diagnostics()).getAsJsonObject();
         assertEquals("Google Pixel 7 Pro", kept.get("model").getAsString());
+        assertEquals("elite-intel-android", kept.get("client").getAsString());
         assertEquals("1.0.0", kept.get("app").getAsString());
 
-        // A hello that says nothing keeps what was said before.
+        // A hello that says nothing keeps what was said before, with the client and its version brought up to date.
         phone.closeBlocking();
         Phone quiet = connect();
         quiet.send(hello(token));
         quiet.next("hud.welcome");
-        assertEquals(kept.toString(), server.devices().getFirst().diagnostics());
+        JsonObject after = JsonParser.parseString(server.devices().getFirst().diagnostics()).getAsJsonObject();
+        assertEquals("Google Pixel 7 Pro", after.get("model").getAsString());
+        assertEquals("test", after.get("client").getAsString());
+        assertEquals("0", after.get("app").getAsString());
     }
 
     @Test

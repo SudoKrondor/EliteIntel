@@ -14,4 +14,5 @@ Each partner integration has one spec here:
 
 One integration does not use this socket. The **Mobile HUD** sends the overlay's cards to a phone on the LAN, display
 only, through its own TLS socket that listens only while the user turns it on:
-[MobileHudProtocol.md](MobileHudProtocol.md).
+[MobileHudProtocol.md](MobileHudProtocol.md). Anyone building an iOS client, which we do not, starts with
+[MobileHudIosClient.md](MobileHudIosClient.md).

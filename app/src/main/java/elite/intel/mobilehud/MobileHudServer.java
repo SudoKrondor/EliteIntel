@@ -1,6 +1,9 @@
 package elite.intel.mobilehud;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import elite.intel.db.dao.MobileHudDao.Device;
 import elite.intel.db.managers.MobileHudManager;
 import elite.intel.session.Status;
@@ -567,14 +570,30 @@ public final class MobileHudServer {
     }
 
     /**
-     * Keeps what the phone said about itself for the support bundle (see {@link MobileHudReport}), with its app version.
-     * A phone too old to say anything keeps what it said last.
+     * Keeps what the phone said about itself for the support bundle (see {@link MobileHudReport}), with the program
+     * it runs ({@code client}) and that program's version ({@code app}). A phone that says nothing more keeps what it
+     * said last, with those two brought up to date.
+     * <p>
+     * WHY the client too: a client other than ours (an iOS one, see the iOS client guide) is someone else's program,
+     * and a bundle must say whose before anyone reads a bug into ours.
      */
     private void keepDiagnostics(String tokenHash, MobileHudMessages.ClientMessage message) {
-        if (message.diagnostics() == null) return;
-        JsonObject kept = message.diagnostics().deepCopy();
+        JsonObject kept = message.diagnostics() != null
+                ? message.diagnostics().deepCopy()
+                : store.device(tokenHash).map(Device::diagnostics).map(MobileHudServer::storedDiagnostics)
+                        .orElseGet(JsonObject::new);
+        kept.addProperty("client", message.client() == null ? "" : message.client());
         kept.addProperty("app", message.clientVersion() == null ? "" : message.clientVersion());
         store.setDiagnostics(tokenHash, kept.toString());
+    }
+
+    private static JsonObject storedDiagnostics(String json) {
+        try {
+            JsonElement element = JsonParser.parseString(json);
+            return element.isJsonObject() ? element.getAsJsonObject() : new JsonObject();
+        } catch (JsonParseException e) {
+            return new JsonObject();
+        }
     }
 
     /**

@@ -29,6 +29,9 @@ public final class MobileHudReport {
 
     public static final String REPORT_ENTRY = "mobile-hud.txt";
 
+    /** The {@code client} our Android app sends in {@code hud.pair} and {@code hud.hello}. */
+    static final String OUR_CLIENT = "elite-intel-android";
+
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private MobileHudReport() {
@@ -83,11 +86,20 @@ public final class MobileHudReport {
             text.append("    no details: it has not connected since this PC began keeping them\n");
             return;
         }
-        text.append("    ").append(string(said, "model")).append(", Android ").append(string(said, "android"))
-                .append(" (API ").append(string(said, "sdk")).append("), app ").append(string(said, "app"))
-                .append(", effects ").append(string(said, "tier"))
-                .append(bool(said, "shader") ? "" : " (shader failed)")
-                .append(", screen ").append(string(said, "screen")).append('\n')
+        // Rows kept before the client was recorded have none; ours was the only one then.
+        String client = said.has("client") ? string(said, "client") : OUR_CLIENT;
+        text.append("    ").append(client).append(' ').append(string(said, "app"))
+                .append(OUR_CLIENT.equals(client) ? "" : " (not ours: someone else's app)");
+        if (!said.has("model")) {
+            text.append(", sent no details about itself\n");
+            return;
+        }
+        text.append(" on ").append(string(said, "model")).append(platform(said));
+        if (said.has("tier")) {
+            text.append(", effects ").append(string(said, "tier"))
+                    .append(!said.has("shader") || bool(said, "shader") ? "" : " (shader failed)");
+        }
+        text.append(", screen ").append(string(said, "screen")).append('\n')
                 .append("    network ").append(strings(said, "network"))
                 .append(", local network permission ").append(bool(said, "localNetwork") ? "allowed" : "REFUSED")
                 .append(", reached the PC at ").append(string(said, "address"))
@@ -105,6 +117,15 @@ public final class MobileHudReport {
             text.append("    before that connection: ").append(counts)
                     .append(" over ").append(number(said, "failingForS")).append(" s\n");
         }
+    }
+
+    /**
+     * The phone's OS as its client named it: ours sends {@code android} and {@code sdk}, an iOS one {@code ios}.
+     */
+    private static String platform(JsonObject said) {
+        if (said.has("android")) return ", Android " + string(said, "android") + " (API " + string(said, "sdk") + ")";
+        if (said.has("ios")) return ", iOS " + string(said, "ios");
+        return "";
     }
 
     private static JsonObject parse(String json) {

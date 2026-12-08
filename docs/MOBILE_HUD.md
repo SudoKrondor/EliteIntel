@@ -2,6 +2,8 @@
 
 **Status:** V2.0. Spec written 2026-12-06 from a brainstorm, nothing built. The wire protocol, which is also the
 API for anyone who wants to build an iOS client, is [integration/MobileHudProtocol.md](integration/MobileHudProtocol.md).
+We build no iOS client: that is someone else's project, and [integration/MobileHudIosClient.md](integration/MobileHudIosClient.md)
+is the guide for it.
 
 An Android app that shows the HUD overlay's cards full screen on a phone or tablet next to the commander's
 controls. It is for commanders who like what the overlay tells them but want a clean HUD in the game. It **only
@@ -248,7 +250,8 @@ JmDNS, one responder per subnet on its best address); the details are in the
 
 **The support bundle** gets `mobile-hud.txt` (`MobileHudReport`): the switch, the port, the addresses in the QR code
 and those mDNS answers on, any Public networks, the last ten phones turned away and why, and each paired phone with
-what it last said about itself. A phone that fails cannot report anything, so it counts its failed attempts by
+the program it runs (its `client` and version, a client not ours marked as someone else's app) and what it last said
+about itself. A phone that fails cannot report anything, so it counts its failed attempts by
 reason and tells the PC in its next hello, with its model, Android version, effects tier, network and which address
 answered (the protocol's [Diagnostics](integration/MobileHudProtocol.md#diagnostics)). The PC keeps the latest per
 phone (`mobile_hud_device.diagnostics`, migration `20004`). Phones are numbered in the bundle, never named: the name
