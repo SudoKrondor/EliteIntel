@@ -94,7 +94,7 @@ class SupertonicTextNormalizerTest {
         assertEquals("Elite eins, Elite zwei", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.DE));
         assertEquals("Élite un, Élite deux", SupertonicTextNormalizer.normalize("Élite I, Élite II", Language.FR));
         assertEquals("Élite uno, Élite dos", SupertonicTextNormalizer.normalize("Élite I, Élite II", Language.ES));
-        assertEquals("Elite uno, Elite due", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.IT));
+        assertEquals("e lit uno, e lit due", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.IT));
         assertEquals("Elite um, Elite dois", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.PT));
         assertEquals("Elite um, Elite dois", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.PTBZ));
         assertEquals("Элита один, Элита два", SupertonicTextNormalizer.normalize("Элита I, Элита II", Language.RU));
@@ -112,7 +112,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void doesNotTreatOtherWordsOrIncompleteEliteRankMatchesAsRanks() {
-        assertEquals("Superelite IIx, Elite i piloti, Elite IIx",
+        assertEquals("Superelite IIx, e lit i piloti, e lit IIx",
                 SupertonicTextNormalizer.normalize("Superelite IIx, Elite i piloti, Elite IIx", Language.IT));
     }
 
@@ -128,8 +128,16 @@ class SupertonicTextNormalizerTest {
     void spellsNumbersInHyphenatedSystemCodes() {
         assertEquals("see twelve dash thirty four",
                 SupertonicTextNormalizer.normalize("c12-34", Language.EN));
-        assertEquals("ci dodici trattino trentaquattro",
+        assertEquals("ci dodici trattino trenta quattro",
                 SupertonicTextNormalizer.normalize("c12-34", Language.IT));
+    }
+
+    @Test
+    void spellsLettersAndNumbersInCodes() {
+        assertEquals("enne gi sessantacinque di sessanta cinque",
+                SupertonicTextNormalizer.normalize("NG65 D65", Language.IT));
+        assertEquals("enne gi sessantacinque di sessanta cinque",
+                SupertonicTextNormalizer.normalize("NG65 d65", Language.IT));
     }
 
     @Test
@@ -158,23 +166,33 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void spellsItalianCommaDecimalCoordinatesAsWholeDecimals() {
-        assertEquals("Coordinate del Sole Flickiano: centotrentacinque virgola due tre quattro, "
-                        + "centoventitré virgola quattro cinque sei, zero virgola zero zero uno.",
+        assertEquals("Coordinate del Sole Flickiano: cento trenta cinque virgola due tre quattro, "
+                        + "cento venti tré virgola quattro cinque sei, zero virgola zero zero uno.",
                 SupertonicTextNormalizer.normalize(
                         "Coordinate del Sole Flickiano: 135,234, 123,456, 0.001.", Language.IT));
     }
 
     @Test
     void spellsItalianDecimalsWithGroupedThousands() {
-        assertEquals("valore milleduecentotrentaquattro virgola cinque sei",
+        assertEquals("valore mille due cento trenta quattro virgola cinque sei",
                 SupertonicTextNormalizer.normalize("valore 1.234,56", Language.IT));
     }
 
     @Test
+    void separatesItalianNumberComponentsForSpeech() {
+        assertEquals("cento trenta sei",
+                SupertonicTextNormalizer.normalize("136", Language.IT));
+        assertEquals("mille due cento trenta quattro",
+                SupertonicTextNormalizer.normalize("1234", Language.IT));
+        assertEquals("one hundred thirty-six",
+                SupertonicTextNormalizer.normalize("136", Language.EN));
+    }
+
+    @Test
     void readsSeveralThousandsGroupsAsOneNumberWhicheverSeparatorTheModelUsed() {
-        assertEquals("Hai un milione duecentotrentaquattromilacinquecentosessantasette crediti.",
+        assertEquals("Hai un milione due cento trenta quattro mila cinque cento sessanta sette crediti.",
                 SupertonicTextNormalizer.normalize("Hai 1,234,567 crediti.", Language.IT));
-        assertEquals("Hai un milione duecentotrentaquattromilacinquecentosessantasette crediti.",
+        assertEquals("Hai un milione due cento trenta quattro mila cinque cento sessanta sette crediti.",
                 SupertonicTextNormalizer.normalize("Hai 1.234.567 crediti.", Language.IT));
         assertEquals("You have one million two hundred thirty-four thousand five hundred sixty-seven credits.",
                 SupertonicTextNormalizer.normalize("You have 1,234,567 credits.", Language.EN));
@@ -184,7 +202,7 @@ class SupertonicTextNormalizerTest {
     void readsAFractionAfterTheOtherSeparatorAsGrouping() {
         assertEquals("one thousand two hundred thirty-four point five",
                 SupertonicTextNormalizer.normalize("1,234.5", Language.EN));
-        assertEquals("milleduecentotrentaquattro virgola cinque",
+        assertEquals("mille due cento trenta quattro virgola cinque",
                 SupertonicTextNormalizer.normalize("1,234.5", Language.IT));
     }
 
@@ -226,7 +244,14 @@ class SupertonicTextNormalizerTest {
                 Arguments.of("Ready W. now", Language.EN, "Ready double you. now"),
                 Arguments.of("A, B! C?", Language.EN, "ay, bee! see?"),
                 Arguments.of("Y,", Language.IT, "ipsilon,"),
+                Arguments.of("B, C! Y?", Language.IT, "bi, ci! ipsilon?"),
                 Arguments.of("w.", Language.EN, "w."));
+    }
+
+    @Test
+    void spellsUnpunctuatedSingleUppercaseLettersOnlyInItalian() {
+        assertEquals("type Y", SupertonicTextNormalizer.normalize("type Y", Language.EN));
+        assertEquals("tipo ipsilon", SupertonicTextNormalizer.normalize("tipo Y", Language.IT));
     }
 
     @ParameterizedTest
@@ -270,6 +295,10 @@ class SupertonicTextNormalizerTest {
                 SupertonicTextNormalizer.normalize("Classe Y", Language.IT));
         assertEquals("classe a",
                 SupertonicTextNormalizer.normalize("classe a", Language.IT));
+        assertEquals("classe bi",
+                SupertonicTextNormalizer.normalize("classe b", Language.IT));
+        assertEquals("classe ics",
+                SupertonicTextNormalizer.normalize("classe x", Language.IT));
     }
 
     @ParameterizedTest

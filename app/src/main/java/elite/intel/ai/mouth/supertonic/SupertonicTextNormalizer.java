@@ -26,6 +26,8 @@ final class SupertonicTextNormalizer {
     // "C'est", "A-rated"), and spelling it there breaks the word.
     private static final Pattern SINGLE_UPPERCASE_LETTER_BEFORE_PUNCTUATION =
             Pattern.compile("(?<![\\p{L}\\p{M}\\p{N}_])([A-Z])(?=[,.;:!?](?:\\s|$))");
+    private static final Pattern ITALIAN_SINGLE_LETTER_WITHOUT_PUNCTUATION =
+            Pattern.compile("(?<![-'’\\p{L}\\p{M}\\p{N}_])([A-Za-z])(?=\\s|$)");
     // A body's moon letters after its planet number, "6 a" or "2 c a", read once the number is words. WHY only
     // before a clause end: mid-sentence a lone letter after a number is as often a word ("cinque e mezzo",
     // "five a side"), and Supertonic swallows a lower case "a" that ends a sentence.
@@ -51,8 +53,6 @@ final class SupertonicTextNormalizer {
     // A dash with space on both sides, which the model writes as a pause ("Surface temperature - 150").
     private static final Pattern DASH_AS_PAUSE = Pattern.compile("\\s+-+(?=\\s)");
     private static final Pattern REPEATED_COMMA = Pattern.compile(",(?:\\s*,)+");
-    private static final Pattern ITALIAN_CLASS_LETTER =
-            Pattern.compile("(?<=\\b(?iu:classe)\\s)([A-Z])(?![\\p{L}])");
     private static final Map<String, String> ITALIAN_SPOKEN_REPLACEMENTS = Map.ofEntries(
             // WHY split: Supertonic misreads a verb with its pronoun attached. Apart, each keeps its own sound.
             Map.entry("riattivati", "riattiva ti"),
@@ -62,11 +62,16 @@ final class SupertonicTextNormalizer {
             Map.entry("prenderti", "prender ti"),
             Map.entry("fermati", "ferma ti"),
             Map.entry("attivala", "attiva la"),
+            Map.entry("lasciami", "lascia mi"),
+            Map.entry("preparati", "prepara ti"),
             // WHY the accent: it marks the stress, which Supertonic otherwise puts on the wrong syllable.
             Map.entry("anomalie", "anomalìe"),
+            Map.entry("bussola", "busso la"),
+            Map.entry("trattino", "tra ttino"),
             // WHY respelled: English words, which an Italian voice reads with Italian vowels.
             Map.entry("binding", "bai nding"),
-            Map.entry("bindforge", "baindforge"));
+            Map.entry("bindforge", "baindforge"),
+            Map.entry("elite", "e lit"));
     // WHY: a wake word that ends the text gets a full stop, so it does not run into the next utterance. Inside a
     // sentence one would cut it in two, since SupertonicTTS splits on sentence-ending punctuation.
     private static final Set<String> ITALIAN_WAKE_WORDS = Set.of("riattivati", "svegliati", "ascoltami");
@@ -90,6 +95,8 @@ final class SupertonicTextNormalizer {
             "(?<![\\p{L}\\p{N}])([A-Z]{2})-([A-Z])\\s+([a-h])(\\d+)((?:-\\d+)?)(?![\\p{L}\\p{N}])");
     private static final Pattern LETTER_HYPHENATED_NUMBER =
             Pattern.compile("(?<![\\p{L}\\p{N}])([A-Za-z])(\\d+(?:-\\d+)+)(?![\\p{L}\\p{N}])");
+    private static final Pattern LETTERS_NUMBER_CODE =
+            Pattern.compile("(?<![\\p{L}\\p{N}])((?:[A-Z]+|[a-z]+))(\\d+)(?![\\p{L}\\p{N}])");
     private static final Map<Language, List<String>> LETTER_NAMES = Map.of(
             Language.EN, List.of("ay", "bee", "see", "dee", "ee", "eff", "gee", "aitch", "eye", "jay", "kay",
                     "ell", "em", "en", "oh", "pee", "cue", "ar", "ess", "tee", "you", "vee", "double you",
@@ -133,17 +140,30 @@ final class SupertonicTextNormalizer {
         // number passes below say a sign as "minus", and a hyphen joining two words or numbers, or standing as a
         // pause, is gone before they run.
         String withHyphensResolved = StringUtls.joiningHyphensAsSpaces(dashPausesAsCommas(withSpokenCodes));
-        String withGroupedNumbers = groupedNumbersInWords(withHyphensResolved, language);
+        String withLettersNumberCodes = lettersNumberCodesInWords(withSpokenCodes, language);
+        String withGroupedNumbers = groupedNumbersInWords(withLettersNumberCodes, language);
         String withDecimalUnits = decimalUnitsInWords(withGroupedNumbers, language);
-        String spoken = SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(
+        String spoken = numbersInWords(
                 commaDecimalsInWords(withDecimalUnits, language),
-                language);
+                language, true);
         String withAcronyms = acronymsInWords(spoken, language);
         String withItalianFixes = language == Language.IT
-                ? italianSpokenFixes(italianClassLettersInWords(withAcronyms))
+                ? italianSpokenFixes(withAcronyms)
                 : withAcronyms;
         String withBodyLetters = bodyLettersAfterNumbers(withItalianFixes, language);
-        return singleUppercaseLettersBeforePunctuation(withBodyLetters, language);
+        String withItalianSingleLetters = italianSingleLettersInWords(withBodyLetters, language);
+        return singleUppercaseLettersBeforePunctuation(withItalianSingleLetters, language);
+    }
+
+    private static String numbersInWords(String text, Language language, boolean includeWholeNumbers) {
+        if (language == Language.IT) {
+            return includeWholeNumbers
+                    ? SignedAndDecimalNumbers.inWordsIncludingWholeNumbersWithItalianComponentSpaces(text, language)
+                    : SignedAndDecimalNumbers.inWordsWithItalianComponentSpaces(text, language);
+        }
+        return includeWholeNumbers
+                ? SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(text, language)
+                : SignedAndDecimalNumbers.inWords(text, language);
     }
 
     /**
@@ -211,17 +231,6 @@ final class SupertonicTextNormalizer {
         return result.toString();
     }
 
-    private static String italianClassLettersInWords(String text) {
-        Matcher matcher = ITALIAN_CLASS_LETTER.matcher(text);
-        StringBuffer result = new StringBuffer();
-        while (matcher.find()) {
-            matcher.appendReplacement(result, Matcher.quoteReplacement(
-                    letterName(matcher.group(1).charAt(0), Language.IT)));
-        }
-        matcher.appendTail(result);
-        return result.toString();
-    }
-
     private static String italianSpokenFixes(String text) {
         Matcher matcher = ITALIAN_SPOKEN_FIXES.matcher(text);
         StringBuffer result = new StringBuffer();
@@ -238,6 +247,20 @@ final class SupertonicTextNormalizer {
                 punctuation = ".";
             }
             matcher.appendReplacement(result, Matcher.quoteReplacement(spelling + punctuation));
+        }
+        matcher.appendTail(result);
+        return result.toString();
+    }
+
+    private static String italianSingleLettersInWords(String text, Language language) {
+        if (language != Language.IT) {
+            return text;
+        }
+        Matcher matcher = ITALIAN_SINGLE_LETTER_WITHOUT_PUNCTUATION.matcher(text);
+        StringBuffer result = new StringBuffer();
+        while (matcher.find()) {
+            matcher.appendReplacement(result, Matcher.quoteReplacement(
+                    letterName(Character.toUpperCase(matcher.group(1).charAt(0)), Language.IT)));
         }
         matcher.appendTail(result);
         return result.toString();
@@ -304,7 +327,7 @@ final class SupertonicTextNormalizer {
         while (matcher.find()) {
             String decimal = matcher.group(1).replace(".", "") + "." + matcher.group(2);
             matcher.appendReplacement(result, Matcher.quoteReplacement(
-                    SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(decimal, language)));
+                    numbersInWords(decimal, language, true)));
         }
         matcher.appendTail(result);
         return result.toString();
@@ -333,7 +356,7 @@ final class SupertonicTextNormalizer {
             String whole = matcher.group(1) + groups.replace(separator, "");
             String number = fraction == null ? whole : whole + "." + fraction;
             matcher.appendReplacement(result, Matcher.quoteReplacement(
-                    SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(number, language)));
+                    numbersInWords(number, language, true)));
         }
         matcher.appendTail(result);
         return result.toString();
@@ -349,12 +372,10 @@ final class SupertonicTextNormalizer {
                     .append(' ').append(hyphenName).append(' ')
                     .append(spokenLetters(matcher.group(2), language))
                     .append(' ').append(letterName(Character.toUpperCase(matcher.group(3).charAt(0)), language))
-                    .append(' ').append(SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(
-                            matcher.group(4), language));
+                    .append(' ').append(numbersInWords(matcher.group(4), language, true));
             if (!matcher.group(5).isEmpty()) {
                 spokenCode.append(' ').append(hyphenName).append(' ')
-                        .append(SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(
-                                matcher.group(5).substring(1), language));
+                        .append(numbersInWords(matcher.group(5).substring(1), language, true));
             }
             matcher.appendReplacement(result, Matcher.quoteReplacement(spokenCode.toString()));
         }
@@ -386,13 +407,32 @@ final class SupertonicTextNormalizer {
                 if (i > 0) {
                     spokenCode.append(hyphenName).append(' ');
                 }
-                spokenCode.append(SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(
-                        numberGroups[i], language));
+                spokenCode.append(numbersInWords(numberGroups[i], language, true));
             }
             matcher.appendReplacement(result, Matcher.quoteReplacement(spokenCode.toString()));
         }
         matcher.appendTail(result);
         return result.toString();
+    }
+
+    private static String lettersNumberCodesInWords(String text, Language language) {
+        Matcher matcher = LETTERS_NUMBER_CODE.matcher(text);
+        StringBuffer result = new StringBuffer();
+        while (matcher.find()) {
+            String letters = matcher.group(1).toUpperCase(Locale.ROOT);
+            String spokenCode = spokenLetters(letters, language)
+                    + " " + codeNumberInWords(matcher.group(1), matcher.group(2), language);
+            matcher.appendReplacement(result, Matcher.quoteReplacement(spokenCode));
+        }
+        matcher.appendTail(result);
+        return result.toString();
+    }
+
+    private static String codeNumberInWords(String letters, String number, Language language) {
+        if (language == Language.IT && letters.length() > 1) {
+            return SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(number, language);
+        }
+        return numbersInWords(number, language, true);
     }
 
     private static String hyphenName(Language language) {
@@ -423,7 +463,7 @@ final class SupertonicTextNormalizer {
 
     private static String spokenMeasurement(String value, Language language) {
         String normalizedValue = value.replace(',', '.');
-        return SignedAndDecimalNumbers.inWords(normalizedValue, language);
+        return numbersInWords(normalizedValue, language, false);
     }
 
     private static String letterName(char letter, Language language) {

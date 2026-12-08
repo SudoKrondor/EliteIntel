@@ -87,10 +87,21 @@ public final class NumberWords {
      * "minus sixty-two point one two three".
      */
     public static String ofWritten(BigDecimal value, Language language) {
+        return ofWritten(value, language, false);
+    }
+
+    /**
+     * A number in words with Italian ICU component boundaries rendered as spaces for speech synthesis.
+     */
+    public static String ofWrittenWithItalianComponentSpaces(BigDecimal value, Language language) {
+        return ofWritten(value, language, true);
+    }
+
+    private static String ofWritten(BigDecimal value, Language language, boolean italianComponentSpaces) {
         RuleBasedNumberFormat speller = WRITTEN_SPELLERS.computeIfAbsent(language,
                 lang -> newSpeller(lang, MAX_WRITTEN_FRACTION_DIGITS));
         synchronized (speller) {
-            return clean(speller.format(value));
+            return clean(speller.format(value), italianComponentSpaces && language == Language.IT);
         }
     }
 
@@ -125,6 +136,13 @@ public final class NumberWords {
     }
 
     private static String clean(String spelled) {
-        return spelled.indexOf(SOFT_HYPHEN) < 0 ? spelled : spelled.replace(String.valueOf(SOFT_HYPHEN), "");
+        return clean(spelled, false);
+    }
+
+    private static String clean(String spelled, boolean italianComponentSpaces) {
+        if (spelled.indexOf(SOFT_HYPHEN) < 0) {
+            return spelled;
+        }
+        return spelled.replace(String.valueOf(SOFT_HYPHEN), italianComponentSpaces ? " " : "");
     }
 }
