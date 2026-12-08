@@ -235,12 +235,10 @@ shadowJar {
     mustRunAfter ':updater:copyUpdaterToDistribution'
 }
 
-// Default test task — exclude local-integration tests so CI never tries to call a live LLM,
-// and embedding-manual tests so CI never tries to load the 118 MB ONNX model.
+// Default test task — exclude opt-in tests that need a live LLM, local models, or audio hardware.
 test {
     useJUnitPlatform {
-        excludeTags 'local-integration'
-        excludeTags 'embedding-manual'
+        excludeTags 'local-integration', 'embedding-manual', 'supertonic-audio'
     }
     systemProperty 'elite.intel.db.url', 'jdbc:sqlite:file:testdb?mode=memory&cache=shared&busy_timeout=5000'
     systemProperty 'elite.intel.db.commander.url', 'file:testcmdr_{fid}?mode=memory&cache=shared'
@@ -278,6 +276,28 @@ test {
     // on the clock. Re-including them is deleting this filter - nothing else.
     filter {
         excludeTestsMatching 'elite.intel.junit.gameapi.journal.subscribers.*'
+    }
+}
+
+// Run with: ./gradlew app:supertonicAudioTest
+// Speaks a sentence with the real model; requires local model assets and an audio output device.
+// They are excluded from CI since GitHub is headless and has no audio hardware.
+tasks.register('supertonicAudioTest', Test) {
+    description = 'Speaks normalized text with the real Supertonic model. Requires audio hardware.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'supertonic-audio'
+    }
+    systemProperty 'elite.intel.db.url', 'jdbc:sqlite:file:testdb?mode=memory&cache=shared&busy_timeout=5000'
+    systemProperty 'elite.intel.db.commander.url', 'file:testcmdr_{fid}?mode=memory&cache=shared'
+    systemProperty 'elite.intel.db.pool.size', '1'
+    systemProperty 'java.awt.headless', 'true'
+    testLogging {
+        events 'passed', 'failed'
+        exceptionFormat 'full'
+        showStackTraces = true
     }
 }
 
