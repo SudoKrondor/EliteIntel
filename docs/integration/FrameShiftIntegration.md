@@ -95,6 +95,10 @@ A refused registration replies `"ok": false` with `"error": {"code", "message"}`
 If FrameShift registers again, the new registration replaces the old one, even on another connection. When the
 registered connection closes, the registration is forgotten.
 
+A page's or tab's `label` is its name in FrameShift's display language, as FrameShift's sidebar or tab button shows
+it, or English where it has no translation. When the user changes FrameShift's display language, FrameShift registers again on the same connection with
+the new labels. See [Languages](#languages).
+
 The user hears when FrameShift connects and when it drops (`handler.frameshift.connected` /
 `.disconnected`), in the active ship's voice, because the page tool exists only while FrameShift is registered.
 Without that, "open materials in FrameShift" just goes to another tool and nothing says why. Only a real change is
@@ -231,11 +235,42 @@ tests can check what was spoken, settle lines and step the rate window without a
 - `parameters()` is read every turn. The model picks **one** value, a page or a page's tab, and never pairs two
   arguments: the `page` parameter's `enum` is every page id, each followed by its tabs as `page/tab`
   (`materials`, `materials/raw`, `materials/manufactured`, ...). One value means a small local model cannot pair a
-  tab with the wrong page. Elite Intel splits the value again before it sends the call. The description spells out
-  `id = label` only where the id does not already say the label (`navigation = Route Planner`), to keep the prompt
-  short.
+  tab with the wrong page. Elite Intel splits the value again before it sends the call. The description names only the
+  destinations whose name says nothing their id says, with the label FrameShift registered, in its display language
+  (`navigation = Routenplaner`). A pair for every label would cost every turn in every language but English, so a
+  destination joins `FrameShiftOpenPageCommand.NAMED` only when the routing diagnostic shows the model missing it.
+  The German runs of 2026-12-08 added `navigation`, `mining`, `commodities`, `explorer/system-bodies` and
+  `materials/trade-planner`.
 - Alias phrases (`frameshift_open_page` in `ai_action_aliases*.properties`) carry a variable `{page:X}`. The
   reflex never fires for this command, so the LLM always picks the page.
+
+## Languages
+
+**Status:** FrameShift's side built 2026-12-08 (`2.0.0-elite-intel-integration`), Elite Intel's side not yet.
+
+Two kinds of name cross the socket, and each follows the screen the user sees it on:
+
+- **Names of game things** (modules, materials) are in the **game client's language**, so a part on Elite Intel's
+  card reads as on the outfitting screen. A tool that answers such names takes an optional `language`: the client
+  language Elite Intel reads from the journal header (`GameLanguage`), one of `en`, `fr`, `de`, `es`, `ru` and
+  `pt-BR`. Any other value is `invalid_arguments`, and without one FrameShift answers in English. Today
+  `frameshift_find_hge` and `frameshift_build_parts` take it.
+- **FrameShift's own words** (page labels) are in **FrameShift's display language** (see
+  [FrameShift registers](#frameshift-registers)).
+
+FrameShift names a module or material from, in order: the name the game wrote in journals of that language (module
+and material events, the newest; never a `$...;` token), EDDI's translation, the game's English name (FDevIDs), and
+its own catalog name. EDDI's translations are community-made, so a name the user has not yet bought, stored or
+collected may differ slightly from the game's.
+
+Values the model picks stay English: page ids and the declared HGE materials are what the prompt offers and the
+alias phrases match. Display names travel beside them. System, station and engineer names are proper nouns, and
+names the user chose (builds, routes) are their own text: neither is translated. Elite Intel translates nothing
+FrameShift sends.
+
+Italian, Ukrainian and European Portuguese users run a game client in one of the six, usually English (Russian for
+some Ukrainian players), so they get the client's names, exactly as for the names Elite Intel learns from the
+journal (`NameColumns`).
 
 ## HGE search
 
@@ -243,10 +278,11 @@ Elite Intel calls:
 
 ```json
 {"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
- "tool": "frameshift_find_hge", "arguments": {"material": "Pharmaceutical Isolators", "radius": 200}}
+ "tool": "frameshift_find_hge", "arguments": {"material": "Pharmaceutical Isolators", "radius": 200, "language": "de"}}
 ```
 
-`material` is one FrameShift declared, in its spelling. `radius` is the range the user named, in light years, and
+`material` is one FrameShift declared, in its spelling (English in every language). `language` is the game
+client's ([Languages](#languages)). `radius` is the range the user named, in light years, and
 is left out when they named none, so FrameShift keeps its own setting. FrameShift searches only a few fixed radii
 (100, 250, 500, 1000, 5000) and takes the smallest that covers the one asked for.
 
@@ -254,13 +290,15 @@ FrameShift answers with the systems in the order its page shows them:
 
 ```json
 {"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
- "data": {"material": "Pharmaceutical Isolators", "reference": "Sol", "radius": 250,
+ "data": {"material": "Pharmaceutical Isolators", "materialName": "Pharmazeutische Isolatoren",
+          "reference": "Sol", "radius": 250,
           "systems": [{"name": "La Rochelle", "distance": 16.1}, {"name": "FN Virginis", "distance": 26.5}]}}
 ```
 
 Elite Intel waits 30 seconds for it (`DEFAULT_SEARCH_TIMEOUT`), because FrameShift paces its Spansh requests.
 FrameShift gives up at 25 seconds and answers `search_timeout`, so the user hears why. What the reply may hold:
 
+- `materialName` names the material in `language`, for the card's subtitle. `material` stays the declared name.
 - `radius` is the radius searched. A reply without one is refused (`invalid_result`), since the list could not say
   what range it covers.
 - The list is cut back to the range the user named (200 of a 250 LY search). Without a named range, it covers
@@ -343,10 +381,10 @@ build began as an empty hull. `fid` is the game account FrameShift is following.
 
 ```json
 {"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
- "tool": "frameshift_build_parts", "arguments": {"buildId": "<build id>", "shipId": 12}}
+ "tool": "frameshift_build_parts", "arguments": {"buildId": "<build id>", "shipId": 12, "language": "de"}}
 ```
 
-`shipId` is the ship to compare the build with. Elite Intel sends the ship the build was made from, or else the
+`language` is the game client's, which the part names come back in ([Languages](#languages)). `shipId` is the ship to compare the build with. Elite Intel sends the ship the build was made from, or else the
 ship being flown. FrameShift answers `hull_mismatch` for a ship of another hull and `unknown_ship` for one no
 longer in the fleet, and Elite Intel then asks again without a ship, which prices the whole build. FrameShift shows
 Saved Builds and answers:

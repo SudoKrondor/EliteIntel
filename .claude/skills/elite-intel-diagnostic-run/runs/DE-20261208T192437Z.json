@@ -1,0 +1,439 @@
+{
+ "language": "DE",
+ "mode": "targeted fresh frameshift_open_page (page id scored), after NAMED pairs + descriptions",
+ "timestamp": "20261208T192437Z",
+ "records": [
+  {
+   "utterance": "Bring mir das Dashboard von FrameShift auf den Schirm",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "dashboard",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "dashboard"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Wechsel in FrameShift zur Systemsuche",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "system-search",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "system-search"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ich brauche die HGE-Suche in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "hge-finder",
+   "dispatched": [],
+   "pass": false
+  },
+  {
+   "utterance": "Was für Missionen hab ich, zeig sie mir in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "missions",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "missions"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ruf in FrameShift meine Materialien auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ich will in FrameShift meine hergestellten Materialien sehen",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/manufactured",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/manufactured"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Mach in FrameShift den Materialtausch-Planer auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/trade-planner",
+   "dispatched": [],
+   "pass": false
+  },
+  {
+   "utterance": "Geh in FrameShift auf die Handelswaren-Seite",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Wo kann ich das kaufen, öffne in FrameShift den Kaufen-Tab",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/buy",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/buy"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Was hab ich geladen, zeig mir die Fracht in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/my-cargo",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/my-cargo"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Bring mir in FrameShift die Engineering-Seite",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift welche Ingenieure ich freischalten kann",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering/unlock-tree",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/unlock-tree"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ruf in FrameShift meine Schiffe auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_ship_builds",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Zeig mir in FrameShift alle meine Schiffe in der Flotte",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/my-fleet",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds/my-fleet"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Was hab ich eingelagert an Modulen, zeig es mir in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/stored-modules",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds/stored-modules"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ich will in FrameShift ein Schiff im Build-Planer zusammenstellen",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/build-planner",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_ship_builds",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Wechsle in FrameShift zum Bergbau",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "mining",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "mining"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Wo kann ich abbauen, öffne den Rohstoffabbau in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "mining",
+   "dispatched": [
+    {
+     "tool": "find_mining_site",
+     "args": {
+      "key": "rohstoff"
+     }
+    },
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "mining"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ruf in FrameShift die Kampfeinsätze auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "combat-operations",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "combat-operations"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ich will eine Route planen, öffne den Routenplaner in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "navigation",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "navigation"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Bring mir in FrameShift die Routenplanung",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "navigation",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "navigation"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Geh in FrameShift zur Erkundung",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Himmelskörper im System",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/system-bodies",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer/system-bodies"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ruf in FrameShift die Exobiologie auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/exobiology",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer/exobiology"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Bring mir die Powerplay-Seite in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "powerplay",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "powerplay"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Wechsle in FrameShift zu meinem Flottenträger",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "fleet-carrier/overview"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Welche Dienste hat mein Träger, zeig es in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier/services",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "fleet-carrier/services"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Wo ist mein Träger überall hingesprungen, öffne den Sprungverlauf in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier/jump-history",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_ship_builds",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Ich will die KI-Suche in FrameShift benutzen",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ai-search",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ai-search"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Ruf in FrameShift meine Marktmeldungen auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "market-alerts",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "market-alerts"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Bring mir die Galaxiekarte von FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "galaxy-map",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "galaxy-map"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Mach die FrameShift-Einstellungen auf",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "settings",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_hud",
+     "args": {}
+    }
+   ],
+   "pass": false
+  }
+ ]
+}

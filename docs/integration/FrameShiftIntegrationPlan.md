@@ -43,7 +43,8 @@ These are what the built tools already follow.
 
 1. **Elite Intel pulls.** It asks with a `tool_call` when the user or a journal event needs something. There is no
    state stream between the apps: each follows the journal on its own, so a mistake in one does not spread to the
-   other. FrameShift sends only `announce` (unused today) and, from slice 4, alert destinations.
+   other. FrameShift sends only `announce` (its spoken lines, see [FrameShift sends an announcement](FrameShiftIntegration.md#frameshift-sends-an-announcement)) and, from
+   slice 4, alert destinations.
 2. **A tool exists only when FrameShift declares it** in `tools` at registration. Elite Intel offers the commands
    that use it only then, so a user with an older FrameShift, or none, is never offered them.
 3. **Each answer names its `fid`.** Elite Intel refuses to act on another commander's data, as the build and route
@@ -87,7 +88,10 @@ the user chose in FrameShift. Elite Intel translates nothing FrameShift sends.
 **Values the model picks stay English.** An enum offered to the LLM (page ids, HGE materials) is not a display name:
 the prompt is English, and the alias phrases match English values. Display names travel beside them.
 
-**Retrofit of the built tools**, as the first piece of work once FrameShift's localization is in:
+**Retrofit of the built tools**, as the first piece of work once FrameShift's localization is in. FrameShift's side
+**built 2026-12-08** (`2.0.0-elite-intel-integration`), Elite Intel's side next; the protocol is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#languages). Module names come from the game's own journal names
+first, then EDDI's translations, then English (decided 2026-12-08: FrameShift had no module translations at all).
 
 | Built tool | Change |
 |---|---|
@@ -274,8 +278,9 @@ The game navigates only to a star system. Once the ship is in that system, the u
 on the left panel themselves. So "take me there" plots a route to the alert's system, and is offered only when the
 ship is not already in it.
 
-FrameShift speaks its alerts with its own voice, when the user turned them on there. This slice does not change
-that. It only tells Elite Intel where the last alert pointed. Most of FrameShift's other notices are about the
+FrameShift's alerts are spoken as before, when the user turned them on there: in Elite Intel's voice while it is
+connected, in FrameShift's otherwise. This slice does not change that. It only tells Elite Intel where the last
+alert pointed. Most of FrameShift's other notices are about the
 current system, so market alerts are what this is for. Any other notice that names a different system can use it.
 
 **Protocol.** A new message from FrameShift, not spoken, no reply:
@@ -337,7 +342,6 @@ favourite. If it keeps names only, Elite Intel plots by name, as it does for a n
 | Idea | Why it waits |
 |---|---|
 | Exobiology predictions | Later. Elite Intel's biome analysis is often off the mark, and FrameShift has a condition table of 91 species checked against OD Explorer's prediction code. When we take it up: score Elite Intel, FrameShift's table and OD Explorer's conditions against real scans in the journal archive, then decide between asking FrameShift when coupled and a table of Elite Intel's own for stand-alone use. OD Explorer is a desktop app (WarmedxMints/OD-Explorer), not a service, so stand-alone means our own table: check its licence first. |
-| One voice (FrameShift speaking through `announce`) | Neither app changes its announcements. FrameShift has a toggle per announcement, off by default, Elite Intel has its own, and the user combines them. Revisit if testers ask. |
 | FrameShift's material sites, with surface coordinates | Elite Intel could fly to a site and guide the SRV to it, but FrameShift ships 10 sites, and whether users record their own is unknown: the project is about three months old, has no telemetry and few users yet. Its 2.0 release is promoted on our YouTube channel. Revisit when there are users to ask. Material trades are not shelved: they are in slice 2. |
 
 ## Left out, and why

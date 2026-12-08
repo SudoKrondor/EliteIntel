@@ -11,8 +11,6 @@ import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -29,7 +27,6 @@ public final class FrameShiftOpenPageCommand implements IntelCommand {
 
     public static final String ID = "frameshift_open_page";
     static final String PARAM_PAGE = "page";
-    private static final Pattern NOT_A_WORD = Pattern.compile("[^\\p{L}\\p{N}]+");
 
     private final FrameShiftLink link;
 
@@ -48,7 +45,7 @@ public final class FrameShiftOpenPageCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "Open a page, or a tab of a page, in the FrameShift Command companion app (not a game panel).";
+        return "Open a page or tab in the FrameShift Command companion app: anything the commander asks to open or see in FrameShift (not a game panel).";
     }
 
     @Override
@@ -57,15 +54,24 @@ public final class FrameShiftOpenPageCommand implements IntelCommand {
     }
 
     /**
-     * Read per turn: the allowed values are whatever pages and tabs FrameShift registered last. The description
-     * names only the ones whose label the id does not already say ({@code navigation = Route Planner}), to keep
-     * the prompt short.
+     * The destinations whose name says nothing their id says, so the model is told it ({@code navigation =
+     * Routenplaner}). Every other id is left to the model: the labels are in FrameShift's display language, and a
+     * pair for each of them would cost every turn (decided 2026-12-08). A destination joins this list only when
+     * the routing diagnostic shows the model missing it (German runs 2026-12-08: Route Planner, Mining, Commodities,
+     * System &amp; Bodies, and the Materials trade planner, which the model filed under Commodities).
+     */
+    static final List<String> NAMED =
+            List.of("navigation", "mining", "commodities", "explorer/system-bodies", "materials/trade-planner");
+
+    /**
+     * Read per turn: the allowed values are whatever pages and tabs FrameShift registered last, as ids, with the
+     * name of each {@link #NAMED} one FrameShift registered, in the language it shows.
      */
     @Override
     public List<ActionParameterSpec> parameters() {
         List<Destination> destinations = link.destinations();
-        String renamed = destinations.stream()
-                .filter(d -> !words(d.id()).equals(words(d.label())))
+        String named = destinations.stream()
+                .filter(d -> NAMED.contains(d.id()))
                 .map(d -> d.id() + " = " + d.label())
                 .collect(Collectors.joining(", "));
         return List.of(new ActionParameterSpec(
@@ -73,15 +79,10 @@ public final class FrameShiftOpenPageCommand implements IntelCommand {
                 "string",
                 true,
                 "FrameShift page to open, or page/tab for one tab of it."
-                        + (renamed.isEmpty() ? "" : " Named differently: " + renamed + "."),
+                        + (named.isEmpty() ? "" : " Named: " + named + "."),
                 List.of(),
                 "Match what the commander names, in any language, to its id. Use page/tab only when they name the tab.",
                 destinations.stream().map(Destination::id).toList()));
-    }
-
-    /** An id or label as lower-case words, so {@code ships-builds} and {@code Ships & Builds} compare equal. */
-    private static String words(String text) {
-        return NOT_A_WORD.matcher(text.toLowerCase(Locale.ROOT)).replaceAll(" ").strip();
     }
 
     @Override

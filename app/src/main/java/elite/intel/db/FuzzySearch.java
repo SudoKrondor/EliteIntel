@@ -5,10 +5,12 @@ import elite.intel.db.dao.MaterialNameDao;
 import elite.intel.db.dao.ShipModuleDao;
 import elite.intel.db.dao.SubSystemDao;
 import elite.intel.db.util.Database;
+import elite.intel.gameapi.GameLanguage;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import elite.intel.util.StringUtls;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -240,14 +242,32 @@ public class FuzzySearch {
      * Resolves a spoken ship module name to the English name Spansh matches on, or null when nothing
      * clears the threshold.
      * <p>
-     * English only, with no retry in the commander's language: the module catalogue has no other, because
-     * Spansh knows none and the game gives us no per-language module list to seed one from. A commander
-     * on any client says the module in English, as they do a commodity whose row has no translation yet.
-     * See {@link #shipModuleSpellings} for what to actually send.
+     * English first, since module names are commonly said in English whatever the client. Then the name in
+     * the commander's language and in the game client's, the word on their outfitting screen (EDDI's, see
+     * {@link ShipModuleDao}), each mapped back to English. See {@link #shipModuleSpellings} for what to send.
      */
     public static String fuzzyShipModuleMatch(String input, int similarity) {
-        return fuzzyMatch(input, similarity, ShipModuleDao.class,
+        String english = fuzzyMatch(input, similarity, ShipModuleDao.class,
                 ShipModuleDao::getAllNamesLowerCase, ShipModuleDao::getOriginalCase);
+        if (english != null) return english;
+        for (String col : moduleLanguageColumns()) {
+            String found = fuzzyMatch(input, similarity, ShipModuleDao.class,
+                    dao -> dao.getAllLocalizedNamesLowerCase(col),
+                    (dao, name) -> dao.getEnglishByLocalizedName(col, name));
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    /**
+     * The module columns a spoken name may be in besides English: the commander's language, then the game
+     * client's, without repeats.
+     */
+    private static List<String> moduleLanguageColumns() {
+        LinkedHashSet<String> columns = new LinkedHashSet<>();
+        NameColumns.moduleCommunity(SystemSession.getInstance().getLanguage()).ifPresent(columns::add);
+        GameLanguage.getInstance().language().flatMap(NameColumns::moduleCommunity).ifPresent(columns::add);
+        return List.copyOf(columns);
     }
 
     /**
@@ -262,10 +282,18 @@ public class FuzzySearch {
 
     /**
      * Every spelling the catalogue holds for a module, the given one first; see
-     * {@link ShipModuleDao#getSpellings}.
+     * {@link ShipModuleDao#getSpellings}. A name given word for word in the commander's or the game
+     * client's language gives the spellings of its English name, the only one Spansh knows.
      */
     public static List<String> shipModuleSpellings(String name) {
-        return Database.withDao(ShipModuleDao.class, dao -> dao.getSpellings(name.trim()));
+        String trimmed = name.trim();
+        List<String> spellings = Database.withDao(ShipModuleDao.class, dao -> dao.getSpellings(trimmed));
+        if (!spellings.isEmpty()) return spellings;
+        for (String col : moduleLanguageColumns()) {
+            String english = Database.withDao(ShipModuleDao.class, dao -> dao.getEnglishByLocalizedName(col, trimmed));
+            if (english != null) return Database.withDao(ShipModuleDao.class, dao -> dao.getSpellings(english));
+        }
+        return List.of();
     }
 
     /**

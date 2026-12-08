@@ -55,7 +55,7 @@ public final class ShowFrameShiftShipBuildsCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "List the commander's saved ship builds from the FrameShift Command companion app, numbered on the overlay.";
+        return "List the commander's saved ship builds from the FrameShift Command companion app, numbered on the overlay, to pick one. To open or show a FrameShift page or tab, use frameshift_open_page.";
     }
 
     @Override

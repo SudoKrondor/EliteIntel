@@ -5,6 +5,8 @@ import elite.intel.db.dao.MaterialNameDao;
 import elite.intel.gameapi.GameLanguage;
 import elite.intel.i18n.Language;
 
+import java.util.Optional;
+
 
 /**
  * Which column of the material and commodity catalogues holds a display name in a given language.
@@ -61,16 +63,44 @@ public final class NameColumns {
     /**
      * The SQL expression that reads a material's spoken name in a language - the column, or for English
      * {@link MaterialNameDao#ENGLISH_NAME}, so a learned row's symbol stand-in reads as no name at all.
+     * Where the column is empty, a language with a game client falls back to EDDI's community name
+     * (migration 20005). The learners write the column itself, so the game's own name, once seen, wins.
      */
     public static String materialSpoken(Language lang) {
-        return lang == Language.EN ? MaterialNameDao.ENGLISH_NAME : material(lang);
+        if (lang == Language.EN) return MaterialNameDao.ENGLISH_NAME;
+        String column = material(lang);
+        return hasCommunityName(lang) ? "COALESCE(" + column + ", " + column + "_community)" : column;
     }
 
     /**
      * The SQL expression that reads a commodity's spoken name in a language - see {@link #materialSpoken}.
      */
     public static String commoditySpoken(Language lang) {
-        return lang == Language.EN ? CommodityDao.ENGLISH_NAME : commodity(lang);
+        if (lang == Language.EN) return CommodityDao.ENGLISH_NAME;
+        String column = commodity(lang);
+        return hasCommunityName(lang) ? "COALESCE(" + column + ", " + column + "_community)" : column;
+    }
+
+    /**
+     * The {@code ship_modules} column holding a module's name in a language, from EDDI (migration 20005), or
+     * empty for English, the catalogue's own {@code name}, and for a language with no game client.
+     */
+    public static Optional<String> moduleCommunity(Language lang) {
+        return lang != Language.EN && hasCommunityName(lang)
+                ? Optional.of("name_" + lang.name().toLowerCase() + "_community")
+                : Optional.empty();
+    }
+
+    /**
+     * Whether migration 20005 gave the language a {@code _community} column: every language the game ships
+     * a client in, and European Portuguese, which reads the Brazilian client's names. Italian and Ukrainian
+     * have no client, so EDDI has no names for them.
+     */
+    private static boolean hasCommunityName(Language lang) {
+        return switch (lang) {
+            case DE, FR, ES, RU, PT, PTBZ -> true;
+            default -> false;
+        };
     }
 
     /**

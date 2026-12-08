@@ -137,6 +137,44 @@ class CommodityCatalogueTest {
         assertEquals("Gold", FuzzySearch.commodityNameForSymbol("gold"));
     }
 
+    @Test
+    void anEmptyNameReadsEddisUntilTheGameShowsItsOwn() {
+        try (Handle handle = Database.init()) {
+            handle.execute("UPDATE commodities SET commodity_de = NULL, commodity_de_community = 'Anomaliepartikel'"
+                    + " WHERE LOWER(symbol) = LOWER('P_ParticulateSample')");
+        }
+        try {
+            withLanguage(Language.DE, () -> {
+                assertEquals("Anomaliepartikel", FuzzySearch.localizedCommodityNameForSymbol("P_ParticulateSample"),
+                        "EDDI's name stands in for the one no client has shown yet");
+                assertEquals("Anomaly Particles", FuzzySearch.fuzzyCommodityMatch("Anomaliepartikel", 3),
+                        "and a German commander can say it");
+            });
+
+            gameClient("German/DE");
+            CommodityCatalogue.getInstance().learn("$P_ParticulateSample_name;", "Anomalie-Partikel");
+            withLanguage(Language.DE, () -> assertEquals("Anomalie-Partikel",
+                    FuzzySearch.localizedCommodityNameForSymbol("P_ParticulateSample"),
+                    "the game's own word, once seen, wins over EDDI's"));
+        } finally {
+            try (Handle handle = Database.init()) {
+                handle.execute("UPDATE commodities SET commodity_de = NULL WHERE LOWER(symbol) = LOWER('P_ParticulateSample')");
+            }
+        }
+    }
+
+    @Test
+    void anEmptyMaterialNameReadsEddis() {
+        try (Handle handle = Database.init()) {
+            handle.execute("UPDATE material_names SET name_ptbz = NULL, name_ptbz_community = 'Fragmento Cáustico'"
+                    + " WHERE LOWER(symbol) = LOWER('tg_causticshard')");
+        }
+        withLanguage(Language.PTBZ, () ->
+                assertEquals("Fragmento Cáustico", FuzzySearch.localizedMaterialName("tg_causticshard")));
+        withLanguage(Language.IT, () -> assertNotEquals("Fragmento Cáustico",
+                FuzzySearch.localizedMaterialName("tg_causticshard"), "Italian has no community names"));
+    }
+
     private static void gameClient(String headerLanguage) {
         GameLanguage.getInstance().onGameSessionStarted(headerLanguage);
     }

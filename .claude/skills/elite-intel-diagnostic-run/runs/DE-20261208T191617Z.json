@@ -1,0 +1,817 @@
+{
+ "language": "DE",
+ "count": "custom",
+ "mode": "targeted frameshift_open_page (page id scored)",
+ "timestamp": "20261208T191617Z",
+ "records": [
+  {
+   "utterance": "Öffne die Übersicht in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "dashboard",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/overview"
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Zeig mir das Dashboard in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "dashboard",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "dashboard"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Systemsuche in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "system-search",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "system-search"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Geh in FrameShift auf die Systemsuche",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "system-search",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "system-search"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die HGE-Suche in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "hge-finder",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "hge-finder"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift den HGE-Finder",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "hge-finder",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "hge-finder"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Missionen in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "missions",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "missions"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir meine Missionen in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "missions",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "missions"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne Materialien in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Geh in FrameShift zu den Materialien",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Rohmaterialien",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/raw",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/raw"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift bei den Materialien den Tab Roh",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/raw",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/raw"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die hergestellten Materialien in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/manufactured",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/manufactured"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir die kodierten Daten in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/encoded",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/encoded"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne den Tauschplaner in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "materials/trade-planner",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/trade-planner"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Handelswaren in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/trade-routes"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Waren",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift bei den Handelswaren den Tab Kaufen",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/buy",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/buy"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift den Verkaufen-Tab der Handelswaren",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/sell",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/sell"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Handelsrouten in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/trade-routes",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/trade-routes"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir meine Fracht in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "commodities/my-cargo",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_routes",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne Engineering in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Geh in FrameShift zu den Ingenieuren",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift beim Engineering die Übersicht",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering/overview",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/overview"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne den Engineering-Planer in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering/engineering-planner",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/engineering-planner"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir den Freischaltbaum der Ingenieure in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering/unlock-tree",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/unlock-tree"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne meine angehefteten Baupläne in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "engineering/pinned-blueprints",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "engineering/pinned-blueprints"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne Schiffe und Konfigurationen in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift die Seite Schiffe",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir meine Flotte in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/my-fleet",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_ship_builds",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne die eingelagerten Module in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/stored-modules",
+   "dispatched": [
+    {
+     "tool": "show_modules_panel",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne den Build-Planer in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/build-planner",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds/build-planner"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift die gespeicherten Builds",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ships-builds/saved-builds",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ships-builds/saved-builds"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne den Rohstoffabbau in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "mining",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "materials/raw"
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Geh in FrameShift zum Mining",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "mining",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "mining"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Kampfeinsätze in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "combat-operations",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "combat-operations"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Kampfseite",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "combat-operations",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "combat-operations"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne den Routenplaner in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "navigation",
+   "dispatched": [],
+   "pass": false
+  },
+  {
+   "utterance": "Geh in FrameShift zur Routenplanung",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "navigation",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "commodities/trade-routes"
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne die Erkundung in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift den Explorer",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir die aktive Route in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/active-route",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer/active-route"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift System und Himmelskörper",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/system-bodies",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "system-search"
+     }
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne die Exobiologie in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/exobiology",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer/exobiology"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift bei der Erkundung die Übersicht",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "explorer/overview",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "explorer/overview"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne Powerplay in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "powerplay",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "powerplay"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Powerplay-Seite",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "powerplay",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "powerplay"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne den Flottenträger in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "fleet-carrier/overview"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir meinen Carrier in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_routes",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne in FrameShift die Dienstleistungen meines Flottenträgers",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier/services",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "fleet-carrier/services"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir den Sprungverlauf des Carriers in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier/jump-history",
+   "dispatched": [
+    {
+     "tool": "show_frameshift_routes",
+     "args": {}
+    }
+   ],
+   "pass": false
+  },
+  {
+   "utterance": "Öffne in FrameShift die Übersicht vom Flottenträger",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "fleet-carrier/overview",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "fleet-carrier/overview"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die KI-Suche in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "ai-search",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "ai-search"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Marktmeldungen in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "market-alerts",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "market-alerts"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift meine Preisalarme",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "market-alerts",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "market-alerts"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Galaxiekarte in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "galaxy-map",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "galaxy-map"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Zeig mir in FrameShift die Galaxiekarte",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "galaxy-map",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "galaxy-map"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne die Einstellungen in FrameShift",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "settings",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "settings"
+     }
+    }
+   ],
+   "pass": true
+  },
+  {
+   "utterance": "Öffne in FrameShift die Einstellungen vom taktischen HUD",
+   "expectedId": "frameshift_open_page",
+   "expectedPage": "settings/tactical-hud",
+   "dispatched": [
+    {
+     "tool": "frameshift_open_page",
+     "args": {
+      "page": "settings/tactical-hud"
+     }
+    }
+   ],
+   "pass": true
+  }
+ ]
+}
