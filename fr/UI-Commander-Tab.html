@@ -1,113 +1,77 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Onglet Commandant  EliteIntel</title>
-    <meta name="description" content="quelle voix parle chaque coque de votre flotte, ce que votre vaisseau fait automatiquement pour">
-    <link rel="canonical" href="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Commander-Tab.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Commander-Tab.html">
-    <meta property="og:title" content="Onglet Commandant  EliteIntel">
-    <meta property="og:description" content="quelle voix parle chaque coque de votre flotte, ce que votre vaisseau fait automatiquement pour">
-    <meta property="og:url" content="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onglet Commandant · Elite Intel</title>
+<meta name="description" content="quelle voix parle chaque coque de votre flotte, ce que votre vaisseau fait automatiquement pour">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Commander-Tab.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/UI-Commander-Tab.html">
+<meta property="og:title" content="Onglet Commandant · Elite Intel">
+<meta property="og:description" content="quelle voix parle chaque coque de votre flotte, ce que votre vaisseau fait automatiquement pour">
+<meta property="og:url" content="https://www.elite-intel.org/fr/UI-Commander-Tab.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../UI-Commander-Tab.html" class="locale-link">EN</a><span class="locale-current">FR</span><a href="../es/UI-Commander-Tab.html" class="locale-link">ES</a><a href="../de/UI-Commander-Tab.html" class="locale-link">DE</a><a href="../uk/UI-Commander-Tab.html" class="locale-link">UK</a><a href="../ru/UI-Commander-Tab.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-ei" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html" class="active">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../UI-Commander-Tab.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/UI-Commander-Tab.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/UI-Commander-Tab.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/UI-Commander-Tab.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/UI-Commander-Tab.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei" open><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub active" aria-current="page">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="../FrameShift-Command.html">À propos de FrameShift Command</a><a href="../FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="../FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="../FrameShift-Ship-Builds.html" class="sub">Configurations de vaisseau</a><a href="../FrameShift-Engineering.html" class="sub">Ingénierie</a><a href="../FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="../FrameShift-Saved-Places.html" class="sub">Lieux enregistrés</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="Installation.html">Elite Intel</a><span>/</span><span class="here">Onglet Commandant</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">Elite Intel</span>
+      <h1>Onglet Commandant</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Accueil</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Application</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Onglet Vega</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub active"><img src="../images/commander.png" class="inline" height="20" alt=""> Onglet Commandant</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Thèmes de couleur</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Onglet Actions</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Onglet Services</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Onglet Jukebox</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Onglet Statistiques</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
-            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Appli HUD pour téléphone</a>
-
-            <div class="nav-section">FrameShift Command</div>
-            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
-            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
-            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
-            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
-            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
-            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
-            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Choisir votre LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM cloud</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Serveur Ubuntu headless</a>
-
-            <div class="nav-section">Comment faire ?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Opération générale</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Toutes les commandes</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commandes système</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Créer vos propres commandes</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commerce et profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorer la galaxie</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploration &amp; Exobiologie</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Missions pirates</a>
-
-            <div class="nav-section">Communauté</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
-            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ Nouveau sur Matrix ? Commencez ici</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Politique de confidentialité</a>
-            <a href="Contact.html" class="nav-link">📧 Contacter le développeur</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>Onglet Commandant</h1>
 <p><img src="../images/commander.png" class="inline" height="20" alt="Commandant"> Qui vous êtes, avec
 quelle voix parle chaque coque de votre flotte, ce que votre vaisseau fait automatiquement pour
 vous, ce que Vega vous dit sans qu&#39;on le lui demande, le catalogue Exo-Maîtrise, les ensembles de massacre que vous partagez avec d&#39;autres commandants, les lieux que vous avez enregistrés et les couleurs de l&#39;application.</p>
@@ -115,7 +79,7 @@ vous, ce que Vega vous dit sans qu&#39;on le lui demande, le catalogue Exo-Maît
 <p>La bande <strong>Profil commandant</strong> est en haut ; en dessous se trouvent sept sous-onglets :
 <strong>Gestion de la flotte</strong>, <strong>Réglages globaux du vaisseau</strong>, <strong>Annonces</strong>, <strong>Exo-Maîtrise</strong>, <strong>Ensembles de massacre</strong>, <strong>Signets</strong> et <strong>Thèmes de couleur</strong>.</p>
 <hr>
-<h2>Profil commandant</h2>
+<h2 id="profil-commandant">Profil commandant<a class="anchor" href="#profil-commandant" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>Nom du commandant</strong> — le nom que Vega utilise de temps en temps pour vous. Utilisez-le si Vega
 écorche votre nom en jeu, ou si vous préférez simplement qu&#39;on vous appelle autrement. Enregistré
 avec Entrée ou en cliquant ailleurs.</p>
@@ -127,7 +91,7 @@ inutilisable est refusé et le réglage précédent est conservé.</p>
 <blockquote>
 <p>Le <strong>dossier des raccourcis</strong> se trouve dans l&#39;<a href="UI-Bindings-Tab.html">onglet BindForge</a>, sur la barre au-dessus de ses sous-onglets.</p>
 </blockquote>
-<h3>Importer d&#39;anciens journaux</h3>
+<h3 id="importer-danciens-journaux">Importer d&#39;anciens journaux<a class="anchor" href="#importer-danciens-journaux" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="../images/ui-journal-import.png" alt="Importer d'anciens journaux"></p>
 <p>Elite Intel apprend de vos journaux pendant que vous volez : les fournisseurs de missions de massacre de pirates, les
 sites d&#39;extraction de ressources, les corps que vous avez découverts et cartographiés, l&#39;exobiologie que vous avez
@@ -145,7 +109,7 @@ fait aucun mal.</li>
 <p>À la fin, un résumé indique combien de journaux ont été lus et ce qui a été appris. Si vous annulez, tout ce qui a été
 appris jusque-là est conservé.</p>
 <hr>
-<h2>Gestion de la flotte</h2>
+<h2 id="gestion-de-la-flotte">Gestion de la flotte<a class="anchor" href="#gestion-de-la-flotte" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Une ligne par vaisseau que vous possédez, suivie de votre <strong>vaisseau-mère</strong> et de votre
 <strong>vaisseau-mère d&#39;escadron</strong> si vous en avez. Elite Intel découvre votre flotte dans le journal du
 jeu ; vous n&#39;ajoutez jamais de vaisseau à la main. Si vous jouez plusieurs commandants sur un même
@@ -199,7 +163,7 @@ répond à la radio. Laissez-la sur <strong>Aléatoire</strong> et un contrôleu
 choisissez-en une et l&#39;écoute est jouée comme une transmission radio, car c&#39;est la seule façon
 dont vous l&#39;entendrez.</p>
 <hr>
-<h2>Réglages du vaisseau (le bouton ⚙)</h2>
+<h2 id="réglages-du-vaisseau-le-bouton-">Réglages du vaisseau (le bouton ⚙)<a class="anchor" href="#réglages-du-vaisseau-le-bouton-" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Des réglages par vaisseau, car un Python de minage et une Corvette de combat ne veulent pas le
 même comportement. Les modifications sont enregistrées en fermant la fenêtre avec <strong>Retour</strong>.</p>
 <p><img src="../images/ui-ship-settings.png" alt="Réglages du vaisseau"></p>
@@ -260,7 +224,7 @@ commerciale pour ce vaisseau. Chacune peut aussi se régler à la voix :
 </tbody></table>
 <p>Comment les routes se volent : <a href="TradeRoutePlotting.html">Commerce et profit</a>.</p>
 <hr>
-<h2>Réglages globaux du vaisseau</h2>
+<h2 id="réglages-globaux-du-vaisseau">Réglages globaux du vaisseau<a class="anchor" href="#réglages-globaux-du-vaisseau" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Des automatisations que Vega effectue pour vous, sur tous les vaisseaux. Chacune est un simple
 interrupteur enregistré immédiatement. Utiles à tous, et une vraie aide pour les commandants en
 situation de handicap.</p>
@@ -313,7 +277,7 @@ situation de handicap.</p>
 </tr>
 </tbody></table>
 <hr>
-<h2>Annonces</h2>
+<h2 id="annonces">Annonces<a class="anchor" href="#annonces" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Tout ce que Vega dit sans qu&#39;on le lui demande, au même endroit — un seul écran à vérifier quand
 quelque chose parle trop, ou pas assez.</p>
 <p><img src="../images/ui-commander-announcements.png" alt="Annonces"></p>
@@ -396,7 +360,7 @@ l&#39;interrupteur carburant.</p>
 <p>La plupart se basculent aussi à la voix (<em>« désactive les annonces radar »</em>, <em>« désactive toutes
 les annonces »</em>), c&#39;est pourquoi la page les relit à chaque ouverture de l&#39;onglet.</p>
 <hr>
-<h2>Exo-Maîtrise</h2>
+<h2 id="exo-maîtrise">Exo-Maîtrise<a class="anchor" href="#exo-maîtrise" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Un catalogue de systèmes stellaires proches de la Bulle dont les planètes abritent une exobiologie
 de grande valeur, constitué par la communauté via Spansh.</p>
 <ol>
@@ -413,7 +377,7 @@ système, <em>« marque ce système comme récolté »</em>.</p>
 <p><strong>Désactiver Exo-Maîtrise</strong> supprime le catalogue de votre ordinateur, après confirmation. Les
 planètes déjà prélevées restent enregistrées, donc le réactiver plus tard ne vous y renverra pas.</p>
 <hr>
-<h2>Ensembles de massacre</h2>
+<h2 id="ensembles-de-massacre">Ensembles de massacre<a class="anchor" href="#ensembles-de-massacre" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="../images/ui-tab-commander-massacre-sets.png" alt="Ensembles de massacre"></p>
 <p>Partagez avec d&#39;autres commandants les ensembles de massacre de pirates qu&#39;Elite Intel a appris, et utilisez les leurs.
 La façon dont les ensembles sont appris, vérifiés et proposés est expliquée dans
@@ -439,7 +403,7 @@ jour.</li>
 <p>Indépendamment de cette page, une fois par jour Elite Intel signale sa version et son système d&#39;exploitation, et rien
 d&#39;autre, pour que nous sachions combien de personnes l&#39;utilisent. Voir la <a href="Privacy.html">Politique de confidentialité</a>.</p>
 <hr>
-<h2>Signets</h2>
+<h2 id="signets">Signets<a class="anchor" href="#signets" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="../images/ui-tab-commander-bookmarks.png" alt="Signets"></p>
 <p>Les lieux où vous voulez revenir : un système stellaire, une station, un port planétaire, une planète ou un point de sa
 surface. Chaque commandant a sa propre liste.</p>
@@ -484,24 +448,49 @@ la fin d&#39;une page de l&#39;overlay et le début de la suivante.</li>
 entrée est marquée <em>Nouveau</em>, <em>Doublon</em> ou <em>Invalide</em> avant que vous ne validiez.</li>
 </ul>
 <p><a id="color-themes"></a></p>
-<h2>Thèmes de couleur</h2>
+<h2 id="thèmes-de-couleur">Thèmes de couleur<a class="anchor" href="#thèmes-de-couleur" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Les couleurs dans lesquelles la fenêtre de l&#39;application est dessinée : trois thèmes intégrés, les vôtres, et d&#39;autres à télécharger. Voir <strong><a href="UI-Color-Themes.html">Thèmes de couleur</a></strong>.</p>
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="UI-Vega-Tab.html"><div class="panel-in"><small>← Précédent</small><b>Onglet Vega</b></div></a>
+      <a class="panel next" href="UI-Color-Themes.html"><div class="panel-in"><small>Suivant →</small><b>Thèmes de couleur</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#profil-commandant" class="h2">Profil commandant</a></li><li><a href="#importer-danciens-journaux" class="h3">Importer d&#39;anciens journaux</a></li><li><a href="#gestion-de-la-flotte" class="h2">Gestion de la flotte</a></li><li><a href="#réglages-du-vaisseau-le-bouton-" class="h2">Réglages du vaisseau (le bouton ⚙)</a></li><li><a href="#réglages-globaux-du-vaisseau" class="h2">Réglages globaux du vaisseau</a></li><li><a href="#annonces" class="h2">Annonces</a></li><li><a href="#exo-maîtrise" class="h2">Exo-Maîtrise</a></li><li><a href="#ensembles-de-massacre" class="h2">Ensembles de massacre</a></li><li><a href="#signets" class="h2">Signets</a></li><li><a href="#thèmes-de-couleur" class="h2">Thèmes de couleur</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
 </body>
 </html>

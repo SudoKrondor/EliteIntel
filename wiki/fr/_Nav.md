@@ -39,3 +39,37 @@ Navigation-Assistance: Navigation
 Pirate-Massacre-Mission-Tracking: Missions pirates
 AllCommands: Toutes les commandes
 Obscure-System-Commands: Commandes système
+
+# Site V2.0
+section_lab: Labo LLM
+link_youtube: YouTube ↗
+link_github: GitHub ↗
+link_patreon: Patreon
+link_donate: Faire un don
+link_academy_test: Test de l'Académie
+Mobile-HUD-Privacy: Confidentialité du HUD mobile
+FrameShift-Command: À propos de FrameShift Command
+FrameShift-Voice-Control: Commande vocale
+FrameShift-HGE-Search: Recherche HGE
+FrameShift-Ship-Builds: Configurations de vaisseau
+FrameShift-Engineering: Ingénierie
+FrameShift-Saved-Routes: Itinéraires enregistrés
+FrameShift-Saved-Places: Lieux enregistrés
+download: Télécharger
+download_for: Télécharger pour {os}
+search_button: Rechercher dans la doc
+search_placeholder: Rechercher pages et titres…
+search_empty: Aucun résultat. Essayez avec moins de lettres.
+search_keys: ↑↓ naviguer · ↵ ouvrir · échap fermer
+nav_filter: Filtrer les pages
+menu: Menu
+language: Langue
+on_this_page: Sur cette page
+previous: Précédent
+next: Suivant
+copy: Copier
+copied: Copié
+video_play: Lire la vidéo
+footer_tagline: Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.
+footer_legal: Mentions légales
+footer_note: Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.

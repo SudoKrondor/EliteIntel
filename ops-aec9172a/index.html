@@ -1,47 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Unlisted, not secret: kept out of search results here, and deliberately NOT named in robots.txt,
-         which anyone can read. Written by hand, outside wiki/, so build.js neither rebuilds nor deletes it. -->
-    <meta name="robots" content="noindex, nofollow">
-    <title>EliteIntel Install Stats</title>
-    <link rel="icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../css/main.css">
-    <style>
-        main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-        h1 { color: var(--hud-text-strong); font-weight: 700; letter-spacing: .04em; margin: 0 0 4px; }
-        h2 { color: var(--hud-info-solid); font-weight: 600; font-size: 1.1rem; letter-spacing: .08em;
-             text-transform: uppercase; margin: 32px 0 8px; border-bottom: 1px solid var(--hud-line); }
-        .asof { color: var(--hud-text-dim); font-family: 'Share Tech Mono', monospace; }
-        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
-        .tile { background: var(--hud-bg-panel); border: 1px solid var(--hud-line); padding: 12px 14px; }
-        .tile .label { color: var(--hud-text-dim); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-        .tile .value { color: var(--hud-text-strong); font-family: 'Share Tech Mono', monospace; font-size: 1.9rem; line-height: 1.2; }
-        .tile.primary .value { color: var(--hud-info); }
-        .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-        table { width: 100%; border-collapse: collapse; font-family: 'Share Tech Mono', monospace; font-size: .95rem; }
-        th { color: var(--hud-text-dim); font-family: 'Rajdhani', sans-serif; font-weight: 600; text-align: left;
-             letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
-        th, td { padding: 4px 8px; border-bottom: 1px solid var(--hud-line); }
-        td.num, th.num { text-align: right; }
-        .bar { height: 6px; background: var(--hud-frame); margin-top: 2px; }
-        .chart { background: var(--hud-bg-panel); border: 1px solid var(--hud-line); padding: 8px; }
-        .chart svg { width: 100%; height: auto; display: block; }
-        .legend { display: flex; gap: 18px; color: var(--hud-text); font-size: .9rem; margin-top: 6px; }
-        .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px;
-                               vertical-align: middle; background: var(--c); }
-        .empty { background: var(--hud-bg-panel); border: 1px solid var(--hud-line); padding: 16px; margin-top: 16px; }
-        .scroll { overflow-x: auto; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install Stats · Elite Intel</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#020509">
+<meta name="robots" content="noindex, nofollow">
+
+<meta property="og:title" content="Install Stats · Elite Intel">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+<style>
+    .ops .asof { font: 500 13px/1.4 var(--f-mono); letter-spacing: .06em; color: var(--dim); }
+    .ops h2 {
+        font: 700 13px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan);
+        margin: 44px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .ops .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 24px; }
+    .ops .tile { --cut: 10px; }
+    .ops .tile .panel-in { padding: 16px 18px; }
+    .ops .tile .label { font: 600 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+    .ops .tile .value { font: 800 34px/1.2 var(--f-ui); color: var(--text-strong); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .ops .tile.primary .value { color: var(--cyan); text-shadow: var(--glow); }
+    .ops .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .ops table { width: 100%; border-collapse: collapse; font: 500 14px/1.4 var(--f-mono); font-variant-numeric: tabular-nums; }
+    .ops th { font: 600 11px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); text-align: left; background: rgba(0, 229, 255, .05); }
+    .ops th, .ops td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .ops tr:hover td { background: rgba(0, 229, 255, .03); }
+    .ops td.num, .ops th.num { text-align: right; }
+    .ops .bar { height: 4px; background: var(--cyan); box-shadow: 0 0 8px rgba(0, 229, 255, .5); margin-top: 4px; }
+    .ops .chart { background: rgba(0, 229, 255, .03); border: 1px solid var(--line); padding: 12px; }
+    .ops .chart svg { width: 100%; height: auto; display: block; }
+    .ops .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; margin-top: 8px; }
+    .ops .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--c); box-shadow: 0 0 6px var(--c); }
+    .ops .empty { border: 1px solid var(--line); background: rgba(0, 229, 255, .03); padding: 18px; margin-top: 18px; }
+    .ops .scroll { overflow-x: auto; }
+</style>
 </head>
-<body>
-<main>
-    <h1>Install Stats</h1>
-    <div class="asof" id="asof">Loading…</div>
-    <div id="content"></div>
-</main>
+<body class="app-page" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".main-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../Installation.html">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="../installing-local-llms.html">LLM Lab</a>
+      <a href="../General-Operation.html">How Do I…?</a>
+      <a href="../index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<main class="app-main" id="content">
+<div class="app-wrap wide ops">
+    <header class="page-hero">
+        <span class="eyebrow">Team only</span>
+        <h1>Install Stats</h1>
+        <div class="asof" id="asof">Loading…</div>
+    </header>
+    <div id="stats"></div>
+</div>
 <script>
 (function () {
     'use strict';
@@ -49,7 +89,7 @@
     // Written nightly by elite-intel-nightly (StatsBuilder): {format, latest, days: [{date, installs, active1,
     // active7, active30, gone, os: {...}, versions: {...}}]}. Active means pinged within 1, 7 or 30 days. OS and
     // version counts are installs active within 30 days.
-    const content = document.getElementById('content');
+    const content = document.getElementById('stats');
     const asof = document.getElementById('asof');
     const fmt = n => Number(n).toLocaleString();
 
@@ -80,7 +120,8 @@
 
     function tiles(l) {
         const tile = (label, value, cls) =>
-            '<div class="tile ' + (cls || '') + '"><div class="label">' + label + '</div><div class="value">' + fmt(value) + '</div></div>';
+            '<div class="panel tile ' + (cls || '') + '"><div class="panel-in"><div class="label">' + label
+            + '</div><div class="value">' + fmt(value) + '</div></div></div>';
         return '<div class="tiles">'
             + tile('Active today', l.active1, 'primary')
             + tile('Active this week', l.active7)
@@ -106,9 +147,9 @@
         if (days.length < 2) return '<div class="empty">The chart starts once there are two nights of data.</div>';
         const W = 900, H = 260, L = 48, R = 12, T = 12, B = 28;
         const series = [
-            { key: 'active30', label: 'Active this month', color: '#33D7E8' },
-            { key: 'active7', label: 'Active this week', color: '#6EA7FF' },
-            { key: 'active1', label: 'Active today', color: '#4FC56B' },
+            { key: 'active30', label: 'Active this month', color: '#00E5FF' },
+            { key: 'active7', label: 'Active this week', color: '#1E90FF' },
+            { key: 'active1', label: 'Active today', color: '#39FF88' },
         ];
         const max = Math.max(1, ...days.map(d => d.active30));
         const x = i => L + i * (W - L - R) / (days.length - 1);
@@ -116,14 +157,14 @@
         let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Active installs per night">';
         for (const f of [0, .5, 1]) {
             const v = Math.round(max * f);
-            svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#24313A"/>'
-                + '<text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" fill="#7F909B" font-size="12" text-anchor="end">' + fmt(v) + '</text>';
+            svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(0,229,255,.14)"/>'
+                + '<text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" fill="#5F7F98" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="end">' + fmt(v) + '</text>';
         }
-        svg += '<text x="' + L + '" y="' + (H - 6) + '" fill="#7F909B" font-size="12">' + days[0].date + '</text>'
-            + '<text x="' + (W - R) + '" y="' + (H - 6) + '" fill="#7F909B" font-size="12" text-anchor="end">' + days[days.length - 1].date + '</text>';
+        svg += '<text x="' + L + '" y="' + (H - 6) + '" fill="#5F7F98" font-size="12" font-family="JetBrains Mono, monospace">' + days[0].date + '</text>'
+            + '<text x="' + (W - R) + '" y="' + (H - 6) + '" fill="#5F7F98" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="end">' + days[days.length - 1].date + '</text>';
         for (const s of series) {
             const points = days.map((d, i) => x(i).toFixed(1) + ',' + y(d[s.key]).toFixed(1)).join(' ');
-            svg += '<polyline fill="none" stroke="' + s.color + '" stroke-width="2" points="' + points + '"/>';
+            svg += '<polyline fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" points="' + points + '"/>';
         }
         svg += '</svg>';
         const legend = '<div class="legend">' + series.map(s => '<span style="--c:' + s.color + '">' + s.label + '</span>').join('') + '</div>';
@@ -146,5 +187,33 @@
     }
 })();
 </script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="../Installation.html">Installation</a></li><li><a href="../UI.html">User Interface</a></li><li><a href="../AllCommands.html">All Commands &amp; Queries</a></li><li><a href="../Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="../installing-local-llms.html">Choose your LLM</a></li><li><a href="../Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="../Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="../AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="../Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="../Privacy.html">Privacy Policy</a></li><li><a href="../Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="../Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="../search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
 </body>
 </html>

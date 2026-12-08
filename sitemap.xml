@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.elite-intel.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/"/>
+  </url>
+  <url>
     <loc>https://www.elite-intel.org/AMD-RX-7800XT-LLM-Setup.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/AMD-RX-7800XT-LLM-Setup.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/AMD-RX-7800XT-LLM-Setup.html"/>
@@ -100,15 +109,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/General-Operation.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/General-Operation.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/General-Operation.html"/>
-  </url>
-  <url>
-    <loc>https://www.elite-intel.org/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/Install-LM-Studio-Linux.html</loc>

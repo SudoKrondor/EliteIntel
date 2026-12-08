@@ -1,66 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academy Test  EliteIntel</title>
-    <meta name="description" content="Elite Intel Academy: test what you learned from episodes 1 to 6.">
-    <meta name="robots" content="noindex">
-    <link rel="canonical" href="https://www.elite-intel.org/test/">
-    <link rel="stylesheet" href="../css/main.css">
-    <style>
-        .content { margin-left: 0; }
-        .quiz-dim { color: var(--hud-text-dim); }
-        .quiz-btn {
-            background: var(--hud-accent); color: var(--hud-on-accent); border: 0; cursor: pointer;
-            font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem;
-            letter-spacing: 0.08em; text-transform: uppercase;
-            padding: 0.55rem 1.4rem; margin-top: 1rem;
-        }
-        .quiz-btn:hover:not(:disabled) { background: var(--hud-accent-solid); }
-        .quiz-btn:disabled { background: var(--hud-bg-raised); color: var(--hud-text-disabled); cursor: not-allowed; }
-        .quiz-progress {
-            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-            font-family: 'Rajdhani', sans-serif; color: var(--hud-text-dim);
-            text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem;
-        }
-        .quiz-bar { height: 4px; background: var(--hud-line); margin: 0.4rem 0 1.5rem; }
-        .quiz-bar-fill { height: 100%; background: var(--hud-accent); transition: width 0.3s; }
-        .quiz-q {
-            border: 1px solid var(--hud-line); background: var(--hud-bg-panel);
-            padding: 1rem 1.2rem; margin: 0 0 1.2rem;
-        }
-        .quiz-q legend { padding: 0 0.4rem; color: var(--hud-text-strong); font-weight: 600; }
-        .quiz-opt {
-            display: flex; gap: 0.7rem; align-items: flex-start;
-            padding: 0.45rem 0.5rem; cursor: pointer; border: 1px solid transparent;
-        }
-        .quiz-opt:hover { background: var(--hud-bg-raised); }
-        .quiz-opt:has(input:checked) { border-color: var(--hud-accent); background: var(--hud-bg-raised); }
-        .quiz-opt input { accent-color: var(--hud-accent); margin-top: 0.3rem; flex-shrink: 0; }
-        .quiz-score { text-align: center; margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--hud-line); background: var(--hud-bg-panel); }
-        .quiz-score-pct { font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--hud-info); line-height: 1; }
-        .quiz-score-label { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
-        @media (max-width: 600px) { .content-inner { padding: 1.5rem 1rem 4rem; } }
-    </style>
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academy Test · Elite Intel</title>
+<meta name="description" content="Elite Intel Academy: test what you learned from episodes 1 to 6.">
+<meta name="theme-color" content="#020509">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.elite-intel.org/test/">
 
-<header class="site-header">
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
+<meta property="og:title" content="Academy Test · Elite Intel">
+<meta property="og:description" content="Elite Intel Academy: test what you learned from episodes 1 to 6.">
+<meta property="og:url" content="https://www.elite-intel.org/test/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="app-page sec-how" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".main-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../Installation.html">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="../installing-local-llms.html">LLM Lab</a>
+      <a href="../General-Operation.html" class="active">How Do I…?</a>
+      <a href="../index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="layout">
-    <main class="content" role="main">
-        <div class="content-inner markdown-body">
-            <h1>Elite Intel Academy Test</h1>
-            <p class="quiz-dim">Covers Academy episodes 1–6: setup, concepts and navigation, chatting with VEGA and custom commands, bookmarks and discovery, pirate massacre stacking, and BindForge.</p>
-            <div id="quiz"><noscript>This test needs JavaScript.</noscript></div>
-        </div>
-    </main>
+<main class="app-main" id="content">
+<div class="app-wrap">
+    <header class="page-hero">
+        <span class="eyebrow">Elite Intel Academy</span>
+        <h1>Academy Test</h1>
+        <p class="app-lede">Covers Academy episodes 1–6: setup, concepts and navigation, chatting with VEGA and custom commands, bookmarks and discovery, pirate massacre stacking, and BindForge.</p>
+    </header>
+    <div class="panel quiz-panel"><div class="panel-in">
+        <div id="quiz"><noscript>This test needs JavaScript.</noscript></div>
+    </div></div>
 </div>
 
 <script src="questions.js"></script>
 <script src="test.js"></script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="../Installation.html">Installation</a></li><li><a href="../UI.html">User Interface</a></li><li><a href="../AllCommands.html">All Commands &amp; Queries</a></li><li><a href="../Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="../installing-local-llms.html">Choose your LLM</a></li><li><a href="../Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="../Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="../AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="../Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="../Privacy.html">Privacy Policy</a></li><li><a href="../Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="../Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="../search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
 </body>
 </html>

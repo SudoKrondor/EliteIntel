@@ -1,113 +1,77 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BindForge — вкладка BindForge  EliteIntel</title>
-    <meta name="description" content="керування Elite Dangerous поза грою: клавіатуру, мишу, джойстик, HOTAS і педалі. Він стежить за всіма файлами,">
-    <link rel="canonical" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Bindings-Tab.html">
-    <meta property="og:title" content="BindForge — вкладка BindForge  EliteIntel">
-    <meta property="og:description" content="керування Elite Dangerous поза грою: клавіатуру, мишу, джойстик, HOTAS і педалі. Він стежить за всіма файлами,">
-    <meta property="og:url" content="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BindForge — вкладка BindForge · Elite Intel</title>
+<meta name="description" content="керування Elite Dangerous поза грою: клавіатуру, мишу, джойстик, HOTAS і педалі. Він стежить за всіма файлами,">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<meta property="og:title" content="BindForge — вкладка BindForge · Elite Intel">
+<meta property="og:description" content="керування Elite Dangerous поза грою: клавіатуру, мишу, джойстик, HOTAS і педалі. Він стежить за всіма файлами,">
+<meta property="og:url" content="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../UI-Bindings-Tab.html" class="locale-link">EN</a><a href="../fr/UI-Bindings-Tab.html" class="locale-link">FR</a><a href="../es/UI-Bindings-Tab.html" class="locale-link">ES</a><a href="../de/UI-Bindings-Tab.html" class="locale-link">DE</a><span class="locale-current">UK</span><a href="../ru/UI-Bindings-Tab.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-ei" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html" class="active">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../UI-Bindings-Tab.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/UI-Bindings-Tab.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/UI-Bindings-Tab.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/UI-Bindings-Tab.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/UI-Bindings-Tab.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei" open><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub active" aria-current="page">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a><a href="Mobile-HUD.html" class="sub">HUD-застосунок для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="../FrameShift-Command.html">Про FrameShift Command</a><a href="../FrameShift-Voice-Control.html" class="sub">Голосове керування</a><a href="../FrameShift-HGE-Search.html" class="sub">Пошук HGE</a><a href="../FrameShift-Ship-Builds.html" class="sub">Збірки кораблів</a><a href="../FrameShift-Engineering.html" class="sub">Інженерія</a><a href="../FrameShift-Saved-Routes.html" class="sub">Збережені маршрути</a><a href="../FrameShift-Saved-Places.html" class="sub">Збережені місця</a></div></details>
+    <details class="sec-lab"><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="Installation.html">Elite Intel</a><span>/</span><span class="here">BindForge</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">Elite Intel</span>
+      <h1>BindForge — вкладка BindForge</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Головна</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Застосунок</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Встановлення</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Інтерфейс</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Вкладка «Вега»</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Вкладка «Командир»</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Колірні теми</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Вкладка «Дії»</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub active"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Вкладка «Сервіси»</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Вкладка «Музика»</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Вкладка «Статистика»</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-накладка</a>
-            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-застосунок для телефона</a>
-
-            <div class="nav-section">FrameShift Command</div>
-            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
-            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
-            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
-            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
-            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
-            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
-            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
-
-            <div class="nav-section">Вікі</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Обрати LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Хмарний LLM</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Сервер Ubuntu без GUI</a>
-
-            <div class="nav-section">Як це зробити?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Загальне використання</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Всі команди</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Системні команди</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Власні команди</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Торгівля та прибуток</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Пошук по галактиці</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Дослідження</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Колонізація</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Навігація</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Піратські місії</a>
-
-            <div class="nav-section">Спільнота</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Чат Matrix ↗</a>
-            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ Уперше в Matrix? Почніть тут</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Політика конфіденційності</a>
-            <a href="Contact.html" class="nav-link">📧 Зв&#39;язатися з розробником</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>BindForge — вкладка BindForge</h1>
 <p><img src="../images/keyboard.png" class="inline" height="20" alt="BindForge"> <strong>BindForge</strong> редагує та захищає
 керування Elite Dangerous поза грою: клавіатуру, мишу, джойстик, HOTAS і педалі. Він стежить за всіма файлами,
 які за цим стоять: вашими файлами <code>.binds</code>, файлом пресета, який визначає, який із них завантажується, а також
@@ -148,7 +112,7 @@
 </blockquote>
 <hr>
 <p><a id="the-first-time-you-open-it"></a></p>
-<h2>Під час першого відкриття</h2>
+<h2 id="під-час-першого-відкриття">Під час першого відкриття<a class="anchor" href="#під-час-першого-відкриття" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Перш ніж щось змінювати, BindForge один раз налаштовується. <strong>Спершу створюється резервна копія всього, і вона
 зберігається назавжди.</strong></p>
 <ol>
@@ -164,7 +128,7 @@
 <p>Доки ви не закінчите, перший запуск пропонуватиметься під час кожного відкриття вкладки. Щоб пройти
 його знову пізніше, скористайтеся <strong>Повторити перший запуск</strong> у <a href="#game-install-locations">Встановлення гри</a>.</p>
 <p><a id="make-your-game-copies-match"></a></p>
-<h3>Узгодити копії гри</h3>
+<h3 id="узгодити-копії-гри">Узгодити копії гри<a class="anchor" href="#узгодити-копії-гри" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Усі копії гри мають спільне керування, але кожна зберігає власний список ваших контролерів і назв кнопок.
 Коли списки розходяться, керування може працювати в одній копії й скидатися на клавіатуру та мишу в іншій.
 <strong>Узгодити копії гри</strong> виправляє це за три кроки:</p>
@@ -183,7 +147,7 @@
 <p>До останнього кроку нічого не змінюється, а все спершу копіюється. Контролер, якого знає лише одна копія,
 додається до інших, а стару другу назву, якою гра ніколи не користувалася, прибрано, і її керування
 переходить на назву, яку використовує гра. <strong>Не зараз</strong> лишає файли як є.</p>
-<h3>Уперше в Elite Dangerous?</h3>
+<h3 id="уперше-в-elite-dangerous">Уперше в Elite Dangerous?<a class="anchor" href="#уперше-в-elite-dangerous" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>У зовсім нового командира файлів керування немає, і «Вега» про це скаже. Пройдіть навчання командира, потім у
 грі в розділі <em>Налаштування → Керування</em> призначте рух інтерфейсу галактичної карти на клавіші зі стрілками й
 застосуйте. Так з&#39;являться файли, і «Вега» зможе їх прочитати.</p>
@@ -193,7 +157,7 @@
 відновіть копію з розділу <a href="#player-backups">Резервні копії гравця</a>.</p>
 <hr>
 <p><a id="the-apply-bar"></a></p>
-<h2>Панель «Застосувати»</h2>
+<h2 id="панель-застосувати">Панель «Застосувати»<a class="anchor" href="#панель-застосувати" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>На панелі над підвкладками розташовані <strong>Тека користувацької конфігурації</strong> та кнопки <strong>Відкинути</strong> й
 <strong>Застосувати</strong>.</p>
 <p><strong>Тека користувацької конфігурації</strong> — місце, де лежать файли <code>.binds</code> і файл пресета, і всі встановлення
@@ -230,10 +194,10 @@
 <strong>Застосувати</strong>, <strong>Відкинути</strong> або <strong>Повернутися</strong>.</p>
 <p><strong>Більше не показувати.</strong> Підтвердження «Застосувати», його звіт, звіт першого запуску та <em>Збережено.</em>
 редактора прив&#39;язок мають це поле. Приглушений звіт усе одно з&#39;явиться, якщо в ньому є проблема чи новина.
-<strong>Скинути попередження</strong> в <a href="UI-Settings-Tab#warnings">Сервіси → Push To Talk та інші налаштування</a>
+<strong>Скинути попередження</strong> в <a href="UI-Settings-Tab.html#warnings">Сервіси → Push To Talk та інші налаштування</a>
 повертає їх усі.</p>
 <p><a id="several-installations-on-linux"></a></p>
-<h3>Кілька встановлень у Linux</h3>
+<h3 id="кілька-встановлень-у-linux">Кілька встановлень у Linux<a class="anchor" href="#кілька-встановлень-у-linux" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>У Windows усі копії гри читають керування з однієї теки. У Linux кожна копія працює у власному префіксі Wine
 чи Proton і має власне. Коли їх дві чи більше, на панелі з&#39;являється список <strong>Граєте:</strong>, ліворуч від теки
 користувацької конфігурації. Він називає копію, з якої Elite Intel читає ваше керування й журнали, і стежить
@@ -242,7 +206,7 @@
 і звіт про це каже. Пограйте в цю копію один раз, і BindForge запропонує її зміни під час наступного
 застосування.</p>
 <p><a id="read-only"></a></p>
-<h3>Лише читання, доки встановлення недоступне</h3>
+<h3 id="лише-читання-доки-встановлення-недоступне">Лише читання, доки встановлення недоступне<a class="anchor" href="#лише-читання-доки-встановлення-недоступне" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Якщо одне з ваших встановлень гри не вдається знайти (зазвичай тому, що його диск від&#39;єднано), BindForge
 переходить у режим <strong>лише для читання</strong>. Панель називає недоступне встановлення, «Вега» повідомляє про це під
 час запуску, і на вкладці нічого не можна змінити — щоб це встановлення не розійшлося з рештою.</p>
@@ -250,7 +214,7 @@
 <a href="#game-install-locations">Встановлення гри</a>, якщо його більше не буде. Кнопка <strong>Обійти</strong> на панелі знову
 вмикає редагування до закриття Elite Intel: «Застосувати» тоді записує в доступні встановлення, а коли
 відсутнє повернеться, під час наступного запуску його буде порівняно, і ви виберете, що залишити.</p>
-<h3>Коли гра змінила ваші файли</h3>
+<h3 id="коли-гра-змінила-ваші-файли">Коли гра змінила ваші файли<a class="anchor" href="#коли-гра-змінила-ваші-файли" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Гра може змінювати свої файли, а оновлення може їх скинути. BindForge порівнює їх зі своєю робочою копією під
 час першого відкриття вкладки за сеанс і під час кожного застосування. Якщо вони різняться, «Вега» скаже про
 це під час запуску, а вкладка покаже, що змінилося, і запропонує вибір:</p>
@@ -292,7 +256,7 @@
 файлів із версією в назві, якщо файлу з такою назвою у вас ще немає.</p>
 <hr>
 <p><a id="alias-designer"></a></p>
-<h2>Конструктор псевдонімів</h2>
+<h2 id="конструктор-псевдонімів">Конструктор псевдонімів<a class="anchor" href="#конструктор-псевдонімів" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="../images/ui-bindings-alias-designer.png" alt="Конструктор псевдонімів"></p>
 <p>Спочатку гра знає багато контролерів лише за апаратним ID, а її екран керування показує їхні кнопки як
 безіменні номери. Конструктор псевдонімів дає кожному контролеру справжню назву, а кожній кнопці, осі й
@@ -305,14 +269,14 @@
 попередження. Жодна назва цього не виправить: задайте одному з них інший ідентифікатор продукту (PID) у
 програмі виробника, наприклад VKBDevCfg для VKB, і під&#39;єднайте його знову.</p>
 <p><a id="naming-a-controller"></a></p>
-<h3>Як дати контролеру назву</h3>
+<h3 id="як-дати-контролеру-назву">Як дати контролеру назву<a class="anchor" href="#як-дати-контролеру-назву" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Якщо контролер не має назви, вас проведе вікно <strong>Дайте назви своїм контролерам</strong>. Воно запускається після
 першого запуску й за кнопкою <strong>Перевірити знову</strong>, а для одного контролера його можна відкрити через значок
 шестірні. <strong>Пропустити</strong> бере назву за замовчуванням.</p>
 <p>У назві використовуються латинські літери від A до Z, цифри, <code>-</code> і <code>_</code>; вона починається з літери, без
 пробілів і діакритики. Вона не може бути надто схожою на вже використану. Прив&#39;язки, які знають контролер лише
 за апаратним ID, перейдуть на нову назву під час застосування.</p>
-<h3>Редактор пристрою</h3>
+<h3 id="редактор-пристрою">Редактор пристрою<a class="anchor" href="#редактор-пристрою" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Натисніть <strong>шестірню</strong> в рядку пристрою, щоб відкрити його.</p>
 <p><img src="../images/ui-bindings-device-editor.png" alt="Редактор пристрою"></p>
 <ul>
@@ -334,7 +298,7 @@
 <p>На вбудованому пристрої Frontier можна змінювати підписи. Щоб дати йому власну назву, під&#39;єднайте його й
 введіть назву в поле: ваш запис стане перед записом Frontier, а якщо знову ввести назву Frontier, ви
 повернетеся назад.</p>
-<h3>Коли змінюється обладнання</h3>
+<h3 id="коли-змінюється-обладнання">Коли змінюється обладнання<a class="anchor" href="#коли-змінюється-обладнання" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Якщо іменованого контролера, якого використовують ваші прив&#39;язки, немає, «Вега» про це скаже: його прив&#39;язки
 не завантажаться, доки він не під&#39;єднаний. Оновлення прошивки теж може змінити ID продукту контролера, а в
 заміни він буде новим. BindForge може це помітити, і вікно <strong>Це той самий контролер?</strong> запитає, який із
@@ -345,7 +309,7 @@
 </blockquote>
 <hr>
 <p><a id="binding-profile"></a></p>
-<h2>Редактор прив&#39;язок</h2>
+<h2 id="редактор-привязок">Редактор прив&#39;язок<a class="anchor" href="#редактор-привязок" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="../images/ui-tab-bindings-profile.png" alt="Редактор прив'язок"></p>
 <p>Рядок <strong>Редагується</strong> вгорі називає відкритий файл прив&#39;язок. Щоб відкрити інший, скористайтеся розділом
 <a href="#bindings-file">Файл прив&#39;язок</a> у <em>Керуванні прив&#39;язками</em>.</p>
@@ -411,7 +375,7 @@
 <li><strong>Лише потрібні Vega</strong> — лише те, що натискає «Вега» для вбудованих і ваших власних команд.</li>
 <li><strong><a href="#auto-assign-vega-required-binds">Автопризначити прив&#39;язки, потрібні VEGA</a></strong> — див. нижче.</li>
 </ul>
-<h3>Призначення кнопки або клавіші</h3>
+<h3 id="призначення-кнопки-або-клавіші">Призначення кнопки або клавіші<a class="anchor" href="#призначення-кнопки-або-клавіші" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Натисніть будь-який із двох слотів рядка, щоб відкрити <strong>Призначити керування</strong>. Вікно показує обидва слоти
 картками, і виділена картка отримає ваше наступне введення. Натисніть іншу, щоб заповнити її, або поміняйте
 Основну й Додаткову місцями кнопкою між ними.</p>
@@ -444,7 +408,7 @@
 <blockquote>
 <p><strong>Геймпади поки що підтримуються лише частково.</strong> Стіки геймпада тут поки що призначити не можна.</p>
 </blockquote>
-<h3>Призначення осі</h3>
+<h3 id="призначення-осі">Призначення осі<a class="anchor" href="#призначення-осі" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Осьові елементи керування, як-от тангаж, рискання й тяга, розташовані серед інших рядків і відкривають окреме
 вікно.</p>
 <p><img src="../images/ui-bindings-axis.png" alt="Призначити вісь"></p>
@@ -453,7 +417,7 @@
 Кілька елементів керування можуть ділити одну вісь, і це нормально: вікно скаже, що ще на ній розташовано, а
 вирішуєте ви.</p>
 <p><a id="anomalies"></a></p>
-<h3>Аномалії</h3>
+<h3 id="аномалії">Аномалії<a class="anchor" href="#аномалії" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="../images/ui-bindings-anomalies.png" alt="Аномалії"></p>
 <p>Рядки з конфліктами в одному місці, з їхньою кількістю на вкладці. Це ті самі рядки, які вкладки розділів
 малюють червоним, і вони відкривають те саме вікно. <strong>Коли «Вега» попереджає про конфлікт прив&#39;язок, дивіться
@@ -481,19 +445,19 @@ Escape все одно відкриває меню.</li>
 Натискання закриє гру або завершить сеанс.</li>
 </ul>
 <p><a id="dead-zones-and-sensitivity"></a></p>
-<h3>Мертві зони та чутливість</h3>
+<h3 id="мертві-зони-та-чутливість">Мертві зони та чутливість<a class="anchor" href="#мертві-зони-та-чутливість" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="../images/ui-bindings-settings.png" alt="Мертві зони та чутливість"></p>
 <p>Чутливість, мертві зони й криві потужності з вашого файлу прив&#39;язок, згруповані як у грі. Кожне значення має
 повзунок і число поруч. Перетягніть повзунок або введіть число й натисніть Enter.</p>
 <p>Повзунок охоплює той самий діапазон, що й повзунок гри. Число — це точне значення і єдиний спосіб вийти за
 його межі. Значення, яке вже поза діапазоном, лишається як є, доки ви його не посунете.</p>
 <p><a id="toggles"></a></p>
-<h3>Перемикачі</h3>
+<h3 id="перемикачі">Перемикачі<a class="anchor" href="#перемикачі" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Усі налаштування «так/ні» з вашого файлу прив&#39;язок, як-от параметри вільного огляду, згруповані так, як у
 грі. Кожне — кнопка з написом <strong>Увімк</strong> або <strong>Вимк</strong>: натисніть, щоб перемкнути. Як і будь-яка зміна тут,
 це правка, доки ви не натиснете <strong>Застосувати</strong>.</p>
 <p><a id="auto-assign-vega-required-binds"></a></p>
-<h3>Автопризначити прив&#39;язки, потрібні VEGA</h3>
+<h3 id="автопризначити-привязки-потрібні-vega">Автопризначити прив&#39;язки, потрібні VEGA<a class="anchor" href="#автопризначити-привязки-потрібні-vega" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Одна кнопка, яка дає безпечну й відповідну вашій розкладці клавішу всьому, що <strong>натискає «Вега»</strong>, але без
 клавіші, зокрема тому, що використовують ваші власні команди. Решта лишається як є; щоб призначити щось
 із цього, натисніть його клітинку «Основна» або «Додаткова».</p>
@@ -508,7 +472,7 @@ Escape все одно відкриває меню.</li>
 космос, і жодна команда Elite Intel його не натискає).</p>
 <hr>
 <p><a id="preset-editor"></a></p>
-<h2>Редактор пресетів</h2>
+<h2 id="редактор-пресетів">Редактор пресетів<a class="anchor" href="#редактор-пресетів" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="../images/ui-bindings-preset-editor.png" alt="Редактор пресетів"></p>
 <p>Гра читає керування чотирма розділами — <strong>Загальні</strong>, <strong>Корабель</strong>, <strong>SRV</strong> і <strong>Пішки</strong>, — і кожен розділ
 завантажує файл прив&#39;язок, названий у його рядку файлу пресета. Редактор пресетів показує ці чотири рядки
@@ -525,7 +489,7 @@ Frontier теж є в списках, із позначкою <em>(заводс�
 <p>Як і всюди на вкладці, нічого не записується, доки ви не натиснете <strong>Застосувати</strong>, а <strong>Відкинути</strong> повертає
 списки до попереднього вигляду.</p>
 <p><a id="which-binds-file"></a></p>
-<h3>Який файл прив&#39;язок читає «Вега»?</h3>
+<h3 id="який-файл-привязок-читає-вега">Який файл прив&#39;язок читає «Вега»?<a class="anchor" href="#який-файл-привязок-читає-вега" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>«Вега» бере клавіші, які натискає, з <strong>одного</strong> файлу прив&#39;язок. Якщо ваші чотири розділи використовують
 різні файли, під час першого відкриття вкладки BindForge за сеанс вона запитає <strong>Який файл прив&#39;язок?</strong> і
 перелічить їх. Виберіть один, і вона запитає, чи має він стати <strong>єдиним файлом прив&#39;язок</strong> гри:</p>
@@ -541,10 +505,10 @@ Frontier теж є в списках, із позначкою <em>(заводс�
 збігатися з тими, що використовує гра.</p>
 <hr>
 <p><a id="binding-management"></a></p>
-<h2>Керування файлами binds</h2>
+<h2 id="керування-файлами-binds">Керування файлами binds<a class="anchor" href="#керування-файлами-binds" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ваші файли, з двома власними вкладками: <strong>Встановлення гри</strong> та <strong>Резервні копії гравця</strong>.</p>
 <p><a id="game-install-locations"></a></p>
-<h3>Встановлення гри</h3>
+<h3 id="встановлення-гри">Встановлення гри<a class="anchor" href="#встановлення-гри" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="../images/ui-bindings-install-locations.png" alt="Встановлення гри"></p>
 <p><a id="bindings-file"></a></p>
 <p><strong>Файл прив&#39;язок</strong> перелічує ваші файли прив&#39;язок разом із незастосованими змінами. Виберіть файл і натисніть
@@ -589,7 +553,7 @@ Frontier теж є в списках, із позначкою <em>(заводс�
 теках гри, спершу зробивши резервну копію. Нічого не записується в гру, доки ви не підтвердите підсумок, а
 незастосовані правки відкидаються.</p>
 <p><a id="player-backups"></a></p>
-<h3>Резервні копії гравця</h3>
+<h3 id="резервні-копії-гравця">Резервні копії гравця<a class="anchor" href="#резервні-копії-гравця" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="../images/ui-tab-bindings-management.png" alt="Резервні копії гравця"></p>
 <p>Захист вашого керування — головна причина існування BindForge. На складне налаштування йдуть години, а
 оновлення гри може його скинути. BindForge робить копії сам, і кожна копія — це <code>.zip</code> із датою, де лежать
@@ -659,19 +623,44 @@ Frontier теж є в списках, із позначкою <em>(заводс�
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="UI-Actions-Tab.html"><div class="panel-in"><small>← Назад</small><b>Вкладка «Дії»</b></div></a>
+      <a class="panel next" href="UI-Settings-Tab.html"><div class="panel-in"><small>Далі →</small><b>Вкладка «Сервіси»</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#під-час-першого-відкриття" class="h2">Під час першого відкриття</a></li><li><a href="#узгодити-копії-гри" class="h3">Узгодити копії гри</a></li><li><a href="#уперше-в-elite-dangerous" class="h3">Уперше в Elite Dangerous?</a></li><li><a href="#панель-застосувати" class="h2">Панель «Застосувати»</a></li><li><a href="#кілька-встановлень-у-linux" class="h3">Кілька встановлень у Linux</a></li><li><a href="#лише-читання-доки-встановлення-недоступне" class="h3">Лише читання, доки встановлення недоступне</a></li><li><a href="#коли-гра-змінила-ваші-файли" class="h3">Коли гра змінила ваші файли</a></li><li><a href="#конструктор-псевдонімів" class="h2">Конструктор псевдонімів</a></li><li><a href="#як-дати-контролеру-назву" class="h3">Як дати контролеру назву</a></li><li><a href="#редактор-пристрою" class="h3">Редактор пристрою</a></li><li><a href="#коли-змінюється-обладнання" class="h3">Коли змінюється обладнання</a></li><li><a href="#редактор-привязок" class="h2">Редактор прив&#39;язок</a></li><li><a href="#призначення-кнопки-або-клавіші" class="h3">Призначення кнопки або клавіші</a></li><li><a href="#призначення-осі" class="h3">Призначення осі</a></li><li><a href="#аномалії" class="h3">Аномалії</a></li><li><a href="#мертві-зони-та-чутливість" class="h3">Мертві зони та чутливість</a></li><li><a href="#перемикачі" class="h3">Перемикачі</a></li><li><a href="#автопризначити-привязки-потрібні-vega" class="h3">Автопризначити прив&#39;язки, потрібні VEGA</a></li><li><a href="#редактор-пресетів" class="h2">Редактор пресетів</a></li><li><a href="#який-файл-привязок-читає-вега" class="h3">Який файл прив&#39;язок читає «Вега»?</a></li><li><a href="#керування-файлами-binds" class="h2">Керування файлами binds</a></li><li><a href="#встановлення-гри" class="h3">Встановлення гри</a></li><li><a href="#резервні-копії-гравця" class="h3">Резервні копії гравця</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li><li><a href="Mobile-HUD.html">HUD-застосунок для телефона</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
 </body>
 </html>

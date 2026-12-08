@@ -1,113 +1,77 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LM Studio sur un serveur Ubuntu headless  EliteIntel</title>
-    <meta name="description" content="&gt; Elite Intel : ce guide met en place une machine dédiée sur le réseau local qui fait tourner LM Studio pour Elite Intel. Une fois terminé, renseignez l&#39;Adresse">
-    <link rel="canonical" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LM-Studio-Ubuntu-Server.html">
-    <meta property="og:title" content="LM Studio sur un serveur Ubuntu headless  EliteIntel">
-    <meta property="og:description" content="&gt; Elite Intel : ce guide met en place une machine dédiée sur le réseau local qui fait tourner LM Studio pour Elite Intel. Une fois terminé, renseignez l&#39;Adresse">
-    <meta property="og:url" content="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LM Studio sur un serveur Ubuntu headless · Elite Intel</title>
+<meta name="description" content="&gt; Elite Intel : ce guide met en place une machine dédiée sur le réseau local qui fait tourner LM Studio pour Elite Intel. Une fois terminé, renseignez l&#39;Adresse">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
+<meta property="og:title" content="LM Studio sur un serveur Ubuntu headless · Elite Intel">
+<meta property="og:description" content="&gt; Elite Intel : ce guide met en place une machine dédiée sur le réseau local qui fait tourner LM Studio pour Elite Intel. Une fois terminé, renseignez l&#39;Adresse">
+<meta property="og:url" content="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../LM-Studio-Ubuntu-Server.html" class="locale-link">EN</a><span class="locale-current">FR</span><a href="../es/LM-Studio-Ubuntu-Server.html" class="locale-link">ES</a><a href="../de/LM-Studio-Ubuntu-Server.html" class="locale-link">DE</a><a href="../uk/LM-Studio-Ubuntu-Server.html" class="locale-link">UK</a><a href="../ru/LM-Studio-Ubuntu-Server.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-lab" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html" class="active">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../LM-Studio-Ubuntu-Server.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/LM-Studio-Ubuntu-Server.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/LM-Studio-Ubuntu-Server.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/LM-Studio-Ubuntu-Server.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/LM-Studio-Ubuntu-Server.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="../FrameShift-Command.html">À propos de FrameShift Command</a><a href="../FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="../FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="../FrameShift-Ship-Builds.html" class="sub">Configurations de vaisseau</a><a href="../FrameShift-Engineering.html" class="sub">Ingénierie</a><a href="../FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="../FrameShift-Saved-Places.html" class="sub">Lieux enregistrés</a></div></details>
+    <details class="sec-lab" open><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub active" aria-current="page">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="installing-local-llms.html">Labo LLM</a><span>/</span><span class="here">Serveur Ubuntu headless</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">Labo LLM</span>
+      <h1>LM Studio sur un serveur Ubuntu headless</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Accueil</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Application</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Onglet Vega</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Onglet Commandant</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Thèmes de couleur</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Onglet Actions</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Onglet Services</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Onglet Jukebox</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Onglet Statistiques</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
-            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Appli HUD pour téléphone</a>
-
-            <div class="nav-section">FrameShift Command</div>
-            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
-            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
-            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
-            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
-            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
-            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
-            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Choisir votre LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM cloud</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub active"><img src="../images/ai.png" class="inline" height="20" alt=""> Serveur Ubuntu headless</a>
-
-            <div class="nav-section">Comment faire ?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Opération générale</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Toutes les commandes</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commandes système</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Créer vos propres commandes</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commerce et profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorer la galaxie</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploration &amp; Exobiologie</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Missions pirates</a>
-
-            <div class="nav-section">Communauté</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
-            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ Nouveau sur Matrix ? Commencez ici</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Politique de confidentialité</a>
-            <a href="Contact.html" class="nav-link">📧 Contacter le développeur</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>LM Studio sur un serveur Ubuntu headless</h1>
 <blockquote>
 <p>Guide fourni par <strong>Wim</strong></p>
 </blockquote>
@@ -117,10 +81,10 @@
 <hr>
 <h1>Partie 1 : Ubuntu Server comme hôte d&#39;IA locale / LM Studio</h1>
 <p><strong>Guide d&#39;installation de base propre</strong><br><strong>Base recommandée :</strong> Ubuntu Server 24.04 LTS (amd64)<br><strong>Date du document :</strong> 12 septembre 2026</p>
-<h2>1. Objectif</h2>
+<h2 id="1-objectif">1. Objectif<a class="anchor" href="#1-objectif" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ce guide prépare une machine Ubuntu Server propre pour une charge d&#39;IA locale headless telle que LM Studio / llmster. Il s&#39;arrête volontairement avant l&#39;installation de LM Studio lui-même. Le but est un serveur réduit et compréhensible, avec réseau, SSH, mises à jour et pare-feu fonctionnels et, le cas échéant, un pilote graphique NVIDIA validé.</p>
 <p>Ce n&#39;est pas un guide de récupération ni de dépannage matériel. Il suppose que la machine est stable avec les réglages CPU/RAM d&#39;origine et que les données importantes ont déjà été sauvegardées.</p>
-<h2>2. Quelle version d&#39;Ubuntu ?</h2>
+<h2 id="2-quelle-version-dubuntu-">2. Quelle version d&#39;Ubuntu ?<a class="anchor" href="#2-quelle-version-dubuntu-" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Pour un serveur d&#39;IA conservateur et durable, ce guide utilise <strong>Ubuntu Server 24.04 LTS (Noble Numbat)</strong>. Canonical assure la maintenance de sécurité standard d&#39;Ubuntu 24.04 LTS jusqu&#39;en mai 2029. Ubuntu 26.04 LTS est également disponible et constitue la LTS la plus récente, mais la 24.04 reste entièrement prise en charge et offre une base mature pour les systèmes où la stabilité compte davantage que le noyau et l&#39;espace utilisateur les plus récents.</p>
 <p>Pour un tout nouveau déploiement où du matériel récent exige la pile noyau/pilotes la plus récente, Ubuntu 26.04 LTS est aussi un choix raisonnable. Les commandes de ce guide sont volontairement classiques et devraient rester très similaires.</p>
 <p>Références officielles :</p>
@@ -129,7 +93,7 @@
 <li><a href="https://documentation.ubuntu.com/release-notes/24.04/">https://documentation.ubuntu.com/release-notes/24.04/</a></li>
 <li><a href="https://ubuntu.com/server/docs/tutorial/basic-installation/">https://ubuntu.com/server/docs/tutorial/basic-installation/</a></li>
 </ul>
-<h2>3. Avant l&#39;installation</h2>
+<h2 id="3-avant-linstallation">3. Avant l&#39;installation<a class="anchor" href="#3-avant-linstallation" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Préparez :</p>
 <ul>
 <li>Une machine Intel/AMD 64 bits (amd64) pour ce guide.</li>
@@ -140,7 +104,7 @@
 <li>Pour l&#39;inférence GPU, un GPU NVIDIA pris en charge, correctement installé et alimenté.</li>
 </ul>
 <p>Si la machine fonctionnait auparavant avec un CPU ou une RAM overclockés, revenez à des réglages d&#39;origine stables avant de la mettre en service comme serveur. Les environnements d&#39;exécution d&#39;IA et la compilation de modules noyau peuvent révéler des instabilités que des charges plus légères ne montrent pas.</p>
-<h2>4. Installer Ubuntu Server</h2>
+<h2 id="4-installer-ubuntu-server">4. Installer Ubuntu Server<a class="anchor" href="#4-installer-ubuntu-server" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Démarrez l&#39;installateur d&#39;Ubuntu Server et suivez le déroulement normal. Pour un serveur dédié simple :</p>
 <ol>
 <li>Choisissez la langue et la disposition du clavier.</li>
@@ -151,7 +115,7 @@
 <li>Ignorez les snaps serveur optionnels sauf besoin précis.</li>
 <li>Terminez l&#39;installation et redémarrez.</li>
 </ol>
-<h2>5. Première connexion et mise à jour du système</h2>
+<h2 id="5-première-connexion-et-mise-à-jour-du-système">5. Première connexion et mise à jour du système<a class="anchor" href="#5-première-connexion-et-mise-à-jour-du-système" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Connectez-vous localement ou par SSH, puis mettez à jour l&#39;index des paquets et les paquets installés :</p>
 <pre><code class="language-bash">sudo apt update
 sudo apt upgrade -y
@@ -163,7 +127,7 @@ sudo apt upgrade -y
 <pre><code class="language-bash">lsb_release -a
 uname -r
 </code></pre>
-<h2>6. Installer une petite boîte à outils d&#39;administration</h2>
+<h2 id="6-installer-une-petite-boîte-à-outils-dadministration">6. Installer une petite boîte à outils d&#39;administration<a class="anchor" href="#6-installer-une-petite-boîte-à-outils-dadministration" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Les paquets suivants sont utiles sur un serveur d&#39;IA headless :</p>
 <pre><code class="language-bash">sudo apt install -y \
   openssh-server \
@@ -178,7 +142,7 @@ uname -r
 <p>Vérifiez que SSH est activé :</p>
 <pre><code class="language-bash">systemctl status ssh --no-pager
 </code></pre>
-<h2>7. Accès SSH</h2>
+<h2 id="7-accès-ssh">7. Accès SSH<a class="anchor" href="#7-accès-ssh" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Trouvez l&#39;adresse actuelle du serveur :</p>
 <pre><code class="language-bash">ip -br address
 </code></pre>
@@ -192,7 +156,7 @@ ssh-copy-id YOUR_USER@SERVER_IP
 <p>Testez une nouvelle session SSH avant de modifier les réglages d&#39;authentification par mot de passe. Ne vous enfermez pas dehors d&#39;un serveur distant.</p>
 <p>Référence OpenSSH officielle :
 <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">https://ubuntu.com/server/docs/how-to/security/openssh-server/</a></p>
-<h2>8. Pare-feu de base</h2>
+<h2 id="8-pare-feu-de-base">8. Pare-feu de base<a class="anchor" href="#8-pare-feu-de-base" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Avant d&#39;activer UFW, autorisez SSH :</p>
 <pre><code class="language-bash">sudo ufw allow OpenSSH
 sudo ufw enable
@@ -202,7 +166,7 @@ sudo ufw status verbose
 <p>Le port API par défaut de LM Studio est 1234. <strong>Ne l&#39;ouvrez pas encore.</strong> Ajoutez la règle appropriée une fois LM Studio installé et lorsque vous savez quels clients doivent y accéder.</p>
 <p>Référence pare-feu officielle :
 <a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">https://ubuntu.com/server/docs/how-to/security/firewalls/</a></p>
-<h2>9. Pilote graphique NVIDIA</h2>
+<h2 id="9-pilote-graphique-nvidia">9. Pilote graphique NVIDIA<a class="anchor" href="#9-pilote-graphique-nvidia" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ignorez cette section si le serveur utilisera l&#39;inférence CPU ou un accélérateur non NVIDIA.</p>
 <p>Mettez d&#39;abord le système à jour et redémarrez si nécessaire. Laissez ensuite Ubuntu identifier les pilotes de calcul NVIDIA adaptés :</p>
 <pre><code class="language-bash">sudo ubuntu-drivers list --gpgpu
@@ -217,14 +181,14 @@ sudo ufw status verbose
 <pre><code class="language-bash">nvidia-smi
 </code></pre>
 <p>Un <code>nvidia-smi</code> réussi doit afficher le GPU, la version du pilote, la température, la VRAM et la table des processus.</p>
-<h3>Remarque sur Secure Boot</h3>
+<h3 id="remarque-sur-secure-boot">Remarque sur Secure Boot<a class="anchor" href="#remarque-sur-secure-boot" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Secure Boot exige des modules noyau signés compatibles. L&#39;outil <code>ubuntu-drivers</code> d&#39;Ubuntu est la méthode d&#39;installation privilégiée, car il est conçu pour sélectionner correctement les pilotes empaquetés par Ubuntu. Si le module NVIDIA ne se charge pas, vérifiez l&#39;état de Secure Boot avant de réinstaller les pilotes à répétition :</p>
 <pre><code class="language-bash">mokutil --sb-state
 </code></pre>
 <p>Ne désactivez pas Secure Boot par simple réflexe en première étape. Si votre combinaison micrologiciel/pilote pose des problèmes de signature ou d&#39;enregistrement MOK, traitez-les délibérément et documentez la modification du BIOS.</p>
 <p>Référence officielle NVIDIA sous Ubuntu :
 <a href="https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/">https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/</a></p>
-<h2>10. Vérification finale</h2>
+<h2 id="10-vérification-finale">10. Vérification finale<a class="anchor" href="#10-vérification-finale" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Exécutez :</p>
 <pre><code class="language-bash">hostnamectl
 ip -br address
@@ -245,10 +209,10 @@ nvidia-smi    # NVIDIA systems only
 <li>un pilote NVIDIA validé, le cas échéant.</li>
 </ul>
 <p>Le serveur est maintenant prêt pour l&#39;installation de LM Studio / llmster.</p>
-<h2>11. Ce qui n&#39;est volontairement pas couvert</h2>
+<h2 id="11-ce-qui-nest-volontairement-pas-couvert">11. Ce qui n&#39;est volontairement pas couvert<a class="anchor" href="#11-ce-qui-nest-volontairement-pas-couvert" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Cette base ne configure pas de stockage NAS/Samba, Docker, bases de données, serveurs web, RAID, partitionnements personnalisés, VPN, Pi-hole/DNS, environnements de bureau, CUDA Toolkit ni logiciels propres à une application. Ceux-ci relèvent de guides de déploiement séparés.</p>
 <p>Un CUDA Toolkit autonome <strong>n&#39;est pas nécessaire simplement pour faire tourner LM Studio avec un GPU NVIDIA pris en charge</strong> ; utilisez la pile d&#39;exécution/pilotes prise en charge par LM Studio, sauf si une autre application exige spécifiquement le kit de développement CUDA.</p>
-<h2>12. Maintenance de base</h2>
+<h2 id="12-maintenance-de-base">12. Maintenance de base<a class="anchor" href="#12-maintenance-de-base" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Appliquez régulièrement les mises à jour normales :</p>
 <pre><code class="language-bash">sudo apt update
 sudo apt upgrade
@@ -260,7 +224,7 @@ fi
 </code></pre>
 <p>Avant une mise à niveau majeure d&#39;Ubuntu, lisez les notes de version correspondantes et sauvegardez le serveur. Les mises à niveau de version majeure sont différentes des mises à jour ordinaires de paquets.</p>
 <hr>
-<h2>Sources officielles</h2>
+<h2 id="sources-officielles">Sources officielles<a class="anchor" href="#sources-officielles" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li>Documentation Ubuntu Server : <a href="https://ubuntu.com/server/docs/">https://ubuntu.com/server/docs/</a></li>
 <li>Cycle de publication d&#39;Ubuntu : <a href="https://ubuntu.com/about/release-cycle">https://ubuntu.com/about/release-cycle</a></li>
@@ -274,19 +238,19 @@ fi
 <hr>
 <h1>Partie 2 : serveur LM Studio headless et gestion des modèles</h1>
 <p><strong>Installation, choix du modèle, quantification, service API et changement de modèle</strong><br><strong>Cible :</strong> serveur Linux/Ubuntu headless<br><strong>Date du document :</strong> 12 septembre 2026</p>
-<h2>1. Objectif</h2>
+<h2 id="1-objectif-1">1. Objectif<a class="anchor" href="#1-objectif-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ce guide part d&#39;un serveur Ubuntu propre disposant déjà d&#39;un réseau et d&#39;un SSH fonctionnels et, pour l&#39;accélération NVIDIA, d&#39;un pilote GPU validé. Il installe l&#39;environnement headless de LM Studio, explique comment choisir et télécharger des modèles, expose l&#39;API locale si souhaité et fournit un sélecteur de modèle interactif en Bash.</p>
 <p>Le composant serveur natif de LM Studio s&#39;appelle <strong>llmster</strong>. Le programme en ligne de commande qui le pilote s&#39;appelle <strong>lms</strong>. Aucun bureau graphique n&#39;est nécessaire.</p>
 <p>Documentation headless officielle :
 <a href="https://lmstudio.ai/docs/developer/core/headless">https://lmstudio.ai/docs/developer/core/headless</a></p>
-<h2>2. Trois noms à comprendre</h2>
+<h2 id="2-trois-noms-à-comprendre">2. Trois noms à comprendre<a class="anchor" href="#2-trois-noms-à-comprendre" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>LM Studio</strong> est le produit et l&#39;écosystème dans son ensemble.</li>
 <li><strong>llmster</strong> est le démon headless/serveur. Il fait tourner le service d&#39;inférence sans interface graphique.</li>
 <li><strong>lms</strong> est la CLI qui sert à télécharger, charger, décharger, inspecter et servir les modèles.</li>
 </ul>
 <p>Sur un serveur d&#39;inférence Linux dédié, llmster + lms est normalement l&#39;agencement le plus propre.</p>
-<h2>3. Installer llmster / lms</h2>
+<h2 id="3-installer-llmster--lms">3. Installer llmster / lms<a class="anchor" href="#3-installer-llmster--lms" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Installez en tant qu&#39;utilisateur normal qui fera tourner le service, pas en root :</p>
 <pre><code class="language-bash">curl -fsSL https://lmstudio.ai/install.sh | bash
 </code></pre>
@@ -304,7 +268,7 @@ lms --help
 <pre><code class="language-bash">echo &#39;export PATH=&quot;$HOME/.lmstudio/bin:$PATH&quot;&#39; &gt;&gt; ~/.bashrc
 source ~/.bashrc
 </code></pre>
-<h2>4. Trouver et télécharger des modèles</h2>
+<h2 id="4-trouver-et-télécharger-des-modèles">4. Trouver et télécharger des modèles<a class="anchor" href="#4-trouver-et-télécharger-des-modèles" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Lancer <code>lms get</code> sans modèle affiche des recommandations :</p>
 <pre><code class="language-bash">lms get
 </code></pre>
@@ -327,7 +291,7 @@ source ~/.bashrc
 <p>Utilisez les noms de quantification réellement proposés pour ce modèle ; tous les modèles ne sont pas publiés dans tous les formats.</p>
 <p>Documentation officielle du téléchargement de modèles :
 <a href="https://lmstudio.ai/docs/cli/local-models/get">https://lmstudio.ai/docs/cli/local-models/get</a></p>
-<h2>5. Taille du modèle et quantification – explication pour débutants</h2>
+<h2 id="5-taille-du-modèle-et-quantification--explication-pour-débutants">5. Taille du modèle et quantification – explication pour débutants<a class="anchor" href="#5-taille-du-modèle-et-quantification--explication-pour-débutants" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Un modèle contient des milliards de valeurs numériques apprises appelées <strong>poids</strong>. Une précision numérique plus élevée conserve ces valeurs plus fidèlement mais consomme plus d&#39;espace disque et de RAM/VRAM. La <strong>quantification</strong> compresse le modèle en représentant ces valeurs avec moins de bits.</p>
 <p>Une image utile est celle d&#39;un enregistrement audio de haute qualité : Q8 préserve plus de détails, Q6 compresse un peu plus et Q4 encore davantage. Ce sont toujours des versions du même modèle entraîné ; Q8 n&#39;ajoute pas comme par magie un nouvel entraînement ni de nouvelles connaissances.</p>
 <p>Interprétation typique :</p>
@@ -360,9 +324,9 @@ source ~/.bashrc
 </tr>
 </tbody></table>
 <p>LM Studio recommande lui-même de choisir une option 4 bits ou plus lorsque la machine peut la supporter.</p>
-<h3>La règle importante</h3>
+<h3 id="la-règle-importante">La règle importante<a class="anchor" href="#la-règle-importante" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Ne choisissez pas Q8 simplement parce que 8 est plus grand que 4.</strong> Choisissez la plus petite quantification qui accomplit votre charge réelle de façon fiable. Une précision supplémentaire n&#39;a de valeur que si elle améliore les réponses, le raisonnement, l&#39;usage d&#39;outils ou la stabilité suffisamment pour justifier son empreinte mémoire durablement plus grande.</p>
-<h2>6. La taille du modèle n&#39;est pas son intelligence</h2>
+<h2 id="6-la-taille-du-modèle-nest-pas-son-intelligence">6. La taille du modèle n&#39;est pas son intelligence<a class="anchor" href="#6-la-taille-du-modèle-nest-pas-son-intelligence" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Quantification et taille du modèle sont deux décisions différentes.</p>
 <p>Un modèle plus grand et plus capable en quantification modérée peut surpasser un modèle plus petit en Q8 sur un raisonnement difficile. À l&#39;inverse, un petit modèle Q4 peut être idéal pour interpréter rapidement des commandes.</p>
 <p>Pour choisir un modèle, tenez compte de :</p>
@@ -375,7 +339,7 @@ source ~/.bashrc
 <li><strong>La prise en charge des outils :</strong> si une application exige l&#39;appel natif de fonctions/d&#39;outils, choisissez un modèle entraîné et pris en charge pour cela.</li>
 </ol>
 <p>Le bon choix dépend de la charge de travail. Testez de vrais prompts plutôt que de vous fier uniquement aux scores de benchmarks.</p>
-<h2>7. Estimer la mémoire avant le chargement</h2>
+<h2 id="7-estimer-la-mémoire-avant-le-chargement">7. Estimer la mémoire avant le chargement<a class="anchor" href="#7-estimer-la-mémoire-avant-le-chargement" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LM Studio peut estimer la consommation de ressources sans charger le modèle :</p>
 <pre><code class="language-bash">lms load publisher/model-name \
   --context-length 8192 \
@@ -383,7 +347,7 @@ source ~/.bashrc
   --estimate-only
 </code></pre>
 <p>Il s&#39;agit d&#39;une estimation, pas d&#39;une garantie. Validez le modèle réellement chargé avec <code>lms ps</code>, <code>nvidia-smi</code> et une vraie inférence.</p>
-<h2>8. Charger et décharger des modèles</h2>
+<h2 id="8-charger-et-décharger-des-modèles">8. Charger et décharger des modèles<a class="anchor" href="#8-charger-et-décharger-des-modèles" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Chargez un modèle téléchargé :</p>
 <pre><code class="language-bash">lms load publisher/model-name --context-length 8192 --gpu max
 </code></pre>
@@ -399,7 +363,7 @@ source ~/.bashrc
 </code></pre>
 <p>Référence officielle :
 <a href="https://lmstudio.ai/docs/cli/local-models/load">https://lmstudio.ai/docs/cli/local-models/load</a></p>
-<h2>9. Démarrer l&#39;API HTTP</h2>
+<h2 id="9-démarrer-lapi-http">9. Démarrer l&#39;API HTTP<a class="anchor" href="#9-démarrer-lapi-http" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Pour un accès depuis le serveur lui-même uniquement :</p>
 <pre><code class="language-bash">lms server start --bind 127.0.0.1 --port 1234
 </code></pre>
@@ -418,7 +382,7 @@ source ~/.bashrc
 </code></pre>
 <p>Référence serveur officielle :
 <a href="https://lmstudio.ai/docs/cli/serve/server-start">https://lmstudio.ai/docs/cli/serve/server-start</a></p>
-<h2>10. Tester une requête d&#39;inférence</h2>
+<h2 id="10-tester-une-requête-dinférence">10. Tester une requête d&#39;inférence<a class="anchor" href="#10-tester-une-requête-dinférence" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>L&#39;API compatible OpenAI peut être testée avec <code>curl</code> :</p>
 <pre><code class="language-bash">curl -s http://127.0.0.1:1234/v1/chat/completions \
   -H &#39;Content-Type: application/json&#39; \
@@ -431,7 +395,7 @@ source ~/.bashrc
   }&#39; | jq
 </code></pre>
 <p>Remplacez l&#39;identifiant du modèle par celui affiché par <code>lms ps</code> ou <code>/v1/models</code>.</p>
-<h2>11. Démarrer LM Studio automatiquement au boot</h2>
+<h2 id="11-démarrer-lm-studio-automatiquement-au-boot">11. Démarrer LM Studio automatiquement au boot<a class="anchor" href="#11-démarrer-lm-studio-automatiquement-au-boot" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LM Studio documente l&#39;exécution de llmster comme tâche de démarrage systemd. Remplacez <code>YOUR_USER</code>, la clé du modèle, la longueur de contexte et l&#39;adresse réseau par vos propres valeurs.</p>
 <p>Créez le service :</p>
 <pre><code class="language-bash">sudo nano /etc/systemd/system/lmstudio.service
@@ -465,7 +429,7 @@ systemctl status lmstudio.service --no-pager
 <pre><code class="language-bash">lms ps
 curl -s http://127.0.0.1:1234/v1/models | jq
 </code></pre>
-<h3>Si un démarrage rapide de la CLI produit <code>Text file busy</code></h3>
+<h3 id="si-un-démarrage-rapide-de-la-cli-produit-text-file-busy">Si un démarrage rapide de la CLI produit <code>Text file busy</code><a class="anchor" href="#si-un-démarrage-rapide-de-la-cli-produit-text-file-busy" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Sur certains systèmes, un second appel à <code>lms</code> juste après <code>lms daemon up</code> peut entrer en concurrence avec le démarrage du démon. Seulement si vous rencontrez réellement cette erreur, ajoutez un court délai entre les deux lignes <code>ExecStartPre</code> :</p>
 <pre><code class="language-ini">ExecStartPre=/home/YOUR_USER/.lmstudio/bin/lms daemon up
 ExecStartPre=/bin/sleep 5
@@ -474,7 +438,7 @@ ExecStartPre=/home/YOUR_USER/.lmstudio/bin/lms load ...
 <p>N&#39;ajoutez pas de contournements par anticipation si le service plus simple fonctionne.</p>
 <p>Référence officielle de la tâche de démarrage :
 <a href="https://lmstudio.ai/docs/developer/core/headless_llmster">https://lmstudio.ai/docs/developer/core/headless_llmster</a></p>
-<h2>12. Sélecteur de modèle interactif</h2>
+<h2 id="12-sélecteur-de-modèle-interactif">12. Sélecteur de modèle interactif<a class="anchor" href="#12-sélecteur-de-modèle-interactif" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Le script compagnon <code>lmstudio-model-switcher.sh</code> (listing complet en fin de page) propose un menu numéroté simple des <strong>clés de modèles</strong> téléchargés. Il :</p>
 <ol>
 <li>s&#39;assure que llmster tourne ;</li>
@@ -500,14 +464,14 @@ LMS_BIND=0.0.0.0 \
 LMS_PORT=1234 \
 ~/bin/lmstudio-model-switcher.sh
 </code></pre>
-<h3>Important : variantes / quantifications de modèles</h3>
+<h3 id="important--variantes--quantifications-de-modèles">Important : variantes / quantifications de modèles<a class="anchor" href="#important--variantes--quantifications-de-modèles" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>LM Studio distingue une <strong>clé de modèle logique</strong> de ses variantes de quantification téléchargées. Télécharger <code>publisher/model@q4_k_m</code> choisit une quantification à stocker, tandis que le chargement utilise couramment la clé de modèle logique indiquée par <code>lms ls</code>.</p>
 <p>Si vous conservez plusieurs quantifications du même modèle logique, inspectez-les avec :</p>
 <pre><code class="language-bash">lms ls --variants
 lms ls --json | jq
 </code></pre>
 <p>Le comportement de sélection des variantes a changé d&#39;une version de la CLI LM Studio à l&#39;autre ; consultez donc <code>lms get --help</code> / <code>lms load --help</code> de la version installée avant d&#39;automatiser un changement de quantification. Le script fourni change volontairement de <strong>clé de modèle</strong>, l&#39;opération stable et compréhensible pour un guide généraliste.</p>
-<h2>13. Changer le modèle par défaut au démarrage</h2>
+<h2 id="13-changer-le-modèle-par-défaut-au-démarrage">13. Changer le modèle par défaut au démarrage<a class="anchor" href="#13-changer-le-modèle-par-défaut-au-démarrage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Le sélecteur interactif change ce qui est chargé <strong>maintenant</strong>. Si le service systemd charge explicitement un modèle au démarrage, un redémarrage rechargera le modèle écrit dans <code>/etc/systemd/system/lmstudio.service</code>.</p>
 <p>Pour faire d&#39;un autre modèle le modèle de démarrage permanent :</p>
 <pre><code class="language-bash">sudo nano /etc/systemd/system/lmstudio.service
@@ -517,7 +481,7 @@ lms ls --json | jq
 sudo systemctl restart lmstudio.service
 </code></pre>
 <p>Un déploiement plus avancé peut utiliser le chargement JIT des modèles au lieu d&#39;en épingler un au démarrage. LM Studio prend en charge le chargement JIT et l&#39;éviction automatique ; c&#39;est utile lorsque les applications choisissent les modèles dynamiquement.</p>
-<h2>14. Surveiller le serveur</h2>
+<h2 id="14-surveiller-le-serveur">14. Surveiller le serveur<a class="anchor" href="#14-surveiller-le-serveur" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Modèles chargés :</p>
 <pre><code class="language-bash">lms ps
 </code></pre>
@@ -536,7 +500,7 @@ sudo systemctl restart lmstudio.service
 <p>Les journaux de LM Studio peuvent aussi être suivis depuis la CLI :</p>
 <pre><code class="language-bash">lms log stream
 </code></pre>
-<h2>15. Une méthode pratique de choix du modèle</h2>
+<h2 id="15-une-méthode-pratique-de-choix-du-modèle">15. Une méthode pratique de choix du modèle<a class="anchor" href="#15-une-méthode-pratique-de-choix-du-modèle" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Une façon raisonnable de choisir un modèle :</p>
 <ol>
 <li>Définir d&#39;abord la charge de travail réelle.</li>
@@ -549,7 +513,7 @@ sudo systemctl restart lmstudio.service
 <li>Si même le Q8 d&#39;un petit modèle n&#39;est pas assez capable, tester un <strong>modèle plus grand/meilleur en quantification modérée</strong> plutôt que de supposer qu&#39;encore plus de précision résoudra le problème.</li>
 </ol>
 <p>Le choix du modèle reste ainsi empirique plutôt que numérique : <strong>le meilleur modèle est la configuration la plus petite/rapide qui répond de façon fiable aux besoins de l&#39;application.</strong></p>
-<h2>16. Liste de contrôle de dépannage</h2>
+<h2 id="16-liste-de-contrôle-de-dépannage">16. Liste de contrôle de dépannage<a class="anchor" href="#16-liste-de-contrôle-de-dépannage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Si LM Studio ne se comporte pas comme prévu, vérifiez dans cet ordre :</p>
 <pre><code class="language-bash">lms --version
 lms daemon up
@@ -570,11 +534,11 @@ free -h
 sudo ufw status numbered
 </code></pre>
 <p>Si l&#39;accès local fonctionne mais pas l&#39;accès distant, examinez l&#39;adresse d&#39;écoute, les règles du pare-feu, le routage et l&#39;authentification de l&#39;API avant de changer de modèle.</p>
-<h2>17. Ce que ce guide laisse volontairement ouvert</h2>
+<h2 id="17-ce-que-ce-guide-laisse-volontairement-ouvert">17. Ce que ce guide laisse volontairement ouvert<a class="anchor" href="#17-ce-que-ce-guide-laisse-volontairement-ouvert" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Il ne prescrit pas de modèle universel. Le matériel, la charge de travail, la longueur de contexte, l&#39;architecture du modèle et les capacités requises varient trop pour cela. Il n&#39;exige pas non plus de CUDA Toolkit séparé, de Docker, d&#39;interface de bureau ni d&#39;intégrations propres à une application.</p>
 <p>Une fois le serveur stable, des guides propres à chaque application peuvent définir leur modèle, leur contexte, leur point d&#39;accès API, leur authentification et leurs exigences de benchmark.</p>
 <hr>
-<h2>Sources officielles</h2>
+<h2 id="sources-officielles-1">Sources officielles<a class="anchor" href="#sources-officielles-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li>CLI LM Studio : <a href="https://lmstudio.ai/docs/cli">https://lmstudio.ai/docs/cli</a></li>
 <li>Headless / llmster : <a href="https://lmstudio.ai/docs/developer/core/headless">https://lmstudio.ai/docs/developer/core/headless</a></li>
@@ -586,7 +550,7 @@ sudo ufw status numbered
 <li>Démarrage rapide de l&#39;API REST : <a href="https://lmstudio.ai/docs/developer/rest/quickstart">https://lmstudio.ai/docs/developer/rest/quickstart</a></li>
 </ul>
 <hr>
-<h2>Annexe : <code>lmstudio-model-switcher.sh</code></h2>
+<h2 id="annexe--lmstudio-model-switchersh">Annexe : <code>lmstudio-model-switcher.sh</code><a class="anchor" href="#annexe--lmstudio-model-switchersh" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Enregistrez ceci sous <code>lmstudio-model-switcher.sh</code>, puis installez-le comme indiqué en Partie 2 § 12.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
@@ -682,19 +646,44 @@ else
 fi
 </code></pre>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="AMD-RX-7800XT-LLM-Setup.html"><div class="panel-in"><small>← Précédent</small><b>AMD RX Series</b></div></a>
+      <a class="panel next" href="General-Operation.html"><div class="panel-in"><small>Suivant →</small><b>Opération générale</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#1-objectif" class="h2">1. Objectif</a></li><li><a href="#2-quelle-version-dubuntu-" class="h2">2. Quelle version d&#39;Ubuntu ?</a></li><li><a href="#3-avant-linstallation" class="h2">3. Avant l&#39;installation</a></li><li><a href="#4-installer-ubuntu-server" class="h2">4. Installer Ubuntu Server</a></li><li><a href="#5-première-connexion-et-mise-à-jour-du-système" class="h2">5. Première connexion et mise à jour du système</a></li><li><a href="#6-installer-une-petite-boîte-à-outils-dadministration" class="h2">6. Installer une petite boîte à outils d&#39;administration</a></li><li><a href="#7-accès-ssh" class="h2">7. Accès SSH</a></li><li><a href="#8-pare-feu-de-base" class="h2">8. Pare-feu de base</a></li><li><a href="#9-pilote-graphique-nvidia" class="h2">9. Pilote graphique NVIDIA</a></li><li><a href="#remarque-sur-secure-boot" class="h3">Remarque sur Secure Boot</a></li><li><a href="#10-vérification-finale" class="h2">10. Vérification finale</a></li><li><a href="#11-ce-qui-nest-volontairement-pas-couvert" class="h2">11. Ce qui n&#39;est volontairement pas couvert</a></li><li><a href="#12-maintenance-de-base" class="h2">12. Maintenance de base</a></li><li><a href="#sources-officielles" class="h2">Sources officielles</a></li><li><a href="#1-objectif-1" class="h2">1. Objectif</a></li><li><a href="#2-trois-noms-à-comprendre" class="h2">2. Trois noms à comprendre</a></li><li><a href="#3-installer-llmster--lms" class="h2">3. Installer llmster / lms</a></li><li><a href="#4-trouver-et-télécharger-des-modèles" class="h2">4. Trouver et télécharger des modèles</a></li><li><a href="#5-taille-du-modèle-et-quantification--explication-pour-débutants" class="h2">5. Taille du modèle et quantification – explication pour débutants</a></li><li><a href="#la-règle-importante" class="h3">La règle importante</a></li><li><a href="#6-la-taille-du-modèle-nest-pas-son-intelligence" class="h2">6. La taille du modèle n&#39;est pas son intelligence</a></li><li><a href="#7-estimer-la-mémoire-avant-le-chargement" class="h2">7. Estimer la mémoire avant le chargement</a></li><li><a href="#8-charger-et-décharger-des-modèles" class="h2">8. Charger et décharger des modèles</a></li><li><a href="#9-démarrer-lapi-http" class="h2">9. Démarrer l&#39;API HTTP</a></li><li><a href="#10-tester-une-requête-dinférence" class="h2">10. Tester une requête d&#39;inférence</a></li><li><a href="#11-démarrer-lm-studio-automatiquement-au-boot" class="h2">11. Démarrer LM Studio automatiquement au boot</a></li><li><a href="#si-un-démarrage-rapide-de-la-cli-produit-text-file-busy" class="h3">Si un démarrage rapide de la CLI produit Text file busy</a></li><li><a href="#12-sélecteur-de-modèle-interactif" class="h2">12. Sélecteur de modèle interactif</a></li><li><a href="#important--variantes--quantifications-de-modèles" class="h3">Important : variantes / quantifications de modèles</a></li><li><a href="#13-changer-le-modèle-par-défaut-au-démarrage" class="h2">13. Changer le modèle par défaut au démarrage</a></li><li><a href="#14-surveiller-le-serveur" class="h2">14. Surveiller le serveur</a></li><li><a href="#15-une-méthode-pratique-de-choix-du-modèle" class="h2">15. Une méthode pratique de choix du modèle</a></li><li><a href="#16-liste-de-contrôle-de-dépannage" class="h2">16. Liste de contrôle de dépannage</a></li><li><a href="#17-ce-que-ce-guide-laisse-volontairement-ouvert" class="h2">17. Ce que ce guide laisse volontairement ouvert</a></li><li><a href="#sources-officielles-1" class="h2">Sources officielles</a></li><li><a href="#annexe--lmstudio-model-switchersh" class="h2">Annexe : lmstudio-model-switcher.sh</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
 </body>
 </html>

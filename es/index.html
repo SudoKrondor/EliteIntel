@@ -1,172 +1,355 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Intel  EliteIntel</title>
-    <meta name="description" content="Elite Intel conecta tu voz con tu nave. Sin listas de comandos que memorizar, sin sintaxis rígida que aprender. Di lo que quieras decir y la IA se encarga del r">
-    <link rel="canonical" href="https://www.elite-intel.org/es/">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/">
-    <meta property="og:title" content="Elite Intel  EliteIntel">
-    <meta property="og:description" content="Elite Intel conecta tu voz con tu nave. Sin listas de comandos que memorizar, sin sintaxis rígida que aprender. Di lo que quieras decir y la IA se encarga del r">
-    <meta property="og:url" content="https://www.elite-intel.org/es/">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Intel 2.0: copiloto de IA por voz para Elite Dangerous, en Linux y Windows</title>
+<meta name="description" content="Habla con tu nave. Elite Intel es un copiloto de IA controlado por voz para Elite Dangerous que funciona en tu propio hardware, en Linux y Windows. Gratis y de código abierto.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/">
+<meta property="og:title" content="Elite Intel 2.0: copiloto de IA por voz para Elite Dangerous, en Linux y Windows">
+<meta property="og:description" content="Habla con tu nave. Elite Intel es un copiloto de IA controlado por voz para Elite Dangerous que funciona en tu propio hardware, en Linux y Windows. Gratis y de código abierto.">
+<meta property="og:url" content="https://www.elite-intel.org/es/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
+<body class="home" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
 <header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../index.html" class="locale-link">EN</a><a href="../fr/index.html" class="locale-link">FR</a><span class="locale-current">ES</span><a href="../de/index.html" class="locale-link">DE</a><a href="../uk/index.html" class="locale-link">UK</a><a href="../ru/index.html" class="locale-link">RU</a></div>
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".main-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../index.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/index.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/index.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/index.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/index.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Descargar</a>
+    </div>
+  </div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
-
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
-
-            <a href="index.html" class="nav-link active"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Inicio</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Aplicación</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Instalación</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interfaz</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Pestaña Vega</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Pestaña Comandante</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Temas de color</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Pestaña Acciones</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Pestaña Servicios</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Pestaña Jukebox</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Pestaña Estadísticas</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
-            <a href="Mobile-HUD.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> App de HUD para el teléfono</a>
-
-            <div class="nav-section">FrameShift Command</div>
-            <a href="../FrameShift-Command.html" class="nav-link"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> About FrameShift Command</a>
-            <a href="../FrameShift-Voice-Control.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Voice Control</a>
-            <a href="../FrameShift-HGE-Search.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> HGE Search</a>
-            <a href="../FrameShift-Ship-Builds.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Ship Builds</a>
-            <a href="../FrameShift-Engineering.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Engineering</a>
-            <a href="../FrameShift-Saved-Routes.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Routes</a>
-            <a href="../FrameShift-Saved-Places.html" class="nav-link nav-sub"><img src="../images/frameshift-command.png" class="inline" height="20" alt=""> Saved Places</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Elegir tu LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM en la nube</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Servidor Ubuntu headless</a>
-
-            <div class="nav-section">¿Cómo hago...?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Operación general</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Todos los comandos</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Comandos del sistema</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Crear tus propios comandos</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Comercio y beneficio</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorar la galaxia</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploración &amp; Exobiología</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonización</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navegación</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Misiones pirata</a>
-
-            <div class="nav-section">Comunidad</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
-            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ ¿Nuevo en Matrix? Empieza aquí</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Política de privacidad</a>
-            <a href="Contact.html" class="nav-link">📧 Contactar al desarrollador</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>Elite Intel</h1>
-<h2>Asistente de voz con IA para Elite Dangerous</h2>
-<p><img src="../images/V1.2.png" alt="EliteIntel app"></p>
-<h2>Habla con naturalidad. Vuela mejor.</h2>
-<p>Elite Intel conecta tu voz con tu nave. Sin listas de comandos que memorizar, sin sintaxis rígida que aprender. Di lo que quieras decir y la IA se encarga del resto. Ya sea que estés gestionando los sistemas de la nave, trazando una ruta o escaneando un sistema en busca de señales, Elite Intel entiende tu intención y actúa en consecuencia.</p>
-<p>Los datos se obtienen en tiempo real de <a href="https://spansh.co.uk/">Spansh</a> y <a href="https://www.edsm.net/">EDSM</a>.</p>
-<p><strong>Idiomas admitidos:</strong> inglés, ruso, ucraniano, alemán, francés, español, italiano, portugués, portugués de Brasil</p>
-<blockquote>
-<h3>⚠️ Se necesita un modelo de lenguaje (LLM)</h3>
-<p>Elite Intel es la voz y las manos; el LLM es el cerebro. Sin él, la aplicación no puede funcionar.
-Ejecuta un modelo en local en tu GPU o usa un proveedor en la nube con tu propia clave API.
-Consulta <a href="cloud-llm-options.html">LLM en la nube</a> o <a href="installing-local-llms.html">Elegir tu LLM</a>.</p>
-</blockquote>
-<hr>
-<h2>Inteligencia, no solo automatización</h2>
-<p>Elite Intel hace más que pulsar teclas en tu nombre. El modelo de lenguaje aplica conocimiento del dominio para darte un análisis significativo. Pídele que evalúe tu configuración actual y desglosará puntos fuertes, débiles y compromisos  no te recitará una ficha técnica.</p>
-<p>Los datos de sesión de los auto-escaneos y los resultados del FSS se incorporan directamente a consultas como <em>&quot;¿Qué hay en los escáneres?&quot;</em> o <em>&quot;Analiza las señales locales.&quot;</em> La IA trabaja con lo que el juego expone. Cuando los datos no están disponibles  porque solo existen en un panel y no en el diario  lo dirá claramente.</p>
-<hr>
-<h2>Tu nave. Tu hardware. Tus reglas.</h2>
-<p>Elite Intel se ejecuta completamente en tu máquina. El pipeline completo (reconocimiento de voz, modelo de lenguaje y síntesis de voz) opera sin conexión. Sin cuenta en la nube, sin suscripción, sin que ningún dato salga de tu sistema.</p>
-<p>¿Prefieres una configuración híbrida? Mezcla y combina libremente: reconocimiento de voz local con un modelo de lenguaje en la nube, o síntesis de voz en la nube con inferencia local. La elección es tuya.</p>
-<p>También tus colores. Los colores predeterminados están ajustados para comandantes con daltonismo, incluye un tema de alto contraste, y puedes crear, compartir e importar tus propios <a href="UI-Color-Themes.html">temas de color</a>.</p>
-<hr>
-<h2>Reconocimiento de voz que realmente funciona</h2>
-<p>Elite Intel usa el modelo transductor <strong>NVIDIA Parakeet</strong> para la conversión de voz a texto  la misma clase de tecnología que se usa en herramientas de transcripción profesional. Se ejecuta tanto en Windows como en Linux sin configuración adicional ni entrenamiento.</p>
-<p>Si has usado software de reconocimiento de voz con Elite Dangerous antes, espera una diferencia notable en precisión.</p>
-<hr>
-<h2>Una voz que encaja en la cabina</h2>
-<p><strong>Supertonic 3</strong> está integrado y funciona desde el primer momento. Sin descargas, sin claves API, sin configuración, y nada sale de tu PC. Ofrece 45 voces creadas para Elite Intel, y cada voz habla todos los idiomas que admite. En el habla rusa, la biblioteca RUAccent coloca el acento, de modo que las palabras cuyo significado depende de él se pronuncian correctamente. Puedes <a href="UI-Settings-Tab.html">ajustar cada voz</a> a tu gusto.</p>
-<p>¿Prefieres una voz en la nube? <strong>Google TTS</strong> está disponible como opción. Requiere una clave API, que se configura en <a href="UI-Settings-Tab.html">Servicios → Servicios de IA</a>.</p>
-<hr>
-<h2>Tus controles, protegidos</h2>
-<p><strong><a href="UI-Bindings-Tab.html">BindForge</a></strong> edita tus controles de Elite Dangerous desde fuera del juego: teclado, ratón, joystick, HOTAS y pedales. Asigna cualquier tecla, botón del ratón o botón de palanca a cualquier ranura, encuentra conflictos en todos los dispositivos, elige qué archivo de bindings carga el juego, ajusta sensibilidades y zonas muertas, y da a tus mandos nombres reales y etiquetas de botones.</p>
-<p>Una configuración compleja lleva horas, y una actualización del juego puede restablecerla. BindForge hace copias de tus archivos de controles cada día y antes de cada cambio, y puede devolverlos cuando los necesites.</p>
-<hr>
-<h2>Elige tu LLM</h2>
-<p>Elite Intel funciona con el modelo de lenguaje que mejor se adapte a tu configuración:</p>
-<p><strong>Gratis y sin conexión</strong> - <a href="https://lmstudio.ai/">LM Studio</a> ejecutando un modelo local. Con memoria de vídeo suficiente, Elite Intel lo instala y lo configura por ti con un clic<br><strong>Nube de pago</strong> - Anthropic, OpenAI, xAI, Gemini, DeepSeek</p>
-<p>Cambia de proveedor en cualquier momento desde la pestaña Servicios. No se requiere reinstalación.</p>
-<hr>
-<h2>Comunidad</h2>
-<p>Elite Intel es de código abierto. Los informes de errores, solicitudes de funciones y pull requests son bienvenidos.</p>
-<p>Únete a la comunidad en Matrix: 👉 <a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>#krondor:matrix.org</strong></a> 👈</p>
-<p>¿Nunca has usado Matrix? 👉 <a href="../Matrix-How-To.html"><strong>Guía de Matrix</strong></a> (en inglés): crea una cuenta y entra en la sala paso a paso.</p>
-<hr>
-<p><em>Mantén el control manual de los sistemas críticos de la nave en todo momento.</em></p>
-
+<main id="content">
+<section class="hero">
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Versión 2.0 · para Elite Dangerous</span>
+      <h1>Habla con<br>tu <span class="glow">nave.</span></h1>
+      <p class="lede">Elite Intel es un copiloto de IA que escucha, entiende y vuela el plan contigo. Di lo que quieres, con tus propias palabras. <strong>Funciona en tu propio hardware, en Linux y Windows,</strong> y nada tiene que salir de tu PC.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/SudoKrondor/EliteIntel/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span data-os-label>Descargar la 2.0</span></a>
+        <a class="btn ghost" href="#see-it"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Verlo volar</a>
+      </div>
+      <p class="cta-note">Gratis y de código abierto · Linux y Windows · <a href="Installation.html">Guía de instalación →</a></p>
+      <div class="platforms">
+        <span class="chip green"><span class="dot"></span>Linux nativo</span>
+        <span class="chip"><span class="dot"></span>Windows</span>
+        <span class="chip"><span class="dot"></span>HUD Android</span>
+        <span class="chip"><span class="dot"></span>9 idiomas</span>
+      </div>
+    </div>
+    <div class="comms-wrap">
+      <img class="emblem" src="../images/v2/vega-emblem.webp" alt="" aria-hidden="true">
+      <div class="panel comms"><div class="panel-in">
+        <div class="comms-head"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span> COMMS · VEGA <span class="live"><span class="dot pulse"></span>LIVE</span></div>
+        <div class="comms-body" aria-label="Conversación de ejemplo">
+          <p class="comms-line cmdr"><span class="who">CMDR</span><span class="say">¿Cuánto combustible nos queda?</span></p>
+          <p class="comms-line vega"><span class="who">VEGA</span><span class="say">Combustible al 72 por ciento. Suficiente para 9 saltos más.</span></p>
+          <p class="comms-line cmdr"><span class="who">CMDR</span><span class="say">¿Dónde puedo vender paladio?</span></p>
+          <p class="comms-line vega"><span class="who">VEGA</span><span class="say">El mejor precio a menos de 20 años luz está en Hutton Orbital, 1,2 millones de créditos la tonelada. ¿Trazo la ruta?</span></p>
+          <p class="comms-line cmdr"><span class="who">CMDR</span><span class="say">Hazlo.</span></p>
+          <p class="comms-line vega"><span class="who">VEGA</span><span class="say">Ruta trazada. Tres saltos.</span></p>
         </div>
-    </main>
-</div>
+        <div class="comms-foot">
+          <div>Voz entrante<b>Local</b></div>
+          <div>Cerebro<b>Local</b></div>
+          <div>Voz<b>Local</b></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<section id="fleet">
+  <div class="wrap">
+    <div class="head-split">
+      <div class="section-head reveal">
+        <span class="eyebrow">La flota 2.0</span>
+        <h2>Tres apps. <span class="glow">Una cabina.</span></h2>
+        <p>Cada una funciona por sí sola. Úsalas juntas y planificas en una pantalla, vuelas con la voz y tienes tu misión en el móvil junto al monitor.</p>
+      </div>
+      <img class="art reveal" src="../images/v2/fleet-desk.webp" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <div class="fleet">
+      <a class="panel app-card reveal" href="Installation.html"><div class="panel-in">
+        <div class="shot"><img src="../images/V2.0.png" alt="Elite Intel 2.0, la pestaña Vega" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">Escritorio · v2.0</span>
+          <h3>Elite <em>Intel</em></h3>
+          <p>La voz y las manos. Tu voz entra, una IA que conoce el juego, una voz que responde y una mano en tus controles.</p>
+          <div class="chips"><span class="chip green">Linux</span><span class="chip">Windows</span><span class="chip">Código abierto</span></div>
+          <span class="more">Empezar →</span>
+        </div>
+      </div></a>
+      <a class="panel app-card reveal" href="Mobile-HUD.html"><div class="panel-in">
+        <div class="shot phone"><img src="../images/mobile-hud-landscape.png" alt="Elite Intel HUD en un móvil" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">Android · v1.0</span>
+          <h3>Elite Intel <em>HUD</em></h3>
+          <p>Tu móvil se convierte en una pantalla de cabina: misión, ruta, marcadores y lo que VEGA y tú acabáis de decir.</p>
+          <div class="chips"><span class="chip green">Android 9+</span><span class="chip">Solo pantalla</span></div>
+          <span class="more">HUD en el móvil →</span>
+        </div>
+      </div></a>
+      <a class="panel orange app-card orange reveal" href="../FrameShift-Command.html"><div class="panel-in">
+        <div class="shot"><img src="../images/fsc-dashboard.png" alt="Panel de FrameShift Command" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">Escritorio · v2.0.0 · app asociada</span>
+          <h3>FrameShift <em>Command</em></h3>
+          <p>El planificador. Materiales, ingeniería, configuraciones, rutas, portanaves y Powerplay, a partir de tus diarios.</p>
+          <span class="by">por Dominik Hajdek</span>
+          <div class="chips"><span class="chip orange">Linux</span><span class="chip orange">Windows</span></div>
+          <span class="more">Planificar + volar →</span>
+        </div>
+      </div></a>
+    </div>
+
+    <div class="together reveal">
+      <div class="together-text">
+        <h3>Planifica en FrameShift. <span class="glow">Vuela con VEGA.</span></h3>
+        <p>Cada app funciona por sí sola. Usa las dos y trabajan juntas:</p>
+        <ul class="ticks orange">
+          <li><strong>Configuraciones de nave:</strong> elige una configuración guardada y VEGA encuentra dónde comprar las piezas que faltan, traza la ruta y mantiene la lista de compra en tu overlay.</li>
+          <li><strong>Búsqueda de HGE:</strong> pregunta dónde cae un material de emisión de alto grado y vuela a un sistema por su número.</li>
+          <li><strong>Rutas guardadas:</strong> vuela las rutas de portanaves y de neutrones que importaste en FrameShift Command.</li>
+          <li><strong>Control por voz:</strong> abre cualquier página de FrameShift Command con la voz y escucha sus alertas con la voz de tu nave.</li>
+        </ul>
+        <p class="together-note">No hay nada que configurar en Elite Intel: activa la conexión en FrameShift Command y VEGA te avisa cuando está conectado. <a href="../FrameShift-Command.html">Conoce FrameShift Command →</a></p>
+      </div>
+      <div class="panel orange together-shot"><div class="panel-in"><img src="../images/fsc-and-ei-side-by-side.png" alt="FrameShift Command y Elite Intel lado a lado" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sistemas</span>
+      <h2>No es un teclado de macros. <span class="glow">Es un tripulante.</span></h2>
+      <p>Elite Intel lee el juego mientras juegas, y el modelo de lenguaje aplica lo que sabe. Pide su opinión sobre tu equipamiento y te la dará.</p>
+    </div>
+    <div class="caps reveal">
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Te escucha</h3>
+        <p>Reconocimiento de voz NVIDIA Parakeet, en tu PC. Sin entrenamiento, sin listas de comandos que memorizar.</p>
+        <span class="stat">Parakeet · sin conexión</span>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div>
+        <h3>Responde con voz</h3>
+        <p>Supertonic 3 viene integrado: 45 voces, y cada una habla todos los idiomas. Cada nave tiene la suya.</p>
+        <span class="stat">45 voces · 9 idiomas</span>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+        <h3>BindForge</h3>
+        <p>Edita tus controles fuera del juego: teclado, HOTAS, pedales. Copias de seguridad diarias, detector de conflictos y nombres reales para cada botón.</p>
+        <span class="stat">Todos los dispositivos · con copia</span>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Conoce la galaxia</h3>
+        <p>Mercados, rutas, exobiología, colonización y misiones de masacre de piratas, desde tus diarios más Spansh y EDSM.</p>
+        <span class="stat">Datos en vivo · Spansh · EDSM</span>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/><path d="M7 9h6M7 12h4"/></svg></div>
+        <h3>Overlay HUD</h3>
+        <p>Tarjetas de misión, ruta y lista de compra sobre el juego, en el naranja del propio juego. O en tu móvil.</p>
+        <span class="stat">Escritorio + móvil</span>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Tus reglas</h3>
+        <p>Todo sin conexión, todo en la nube o una mezcla. Sin cuenta con nosotros. Colores pensados para daltónicos por defecto, y temas para compartir.</p>
+        <span class="stat">Funciona sin conexión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="linux-band" id="linux">
+  <div class="wrap linux-grid single">
+    <div class="reveal">
+      <span class="eyebrow">Linux de primera clase</span>
+      <div class="section-head">
+        <h2>Hecho en Linux. <span class="glow">No portado.</span></h2>
+        <p>Elite Intel se desarrolla en Linux y publica la misma versión en las dos plataformas, el mismo día. Instálalo y ejecútalo de forma nativa: sin Wine, sin envoltorios, sin versión de segunda. Desarrollado y probado en Linux, probado en Windows.</p>
+      </div>
+      <ul class="ticks">
+        <li>Instalador nativo para Linux y Windows</li>
+        <li>Encuentra el juego en Steam / Proton, Epic y Frontier</li>
+        <li>Funciona en GNOME y KDE, X11 y Wayland</li>
+        <li>Ejecuta la IA en un equipo Linux de sobra: NVIDIA o AMD</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="head-split lab-head">
+      <div class="section-head reveal">
+        <span class="eyebrow">Laboratorio LLM</span>
+        <h2>El cerebro, <span class="glow">en casa.</span></h2>
+        <p>El modelo de lenguaje es el cerebro de VEGA. Ejecútalo en tu PC de juego, en un equipo de sobra bajo la mesa o usa un servicio en la nube. Una guía paso a paso para cada caso.</p>
+      </div>
+      <div class="panel violet term reveal"><div class="panel-in">
+        <div class="term-bar"><i></i><i></i><i></i><span>cmdr@cockpit: ~</span></div>
+<pre><span class="c"># el cerebro, en un equipo de sobra</span>
+<span class="p">$</span> lms daemon up
+<span class="p">$</span> lms load google/gemma-4-e4b --context-length 8192 --gpu max
+<span class="ok">✔</span> model loaded
+<span class="p">$</span> lms server start --bind 0.0.0.0
+<span class="ok">✔</span> listening on :1234
+
+<span class="c"># la cabina: Services → AI Services → LM Studio</span>
+<span class="ok">✔</span> voz entrante · local   <span class="ok">✔</span> voz · local
+<span class="ok">✔</span> cerebro · equipo de sobra en tu red
+VEGA: Buenas noches, Comandante.<span class="caret"></span></pre>
+      </div></div>
+    </div>
+    <div class="lab">
+      <a class="panel violet reveal" href="Install-LM-Studio-Linux.html"><div class="panel-in">
+        <span class="chip violet">Linux · NVIDIA</span>
+        <h3>LM Studio en Linux</h3>
+        <p>Un PC de sobra con 12 GB de memoria de vídeo ejecuta el modelo; tu PC de juego solo ejecuta el juego.</p>
+        <div class="lab-meter"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <span class="go">Abrir la guía →</span>
+      </div></a>
+      <a class="panel violet reveal" href="Install-LM-Studio-Windows.html"><div class="panel-in">
+        <span class="chip violet">Windows · NVIDIA</span>
+        <h3>LM Studio en Windows</h3>
+        <p>La misma instalación en un equipo Windows. O deja que Elite Intel lo instale por ti con un clic.</p>
+        <div class="lab-meter"><i class="on"></i><i></i><i></i><i></i></div>
+        <span class="go">Abrir la guía →</span>
+      </div></a>
+      <a class="panel violet reveal" href="AMD-RX-7800XT-LLM-Setup.html"><div class="panel-in">
+        <span class="chip violet">Linux · AMD</span>
+        <h3>Serie AMD RX</h3>
+        <p>ROCm en Linux con una tarjeta Radeon. Probado en la RX 7800 XT.</p>
+        <div class="lab-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <span class="go">Abrir la guía →</span>
+      </div></a>
+      <a class="panel violet reveal" href="LM-Studio-Ubuntu-Server.html"><div class="panel-in">
+        <span class="chip violet">Ubuntu Server</span>
+        <h3>Servidor sin pantalla</h3>
+        <p>Sin escritorio, sin monitor. Una caja en el armario que responde a VEGA por tu red.</p>
+        <div class="lab-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <span class="go">Abrir la guía →</span>
+      </div></a>
+    </div>
+    <p class="lab-key">Las barras indican cuánto trabajo de terminal requiere cada guía. ¿Prefieres no alojarlo tú? <a href="cloud-llm-options.html">Opciones de LLM en la nube →</a></p>
+  </div>
+</section>
+
+<section id="see-it">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Transmisión</span>
+      <h2>Míralo <span class="glow">volar.</span></h2>
+    </div>
+    <div class="panel video-frame reveal"><div class="panel-in">
+      <a class="yt" href="https://www.youtube.com/watch?v=fo9oIDTzJAs" data-id="fo9oIDTzJAs" aria-label="Reproducir el vídeo" style="background-image:url('https://i.ytimg.com/vi/fo9oIDTzJAs/maxresdefault.jpg')">
+        <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+    </div></div>
+  </div>
+</section>
+
+<section id="community" class="ships-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Canal de comunicaciones abierto</span>
+      <h2>Vuela con <span class="glow">la tripulación.</span></h2>
+      <p>Código abierto, desarrollado a la vista de todos, con quienes lo usan en vuelo.</p>
+    </div>
+    <div class="comm">
+      <a class="panel reveal" href="https://app.element.io/#/room/#krondor:matrix.org"><div class="panel-in">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H8l-4 4z"/></svg>
+        <h3>Chat de Matrix</h3><p>#krondor:matrix.org. Ayuda, pruebas, ideas.</p>
+      </div></a>
+      <a class="panel reveal" href="https://www.youtube.com/@SudoKrondor"><div class="panel-in">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+        <h3>YouTube</h3><p>Sudo Krondor: recorridos por las funciones, guías de instalación, diarios de desarrollo.</p>
+      </div></a>
+      <a class="panel reveal" href="https://github.com/SudoKrondor/EliteIntel"><div class="panel-in">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        <h3>GitHub</h3><p>Código, versiones, informes de errores y peticiones de funciones.</p>
+      </div></a>
+      <a class="panel reveal" href="https://www.patreon.com/cw/SudoKrondor"><div class="panel-in">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>
+        <h3>Apoya el proyecto</h3><p>Patreon o una donación puntual mantienen las luces encendidas.</p>
+      </div></a>
+    </div>
+    <p class="comm-more"><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí →</a> · <a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
 </body>
 </html>

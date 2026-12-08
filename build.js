@@ -7,14 +7,20 @@
  * Run:  node build.js
  *
  * Outputs:
- *   ROOT/*.html          ← English (default)
- *   ROOT/fr/*.html       ← French
- *   ROOT/es/*.html       ← Spanish
- *   ROOT/de/*.html       ← German
- *   ROOT/uk/*.html       ← Ukrainian
- *   ROOT/ru/*.html       ← Russian
- *   sitemap.xml          ← all locales, with hreflang
+ *   ROOT/*.html               ← English (default)
+ *   ROOT/<locale>/*.html      ← fr, es, de, uk, ru
+ *   ROOT[/<locale>]/search-index.js   ← the Ctrl+K search, one per language
+ *   sitemap.xml               ← all locales, with hreflang
  *   robots.txt
+ *
+ * Inputs per language (wiki/ for English, wiki/<locale>/ for the others):
+ *   *.md        one page each
+ *   _Nav.md     "key: value" lines: navigation, header and footer words
+ *   _Home.md    "key: value" lines: every word of the home page (index.html)
+ * A key a language has not translated yet falls back to English.
+ *
+ * Hand-written pages (APP_PAGES, English only): <folder>/_page.html is wrapped in the site's header,
+ * footer and search and written to <folder>/index.html. GitHub Pages does not publish "_" files.
  *
  * Asset paths are relative so the site works when opened locally as files
  * as well as when served from GitHub Pages.
@@ -35,19 +41,75 @@ const WIKI_DIR   = path.join(ROOT, 'wiki');
 const CACHE_DIR  = path.join(ROOT, '.build-cache');
 const MARKED_URL  = 'https://cdn.jsdelivr.net/npm/marked@15/marked.min.js';
 const MARKED_FILE = path.join(CACHE_DIR, 'marked.min.js');
+const OG_IMAGE    = `${DOMAIN}/images/v2/og-card.jpg`;
 
-const SKIP = new Set(['_Sidebar', '_Nav']);
+// index.html comes from the _Home.md template (a Home.md, should one reappear, is ignored);
+// _Sidebar/_Nav/_Home are data, not pages.
+const SKIP = new Set(['_Sidebar', '_Nav', '_Home', 'Home']);
 
 // Locale definitions  code matches wiki subdir and output subdir
 // en has no subdir (lives at root)
 const LOCALES = [
-    { code: 'en', label: 'EN', wikiDir: WIKI_DIR,                    outDir: ROOT,                    urlBase: `${DOMAIN}/`,     assetBase: '',   hreflang: 'en' },
-    { code: 'fr', label: 'FR', wikiDir: path.join(WIKI_DIR, 'fr'),   outDir: path.join(ROOT, 'fr'),   urlBase: `${DOMAIN}/fr/`,  assetBase: '../', hreflang: 'fr' },
-    { code: 'es', label: 'ES', wikiDir: path.join(WIKI_DIR, 'es'),   outDir: path.join(ROOT, 'es'),   urlBase: `${DOMAIN}/es/`,  assetBase: '../', hreflang: 'es' },
-    { code: 'de', label: 'DE', wikiDir: path.join(WIKI_DIR, 'de'),   outDir: path.join(ROOT, 'de'),   urlBase: `${DOMAIN}/de/`,  assetBase: '../', hreflang: 'de' },
-    { code: 'uk', label: 'UK', wikiDir: path.join(WIKI_DIR, 'uk'),   outDir: path.join(ROOT, 'uk'),   urlBase: `${DOMAIN}/uk/`,  assetBase: '../', hreflang: 'uk' },
-    { code: 'ru', label: 'RU', wikiDir: path.join(WIKI_DIR, 'ru'),   outDir: path.join(ROOT, 'ru'),   urlBase: `${DOMAIN}/ru/`,  assetBase: '../', hreflang: 'ru' },
+    { code: 'en', label: 'EN', name: 'English',    wikiDir: WIKI_DIR,                    outDir: ROOT,                    urlBase: `${DOMAIN}/`,     assetBase: '',   hreflang: 'en' },
+    { code: 'fr', label: 'FR', name: 'Français',   wikiDir: path.join(WIKI_DIR, 'fr'),   outDir: path.join(ROOT, 'fr'),   urlBase: `${DOMAIN}/fr/`,  assetBase: '../', hreflang: 'fr' },
+    { code: 'es', label: 'ES', name: 'Español',    wikiDir: path.join(WIKI_DIR, 'es'),   outDir: path.join(ROOT, 'es'),   urlBase: `${DOMAIN}/es/`,  assetBase: '../', hreflang: 'es' },
+    { code: 'de', label: 'DE', name: 'Deutsch',    wikiDir: path.join(WIKI_DIR, 'de'),   outDir: path.join(ROOT, 'de'),   urlBase: `${DOMAIN}/de/`,  assetBase: '../', hreflang: 'de' },
+    { code: 'uk', label: 'UK', name: 'Українська', wikiDir: path.join(WIKI_DIR, 'uk'),   outDir: path.join(ROOT, 'uk'),   urlBase: `${DOMAIN}/uk/`,  assetBase: '../', hreflang: 'uk' },
+    { code: 'ru', label: 'RU', name: 'Русский',    wikiDir: path.join(WIKI_DIR, 'ru'),   outDir: path.join(ROOT, 'ru'),   urlBase: `${DOMAIN}/ru/`,  assetBase: '../', hreflang: 'ru' },
 ];
+
+const LINKS = {
+    download: 'https://github.com/SudoKrondor/EliteIntel/releases/latest',
+    matrix:   'https://app.element.io/#/room/#krondor:matrix.org',
+    youtube:  'https://www.youtube.com/@SudoKrondor',
+    github:   'https://github.com/SudoKrondor/EliteIntel',
+    patreon:  'https://www.patreon.com/cw/SudoKrondor',
+    donate:   'https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD',
+};
+
+/* ── site structure ──────────────────────────────────────────
+   One list drives the sidebar, the header, breadcrumbs, previous/next and the
+   search sections. Each section has a colour (see css/site.css .sec-*).
+   A page entry is [slug] or [slug, 'sub']; { ext } entries are outside links. */
+
+const SECTIONS = [
+    { key: 'ei', title: () => 'Elite Intel', landing: 'Installation', pages: [
+        ['Installation'], ['UI'],
+        ['UI-Vega-Tab', 'sub'], ['UI-Commander-Tab', 'sub'], ['UI-Color-Themes', 'sub'], ['UI-Actions-Tab', 'sub'],
+        ['UI-Bindings-Tab', 'sub'], ['UI-Settings-Tab', 'sub'], ['UI-Jukebox-Tab', 'sub'], ['UI-Stats-Tab', 'sub'],
+        ['UI-HUD-Overlay', 'sub'], ['Mobile-HUD', 'sub'],
+    ] },
+    { key: 'fs', title: () => 'FrameShift Command', short: () => 'FrameShift', landing: 'FrameShift-Command', pages: [
+        ['FrameShift-Command'], ['FrameShift-Voice-Control', 'sub'], ['FrameShift-HGE-Search', 'sub'],
+        ['FrameShift-Ship-Builds', 'sub'], ['FrameShift-Engineering', 'sub'], ['FrameShift-Saved-Routes', 'sub'],
+        ['FrameShift-Saved-Places', 'sub'],
+    ] },
+    { key: 'lab', title: nav => nav.section_lab, landing: 'installing-local-llms', pages: [
+        ['installing-local-llms'], ['cloud-llm-options', 'sub'], ['Install-LM-Studio-Linux', 'sub'],
+        ['Install-LM-Studio-Windows', 'sub'], ['AMD-RX-7800XT-LLM-Setup', 'sub'], ['LM-Studio-Ubuntu-Server', 'sub'],
+    ] },
+    { key: 'how', title: nav => nav.section_howdoi, landing: 'General-Operation', pages: [
+        ['General-Operation'], ['AllCommands'], ['Obscure-System-Commands'], ['Custom-Commands'],
+        ['TradeRoutePlotting'], ['Search-galaxy-with-EliteIntel'], ['Discovery-Assistance'], ['Colonisation'],
+        ['Navigation-Assistance'], ['Pirate-Massacre-Mission-Tracking'],
+        { ext: 'test/index.html', label: 'link_academy_test', local: true },
+    ] },
+    { key: 'comm', title: nav => nav.section_community, landing: null, pages: [
+        { ext: LINKS.matrix, label: 'link_matrix' }, ['Matrix-How-To', 'sub'],
+        { ext: LINKS.youtube, label: 'link_youtube' }, { ext: LINKS.github, label: 'link_github' },
+        ['Privacy'], ['Mobile-HUD-Privacy'], ['Contact'],
+    ] },
+];
+
+// Pages that exist but are not in the sidebar still need a section for colour and breadcrumbs.
+const EXTRA_SECTION = { 'Customizing-your-AI': 'ei' };
+
+const SECTION_OF = new Map();
+for (const s of SECTIONS) for (const p of s.pages) if (Array.isArray(p)) SECTION_OF.set(p[0], s.key);
+for (const [page, key] of Object.entries(EXTRA_SECTION)) SECTION_OF.set(page, key);
+
+// Reading order for previous/next: every sidebar page, top to bottom.
+const ORDER = SECTIONS.flatMap(s => s.pages.filter(Array.isArray).map(p => p[0]));
 
 /* ── download helper ─────────────────────────────────────── */
 
@@ -87,27 +149,52 @@ async function loadMarked() {
     return typeof mod.marked === 'function' ? mod.marked : mod;
 }
 
+/* ── HTML escaping ───────────────────────────────────────── */
+
+function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+}
+
+// Leading emoji in old nav labels ("🔒 Privacy Policy") clash with the HUD look; drop them.
+function stripEmoji(s) {
+    return String(s).replace(/^[\p{Extended_Pictographic}️‍\s]+/u, '');
+}
+
+// Tiny inline markup for _Home.md values: **strong**, *glow*, | line break. Everything else is escaped.
+function inline(s) {
+    return esc(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<span class="glow">$1</span>')
+        .replace(/\s*\|\s*/g, '<br>');
+}
+
 /* ── markdown pre-processing ─────────────────────────────── */
 
 const GITHUB_WIKI_RE = /https?:\/\/github\.com\/(?:SudoKrondor|stone-alex)\/EliteIntel\/wiki\/([^\s"')]+)/g;
 const YT_TOKEN_RE    = /\[\[youtube:([A-Za-z0-9_-]+)\]\]/g;
 
-function preprocessMd(md) {
+// A video is a link to YouTube with its thumbnail until it is clicked: the page stays fast, YouTube
+// sees nobody who did not press play, and without JavaScript the link still opens the video.
+function ytFacade(id, label) {
+    return `<a class="yt" href="https://www.youtube.com/watch?v=${id}" data-id="${id}" ` +
+        `style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')" aria-label="${esc(label)}">` +
+        `<span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+}
+
+function preprocessMd(md, nav) {
     md = md.replace(GITHUB_WIKI_RE, (_, page) => `${page}.html`);
-    md = md.replace(YT_TOKEN_RE, (_, id) =>
-        `<div class="yt-embed"><iframe src="https://www.youtube.com/embed/${id}" ` +
-        `title="YouTube video" frameborder="0" allowfullscreen ` +
-        `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`
-    );
+    md = md.replace(YT_TOKEN_RE, (_, id) => `<div class="yt-embed">${ytFacade(id, nav.video_play)}</div>`);
     return md;
 }
 
 /* ── post-process rendered HTML ──────────────────────────── */
 
-const BARE_HREF_RE = /href="([A-Za-z][A-Za-z0-9_-]*)"/g;
+const BARE_HREF_RE = /href="([A-Za-z][A-Za-z0-9_-]*)(#[^"]*)?"/g;
 
 function postprocessHtml(html, assetBase) {
-    html = html.replace(BARE_HREF_RE, (_, slug) => `href="${slug}.html"`);
+    html = html.replace(BARE_HREF_RE, (_, slug, hash) => `href="${slug}.html${hash || ''}"`);
     if (assetBase) {
         html = html.replace(/src="images\//g, `src="${assetBase}images/`);
         html = html.replace(/href="themes\//g, `href="${assetBase}themes/`);
@@ -115,10 +202,49 @@ function postprocessHtml(html, assetBase) {
     return html;
 }
 
+// GitHub-style heading ids, so links like UI-Bindings-Tab#alias-designer land on the heading.
+function slugger() {
+    const seen = new Map();
+    return text => {
+        let base = text.toLowerCase().trim()
+            .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+            .replace(/\s/g, '-');
+        if (!base) base = 'section';
+        const n = seen.get(base) || 0;
+        seen.set(base, n + 1);
+        return n ? `${base}-${n}` : base;
+    };
+}
+
+const stripTags = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+
+// Gives every h2/h3 an id and returns the list for the "On this page" panel and the search index.
+function anchorHeadings(html) {
+    const slug = slugger();
+    const toc = [];
+    html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+        const text = stripTags(inner);
+        const id = slug(text);
+        toc.push({ level: +level, id, text });
+        return `<h${level} id="${id}">${inner}<a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a></h${level}>`;
+    });
+    return { html, toc };
+}
+
+// The page's title heading goes into the page header and the article starts after it. That is the
+// first heading of the page when it is an h1, or an h2 for the few pages that start at level 2.
+function takeH1(html) {
+    const m = html.match(/<h([12])>([\s\S]*?)<\/h\1>/);
+    if (!m) return { h1: null, html };
+    return { h1: m[2], html: html.replace(m[0], '') };
+}
+
 /* ── metadata extraction ─────────────────────────────────── */
 
+// First # or ## heading outside fenced code: a "# comment" in a shell block is not a title.
 function extractTitle(md) {
-    const m = md.match(/^# +(.+)$/m);
+    const prose = md.replace(/^```[\s\S]*?^```/gm, '');
+    const m = prose.match(/^#{1,2} +(.+)$/m);
     if (!m) return '';
     return m[1]
         .replace(/!\[.*?\]\(.*?\)/g, '')
@@ -131,7 +257,7 @@ function extractDescription(md) {
     for (const line of md.split('\n')) {
         const t = line.trim();
         if (!t || t.startsWith('#') || t.startsWith('!') || t.startsWith('---') ||
-            t.startsWith('```') || t.startsWith('<') || t.startsWith('|')) continue;
+            t.startsWith('```') || t.startsWith('<') || t.startsWith('|') || t.startsWith('[[')) continue;
         const clean = t
             .replace(/\*\*(.+?)\*\*/g, '$1')
             .replace(/\*(.+?)\*/g, '$1')
@@ -140,74 +266,25 @@ function extractDescription(md) {
             .trim();
         if (clean.length > 30) return clean.slice(0, 160);
     }
-    return 'EliteIntel  AI voice assistant for Elite Dangerous. Natural language commands, offline-capable, open-source.';
+    return 'Elite Intel: voice AI co-pilot for Elite Dangerous. Natural language commands, offline-capable, open source, on Linux and Windows.';
 }
 
-/* ── HTML escaping ───────────────────────────────────────── */
+/* ── labels ──────────────────────────────────────────────── */
 
-function esc(s) {
-    return String(s).replace(/[&<>"']/g, c => (
-        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-    ));
-}
-
-/* ── locale switcher ─────────────────────────────────────── */
-
-function buildLocaleSwitcher(currentCode, page, assetBase, availability) {
-    const pageFile = page === 'Home' ? 'index.html' : `${page}.html`;
-    return LOCALES.map(loc => {
-        if (loc.code === currentCode) {
-            return `<span class="locale-current">${loc.label}</span>`;
-        }
-        // Not translated yet: show the code, unlinked, rather than a link into a 404.
-        if (availability && !availability.get(loc.code)?.has(page)) {
-            return `<span class="locale-link locale-missing">${loc.label}</span>`;
-        }
-        // For English (root), link is just pageFile; for others it's ../fr/pageFile etc.
-        // But we're generating relative links from the current page's directory.
-        // English pages are at ROOT, locale pages are at ROOT/<code>/
-        // So from ROOT: fr/index.html; from ROOT/fr/: ../index.html or ../es/index.html
-        let href;
-        if (currentCode === 'en') {
-            // Currently at root, linking to subdir
-            href = loc.code === 'en' ? pageFile : `${loc.code}/${pageFile}`;
-        } else if (loc.code === 'en') {
-            // Currently in a subdir, linking to root
-            href = `../${pageFile}`;
-        } else {
-            // Currently in one subdir, linking to another subdir
-            href = `../${loc.code}/${pageFile}`;
-        }
-        return `<a href="${href}" class="locale-link">${loc.label}</a>`;
-    }).join('');
-}
-
-/* ── hreflang link tags ──────────────────────────────────── */
-
-function buildHreflangTags(page, availability) {
-    const pageFile = page === 'Home' ? 'index.html' : `${page}.html`;
-    return LOCALES.filter(loc => !availability || availability.get(loc.code)?.has(page)).map(loc => {
-        const url = loc.code === 'en'
-            ? (page === 'Home' ? `${DOMAIN}/` : `${DOMAIN}/${pageFile}`)
-            : (page === 'Home' ? `${loc.urlBase}` : `${loc.urlBase}${pageFile}`);
-        return `    <link rel="alternate" hreflang="${loc.hreflang}" href="${url}">`;
-    }).join('\n');
-}
-
-/* ── nav labels ──────────────────────────────────────────── */
-
-// English defaults  also the fallback when a locale has no _Nav.md
+// English defaults  also the fallback for any key a locale's _Nav.md does not have
 const DEFAULT_NAV = {
-    section_app:                       'App',
-    section_wiki:                      'Wiki',
+    section_lab:                       'LLM Lab',
     section_howdoi:                    'How Do I…?',
     section_community:                 'Community',
-    section_frameshift:                'FrameShift Command',
     link_matrix:                       'Matrix Chat ↗',
-    'Matrix-How-To':                   '❓ New to Matrix? Start here',
-    link_privacy:                      '🔒 Privacy Policy',
-    link_contact:                      '📧 Contact Developer',
-    link_academy_test:                 '🎓 Academy Test',
+    link_youtube:                      'YouTube ↗',
+    link_github:                       'GitHub ↗',
+    link_patreon:                      'Patreon',
+    link_donate:                       'Donate',
+    'Matrix-How-To':                   'New to Matrix? Start here',
+    link_privacy:                      'Privacy Policy',
+    link_contact:                      'Contact Developer',
+    link_academy_test:                 'Academy Test',
     Home:                              'Home',
     Installation:                      'Installation',
     UI:                                'User Interface',
@@ -221,6 +298,7 @@ const DEFAULT_NAV = {
     'UI-Stats-Tab':                    'Stats Tab',
     'UI-HUD-Overlay':                  'HUD Overlay',
     'Mobile-HUD':                      'Phone HUD App',
+    'Mobile-HUD-Privacy':              'Phone HUD Privacy',
     'installing-local-llms':           'Choose your LLM',
     'cloud-llm-options':               'Cloud LLM',
     'Install-LM-Studio-Linux':         'LM Studio  Linux',
@@ -244,32 +322,67 @@ const DEFAULT_NAV = {
     'FrameShift-Engineering':          'Engineering',
     'FrameShift-Saved-Routes':         'Saved Routes',
     'FrameShift-Saved-Places':         'Saved Places',
+    Privacy:                           'Privacy Policy',
+    Contact:                           'Contact Developer',
+
+    // header, page chrome, footer
+    download:                          'Download',
+    download_for:                      'Download for {os}',
+    search_button:                     'Search the docs',
+    search_placeholder:                'Search pages and headings…',
+    search_empty:                      'No match. Try fewer letters.',
+    search_keys:                       '↑↓ move · ↵ open · esc close',
+    nav_filter:                        'Filter pages',
+    menu:                              'Menu',
+    language:                          'Language',
+    on_this_page:                      'On this page',
+    previous:                          'Previous',
+    next:                              'Next',
+    copy:                              'Copy',
+    copied:                            'Copied',
+    video_play:                        'Play the video',
+    footer_tagline:                    'Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.',
+    footer_legal:                      'Legal',
+    footer_note:                       'Maintain manual control of critical ship systems at all times.',
 };
 
-// Which page slugs a wiki dir actually holds. Used so the locale switcher and hreflang tags
-// only ever point at pages that exist - locales translate at their own pace.
-function pageSetFor(wikiDir) {
-    if (!fs.existsSync(wikiDir)) return new Set();
-    return new Set(fs.readdirSync(wikiDir)
-        .filter(f => f.endsWith('.md') && !SKIP.has(path.basename(f, '.md')))
-        .map(f => path.basename(f, '.md')));
+function loadKeyValues(file) {
+    return fs.existsSync(file) ? parseKeyValues(fs.readFileSync(file, 'utf8')) : {};
 }
 
-// Read _Nav.md from a wiki dir: lines of "key: value", # lines ignored
-function loadNavLabels(wikiDir) {
-    const labels = { ...DEFAULT_NAV };
-    const navFile = path.join(wikiDir, '_Nav.md');
-    if (!fs.existsSync(navFile)) return labels;
-    for (const line of fs.readFileSync(navFile, 'utf8').split('\n')) {
+function parseKeyValues(text) {
+    const out = {};
+    for (const line of text.split('\n')) {
         const t = line.trim();
         if (!t || t.startsWith('#')) continue;
         const colon = t.indexOf(':');
         if (colon < 1) continue;
         const key = t.slice(0, colon).trim();
         const val = t.slice(colon + 1).trim();
-        if (key && val) labels[key] = val;
+        if (key && val) out[key] = val;
     }
+    return out;
+}
+
+function loadNavLabels(wikiDir) {
+    const own = loadKeyValues(path.join(wikiDir, '_Nav.md'));
+    const labels = { ...DEFAULT_NAV, ...own };
+    // Older _Nav.md files name the policy/contact pages link_privacy/link_contact.
+    if (own.link_privacy && !own.Privacy) labels.Privacy = own.link_privacy;
+    if (own.link_contact && !own.Contact) labels.Contact = own.link_contact;
     return labels;
+}
+
+// Which page slugs a wiki dir actually holds. Used so the locale switcher and hreflang tags
+// only ever point at pages that exist - locales translate at their own pace.
+function pageSetFor(wikiDir) {
+    if (!fs.existsSync(wikiDir)) return new Set();
+    const set = new Set(fs.readdirSync(wikiDir)
+        .filter(f => f.endsWith('.md') && !SKIP.has(path.basename(f, '.md')))
+        .map(f => path.basename(f, '.md')));
+    // The home page comes from _Home.md (English is the fallback), so every locale has one.
+    set.add('Home');
+    return set;
 }
 
 // Build page-slug → title map from all .md files in a wiki dir
@@ -279,175 +392,580 @@ function buildTitleMap(wikiDir) {
     for (const f of fs.readdirSync(wikiDir)) {
         if (!f.endsWith('.md')) continue;
         const page = path.basename(f, '.md');
-        const md   = fs.readFileSync(path.join(wikiDir, f), 'utf8');
-        const t    = extractTitle(md);
+        const t    = extractTitle(fs.readFileSync(path.join(wikiDir, f), 'utf8'));
         if (t) map[page] = t;
     }
     return map;
 }
 
-/* ── sidebar ─────────────────────────────────────────────── */
+/* ── per-locale context ──────────────────────────────────── */
 
-function buildSidebar(activePage, assetBase, nav, titleMap, localePages) {
-    const lbl = page => nav[page] || titleMap[page] || page.replace(/-/g, ' ');
-    const img = (src, alt) => `<img src="${assetBase}images/${src}" class="inline" height="20" alt="${alt}">`;
-    const lnk = (page, icon, extra = '') => {
-        const file   = page === 'Home' ? 'index.html' : `${page}.html`;
-        // A page not yet translated for this locale falls back to the English (root) version,
-        // so the nav degrades to "English page" instead of a 404 while translations catch up.
-        const href   = (localePages && !localePages.has(page)) ? `${assetBase}${file}` : file;
-        const active = page === activePage ? ' active' : '';
-        const text   = (icon ? img(icon, '') + ' ' : '') + esc(lbl(page));
-        return `<a href="${href}" class="nav-link${extra}${active}">${text}</a>`;
+// Everything a page template needs about its language, built once per locale.
+// prefix: '../' for a page one folder below its language's root (the APP_PAGES).
+function makeContext(locale, availability, prefix = '') {
+    const nav        = loadNavLabels(locale.wikiDir);
+    const titleMap   = buildTitleMap(locale.wikiDir);
+    const enTitles   = buildTitleMap(WIKI_DIR);
+    const localePages = availability.get(locale.code);
+    const assetBase = prefix + locale.assetBase;
+    const label = page => stripEmoji(nav[page] || titleMap[page] || enTitles[page] || page.replace(/-/g, ' '));
+    // A page not yet translated for this locale falls back to the English (root) version,
+    // so the nav degrades to "English page" instead of a 404 while translations catch up.
+    const href = page => {
+        const file = page === 'Home' ? 'index.html' : `${page}.html`;
+        return prefix + (localePages.has(page) ? file : `${locale.assetBase}${file}`);
     };
-    const sec = key => `<div class="nav-section">${esc(nav[key])}</div>`;
-
-    return `
-            ${lnk('Home', 'elite-logo.png')}
-            <a href="${assetBase}test/index.html" class="nav-link">${esc(nav['link_academy_test'])}</a>
-
-            ${sec('section_app')}
-            ${lnk('Installation',  'release.png')}
-            ${lnk('UI',                'microchip-ai.png')}
-            ${lnk('UI-Vega-Tab',       'ai.png',          ' nav-sub')}
-            ${lnk('UI-Commander-Tab',  'commander.png',   ' nav-sub')}
-            ${lnk('UI-Color-Themes',   'themes.png',      ' nav-sub')}
-            ${lnk('UI-Actions-Tab',    'actions.png',     ' nav-sub')}
-            ${lnk('UI-Bindings-Tab',   'keyboard.png',    ' nav-sub')}
-            ${lnk('UI-Settings-Tab',   'services.png',    ' nav-sub')}
-            ${lnk('UI-Jukebox-Tab',    'speaker.png',     ' nav-sub')}
-            ${lnk('UI-Stats-Tab',      'stats.png',       ' nav-sub')}
-            ${lnk('UI-HUD-Overlay',    'microchip-ai.png',' nav-sub')}
-            ${lnk('Mobile-HUD',        'microchip-ai.png',' nav-sub')}
-
-            ${sec('section_frameshift')}
-            ${lnk('FrameShift-Command',       'frameshift-command.png')}
-            ${lnk('FrameShift-Voice-Control', 'frameshift-command.png', ' nav-sub')}
-            ${lnk('FrameShift-HGE-Search', 'frameshift-command.png', ' nav-sub')}
-            ${lnk('FrameShift-Ship-Builds', 'frameshift-command.png', ' nav-sub')}
-            ${lnk('FrameShift-Engineering', 'frameshift-command.png', ' nav-sub')}
-            ${lnk('FrameShift-Saved-Routes', 'frameshift-command.png', ' nav-sub')}
-            ${lnk('FrameShift-Saved-Places', 'frameshift-command.png', ' nav-sub')}
-
-            ${sec('section_wiki')}
-            ${lnk('installing-local-llms',            'microchip-ai.png')}
-            ${lnk('cloud-llm-options',                 'ai.png', ' nav-sub')}
-            ${lnk('Install-LM-Studio-Linux',           'ai.png', ' nav-sub')}
-            ${lnk('Install-LM-Studio-Windows',         'ai.png', ' nav-sub')}
-            ${lnk('AMD-RX-7800XT-LLM-Setup',           'ai.png', ' nav-sub')}
-            ${lnk('LM-Studio-Ubuntu-Server',           'ai.png', ' nav-sub')}
-
-            ${sec('section_howdoi')}
-            ${lnk('General-Operation',                'journal.png')}
-            ${lnk('AllCommands',                      'journal.png')}
-            ${lnk('Obscure-System-Commands',          'journal.png')}
-            ${lnk('Custom-Commands',                  'journal.png')}
-            ${lnk('TradeRoutePlotting',               'journal.png')}
-            ${lnk('Search-galaxy-with-EliteIntel',    'journal.png')}
-            ${lnk('Discovery-Assistance',             'journal.png')}
-            ${lnk('Colonisation',                     'journal.png')}
-            ${lnk('Navigation-Assistance',            'journal.png')}
-            ${lnk('Pirate-Massacre-Mission-Tracking', 'journal.png')}
-
-            ${sec('section_community')}
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener">${img('communications.png', '')} ${esc(nav['link_matrix'])}</a>
-            ${lnk('Matrix-How-To', '', ' nav-sub')}
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link${activePage === 'Privacy' ? ' active' : ''}">${esc(nav['link_privacy'])}</a>
-            <a href="Contact.html" class="nav-link${activePage === 'Contact' ? ' active' : ''}">${esc(nav['link_contact'])}</a>`;
+    const secTitle = s => stripEmoji(s.title(nav));
+    const indexSrc = `${prefix}search-index.js`;
+    return { locale, nav, label, href, secTitle, localePages, availability, assetBase, indexSrc };
 }
 
-/* ── HTML template ───────────────────────────────────────── */
+/* ── shared chrome ───────────────────────────────────────── */
 
-function renderPage({ title, description, canonical, body, activePage, locale, page, nav, titleMap, localePages, availability }) {
-    const { code, assetBase } = locale;
-    const localeSwitcher = buildLocaleSwitcher(code, page, assetBase, availability);
-    const hreflangTags   = buildHreflangTags(page, availability);
+function buildLocaleMenu(ctx, page) {
+    const { locale, availability } = ctx;
+    const pageFile = page === 'Home' ? 'index.html' : `${page}.html`;
+    const items = LOCALES.map(loc => {
+        if (loc.code === locale.code) return `<span class="on">${loc.label} <small>${esc(loc.name)}</small></span>`;
+        // Not translated yet: show the code, unlinked, rather than a link into a 404.
+        if (!availability.get(loc.code)?.has(page)) return `<span class="missing">${loc.label} <small>${esc(loc.name)}</small></span>`;
+        let href;
+        if (locale.code === 'en')   href = `${loc.code}/${pageFile}`;
+        else if (loc.code === 'en') href = `../${pageFile}`;
+        else                        href = `../${loc.code}/${pageFile}`;
+        return `<a href="${href}" hreflang="${loc.hreflang}" lang="${loc.hreflang}">${loc.label} <small>${esc(loc.name)}</small></a>`;
+    }).join('');
+    return `<details class="lang-menu"><summary aria-label="${esc(ctx.nav.language)}">${locale.label}</summary><div class="lang-list">${items}</div></details>`;
+}
+
+function buildHreflangTags(page, availability) {
+    const pageFile = page === 'Home' ? 'index.html' : `${page}.html`;
+    const tags = LOCALES.filter(loc => availability.get(loc.code)?.has(page)).map(loc => {
+        const url = loc.code === 'en'
+            ? (page === 'Home' ? `${DOMAIN}/` : `${DOMAIN}/${pageFile}`)
+            : (page === 'Home' ? `${loc.urlBase}` : `${loc.urlBase}${pageFile}`);
+        return `<link rel="alternate" hreflang="${loc.hreflang}" href="${url}">`;
+    });
+    const en = page === 'Home' ? `${DOMAIN}/` : `${DOMAIN}/${pageFile}`;
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${en}">`);
+    return tags.join('\n');
+}
+
+function head(ctx, { title, description, canonical, page, robots, extraHead }) {
+    const a = ctx.assetBase;
+    const linkTags = canonical ? `<link rel="canonical" href="${canonical}">\n${page ? buildHreflangTags(page, ctx.availability) : ''}` : '';
     return `<!DOCTYPE html>
-<html lang="${locale.hreflang}">
+<html lang="${ctx.locale.hreflang}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(title)}  EliteIntel</title>
-    <meta name="description" content="${esc(description)}">
-    <link rel="canonical" href="${canonical}">
-${hreflangTags}
-    <meta property="og:title" content="${esc(title)}  EliteIntel">
-    <meta property="og:description" content="${esc(description)}">
-    <meta property="og:url" content="${canonical}">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="${DOMAIN}/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="${DOMAIN}/images/site-preview.png">
-    <link rel="icon" href="${assetBase}favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="${assetBase}apple-touch-icon.png">
-    <link rel="stylesheet" href="${assetBase}css/main.css">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#020509">${robots ? `\n<meta name="robots" content="${esc(robots)}">` : ''}
+${linkTags}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">${canonical ? `\n<meta property="og:url" content="${canonical}">` : ''}
+<meta property="og:type" content="website">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${OG_IMAGE}">
+<link rel="icon" href="${a}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="${a}images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="${a}apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="${a}css/site.css">
+<script src="${a}js/site.js" defer></script>${extraHead ? '\n' + extraHead : ''}
+</head>`;
+}
 
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="${assetBase}index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="${assetBase}images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="${assetBase}images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher">${localeSwitcher}</div>
+const ICON = {
+    search:   '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>',
+    play:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+};
+
+function header(ctx, { page, section, solid, menuTarget }) {
+    const { nav, href, assetBase } = ctx;
+    const home = href('Home');
+    const items = SECTIONS.map(s => {
+        const to = s.landing ? href(s.landing) : `${home}#community`;
+        const text = s.short ? s.short(nav) : ctx.secTitle(s);
+        const cls = [s.key === 'fs' ? 'fs' : '', s.key === section ? 'active' : ''].filter(Boolean).join(' ');
+        return `<a href="${to}"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>`;
+    }).join('\n      ');
+    return `<header class="site-header${solid ? ' solid' : ''}">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target="${menuTarget}" aria-label="${esc(nav.menu)}">☰</button>
+    <a class="wordmark" href="${home}"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      ${items}
     </nav>
-</header>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette>${ICON.search}<span class="lbl">${esc(nav.search_button)}</span><kbd>Ctrl K</kbd></button>
+      ${page ? buildLocaleMenu(ctx, page) : ''}
+      <a class="btn small" href="${LINKS.download}">${esc(nav.download)}</a>
+    </div>
+  </div>${solid ? '\n  <div class="progress"></div>' : ''}
+</header>`;
+}
 
-<div class="sidebar-overlay" id="overlay"></div>
+function footer(ctx) {
+    const { nav, href, label } = ctx;
+    const li = (to, text) => `<li><a href="${to}">${esc(text)}</a></li>`;
+    const col = (title, rows) => `<div><h4>${esc(title)}</h4><ul>${rows.join('')}</ul></div>`;
+    return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="${href('Home')}"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">${esc(nav.footer_tagline)}</p>
+      </div>
+      ${col('Elite Intel', ['Installation', 'UI', 'AllCommands', 'Mobile-HUD'].map(p => li(href(p), label(p))))}
+      ${col(nav.section_lab, ['installing-local-llms', 'Install-LM-Studio-Linux', 'Install-LM-Studio-Windows', 'AMD-RX-7800XT-LLM-Setup'].map(p => li(href(p), label(p))))}
+      ${col(nav.section_community, [
+          li(LINKS.matrix, stripEmoji(nav.link_matrix)), li(href('Matrix-How-To'), label('Matrix-How-To')),
+          li(LINKS.youtube, stripEmoji(nav.link_youtube)), li(LINKS.github, stripEmoji(nav.link_github)),
+          li(LINKS.patreon, nav.link_patreon), li(LINKS.donate, nav.link_donate)])}
+      ${col(nav.footer_legal, ['Privacy', 'Mobile-HUD-Privacy', 'Contact'].map(p => li(href(p), label(p))))}
+    </div>
+    <div class="foot-base">
+      <span>${esc(nav.footer_note)}</span>
+      <span>${LOCALES.map(l => l.label).join(' · ')}</span>
+    </div>
+  </div>
+</footer>`;
+}
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
-${buildSidebar(activePage, assetBase, nav, titleMap, localePages)}
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
+// The Ctrl+K search box. Its index (search-index.js) loads on first open.
+function palette(ctx) {
+    const { nav } = ctx;
+    // Every language's index sits next to its pages.
+    return `<div class="palette-scrim" role="dialog" aria-label="${esc(nav.search_button)}" data-index="${ctx.indexSrc}" data-empty="${esc(nav.search_empty)}">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="${esc(nav.search_placeholder)}" aria-label="${esc(nav.search_button)}">
+    <ul></ul>
+    <div class="hint">${esc(nav.search_keys)}</div>
+  </div></div>
+</div>`;
+}
+
+function bodyAttrs(ctx) {
+    const { nav } = ctx;
+    return `data-copy="${esc(nav.copy)}" data-copied="${esc(nav.copied)}" data-download-for="${esc(nav.download_for)}"`;
+}
+
+/* ── docs pages ──────────────────────────────────────────── */
+
+function buildSidebar(ctx, activePage) {
+    const { nav, label, href } = ctx;
+    const activeSec = SECTION_OF.get(activePage);
+    return SECTIONS.map(s => {
+        const links = s.pages.map(p => {
+            if (!Array.isArray(p)) {
+                const to = p.local ? `${ctx.assetBase}${p.ext}` : p.ext;
+                const ext = p.local ? '' : ' target="_blank" rel="noopener"';
+                return `<a href="${to}"${ext}>${esc(stripEmoji(nav[p.label]))}</a>`;
+            }
+            const [page, sub] = p;
+            const cls = [sub ? 'sub' : '', page === activePage ? 'active' : ''].filter(Boolean).join(' ');
+            const cur = page === activePage ? ' aria-current="page"' : '';
+            return `<a href="${href(page)}"${cls ? ` class="${cls}"` : ''}${cur}>${esc(label(page))}</a>`;
+        }).join('');
+        return `<details class="sec-${s.key}"${s.key === activeSec ? ' open' : ''}><summary>${esc(ctx.secTitle(s))}</summary><div class="grp">${links}</div></details>`;
+    }).join('\n    ');
+}
+
+function buildToc(toc, nav) {
+    if (toc.length < 2) return '';
+    const items = toc.map(h => `<li><a href="#${h.id}" class="h${h.level}">${esc(h.text)}</a></li>`).join('');
+    return `<aside class="docs-toc" aria-label="${esc(nav.on_this_page)}">
+    <h4>${esc(nav.on_this_page)}</h4>
+    <ol>${items}</ol>
+  </aside>`;
+}
+
+function buildPager(ctx, page) {
+    const i = ORDER.indexOf(page);
+    if (i < 0) return '';
+    const { nav, href, label } = ctx;
+    const prev = ORDER[i - 1], next = ORDER[i + 1];
+    const card = (p, cls, small) => p
+        ? `<a class="panel ${cls}" href="${href(p)}"><div class="panel-in"><small>${small}</small><b>${esc(label(p))}</b></div></a>`
+        : '<span></span>';
+    return `<nav class="pager" aria-label="${esc(nav.previous)} / ${esc(nav.next)}">
+      ${card(prev, 'prev', `← ${esc(nav.previous)}`)}
+      ${card(next, 'next', `${esc(nav.next)} →`)}
+    </nav>`;
+}
+
+function renderDocPage(ctx, { page, title, h1, description, canonical, body, toc }) {
+    const { nav, label, href } = ctx;
+    const secKey = SECTION_OF.get(page) || 'ei';
+    const sec = SECTIONS.find(s => s.key === secKey);
+    const secLanding = sec.landing ? href(sec.landing) : `${href('Home')}#community`;
+    const heroClass = secKey === 'lab' ? ' lab-art' : '';
+    return `${head(ctx, { title: `${title} · Elite Intel`, description, canonical, page })}
+<body class="docs-page sec-${secKey}" ${bodyAttrs(ctx)}>
+${header(ctx, { page, section: secKey, solid: true, menuTarget: '.docs-nav' })}
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="${esc(nav.menu)}">
+    <input class="nav-filter" type="search" placeholder="${esc(nav.nav_filter)}" aria-label="${esc(nav.nav_filter)}">
+    ${buildSidebar(ctx, page)}
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${href('Home')}">${esc(label('Home'))}</a><span>/</span><a href="${secLanding}">${esc(ctx.secTitle(sec))}</a><span>/</span><span class="here">${esc(label(page))}</span></nav>
+    <header class="page-hero${heroClass}">
+      <span class="eyebrow">${esc(ctx.secTitle(sec))}</span>
+      <h1>${h1 || esc(title)}</h1>
+    </header>
+    <article class="md">
 ${body}
-        </div>
-    </main>
+    </article>
+    ${buildPager(ctx, page)}
+  </main>
+
+  ${buildToc(toc, nav)}
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+${footer(ctx)}
+
+${palette(ctx)}
 </body>
-</html>`;
+</html>
+`;
+}
+
+/* ── home page ───────────────────────────────────────────── */
+
+// The home page is a template; its words come from _Home.md (English for any key a language lacks).
+function loadHome(locale) {
+    const en = loadKeyValues(path.join(WIKI_DIR, '_Home.md'));
+    const own = locale.code === 'en' ? {} : loadKeyValues(path.join(locale.wikiDir, '_Home.md'));
+    const t = { ...en, ...own };
+    return new Proxy(t, { get: (o, k) => (k in o ? o[k] : `[${String(k)}]`) });
+}
+
+function renderHome(ctx) {
+    const { nav, href, assetBase, locale } = ctx;
+    const h = loadHome(locale);
+    const img = p => `${assetBase}images/${p}`;
+    const page = 'Home';
+    const canonical = locale.urlBase;
+
+    const chips = list => list.map(([c, k]) => `<span class="chip${c ? ' ' + c : ''}">${esc(h[k])}</span>`).join('');
+    const comms = [1, 2, 3, 4, 5, 6].map(n => {
+        const who = n % 2 ? 'cmdr' : 'vega';
+        return `<p class="comms-line ${who}"><span class="who">${who === 'cmdr' ? esc(h.comms_cmdr) : 'VEGA'}</span><span class="say">${esc(h['comms_' + n])}</span></p>`;
+    }).join('\n          ');
+
+    const cap = (n, icon) => `<div class="cap">
+        <div class="ico">${icon}</div>
+        <h3>${esc(h[`cap${n}_title`])}</h3>
+        <p>${esc(h[`cap${n}_text`])}</p>
+        <span class="stat">${esc(h[`cap${n}_stat`])}</span>
+      </div>`;
+    const CAP_ICONS = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/><path d="M7 9h6M7 12h4"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    ];
+
+    const labCard = (n, page, bars) => `<a class="panel violet reveal" href="${href(page)}"><div class="panel-in">
+        <span class="chip violet">${esc(h[`lab${n}_chip`])}</span>
+        <h3>${esc(h[`lab${n}_title`])}</h3>
+        <p>${esc(h[`lab${n}_text`])}</p>
+        <div class="lab-meter">${[1, 2, 3, 4].map(i => `<i${i <= bars ? ' class="on"' : ''}></i>`).join('')}</div>
+        <span class="go">${esc(h.lab_open)}</span>
+      </div></a>`;
+
+    const COMM_ICONS = {
+        matrix:  '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H8l-4 4z"/></svg>',
+        youtube: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+        github:  '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+        support: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>',
+    };
+    const commCard = (key, to, extra = '') => `<a class="panel reveal" href="${to}"><div class="panel-in">
+        ${COMM_ICONS[key]}
+        <h3>${esc(h[`comm_${key}_title`])}</h3><p>${esc(h[`comm_${key}_text`])}${extra}</p>
+      </div></a>`;
+
+    const html = `${head(ctx, { title: h.meta_title, description: h.meta_description, canonical, page })}
+<body class="home" ${bodyAttrs(ctx)}>
+${header(ctx, { page, section: null, solid: false, menuTarget: '.main-nav' })}
+
+<main id="content">
+<section class="hero">
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">${esc(h.hero_eyebrow)}</span>
+      <h1>${inline(h.hero_title)}</h1>
+      <p class="lede">${inline(h.hero_lede)}</p>
+      <div class="cta-row">
+        <a class="btn" href="${LINKS.download}">${ICON.download}<span data-os-label>${esc(h.hero_download)}</span></a>
+        <a class="btn ghost" href="#see-it">${ICON.play} ${esc(h.hero_watch)}</a>
+      </div>
+      <p class="cta-note">${esc(h.hero_note)} · <a href="${href('Installation')}">${esc(h.hero_install_link)}</a></p>
+      <div class="platforms">
+        <span class="chip green"><span class="dot"></span>${esc(h.chip_linux)}</span>
+        <span class="chip"><span class="dot"></span>${esc(h.chip_windows)}</span>
+        <span class="chip"><span class="dot"></span>${esc(h.chip_android)}</span>
+        <span class="chip"><span class="dot"></span>${esc(h.chip_languages)}</span>
+      </div>
+    </div>
+    <div class="comms-wrap">
+      <img class="emblem" src="${img('v2/vega-emblem.webp')}" alt="" aria-hidden="true">
+      <div class="panel comms"><div class="panel-in">
+        <div class="comms-head"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span> COMMS · VEGA <span class="live"><span class="dot pulse"></span>LIVE</span></div>
+        <div class="comms-body" aria-label="${esc(h.comms_label)}">
+          ${comms}
+        </div>
+        <div class="comms-foot">
+          <div>${esc(h.comms_speech)}<b>${esc(h.comms_local)}</b></div>
+          <div>${esc(h.comms_brain)}<b>${esc(h.comms_local)}</b></div>
+          <div>${esc(h.comms_voice)}<b>${esc(h.comms_local)}</b></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="wrap">
+    <div class="head-split">
+      <div class="section-head reveal">
+        <span class="eyebrow">${esc(h.fleet_eyebrow)}</span>
+        <h2>${inline(h.fleet_title)}</h2>
+        <p>${esc(h.fleet_lede)}</p>
+      </div>
+      <img class="art reveal" src="${img('v2/fleet-desk.webp')}" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <div class="fleet">
+      <a class="panel app-card reveal" href="${href('Installation')}"><div class="panel-in">
+        <div class="shot"><img src="${img('V2.0.png')}" alt="${esc(h.app_ei_alt)}" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">${esc(h.app_ei_ver)}</span>
+          <h3>Elite <em>Intel</em></h3>
+          <p>${esc(h.app_ei_text)}</p>
+          <div class="chips">${chips([['green', 'chip_linux_short'], ['', 'chip_windows'], ['', 'chip_open_source']])}</div>
+          <span class="more">${esc(h.app_ei_more)}</span>
+        </div>
+      </div></a>
+      <a class="panel app-card reveal" href="${href('Mobile-HUD')}"><div class="panel-in">
+        <div class="shot phone"><img src="${img('mobile-hud-landscape.png')}" alt="${esc(h.app_hud_alt)}" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">${esc(h.app_hud_ver)}</span>
+          <h3>Elite Intel <em>HUD</em></h3>
+          <p>${esc(h.app_hud_text)}</p>
+          <div class="chips">${chips([['green', 'chip_android_version'], ['', 'chip_display_only']])}</div>
+          <span class="more">${esc(h.app_hud_more)}</span>
+        </div>
+      </div></a>
+      <a class="panel orange app-card orange reveal" href="${href('FrameShift-Command')}"><div class="panel-in">
+        <div class="shot"><img src="${img('fsc-dashboard.png')}" alt="${esc(h.app_fs_alt)}" loading="lazy"></div>
+        <div class="body">
+          <span class="ver">${esc(h.app_fs_ver)}</span>
+          <h3>FrameShift <em>Command</em></h3>
+          <p>${esc(h.app_fs_text)}</p>
+          <span class="by">${esc(h.app_fs_by)}</span>
+          <div class="chips">${chips([['orange', 'chip_linux_short'], ['orange', 'chip_windows']])}</div>
+          <span class="more">${esc(h.app_fs_more)}</span>
+        </div>
+      </div></a>
+    </div>
+
+    <div class="together reveal">
+      <div class="together-text">
+        <h3>${inline(h.together_title)}</h3>
+        <p>${esc(h.together_lede)}</p>
+        <ul class="ticks orange">
+          <li>${inline(h.together_1)}</li>
+          <li>${inline(h.together_2)}</li>
+          <li>${inline(h.together_3)}</li>
+          <li>${inline(h.together_4)}</li>
+        </ul>
+        <p class="together-note">${esc(h.together_note)} <a href="${href('FrameShift-Command')}">${esc(h.together_link)}</a></p>
+      </div>
+      <div class="panel orange together-shot"><div class="panel-in"><img src="${img('fsc-and-ei-side-by-side.png')}" alt="${esc(h.together_alt)}" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">${esc(h.caps_eyebrow)}</span>
+      <h2>${inline(h.caps_title)}</h2>
+      <p>${esc(h.caps_lede)}</p>
+    </div>
+    <div class="caps reveal">
+      ${CAP_ICONS.map((icon, i) => cap(i + 1, icon)).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="linux-band" id="linux">
+  <div class="wrap linux-grid single">
+    <div class="reveal">
+      <span class="eyebrow">${esc(h.linux_eyebrow)}</span>
+      <div class="section-head">
+        <h2>${inline(h.linux_title)}</h2>
+        <p>${esc(h.linux_lede)}</p>
+      </div>
+      <ul class="ticks">
+        <li>${esc(h.linux_1)}</li>
+        <li>${esc(h.linux_2)}</li>
+        <li>${esc(h.linux_3)}</li>
+        <li>${esc(h.linux_4)}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="head-split lab-head">
+      <div class="section-head reveal">
+        <span class="eyebrow">${esc(h.lab_eyebrow)}</span>
+        <h2>${inline(h.lab_title)}</h2>
+        <p>${esc(h.lab_lede)}</p>
+      </div>
+      <div class="panel violet term reveal"><div class="panel-in">
+        <div class="term-bar"><i></i><i></i><i></i><span>cmdr@cockpit: ~</span></div>
+<pre><span class="c"># ${esc(h.term_comment_brain)}</span>
+<span class="p">$</span> lms daemon up
+<span class="p">$</span> lms load google/gemma-4-e4b --context-length 8192 --gpu max
+<span class="ok">✔</span> model loaded
+<span class="p">$</span> lms server start --bind 0.0.0.0
+<span class="ok">✔</span> listening on :1234
+
+<span class="c"># ${esc(h.term_comment_cockpit)}</span>
+<span class="ok">✔</span> ${esc(h.term_speech)}   <span class="ok">✔</span> ${esc(h.term_voice)}
+<span class="ok">✔</span> ${esc(h.term_brain)}
+VEGA: ${esc(h.term_vega)}<span class="caret"></span></pre>
+      </div></div>
+    </div>
+    <div class="lab">
+      ${labCard(1, 'Install-LM-Studio-Linux', 2)}
+      ${labCard(2, 'Install-LM-Studio-Windows', 1)}
+      ${labCard(3, 'AMD-RX-7800XT-LLM-Setup', 3)}
+      ${labCard(4, 'LM-Studio-Ubuntu-Server', 4)}
+    </div>
+    <p class="lab-key">${esc(h.lab_key)} <a href="${href('cloud-llm-options')}">${esc(h.lab_cloud)}</a></p>
+  </div>
+</section>
+
+<section id="see-it">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">${esc(h.video_eyebrow)}</span>
+      <h2>${inline(h.video_title)}</h2>
+    </div>
+    <div class="panel video-frame reveal"><div class="panel-in">
+      <a class="yt" href="https://www.youtube.com/watch?v=fo9oIDTzJAs" data-id="fo9oIDTzJAs" aria-label="${esc(nav.video_play)}" style="background-image:url('https://i.ytimg.com/vi/fo9oIDTzJAs/maxresdefault.jpg')">
+        <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+    </div></div>
+  </div>
+</section>
+
+<section id="community" class="ships-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">${esc(h.comm_eyebrow)}</span>
+      <h2>${inline(h.comm_title)}</h2>
+      <p>${esc(h.comm_lede)}</p>
+    </div>
+    <div class="comm">
+      ${commCard('matrix', LINKS.matrix)}
+      ${commCard('youtube', LINKS.youtube)}
+      ${commCard('github', LINKS.github)}
+      ${commCard('support', LINKS.patreon)}
+    </div>
+    <p class="comm-more"><a href="${href('Matrix-How-To')}">${esc(h.comm_matrix_howto)}</a> · <a href="${LINKS.donate}">${esc(nav.link_donate)}</a></p>
+  </div>
+</section>
+</main>
+
+${footer(ctx)}
+
+${palette(ctx)}
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(locale.outDir, 'index.html'), html, 'utf8');
+    console.log(`  [${locale.code}] index.html`);
+    return { canonical, title: h.meta_title };
+}
+
+/* ── hand-written app pages ──────────────────────────────── */
+
+const APP_PAGES = ['test', 'ops-aec9172a'];
+
+// _page.html: an optional leading <!-- key: value --> block (title, description, canonical, robots,
+// section), any <style> blocks (moved into <head>), then the page body, scripts included.
+function renderAppPage(ctx, folder) {
+    const srcFile = path.join(ROOT, folder, '_page.html');
+    if (!fs.existsSync(srcFile)) { console.log(`  ${folder}/_page.html not found, skipping`); return; }
+    let src = fs.readFileSync(srcFile, 'utf8');
+    let meta = {};
+    const m = src.match(/^\s*<!--([\s\S]*?)-->/);
+    if (m) { meta = parseKeyValues(m[1]); src = src.slice(m[0].length); }
+    const styles = [];
+    src = src.replace(/<style>[\s\S]*?<\/style>\s*/g, st => { styles.push(st.trim()); return ''; });
+
+    const html = `${head(ctx, { title: `${meta.title || folder} · Elite Intel`, description: meta.description || '',
+        canonical: meta.canonical, page: null, robots: meta.robots, extraHead: styles.join('\n') })}
+<body class="app-page${meta.section ? ` sec-${meta.section}` : ''}" ${bodyAttrs(ctx)}>
+${header(ctx, { page: null, section: meta.section || null, solid: true, menuTarget: '.main-nav' })}
+
+<main class="app-main" id="content">
+${src.trim()}
+</main>
+
+${footer(ctx)}
+
+${palette(ctx)}
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(ROOT, folder, 'index.html'), html, 'utf8');
+    console.log(`  ${folder}/index.html`);
+}
+
+/* ── search index ────────────────────────────────────────── */
+
+function writeSearchIndex(ctx, entries) {
+    const sections = Object.fromEntries(SECTIONS.map(s => [s.key, ctx.secTitle(s)]));
+    const data = { sections, pages: entries };
+    fs.writeFileSync(path.join(ctx.locale.outDir, 'search-index.js'),
+        `window.SEARCH_INDEX=${JSON.stringify(data)};\n`, 'utf8');
+    console.log(`  [${ctx.locale.code}] search-index.js`);
 }
 
 /* ── sitemap ─────────────────────────────────────────────── */
 
 function buildSitemap(allPages) {
-    // allPages: array of { page, locales: [{code, url}] }
-    // Use hreflang xhtml entries for SEO
-    const entries = allPages.map(({ page, localeUrls }) => {
+    const entries = allPages.map(({ localeUrls }) => {
         const alts = localeUrls.map(({ hreflang, url }) =>
             `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${url}"/>`
         ).join('\n');
         // Primary URL is English; a page that exists only in some locales (mid-translation) uses
         // whichever locale does have it rather than failing the whole build.
         const primary = localeUrls.find(l => l.hreflang === 'en') || localeUrls[0];
-        const primaryUrl = primary.url;
-        return `  <url>\n    <loc>${primaryUrl}</loc>\n${alts}\n  </url>`;
+        return `  <url>\n    <loc>${primary.url}</loc>\n${alts}\n  </url>`;
     }).join('\n');
 
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -461,11 +979,9 @@ ${entries}
 /* ── clean old generated files ───────────────────────────── */
 
 function cleanOutputs() {
-    // Remove all .html files at ROOT
     for (const f of fs.readdirSync(ROOT)) {
-        if (f.endsWith('.html')) fs.unlinkSync(path.join(ROOT, f));
+        if (f.endsWith('.html') || f === 'search-index.js') fs.unlinkSync(path.join(ROOT, f));
     }
-    // Remove and recreate locale subdirs
     for (const loc of LOCALES) {
         if (loc.code === 'en') continue;
         if (fs.existsSync(loc.outDir)) fs.rmSync(loc.outDir, { recursive: true, force: true });
@@ -483,38 +999,51 @@ async function buildLocale(locale, marked, sitemapIndex, availability) {
         return;
     }
 
-    const nav      = loadNavLabels(wikiDir);
-    const titleMap = buildTitleMap(wikiDir);
+    const ctx = makeContext(locale, availability);
+    const track = (page, url) => {
+        if (!sitemapIndex.has(page)) sitemapIndex.set(page, []);
+        sitemapIndex.get(page).push({ hreflang: locale.hreflang, url });
+    };
+    const search = [];
+
+    const home = renderHome(ctx);
+    track('Home', home.canonical);
+    search.push({ t: ctx.label('Home'), u: ctx.href('Home'), s: 'ei', h: [] });
 
     const mdFiles = fs.readdirSync(wikiDir)
         .filter(f => f.endsWith('.md') && !SKIP.has(path.basename(f, '.md')));
-    // Which pages this locale actually has, so the sidebar can fall back to English for the rest.
-    const localePages = new Set(mdFiles.map(f => path.basename(f, '.md')));
 
     for (const file of mdFiles) {
-        const page   = path.basename(file, '.md');
-        const isHome = page === 'Home';
+        const page = path.basename(file, '.md');
 
         let md = fs.readFileSync(path.join(wikiDir, file), 'utf8');
-        md = preprocessMd(md);
+        md = preprocessMd(md, ctx.nav);
 
         const title       = extractTitle(md) || page.replace(/-/g, ' ');
         const description = extractDescription(md);
-        const outFile     = isHome ? 'index.html' : `${page}.html`;
-        const canonical   = isHome ? urlBase : `${urlBase}${page}.html`;
+        const canonical   = `${urlBase}${page}.html`;
 
-        let body = marked.parse(md);
-        body = postprocessHtml(body, assetBase);
+        let body = postprocessHtml(marked.parse(md), assetBase);
+        const taken = takeH1(body);
+        const anchored = anchorHeadings(taken.html);
+        const pageTitle = taken.h1 ? stripTags(taken.h1) || title : title;
 
-        const html = renderPage({ title, description, canonical, body, activePage: page, locale, page, nav, titleMap, localePages, availability });
-        fs.writeFileSync(path.join(outDir, outFile), html, 'utf8');
+        const html = renderDocPage(ctx, { page, title: pageTitle, h1: taken.h1, description, canonical, body: anchored.html, toc: anchored.toc });
+        fs.writeFileSync(path.join(outDir, `${page}.html`), html, 'utf8');
+        track(page, canonical);
+        search.push({ t: ctx.label(page), u: `${page}.html`, s: SECTION_OF.get(page) || 'ei', h: anchored.toc.map(x => [x.text, x.id]) });
 
-        // Track for sitemap
-        if (!sitemapIndex.has(page)) sitemapIndex.set(page, []);
-        sitemapIndex.get(page).push({ hreflang: locale.hreflang, url: canonical });
-
-        console.log(`  [${code}] ${outFile}`);
+        console.log(`  [${code}] ${page}.html`);
     }
+
+    // Pages this locale has not translated: search them in English rather than not at all.
+    const have = new Set(search.map(e => e.u));
+    for (const page of ORDER) {
+        if (!have.has(`${page}.html`) && !ctx.localePages.has(page)) {
+            search.push({ t: ctx.label(page), u: ctx.href(page), s: SECTION_OF.get(page), h: [] });
+        }
+    }
+    writeSearchIndex(ctx, search);
 }
 
 /* ── main ────────────────────────────────────────────────── */
@@ -526,7 +1055,6 @@ async function main() {
     console.log('Cleaning old output…');
     cleanOutputs();
 
-    // page → [{hreflang, url}]
     const sitemapIndex = new Map();
 
     // What each locale has, computed before any page is rendered: the locale switcher on page X
@@ -537,7 +1065,9 @@ async function main() {
         await buildLocale(locale, marked, sitemapIndex, availability);
     }
 
-    // Build sitemap
+    const en = LOCALES.find(l => l.code === 'en');
+    for (const folder of APP_PAGES) renderAppPage(makeContext(en, availability, '../'), folder);
+
     const allPages = Array.from(sitemapIndex.entries()).map(([page, localeUrls]) => ({ page, localeUrls }));
     fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(allPages), 'utf8');
     console.log('  sitemap.xml');
