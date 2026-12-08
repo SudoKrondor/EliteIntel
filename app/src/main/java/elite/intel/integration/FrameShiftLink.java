@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import elite.intel.ai.mouth.VocalisationHandle;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.eventbus.GameEventBus;
+import elite.intel.gameapi.GameLanguage;
 import elite.intel.i18n.Language;
 import elite.intel.util.StringUtls;
 import org.apache.logging.log4j.LogManager;
@@ -30,6 +31,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -125,7 +127,7 @@ public final class FrameShiftLink {
             .map(FrameShiftLink::announcementCode).collect(Collectors.joining(", "));
 
     private static final Pattern PAGE_ID = Pattern.compile("[A-Za-z0-9_-]{1,32}");
-    private static final Pattern LABEL_UNSAFE = Pattern.compile("[^\\p{L}\\p{N} &'./()-]");
+    private static final Pattern LABEL_UNSAFE = Pattern.compile("[^\\p{L}\\p{N} &'\u2019./()-]");
     private static final Pattern SPACES = Pattern.compile("\\s+");
     private static final Pattern CONTROL = Pattern.compile("\\p{Cntrl}");
     /**
@@ -146,7 +148,8 @@ public final class FrameShiftLink {
     private static final FrameShiftLink INSTANCE = new FrameShiftLink(DEFAULT_TIMEOUT, DEFAULT_SEARCH_TIMEOUT,
             new MouthSpeech(), System::nanoTime,
             connected -> GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse(
-                    connected ? "handler.frameshift.connected" : "handler.frameshift.disconnected"))));
+                    connected ? "handler.frameshift.connected" : "handler.frameshift.disconnected"))),
+            () -> GameLanguage.getInstance().language());
 
     /** One connected program, as the socket sees it: something to send text to. Identity is the connection. */
     public interface Peer {
@@ -221,8 +224,12 @@ public final class FrameShiftLink {
     /**
      * What FrameShift found: the material, the range the list covers, and the systems in FrameShift's order -
      * the order its HGE Finder shows them, which the overlay numbers.
+     *
+     * @param material     the declared name the search was asked for, English
+     * @param materialName the material as the game client names it, for the card; the declared name when FrameShift
+     *                     gave none
      */
-    public record HgeSearch(String material, int rangeLy, List<HgeSystem> systems) {
+    public record HgeSearch(String material, String materialName, int rangeLy, List<HgeSystem> systems) {
         public HgeSearch {
             systems = List.copyOf(systems);
         }
@@ -261,7 +268,7 @@ public final class FrameShiftLink {
      * A module the build still needs bought.
      *
      * @param symbol the game's module symbol, matched case-insensitively against outfitting listings
-     * @param name   FrameShift's English catalogue name, for the overlay
+     * @param name   the module as the game client names it ({@link #buildParts}), for the overlay
      * @param rating the class letter, or null for bulkheads
      * @param mount  {@code F}, {@code G} or {@code T} for a weapon, otherwise null
      */
@@ -456,6 +463,7 @@ public final class FrameShiftLink {
     private final Speech speech;
     private final LongSupplier nanoClock;
     private final Consumer<Boolean> connectionNotice;
+    private final Supplier<Optional<Language>> clientLanguage;
     private final Map<String, Pending> pending = new ConcurrentHashMap<>();
     /** Accepted announcements by FrameShift's id, until each leaves the speech queue. */
     private final Map<String, SpokenLine> unfinished = new ConcurrentHashMap<>();
@@ -473,14 +481,23 @@ public final class FrameShiftLink {
      * @param connectionNotice told {@code true} when FrameShift registers with none registered before, and
      *                         {@code false} when FrameShift itself drops the registered connection; the app's
      *                         says so aloud, so the commander knows whether "open ... in FrameShift" can work
+     * @param clientLanguage   the game client's language, which FrameShift names modules and materials in; empty
+     *                         while no journal has said
      */
     FrameShiftLink(Duration timeout, Duration searchTimeout, Speech speech, LongSupplier nanoClock,
-                   Consumer<Boolean> connectionNotice) {
+                   Consumer<Boolean> connectionNotice, Supplier<Optional<Language>> clientLanguage) {
         this.timeout = timeout;
         this.searchTimeout = searchTimeout;
         this.speech = speech;
         this.nanoClock = nanoClock;
         this.connectionNotice = connectionNotice;
+        this.clientLanguage = clientLanguage;
+    }
+
+    /** With no client language known, so FrameShift answers in English. */
+    FrameShiftLink(Duration timeout, Duration searchTimeout, Speech speech, LongSupplier nanoClock,
+                   Consumer<Boolean> connectionNotice) {
+        this(timeout, searchTimeout, speech, nanoClock, connectionNotice, Optional::empty);
     }
 
     /** Page openings and searches share one timeout, which is all a test needs. */
@@ -580,6 +597,7 @@ public final class FrameShiftLink {
         JsonObject arguments = new JsonObject();
         arguments.addProperty("material", declared.get());
         rangeLy.ifPresent(range -> arguments.addProperty("radius", range));
+        addLanguage(arguments);
         return switch (call(reg.peer(), FIND_HGE_TOOL, arguments, searchTimeout)) {
             case Reply.Answered answered when isOk(answered.message()) -> found(answered.message(), declared.get(), rangeLy);
             case Reply.Answered answered -> {
@@ -628,6 +646,7 @@ public final class FrameShiftLink {
         JsonObject arguments = new JsonObject();
         arguments.addProperty("buildId", buildId);
         if (shipId != null && shipId >= 0) arguments.addProperty("shipId", shipId);
+        addLanguage(arguments);
         return switch (call(reg.peer(), BUILD_PARTS_TOOL, arguments, timeout)) {
             case Reply.Answered answered when isOk(answered.message()) -> parts(data(answered.message()));
             case Reply.Answered answered -> {
@@ -964,7 +983,19 @@ public final class FrameShiftLink {
             if (systems.stream().anyMatch(s -> s.name().equalsIgnoreCase(name.strip()))) continue;
             systems.add(new HgeSystem(name.strip(), distance));
         }
-        return new HgeResult.Found(new HgeSearch(material, range, systems));
+        return new HgeResult.Found(new HgeSearch(material, cleanLabel(string(data, "materialName"), material), range,
+                systems));
+    }
+
+    /**
+     * Names the game client's language, so FrameShift answers module and material names as the game shows them.
+     * Left out while it is not known, or is one the game client does not ship in, which FrameShift would refuse:
+     * FrameShift then answers in English.
+     */
+    private void addLanguage(JsonObject arguments) {
+        clientLanguage.get()
+                .filter(GameLanguage.CLIENT_LANGUAGE_SET::contains)
+                .ifPresent(language -> arguments.addProperty("language", announcementCode(language)));
     }
 
     /** A text message from a connected program. Anything not addressed to this link is ignored. */

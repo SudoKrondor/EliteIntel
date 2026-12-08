@@ -89,7 +89,8 @@ the user chose in FrameShift. Elite Intel translates nothing FrameShift sends.
 the prompt is English, and the alias phrases match English values. Display names travel beside them.
 
 **Retrofit of the built tools**, as the first piece of work once FrameShift's localization is in. FrameShift's side
-**built 2026-12-08** (`2.0.0-elite-intel-integration`), Elite Intel's side next; the protocol is in
+**built 2026-12-08** (`2.0.0-elite-intel-integration`), Elite Intel's the same day (`V2.0-frameshift-integration`,
+routing checked in German, see `FrameShiftOpenPageCommand.NAMED`); the protocol is in
 [FrameShiftIntegration.md](FrameShiftIntegration.md#languages). Module names come from the game's own journal names
 first, then EDDI's translations, then English (decided 2026-12-08: FrameShift had no module translations at all).
 

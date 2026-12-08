@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -43,6 +44,9 @@ public class GameLanguage {
             "spanish", Language.ES,
             "russian", Language.RU,
             "portuguese", Language.PTBZ);
+
+    /** The six languages the game client ships in, so the only ones {@link #language()} can be. */
+    public static final Set<Language> CLIENT_LANGUAGE_SET = Set.copyOf(CLIENT_LANGUAGES.values());
 
     private static volatile GameLanguage instance;
 

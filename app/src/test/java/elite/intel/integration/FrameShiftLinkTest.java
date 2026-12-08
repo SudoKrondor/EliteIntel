@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -164,6 +165,12 @@ class FrameShiftLinkTest {
         assertTrue(pages.getFirst().label().length() <= FrameShiftLink.MAX_LABEL_LENGTH);
         assertFalse(pages.getFirst().label().contains("<"));
         assertEquals("nolabel", pages.get(1).label());
+    }
+
+    @Test
+    void labelsKeepTheirApostrophesStraightOrTypographic() {
+        assertEquals("Vue d'ensemble", FrameShiftLink.cleanLabel("Vue d'ensemble", "overview"));
+        assertEquals("Vue d\u2019ensemble", FrameShiftLink.cleanLabel("Vue d\u2019ensemble", "overview"));
     }
 
     @Test
@@ -398,6 +405,23 @@ class FrameShiftLinkTest {
         assertEquals(List.of(true), notices, "the replaced connection closing is not a disconnect");
         noticed.onClose(second, true);
         assertEquals(List.of(true, false), notices);
+    }
+
+    @Test
+    void aLanguageChangeReRegistersSilentlyAndKeepsLinesInFlight() {
+        List<Boolean> notices = new CopyOnWriteArrayList<>();
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, notices::add);
+        FakePeer peer = new FakePeer();
+        noticed.onMessage(peer, REGISTER);
+        noticed.onMessage(peer, announce("a1", "Hello"));
+
+        noticed.onMessage(peer, REGISTER.replace("\"Materials\"", "\"Materialien\"").replace("\"Dashboard\"", "\"Übersicht\""));
+
+        assertEquals(List.of("Materialien", "Übersicht"), noticed.pages().stream().map(Page::label).toList());
+        assertEquals(List.of(true), notices, "the user changing FrameShift's language is not a new connection");
+        assertTrue(peer.last().get("speechLifecycle").getAsBoolean());
+        speech.lines.getLast().handle().complete();
+        assertEquals(1, finished(peer).size(), "a line accepted before the change still reports its end");
     }
 
     @Test
@@ -779,6 +803,73 @@ class FrameShiftLinkTest {
         assertEquals(200, arguments.get("radius").getAsInt());
     }
 
+    /** A link whose game client runs in {@code client}. */
+    private FrameShiftLink linkInClientLanguage(Language client) {
+        return new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, connected -> { },
+                () -> Optional.of(client));
+    }
+
+    @Test
+    void theHgeCallNamesTheGameClientsLanguage() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> german.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertEquals("Pharmaceutical Isolators", arguments.get("material").getAsString(), "the material stays English");
+    }
+
+    @Test
+    void brazilianPortugueseIsNamedAsFrameShiftSpellsIt() throws Exception {
+        FrameShiftLink brazilian = linkInClientLanguage(Language.PTBZ);
+        FakePeer peer = new FakePeer();
+        brazilian.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> brazilian.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertEquals("pt-BR", peer.awaitToolCall().getAsJsonObject("arguments").get("language").getAsString());
+    }
+
+    @Test
+    void aLanguageTheGameClientDoesNotShipInIsLeftOut() throws Exception {
+        FrameShiftLink italian = linkInClientLanguage(Language.IT);
+        FakePeer peer = new FakePeer();
+        italian.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> italian.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertFalse(peer.awaitToolCall().getAsJsonObject("arguments").has("language"),
+                "FrameShift refuses a language the game does not ship in");
+    }
+
+    @Test
+    void withNoClientLanguageKnownNoneIsSent() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> link.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertFalse(peer.awaitToolCall().getAsJsonObject("arguments").has("language"));
+    }
+
+    @Test
+    void theCardNamesTheMaterialAsTheClientDoesOrElseAsDeclared() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult named = answerHge(peer, OptionalInt.empty(), """
+                {"material":"Pharmaceutical Isolators","materialName":"Pharmazeutische\\n<Isolatoren>","radius":250,
+                 "systems":[{"name":"La Rochelle","distance":16.1}]}""");
+        FrameShiftLink.HgeSearch search = assertInstanceOf(FrameShiftLink.HgeResult.Found.class, named).search();
+        assertEquals("Pharmaceutical Isolators", search.material());
+        assertEquals("Pharmazeutische Isolatoren", search.materialName(), "cleaned as any label is");
+
+        peer.sent.clear();
+        FrameShiftLink.HgeResult unnamed = answerHge(peer, OptionalInt.empty(), """
+                {"material":"Pharmaceutical Isolators","radius":250,"systems":[{"name":"La Rochelle","distance":16.1}]}""");
+        assertEquals("Pharmaceutical Isolators",
+                assertInstanceOf(FrameShiftLink.HgeResult.Found.class, unnamed).search().materialName());
+    }
+
     @Test
     void aMaterialNotDeclaredSendsNothing() {
         FakePeer peer = new FakePeer();
@@ -977,6 +1068,16 @@ class FrameShiftLinkTest {
         assertEquals(16179531 + 1 + 56000 + 1, parts.cost());
         assertEquals("Borann", parts.inStorage().getFirst().system());
         assertNull(parts.inStorage().get(1).system(), "a system name that is not one is dropped, not cleaned");
+    }
+
+    @Test
+    void buildPartsNameTheGameClientsLanguage() throws Exception {
+        FrameShiftLink french = linkInClientLanguage(Language.FR);
+        FakePeer peer = new FakePeer();
+        french.onMessage(peer, REGISTER_BUILDS);
+
+        CompletableFuture.supplyAsync(() -> french.buildParts("b-1", 12));
+        assertEquals("fr", peer.awaitToolCall().getAsJsonObject("arguments").get("language").getAsString());
     }
 
     @Test

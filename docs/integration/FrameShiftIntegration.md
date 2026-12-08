@@ -246,7 +246,10 @@ tests can check what was spoken, settle lines and step the rate window without a
 
 ## Languages
 
-**Status:** FrameShift's side built 2026-12-08 (`2.0.0-elite-intel-integration`), Elite Intel's side not yet.
+**Status:** built on both sides 2026-12-08 (FrameShift `2.0.0-elite-intel-integration`, Elite Intel
+`V2.0-frameshift-integration`). Elite Intel sends `language` on every call that takes it, from `GameLanguage`, and
+leaves it out while no journal has named the client language. `materialName` is the HGE card's subtitle, and part
+names go on `BuildPartsCard` as they come. A label keeps a typographic apostrophe (`’`) as well as a straight one.
 
 Two kinds of name cross the socket, and each follows the screen the user sees it on:
 

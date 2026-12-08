@@ -98,10 +98,18 @@ class HgeCandidatesCardTest {
         assertEquals("16,1 Lj", HgeCandidatesCard.lightYears(16.1));
     }
 
+    @Test
+    void theMaterialIsNamedAsTheGameClientNamesIt() {
+        HgeSearch german = new HgeSearch("Pharmaceutical Isolators", "Pharmazeutische Isolatoren", 200,
+                search(1).systems());
+
+        assertTrue(HgeCandidatesCard.card(german, 0).orElseThrow().subtitle().startsWith("PHARMAZEUTISCHE ISOLATOREN"));
+    }
+
     private static HgeSearch search(int count) {
         List<HgeSystem> systems = IntStream.rangeClosed(1, count)
                 .mapToObj(i -> new HgeSystem("System " + i, 10.5 + i - 1))
                 .toList();
-        return new HgeSearch("Pharmaceutical Isolators", 200, systems);
+        return new HgeSearch("Pharmaceutical Isolators", "Pharmaceutical Isolators", 200, systems);
     }
 }
