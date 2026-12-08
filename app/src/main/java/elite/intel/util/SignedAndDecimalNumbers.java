@@ -27,7 +27,7 @@ public final class SignedAndDecimalNumbers {
     }
 
     public static String inWords(String text, Language language) {
-        return inWords(text, language, false);
+        return inWords(text, language, false, false);
     }
 
     /**
@@ -35,10 +35,29 @@ public final class SignedAndDecimalNumbers {
      * unreliably; the default keeps whole numbers untouched because Elite system names contain meaningful IDs.
      */
     public static String inWordsIncludingWholeNumbers(String text, Language language) {
-        return inWords(text, language, true);
+        return inWords(text, language, true, false);
     }
 
-    private static String inWords(String text, Language language, boolean includeWholeNumbers) {
+    /**
+     * Spells signed and decimal numbers while rendering ICU component boundaries as spaces.
+     * The Italian component-spaces option is meaningful only for {@link Language#IT}; it is a no-op
+     * for all other languages.
+     */
+    public static String inWordsWithItalianComponentSpaces(String text, Language language) {
+        return inWords(text, language, false, true);
+    }
+
+    /**
+     * Spells standalone whole numbers, signed numbers, and decimal numbers while rendering ICU component
+     * boundaries as spaces. The Italian component-spaces option is meaningful only for {@link Language#IT};
+     * it is a no-op for all other languages.
+     */
+    public static String inWordsIncludingWholeNumbersWithItalianComponentSpaces(String text, Language language) {
+        return inWords(text, language, true, true);
+    }
+
+    private static String inWords(String text, Language language, boolean includeWholeNumbers,
+                                  boolean italianComponentSpaces) {
         if (text == null || text.isEmpty()) return text;
         Matcher matcher = SIGNED_OR_DECIMAL.matcher(text);
         StringBuilder spoken = new StringBuilder();
@@ -48,7 +67,9 @@ public final class SignedAndDecimalNumbers {
             if (!includeWholeNumbers && !negative && fraction == null) continue;
             BigDecimal value = new BigDecimal(matcher.group(2) + (fraction == null ? "" : "." + fraction));
             BigDecimal signed = negative ? value.negate() : value;
-            String words = NumberWords.ofWritten(signed, language);
+            String words = italianComponentSpaces
+                    ? NumberWords.ofWrittenWithItalianComponentSpaces(signed, language)
+                    : NumberWords.ofWritten(signed, language);
             matcher.appendReplacement(spoken, Matcher.quoteReplacement(words));
         }
         matcher.appendTail(spoken);
