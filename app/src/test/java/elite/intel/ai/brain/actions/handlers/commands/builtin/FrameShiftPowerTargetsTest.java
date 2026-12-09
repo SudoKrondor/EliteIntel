@@ -83,7 +83,7 @@ class FrameShiftPowerTargetsTest {
     void theListCommandsAreOfferedWhileTheListIsHeldOrOnScreenAndStepAsideForAnother() {
         NavigateToPowerTargetCommand navigate = new NavigateToPowerTargetCommand();
         ClosePowerTargetsListCommand close = new ClosePowerTargetsListCommand();
-        NextPowerTargetsPageCommand next = new NextPowerTargetsPageCommand();
+        NextListPageCommand next = new NextListPageCommand();
         assertFalse(navigate.isVisibleForLLM(null));
         assertFalse(close.isVisibleForLLM(null));
 

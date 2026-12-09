@@ -65,7 +65,7 @@ class FrameShiftEngineersTest {
     void theListCommandsAreOfferedWhileTheListIsHeldOrOnScreen() {
         NavigateToEngineerCommand navigate = new NavigateToEngineerCommand();
         CloseEngineersListCommand close = new CloseEngineersListCommand();
-        NextEngineersPageCommand next = new NextEngineersPageCommand();
+        NextListPageCommand next = new NextListPageCommand();
         assertFalse(navigate.isVisibleForLLM(null));
         assertFalse(close.isVisibleForLLM(null));
 

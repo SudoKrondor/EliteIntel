@@ -34,7 +34,7 @@ The next slice does not wait for it (decided 2026-12-08). Each slice records whe
 | 3 | Find an engineer for a fitted module, and fly there. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed, live test pending | M |
 | 4 | "Take me there" after a FrameShift market alert. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
 | 5 | Powerplay saved targets: list and navigate. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
-| 6 | Favourite systems and stations: list and navigate | S |
+| 6 | Favourite systems and stations: list and navigate. **Shelved 2026-12-08**, see [Shelved](#shelved) | S |
 
 Slice 2 is the big one. Engineering is the largest thing FrameShift knows and Elite Intel does not: Elite Intel's
 `EngineerProgressSubscriber` is an empty stub. Slice 3 reuses slice 2's engineer data. Slices 4 to 6 stand alone and
@@ -273,8 +273,9 @@ its modules off, and the materials list matches FrameShift's Engineering Planner
 ## Slice 3. Find an engineer for a module
 
 **Built 2026-12-08**, live test pending. EN routing diagnostic 2026-12-08: every command passed, the find command
-with the right module and grade, after one phrase fix ("scroll engineers down"). A bare "next page" belongs to the
-bookmark list, so it does not turn this list, as it does not turn the HGE, builds or routes lists either. The
+with the right module and grade, after one phrase fix ("scroll engineers down"). A bare "next page" then belonged
+to the bookmark list alone; since 2026-12-08 one "next page" and "previous page" turn whichever numbered list is on
+screen (`next_list_page`, `previous_list_page` replaced the twelve per-list page commands). The
 contract is in [FrameShiftIntegration.md](FrameShiftIntegration.md#find-an-engineer) and FrameShift's `docs/ELITE-INTEL.md`.
 What changed while building it:
 
@@ -409,6 +410,8 @@ not sent. At most 50.
 
 ## Slice 6. Favourite systems and stations
 
+**Shelved 2026-12-08, not built.** Why is in [Shelved](#shelved). The sketch is kept for when it is taken up.
+
 FrameShift keeps favourite systems and stations (`favoriteSystems`, `favoriteStations` in `src/lib/store.ts`). Elite
 Intel has its own location bookmarks, but those are bodies and surface points marked by voice. FrameShift's are what
 the user starred while planning.
@@ -431,6 +434,7 @@ favourite. If it keeps names only, Elite Intel plots by name, as it does for a n
 | Exobiology predictions | Later. Elite Intel's biome analysis is often off the mark, and FrameShift has a condition table of 91 species checked against OD Explorer's prediction code. When we take it up: score Elite Intel, FrameShift's table and OD Explorer's conditions against real scans in the journal archive, then decide between asking FrameShift when coupled and a table of Elite Intel's own for stand-alone use. OD Explorer is a desktop app (WarmedxMints/OD-Explorer), not a service, so stand-alone means our own table: check its licence first. |
 | FrameShift's material sites, with surface coordinates | Elite Intel could fly to a site and guide the SRV to it, but FrameShift ships 10 sites, and whether users record their own is unknown: the project is about three months old, has no telemetry and few users yet. Its 2.0 release is promoted on our YouTube channel. Revisit when there are users to ask. Material trades are not shelved: they are in slice 2. |
 | Market alerts the user notices while playing | Not part of this integration. FrameShift shows a market alert only as a pop-up in its own window, so a user in the game knows of it only if that window is in view, and "take me there" (slice 4) is only as useful as that. A pop-up that raises FrameShift's window would take focus from the game, which is unacceptable for anyone not running FrameShift on a second screen; speaking the alert in the ship's voice is the likely way, and it is a change to FrameShift's alerts, not to the protocol. |
+| Favourite systems and stations (slice 6) | FrameShift's favourites are too thin to list. A favourite system is a name only, with no address, starred on the panel of the system the user is in. A favourite station is stored as `System:MarketID`, without its name when it has a market id, starred only while docked there. FrameShift never lists them: the stars are toggles in two places, with no favourites page. They are in FrameShift's app-wide settings, so every game account shares them. And a separate "favourites" list would compete with Elite Intel's "show my bookmarks", "navigate to bookmark N" and the bookmark list's bare "next page". Revisit if FrameShift gets a favourites list that keeps addresses and station names; then weigh merging them into the bookmark list, with no new phrases, against a list of their own. |
 | Checking EDData's system address | FrameShift's second market source (`api.eddata.dev`, since FrameShift's 2026-10-16 commodity providers) is unknown to us: what it is and how accurate it is. Slice 4 reads a `systemAddress` field from it by an assumed name. A row without one sends no destination, so the worst case is that EDData alerts never offer "take me there". Check a live EDData answer, or drop the read and keep Spansh's `system_id64` only. |
 
 ## Left out, and why

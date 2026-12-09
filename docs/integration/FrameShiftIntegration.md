@@ -351,7 +351,7 @@ The commands that work the list:
 |---|---|
 | `navigate_to_hge_candidate` | while a list is held, unless the bookmark card is on screen |
 | `show_hge_candidates` | while a list is held and its card is not on screen |
-| `next_hge_candidates_page`, `previous_hge_candidates_page`, `close_hge_candidates` | while its card is on screen |
+| `next_list_page`, `previous_list_page` (shared by every numbered list), `close_hge_candidates` | while its card is on screen |
 
 A numbered list on screen owns "navigate to number 3". While the HGE card is up, `navigate_to_location_bookmark` is
 not offered, and while the bookmark card is up, `navigate_to_hge_candidate` is not.
@@ -440,7 +440,7 @@ name. A reply without `fid`, or a parts reply without its build, is refused as `
 | "show my ship builds" | `show_frameshift_ship_builds` | A numbered overlay card (`ShipBuildsCard`). Builds made from the ship being flown come first. |
 | "get parts for build 2" | `get_parts_for_frameshift_build` | `frameshift_build_parts` for that build, then the shop search below. Offered while a builds list is held. |
 | "use FrameShift to get parts for this ship" | `get_frameshift_parts_for_current_ship` | Lists this hull's builds. The one made from this ShipID is used; otherwise a single build of the hull is used. Several go on the numbered card. None means "no FrameShift build for this ship", and FrameShift opens its Build Planner. |
-| "next builds page", "previous builds page", "close the builds list" | `next_ship_builds_page`, `previous_ship_builds_page`, `close_ship_builds` | While the builds card is on screen. Closing it keeps the numbers working. |
+| "next page", "previous builds page", "close the builds list" | `next_list_page`, `previous_list_page` (shared by every numbered list), `close_ship_builds` | While the builds card is on screen. Closing it keeps the numbers working. |
 | "clear the shopping list" | `close_build_parts_list` | While the shopping list has parts on it. |
 
 Builds are picked by number, as bookmarks are. The names are the user's own text, are often alike ("Anaconda core
@@ -589,7 +589,7 @@ route would cost Spansh as many calls. FrameShift warns at import that a CSV rou
 |---|---|---|
 | "list FrameShift routes" | `show_frameshift_routes` | A numbered overlay card (`FrameShiftRoutesCard`), each row the route's name and CARRIER or NEUTRON. |
 | "use FrameShift route 3" | `use_frameshift_route` | Reads the waypoints and flies the route (`FrameShiftRouteFlight`), below. Offered while a routes list is held. |
-| "next routes page", "previous routes page", "close the routes list" | `next_frameshift_routes_page`, `previous_frameshift_routes_page`, `close_frameshift_routes` | While the routes card is on screen. Closing it keeps the numbers working. |
+| "next page", "previous routes page", "close the routes list" | `next_list_page`, `previous_list_page` (shared by every numbered list), `close_frameshift_routes` | While the routes card is on screen. Closing it keeps the numbers working. |
 
 ### Flying a carrier route
 
@@ -865,7 +865,7 @@ refused as `invalid_result`. The call uses the 5-second page timeout.
 |---|---|---|
 | "who can engineer my FSD to grade 5?", "nearest engineer for my shields" | `find_frameshift_engineer` | The module named is matched against the fitted ones (below), and `frameshift_find_engineer` asked for its symbol. |
 | "navigate to engineer 2" | `navigate_to_engineer` | Plots the route to that engineer and sets the reminder. Offered while a list is held, unless the bookmark or HGE card is on screen. |
-| "next page of engineers", "previous engineer page" | `next_engineers_page`, `previous_engineers_page` | While the card is on screen. A bare "next page" is the bookmark list's phrase, as for the other lists. |
+| "next page", "next page of engineers", "previous engineer page" | `next_list_page`, `previous_list_page` | While the card is on screen. Shared by every numbered list: they turn whichever one is on screen. |
 | "close the engineer list" | `close_engineers_list` | Takes the card down. The list is kept, so a number still works. |
 
 **Which fitted module.** The model passes the module as the user named it, in English where it can. Elite Intel
@@ -973,7 +973,7 @@ unknown type or a bad address or distance is left out. Refusals: the shared `sim
 |---|---|---|
 | "show my Powerplay targets" | `show_frameshift_power_targets`: lists them on the card and says how many, and how many more FrameShift keeps when it has over 50 | While FrameShift declares the tool and the user is pledged (not while the pledge is unknown) |
 | "navigate to power target 2" | `navigate_to_power_target`: closes the card and plots the route, or says the ship is already there (by address; by name for a target without one) | While a list is held and no other numbered list is on screen |
-| "next page of power targets", "previous power target page" | `next_power_targets_page`, `previous_power_targets_page` | While the card is on screen |
+| "next page", "next page of power targets" | `next_list_page`, `previous_list_page` | While the card is on screen. Shared by every numbered list. |
 | "close the power target list" | `close_power_targets_list`: the list is kept, so the numbers still work | While the card is on screen |
 
 ### The card
@@ -981,6 +981,7 @@ unknown type or a bad address or distance is left out. Refusals: the shared `sim
 Titled POWERPLAY TARGETS under the power pledged to, a temporary card like the HGE candidates. Each row is the
 number, the system, HIGH or LOW (normal is not marked), what it was saved for, and the distance.
 
-The four numbered lists (bookmarks, HGE candidates, engineers, Powerplay targets) each have their own "navigate to
-... N"; each steps aside while another list is on screen (`NumberedCards`), so the list in front of the user owns
-"navigate to number 3".
+The four numbered lists with a "navigate to ... N" of their own (bookmarks, HGE candidates, engineers, Powerplay
+targets) each step aside while another of them is on screen (`NumberedCards`), so the list in front of the user owns
+"navigate to number 3". Every numbered list, the builds and routes too, shares one "next page" and "previous page"
+(`next_list_page`, `previous_list_page`): only one is on screen at a time, and that is the one turned.
