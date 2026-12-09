@@ -353,8 +353,9 @@ The commands that work the list:
 | `show_hge_candidates` | while a list is held and its card is not on screen |
 | `next_list_page`, `previous_list_page` (shared by every numbered list), `close_hge_candidates` | while its card is on screen |
 
-A numbered list on screen owns "navigate to number 3". While the HGE card is up, `navigate_to_location_bookmark` is
-not offered, and while the bookmark card is up, `navigate_to_hge_candidate` is not.
+A numbered list on screen owns "navigate to number 3" (`navigate_to_list_number`, shared by every numbered list). While
+the HGE card is up, `navigate_to_location_bookmark` is not offered, and while the bookmark card is up,
+`navigate_to_hge_candidate` is not.
 
 ## Ship-build parts
 
@@ -983,5 +984,6 @@ number, the system, HIGH or LOW (normal is not marked), what it was saved for, a
 
 The four numbered lists with a "navigate to ... N" of their own (bookmarks, HGE candidates, engineers, Powerplay
 targets) each step aside while another of them is on screen (`NumberedCards`), so the list in front of the user owns
-"navigate to number 3". Every numbered list, the builds and routes too, shares one "next page" and "previous page"
+"navigate to number 3": `navigate_to_list_number` hands the number to that list's own command, so it means exactly
+what "navigate to engineer 3" would. Every numbered list, the builds and routes too, shares one "next page" and "previous page"
 (`next_list_page`, `previous_list_page`): only one is on screen at a time, and that is the one turned.

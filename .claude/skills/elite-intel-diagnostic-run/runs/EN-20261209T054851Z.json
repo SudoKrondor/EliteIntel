@@ -1,0 +1,148 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "targeted",
+ "timestamp": "20261209T054851Z",
+ "records": [
+  {
+   "intent": "take me there",
+   "expectedId": "navigate_to_frameshift_destination",
+   "utterance": "Take me there.",
+   "dispatched": "navigate_to_frameshift_destination",
+   "pass": true
+  },
+  {
+   "intent": "take me there",
+   "expectedId": "navigate_to_frameshift_destination",
+   "utterance": "Plot a course to that market.",
+   "dispatched": "navigate_to_frameshift_destination",
+   "pass": true
+  },
+  {
+   "intent": "take me there",
+   "expectedId": "navigate_to_frameshift_destination",
+   "utterance": "Set a course for the system from that alert.",
+   "dispatched": "navigate_to_frameshift_destination",
+   "pass": true
+  },
+  {
+   "intent": "navigate to power target",
+   "expectedId": "navigate_to_power_target",
+   "utterance": "Plot a route to target number three.",
+   "dispatched": "navigate_to_power_target",
+   "pass": true
+  },
+  {
+   "intent": "navigate to power target",
+   "expectedId": "navigate_to_power_target",
+   "utterance": "Take me to the second Powerplay system on the list.",
+   "dispatched": "navigate_to_power_target",
+   "pass": true
+  },
+  {
+   "intent": "navigate to power target",
+   "expectedId": "navigate_to_power_target",
+   "utterance": "Navigate to number one.",
+   "dispatched": "speak",
+   "pass": false
+  },
+  {
+   "intent": "next page (power targets)",
+   "expectedId": "next_list_page",
+   "utterance": "Next page.",
+   "dispatched": "next_list_page",
+   "pass": true
+  },
+  {
+   "intent": "next page (power targets)",
+   "expectedId": "next_list_page",
+   "utterance": "Show me the rest of the list.",
+   "dispatched": "next_list_page",
+   "pass": true
+  },
+  {
+   "intent": "next page (power targets)",
+   "expectedId": "next_list_page",
+   "utterance": "Flip to the next page of targets.",
+   "dispatched": "next_list_page",
+   "pass": true
+  },
+  {
+   "intent": "previous page (power targets)",
+   "expectedId": "previous_list_page",
+   "utterance": "Previous page.",
+   "dispatched": "previous_list_page",
+   "pass": true
+  },
+  {
+   "intent": "previous page (power targets)",
+   "expectedId": "previous_list_page",
+   "utterance": "Go back a page.",
+   "dispatched": "cycle_previous_page",
+   "pass": false
+  },
+  {
+   "intent": "previous page (power targets)",
+   "expectedId": "previous_list_page",
+   "utterance": "Show me the previous page of the list.",
+   "dispatched": "previous_list_page",
+   "pass": true
+  },
+  {
+   "intent": "close power targets",
+   "expectedId": "close_power_targets_list",
+   "utterance": "Close the Powerplay targets.",
+   "dispatched": "close_power_targets_list",
+   "pass": true
+  },
+  {
+   "intent": "close power targets",
+   "expectedId": "close_power_targets_list",
+   "utterance": "Get that target list off my screen.",
+   "dispatched": "close_power_targets_list",
+   "pass": true
+  },
+  {
+   "intent": "close power targets",
+   "expectedId": "close_power_targets_list",
+   "utterance": "Hide the power targets list.",
+   "dispatched": "close_power_targets_list",
+   "pass": true
+  },
+  {
+   "intent": "next page (engineers)",
+   "expectedId": "next_list_page",
+   "utterance": "Next page.",
+   "dispatched": "next_list_page",
+   "pass": true
+  },
+  {
+   "intent": "next page (engineers)",
+   "expectedId": "next_list_page",
+   "utterance": "Show me more engineers.",
+   "dispatched": "next_list_page",
+   "pass": true
+  },
+  {
+   "intent": "previous page (engineers)",
+   "expectedId": "previous_list_page",
+   "utterance": "Page back.",
+   "dispatched": "cycle_previous_page",
+   "pass": false
+  },
+  {
+   "intent": "previous page (engineers)",
+   "expectedId": "previous_list_page",
+   "utterance": "Go back to the previous page of engineers.",
+   "dispatched": "previous_list_page",
+   "pass": true
+  },
+  {
+   "intent": "navigate to engineer",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Navigate to number two.",
+   "dispatched": "navigate_to_engineer",
+   "pass": true
+  }
+ ]
+}

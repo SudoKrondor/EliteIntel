@@ -1,6 +1,7 @@
 package elite.intel.ui.overlay;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -9,8 +10,8 @@ import java.util.function.BooleanSupplier;
  * it is: a commander says it of any numbered list and expects it to work.
  * <p>
  * Four of them have a "navigate to ... N" of their own (bookmarks, HGE candidates, engineers, Powerplay targets). The
- * list on screen owns "navigate to number N", so each of those commands steps aside while another of the four is on
- * screen.
+ * list on screen owns "navigate to number N" ({@link #navigableOnScreen()}), so each of those commands steps aside while
+ * another of the four is on screen.
  */
 public final class NumberedCards {
 
@@ -22,10 +23,18 @@ public final class NumberedCards {
         NO_LIST
     }
 
+    /** The numbered lists with a "navigate to ... N" of their own. */
+    public enum Navigable {
+        BOOKMARKS,
+        HGE_CANDIDATES,
+        ENGINEERS,
+        POWER_TARGETS
+    }
+
     private record Paged(BooleanSupplier open, BooleanSupplier next, BooleanSupplier previous) {
     }
 
-    private record Navigable(Object card, BooleanSupplier open) {
+    private record NavigableCard(Navigable kind, Object card, BooleanSupplier open) {
     }
 
     private NumberedCards() {
@@ -34,6 +43,11 @@ public final class NumberedCards {
     /** Whether a list with a "navigate to ... N" of its own, other than {@code card}, is on screen. */
     public static boolean anotherOpen(Object card) {
         return navigable().stream().anyMatch(c -> c.card() != card && c.open().getAsBoolean());
+    }
+
+    /** The list with a "navigate to ... N" of its own that is on screen, which "navigate to number N" goes to. */
+    public static Optional<Navigable> navigableOnScreen() {
+        return navigable().stream().filter(c -> c.open().getAsBoolean()).map(NavigableCard::kind).findFirst();
     }
 
     /** Whether any numbered list is on screen. */
@@ -51,13 +65,15 @@ public final class NumberedCards {
         return Turn.NO_LIST;
     }
 
-    private static List<Navigable> navigable() {
+    private static List<NavigableCard> navigable() {
         LocationBookmarkCard bookmarks = LocationBookmarkCard.getInstance();
         HgeCandidatesCard hge = HgeCandidatesCard.getInstance();
         EngineersCard engineers = EngineersCard.getInstance();
         PowerTargetsCard targets = PowerTargetsCard.getInstance();
-        return List.of(new Navigable(bookmarks, bookmarks::isOpen), new Navigable(hge, hge::isOpen),
-                new Navigable(engineers, engineers::isOpen), new Navigable(targets, targets::isOpen));
+        return List.of(new NavigableCard(Navigable.BOOKMARKS, bookmarks, bookmarks::isOpen),
+                new NavigableCard(Navigable.HGE_CANDIDATES, hge, hge::isOpen),
+                new NavigableCard(Navigable.ENGINEERS, engineers, engineers::isOpen),
+                new NavigableCard(Navigable.POWER_TARGETS, targets, targets::isOpen));
     }
 
     private static List<Paged> paged() {

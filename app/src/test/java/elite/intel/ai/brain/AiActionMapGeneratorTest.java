@@ -143,6 +143,7 @@ class AiActionMapGeneratorTest {
             // The FrameShift HGE search, and the numbered candidate list it leaves on the overlay.
             "frameshift_find_hge",
             "navigate_to_hge_candidate",
+            "navigate_to_list_number",
             "show_hge_candidates",
             "close_hge_candidates",
             // FrameShift ship builds: the numbered list, shopping for one, and the shopping list it leaves.
