@@ -2,6 +2,7 @@ package elite.intel.diagnostics;
 
 import elite.intel.ui.overlay.BuildEngineeringCard;
 import elite.intel.ui.overlay.BuildPartsCard;
+import elite.intel.ui.overlay.EngineersCard;
 import elite.intel.ui.overlay.ShipBuildsCard;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -23,11 +24,13 @@ class DiagnosticsSeedsTest {
         assertTrue(BuildPartsCard.getInstance().isShowing());
         assertTrue(BuildEngineeringCard.getInstance().isShowing());
         assertFalse(BuildEngineeringCard.getInstance().trades().isEmpty());
+        assertTrue(EngineersCard.getInstance().isOpen());
 
         assertTrue(DiagnosticsSeeds.apply("none"));
         assertFalse(ShipBuildsCard.getInstance().hasBuilds());
         assertFalse(BuildPartsCard.getInstance().isShowing());
         assertFalse(BuildEngineeringCard.getInstance().isShowing());
+        assertFalse(EngineersCard.getInstance().hasEngineers());
     }
 
     @Test

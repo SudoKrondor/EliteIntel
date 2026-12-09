@@ -1,9 +1,13 @@
 package elite.intel.diagnostics;
 
+import elite.intel.integration.FrameShiftLink.Engineer;
+import elite.intel.integration.FrameShiftLink.EngineerAccess;
+import elite.intel.integration.FrameShiftLink.FoundEngineers;
 import elite.intel.integration.FrameShiftLink.MaterialKind;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.ui.overlay.BuildEngineeringCard;
 import elite.intel.ui.overlay.BuildPartsCard;
+import elite.intel.ui.overlay.EngineersCard;
 import elite.intel.ui.overlay.ShipBuildsCard;
 
 import java.util.List;
@@ -13,9 +17,10 @@ import java.util.List;
  * diagnostics mode. There the command that would fill a card ("show my ship builds") is recorded, never run, so
  * without a seed those commands are never offered to the model at all.
  * <p>
- * {@code frameshift} holds a FrameShift builds list, a shopping list and an engineering plan with trades, all at
- * once, as a commander part-way through a build has them: the commands that share their phrasing are then offered
- * together, which is what a routing run must test. {@code none} empties all three.
+ * {@code frameshift} holds a FrameShift builds list, a shopping list, an engineering plan with trades and an engineer
+ * list, all at once, as a commander part-way through a build has them: the commands that share their phrasing are
+ * then offered together, which is what a routing run must test. The engineer list is the one on screen, since only
+ * one temporary card shows at a time. {@code none} empties them all.
  */
 final class DiagnosticsSeeds {
 
@@ -42,12 +47,20 @@ final class DiagnosticsSeeds {
                         List.of(), List.of("Datamined Wake Exceptions 4/9"),
                         List.of(new BuildEngineeringCard.Trade(MaterialKind.ENCODED,
                                 "6 Core Dynamics Composites → 1 Datamined Wake Exceptions"))));
+                EngineersCard.getInstance().show(new EngineersCard.Listed(new FoundEngineers(
+                        "Int_Hyperdrive_Size5_Class5", "Frame Shift Drive", List.of(
+                        new Engineer("Felicity Farseer", "Deciat", 6681123623626L, "Farseer Inc",
+                                EngineerAccess.UNLOCKED, 5, 5, 92.4),
+                        new Engineer("Mel Brandon", "Luchtaine", null, "The Brig", EngineerAccess.KNOWN, null, 5,
+                                21.7))), 5));
                 return true;
             }
             case "none" -> {
                 ShipBuildsCard.getInstance().show(List.of());
                 BuildPartsCard.getInstance().close();
                 BuildEngineeringCard.getInstance().close();
+                EngineersCard.getInstance().show(new EngineersCard.Listed(
+                        new FoundEngineers("", "", List.of()), null));
                 return true;
             }
             default -> {

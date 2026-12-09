@@ -9,6 +9,7 @@ import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.integration.FrameShiftLink.HgeSystem;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
+import elite.intel.ui.overlay.EngineersCard;
 import elite.intel.ui.overlay.HgeCandidatesCard;
 import elite.intel.ui.overlay.LocationBookmarkCard;
 import elite.intel.util.StringUtls;
@@ -20,8 +21,9 @@ import java.util.Optional;
  * "Navigate to HGE candidate 3" - plots a route to that system on the list FrameShift found (see
  * {@link FrameShiftFindHgeCommand}).
  * <p>
- * Offered while a list is held, unless the bookmark card is on screen: a numbered list in front of the commander
- * owns "navigate to number 3", and {@link NavigateToLocationBookmarkCommand} steps aside the same way.
+ * Offered while a list is held, unless the bookmark or engineer card is on screen: a numbered list in front of the
+ * commander owns "navigate to number 3", and {@link NavigateToLocationBookmarkCommand} and
+ * {@link NavigateToEngineerCommand} step aside the same way.
  */
 @RegisterCommand
 public final class NavigateToHgeCandidateCommand implements IntelCommand {
@@ -52,7 +54,8 @@ public final class NavigateToHgeCandidateCommand implements IntelCommand {
 
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return HgeCandidatesCard.getInstance().hasCandidates() && !LocationBookmarkCard.getInstance().isOpen();
+        return HgeCandidatesCard.getInstance().hasCandidates() && !LocationBookmarkCard.getInstance().isOpen()
+                && !EngineersCard.getInstance().isOpen();
     }
 
     @Override

@@ -1226,6 +1226,91 @@ class FrameShiftLinkTest {
         assertEquals(before, second.sent.size(), "an id that is not one is never sent");
     }
 
+    // --- Find an engineer ---
+
+    private static final String REGISTER_FIND_ENGINEER = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_find_engineer\"}");
+
+    @Test
+    void findEngineerIsOfferedOnlyWhenDeclared() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersFindEngineer());
+        assertInstanceOf(FrameShiftLink.EngineerSearchResult.Offline.class,
+                link.findEngineer("Int_Hyperdrive_Size5_Class5", 5));
+
+        link.onMessage(new FakePeer(), REGISTER_FIND_ENGINEER);
+        assertTrue(link.offersFindEngineer());
+    }
+
+    @Test
+    void findEngineerSendsTheSymbolAndGradeAndKeepsEngineersByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_FIND_ENGINEER);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 15; i++) {
+            many.append(",{\"name\":\"Engineer ").append(i).append("\",\"system\":\"Sol\",\"maxGrade\":5}");
+        }
+
+        FrameShiftLink.EngineerSearchResult result = answer(peer,
+                () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", 5), """
+                {"fid":"F1234","module":{"symbol":"Int_Hyperdrive_Size5_Class5","name":"Frame Shift Drive"},
+                 "engineers":[
+                  {"name":"Felicity Farseer","system":"Deciat","address":"6681123623626","station":"Farseer Inc",
+                   "access":"unlocked","rank":5,"maxGrade":5,"distance":92.4},
+                  {"name":"Nobody","system":"<script>"},
+                  "not an engineer"%s]}""".formatted(many), sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("frameshift_find_engineer", sent.get().get("tool").getAsString());
+        assertEquals("Int_Hyperdrive_Size5_Class5", arguments.get("symbol").getAsString());
+        assertEquals(5, arguments.get("grade").getAsInt());
+        var found = assertInstanceOf(FrameShiftLink.EngineerSearchResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        assertEquals("Frame Shift Drive", found.found().moduleName());
+        assertEquals(FrameShiftLink.MAX_FOUND_ENGINEERS, found.found().engineers().size(),
+                "a bad engineer is dropped and the list is capped");
+        assertEquals(new FrameShiftLink.Engineer("Felicity Farseer", "Deciat", 6681123623626L, "Farseer Inc",
+                FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4), found.found().engineers().getFirst());
+        assertEquals("Engineer 0", found.found().engineers().get(1).name());
+    }
+
+    @Test
+    void findEngineerLeavesOutAGradeOutOfRangeAndNamesTheClientLanguage() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_FIND_ENGINEER);
+
+        CompletableFuture.supplyAsync(() -> german.findEngineer("Int_ShieldGenerator_Size5_Class5", 9));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertFalse(arguments.has("grade"));
+    }
+
+    @Test
+    void findEngineerNamingNoAccountIsRefusedAndABadSymbolIsNeverSent() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_FIND_ENGINEER);
+
+        var noAccount = answer(peer, () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", null),
+                "{\"engineers\":[]}", new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineerSearchResult.Refused.class, noAccount).code());
+
+        FakePeer second = new FakePeer();
+        link.onMessage(second, REGISTER_FIND_ENGINEER);
+        var noName = answer(second, () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", null),
+                "{\"fid\":\"F1\",\"engineers\":[]}", new java.util.concurrent.atomic.AtomicReference<>());
+        var found = assertInstanceOf(FrameShiftLink.EngineerSearchResult.Found.class, noName);
+        assertEquals("Int_Hyperdrive_Size5_Class5", found.found().moduleName(), "no name: the symbol stands in");
+        assertTrue(found.found().engineers().isEmpty());
+
+        int before = second.sent.size();
+        assertInstanceOf(FrameShiftLink.EngineerSearchResult.Refused.class, link.findEngineer("Int Hyperdrive", 5));
+        assertEquals(before, second.sent.size(), "a symbol that is not one is never sent");
+    }
+
     // --- Saved routes ---
 
     private static final String REGISTER_ROUTES = """

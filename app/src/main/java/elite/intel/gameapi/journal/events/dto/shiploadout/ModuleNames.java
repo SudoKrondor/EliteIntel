@@ -235,6 +235,29 @@ public final class ModuleNames {
     }
 
     /**
+     * The module's kind alone, without its rating, mount or size: "Frame Shift Drive" for
+     * {@code int_hyperdrive_size5_class5}, "Beam Laser" for {@code hpt_beamlaser_gimbal_large}. An empty string for a
+     * blank code. For matching what a commander calls a fitted module, where the rating is noise.
+     */
+    public static String kind(String item) {
+        if (item == null || item.isBlank()) {
+            return "";
+        }
+        List<String> words = new ArrayList<>(List.of(item.strip().toLowerCase(Locale.ROOT).split("[_\\s]+")));
+        if (words.contains("armour")) {
+            return armour(words);
+        }
+        if (words.size() > 1 && (words.getFirst().equals("int") || words.getFirst().equals("hpt"))) {
+            words.removeFirst();
+        }
+        List<String> kind = words.stream()
+                .filter(word -> !SIZE.matcher(word).matches() && !CLASS.matcher(word).matches()
+                        && !MOUNTS.containsKey(word) && !HARDPOINT_SIZES.contains(word) && !NOISE.contains(word))
+                .toList();
+        return name(kind);
+    }
+
+    /**
      * The longest known kind the code's words start with, so a qualifier this table does not know
      * ("hyperdrive overcharge overchargebooster mkii") still names the module it qualifies.
      */

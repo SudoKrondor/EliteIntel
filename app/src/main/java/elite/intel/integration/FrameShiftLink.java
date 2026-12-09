@@ -86,6 +86,7 @@ public final class FrameShiftLink {
     static final String LIST_BUILDS_TOOL = "frameshift_list_builds";
     static final String BUILD_PARTS_TOOL = "frameshift_build_parts";
     static final String BUILD_ENGINEERING_TOOL = "frameshift_build_engineering";
+    static final String FIND_ENGINEER_TOOL = "frameshift_find_engineer";
     static final String LIST_ROUTES_TOOL = "frameshift_list_routes";
     static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
@@ -112,6 +113,8 @@ public final class FrameShiftLink {
     static final int MAX_ENGINEERING_MODULES = 64;
     static final int MAX_SHORT_MATERIALS = 64;
     static final int MAX_TRADES = 16;
+    /** At most this many engineers for one module. */
+    static final int MAX_FOUND_ENGINEERS = 12;
     /** FrameShift keeps at most 20 saved routes, of at most 2,000 systems each. */
     static final int MAX_ROUTES = 20;
     static final int MAX_WAYPOINTS = 2000;
@@ -409,6 +412,32 @@ public final class FrameShiftLink {
         }
     }
 
+    /**
+     * The engineers FrameShift found for one module, unlocked first, then nearest.
+     *
+     * @param symbol     the module's journal symbol, as asked
+     * @param moduleName the module as the game client names it
+     */
+    public record FoundEngineers(String symbol, String moduleName, List<Engineer> engineers) {
+        public FoundEngineers {
+            engineers = List.copyOf(engineers);
+        }
+    }
+
+    public sealed interface EngineerSearchResult {
+        record Found(String fid, FoundEngineers found) implements EngineerSearchResult {
+        }
+
+        record Refused(String code, String message) implements EngineerSearchResult {
+        }
+
+        record Offline() implements EngineerSearchResult {
+        }
+
+        record TimedOut() implements EngineerSearchResult {
+        }
+    }
+
     public enum RouteKind {
         CARRIER, NEUTRON
     }
@@ -507,7 +536,8 @@ public final class FrameShiftLink {
     }
 
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
-                                boolean buildEngineering, boolean routes, boolean tacticalHud) {
+                                boolean buildEngineering, boolean findEngineer, boolean routes,
+                                boolean tacticalHud) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -613,6 +643,12 @@ public final class FrameShiftLink {
     public boolean offersBuildEngineering() {
         Registration reg = registration;
         return reg != null && reg.shipBuilds() && reg.buildEngineering();
+    }
+
+    /** Whether the registered FrameShift declared the find-engineer tool. */
+    public boolean offersFindEngineer() {
+        Registration reg = registration;
+        return reg != null && reg.findEngineer();
     }
 
     /** Whether the registered FrameShift declared all three route tools. */
@@ -767,6 +803,32 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new EngineeringResult.Offline();
             case Reply.TimedOut ignored -> new EngineeringResult.TimedOut();
+        };
+    }
+
+    /**
+     * The engineers who can engineer the module with this journal symbol.
+     *
+     * @param grade the grade wanted, 1 to 5, or null for any
+     */
+    public EngineerSearchResult findEngineer(String symbol, Integer grade) {
+        Registration reg = registration;
+        if (reg == null || !reg.findEngineer()) return new EngineerSearchResult.Offline();
+        if (symbol == null || !GAME_SYMBOL.matcher(symbol).matches())
+            return new EngineerSearchResult.Refused("unknown_module", "Not a module symbol.");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("symbol", symbol);
+        if (grade != null && grade >= 1 && grade <= 5) arguments.addProperty("grade", grade);
+        addLanguage(arguments);
+        return switch (call(reg.peer(), FIND_ENGINEER_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> foundEngineers(data(answered.message()), symbol);
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not find engineers: {} {}", string(error, "code"), string(error, "message"));
+                yield new EngineerSearchResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new EngineerSearchResult.Offline();
+            case Reply.TimedOut ignored -> new EngineerSearchResult.TimedOut();
         };
     }
 
@@ -1099,6 +1161,24 @@ public final class FrameShiftLink {
                 cleanLabel(string(build, "name"), hull), hull, modules, materials, trades));
     }
 
+    /**
+     * The engineers FrameShift found for a module, each held to the build-engineering engineer rules, at most
+     * {@link #MAX_FOUND_ENGINEERS}. A reply with no game account is refused.
+     */
+    private static EngineerSearchResult foundEngineers(JsonObject data, String symbol) {
+        String fid = fid(data);
+        if (fid == null) return new EngineerSearchResult.Refused("invalid_result", "The reply names no game account.");
+        JsonObject module = object(data, "module");
+        List<Engineer> engineers = new ArrayList<>();
+        for (JsonElement element : array(data, "engineers")) {
+            if (engineers.size() == MAX_FOUND_ENGINEERS) break;
+            Engineer engineer = element.isJsonObject() ? engineer(element.getAsJsonObject()) : null;
+            if (engineer != null) engineers.add(engineer);
+        }
+        String name = module == null ? null : string(module, "name");
+        return new EngineerSearchResult.Found(fid, new FoundEngineers(symbol, cleanLabel(name, symbol), engineers));
+    }
+
     /** An engineer with a plain name and a system that looks like one, or null. */
     private static Engineer engineer(JsonObject engineer) {
         if (engineer == null) return null;
@@ -1310,15 +1390,16 @@ public final class FrameShiftLink {
         List<String> hgeMaterials = hgeMaterialsOf(message);
         boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
         boolean buildEngineering = declares(message, BUILD_ENGINEERING_TOOL);
+        boolean findEngineer = declares(message, FIND_ENGINEER_TOOL);
         boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
                 && declares(message, TRACK_ROUTE_TOOL);
         boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
         registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, routes, tacticalHud);
+                buildEngineering, findEngineer, routes, tacticalHud);
         log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
-                        + "build engineering {}, routes {}, tactical HUD {}",
-                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, routes,
-                tacticalHud);
+                        + "build engineering {}, find engineer {}, routes {}, tactical HUD {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
+                routes, tacticalHud);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

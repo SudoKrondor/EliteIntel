@@ -159,6 +159,11 @@ class AiActionMapGeneratorTest {
             "get_frameshift_engineering_for_current_ship",
             "find_trader_for_frameshift_engineering",
             "close_build_engineering_list",
+            "find_frameshift_engineer",
+            "navigate_to_engineer",
+            "next_engineers_page",
+            "previous_engineers_page",
+            "close_engineers_list",
             // FrameShift saved routes: the numbered list, flying one, and its pages.
             "show_frameshift_routes",
             "use_frameshift_route",

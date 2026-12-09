@@ -25,6 +25,9 @@ It works in three ways:
 - **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
   engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
   [Build engineering](#build-engineering).
+- **Find an engineer (V2.0).** The user asks who can engineer a module fitted on their ship, optionally to a grade.
+  FrameShift lists the engineers who offer it, Elite Intel numbers them on the overlay, and "navigate to engineer 2"
+  plots the route and sets the reminder. See [Find an engineer](#find-an-engineer).
 
 ---
 
@@ -260,7 +263,8 @@ Two kinds of name cross the socket, and each follows the screen the user sees it
   card reads as on the outfitting screen. A tool that answers such names takes an optional `language`: the client
   language Elite Intel reads from the journal header (`GameLanguage`), one of `en`, `fr`, `de`, `es`, `ru` and
   `pt-BR`. Any other value is `invalid_arguments`, and without one FrameShift answers in English. Today
-  `frameshift_find_hge`, `frameshift_build_parts` and `frameshift_build_engineering` take it.
+  `frameshift_find_hge`, `frameshift_build_parts`, `frameshift_build_engineering` and `frameshift_find_engineer`
+  take it.
 - **FrameShift's own words** (page labels) are in **FrameShift's display language** (see
   [FrameShift registers](#frameshift-registers)).
 
@@ -801,3 +805,84 @@ experimental effect when one is asked, ticks that module off, without a word.
 | FrameShift's `fid` is not the game's | the build commands' different-commander line |
 | build-parts refusals | the build-parts lines |
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+## Find an engineer
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 3 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+"Who can engineer my FSD to grade 5?" FrameShift knows which engineer offers which module at which grade, where each
+works and the user's access to each. Elite Intel knows what is fitted, so it names the module the way the game does,
+by the fitted module's journal symbol, and the prompt needs no list of module names.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_find_engineer"}` in `tools`.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_find_engineer", "arguments": {"symbol": "Int_Hyperdrive_Size5_Class5", "grade": 5, "language": "de"}}
+```
+
+`symbol` is a module's journal symbol as the `Loadout` event names it, in any case. `grade` is optional, 1 to 5: the
+grade the user wants. Without it, every engineer who offers the module at any grade is listed. `language` is the game
+client's ([Languages](#languages)). FrameShift opens Engineering on its Overview tab while it answers, and changes
+nothing.
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567",
+   "module": {"symbol": "Int_Hyperdrive_Size5_Class5", "name": "Frameshift-Antrieb"},
+   "engineers": [
+     {"name": "Felicity Farseer", "system": "Deciat", "address": "6681123623626", "station": "Farseer Inc",
+      "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4},
+     {"name": "Mel Brandon", "system": "Luchtaine", "address": "2827992680811", "station": "The Brig",
+      "access": "known", "maxGrade": 5, "distance": 21.7}]}}
+```
+
+- **`module.name`** is the module in `language`, as the outfitting screen names it.
+- **`engineers`** are the ship engineers who offer that kind of module at `grade` or above, unlocked first, then
+  nearest, at most 12. Each has the fields of a [build engineering](#build-engineering) `engineer`; `maxGrade` is the
+  highest grade they offer for this module. An empty list means none offers it at that grade.
+
+Refusals: `unknown_module` (no module has that symbol), `not_engineerable` (no engineer works on that module at
+all), and the shared `simulated`, `not_ready`, `no_commander`, `lookup_failed` and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): at most 12 engineers, each held to the build-engineering
+engineer rules, and the module's name as a plain label (the symbol stands in without one). A reply without `fid` is
+refused as `invalid_result`. The call uses the 5-second page timeout.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "who can engineer my FSD to grade 5?", "nearest engineer for my shields" | `find_frameshift_engineer` | The module named is matched against the fitted ones (below), and `frameshift_find_engineer` asked for its symbol. |
+| "navigate to engineer 2" | `navigate_to_engineer` | Plots the route to that engineer and sets the reminder. Offered while a list is held, unless the bookmark or HGE card is on screen. |
+| "next page of engineers", "previous engineer page" | `next_engineers_page`, `previous_engineers_page` | While the card is on screen. A bare "next page" is the bookmark list's phrase, as for the other lists. |
+| "close the engineer list" | `close_engineers_list` | Takes the card down. The list is kept, so a number still works. |
+
+**Which fitted module.** The model passes the module as the user named it, in English where it can. Elite Intel
+compares it with the readable names of the modules on the ship (`ModuleNames`): the common short forms first (FSD,
+AFMU, SCB, HRP, MRP, DSS), then word by word, where a plural or a word cut short still counts, then through the
+module catalogue, which also knows the names in the user's and the game client's language. When several modules
+match, the one whose name the words cover best wins ("shields" is the shield generator, not the shield cell bank),
+then the first on the ship. A module that is not fitted is said to be not fitted: FrameShift's Engineering pages
+cover the modules the user does not own.
+
+### What the user hears and sees
+
+| outcome | the user hears |
+|---|---|
+| engineers found | how many offer the module (at the grade, when one was named), the nearest unlocked one with its system and distance, or that none is unlocked yet and the unlock tree shows how; then to say "navigate to engineer" and a number |
+| one engineer | the same, and the route is plotted to them at once, with the reminder set |
+| none at that grade | `handler.frameshift.findEngineer.noneAtGrade` |
+| no such module fitted | `handler.frameshift.findEngineer.notFitted` |
+| `unknown_module`, `not_engineerable` | `handler.frameshift.findEngineer.notEngineerable` |
+| FrameShift's `fid` is not the game's | the build commands' different-commander line |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The list goes on `EngineersCard` under the module's name: each row is the number, the engineer, the grade they offer,
+the system and distance, and `LOCKED` on one not yet unlocked. It is temporary, like the HGE card. "Navigate to
+engineer 3" closes it, plots the route and sets a reminder at the engineer's base that names the module and grade. A
+locked engineer is said to be locked as the route is plotted.

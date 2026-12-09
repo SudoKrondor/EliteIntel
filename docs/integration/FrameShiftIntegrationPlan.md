@@ -31,7 +31,7 @@ The next slice does not wait for it (decided 2026-12-08). Each slice records whe
 |---|---|---|
 | 1 | Show and hide the FrameShift Tactical HUD by voice. **Built 2026-12-03** (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`), live test pending | S |
 | 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed after a phrase fix, live test pending | L |
-| 3 | Find an engineer for a fitted module, and fly there | M |
+| 3 | Find an engineer for a fitted module, and fly there. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed, live test pending | M |
 | 4 | "Take me there" after a FrameShift market alert | S |
 | 5 | Powerplay saved targets: list and navigate | S |
 | 6 | Favourite systems and stations: list and navigate | S |
@@ -271,6 +271,29 @@ Engineering Planner tab while it answers, as the build tools open Saved Builds.
 its modules off, and the materials list matches FrameShift's Engineering Planner.
 
 ## Slice 3. Find an engineer for a module
+
+**Built 2026-12-08**, live test pending. EN routing diagnostic 2026-12-08: every command passed, the find command
+with the right module and grade, after one phrase fix ("scroll engineers down"). A bare "next page" belongs to the
+bookmark list, so it does not turn this list, as it does not turn the HGE, builds or routes lists either. The
+contract is in [FrameShiftIntegration.md](FrameShiftIntegration.md#find-an-engineer) and FrameShift's `docs/ELITE-INTEL.md`.
+What changed while building it:
+
+- **Engineers by module kind, not blueprint.** FrameShift lists the ship engineers whose services include the
+  module's kind at the grade or above (`engineersOffering`, beside slice 2's `engineersFor`), as the game's own
+  engineer list reads. A `blueprint` argument can be added later without breaking anything.
+- **The answer names the module** (`module.symbol`, `module.name` in the client language), so the card and the
+  speech use the game client's word for it.
+- **`not_engineerable`** joins `unknown_module`: a module no engineer works on at all (a Guardian FSD Booster) is
+  said plainly instead of an empty list.
+- **Fitted modules only.** Elite Intel matches the module named against the ship's modules (`FittedModuleMatch`:
+  short forms, word by word, then the localized module catalogue; best coverage wins, "shields" is the shield
+  generator). A module not fitted is said to be not fitted.
+- **One engineer is flown to at once**, as sketched. "Navigate to engineer N" sets a reminder at the engineer's base
+  naming the module and grade, and a locked engineer is said to be locked.
+- **The numbered cards step aside for each other:** bookmark, HGE and engineer "navigate to N" are offered only while
+  no other numbered card is on screen.
+
+The original sketch:
 
 **The user says:** "who can engineer my FSD to grade 5?", "nearest engineer for my shields".
 
