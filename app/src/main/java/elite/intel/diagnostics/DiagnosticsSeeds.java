@@ -7,10 +7,15 @@ import elite.intel.integration.FrameShiftLink.Engineer;
 import elite.intel.integration.FrameShiftLink.EngineerAccess;
 import elite.intel.integration.FrameShiftLink.FoundEngineers;
 import elite.intel.integration.FrameShiftLink.MaterialKind;
+import elite.intel.integration.FrameShiftLink.PowerTarget;
+import elite.intel.integration.FrameShiftLink.PowerTargets;
+import elite.intel.integration.FrameShiftLink.TargetPriority;
+import elite.intel.integration.FrameShiftLink.TargetType;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.ui.overlay.BuildEngineeringCard;
 import elite.intel.ui.overlay.BuildPartsCard;
 import elite.intel.ui.overlay.EngineersCard;
+import elite.intel.ui.overlay.PowerTargetsCard;
 import elite.intel.ui.overlay.ShipBuildsCard;
 
 import java.util.List;
@@ -26,6 +31,9 @@ import java.util.List;
  * one temporary card shows at a time. It also holds a FrameShift alert's destination, as a market alert leaves it,
  * which "take me there" can reach for two minutes, so seed again before testing it later. {@code none} empties them
  * all.
+ * <p>
+ * {@code powerplay} puts a Powerplay target list on screen, for "navigate to power target N" and its page commands.
+ * Showing the list needs the commander pledged, which no seed changes.
  */
 final class DiagnosticsSeeds {
 
@@ -62,6 +70,14 @@ final class DiagnosticsSeeds {
                         new AlertDestination(Database.currentCommander(), "Diaguandri", 670417429889L));
                 return true;
             }
+            case "powerplay" -> {
+                PowerTargetsCard.getInstance().show(new PowerTargetsCard.Listed(new PowerTargets(3, List.of(
+                        new PowerTarget("Diaguandri", 670417429889L, TargetPriority.HIGH, TargetType.ACQUISITION,
+                                18.7),
+                        new PowerTarget("Sol", 10477373803L, TargetPriority.NORMAL, TargetType.UNDERMINING, 42.0),
+                        new PowerTarget("Lave", null, TargetPriority.LOW, null, null))), "Aisling Duval"));
+                return true;
+            }
             case "none" -> {
                 ShipBuildsCard.getInstance().show(List.of());
                 BuildPartsCard.getInstance().close();
@@ -69,6 +85,7 @@ final class DiagnosticsSeeds {
                 EngineersCard.getInstance().show(new EngineersCard.Listed(
                         new FoundEngineers("", "", List.of()), null));
                 FrameShiftLink.getInstance().forgetAlertDestination();
+                PowerTargetsCard.getInstance().show(new PowerTargetsCard.Listed(new PowerTargets(0, List.of()), null));
                 return true;
             }
             default -> {

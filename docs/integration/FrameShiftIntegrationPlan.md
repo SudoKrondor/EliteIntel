@@ -33,7 +33,7 @@ The next slice does not wait for it (decided 2026-12-08). Each slice records whe
 | 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed after a phrase fix, live test pending | L |
 | 3 | Find an engineer for a fitted module, and fly there. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed, live test pending | M |
 | 4 | "Take me there" after a FrameShift market alert. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
-| 5 | Powerplay saved targets: list and navigate | S |
+| 5 | Powerplay saved targets: list and navigate. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
 | 6 | Favourite systems and stations: list and navigate | S |
 
 Slice 2 is the big one. Engineering is the largest thing FrameShift knows and Elite Intel does not: Elite Intel's
@@ -374,6 +374,26 @@ the route. No station reminder: nothing in Elite Intel can steer the user to the
 is not offered.
 
 ## Slice 5. Powerplay saved targets
+
+**Built 2026-12-08**, routing diagnostic and live test pending. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#powerplay-targets) and FrameShift's `docs/ELITE-INTEL.md`. What
+changed while building it:
+
+- **Not the page's order.** The Targets view applies the user's filters (a name search, power, state, freshness) and
+  sorts from its own reference system, so it can hide saved targets and its order moves with its settings. The tool
+  sends every saved target, highest priority first, then nearest to the user, then by name. The Done-when below is
+  met as "the same targets", not "the same order".
+- **The answer carries `count` and `distance`.** `count` says how many FrameShift keeps when over 50, and Elite
+  Intel says so. The system's power and state were left out: Elite Intel shows neither.
+- **The address is the target's id.** FrameShift keys a saved target by the system's address, so `address` is null
+  only for an odd one saved without; Elite Intel then checks "already there" by name.
+- **Navigating plots only**, with no reminder: a target is a system, with nothing to do at a port.
+- **`NumberedCards`** now decides which numbered list owns "navigate to number N" for all four lists, instead of each
+  command naming the others.
+- **The diagnostics `@seed powerplay`** puts a target list on screen. Showing the list needs the user pledged,
+  which no seed changes.
+
+The original sketch:
 
 FrameShift's Powerplay page keeps up to 200 saved target systems, each with a priority and a note
 (`powerplay-workspace.ts`). Elite Intel knows the pledge and finds power conflict zones, but keeps no target list.

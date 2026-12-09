@@ -18,6 +18,13 @@ class DiagnosticsSeedsTest {
     }
 
     @Test
+    void thePowerplaySeedPutsATargetListOnScreen() {
+        assertTrue(DiagnosticsSeeds.apply("powerplay"));
+        assertTrue(elite.intel.ui.overlay.PowerTargetsCard.getInstance().isOpen());
+        DiagnosticsSeeds.apply("none");
+    }
+
+    @Test
     void theFrameShiftSeedHoldsEveryCardItsCommandsNeedAndNoneEmptiesThem() {
         assertTrue(DiagnosticsSeeds.apply("frameshift"));
         assertTrue(ShipBuildsCard.getInstance().hasBuilds());
@@ -33,6 +40,7 @@ class DiagnosticsSeedsTest {
         assertFalse(BuildEngineeringCard.getInstance().isShowing());
         assertFalse(EngineersCard.getInstance().hasEngineers());
         assertTrue(elite.intel.integration.FrameShiftLink.getInstance().alertDestination().isEmpty());
+        assertFalse(elite.intel.ui.overlay.PowerTargetsCard.getInstance().hasTargets());
     }
 
     @Test

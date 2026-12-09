@@ -31,6 +31,9 @@ It works in three ways:
 - **Take me there (V2.0).** When a FrameShift market alert names a station in another system, FrameShift tells
   Elite Intel which system, and for two minutes "take me there" plots the route to it. See
   [Take me there](#take-me-there).
+- **Powerplay targets (V2.0).** A pledged user asks for the target systems they saved on FrameShift's Powerplay page.
+  Elite Intel numbers them on the overlay, and "navigate to power target 2" plots the route. See
+  [Powerplay targets](#powerplay-targets).
 
 ---
 
@@ -932,3 +935,52 @@ the journal has given an address), `navigate_to_frameshift_destination` is offer
 
 There is no reminder: nothing in Elite Intel can steer the user to the station inside the system. A market alert has
 the station's name in FrameShift's pop-up, and that is where the user reads it.
+
+## Powerplay targets
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 5 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+FrameShift's Powerplay page keeps up to 200 target systems the user saved, each with a priority and what it was
+saved for. Elite Intel knows the pledge and finds power conflict zones, but keeps no target list.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_list_power_targets"}` in `tools`. It takes no arguments; FrameShift opens
+its Powerplay page while it answers, and changes nothing:
+
+```json
+{"fid": "F1234567", "count": 2,
+ "targets": [{"system": "Diaguandri", "address": "670417429889", "priority": "high", "type": "acquisition",
+              "distance": 18.7}]}
+```
+
+- Every saved target, whatever the Targets view filters: highest priority first, then nearest to the user, then by
+  name. The page sorts by its own filters from its own reference system, and a list read out by voice must not leave
+  out a target a forgotten page filter hides. `count` is every saved target; `targets` holds the first 50.
+- `address` is the system's address as digits, or null. `priority` is `high`, `normal` or `low`. `type` is
+  `acquisition`, `reinforcement`, `undermining`, `defence` or null. `distance` is light years from the user, or null.
+- Not sent: the note (the user's own text), and the system's power and state, which Elite Intel does not show.
+
+Elite Intel keeps a target whose system name passes the HGE candidates' rules; an unknown priority is normal, an
+unknown type or a bad address or distance is left out. Refusals: the shared `simulated`, `not_ready`,
+`no_commander`, `lookup_failed` and `invalid_arguments`.
+
+### What the user says
+
+| The user says | Elite Intel | Offered |
+|---|---|---|
+| "show my Powerplay targets" | `show_frameshift_power_targets`: lists them on the card and says how many, and how many more FrameShift keeps when it has over 50 | While FrameShift declares the tool and the user is pledged (not while the pledge is unknown) |
+| "navigate to power target 2" | `navigate_to_power_target`: closes the card and plots the route, or says the ship is already there (by address; by name for a target without one) | While a list is held and no other numbered list is on screen |
+| "next page of power targets", "previous power target page" | `next_power_targets_page`, `previous_power_targets_page` | While the card is on screen |
+| "close the power target list" | `close_power_targets_list`: the list is kept, so the numbers still work | While the card is on screen |
+
+### The card
+
+Titled POWERPLAY TARGETS under the power pledged to, a temporary card like the HGE candidates. Each row is the
+number, the system, HIGH or LOW (normal is not marked), what it was saved for, and the distance.
+
+The four numbered lists (bookmarks, HGE candidates, engineers, Powerplay targets) each have their own "navigate to
+... N"; each steps aside while another list is on screen (`NumberedCards`), so the list in front of the user owns
+"navigate to number 3".

@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -87,6 +88,7 @@ public final class FrameShiftLink {
     static final String BUILD_PARTS_TOOL = "frameshift_build_parts";
     static final String BUILD_ENGINEERING_TOOL = "frameshift_build_engineering";
     static final String FIND_ENGINEER_TOOL = "frameshift_find_engineer";
+    static final String POWER_TARGETS_TOOL = "frameshift_list_power_targets";
     static final String LIST_ROUTES_TOOL = "frameshift_list_routes";
     static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
@@ -115,6 +117,8 @@ public final class FrameShiftLink {
     static final int MAX_TRADES = 16;
     /** At most this many engineers for one module. */
     static final int MAX_FOUND_ENGINEERS = 12;
+    /** FrameShift keeps up to 200 targets and sends the first 50; a longer list would not be read out by number. */
+    static final int MAX_POWER_TARGETS = 50;
     /** How long the system a FrameShift alert pointed to stays where "take me there" can reach it. */
     static final Duration DESTINATION_LIFETIME = Duration.ofMinutes(2);
     /** FrameShift keeps at most 20 saved routes, of at most 2,000 systems each. */
@@ -436,6 +440,43 @@ public final class FrameShiftLink {
         }
     }
 
+    /** How much the commander marked a Powerplay target as mattering. */
+    public enum TargetPriority { HIGH, NORMAL, LOW }
+
+    /** What a Powerplay target was saved for. */
+    public enum TargetType { ACQUISITION, REINFORCEMENT, UNDERMINING, DEFENCE }
+
+    /**
+     * One of the commander's saved Powerplay targets.
+     *
+     * @param address  the system's address, or null when FrameShift saved it without one
+     * @param type     null when it was saved from an unfiltered list
+     * @param distance light years from the commander, or null when a position is unknown
+     */
+    public record PowerTarget(String system, Long address, TargetPriority priority, TargetType type,
+                              Double distance) {
+    }
+
+    /**
+     * @param count every saved target, of which {@code targets} holds the first {@link #MAX_POWER_TARGETS}
+     */
+    public record PowerTargets(int count, List<PowerTarget> targets) {
+    }
+
+    public sealed interface PowerTargetsResult {
+        record Found(String fid, PowerTargets found) implements PowerTargetsResult {
+        }
+
+        record Refused(String code, String message) implements PowerTargetsResult {
+        }
+
+        record Offline() implements PowerTargetsResult {
+        }
+
+        record TimedOut() implements PowerTargetsResult {
+        }
+    }
+
     public sealed interface EngineerSearchResult {
         record Found(String fid, FoundEngineers found) implements EngineerSearchResult {
         }
@@ -548,8 +589,8 @@ public final class FrameShiftLink {
     }
 
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
-                                boolean buildEngineering, boolean findEngineer, boolean routes,
-                                boolean tacticalHud) {
+                                boolean buildEngineering, boolean findEngineer, boolean powerTargets,
+                                boolean routes, boolean tacticalHud) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -684,6 +725,12 @@ public final class FrameShiftLink {
     /** Forgets the alert's destination once the commander has acted on it. */
     public void forgetAlertDestination() {
         destination = null;
+    }
+
+    /** Whether the registered FrameShift declared the Powerplay targets tool. */
+    public boolean offersPowerTargets() {
+        Registration reg = registration;
+        return reg != null && reg.powerTargets();
     }
 
     /** Whether the registered FrameShift declared the find-engineer tool. */
@@ -870,6 +917,26 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new EngineerSearchResult.Offline();
             case Reply.TimedOut ignored -> new EngineerSearchResult.TimedOut();
+        };
+    }
+
+    /**
+     * The commander's saved Powerplay targets, highest priority first, then nearest. Names are proper nouns, so no
+     * language is sent.
+     */
+    public PowerTargetsResult listPowerTargets() {
+        Registration reg = registration;
+        if (reg == null || !reg.powerTargets()) return new PowerTargetsResult.Offline();
+        return switch (call(reg.peer(), POWER_TARGETS_TOOL, new JsonObject(), timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> powerTargets(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not list Powerplay targets: {} {}", string(error, "code"),
+                        string(error, "message"));
+                yield new PowerTargetsResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new PowerTargetsResult.Offline();
+            case Reply.TimedOut ignored -> new PowerTargetsResult.TimedOut();
         };
     }
 
@@ -1220,6 +1287,44 @@ public final class FrameShiftLink {
         return new EngineerSearchResult.Found(fid, new FoundEngineers(symbol, cleanLabel(name, symbol), engineers));
     }
 
+    private static PowerTargetsResult powerTargets(JsonObject data) {
+        String fid = fid(data);
+        if (fid == null) return new PowerTargetsResult.Refused("invalid_result", "The reply names no game account.");
+        List<PowerTarget> targets = new ArrayList<>();
+        for (JsonElement element : array(data, "targets")) {
+            if (targets.size() == MAX_POWER_TARGETS) break;
+            PowerTarget target = element.isJsonObject() ? powerTarget(element.getAsJsonObject()) : null;
+            if (target != null) targets.add(target);
+        }
+        int count = intValue(data, "count");
+        return new PowerTargetsResult.Found(fid, new PowerTargets(Math.max(count, targets.size()), targets));
+    }
+
+    /** A target whose system looks like one, or null; a value outside its closed set is left out, not guessed. */
+    private static PowerTarget powerTarget(JsonObject target) {
+        String system = systemName(string(target, "system"));
+        if (system == null) return null;
+        double distance = number(target, "distance");
+        return new PowerTarget(system, address(string(target, "address")),
+                switch (lower(string(target, "priority"))) {
+                    case "high" -> TargetPriority.HIGH;
+                    case "low" -> TargetPriority.LOW;
+                    default -> TargetPriority.NORMAL;
+                },
+                switch (lower(string(target, "type"))) {
+                    case "acquisition" -> TargetType.ACQUISITION;
+                    case "reinforcement" -> TargetType.REINFORCEMENT;
+                    case "undermining" -> TargetType.UNDERMINING;
+                    case "defence" -> TargetType.DEFENCE;
+                    default -> null;
+                },
+                distance >= 0 ? distance : null);
+    }
+
+    private static String lower(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT);
+    }
+
     /** An engineer with a plain name and a system that looks like one, or null. */
     private static Engineer engineer(JsonObject engineer) {
         if (engineer == null) return null;
@@ -1402,20 +1507,12 @@ public final class FrameShiftLink {
         if (reg == null || reg.peer() != peer) return;
         String fid = string(message, "fid");
         String system = systemName(string(message, "system"));
-        String address = string(message, "address");
-        if (fid == null || !FID.matcher(fid).matches() || system == null || address == null
-                || !ADDRESS.matcher(address).matches()) {
+        Long address = address(string(message, "address"));
+        if (fid == null || !FID.matcher(fid).matches() || system == null || address == null) {
             log.debug("Ignoring an unusable FrameShift alert destination");
             return;
         }
-        long systemAddress;
-        try {
-            systemAddress = Long.parseLong(address);
-        } catch (NumberFormatException e) {
-            log.debug("Ignoring a FrameShift alert destination with an address past a long");
-            return;
-        }
-        holdAlertDestination(new AlertDestination(fid, system, systemAddress));
+        holdAlertDestination(new AlertDestination(fid, system, address));
     }
 
     /**
@@ -1459,15 +1556,16 @@ public final class FrameShiftLink {
         boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
         boolean buildEngineering = declares(message, BUILD_ENGINEERING_TOOL);
         boolean findEngineer = declares(message, FIND_ENGINEER_TOOL);
+        boolean powerTargets = declares(message, POWER_TARGETS_TOOL);
         boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
                 && declares(message, TRACK_ROUTE_TOOL);
         boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
         registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, findEngineer, routes, tacticalHud);
+                buildEngineering, findEngineer, powerTargets, routes, tacticalHud);
         log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
-                        + "build engineering {}, find engineer {}, routes {}, tactical HUD {}",
+                        + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}",
                 pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
-                routes, tacticalHud);
+                powerTargets, routes, tacticalHud);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

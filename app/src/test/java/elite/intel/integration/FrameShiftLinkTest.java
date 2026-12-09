@@ -1481,6 +1481,48 @@ class FrameShiftLinkTest {
         assertEquals("hud_failed", refused.code());
     }
 
+    // --- Powerplay targets ---
+
+    private static final String REGISTER_POWER_TARGETS = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_list_power_targets\"}");
+
+    @Test
+    void powerTargetsAreOfferedOnlyWhenDeclared() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersPowerTargets());
+        assertInstanceOf(FrameShiftLink.PowerTargetsResult.Offline.class, link.listPowerTargets());
+
+        link.onMessage(new FakePeer(), REGISTER_POWER_TARGETS);
+        assertTrue(link.offersPowerTargets());
+    }
+
+    @Test
+    void powerTargetsAreAskedWithNoArgumentsAndKeptByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_POWER_TARGETS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 55; i++) many.append(",{\"system\":\"Sol\"}");
+
+        FrameShiftLink.PowerTargetsResult result = answer(peer, link::listPowerTargets, """
+                {"fid":"F1234","count":120,"targets":[
+                  {"system":"Diaguandri","address":"670417429889","priority":"high","type":"acquisition","distance":18.7},
+                  {"system":"<bad>","priority":"high"},
+                  {"system":"Sol","address":"12a","priority":"urgent","type":"conquest","distance":-1}%s]}"""
+                .formatted(many), sent);
+
+        assertEquals(0, sent.get().getAsJsonObject("arguments").size());
+        var found = assertInstanceOf(FrameShiftLink.PowerTargetsResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        assertEquals(120, found.found().count());
+        assertEquals(FrameShiftLink.MAX_POWER_TARGETS, found.found().targets().size(), "the bad one is skipped");
+        assertEquals(new FrameShiftLink.PowerTarget("Diaguandri", 670417429889L, FrameShiftLink.TargetPriority.HIGH,
+                FrameShiftLink.TargetType.ACQUISITION, 18.7), found.found().targets().getFirst());
+        assertEquals(new FrameShiftLink.PowerTarget("Sol", null, FrameShiftLink.TargetPriority.NORMAL, null, null),
+                found.found().targets().get(1), "unknown values are left out, not guessed");
+    }
+
     // --- Alert destination ("take me there") ---
 
     private static String alertDestination(String fid, String system, String address) {

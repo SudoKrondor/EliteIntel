@@ -8,8 +8,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.integration.FrameShiftLink.Engineer;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.EngineersCard;
-import elite.intel.ui.overlay.HgeCandidatesCard;
-import elite.intel.ui.overlay.LocationBookmarkCard;
+import elite.intel.ui.overlay.NumberedCards;
 import elite.intel.util.StringUtls;
 
 import java.util.List;
@@ -19,8 +18,8 @@ import java.util.Optional;
  * "Navigate to engineer 2" - plots a route to that engineer on the list FrameShift found (see
  * {@link FindFrameShiftEngineerCommand}) and sets the reminder.
  * <p>
- * Offered while a list is held, unless the bookmark or HGE card is on screen: a numbered list in front of the
- * commander owns "navigate to number 3", and those cards' commands step aside for this one the same way.
+ * Offered while a list is held, unless another numbered list is on screen ({@link NumberedCards}): the list in front
+ * of the commander owns "navigate to number 3".
  */
 @RegisterCommand
 public final class NavigateToEngineerCommand implements IntelCommand {
@@ -51,8 +50,8 @@ public final class NavigateToEngineerCommand implements IntelCommand {
 
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return EngineersCard.getInstance().hasEngineers() && !LocationBookmarkCard.getInstance().isOpen()
-                && !HgeCandidatesCard.getInstance().isOpen();
+        EngineersCard card = EngineersCard.getInstance();
+        return card.hasEngineers() && !NumberedCards.anotherOpen(card);
     }
 
     @Override
