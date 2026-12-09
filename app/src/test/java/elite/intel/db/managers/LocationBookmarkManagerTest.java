@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -167,5 +168,30 @@ class LocationBookmarkManagerTest {
 
     private List<String> names() {
         return bookmarks.inOrder().stream().map(LocationBookmark::placeName).toList();
+    }
+
+    @Test
+    void aCategoryIsKeptOnTheChosenBookmarksAndABlankOneClearsIt() {
+        bookmarks.save(LocationBookmark.system("Bookmark A"));
+        bookmarks.save(LocationBookmark.system("Bookmark B"));
+        bookmarks.save(LocationBookmark.system("Bookmark C"));
+        List<LocationBookmark> all = bookmarks.inOrder();
+
+        bookmarks.setCategory(List.of(all.get(0).id(), all.get(2).id()), " Exobiology ");
+        assertEquals(Arrays.asList("Exobiology", null, "Exobiology"), categories());
+
+        bookmarks.setCategory(List.of(all.get(0).id()), "");
+        assertEquals(Arrays.asList(null, null, "Exobiology"), categories());
+    }
+
+    @Test
+    void anImportedBookmarkKeepsItsCategory() {
+        bookmarks.importAll(List.of(LocationBookmark.system("Bookmark Imported").withCategory("Trade")));
+
+        assertEquals("Trade", bookmarks.byNumber(1).orElseThrow().category());
+    }
+
+    private List<String> categories() {
+        return bookmarks.inOrder().stream().map(LocationBookmark::category).toList();
     }
 }

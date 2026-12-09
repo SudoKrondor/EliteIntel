@@ -47,4 +47,25 @@ class LocationBookmarkTest {
     void theNameIsNotPartOfThePlace() {
         assertTrue(LocationBookmark.system("Sol").samePlaceAs(LocationBookmark.system("Sol").withDisplayName("Home")));
     }
+
+    @Test
+    void theCategoryIsNotPartOfThePlace() {
+        assertTrue(LocationBookmark.station("Shinrarta Dezhra", "Jameson Memorial").withCategory("Engineers")
+                .samePlaceAs(LocationBookmark.station("Shinrarta Dezhra", "Jameson Memorial").withCategory("Pilots")));
+    }
+
+    @Test
+    void aCategoryIsKeptTrimmedAndABlankOneIsNone() {
+        assertEquals("Exobiology", LocationBookmark.system("Sol").withCategory("  Exobiology ").category());
+        assertNull(LocationBookmark.system("Sol").withCategory("Trade").withCategory("   ").category());
+        assertNull(LocationBookmark.storedCategory(null));
+    }
+
+    @Test
+    void aCategoryLongerThanTheLimitIsCut() {
+        String kept = LocationBookmark.storedCategory("Exobiology and Engineering Materials");
+
+        assertEquals(LocationBookmark.MAX_CATEGORY_LENGTH, kept.length());
+        assertEquals("Exobiology and Engineerin", kept);
+    }
 }

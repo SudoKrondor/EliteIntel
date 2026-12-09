@@ -82,4 +82,19 @@ class LocationBookmarkFileTest {
                 () -> LocationBookmarkFile.parse("{\"format\": 2, \"bookmarks\": []}", List.of()),
                 "a newer app's file is not guessed at");
     }
+
+    @Test
+    void theCategoryTravelsWithTheBookmark() {
+        String json = LocationBookmarkFile.toJson(List.of(camp.withCategory("Exobiology")));
+
+        assertEquals("Exobiology", LocationBookmarkFile.parse(json, List.of()).getFirst().bookmark().category());
+        assertTrue(json.contains("\"format\": 1"), "the category needs no new format: older versions skip it");
+    }
+
+    @Test
+    void aFileWrittenBeforeCategoriesComesInWithNone() {
+        String json = "{\"format\": 1, \"bookmarks\": [{\"kind\": \"SYSTEM\", \"starSystem\": \"Sol\"}]}";
+
+        assertNull(LocationBookmarkFile.parse(json, List.of()).getFirst().bookmark().category());
+    }
 }

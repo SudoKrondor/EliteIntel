@@ -107,4 +107,18 @@ class LocationBookmarksSearchTest {
     private static List<Long> ids(List<LocationBookmark> bookmarks) {
         return bookmarks.stream().map(LocationBookmark::id).toList();
     }
+
+    @Test
+    void theCategoryIsSearchedAndShownInItsColumn() {
+        model.setRows(List.of(BOOKMARKS.get(0), BOOKMARKS.get(1).withCategory("Exobiology"), BOOKMARKS.get(2)));
+        model.setSearch("exobio");
+
+        assertEquals(List.of(2L), shownIds());
+        assertEquals("Exobiology", model.getValueAt(0, BookmarkTableModel.COL_CATEGORY));
+    }
+
+    @Test
+    void aBookmarkWithNoCategoryShowsAnEmptyCell() {
+        assertEquals("", model.getValueAt(0, BookmarkTableModel.COL_CATEGORY));
+    }
 }

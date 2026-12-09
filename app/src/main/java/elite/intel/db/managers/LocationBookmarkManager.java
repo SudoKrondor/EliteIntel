@@ -74,6 +74,17 @@ public final class LocationBookmarkManager {
     }
 
     /**
+     * Puts these bookmarks in a category, by row id; a blank category takes them out of the one they were in.
+     */
+    public synchronized void setCategory(Collection<Long> ids, String category) {
+        String stored = LocationBookmark.storedCategory(category);
+        Database.withDao(LocationBookmarkDao.class, dao -> {
+            ids.forEach(id -> dao.setCategory(id, stored));
+            return null;
+        });
+    }
+
+    /**
      * Deletes these bookmarks, by row id - the commander picked them on the list, not by number.
      */
     public synchronized void deleteAll(Collection<Long> ids) {
@@ -87,7 +98,7 @@ public final class LocationBookmarkManager {
         Database.withDao(LocationBookmarkDao.class, dao -> {
             dao.insert(bookmark.kind().name(), bookmark.starSystem(), bookmark.stationName(),
                     bookmark.planetName(), bookmark.latitude(), bookmark.longitude(), bookmark.displayName(),
-                    System.currentTimeMillis());
+                    bookmark.category(), System.currentTimeMillis());
             return null;
         });
     }

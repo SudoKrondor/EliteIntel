@@ -6,6 +6,7 @@ import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.bookmarks.LocationBookmark;
 import elite.intel.gameapi.bookmarks.LocationBookmarkFile;
 import elite.intel.ui.dialog.HudConfirmDialog;
+import elite.intel.ui.dialog.LocationBookmarkCategoryDialog;
 import elite.intel.ui.dialog.LocationBookmarkDialog;
 import elite.intel.ui.dialog.LocationBookmarkImportDialog;
 import elite.intel.ui.event.CommanderChangedEvent;
@@ -55,8 +56,11 @@ import static elite.intel.ui.theme.HudPalette.HUD_GAP;
  * one place, and a line between rows marks where one overlay page ends and the next begins. The tick boxes
  * play no part in it - a move is one row at a time.
  * <p>
- * The search box in the button bar narrows the table to the bookmarks whose name, star system and kind hold every
- * word typed (see {@code docs/LOCATION_BOOKMARKS.md}). A row keeps its list number while hidden rows are left out,
+ * Each bookmark can carry one category, shown in its own column. It is set in the bookmark's dialog, or on every
+ * ticked row that is showing at once with Set Category.
+ * <p>
+ * The search box in the button bar narrows the table to the bookmarks whose name, star system, kind and category
+ * hold every word typed (see {@code docs/LOCATION_BOOKMARKS.md}). A row keeps its list number while hidden rows are left out,
  * so the number is still the one "navigate to bookmark N" takes. Moving is off while a search is active, and
  * Export and Delete act only on the ticked rows that are showing.
  * <p>
@@ -76,6 +80,7 @@ public class LocationBookmarksTabPanel extends JPanel {
     private JTable table;
     private JButton exportButton;
     private JButton deleteButton;
+    private JButton setCategoryButton;
     private JButton moveUpButton;
     private JButton moveDownButton;
     private JTextField searchField;
@@ -150,6 +155,7 @@ public class LocationBookmarksTabPanel extends JPanel {
         numberColumn.setCellRenderer(new HudTable.ValueCellRenderer(null, SwingConstants.RIGHT));
         table.getColumnModel().getColumn(BookmarkTableModel.COL_NAME).setPreferredWidth(360);
         table.getColumnModel().getColumn(BookmarkTableModel.COL_SYSTEM).setPreferredWidth(240);
+        table.getColumnModel().getColumn(BookmarkTableModel.COL_CATEGORY).setPreferredWidth(180);
         table.getColumnModel().getColumn(BookmarkTableModel.COL_NAME).setCellRenderer(new HudTable.ValueCellRenderer());
 
         // Header tick box: select all / none.
@@ -211,10 +217,13 @@ public class LocationBookmarksTabPanel extends JPanel {
         JPanel ticked = AppTheme.transparentPanel(new FlowLayout(FlowLayout.RIGHT, HudPalette.HUD_GAP, 0));
         exportButton = AppTheme.makeButtonSubtle(getText("bookmarks.action.export"));
         exportButton.addActionListener(e -> exportSelected());
+        setCategoryButton = AppTheme.makeButtonSubtle(getText("bookmarks.action.setCategory"));
+        setCategoryButton.addActionListener(e -> setCategoryOfSelected());
         JButton importButton = AppTheme.makeButtonSubtle(getText("bookmarks.action.import"));
         importButton.addActionListener(e -> importFromFile());
         deleteButton = AppTheme.makeButtonSubtle(getText("bookmarks.action.delete"));
         deleteButton.addActionListener(e -> deleteSelected());
+        ticked.add(setCategoryButton);
         ticked.add(exportButton);
         ticked.add(importButton);
         ticked.add(deleteButton);
@@ -253,6 +262,7 @@ public class LocationBookmarksTabPanel extends JPanel {
 
     private void updateButtons() {
         boolean any = !tableModel.selectedBookmarks().isEmpty();
+        setCategoryButton.setEnabled(any);
         exportButton.setEnabled(any);
         deleteButton.setEnabled(any);
         // WHY: a move shifts overlay numbers and pages across rows a search is hiding, so moves wait for the full list.
@@ -305,8 +315,18 @@ public class LocationBookmarksTabPanel extends JPanel {
     }
 
     private void openDetails(LocationBookmark bookmark) {
-        LocationBookmarkDialog.edit(this, bookmark).ifPresent(rename -> {
-            bookmarks.rename(bookmark.id(), rename.displayName());
+        LocationBookmarkDialog.edit(this, bookmark).ifPresent(changes -> {
+            bookmarks.rename(bookmark.id(), changes.displayName());
+            bookmarks.setCategory(List.of(bookmark.id()), changes.category());
+            initData();
+        });
+    }
+
+    private void setCategoryOfSelected() {
+        List<LocationBookmark> selected = tableModel.selectedBookmarks();
+        if (selected.isEmpty()) return;
+        LocationBookmarkCategoryDialog.ask(this, selected.size()).ifPresent(category -> {
+            bookmarks.setCategory(selected.stream().map(LocationBookmark::id).toList(), category);
             initData();
         });
     }
@@ -365,6 +385,7 @@ public class LocationBookmarksTabPanel extends JPanel {
         static final int COL_NUMBER = 1;
         static final int COL_NAME = 2;
         static final int COL_SYSTEM = 3;
+        static final int COL_CATEGORY = 4;
 
         private List<LocationBookmark> rows = List.of();
         /**
@@ -414,7 +435,7 @@ public class LocationBookmarksTabPanel extends JPanel {
          * ignored and part of a word is enough; a blank search matches every row.
          * <p>
          * Not the one literal phrase the commands searches take: a bookmark's place is split across its name,
-         * system and kind, so "nut babcock" names one bookmark in two of them.
+         * system, kind and category, so "nut babcock" names one bookmark in two of them.
          */
         static boolean matches(String searchText, String search) {
             String haystack = searchText.toLowerCase(Locale.ROOT);
@@ -424,12 +445,16 @@ public class LocationBookmarksTabPanel extends JPanel {
         }
 
         /**
-         * The text a search looks through, as the commander sees it: the Name column, the star system and the
-         * kind in the app's language.
+         * The text a search looks through, as the commander sees it: the Name column, the star system, the
+         * kind in the app's language and the category.
          */
         static String searchText(LocationBookmark bookmark) {
             return LocationBookmarkCard.label(bookmark) + " " + bookmark.starSystem() + " "
-                    + getText("bookmarks.kind." + bookmark.kind().name());
+                    + getText("bookmarks.kind." + bookmark.kind().name()) + " " + categoryText(bookmark);
+        }
+
+        private static String categoryText(LocationBookmark bookmark) {
+            return bookmark.category() == null ? "" : bookmark.category();
         }
 
         LocationBookmark bookmark(int row) {
@@ -480,7 +505,7 @@ public class LocationBookmarksTabPanel extends JPanel {
 
         @Override
         public int getColumnCount() {
-            return 4;
+            return 5;
         }
 
         @Override
@@ -500,6 +525,7 @@ public class LocationBookmarksTabPanel extends JPanel {
                 case COL_NUMBER -> getText("bookmarks.column.number");
                 case COL_NAME -> getText("bookmarks.column.displayName");
                 case COL_SYSTEM -> getText("bookmarks.column.starSystem");
+                case COL_CATEGORY -> getText("bookmarks.column.category");
                 default -> "";
             };
         }
@@ -512,6 +538,7 @@ public class LocationBookmarksTabPanel extends JPanel {
                 case COL_NUMBER -> String.valueOf(shown.get(row) + 1);
                 case COL_NAME -> LocationBookmarkCard.label(bookmark);
                 case COL_SYSTEM -> bookmark.starSystem();
+                case COL_CATEGORY -> categoryText(bookmark);
                 default -> null;
             };
         }

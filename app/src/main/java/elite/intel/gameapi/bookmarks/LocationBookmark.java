@@ -15,15 +15,23 @@ import java.util.Locale;
  * @param latitude    degrees, for {@link Kind#SURFACE}; else null
  * @param longitude   degrees, for {@link Kind#SURFACE}; else null
  * @param displayName what the commander renamed it to; null until they do, and the card shows the place
+ * @param category    the user's category for it, such as Exobiology; null when it has none. Never part of what
+ *                    makes two bookmarks the same place (see {@link #samePlaceAs})
  */
 public record LocationBookmark(long id, Kind kind, String starSystem, String stationName, String planetName,
-                               Double latitude, Double longitude, String displayName) {
+                               Double latitude, Double longitude, String displayName,
+                               String category) {
 
     /**
      * Two surface spots closer than this, in degrees on both axes, are the same spot. About a hundred metres on
      * an Earth-sized world: a commander who asks twice without moving is not making a second bookmark.
      */
     static final double SAME_SPOT_DEGREES = 0.001;
+
+    /**
+     * The longest category kept. A short label, the length of the longest the Bookmarks page needs to show.
+     */
+    public static final int MAX_CATEGORY_LENGTH = 25;
 
     public enum Kind {
         /**
@@ -49,27 +57,28 @@ public record LocationBookmark(long id, Kind kind, String starSystem, String sta
     }
 
     public static LocationBookmark system(String starSystem) {
-        return new LocationBookmark(0, Kind.SYSTEM, starSystem, null, null, null, null, null);
+        return new LocationBookmark(0, Kind.SYSTEM, starSystem, null, null, null, null, null, null);
     }
 
     public static LocationBookmark station(String starSystem, String stationName) {
-        return new LocationBookmark(0, Kind.STATION, starSystem, stationName, null, null, null, null);
+        return new LocationBookmark(0, Kind.STATION, starSystem, stationName, null, null, null, null, null);
     }
 
     public static LocationBookmark planetaryPort(String starSystem, String planetName, String stationName) {
-        return new LocationBookmark(0, Kind.PLANETARY_PORT, starSystem, stationName, planetName, null, null, null);
+        return new LocationBookmark(0, Kind.PLANETARY_PORT, starSystem, stationName, planetName, null, null, null, null);
     }
 
     public static LocationBookmark planet(String starSystem, String planetName) {
-        return new LocationBookmark(0, Kind.PLANET, starSystem, null, planetName, null, null, null);
+        return new LocationBookmark(0, Kind.PLANET, starSystem, null, planetName, null, null, null, null);
     }
 
     public static LocationBookmark surface(String starSystem, String planetName, double latitude, double longitude) {
-        return new LocationBookmark(0, Kind.SURFACE, starSystem, null, planetName, latitude, longitude, null);
+        return new LocationBookmark(0, Kind.SURFACE, starSystem, null, planetName, latitude, longitude, null, null);
     }
 
     public LocationBookmark withId(long id) {
-        return new LocationBookmark(id, kind, starSystem, stationName, planetName, latitude, longitude, displayName);
+        return new LocationBookmark(id, kind, starSystem, stationName, planetName, latitude, longitude, displayName,
+                category);
     }
 
     /**
@@ -77,7 +86,26 @@ public record LocationBookmark(long id, Kind kind, String starSystem, String sta
      */
     public LocationBookmark withDisplayName(String name) {
         return new LocationBookmark(id, kind, starSystem, stationName, planetName, latitude, longitude,
-                storedName(name));
+                storedName(name), category);
+    }
+
+    /**
+     * The same place in a category. A blank category takes it out of the one it was in.
+     */
+    public LocationBookmark withCategory(String name) {
+        return new LocationBookmark(id, kind, starSystem, stationName, planetName, latitude, longitude, displayName,
+                storedCategory(name));
+    }
+
+    /**
+     * A category as it is kept: trimmed, cut to {@link #MAX_CATEGORY_LENGTH}, and null when there is nothing
+     * left, which means "no category".
+     */
+    public static String storedCategory(String name) {
+        if (name == null || name.isBlank()) return null;
+        String trimmed = name.strip();
+        // WHY: the Bookmarks page never lets more be typed, so only a hand-edited import file reaches this cut.
+        return trimmed.length() <= MAX_CATEGORY_LENGTH ? trimmed : trimmed.substring(0, MAX_CATEGORY_LENGTH).strip();
     }
 
     /**

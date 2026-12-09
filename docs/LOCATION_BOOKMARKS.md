@@ -1,8 +1,8 @@
 # Location Bookmarks: Search and Categories
 
 **Status:** V2.0, branch `V2.0-Bookmark-Search-and-Categories`. Krondor agreed to the feature being tried on its own
-branch (2026-12-07). Spec for the search box written 2026-12-08; search box built 2026-12-09, waiting on `app:test` and a try in the app. Categories come later and will
-get their own section here.
+branch (2026-12-07). Search box: spec 2026-12-08, built and tried in the app 2026-12-09. Categories: spec
+2026-12-08, built 2026-12-09, waiting on `app:test` and a try in the app.
 
 The Bookmarks page of the Commander tab (`LocationBookmarksTabPanel`) lists every bookmark in the order the HUD <!-- terminology-ok: the tab is named Commander -->
 card numbers them. With a few dozen bookmarks the list is hard to scan. A search box narrows the table to the
@@ -71,6 +71,63 @@ system. A single phrase finds neither.
 
 ---
 
+## Categories
+
+Each bookmark can carry **one category**, a short name the user types, such as *Exobiology* or *Trade*. A bookmark
+with no category has none; there is no "Uncategorized" entry stored. This first step is **UI only**: it proves
+categories work before any voice command uses them (see [Later](#later-voice-commands)).
+
+**Why one category and not several tags** (Alan, 2026-12-08): the voice commands planned for later file a bookmark
+into one category and list one category, and one value per bookmark keeps both simple to say and to hear.
+
+### What the user sees
+
+- **Category column** in the Bookmarks table, after Star System.
+- **Category field** in the bookmark dialog (double-click a row), under Display Name. A plain text field, at most
+  **25 characters**. Leading and trailing spaces are dropped, and a blank field clears the category.
+- **Set Category button** with Export, Import and Delete. It asks for a name and applies it to the ticked rows that
+  are showing, as Export and Delete do. A blank name clears the category on those rows.
+- **Search** also looks through the category, so typing *exobiology* in the search box lists that category.
+
+A category exists only while a bookmark carries it. There is no separate list of categories to manage, and no
+rename-everywhere: to rename one, search for it, tick the rows and use Set Category.
+
+**Why no category list or manager** (Alan, 2026-12-08): keep it simple until categories have proven themselves.
+
+### Export and import
+
+- An export writes each bookmark's category as a new `category` field in the same file format. **The format number
+  stays 1**, so older versions still import the file and just leave the category out (Gson ignores a field it does
+  not know).
+- An import keeps the category written in the file. An entry that is a duplicate is still not imported, so its
+  category is not merged into the existing bookmark - import adds, it never changes what is there.
+- A category longer than 25 characters in a hand-edited file is cut to 25.
+
+**A category never makes a bookmark unique** (Alan, 2026-12-08). Two bookmarks are the same place when
+`LocationBookmark.samePlaceAs` says so: same system and station or planet, and for a surface spot the same
+coordinates to within 0.001 degrees. A second bookmark of the same place is refused as a duplicate whatever its
+category, when saved and when imported.
+
+### Sources
+
+| Shown or used | Comes from |
+|---|---|
+| Category column, dialog field, search text | New nullable `category` column on `location_bookmark`, added by a new commander migration (next free V2.0 number, `20001`) | <!-- terminology-ok: the database is per game commander -->
+| Reading it | `LocationBookmarkDao.BookmarkMapper`, into a new `category` component of the `LocationBookmark` record |
+| Saving from the dialog | `LocationBookmarkManager`, alongside the existing rename |
+| Set Category on ticked rows | `LocationBookmarkManager`, one update over the ticked ids |
+| Export and import | `LocationBookmarkFile` `Entry`, one new field |
+| Column header, field label, button, prompt | New `gui*.properties` keys in all nine bundles |
+
+### Later: voice commands
+
+Not part of this step. Planned once the UI version has been used for a while:
+
+- "Bookmark this in exobiology" - save the current location with a category.
+- "Show my exobiology bookmarks" - the HUD card lists only that category, each row keeping its list number.
+
+---
+
 ## Decisions
 
 | Date | Decision | By |
@@ -83,3 +140,7 @@ system. A single phrase finds neither.
 | 2026-12-08 | Move Up / Move Down disabled while searching | Alan |
 | 2026-12-08 | No Ctrl+F or Esc; the × clears | Alan |
 | 2026-12-08 | Box starts empty at launch and on a commander switch | Alan | <!-- terminology-ok: bookmarks are stored per game commander -->
+| 2026-12-08 | Categories: one per bookmark, a plain text field of at most 25 characters, UI only for now | Alan |
+| 2026-12-08 | Category column; the search box also matches the category | Alan |
+| 2026-12-08 | Set Category button for the ticked, showing rows | Alan |
+| 2026-12-08 | Export carries the category in format 1; import keeps it | Alan |

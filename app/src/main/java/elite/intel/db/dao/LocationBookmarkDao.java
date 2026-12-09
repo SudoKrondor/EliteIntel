@@ -22,9 +22,9 @@ public interface LocationBookmarkDao {
 
     @SqlUpdate("""
             INSERT INTO location_bookmark (kind, starSystem, stationName, planetName, latitude, longitude, displayName,
-                                           createdAt, position)
-            VALUES (:kind, :starSystem, :stationName, :planetName, :latitude, :longitude, :displayName, :createdAt,
-                    (SELECT COALESCE(MAX(position), 0) + 1 FROM location_bookmark))
+                                           category, createdAt, position)
+            VALUES (:kind, :starSystem, :stationName, :planetName, :latitude, :longitude, :displayName, :category,
+                    :createdAt, (SELECT COALESCE(MAX(position), 0) + 1 FROM location_bookmark))
             """)
     void insert(@Bind("kind") String kind,
                 @Bind("starSystem") String starSystem,
@@ -33,6 +33,7 @@ public interface LocationBookmarkDao {
                 @Bind("latitude") Double latitude,
                 @Bind("longitude") Double longitude,
                 @Bind("displayName") String displayName,
+                @Bind("category") String category,
                 @Bind("createdAt") long createdAt);
 
     @SqlQuery("SELECT * FROM location_bookmark ORDER BY position, id")
@@ -46,6 +47,9 @@ public interface LocationBookmarkDao {
 
     @SqlUpdate("UPDATE location_bookmark SET displayName = :displayName WHERE id = :id")
     int rename(@Bind("id") long id, @Bind("displayName") String displayName);
+
+    @SqlUpdate("UPDATE location_bookmark SET category = :category WHERE id = :id")
+    int setCategory(@Bind("id") long id, @Bind("category") String category);
 
     @SqlQuery("SELECT position FROM location_bookmark WHERE id = :id")
     int position(@Bind("id") long id);
@@ -74,7 +78,8 @@ public interface LocationBookmarkDao {
                     rs.getString("planetName"),
                     nullableDouble(rs, "latitude"),
                     nullableDouble(rs, "longitude"),
-                    rs.getString("displayName"));
+                    rs.getString("displayName"),
+                    rs.getString("category"));
         }
 
         private static Double nullableDouble(ResultSet rs, String column) throws SQLException {
