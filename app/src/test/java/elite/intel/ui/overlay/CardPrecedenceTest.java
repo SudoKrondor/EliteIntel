@@ -72,6 +72,14 @@ class CardPrecedenceTest {
         assertEquals("commodity-search", winnerOf("commodity-search", "build-parts"));
     }
 
+    /** The build's engineering plan is the same kind of errand, after the shopping list: parts are bought first. */
+    @Test
+    void theEngineeringPlanOutranksThePlottedRouteAndLosesToTheShoppingList() {
+        assertEquals("build-engineering", winnerOf("build-engineering", "ship-route", "mining", "exobiology"));
+        assertEquals("mission", winnerOf("mission", "build-engineering"));
+        assertEquals("build-parts", winnerOf("build-parts", "build-engineering"));
+    }
+
     @Test
     void aMissionStillOutranksBothColonisationCards() {
         assertEquals("mission", winnerOf("mission", "construction-site", "commodity-search"));
@@ -160,6 +168,7 @@ class CardPrecedenceTest {
             case "ConstructionSiteObjectiveSource" -> "construction-site";
             case "CommoditySearchObjectiveSource" -> "commodity-search";
             case "BuildPartsCard" -> "build-parts";
+            case "BuildEngineeringCard" -> "build-engineering";
             case "DiscoveryObjectiveSource" -> "discovery";
             case "ExobiologyObjectiveSource" -> "exobiology";
             case "BountyHuntObjectiveSource" -> "bounty-hunt";
@@ -177,7 +186,8 @@ class CardPrecedenceTest {
     private static int priorityOf(String id) {
         return switch (id) {
             case "massacre-stack" -> HudObjective.PRIORITY_SPECIALISED;
-            case "mission", "trade-route", "monetized-route", "construction-site", "commodity-search", "build-parts" ->
+            case "mission", "trade-route", "monetized-route", "construction-site", "commodity-search", "build-parts",
+                 "build-engineering" ->
                     HudObjective.PRIORITY_STANDING;
             default -> HudObjective.PRIORITY_AMBIENT;
         };

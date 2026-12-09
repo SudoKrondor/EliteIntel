@@ -1103,6 +1103,129 @@ class FrameShiftLinkTest {
         assertEquals(before, peer.sent.size());
     }
 
+    // --- Build engineering ---
+
+    private static final String REGISTER_ENGINEERING = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_build_engineering\"}");
+
+    @Test
+    void buildEngineeringIsOfferedOnlyWithTheShipBuildTools() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersBuildEngineering());
+        assertInstanceOf(FrameShiftLink.EngineeringResult.Offline.class, link.buildEngineering("b-1", null));
+
+        link.onMessage(new FakePeer(), REGISTER_ENGINEERING.replace("{\"name\":\"frameshift_list_builds\"},", ""));
+        assertFalse(link.offersBuildEngineering(), "a build is picked from the list, so the list must be there too");
+
+        link.onMessage(new FakePeer(), REGISTER_ENGINEERING);
+        assertTrue(link.offersBuildEngineering());
+    }
+
+    @Test
+    void buildEngineeringReadsModulesEngineersMaterialsAndTradesByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ENGINEERING);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        FrameShiftLink.EngineeringResult result = answer(peer, () -> link.buildEngineering("b-1", 12), """
+                {"fid":"F1234","engineering":{"build":{"id":"b-1","name":"Core mining","hull":"anaconda"},
+                 "modules":[
+                  {"slot":"core:2","journalSlot":"frameshiftdrive","symbol":"Int_Hyperdrive_Size5_Class5",
+                   "name":"Frame Shift Drive","blueprint":"FSD_LongRange","blueprintName":"Increased range","grade":5,
+                   "experimental":"special_fsd_heavy","experimentalName":"Mass Manager",
+                   "fittedBlueprint":"FSD_LongRange","fittedGrade":3,
+                   "engineer":{"name":"Felicity Farseer","system":"Deciat","address":"6681123623626",
+                     "station":"Farseer Inc","access":"unlocked","rank":5,"maxGrade":5,"distance":92.4}},
+                  {"journalSlot":"Bad Slot!","symbol":"Int_ShieldGenerator_Size5_Class5","blueprint":"ShieldGenerator_Reinforced",
+                   "grade":3,"engineer":{"name":"Lei Cheung","system":"<script>","access":"unlocked"}},
+                  {"symbol":"Int_Sensors","blueprint":"drop me","grade":5},
+                  {"symbol":"Int_Sensors","blueprint":"Sensor_LongRange","grade":6},
+                  {"symbol":"Hpt_Laser","blueprint":"Weapon_Overcharged","grade":2,
+                   "engineer":{"name":"Tod \\"The Blaster\\" McQuinn","system":"Wolf 397","access":"wizard"}}],
+                 "materials":[
+                  {"symbol":"dataminedwake","name":"Datamined Wake Exceptions","category":"encoded","grade":5,
+                   "required":9,"owned":4,"missing":5},
+                  {"symbol":"meta_alloys","name":"Meta-Alloys","category":"other","required":1},
+                  {"symbol":"bad symbol","required":3},
+                  {"symbol":"arsenic","category":"raw","required":-1}],
+                 "trades":[
+                  {"category":"encoded","from":"scandatabanks","fromName":"Classified Scan Databanks","give":216,
+                   "to":"dataminedwake","toName":"Datamined Wake Exceptions","get":1},
+                  {"category":"other","from":"a","to":"b","give":1,"get":1},
+                  {"category":"raw","from":"iron","to":"nickel","give":0,"get":1}]}}""", sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("frameshift_build_engineering", sent.get().get("tool").getAsString());
+        assertEquals("b-1", arguments.get("buildId").getAsString());
+        assertEquals(12, arguments.get("shipId").getAsInt());
+        var found = assertInstanceOf(FrameShiftLink.EngineeringResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        FrameShiftLink.BuildEngineering engineering = found.engineering();
+        assertEquals("Core mining", engineering.buildName());
+        assertEquals(3, engineering.modules().size(), "a module with a bad blueprint or grade is dropped");
+
+        FrameShiftLink.EngineeringModule fsd = engineering.modules().getFirst();
+        assertEquals(new FrameShiftLink.EngineeringModule("frameshiftdrive", "Int_Hyperdrive_Size5_Class5",
+                "Frame Shift Drive", "FSD_LongRange", "Increased range", 5, "special_fsd_heavy", "Mass Manager",
+                "FSD_LongRange", 3, new FrameShiftLink.Engineer("Felicity Farseer", "Deciat", 6681123623626L,
+                "Farseer Inc", FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4)), fsd);
+
+        FrameShiftLink.EngineeringModule shield = engineering.modules().get(1);
+        assertNull(shield.journalSlot());
+        assertNull(shield.engineer(), "an engineer in a system that is not one is dropped");
+        assertEquals("ShieldGenerator_Reinforced", shield.blueprintName(), "no name falls back to the symbol");
+
+        FrameShiftLink.Engineer tod = engineering.modules().get(2).engineer();
+        assertEquals("Tod The Blaster McQuinn", tod.name());
+        assertEquals(FrameShiftLink.EngineerAccess.UNKNOWN, tod.access());
+        assertNull(tod.address());
+        assertNull(tod.distanceLy());
+
+        assertEquals(List.of(
+                new FrameShiftLink.ShortMaterial("dataminedwake", "Datamined Wake Exceptions",
+                        FrameShiftLink.MaterialKind.ENCODED, 9, 4, 5),
+                new FrameShiftLink.ShortMaterial("meta_alloys", "Meta-Alloys", FrameShiftLink.MaterialKind.OTHER,
+                        1, null, null)), engineering.materials());
+        assertEquals(List.of(new FrameShiftLink.MaterialTrade(FrameShiftLink.MaterialKind.ENCODED, "scandatabanks",
+                        "Classified Scan Databanks", 216, "dataminedwake", "Datamined Wake Exceptions", 1)),
+                engineering.trades(), "a trade with no trader kind, or of nothing, is dropped");
+    }
+
+    @Test
+    void buildEngineeringNamesTheClientLanguageAndSendsNoShipWhenThereIsNone() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_ENGINEERING);
+
+        CompletableFuture.supplyAsync(() -> german.buildEngineering("b-1", null));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertFalse(arguments.has("shipId"));
+    }
+
+    @Test
+    void buildEngineeringNamingNoBuildOrAccountIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ENGINEERING);
+
+        var noBuild = answer(peer, () -> link.buildEngineering("b-1", 1),
+                "{\"fid\":\"F1\",\"engineering\":{\"modules\":[]}}", new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, noBuild).code());
+        FakePeer second = new FakePeer();
+        link.onMessage(second, REGISTER_ENGINEERING);
+        var noAccount = answer(second, () -> link.buildEngineering("b-1", 1),
+                "{\"engineering\":{\"build\":{\"id\":\"b-1\",\"hull\":\"python\"}}}",
+                new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, noAccount).code());
+
+        int before = second.sent.size();
+        assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, link.buildEngineering("not an id", 1));
+        assertEquals(before, second.sent.size(), "an id that is not one is never sent");
+    }
+
     // --- Saved routes ---
 
     private static final String REGISTER_ROUTES = """

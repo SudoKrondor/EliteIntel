@@ -22,6 +22,9 @@ It works in three ways:
   [Saved routes](#saved-routes).
 - **Tactical HUD (V2.0).** The user says "turn off the FrameShift HUD" or "turn on the FrameShift HUD", and
   FrameShift turns its whole Tactical HUD off or on. See [Tactical HUD](#tactical-hud).
+- **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
+  engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
+  [Build engineering](#build-engineering).
 
 ---
 
@@ -257,7 +260,7 @@ Two kinds of name cross the socket, and each follows the screen the user sees it
   card reads as on the outfitting screen. A tool that answers such names takes an optional `language`: the client
   language Elite Intel reads from the journal header (`GameLanguage`), one of `en`, `fr`, `de`, `es`, `ru` and
   `pt-BR`. Any other value is `invalid_arguments`, and without one FrameShift answers in English. Today
-  `frameshift_find_hge` and `frameshift_build_parts` take it.
+  `frameshift_find_hge`, `frameshift_build_parts` and `frameshift_build_engineering` take it.
 - **FrameShift's own words** (page labels) are in **FrameShift's display language** (see
   [FrameShift registers](#frameshift-registers)).
 
@@ -679,3 +682,122 @@ another app.
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
 
 The commands are `HideFrameShiftHudCommand` and `ShowFrameShiftHudCommand`; `FrameShiftTacticalHud` picks the line.
+
+---
+
+## Build engineering
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 2 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+The step after the shopping list. FrameShift knows the blueprints, their material costs, which engineer offers which
+module at which grade, where each works, and the user's access to each from `EngineerProgress`. Elite Intel knows
+where the ship is, plots the route, sets the reminder, keeps the card and reads each `EngineerCraft`. FrameShift
+says what is left and who can do it; Elite Intel does the flying.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_build_engineering"}` in `tools`. Elite Intel offers the engineering
+commands only while it is declared together with the two ship-build tools, because a build is picked from their list.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_build_engineering", "arguments": {"buildId": "<build id>", "shipId": 12, "language": "de"}}
+```
+
+`buildId` and `shipId` are as for `frameshift_build_parts`: the ship the build was made from, else the ship being
+flown, and Elite Intel asks again without a ship on `hull_mismatch` or `unknown_ship`. `language` is the game
+client's ([Languages](#languages)). FrameShift opens Engineering on its Engineering Planner tab while it answers. It
+reads and changes nothing: no goal is created and no blueprint pinned.
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567", "engineering": {
+   "build": {"id": "<build id>", "name": "Core mining", "hull": "anaconda"},
+   "modules": [
+     {"slot": "core:2", "journalSlot": "frameshiftdrive", "symbol": "Int_Hyperdrive_Size5_Class5",
+      "name": "Frameshift-Antrieb", "blueprint": "FSD_LongRange", "blueprintName": "Erhöhte Reichweite", "grade": 5,
+      "experimental": "special_fsd_heavy", "experimentalName": "Mass manager",
+      "fittedBlueprint": "FSD_LongRange", "fittedGrade": 3,
+      "engineer": {"name": "Felicity Farseer", "system": "Deciat", "address": "6681123623626",
+                   "station": "Farseer Inc", "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4}}],
+   "materials": [
+     {"symbol": "dataminedwake", "name": "Datamined Wake Exceptions", "category": "encoded", "grade": 5,
+      "required": 9, "owned": 4, "missing": 5}],
+   "trades": [
+     {"category": "encoded", "from": "scandatabanks", "fromName": "Classified Scan Fragment", "give": 36,
+      "to": "dataminedwake", "toName": "Datamined Wake Exceptions", "get": 5}]}}}
+```
+
+- **`modules`** are the build's engineered modules that are not yet engineered as it asks, compared with the ship
+  `shipId` names: a fitted module in that slot with the same base module, the same blueprint, at least the grade, and
+  the experimental effect when one is asked, is left out. With no ship, every engineered module of the build is
+  listed. `slot` is FrameShift's slot id, `journalSlot` the slot as the journal names it, lower case (`frameshiftdrive`,
+  `slot03_size5`, `largehardpoint1`), which Elite Intel matches `EngineerCraft` on. `blueprint` and `experimental`
+  are the game's symbols, as `EngineerCraft` writes them; `experimental` is there only while the effect is still to
+  apply. `fittedBlueprint` and `fittedGrade` are the engineering on the same base module in that slot now, absent
+  when there is none. The `*Name` fields are display names in `language`; experimental effects have no translation
+  source yet, so they come in English.
+- **`engineer`** is who FrameShift's planner picks for that module: an engineer who offers that module up to the grade
+  and works that blueprint, unlocked first, then nearest. It is absent when no engineer FrameShift knows of can do
+  it. `access` is the journal's `EngineerProgress` state in lower case: `unlocked`, `acquainted`, `invited`,
+  `known`, `barred`, or `unknown` when no record was seen. `rank` is the user's workshop grade with that engineer
+  from the journal, absent when unknown. `maxGrade` is the highest grade that engineer offers for the module.
+  `distance` is in light years from the user's current system, absent when either position is unknown. `address` is
+  the system's address, a string of digits.
+- **`materials`** is the shortfall across every listed module: the blueprint's grades above the fitted one on the
+  same blueprint (all of them otherwise), at the rolls the build plans, plus the experimental effect. Only materials
+  that are short, or whose count FrameShift does not know, are listed. `owned` and `missing` are absent when the count
+  is unknown. `category` is `raw`, `manufactured`, `encoded` or `other`.
+- **`trades`** are suggested trades at a material trader, one per short material at most: from a material of the
+  same category that the plan does not need, that the user holds enough of, for the fewest given up. One source is
+  not spent twice.
+
+Refusals are the build-parts codes: `simulated`, `not_ready`, `no_commander`, `unknown_build`,
+`build_needs_review`, `unknown_ship`, `hull_mismatch`, `loadout_unknown`, `lookup_failed` and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): at most 64 modules, 64 materials and 16 trades; symbols,
+blueprints and experimental effects of letters, digits and `_`; journal slots of lower-case letters, digits and `_`;
+grades 1 to 5; names held to plain labels; an engineer only with a plain name, a system that looks like a system
+name and an address of digits, and a known `access` (anything else counts as `unknown`). A reply without `fid` or
+its build is refused as `invalid_result`. The call uses the 5-second page timeout.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "engineer build 2" | `engineer_frameshift_build` | `frameshift_build_engineering` for that build. Offered while a builds list is held. |
+| "what engineering is left on this ship?", "use FrameShift to engineer this ship" | `get_frameshift_engineering_for_current_ship` | The build of the ship being flown, chosen as the parts command chooses it. |
+| "find a trader for my engineering materials" | `find_trader_for_frameshift_engineering` | The nearest material trader of the first suggested trade's kind (the existing trader search), with that kind's trades in the arrival reminder. Offered while the plan has trades. |
+| "clear the engineering plan" | `close_build_engineering_list` | While the plan has modules on it. |
+
+### What the user hears and sees
+
+`FrameShiftBuildEngineering` says it is asking FrameShift, then speaks one summary of these lines where they apply
+(`handler.frameshift.engineering.*`):
+
+- how many modules are left to engineer, at how many engineers;
+- the first stop: the nearest unlocked engineer with work, its base and system, and how many modules there;
+- that no engineer it needs is unlocked yet, or how many must be unlocked first, and that FrameShift's unlock tree
+  shows how;
+- the first module no engineer can do, with its grade, and how many more;
+- how many materials are short, and how many trades cover some of them.
+
+It sets a reminder at the first stop's base naming the blueprints and grades, and plots the route there unless the
+ship is already in that system.
+
+The plan goes on `BuildEngineeringCard`: a heading row per engineer stop with modules left (the engineer, the
+system), its modules under it as blueprint and grade, then the modules no engineer can do, then the short materials
+with what is held, then the trades, at most 8 rows. Like `BuildPartsCard`, it is shown only while the plotted route
+ends at a stop's system, or the ship is in one, and it ranks `STANDING`. An `EngineerCraft` on the compared ship
+(by ShipID, or any ship when the build has none) whose slot, blueprint and level meet a module, with its
+experimental effect when one is asked, ticks that module off, without a word.
+
+| outcome | the user hears |
+|---|---|
+| plan found | the summary above |
+| nothing left to engineer | `nothingLeft` |
+| FrameShift's `fid` is not the game's | the build commands' different-commander line |
+| build-parts refusals | the build-parts lines |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |

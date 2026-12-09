@@ -85,6 +85,7 @@ public final class FrameShiftLink {
     static final String FIND_HGE_TOOL = "frameshift_find_hge";
     static final String LIST_BUILDS_TOOL = "frameshift_list_builds";
     static final String BUILD_PARTS_TOOL = "frameshift_build_parts";
+    static final String BUILD_ENGINEERING_TOOL = "frameshift_build_engineering";
     static final String LIST_ROUTES_TOOL = "frameshift_list_routes";
     static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
@@ -107,6 +108,10 @@ public final class FrameShiftLink {
     /** Builds on one list, and parts or stored modules in one answer: a build has at most a few dozen slots. */
     static final int MAX_BUILDS = 40;
     static final int MAX_PARTS = 64;
+    /** At most this many modules and short materials, and this many trades, of a build's engineering. */
+    static final int MAX_ENGINEERING_MODULES = 64;
+    static final int MAX_SHORT_MATERIALS = 64;
+    static final int MAX_TRADES = 16;
     /** FrameShift keeps at most 20 saved routes, of at most 2,000 systems each. */
     static final int MAX_ROUTES = 20;
     static final int MAX_WAYPOINTS = 2000;
@@ -139,6 +144,8 @@ public final class FrameShiftLink {
     private static final Pattern ROUTE_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
     private static final Pattern ADDRESS = Pattern.compile("\\d{1,19}");
     private static final Pattern HULL = Pattern.compile("[a-z0-9_]{1,40}");
+    private static final Pattern JOURNAL_SLOT = Pattern.compile("[a-z0-9_]{1,40}");
+    private static final Pattern GAME_SYMBOL = Pattern.compile("[A-Za-z0-9_]{1,80}");
     /** A module's journal symbol, which outfitting listings are matched on: {@code Int_Hyperdrive_Size5_Class5}. */
     private static final Pattern MODULE_SYMBOL = Pattern.compile("[A-Za-z0-9_]{1,80}");
     private static final Pattern RATING = Pattern.compile("[A-I]");
@@ -331,6 +338,77 @@ public final class FrameShiftLink {
     }
 
     /** What a saved route is flown with: the commander's own fleet carrier, or the ship by neutron boosts. */
+    /** How far the commander has got with an engineer, as the journal's {@code EngineerProgress} says. */
+    public enum EngineerAccess {
+        UNLOCKED, ACQUAINTED, INVITED, KNOWN, BARRED, UNKNOWN
+    }
+
+    /**
+     * The engineer FrameShift picked for a module.
+     *
+     * @param address    the system's address, or null when FrameShift sent none
+     * @param rank       the workshop grade the commander has unlocked with them, or null when unknown
+     * @param maxGrade   the highest grade they offer for the module
+     * @param distanceLy light years from the current system, or null when unknown
+     */
+    public record Engineer(String name, String system, Long address, String station, EngineerAccess access,
+                           Integer rank, int maxGrade, Double distanceLy) {
+        public boolean isUnlocked() {
+            return access == EngineerAccess.UNLOCKED;
+        }
+    }
+
+    /**
+     * A module of a build still to engineer.
+     *
+     * @param journalSlot  the slot as the journal names it, lower case, or null when FrameShift sent none
+     * @param experimental the experimental effect still to apply, or null
+     * @param fittedGrade  the grade of the same blueprint fitted now, or null
+     * @param engineer     who can do it, or null when no engineer FrameShift knows of can
+     */
+    public record EngineeringModule(String journalSlot, String symbol, String name, String blueprint,
+                                    String blueprintName, int grade, String experimental, String experimentalName,
+                                    String fittedBlueprint, Integer fittedGrade, Engineer engineer) {
+    }
+
+    /** The kind of material trader that deals in a material; {@code OTHER} has none. */
+    public enum MaterialKind {
+        RAW, MANUFACTURED, ENCODED, OTHER
+    }
+
+    /** A material the engineering is short of; {@code owned} and {@code missing} are null when FrameShift cannot count it. */
+    public record ShortMaterial(String symbol, String name, MaterialKind kind, int required, Integer owned,
+                                Integer missing) {
+    }
+
+    /** A suggested trade at a material trader of {@code kind}: give {@code give} of one material for {@code get} of another. */
+    public record MaterialTrade(MaterialKind kind, String from, String fromName, int give, String to, String toName,
+                                int get) {
+    }
+
+    public record BuildEngineering(String buildId, String buildName, String hull, List<EngineeringModule> modules,
+                                   List<ShortMaterial> materials, List<MaterialTrade> trades) {
+        public BuildEngineering {
+            modules = List.copyOf(modules);
+            materials = List.copyOf(materials);
+            trades = List.copyOf(trades);
+        }
+    }
+
+    public sealed interface EngineeringResult {
+        record Found(String fid, BuildEngineering engineering) implements EngineeringResult {
+        }
+
+        record Refused(String code, String message) implements EngineeringResult {
+        }
+
+        record Offline() implements EngineeringResult {
+        }
+
+        record TimedOut() implements EngineeringResult {
+        }
+    }
+
     public enum RouteKind {
         CARRIER, NEUTRON
     }
@@ -429,7 +507,7 @@ public final class FrameShiftLink {
     }
 
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
-                                boolean routes, boolean tacticalHud) {
+                                boolean buildEngineering, boolean routes, boolean tacticalHud) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -529,6 +607,12 @@ public final class FrameShiftLink {
     public boolean offersShipBuilds() {
         Registration reg = registration;
         return reg != null && reg.shipBuilds();
+    }
+
+    /** Whether the registered FrameShift declared the build-engineering tool, with the ship-build tools it needs. */
+    public boolean offersBuildEngineering() {
+        Registration reg = registration;
+        return reg != null && reg.shipBuilds() && reg.buildEngineering();
     }
 
     /** Whether the registered FrameShift declared all three route tools. */
@@ -656,6 +740,33 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new PartsResult.Offline();
             case Reply.TimedOut ignored -> new PartsResult.TimedOut();
+        };
+    }
+
+    /**
+     * What a saved build still needs engineered compared with one of the commander's ships, who can do it, and the
+     * materials it is short of.
+     *
+     * @param shipId the ShipID to compare with, or null to list every engineered module of the build
+     */
+    public EngineeringResult buildEngineering(String buildId, Integer shipId) {
+        Registration reg = registration;
+        if (reg == null || !reg.shipBuilds() || !reg.buildEngineering()) return new EngineeringResult.Offline();
+        if (buildId == null || !BUILD_ID.matcher(buildId).matches())
+            return new EngineeringResult.Refused("unknown_build", "Not a build id FrameShift listed.");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("buildId", buildId);
+        if (shipId != null && shipId >= 0) arguments.addProperty("shipId", shipId);
+        addLanguage(arguments);
+        return switch (call(reg.peer(), BUILD_ENGINEERING_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> engineering(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift could not read build engineering: {} {}", string(error, "code"), string(error, "message"));
+                yield new EngineeringResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new EngineeringResult.Offline();
+            case Reply.TimedOut ignored -> new EngineeringResult.TimedOut();
         };
     }
 
@@ -919,6 +1030,144 @@ public final class FrameShiftLink {
                 toBuy, inStorage, engineering >= 0 && engineering <= MAX_PARTS ? (int) engineering : 0));
     }
 
+    /**
+     * The engineering FrameShift answered with, each part held to the protocol's rules, at most
+     * {@link #MAX_ENGINEERING_MODULES} modules, {@link #MAX_SHORT_MATERIALS} materials and {@link #MAX_TRADES} trades.
+     * A reply with no build or no game account is refused.
+     */
+    private static EngineeringResult engineering(JsonObject data) {
+        String fid = fid(data);
+        JsonObject engineering = object(data, "engineering");
+        JsonObject build = engineering == null ? null : object(engineering, "build");
+        String hull = build == null ? null : string(build, "hull");
+        if (fid == null || build == null || hull == null || !HULL.matcher(hull).matches())
+            return new EngineeringResult.Refused("invalid_result", "The reply names no build or game account.");
+
+        List<EngineeringModule> modules = new ArrayList<>();
+        for (JsonElement element : array(engineering, "modules")) {
+            if (modules.size() == MAX_ENGINEERING_MODULES) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject module = element.getAsJsonObject();
+            String symbol = gameSymbol(module, "symbol");
+            String blueprint = gameSymbol(module, "blueprint");
+            Integer grade = grade(module, "grade");
+            if (symbol == null || blueprint == null || grade == null) continue;
+            String slot = string(module, "journalSlot");
+            String experimental = gameSymbol(module, "experimental");
+            modules.add(new EngineeringModule(
+                    slot != null && JOURNAL_SLOT.matcher(slot).matches() ? slot : null,
+                    symbol, cleanLabel(string(module, "name"), symbol),
+                    blueprint, cleanLabel(string(module, "blueprintName"), blueprint), grade,
+                    experimental,
+                    experimental == null ? null : cleanLabel(string(module, "experimentalName"), experimental),
+                    gameSymbol(module, "fittedBlueprint"), grade(module, "fittedGrade"),
+                    engineer(object(module, "engineer"))));
+        }
+        List<ShortMaterial> materials = new ArrayList<>();
+        for (JsonElement element : array(engineering, "materials")) {
+            if (materials.size() == MAX_SHORT_MATERIALS) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject material = element.getAsJsonObject();
+            String symbol = gameSymbol(material, "symbol");
+            Integer required = count(material, "required");
+            if (symbol == null || required == null || required == 0) continue;
+            Integer owned = count(material, "owned");
+            Integer missing = count(material, "missing");
+            boolean counted = owned != null && missing != null;
+            materials.add(new ShortMaterial(symbol, cleanLabel(string(material, "name"), symbol),
+                    materialKind(string(material, "category")), required,
+                    counted ? owned : null, counted ? missing : null));
+        }
+        List<MaterialTrade> trades = new ArrayList<>();
+        for (JsonElement element : array(engineering, "trades")) {
+            if (trades.size() == MAX_TRADES) break;
+            if (!element.isJsonObject()) continue;
+            JsonObject trade = element.getAsJsonObject();
+            String from = gameSymbol(trade, "from");
+            String to = gameSymbol(trade, "to");
+            Integer give = count(trade, "give");
+            Integer get = count(trade, "get");
+            MaterialKind kind = materialKind(string(trade, "category"));
+            if (from == null || to == null || give == null || get == null || give == 0 || get == 0
+                    || kind == MaterialKind.OTHER) continue;
+            trades.add(new MaterialTrade(kind, from, cleanLabel(string(trade, "fromName"), from), give,
+                    to, cleanLabel(string(trade, "toName"), to), get));
+        }
+        String buildId = string(build, "id");
+        return new EngineeringResult.Found(fid, new BuildEngineering(
+                buildId != null && BUILD_ID.matcher(buildId).matches() ? buildId : null,
+                cleanLabel(string(build, "name"), hull), hull, modules, materials, trades));
+    }
+
+    /** An engineer with a plain name and a system that looks like one, or null. */
+    private static Engineer engineer(JsonObject engineer) {
+        if (engineer == null) return null;
+        String name = cleanLabel(string(engineer, "name"), "");
+        String system = string(engineer, "system");
+        if (name.isEmpty() || system == null || !SYSTEM_NAME.matcher(system.strip()).matches()) return null;
+        String address = string(engineer, "address");
+        Integer maxGrade = grade(engineer, "maxGrade");
+        double distance = number(engineer, "distance");
+        return new Engineer(name, system.strip(),
+                address(address),
+                cleanLabel(string(engineer, "station"), ""), engineerAccess(string(engineer, "access")),
+                grade(engineer, "rank"), maxGrade == null ? 0 : maxGrade,
+                distance >= 0 ? distance : null);
+    }
+
+    /** A system address of digits that fits a long, or null. */
+    private static Long address(String address) {
+        if (address == null || !ADDRESS.matcher(address).matches()) return null;
+        try {
+            return Long.parseLong(address);
+        } catch (NumberFormatException e) {
+            return null;  // above a long: no system address is
+        }
+    }
+
+    private static EngineerAccess engineerAccess(String access) {
+        return switch (access == null ? "" : access) {
+            case "unlocked" -> EngineerAccess.UNLOCKED;
+            case "acquainted" -> EngineerAccess.ACQUAINTED;
+            case "invited" -> EngineerAccess.INVITED;
+            case "known" -> EngineerAccess.KNOWN;
+            case "barred" -> EngineerAccess.BARRED;
+            default -> EngineerAccess.UNKNOWN;
+        };
+    }
+
+    private static MaterialKind materialKind(String category) {
+        return switch (category == null ? "" : category) {
+            case "raw" -> MaterialKind.RAW;
+            case "manufactured" -> MaterialKind.MANUFACTURED;
+            case "encoded" -> MaterialKind.ENCODED;
+            default -> MaterialKind.OTHER;
+        };
+    }
+
+    private static JsonObject object(JsonObject object, String field) {
+        JsonElement value = object.get(field);
+        return value != null && value.isJsonObject() ? value.getAsJsonObject() : null;
+    }
+
+    /** A game symbol of letters, digits and {@code _}, or null. */
+    private static String gameSymbol(JsonObject object, String field) {
+        String value = string(object, field);
+        return value != null && GAME_SYMBOL.matcher(value).matches() ? value : null;
+    }
+
+    /** An engineering grade, 1 to 5, or null. */
+    private static Integer grade(JsonObject object, String field) {
+        double value = number(object, field);
+        return value >= 1 && value <= 5 && value == Math.rint(value) ? (int) value : null;
+    }
+
+    /** A whole count of materials, 0 to 100 000, or null. */
+    private static Integer count(JsonObject object, String field) {
+        double value = number(object, field);
+        return value >= 0 && value <= 100_000 && value == Math.rint(value) ? (int) value : null;
+    }
+
     private static PartKind kind(String kind) {
         return switch (kind == null ? "" : kind) {
             case "guardian" -> PartKind.GUARDIAN;
@@ -1060,14 +1309,16 @@ public final class FrameShiftLink {
         boolean wasConnected = registration != null;
         List<String> hgeMaterials = hgeMaterialsOf(message);
         boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
+        boolean buildEngineering = declares(message, BUILD_ENGINEERING_TOOL);
         boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
                 && declares(message, TRACK_ROUTE_TOOL);
         boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
-        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds, routes,
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
+                buildEngineering, routes, tacticalHud);
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
+                        + "build engineering {}, routes {}, tactical HUD {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, routes,
                 tacticalHud);
-        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, routes {}, "
-                        + "tactical HUD {}",
-                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, routes, tacticalHud);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

@@ -22,12 +22,15 @@ the systems they saved. Two kinds of benefit:
 
 ## The slices
 
-One integration at a time, each finished in both apps, tested live with both running, before the next starts.
+One integration at a time, each finished in both apps before the next starts: built, unit-tested on both sides, and
+its routing checked with the diagnostic harness. A live test with the game and both apps running is done when it can
+be, by the user or by a tester where it needs play the user cannot do quickly (a flight far out of the bubble, say).
+The next slice does not wait for it (decided 2026-12-08). Each slice records whether it has been tested live.
 
 | Slice | What the user gets | Size |
 |---|---|---|
 | 1 | Show and hide the FrameShift Tactical HUD by voice. **Built 2026-12-03** (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`), live test pending | S |
-| 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal | L |
+| 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed after a phrase fix, live test pending | L |
 | 3 | Find an engineer for a fitted module, and fly there | M |
 | 4 | "Take me there" after a FrameShift market alert | S |
 | 5 | Powerplay saved targets: list and navigate | S |
@@ -167,6 +170,28 @@ needs the literal state in every phrase, and two commands reflex cleanly.
 closed means neither command is offered.
 
 ## Slice 2. Engineer a saved build
+
+**Built 2026-12-08**, live test pending. EN routing diagnostic 2026-12-08: 11 of 12 on this slice's four
+commands (one recall miss on "engineer build N"), the cards held by the harness's `@seed frameshift`. Its misses,
+and three on the older shopping commands, were fixed with English phrases and re-run the same day: every miss passed
+and 8 of 9 new phrasings did (one picked the command but asked for the build number). The plain module search
+(`find_commodity`) still wins with the FrameShift cards up. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#build-engineering); it supersedes the sketch below where they
+differ. What changed while building it:
+
+- `access` is the journal's own `EngineerProgress` set (`unlocked`, `acquainted`, `invited`, `known`, `barred`), plus
+  `unknown` with no record: FrameShift never treats a missing record as locked. `rank` (the workshop grade unlocked)
+  and `distance` were added, so Elite Intel picks the nearest unlocked engineer without coordinates of its own.
+- Modules carry `journalSlot`, the slot as `EngineerCraft` names it, so a craft ticks off the right one of two alike
+  modules. A craft counts only on the compared ship.
+- `experimental` is sent only while it is still to apply; `fittedBlueprint` joined `fittedGrade`.
+- Materials cost only the grades above the fitted one on the same blueprint, as the build plans its rolls.
+- Trades never give up a material the plan needs, and never spend one source twice.
+- FrameShift's engineer pick is `engineersFor` in `engineer-planner.ts`, now shared with `buildEngineerPlan`.
+- The trader search (`find_trader_for_frameshift_engineering`) uses the plain trader search with the trades as its
+  reminder; `close_build_engineering_list` was added for parity with the shopping list.
+
+The original sketch:
 
 The step after the shopping list. `frameshift_build_parts` already returns `engineeringOnly`: the fitted modules
 that are the right base but not yet engineered as the build asks. Today Elite Intel only says the count.

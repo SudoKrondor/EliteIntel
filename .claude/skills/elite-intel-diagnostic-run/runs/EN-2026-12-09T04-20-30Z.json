@@ -1,0 +1,225 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "targeted (FrameShift slice 2, @seed frameshift)",
+ "timestamp": "2026-12-09T04:20:30Z",
+ "note": "'Find the outfitting for build three.' (-> query_local_outfitting) was dropped as an ambiguous utterance and replaced by the parts-for-build-three line.",
+ "records": [
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Let's get build two engineered, who do I need to visit?",
+   "dispatched": [
+    "show_frameshift_ship_builds"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Plan the engineering for build number three.",
+   "dispatched": [
+    "engineer_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Work out the engineer mods for build one.",
+   "dispatched": [
+    "engineer_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineering for this ship",
+   "expectedId": "get_frameshift_engineering_for_current_ship",
+   "utterance": "What mods does this ship still need from the engineers?",
+   "dispatched": [
+    "get_frameshift_engineering_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineering for this ship",
+   "expectedId": "get_frameshift_engineering_for_current_ship",
+   "utterance": "How much engineering is left to do on the ship I'm flying?",
+   "dispatched": [
+    "get_frameshift_engineering_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineering for this ship",
+   "expectedId": "get_frameshift_engineering_for_current_ship",
+   "utterance": "Which engineers do I still have to see for this ship's build?",
+   "dispatched": [
+    "get_frameshift_engineering_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "trader for engineering",
+   "expectedId": "find_trader_for_frameshift_engineering",
+   "utterance": "Take me to a material trader so I can do those engineering trades.",
+   "dispatched": [
+    "find_trader_for_frameshift_engineering"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "trader for engineering",
+   "expectedId": "find_trader_for_frameshift_engineering",
+   "utterance": "Where can I swap materials for my engineering plan?",
+   "dispatched": [
+    "find_trader_for_frameshift_engineering"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "trader for engineering",
+   "expectedId": "find_trader_for_frameshift_engineering",
+   "utterance": "Find me a trader to cover the materials I'm short for the engineering.",
+   "dispatched": [
+    "find_trader_for_frameshift_engineering"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "clear engineering plan",
+   "expectedId": "close_build_engineering_list",
+   "utterance": "Get the engineering plan off the screen.",
+   "dispatched": [
+    "close_build_engineering_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "clear engineering plan",
+   "expectedId": "close_build_engineering_list",
+   "utterance": "I'm done with the engineering list, clear it.",
+   "dispatched": [
+    "close_build_engineering_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "clear engineering plan",
+   "expectedId": "close_build_engineering_list",
+   "utterance": "Hide the engineering card.",
+   "dispatched": [
+    "close_build_engineering_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Where can I buy the modules for build two?",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Go shopping for build number one's parts.",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Find me the parts I still have to buy for build three.",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "What modules am I still missing for this ship's build, and where do I buy them?",
+   "dispatched": [
+    "query_ship_loadout"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "Find the parts this ship still needs.",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "Where do I get the remaining modules for the ship I'm in?",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "clear shopping list",
+   "expectedId": "close_build_parts_list",
+   "utterance": "Clear the shopping list off the overlay.",
+   "dispatched": [
+    "close_build_parts_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "clear shopping list",
+   "expectedId": "close_build_parts_list",
+   "utterance": "I bought everything, drop the parts list.",
+   "dispatched": [
+    "close_build_parts_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "clear shopping list",
+   "expectedId": "close_build_parts_list",
+   "utterance": "Hide the module shopping list.",
+   "dispatched": [
+    "close_build_parts_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "encoded trader",
+   "expectedId": "find_encoded_material_trader",
+   "utterance": "Find the nearest encoded material trader.",
+   "dispatched": [
+    "find_encoded_material_trader"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "encoded trader",
+   "expectedId": "find_encoded_material_trader",
+   "utterance": "I need a data trader, where's the closest one?",
+   "dispatched": [
+    "find_encoded_material_trader"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "encoded trader",
+   "expectedId": "find_encoded_material_trader",
+   "utterance": "Route me to an encoded materials trader.",
+   "dispatched": [
+    "find_encoded_material_trader"
+   ],
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "replay-fails + targeted + module-search regression (@seed frameshift / none)",
+ "timestamp": "2026-12-09T04:25:30Z",
+ "note": "A first replay turn ran before FrameShift reconnected (visible=main_ship(fallback)) and was discarded. 'I want build three...' picked the right tool but asked for the number (request_input).",
+ "records": [
+  {
+   "intent": "replay",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Let's get build two engineered, who do I need to visit?",
+   "dispatched": [
+    "engineer_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "replay",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Where can I buy the modules for build two?",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "replay",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "What modules am I still missing for this ship's build, and where do I buy them?",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "replay",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "Where do I get the remaining modules for the ship I'm in?",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "I want build three fully engineered, set it up.",
+   "dispatched": [
+    "request_input"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Who are the engineers I'll need to visit for build one?",
+   "dispatched": [
+    "engineer_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "engineer build",
+   "expectedId": "engineer_frameshift_build",
+   "utterance": "Sort out the engineering on build two for me.",
+   "dispatched": [
+    "engineer_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Which modules do I need to buy for build one, and where?",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Pick up the modules for build three.",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for build",
+   "expectedId": "get_parts_for_frameshift_build",
+   "utterance": "Get me the shopping done for build number two.",
+   "dispatched": [
+    "get_parts_for_frameshift_build"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "Which modules is my current ship still short of?",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "Find where to buy the rest of the modules for this ship.",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "parts for this ship",
+   "expectedId": "get_frameshift_parts_for_current_ship",
+   "utterance": "This ship's missing some modules, where can I pick them up?",
+   "dispatched": [
+    "get_frameshift_parts_for_current_ship"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "module search, cards up",
+   "expectedId": "find_commodity",
+   "utterance": "Where can I buy a 5A frame shift drive?",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "module search, cards up",
+   "expectedId": "find_commodity",
+   "utterance": "Find me a station selling a class 6 fuel scoop.",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "module search, cards up",
+   "expectedId": "find_commodity",
+   "utterance": "Where's the nearest place to get a size 4 shield generator?",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "module search, no cards",
+   "expectedId": "find_commodity",
+   "utterance": "Where can I buy a 5A frame shift drive?",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "module search, no cards",
+   "expectedId": "find_commodity",
+   "utterance": "Find an outfitting that sells a guardian FSD booster.",
+   "dispatched": [
+    "find_commodity"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "station outfitting, cards up",
+   "expectedId": "query_local_outfitting",
+   "utterance": "What modules does this station sell?",
+   "dispatched": [
+    "query_local_outfitting"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "station outfitting, cards up",
+   "expectedId": "query_local_outfitting",
+   "utterance": "Show me what's in outfitting here.",
+   "dispatched": [
+    "speak"
+   ],
+   "pass": false
+  }
+ ]
+}
