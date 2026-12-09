@@ -25,12 +25,14 @@ class DiagnosticsSeedsTest {
         assertTrue(BuildEngineeringCard.getInstance().isShowing());
         assertFalse(BuildEngineeringCard.getInstance().trades().isEmpty());
         assertTrue(EngineersCard.getInstance().isOpen());
+        assertTrue(elite.intel.integration.FrameShiftLink.getInstance().alertDestination().isPresent());
 
         assertTrue(DiagnosticsSeeds.apply("none"));
         assertFalse(ShipBuildsCard.getInstance().hasBuilds());
         assertFalse(BuildPartsCard.getInstance().isShowing());
         assertFalse(BuildEngineeringCard.getInstance().isShowing());
         assertFalse(EngineersCard.getInstance().hasEngineers());
+        assertTrue(elite.intel.integration.FrameShiftLink.getInstance().alertDestination().isEmpty());
     }
 
     @Test

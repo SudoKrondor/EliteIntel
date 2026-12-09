@@ -1480,4 +1480,52 @@ class FrameShiftLinkTest {
         var refused = assertInstanceOf(FrameShiftLink.HudResult.Refused.class, pending.get(2, TimeUnit.SECONDS));
         assertEquals("hud_failed", refused.code());
     }
+
+    // --- Alert destination ("take me there") ---
+
+    private static String alertDestination(String fid, String system, String address) {
+        return """
+                {"version":1,"type":"alert_destination","source":"frameshift-command",
+                 "fid":"%s","system":"%s","address":"%s"}""".formatted(fid, system, address);
+    }
+
+    @Test
+    void anAlertDestinationIsHeldForTwoMinutesFromTheRegisteredConnectionOnly() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertTrue(link.alertDestination().isEmpty(), "nothing is taken before registration");
+
+        link.onMessage(peer, REGISTER);
+        link.onMessage(new FakePeer(), alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertTrue(link.alertDestination().isEmpty(), "nor from another connection");
+
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertEquals(new FrameShiftLink.AlertDestination("F1234", "Diaguandri", 670417429889L),
+                link.alertDestination().orElseThrow());
+        assertEquals(1, peer.sent.size(), "it gets no answer, only the registration did");
+
+        link.onClose(peer, true);
+        now += Duration.ofMinutes(2).toNanos() - 1;
+        assertTrue(link.alertDestination().isPresent(), "it outlives the connection");
+        now += 1;
+        assertTrue(link.alertDestination().isEmpty(), "and is gone at two minutes");
+    }
+
+    @Test
+    void anUnusableAlertDestinationIsIgnoredAndTheLastGoodOneKept() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+
+        link.onMessage(peer, alertDestination("F 1234", "Sol", "10477373803"));
+        link.onMessage(peer, alertDestination("F1234", "<Sol>", "10477373803"));
+        link.onMessage(peer, alertDestination("F1234", "Sol", "12a"));
+        link.onMessage(peer, alertDestination("F1234", "Sol", "99999999999999999999"));
+        link.onMessage(peer, """
+                {"version":1,"type":"alert_destination","fid":"F1234","system":"Sol"}""");
+        assertEquals("Diaguandri", link.alertDestination().orElseThrow().system());
+
+        link.forgetAlertDestination();
+        assertTrue(link.alertDestination().isEmpty());
+    }
 }

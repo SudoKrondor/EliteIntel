@@ -1,5 +1,8 @@
 package elite.intel.diagnostics;
 
+import elite.intel.db.util.Database;
+import elite.intel.integration.FrameShiftLink;
+import elite.intel.integration.FrameShiftLink.AlertDestination;
 import elite.intel.integration.FrameShiftLink.Engineer;
 import elite.intel.integration.FrameShiftLink.EngineerAccess;
 import elite.intel.integration.FrameShiftLink.FoundEngineers;
@@ -20,7 +23,9 @@ import java.util.List;
  * {@code frameshift} holds a FrameShift builds list, a shopping list, an engineering plan with trades and an engineer
  * list, all at once, as a commander part-way through a build has them: the commands that share their phrasing are
  * then offered together, which is what a routing run must test. The engineer list is the one on screen, since only
- * one temporary card shows at a time. {@code none} empties them all.
+ * one temporary card shows at a time. It also holds a FrameShift alert's destination, as a market alert leaves it,
+ * which "take me there" can reach for two minutes, so seed again before testing it later. {@code none} empties them
+ * all.
  */
 final class DiagnosticsSeeds {
 
@@ -53,6 +58,8 @@ final class DiagnosticsSeeds {
                                 EngineerAccess.UNLOCKED, 5, 5, 92.4),
                         new Engineer("Mel Brandon", "Luchtaine", null, "The Brig", EngineerAccess.KNOWN, null, 5,
                                 21.7))), 5));
+                FrameShiftLink.getInstance().holdAlertDestination(
+                        new AlertDestination(Database.currentCommander(), "Diaguandri", 670417429889L));
                 return true;
             }
             case "none" -> {
@@ -61,6 +68,7 @@ final class DiagnosticsSeeds {
                 BuildEngineeringCard.getInstance().close();
                 EngineersCard.getInstance().show(new EngineersCard.Listed(
                         new FoundEngineers("", "", List.of()), null));
+                FrameShiftLink.getInstance().forgetAlertDestination();
                 return true;
             }
             default -> {

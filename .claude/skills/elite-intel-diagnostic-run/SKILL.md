@@ -111,7 +111,8 @@ utterances generated lazily between feeds (step 3: generate everything UP FRONT)
   something (diagnostics mode records the command that would fill it, never runs it). `@seed frameshift`
   holds a FrameShift builds list, shopping list, engineering plan with trades and engineer list (the card on
   screen) all at once, so "build N", "clear the shopping list", "find a trader for my engineering materials",
-  "navigate to engineer N" and their neighbours are offered together; `@seed none` empties them. Emit it before `@visible`, since `@visible` probes visibility with the
+  "navigate to engineer N" and their neighbours are offered together, and a FrameShift alert's destination for
+  "take me there" (held two minutes: seed again before testing it later); `@seed none` empties them. Emit it before `@visible`, since `@visible` probes visibility with the
   card state already in place. FrameShift-gated commands also need FrameShift registered with the tool.
 - `@lang <CODE>` = switch the app's command language at runtime. **Do not use this to set the run
   language** — it is too late for the semantic reducer, which freezes its language at construction.

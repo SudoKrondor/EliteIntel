@@ -28,6 +28,9 @@ It works in three ways:
 - **Find an engineer (V2.0).** The user asks who can engineer a module fitted on their ship, optionally to a grade.
   FrameShift lists the engineers who offer it, Elite Intel numbers them on the overlay, and "navigate to engineer 2"
   plots the route and sets the reminder. See [Find an engineer](#find-an-engineer).
+- **Take me there (V2.0).** When a FrameShift market alert names a station in another system, FrameShift tells
+  Elite Intel which system, and for two minutes "take me there" plots the route to it. See
+  [Take me there](#take-me-there).
 
 ---
 
@@ -886,3 +889,46 @@ The list goes on `EngineersCard` under the module's name: each row is the number
 the system and distance, and `LOCKED` on one not yet unlocked. It is temporary, like the HGE card. "Navigate to
 engineer 3" closes it, plots the route and sets a reminder at the engineer's base that names the module and grade. A
 locked engineer is said to be locked as the route is plotted.
+
+## Take me there
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 4 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+A FrameShift market alert names a station in another system, and the user wants to go. The game plots a route only
+to a system; the user picks the station on the left panel once there. So "take me there" plots to the alert's system,
+and nothing more.
+
+### The message
+
+FrameShift sends it on its own; it is not spoken and gets no reply:
+
+```json
+{"version": 1, "type": "alert_destination", "source": "frameshift-command", "fid": "F1234567",
+ "system": "Diaguandri", "address": "670417429889"}
+```
+
+- `address` is the system's address (id64) as digits, a string because FrameShift's JavaScript would lose digits of
+  a number past 2^53. It comes from the market search: Spansh's `system_id64`, EDData's `systemAddress`. A market row
+  without one sends nothing.
+- FrameShift sends it when it shows a market alert's pop-up (Market Alerts on, the alert enabled, a new match), for a
+  system other than the user's, by address or by name, and only while Elite Intel has accepted its registration.
+  Nothing is kept to send later. FrameShift does not speak market alerts or put them on the overlay; the pop-up in
+  its window is the alert.
+- Elite Intel ignores the message from a connection that has not registered, or with a game account, system name or
+  address it cannot use (the HGE candidates' rules; an address that is not a 64-bit number). There is no answer
+  either way.
+
+### What Elite Intel does with it
+
+`FrameShiftLink` holds the last destination for two minutes, through a disconnection: the alert was delivered either
+way. While it holds one for the game account playing and the ship is not in that system (by address; by name before
+the journal has given an address), `navigate_to_frameshift_destination` is offered:
+
+| The user says | Elite Intel |
+|---|---|
+| "take me there", "plot it", "set a course there" | Plots the route to the system and says "Plotting a route to Diaguandri. Pick the station on the left panel when we arrive." It then forgets the destination, so the phrase is not held after it has been answered. |
+
+There is no reminder: nothing in Elite Intel can steer the user to the station inside the system. A market alert has
+the station's name in FrameShift's pop-up, and that is where the user reads it.

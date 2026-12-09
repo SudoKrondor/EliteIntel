@@ -164,6 +164,7 @@ class AiActionMapGeneratorTest {
             "next_engineers_page",
             "previous_engineers_page",
             "close_engineers_list",
+            "navigate_to_frameshift_destination",
             // FrameShift saved routes: the numbered list, flying one, and its pages.
             "show_frameshift_routes",
             "use_frameshift_route",

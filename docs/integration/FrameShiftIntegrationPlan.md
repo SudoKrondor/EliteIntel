@@ -32,7 +32,7 @@ The next slice does not wait for it (decided 2026-12-08). Each slice records whe
 | 1 | Show and hide the FrameShift Tactical HUD by voice. **Built 2026-12-03** (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`), live test pending | S |
 | 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed after a phrase fix, live test pending | L |
 | 3 | Find an engineer for a fitted module, and fly there. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed, live test pending | M |
-| 4 | "Take me there" after a FrameShift market alert | S |
+| 4 | "Take me there" after a FrameShift market alert. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
 | 5 | Powerplay saved targets: list and navigate | S |
 | 6 | Favourite systems and stations: list and navigate | S |
 
@@ -321,6 +321,24 @@ the route and sets the reminder. A single answer plots straight away. A locked e
 
 ## Slice 4. "Take me there" after a market alert
 
+**Built 2026-12-08**, routing diagnostic and live test pending. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#take-me-there) and FrameShift's `docs/ELITE-INTEL.md`. What
+changed while building it:
+
+- **Market alerts are not spoken.** The sketch below assumed they were. FrameShift shows a market alert only as a
+  pop-up in its own window (Market Alerts on), never by voice or on the overlay, so that pop-up is what sends the
+  destination. Speaking it in Elite Intel's voice would be a change to FrameShift's alerts, left out as the sketch
+  says.
+- **Market rows had no address.** FrameShift's Rust market search now keeps it, as a string: Spansh's
+  `system_id64`, and EDData's `systemAddress` (that field name is assumed, not yet checked against a live EDData
+  answer; a row without it sends nothing, so a wrong name only means EDData alerts send no destination).
+- **"Not in that system" by name too**, before the journal has given an address, on both sides.
+- **Plotting forgets the destination**, so "take me there" is not held for the rest of the two minutes once
+  answered. The two minutes outlive a disconnection.
+- **The diagnostics `@seed frameshift` holds one** (Diaguandri), for routing runs.
+
+The original sketch:
+
 A FrameShift market alert names a station in another system. The user hears or sees it and wants to go.
 
 The game navigates only to a star system. Once the ship is in that system, the user picks the station as FSD target
@@ -392,6 +410,8 @@ favourite. If it keeps names only, Elite Intel plots by name, as it does for a n
 |---|---|
 | Exobiology predictions | Later. Elite Intel's biome analysis is often off the mark, and FrameShift has a condition table of 91 species checked against OD Explorer's prediction code. When we take it up: score Elite Intel, FrameShift's table and OD Explorer's conditions against real scans in the journal archive, then decide between asking FrameShift when coupled and a table of Elite Intel's own for stand-alone use. OD Explorer is a desktop app (WarmedxMints/OD-Explorer), not a service, so stand-alone means our own table: check its licence first. |
 | FrameShift's material sites, with surface coordinates | Elite Intel could fly to a site and guide the SRV to it, but FrameShift ships 10 sites, and whether users record their own is unknown: the project is about three months old, has no telemetry and few users yet. Its 2.0 release is promoted on our YouTube channel. Revisit when there are users to ask. Material trades are not shelved: they are in slice 2. |
+| Market alerts the user notices while playing | Not part of this integration. FrameShift shows a market alert only as a pop-up in its own window, so a user in the game knows of it only if that window is in view, and "take me there" (slice 4) is only as useful as that. A pop-up that raises FrameShift's window would take focus from the game, which is unacceptable for anyone not running FrameShift on a second screen; speaking the alert in the ship's voice is the likely way, and it is a change to FrameShift's alerts, not to the protocol. |
+| Checking EDData's system address | FrameShift's second market source (`api.eddata.dev`, since FrameShift's 2026-10-16 commodity providers) is unknown to us: what it is and how accurate it is. Slice 4 reads a `systemAddress` field from it by an assumed name. A row without one sends no destination, so the worst case is that EDData alerts never offer "take me there". Check a live EDData answer, or drop the read and keep Spansh's `system_id64` only. |
 
 ## Left out, and why
 

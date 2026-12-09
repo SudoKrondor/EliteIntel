@@ -115,6 +115,8 @@ public final class FrameShiftLink {
     static final int MAX_TRADES = 16;
     /** At most this many engineers for one module. */
     static final int MAX_FOUND_ENGINEERS = 12;
+    /** How long the system a FrameShift alert pointed to stays where "take me there" can reach it. */
+    static final Duration DESTINATION_LIFETIME = Duration.ofMinutes(2);
     /** FrameShift keeps at most 20 saved routes, of at most 2,000 systems each. */
     static final int MAX_ROUTES = 20;
     static final int MAX_WAYPOINTS = 2000;
@@ -418,6 +420,16 @@ public final class FrameShiftLink {
      * @param symbol     the module's journal symbol, as asked
      * @param moduleName the module as the game client names it
      */
+    /**
+     * The system a FrameShift alert pointed to: a market alert's station is in it. The game plots only to a
+     * system, so this is all "take me there" needs.
+     *
+     * @param fid     the game account the alert was for
+     * @param address the system's address (id64)
+     */
+    public record AlertDestination(String fid, String system, long address) {
+    }
+
     public record FoundEngineers(String symbol, String moduleName, List<Engineer> engineers) {
         public FoundEngineers {
             engineers = List.copyOf(engineers);
@@ -559,6 +571,9 @@ public final class FrameShiftLink {
         }
     }
 
+    private record HeldDestination(AlertDestination destination, long receivedAt) {
+    }
+
     private record Pending(Peer peer, CompletableFuture<Reply> reply) {
     }
 
@@ -580,6 +595,8 @@ public final class FrameShiftLink {
     /** The same for critical announcements, counted apart so ordinary lines never use up their room. */
     private final Deque<Long> recentCriticalAnnouncements = new ArrayDeque<>();
     private volatile Registration registration;
+    /** The system FrameShift's last alert pointed to, and when it arrived; null when none was sent. */
+    private volatile HeldDestination destination;
 
     /**
      * @param timeout       how long a page opening waits for FrameShift's answer
@@ -643,6 +660,30 @@ public final class FrameShiftLink {
     public boolean offersBuildEngineering() {
         Registration reg = registration;
         return reg != null && reg.shipBuilds() && reg.buildEngineering();
+    }
+
+    /**
+     * The system FrameShift's last alert pointed to, while it is under {@link #DESTINATION_LIFETIME} old. It
+     * outlives the connection: the alert was delivered either way. Whose game account it is the caller checks.
+     */
+    public Optional<AlertDestination> alertDestination() {
+        HeldDestination held = destination;
+        if (held == null) return Optional.empty();
+        if (nanoClock.getAsLong() - held.receivedAt() >= DESTINATION_LIFETIME.toNanos()) return Optional.empty();
+        return Optional.of(held.destination());
+    }
+
+    /**
+     * Holds a destination as an {@code alert_destination} message would, from now. Only the diagnostics seed calls
+     * it, since a routing run cannot wait for a market to change.
+     */
+    public void holdAlertDestination(AlertDestination held) {
+        destination = new HeldDestination(held, nanoClock.getAsLong());
+    }
+
+    /** Forgets the alert's destination once the commander has acted on it. */
+    public void forgetAlertDestination() {
+        destination = null;
     }
 
     /** Whether the registered FrameShift declared the find-engineer tool. */
@@ -1347,7 +1388,34 @@ public final class FrameShiftLink {
             announce(peer, message);
         } else if ("announce_cancel".equals(type)) {
             cancelAnnouncement(peer, message);
+        } else if ("alert_destination".equals(type)) {
+            holdDestination(peer, message);
         }
+    }
+
+    /**
+     * FrameShift's alert pointed to another system. Kept only from the registered connection, with a usable game
+     * account, system name and address; anything else is dropped without an answer, since none is expected.
+     */
+    private void holdDestination(Peer peer, JsonObject message) {
+        Registration reg = registration;
+        if (reg == null || reg.peer() != peer) return;
+        String fid = string(message, "fid");
+        String system = systemName(string(message, "system"));
+        String address = string(message, "address");
+        if (fid == null || !FID.matcher(fid).matches() || system == null || address == null
+                || !ADDRESS.matcher(address).matches()) {
+            log.debug("Ignoring an unusable FrameShift alert destination");
+            return;
+        }
+        long systemAddress;
+        try {
+            systemAddress = Long.parseLong(address);
+        } catch (NumberFormatException e) {
+            log.debug("Ignoring a FrameShift alert destination with an address past a long");
+            return;
+        }
+        holdAlertDestination(new AlertDestination(fid, system, systemAddress));
     }
 
     /**
