@@ -1,7 +1,7 @@
 # Location Bookmarks: Search and Categories
 
 **Status:** V2.0, branch `V2.0-Bookmark-Search-and-Categories`. Krondor agreed to the feature being tried on its own
-branch (2026-12-07). Spec for the search box written 2026-12-08; nothing built yet. Categories come later and will
+branch (2026-12-07). Spec for the search box written 2026-12-08; search box built 2026-12-09, waiting on `app:test` and a try in the app. Categories come later and will
 get their own section here.
 
 The Bookmarks page of the Commander tab (`LocationBookmarksTabPanel`) lists every bookmark in the order the HUD <!-- terminology-ok: the tab is named Commander -->
@@ -65,7 +65,8 @@ system. A single phrase finds neither.
 | Name text matched | `LocationBookmarkCard.label(bookmark)`, the same text the Name column shows |
 | Star system matched | `LocationBookmark.starSystem()` |
 | Kind matched | `bookmarks.kind.<KIND>` in the `gui*.properties` bundles (already in all nine) |
-| Placeholder, × tooltip | New `gui*.properties` keys in all nine bundles |
+| Placeholder | New key `bookmarks.search.placeholder`, in all nine `gui*.properties` bundles |
+| × tooltip | The existing `actions.commands.search.clearTooltip`, as Custom Commands uses it |
 | Ticks | The table model's existing tick set, keyed by bookmark id |
 
 ---
