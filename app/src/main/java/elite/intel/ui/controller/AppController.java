@@ -164,6 +164,92 @@ public class AppController {
     }
 
     @Subscribe
+    public void onBeepVolumeChangeEvent(NotificationVolumeChangedEvent event) {
+        systemSession.setBeepVolume(event.getVolume());
+    }
+
+    @Subscribe
+    public void onSttThreadsChangedEvent(SttThreadsChangedEvent event) {
+        systemSession.setSttThreads(event.getNumThreads());
+    }
+
+    @Subscribe
+    public void onSttVolumeChangedEvent(SttVolumeChangedEvent event) {
+        systemSession.setVoiceVolume(event.getVolume());
+    }
+
+    @Subscribe
+    public void onRadioVolumeChangedEvent(RadioVolumeChangedEvent event) {
+        systemSession.setRadioVolume(event.volume());
+    }
+
+    /**
+     * Answers every request to move the Sleep/Wake gate - the AI tab button, and the spoken "go to sleep" /
+     * "wake up" commands alike. Persists the new state, announces it so the views that show the gate are told
+     * by one place, then says it out loud.
+     */
+    @Subscribe
+    public void onToggleSleepWake(ToggleSleepWakeEvent event) {
+        appendToLog(event.sleeping() ? "Sleep mode on" : "Sleep mode off");
+        systemSession.setSleeping(event.sleeping());
+        UiBus.publish(new SleepWakeStateChangedEvent(event.sleeping()));
+        GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedSpeech(
+                event.sleeping() ? "speech.sleepModeOn" : "speech.sleepModeOff")));
+    }
+
+    @Subscribe
+    public void onRecalibrateAudio(RecalibrateAudioEvent event) {
+        if (!audioCalibrationRunning.compareAndSet(false, true)) return;
+        new Thread(this::runAudioCalibration, "AudioCalibrator-Thread").start();
+    }
+
+    /**
+     * Stops voice input, calibrates and restarts it, all off the EDT: the capture line, the prompts and the speech
+     * model together take about 20 seconds. The lifecycle lock is held throughout so no restart or service stop can
+     * pull voice input out from under the run.
+     */
+    private void runAudioCalibration() {
+        try {
+            synchronized (lifecycleLock) {
+                if (!isServiceRunning()) return;
+                ServiceHolder holder = services.get(ServiceType.EARS);
+                EarsInterface ears = holder == null ? null : holder.get();
+                if (ears == null) return;
+
+                appendToLog(StringUtls.localizedSpeech("log.audioCalibrationStarting"));
+                ears.stop();
+                boolean calibrated = calibrateAudio();
+                try {
+                    ears.start();
+                } catch (Exception e) {
+                    log.error("Failed to restart STT service after calibration", e);
+                    appendToLog(StringUtls.localizedSpeech("log.sttRestartFailed", String.valueOf(e.getMessage())));
+                }
+                GameEventBus.publish(new MissionCriticalAnnouncementEvent(StringUtls.localizedResponse(
+                        calibrated ? "speech.audioCalibrationComplete" : "speech.audioCalibrationFailed")));
+            }
+        } finally {
+            audioCalibrationRunning.set(false);
+            UiBus.publish(new AudioCalibrationFinishedEvent());
+        }
+    }
+
+    private boolean calibrateAudio() {
+        try {
+            Mixer.Info inputMixerInfo = AudioDeviceEnumerator.resolveInputDevice(systemSession.getAudioInputDevice());
+            AudioFormatDetector.Format format = AudioFormatDetector.detectSupportedFormat(inputMixerInfo);
+            AudioCalibrator.calibrateRMS(format, inputMixerInfo);
+            return true;
+        } catch (Exception e) {
+            // WHY broad and returning false: the calibration runs vendor audio code, and whatever it throws, voice input
+            // restarts on the old thresholds. The on-screen line is for the commander; the log is for support.
+            log.error("Audio calibration failed", e);
+            appendToLog(StringUtls.localizedSpeech("log.audioCalibrationFailed", String.valueOf(e.getMessage())));
+            return false;
+        }
+    }
+
+    @Subscribe
     void onToggleServiceEvent(ToggleServicesEvent event) {
         new Thread(() -> {
             if (event.isStartService()) {
