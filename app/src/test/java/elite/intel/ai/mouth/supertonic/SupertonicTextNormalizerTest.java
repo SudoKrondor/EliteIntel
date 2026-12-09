@@ -128,15 +128,15 @@ class SupertonicTextNormalizerTest {
     void spellsNumbersInHyphenatedSystemCodes() {
         assertEquals("see twelve dash thirty four",
                 SupertonicTextNormalizer.normalize("c12-34", Language.EN));
-        assertEquals("ci dodici trattino trenta quattro",
+        assertEquals("ci dodici tra ttino trenta quattro",
                 SupertonicTextNormalizer.normalize("c12-34", Language.IT));
     }
 
     @Test
     void spellsLettersAndNumbersInCodes() {
-        assertEquals("enne gi sessantacinque di sessanta cinque",
+        assertEquals("enne gi sessanta cinque di sessanta cinque",
                 SupertonicTextNormalizer.normalize("NG65 D65", Language.IT));
-        assertEquals("enne gi sessantacinque di sessanta cinque",
+        assertEquals("enne gi sessanta cinque di sessanta cinque",
                 SupertonicTextNormalizer.normalize("NG65 d65", Language.IT));
     }
 
@@ -297,7 +297,7 @@ class SupertonicTextNormalizerTest {
                 SupertonicTextNormalizer.normalize("classe a", Language.IT));
         assertEquals("classe bi",
                 SupertonicTextNormalizer.normalize("classe b", Language.IT));
-        assertEquals("classe ics",
+        assertEquals("classe ix",
                 SupertonicTextNormalizer.normalize("classe x", Language.IT));
     }
 

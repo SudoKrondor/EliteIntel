@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -27,8 +28,7 @@ class StringUtlsSanitizeTtsTest {
         String result = StringUtls.sanitizeTts(input);
 
         assertFalse(result.contains("̩"), "stray combining mark should be removed");
-        // sanitizer also title-cases the leading char; that is not what this test guards.
-        assertTrue(result.equalsIgnoreCase("testing"), "word should be intact, got: " + result);
+        assertEquals("testing", result, "sanitization without a stripped filler should preserve casing");
     }
 
     @Test

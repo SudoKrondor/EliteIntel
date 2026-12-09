@@ -64,6 +64,7 @@ final class SupertonicTextNormalizer {
             Map.entry("attivala", "attiva la"),
             Map.entry("lasciami", "lascia mi"),
             Map.entry("preparati", "prepara ti"),
+            Map.entry("dimenticalo", "dimentica lo"),
             // WHY the accent: it marks the stress, which Supertonic otherwise puts on the wrong syllable.
             Map.entry("anomalie", "anomalìe"),
             Map.entry("bussola", "busso la"),
@@ -71,7 +72,9 @@ final class SupertonicTextNormalizer {
             // WHY respelled: English words, which an Italian voice reads with Italian vowels.
             Map.entry("binding", "bai nding"),
             Map.entry("bindforge", "baindforge"),
-            Map.entry("elite", "e lit"));
+            Map.entry("elite", "e lit"),
+            //WHY mispelled: words corrected for pronunciation
+            Map.entry("km", "chilometri"));
     // WHY: a wake word that ends the text gets a full stop, so it does not run into the next utterance. Inside a
     // sentence one would cut it in two, since SupertonicTTS splits on sentence-ending punctuation.
     private static final Set<String> ITALIAN_WAKE_WORDS = Set.of("riattivati", "svegliati", "ascoltami");
@@ -112,7 +115,7 @@ final class SupertonicTextNormalizer {
                     "ye", "zeta"),
             Language.IT, List.of("a", "bi", "ci", "di", "e", "effe", "gi", "acca", "i", "i lunga", "cappa",
                     "elle", "emme", "enne", "o", "pi", "cu", "erre", "esse", "ti", "u", "vi", "doppia vu",
-                    "ics", "ipsilon", "zeta"),
+                    "ix", "ipsilon", "zeta"),
             Language.PT, List.of("á", "bê", "cê", "dê", "é", "efe", "guê", "agá", "i", "jota", "capa", "ele",
                     "eme", "ene", "ó", "pê", "quê", "erre", "esse", "tê", "u", "vê", "duplo vê", "xis",
                     "i grego", "zê"),
@@ -140,7 +143,7 @@ final class SupertonicTextNormalizer {
         // number passes below say a sign as "minus", and a hyphen joining two words or numbers, or standing as a
         // pause, is gone before they run.
         String withHyphensResolved = StringUtls.joiningHyphensAsSpaces(dashPausesAsCommas(withSpokenCodes));
-        String withLettersNumberCodes = lettersNumberCodesInWords(withSpokenCodes, language);
+        String withLettersNumberCodes = lettersNumberCodesInWords(withHyphensResolved, language);
         String withGroupedNumbers = groupedNumbersInWords(withLettersNumberCodes, language);
         String withDecimalUnits = decimalUnitsInWords(withGroupedNumbers, language);
         String spoken = numbersInWords(
@@ -421,17 +424,14 @@ final class SupertonicTextNormalizer {
         while (matcher.find()) {
             String letters = matcher.group(1).toUpperCase(Locale.ROOT);
             String spokenCode = spokenLetters(letters, language)
-                    + " " + codeNumberInWords(matcher.group(1), matcher.group(2), language);
+                    + " " + codeNumberInWords(matcher.group(2), language);
             matcher.appendReplacement(result, Matcher.quoteReplacement(spokenCode));
         }
         matcher.appendTail(result);
         return result.toString();
     }
 
-    private static String codeNumberInWords(String letters, String number, Language language) {
-        if (language == Language.IT && letters.length() > 1) {
-            return SignedAndDecimalNumbers.inWordsIncludingWholeNumbers(number, language);
-        }
+    private static String codeNumberInWords(String number, Language language) {
         return numbersInWords(number, language, true);
     }
 

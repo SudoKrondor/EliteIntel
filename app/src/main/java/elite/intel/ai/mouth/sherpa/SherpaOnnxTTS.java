@@ -35,8 +35,10 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 
 /**
  * The offline TTS pipeline every sherpa-onnx engine runs on: sentence splitting, a synthesis queue, a
@@ -83,6 +85,7 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     private final AtomicReference<SourceDataLine> currentLine = new AtomicReference<>();
     private final AtomicReference<SynthesisTask> currentSynthesis = new AtomicReference<>();
     private final AtomicReference<PlaybackTask> currentPlayback = new AtomicReference<>();
+    private final AtomicReference<MainPlaybackSession> activeMainPlayback = new AtomicReference<>();
 
     /**
      * One sentence waiting for synthesis. {@code language} is the one the text is written in: the commander's
@@ -97,7 +100,11 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     /**
      * Synthesized PCM paired with an optional completion future from the originating request.
      */
-    private record PlaybackTask(byte[] pcm, long generation, boolean lastSentence, VocalisationHandle handle) {
+    private record PlaybackTask(byte[] pcm, long generation, boolean startsStream, boolean endsStream,
+                                boolean lastSentence, VocalisationHandle handle) {
+    }
+
+    private record MainPlaybackSession(VocalisationHandle handle, long generation) {
     }
 
     // Stage 1: raw sentence strings waiting for synthesis
@@ -132,7 +139,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
      *
      * @param speed 1.0 is the model's own pace; the voice's {@link VoiceTuning#pace()} as the commander set it
      */
-    protected abstract GeneratedAudio generate(OfflineTts tts, String text, int sid, float speed, Language language);
+    protected abstract GeneratedAudio generate(
+            OfflineTts tts, String text, int sid, float speed, Language language, Consumer<float[]> onChunk);
 
     /**
      * The numbers this voice would misread, in words - while their sign and point are still there, since
@@ -345,9 +353,7 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 if (!sentences.isEmpty() && SpeechEmotes.isEmoteOnly(sentence)) {
                     sentences.set(sentences.size() - 1, sentences.getLast() + " " + sentence);
                 } else {
-                    // A paragraph-long sentence is queued clause by clause, so its start plays while the rest
-                    // renders.
-                    sentences.addAll(ClauseChunker.chunk(sentence));
+                    sentences.add(sentence);
                 }
             }
             if (sentences.isEmpty()) {
@@ -412,6 +418,11 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 && shouldInterrupt(synthesis.handle(), synthesis.generation(), requestId, liveGeneration)) {
             synthesis.handle().complete();
         }
+        MainPlaybackSession activeMain = activeMainPlayback.get();
+        if (activeMain != null
+                && shouldInterrupt(activeMain.handle(), activeMain.generation(), requestId, liveGeneration)) {
+            endMainPlayback(activeMain.handle());
+        }
         PlaybackTask playback = currentPlayback.get();
         if (playback == null
                 || !shouldInterrupt(playback.handle(), playback.generation(), requestId, liveGeneration)) {
@@ -471,6 +482,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
         if (playback != null) {
             playback.handle().complete();
         }
+        MainPlaybackSession activeMain = activeMainPlayback.get();
+        if (activeMain != null) endMainPlayback(activeMain.handle());
     }
 
     private void failAllSpeech(Throwable failure) {
@@ -488,6 +501,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
         if (activePlayback != null) {
             activePlayback.handle().fail(failure);
         }
+        MainPlaybackSession activeMain = activeMainPlayback.get();
+        if (activeMain != null) endMainPlayback(activeMain.handle());
     }
 
     /**
@@ -557,14 +572,37 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
 
                 resetNumericLocale();
                 VoiceTuning tuning = tuningOf(task.voiceName());
+                SynthesisTask currentTask = task;
+                AtomicInteger streamedChunks = new AtomicInteger();
+                Consumer<float[]> onChunk = samples -> {
+                    if (samples == null || samples.length == 0
+                            || isObsolete(currentTask.handle(), currentTask.generation())) {
+                        return;
+                    }
+                    int chunkIndex = streamedChunks.getAndIncrement();
+                    boolean startsStream = chunkIndex == 0;
+                    byte[] pcm = prepareStreamChunk(currentTask, tuning, samples, startsStream);
+                    enqueueStreamPcm(currentTask, pcm, startsStream);
+                };
                 GeneratedAudio audio = generate(
                         tts,
                         spokenText(task),
                         sidOf(task.voiceName()),
                         tuning.pace(),
-                        task.language()
+                        task.language(),
+                        onChunk
                 );
 
+                if (streamedChunks.get() > 0) {
+                    byte[] ending = task.lastSentence() && task.effects().tones()
+                            ? TransmissionAudio.withTones(new byte[0], task.effects(), false, true,
+                                    (task.isRadio() ? systemSession.getRadioVolume()
+                                            : systemSession.getVoiceVolume()) / 100f)
+                            : new byte[0];
+                    playbackQueue.put(new PlaybackTask(
+                            ending, task.generation(), false, true, task.lastSentence(), task.handle()));
+                    continue;
+                }
                 if (audio == null || audio.getSamples() == null || audio.getSamples().length == 0) {
                     log.warn("{}: empty audio for: {}", engineName, task.text());
                     task.handle().fail(new IllegalStateException(engineName + " produced empty audio"));
@@ -597,7 +635,7 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 pcm = TransmissionAudio.withTones(pcm, task.effects(), task.firstSentence(), task.lastSentence(),
                         volume / 100f);
                 playbackQueue.put(new PlaybackTask(
-                        pcm, task.generation(), task.lastSentence(), task.handle()));
+                        pcm, task.generation(), true, true, task.lastSentence(), task.handle()));
 
             } catch (InterruptedException e) {
                 if (task != null) {
@@ -615,6 +653,36 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                     currentSynthesis.compareAndSet(task, null);
                 }
             }
+
+        }
+    }
+
+    private byte[] prepareStreamChunk(
+            SynthesisTask task, VoiceTuning tuning, float[] samples, boolean startsStream) {
+        byte[] pcm = floatToPcm16(samples);
+        int sampleRate = tts.getSampleRate();
+        if (sampleRate != SAMPLE_RATE) {
+            pcm = new Resampler(sampleRate, SAMPLE_RATE, 1).resample(pcm, pcm.length);
+        }
+        VoiceEqualizer.apply(pcm, SAMPLE_RATE, tuning.eq());
+        if (startsStream) {
+            AudioDeClicker.sanitize(pcm, 5);
+        }
+        TransmissionAudio.processVoice(pcm, task.isRadio(), task.effects());
+        int volume = task.isRadio() ? systemSession.getRadioVolume() : systemSession.getVoiceVolume();
+        AudioDeClicker.applyVolume(pcm, volume / 100f * tuning.volumeGain());
+        SupertonicBoost.apply(pcm);
+        return TransmissionAudio.withTones(
+                pcm, task.effects(), startsStream && task.firstSentence(), false, volume / 100f);
+    }
+
+    private void enqueueStreamPcm(SynthesisTask task, byte[] pcm, boolean startsStream) {
+        try {
+            playbackQueue.put(new PlaybackTask(
+                    pcm, task.generation(), startsStream, false, false, task.handle()));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(engineName + " interrupted while queuing streamed audio", e);
         }
     }
 
@@ -643,6 +711,7 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 if (task == null) continue;
                 currentPlayback.set(task);
                 if (isObsolete(task.handle(), task.generation())) {
+                    endMainPlayback(task.handle());
                     continue;
                 }
 
@@ -690,10 +759,12 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
 
         // Radio ducks behind the main voice: wait out any ongoing main-voice sentence, then play.
         // The main voice (Google, or a local engine as MAIN) brackets its own playback so radio can see it.
-        if (role == Role.RADIO) {
-            MainVoicePlaybackGate.awaitIdleForRadio();
-        } else {
-            MainVoicePlaybackGate.begin();
+        if (task.startsStream()) {
+            if (role == Role.RADIO) {
+                MainVoicePlaybackGate.awaitIdleForRadio();
+            } else {
+                beginMainPlayback(task.handle(), task.generation());
+            }
         }
 
         try {
@@ -702,9 +773,10 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             AudioFormat fmt = persistentLine.getFormat();
             int frameSize = fmt.getFrameSize();
 
-            // Small silence gap between sentences
-            byte[] silence = new byte[(int) (SAMPLE_RATE * 0.03f) * frameSize];
-            persistentLine.write(silence, 0, silence.length);
+            if (task.startsStream()) {
+                byte[] silence = new byte[(int) (SAMPLE_RATE * 0.03f) * frameSize];
+                persistentLine.write(silence, 0, silence.length);
+            }
 
             final int CHUNK = 8192;
             for (int offset = 0; offset < audioData.length; offset += CHUNK) {
@@ -719,13 +791,30 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             }
 
             boolean completed = stillWanted(task);
-            if (completed) persistentLine.drain();
-            else persistentLine.flush();
+            if (task.endsStream()) {
+                if (completed) persistentLine.drain();
+                else persistentLine.flush();
+            }
             return completed;
         } finally {
             currentLine.set(null);
             interruptRequested.set(false);
-            if (role != Role.RADIO) MainVoicePlaybackGate.end();
+            if (role != Role.RADIO && (task.endsStream() || !stillWanted(task))) {
+                endMainPlayback(task.handle());
+            }
+        }
+    }
+
+    private void beginMainPlayback(VocalisationHandle handle, long generation) {
+        if (activeMainPlayback.compareAndSet(null, new MainPlaybackSession(handle, generation))) {
+            MainVoicePlaybackGate.begin();
+        }
+    }
+
+    private void endMainPlayback(VocalisationHandle handle) {
+        MainPlaybackSession active = activeMainPlayback.get();
+        if (active != null && active.handle() == handle && activeMainPlayback.compareAndSet(active, null)) {
+            MainVoicePlaybackGate.end();
         }
     }
 
