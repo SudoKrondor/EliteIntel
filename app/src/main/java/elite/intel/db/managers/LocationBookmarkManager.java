@@ -74,12 +74,24 @@ public final class LocationBookmarkManager {
     }
 
     /**
-     * Puts these bookmarks in a category, by row id; a blank category takes them out of the one they were in.
+     * Puts these bookmarks in a category, by row id, in one transaction; a blank category takes them out of the one
+     * they were in.
      */
     public synchronized void setCategory(Collection<Long> ids, String category) {
         String stored = LocationBookmark.storedCategory(category);
         Database.withDao(LocationBookmarkDao.class, dao -> {
-            ids.forEach(id -> dao.setCategory(id, stored));
+            dao.setCategoryOfAll(ids, stored);
+            return null;
+        });
+    }
+
+    /**
+     * Saves what the bookmark dialog changed - the name and the category - in one transaction. A blank name takes
+     * the rename back, and a blank category takes it out of its category.
+     */
+    public synchronized void update(long id, String displayName, String category) {
+        Database.withDao(LocationBookmarkDao.class, dao -> {
+            dao.update(id, LocationBookmark.storedName(displayName), LocationBookmark.storedCategory(category));
             return null;
         });
     }

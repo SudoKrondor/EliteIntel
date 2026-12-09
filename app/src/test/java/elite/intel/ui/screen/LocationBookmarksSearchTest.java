@@ -13,8 +13,8 @@ import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * The Bookmarks page's search: every word typed must appear in the bookmark's name, star system or kind, and a
- * search narrows what is shown without renumbering it or touching what it hides (docs/LOCATION_BOOKMARKS.md).
+ * The Bookmarks page's search: every word typed must appear in the bookmark's name, star system, kind or category,
+ * and a search narrows what is shown without renumbering it or touching what it hides (docs/LOCATION_BOOKMARKS.md).
  */
 class LocationBookmarksSearchTest {
 
@@ -100,14 +100,6 @@ class LocationBookmarksSearchTest {
         assertTrue(model.isSearching());
     }
 
-    private List<Long> shownIds() {
-        return IntStream.range(0, model.getRowCount()).mapToObj(r -> model.bookmark(r).id()).toList();
-    }
-
-    private static List<Long> ids(List<LocationBookmark> bookmarks) {
-        return bookmarks.stream().map(LocationBookmark::id).toList();
-    }
-
     @Test
     void theCategoryIsSearchedAndShownInItsColumn() {
         model.setRows(List.of(BOOKMARKS.get(0), BOOKMARKS.get(1).withCategory("Exobiology"), BOOKMARKS.get(2)));
@@ -120,5 +112,13 @@ class LocationBookmarksSearchTest {
     @Test
     void aBookmarkWithNoCategoryShowsAnEmptyCell() {
         assertEquals("", model.getValueAt(0, BookmarkTableModel.COL_CATEGORY));
+    }
+
+    private List<Long> shownIds() {
+        return IntStream.range(0, model.getRowCount()).mapToObj(r -> model.bookmark(r).id()).toList();
+    }
+
+    private static List<Long> ids(List<LocationBookmark> bookmarks) {
+        return bookmarks.stream().map(LocationBookmark::id).toList();
     }
 }

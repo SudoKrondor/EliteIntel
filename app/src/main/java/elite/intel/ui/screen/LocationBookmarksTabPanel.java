@@ -60,9 +60,9 @@ import static elite.intel.ui.theme.HudPalette.HUD_GAP;
  * ticked row that is showing at once with Set Category.
  * <p>
  * The search box in the button bar narrows the table to the bookmarks whose name, star system, kind and category
- * hold every word typed (see {@code docs/LOCATION_BOOKMARKS.md}). A row keeps its list number while hidden rows are left out,
- * so the number is still the one "navigate to bookmark N" takes. Moving is off while a search is active, and
- * Export and Delete act only on the ticked rows that are showing.
+ * hold every word typed (see {@code docs/LOCATION_BOOKMARKS.md}). A row keeps its list number while hidden rows
+ * are left out, so the number is still the one "navigate to bookmark N" takes. Moving is off while a search is
+ * active, and Set Category, Export and Delete act only on the ticked rows that are showing.
  * <p>
  * Double-clicking a row shows everything known about the place and lets the commander rename it - the name
  * the overlay shows, and the one VEGA uses. Import adds bookmarks from a file to the bottom of the list and
@@ -315,18 +315,33 @@ public class LocationBookmarksTabPanel extends JPanel {
     }
 
     private void openDetails(LocationBookmark bookmark) {
-        LocationBookmarkDialog.edit(this, bookmark).ifPresent(changes -> {
-            bookmarks.rename(bookmark.id(), changes.displayName());
-            bookmarks.setCategory(List.of(bookmark.id()), changes.category());
-            initData();
-        });
+        LocationBookmarkDialog.edit(this, bookmark).ifPresent(changes -> saveInBackground(
+                () -> bookmarks.update(bookmark.id(), changes.displayName(), changes.category())));
     }
 
     private void setCategoryOfSelected() {
         List<LocationBookmark> selected = tableModel.selectedBookmarks();
         if (selected.isEmpty()) return;
-        LocationBookmarkCategoryDialog.ask(this, selected.size()).ifPresent(category -> {
-            bookmarks.setCategory(selected.stream().map(LocationBookmark::id).toList(), category);
+        List<Long> ids = selected.stream().map(LocationBookmark::id).toList();
+        LocationBookmarkCategoryDialog.ask(this, selected.size())
+                .ifPresent(category -> saveInBackground(() -> bookmarks.setCategory(ids, category)));
+    }
+
+    /**
+     * Saves off the EDT, as a move does, then re-reads the list. Each save is one transaction, so a failure changes
+     * nothing: it is logged and the user is told, and the list is re-read anyway so it shows what is really saved.
+     */
+    private void saveInBackground(Runnable save) {
+        Thread.ofVirtual().start(() -> {
+            try {
+                save.run();
+            } catch (RuntimeException e) {
+                // WHY: the edge of this thread - Database.withDao wraps every failure in a RuntimeException, and an
+                // uncaught one would end the thread silently with the table left as it was.
+                log.warn("Could not save bookmark changes: {}", e.getMessage(), e);
+                SwingUtilities.invokeLater(() -> HudConfirmDialog.info(this, getText("bookmarks.dialog.title"),
+                        getText("bookmarks.save.error"), getText("button.ok")));
+            }
             initData();
         });
     }
@@ -434,7 +449,7 @@ public class LocationBookmarksTabPanel extends JPanel {
          * Whether every word of the search appears somewhere in the row's search text, in any order. Case is
          * ignored and part of a word is enough; a blank search matches every row.
          * <p>
-         * Not the one literal phrase the commands searches take: a bookmark's place is split across its name,
+         * Not the one literal phrase the command searches take: a bookmark's place is split across its name,
          * system, kind and category, so "nut babcock" names one bookmark in two of them.
          */
         static boolean matches(String searchText, String search) {
@@ -445,7 +460,7 @@ public class LocationBookmarksTabPanel extends JPanel {
         }
 
         /**
-         * The text a search looks through, as the commander sees it: the Name column, the star system, the
+         * The text a search looks through, as the user sees it: the Name column, the star system, the
          * kind in the app's language and the category.
          */
         static String searchText(LocationBookmark bookmark) {

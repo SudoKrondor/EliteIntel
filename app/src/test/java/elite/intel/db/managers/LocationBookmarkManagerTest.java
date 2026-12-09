@@ -166,10 +166,6 @@ class LocationBookmarkManagerTest {
         assertEquals(List.of("Bookmark C", "Bookmark B", "Bookmark D"), names());
     }
 
-    private List<String> names() {
-        return bookmarks.inOrder().stream().map(LocationBookmark::placeName).toList();
-    }
-
     @Test
     void aCategoryIsKeptOnTheChosenBookmarksAndABlankOneClearsIt() {
         bookmarks.save(LocationBookmark.system("Bookmark A"));
@@ -189,6 +185,26 @@ class LocationBookmarkManagerTest {
         bookmarks.importAll(List.of(LocationBookmark.system("Bookmark Imported").withCategory("Trade")));
 
         assertEquals("Trade", bookmarks.byNumber(1).orElseThrow().category());
+    }
+
+    @Test
+    void theDialogSavesTheNameAndCategoryTogether() {
+        bookmarks.save(LocationBookmark.station("Bookmark Eurybia", "Demolition Unlimited"));
+        long id = bookmarks.byNumber(1).orElseThrow().id();
+
+        bookmarks.update(id, " Liz Ryder ", " Engineers ");
+        LocationBookmark read = bookmarks.byNumber(1).orElseThrow();
+        assertEquals("Liz Ryder", read.displayName());
+        assertEquals("Engineers", read.category());
+
+        bookmarks.update(id, "", "");
+        read = bookmarks.byNumber(1).orElseThrow();
+        assertFalse(read.isRenamed());
+        assertNull(read.category());
+    }
+
+    private List<String> names() {
+        return bookmarks.inOrder().stream().map(LocationBookmark::placeName).toList();
     }
 
     private List<String> categories() {

@@ -29,9 +29,10 @@ public record LocationBookmark(long id, Kind kind, String starSystem, String sta
     static final double SAME_SPOT_DEGREES = 0.001;
 
     /**
-     * The longest category kept. A short label, the length of the longest the Bookmarks page needs to show.
+     * The longest category kept, in characters as the user counts them (an emoji is one). Room for a
+     * descriptive label without letting the Category column grow without end (Alan, 2026-12-08).
      */
-    public static final int MAX_CATEGORY_LENGTH = 25;
+    public static final int MAX_CATEGORY_LENGTH = 50;
 
     public enum Kind {
         /**
@@ -98,14 +99,16 @@ public record LocationBookmark(long id, Kind kind, String starSystem, String sta
     }
 
     /**
-     * A category as it is kept: trimmed, cut to {@link #MAX_CATEGORY_LENGTH}, and null when there is nothing
-     * left, which means "no category".
+     * A category as it is kept: trimmed, cut to {@link #MAX_CATEGORY_LENGTH} characters, and null when there is
+     * nothing left, which means "no category".
      */
     public static String storedCategory(String name) {
         if (name == null || name.isBlank()) return null;
         String trimmed = name.strip();
         // WHY: the Bookmarks page never lets more be typed, so only a hand-edited import file reaches this cut.
-        return trimmed.length() <= MAX_CATEGORY_LENGTH ? trimmed : trimmed.substring(0, MAX_CATEGORY_LENGTH).strip();
+        // Counted in code points, so the cut never leaves half of an emoji behind.
+        if (trimmed.codePointCount(0, trimmed.length()) <= MAX_CATEGORY_LENGTH) return trimmed;
+        return trimmed.substring(0, trimmed.offsetByCodePoints(0, MAX_CATEGORY_LENGTH)).strip();
     }
 
     /**

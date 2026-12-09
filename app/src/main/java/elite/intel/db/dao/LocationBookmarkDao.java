@@ -11,6 +11,7 @@ import org.jdbi.v3.sqlobject.transaction.Transaction;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -50,6 +51,23 @@ public interface LocationBookmarkDao {
 
     @SqlUpdate("UPDATE location_bookmark SET category = :category WHERE id = :id")
     int setCategory(@Bind("id") long id, @Bind("category") String category);
+
+    /**
+     * Gives one bookmark its name and category together, so a failure leaves neither changed.
+     */
+    @Transaction
+    default void update(long id, String displayName, String category) {
+        rename(id, displayName);
+        setCategory(id, category);
+    }
+
+    /**
+     * Puts these bookmarks in one category, all of them or none.
+     */
+    @Transaction
+    default void setCategoryOfAll(Collection<Long> ids, String category) {
+        ids.forEach(id -> setCategory(id, category));
+    }
 
     @SqlQuery("SELECT position FROM location_bookmark WHERE id = :id")
     int position(@Bind("id") long id);

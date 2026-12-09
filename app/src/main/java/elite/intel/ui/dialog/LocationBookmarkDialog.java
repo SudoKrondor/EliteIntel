@@ -35,7 +35,7 @@ public final class LocationBookmarkDialog extends JDialog {
     private LocationBookmarkDialog(Component parent, LocationBookmark bookmark) {
         super(SwingUtilities.getWindowAncestor(parent), getText("bookmarks.dialog.title"), ModalityType.APPLICATION_MODAL);
         this.bookmark = bookmark;
-        this.categoryField = LocationBookmarkCategoryDialog.categoryField(bookmark.category());
+        this.categoryField = LocationBookmarkCategoryField.create(bookmark.category());
         buildUi();
     }
 

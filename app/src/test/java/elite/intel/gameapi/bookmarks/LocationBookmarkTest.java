@@ -63,9 +63,18 @@ class LocationBookmarkTest {
 
     @Test
     void aCategoryLongerThanTheLimitIsCut() {
-        String kept = LocationBookmark.storedCategory("Exobiology and Engineering Materials");
+        String kept = LocationBookmark.storedCategory("x".repeat(LocationBookmark.MAX_CATEGORY_LENGTH + 10));
 
         assertEquals(LocationBookmark.MAX_CATEGORY_LENGTH, kept.length());
-        assertEquals("Exobiology and Engineerin", kept);
+    }
+
+    @Test
+    void theCutNeverLeavesHalfAnEmoji() {
+        // An emoji is two chars in Java but one character to the user; the limit counts what the user sees.
+        String rocket = "\uD83D\uDE80";
+        String kept = LocationBookmark.storedCategory(rocket.repeat(LocationBookmark.MAX_CATEGORY_LENGTH + 1));
+
+        assertEquals(LocationBookmark.MAX_CATEGORY_LENGTH, kept.codePointCount(0, kept.length()));
+        assertEquals(rocket.repeat(LocationBookmark.MAX_CATEGORY_LENGTH), kept);
     }
 }
