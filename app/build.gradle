@@ -10,6 +10,10 @@ def lwjglVersion = "3.4.0"
 repositories {
     mavenCentral()
     google()
+    maven {
+        name = "TarsosDSP repository"
+        url = "https://mvn.0110.be/releases"
+    }
 }
 
 // Separate configuration so the extraction task can resolve native JARs independently
@@ -109,6 +113,9 @@ dependencies {
 
     //sherpa
     implementation files('libs/sherpa-onnx-v1.13.8.jar')
+
+    // GPL-3.0. WSOLA time stretching for Supertonic above the verified native-pace range.
+    implementation 'be.tarsos.dsp:core:2.5'
 
     // In-process text embeddings (semantic command/memory matching). CPU-only, runs the
     // multilingual-e5-small int8 ONNX model shipped in distribution/embed/. ONNX Runtime drives
@@ -298,6 +305,7 @@ tasks.register('supertonicAudioTest', Test) {
         events 'passed', 'failed'
         exceptionFormat 'full'
         showStackTraces = true
+        showStandardStreams = true
     }
 }
 

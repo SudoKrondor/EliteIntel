@@ -148,6 +148,15 @@ onVoiceProcessEvent()
 The `SourceDataLine` is opened once in
 `start()` and kept open for the session lifetime. Closing and reopening between sentences causes audible pops and delays.
 
+Supertonic feeds synthesized chunks from sherpa's callback into the playback queue while generation is still
+running. At every requested tempo, long near-silent edges are trimmed from each callback chunk while keeping a
+short pad and applying a small fade at each trimmed edge. At neutral model tempo 1.0, the trimmed PCM goes directly
+to playback; at every other requested tempo, Sherpa stays at pace 1.0 and the trimmed PCM flows through TarsosDSP
+WSOLA (40 ms sequence, 20 ms search window, 12 ms overlap) before being coalesced into playback chunks. WSOLA
+handles both speeding up and slowing down and preserves incremental playback without stretching callback boundaries
+independently. When any chunks arrive, the complete `GeneratedAudio` returned by sherpa is ignored rather than
+played a second time.
+
 ### Critical Constraint - Never Call `tts.release()`
 
 `tts.release()` **must
@@ -188,7 +197,9 @@ What differs:
   voices** (`SupertonicVoices`, by `sid`), all offered: the ten upstream presets (`F1`-`F5`, `M1`-`M5`, sids 0-9) and 35 fitted voices that keep the pre-V1.2 voice names (sids 10-44). The fleet grid shows each as "display name - gender". `DEFAULT_VOICE` is the ship default and the collapse target for a stored name the cast does not carry.
 - **44.1 kHz native
   output**, resampled to the pipeline's `SAMPLE_RATE` (24 kHz) before the declicker, the radio filter and the playback line, so nothing downstream sees a second rate.
-- **Sentence split on `.!?` only** - comma clauses stay together so the model's own prosody carries the pause.
+- **Sherpa-native long-text chunking.** Each complete sentence is passed to Sherpa once with `max_len=200`;
+  Sherpa splits long input internally and streams the generated chunks through its callback. The app does not
+  split long text into separate TTS calls or add artificial silence between chunks.
 - **Text is normalised before synthesis** (`SupertonicTextNormalizer`, through the base class's overridable
   `textForSynthesis`): two-to-four-letter capitalised words are spelled letter by letter in the voice's language
   (`FSD`, `SRV`), decimals with a unit letter and comma decimals are read as numbers, thousands grouping is read the right way round whatever the separator, procedural sector codes (`XO-R b19-3`) are spelled whole, a ship's mark is said as the word "mark" and a number (`Mk III`, `MkIII`, `Mk. III`, `Mark III`), an Elite rank's Roman numeral is read as a number (`Elite II`), and whole numbers
@@ -208,8 +219,8 @@ What differs:
 - **Russian gets its stress
   marked** (`supertonic/stress/RussianStress`, last step of `textForSynthesis`, `RU` only). Supertonic guesses Russian stress from the letters and gets homographs wrong (`голоса`: го́лоса / голоса́). A combining acute (U+0301) after the vowel moves it, because the model decomposes its input and learned that token from é and á. A Java port of RUAccent's tiny pipeline (`Accentuator`) puts one on every word, and ё back where it was dropped (`все` -> `всё`): ё dictionary and model, then homographs judged against the sentence, then the stress dictionary or the character model. Models and dictionaries live in `distribution/tts/ruaccent-tiny2.1` (MIT), load once - at `buildOfflineTts` when the commander or the game client is Russian, else on first use - in about a second, and cost a few ms a sentence. The port only inserts marks and ё: RUAccent's own pipeline deletes characters it does not know and reflows spacing. Missing or failing models fail open to unmarked text, logged.
   `AccentuatorTest` pins the port to the Python original's output.
-- **Ten diffusion steps** (`NUM_STEPS`, raised from 8 on 2026-10-25), at a `SPEED_MULTIPLIER` of 0.85, which is also
-  the fastest the model is asked to go (`MAX_MODEL_SPEED`).
+- **Six diffusion steps** (`NUM_STEPS`). Sherpa always generates at native pace 1.0; the GUI's voice pace range
+  (1.0-2.0) maps linearly to WSOLA tempo 0.9-1.5. WSOLA is bypassed only at tempo 1.0.
 - **Each voice is tuned on its
   own** (`VoiceTuning`: speed, a 0-150% volume trim on top of the Voice/Radio level, and a six-band `VoiceEqualizer` - low shelf, four peaks, high shelf, ±12 dB). The settings live in the shared
   `supertonic_voice_tuning` table (migration `12016`, one row per tuned voice) and are read through

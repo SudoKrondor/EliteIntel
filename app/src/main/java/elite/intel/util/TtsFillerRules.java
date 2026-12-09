@@ -56,7 +56,8 @@ public final class TtsFillerRules {
         if (input.isBlank()) return input;
 
         Pattern pattern = CACHE.computeIfAbsent(lang, TtsFillerRules::build);
-        if (pattern == null) return input;
+        if (pattern == null) return input.trim();
+        if (!pattern.matcher(input).lookingAt()) return input.trim();
 
         String result = pattern.matcher(input).replaceFirst("").trim();
         if (result.isEmpty()) return input.trim(); // never strip the entire message
