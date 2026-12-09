@@ -5,6 +5,7 @@ import elite.intel.db.dao.CommodityDao;
 import elite.intel.db.dao.ShipModuleDao;
 import elite.intel.db.managers.MaterialManager;
 import elite.intel.db.util.Database;
+import elite.intel.gameapi.GameLanguage;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import org.junit.jupiter.api.AfterEach;
@@ -120,6 +121,36 @@ class FuzzySearchTest {
     @Test
     void commodityMatchUnknownReturnsNull() {
         assertNull(FuzzySearch.fuzzyCommodityMatch("xxxxxxxxxx", 3));
+    }
+
+    // ── fuzzyShipModuleMatch (ship_modules is migration-seeded ref data, English plus EDDI's names) ──
+
+    @Test
+    void aModuleSaidInTheCommandersLanguageIsSearchedInEnglish() {
+        withLanguage(Language.DE, () -> {
+            assertTrue(FuzzySearch.isShipModuleName("Treibstoffsammler"));
+            assertEquals(List.of("Fuel Scoop"), FuzzySearch.shipModuleSpellings("treibstoff sammler"));
+        });
+        withLanguage(Language.FR, () ->
+                assertEquals("Fuel Scoop", FuzzySearch.fuzzyShipModuleMatch("récupérateurs de carburant", 3),
+                        "a plural the transcript added still finds the module"));
+    }
+
+    @Test
+    void aModuleHasNoTranslationInALanguageWithNoGameClient() {
+        GameLanguage.getInstance().onGameSessionStarted("English/UK");
+        withLanguage(Language.IT, () -> assertFalse(FuzzySearch.isShipModuleName("Treibstoffsammler")));
+    }
+
+    @Test
+    void theModuleNameOnTheGameClientsScreenIsUnderstoodInAnyLanguage() {
+        GameLanguage.getInstance().onGameSessionStarted("German/DE");
+        try {
+            withLanguage(Language.IT, () -> assertEquals(List.of("Fuel Scoop"),
+                    FuzzySearch.shipModuleSpellings("Treibstoffsammler")));
+        } finally {
+            GameLanguage.getInstance().onGameSessionStarted("English/UK");
+        }
     }
 
     // ── fuzzyShipModuleMatch (ship_modules is migration-seeded ref data, English only) ──

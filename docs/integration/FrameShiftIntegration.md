@@ -22,6 +22,18 @@ It works in three ways:
   [Saved routes](#saved-routes).
 - **Tactical HUD (V2.0).** The user says "turn off the FrameShift HUD" or "turn on the FrameShift HUD", and
   FrameShift turns its whole Tactical HUD off or on. See [Tactical HUD](#tactical-hud).
+- **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
+  engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
+  [Build engineering](#build-engineering).
+- **Find an engineer (V2.0).** The user asks who can engineer a module fitted on their ship, optionally to a grade.
+  FrameShift lists the engineers who offer it, Elite Intel numbers them on the overlay, and "navigate to engineer 2"
+  plots the route and sets the reminder. See [Find an engineer](#find-an-engineer).
+- **Take me there (V2.0).** When a FrameShift market alert names a station in another system, FrameShift tells
+  Elite Intel which system, and for two minutes "take me there" plots the route to it. See
+  [Take me there](#take-me-there).
+- **Powerplay targets (V2.0).** A pledged user asks for the target systems they saved on FrameShift's Powerplay page.
+  Elite Intel numbers them on the overlay, and "navigate to power target 2" plots the route. See
+  [Powerplay targets](#powerplay-targets).
 
 ---
 
@@ -94,6 +106,10 @@ A refused registration replies `"ok": false` with `"error": {"code", "message"}`
 
 If FrameShift registers again, the new registration replaces the old one, even on another connection. When the
 registered connection closes, the registration is forgotten.
+
+A page's or tab's `label` is its name in FrameShift's display language, as FrameShift's sidebar or tab button shows
+it, or English where it has no translation. When the user changes FrameShift's display language, FrameShift registers again on the same connection with
+the new labels. See [Languages](#languages).
 
 The user hears when FrameShift connects and when it drops (`handler.frameshift.connected` /
 `.disconnected`), in the active ship's voice, because the page tool exists only while FrameShift is registered.
@@ -231,11 +247,46 @@ tests can check what was spoken, settle lines and step the rate window without a
 - `parameters()` is read every turn. The model picks **one** value, a page or a page's tab, and never pairs two
   arguments: the `page` parameter's `enum` is every page id, each followed by its tabs as `page/tab`
   (`materials`, `materials/raw`, `materials/manufactured`, ...). One value means a small local model cannot pair a
-  tab with the wrong page. Elite Intel splits the value again before it sends the call. The description spells out
-  `id = label` only where the id does not already say the label (`navigation = Route Planner`), to keep the prompt
-  short.
+  tab with the wrong page. Elite Intel splits the value again before it sends the call. The description names only the
+  destinations whose name says nothing their id says, with the label FrameShift registered, in its display language
+  (`navigation = Routenplaner`). A pair for every label would cost every turn in every language but English, so a
+  destination joins `FrameShiftOpenPageCommand.NAMED` only when the routing diagnostic shows the model missing it.
+  The German runs of 2026-12-08 added `navigation`, `mining`, `commodities`, `explorer/system-bodies` and
+  `materials/trade-planner`.
 - Alias phrases (`frameshift_open_page` in `ai_action_aliases*.properties`) carry a variable `{page:X}`. The
   reflex never fires for this command, so the LLM always picks the page.
+
+## Languages
+
+**Status:** built on both sides 2026-12-08 (FrameShift `2.0.0-elite-intel-integration`, Elite Intel
+`V2.0-frameshift-integration`). Elite Intel sends `language` on every call that takes it, from `GameLanguage`, and
+leaves it out while no journal has named the client language. `materialName` is the HGE card's subtitle, and part
+names go on `BuildPartsCard` as they come. A label keeps a typographic apostrophe (`’`) as well as a straight one.
+
+Two kinds of name cross the socket, and each follows the screen the user sees it on:
+
+- **Names of game things** (modules, materials) are in the **game client's language**, so a part on Elite Intel's
+  card reads as on the outfitting screen. A tool that answers such names takes an optional `language`: the client
+  language Elite Intel reads from the journal header (`GameLanguage`), one of `en`, `fr`, `de`, `es`, `ru` and
+  `pt-BR`. Any other value is `invalid_arguments`, and without one FrameShift answers in English. Today
+  `frameshift_find_hge`, `frameshift_build_parts`, `frameshift_build_engineering` and `frameshift_find_engineer`
+  take it.
+- **FrameShift's own words** (page labels) are in **FrameShift's display language** (see
+  [FrameShift registers](#frameshift-registers)).
+
+FrameShift names a module or material from, in order: the name the game wrote in journals of that language (module
+and material events, the newest; never a `$...;` token), EDDI's translation, the game's English name (FDevIDs), and
+its own catalog name. EDDI's translations are community-made, so a name the user has not yet bought, stored or
+collected may differ slightly from the game's.
+
+Values the model picks stay English: page ids and the declared HGE materials are what the prompt offers and the
+alias phrases match. Display names travel beside them. System, station and engineer names are proper nouns, and
+names the user chose (builds, routes) are their own text: neither is translated. Elite Intel translates nothing
+FrameShift sends.
+
+Italian, Ukrainian and European Portuguese users run a game client in one of the six, usually English (Russian for
+some Ukrainian players), so they get the client's names, exactly as for the names Elite Intel learns from the
+journal (`NameColumns`).
 
 ## HGE search
 
@@ -243,10 +294,11 @@ Elite Intel calls:
 
 ```json
 {"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
- "tool": "frameshift_find_hge", "arguments": {"material": "Pharmaceutical Isolators", "radius": 200}}
+ "tool": "frameshift_find_hge", "arguments": {"material": "Pharmaceutical Isolators", "radius": 200, "language": "de"}}
 ```
 
-`material` is one FrameShift declared, in its spelling. `radius` is the range the user named, in light years, and
+`material` is one FrameShift declared, in its spelling (English in every language). `language` is the game
+client's ([Languages](#languages)). `radius` is the range the user named, in light years, and
 is left out when they named none, so FrameShift keeps its own setting. FrameShift searches only a few fixed radii
 (100, 250, 500, 1000, 5000) and takes the smallest that covers the one asked for.
 
@@ -254,13 +306,15 @@ FrameShift answers with the systems in the order its page shows them:
 
 ```json
 {"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
- "data": {"material": "Pharmaceutical Isolators", "reference": "Sol", "radius": 250,
+ "data": {"material": "Pharmaceutical Isolators", "materialName": "Pharmazeutische Isolatoren",
+          "reference": "Sol", "radius": 250,
           "systems": [{"name": "La Rochelle", "distance": 16.1}, {"name": "FN Virginis", "distance": 26.5}]}}
 ```
 
 Elite Intel waits 30 seconds for it (`DEFAULT_SEARCH_TIMEOUT`), because FrameShift paces its Spansh requests.
 FrameShift gives up at 25 seconds and answers `search_timeout`, so the user hears why. What the reply may hold:
 
+- `materialName` names the material in `language`, for the card's subtitle. `material` stays the declared name.
 - `radius` is the radius searched. A reply without one is refused (`invalid_result`), since the list could not say
   what range it covers.
 - The list is cut back to the range the user named (200 of a 250 LY search). Without a named range, it covers
@@ -297,10 +351,11 @@ The commands that work the list:
 |---|---|
 | `navigate_to_hge_candidate` | while a list is held, unless the bookmark card is on screen |
 | `show_hge_candidates` | while a list is held and its card is not on screen |
-| `next_hge_candidates_page`, `previous_hge_candidates_page`, `close_hge_candidates` | while its card is on screen |
+| `next_list_page`, `previous_list_page` (shared by every numbered list), `close_hge_candidates` | while its card is on screen |
 
-A numbered list on screen owns "navigate to number 3". While the HGE card is up, `navigate_to_location_bookmark` is
-not offered, and while the bookmark card is up, `navigate_to_hge_candidate` is not.
+A numbered list on screen owns "navigate to number 3" (`navigate_to_list_number`, shared by every numbered list). While
+the HGE card is up, `navigate_to_location_bookmark` is not offered, and while the bookmark card is up,
+`navigate_to_hge_candidate` is not.
 
 ## Ship-build parts
 
@@ -343,10 +398,10 @@ build began as an empty hull. `fid` is the game account FrameShift is following.
 
 ```json
 {"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
- "tool": "frameshift_build_parts", "arguments": {"buildId": "<build id>", "shipId": 12}}
+ "tool": "frameshift_build_parts", "arguments": {"buildId": "<build id>", "shipId": 12, "language": "de"}}
 ```
 
-`shipId` is the ship to compare the build with. Elite Intel sends the ship the build was made from, or else the
+`language` is the game client's, which the part names come back in ([Languages](#languages)). `shipId` is the ship to compare the build with. Elite Intel sends the ship the build was made from, or else the
 ship being flown. FrameShift answers `hull_mismatch` for a ship of another hull and `unknown_ship` for one no
 longer in the fleet, and Elite Intel then asks again without a ship, which prices the whole build. FrameShift shows
 Saved Builds and answers:
@@ -386,7 +441,7 @@ name. A reply without `fid`, or a parts reply without its build, is refused as `
 | "show my ship builds" | `show_frameshift_ship_builds` | A numbered overlay card (`ShipBuildsCard`). Builds made from the ship being flown come first. |
 | "get parts for build 2" | `get_parts_for_frameshift_build` | `frameshift_build_parts` for that build, then the shop search below. Offered while a builds list is held. |
 | "use FrameShift to get parts for this ship" | `get_frameshift_parts_for_current_ship` | Lists this hull's builds. The one made from this ShipID is used; otherwise a single build of the hull is used. Several go on the numbered card. None means "no FrameShift build for this ship", and FrameShift opens its Build Planner. |
-| "next builds page", "previous builds page", "close the builds list" | `next_ship_builds_page`, `previous_ship_builds_page`, `close_ship_builds` | While the builds card is on screen. Closing it keeps the numbers working. |
+| "next page", "previous builds page", "close the builds list" | `next_list_page`, `previous_list_page` (shared by every numbered list), `close_ship_builds` | While the builds card is on screen. Closing it keeps the numbers working. |
 | "clear the shopping list" | `close_build_parts_list` | While the shopping list has parts on it. |
 
 Builds are picked by number, as bookmarks are. The names are the user's own text, are often alike ("Anaconda core
@@ -535,7 +590,7 @@ route would cost Spansh as many calls. FrameShift warns at import that a CSV rou
 |---|---|---|
 | "list FrameShift routes" | `show_frameshift_routes` | A numbered overlay card (`FrameShiftRoutesCard`), each row the route's name and CARRIER or NEUTRON. |
 | "use FrameShift route 3" | `use_frameshift_route` | Reads the waypoints and flies the route (`FrameShiftRouteFlight`), below. Offered while a routes list is held. |
-| "next routes page", "previous routes page", "close the routes list" | `next_frameshift_routes_page`, `previous_frameshift_routes_page`, `close_frameshift_routes` | While the routes card is on screen. Closing it keeps the numbers working. |
+| "next page", "previous routes page", "close the routes list" | `next_list_page`, `previous_list_page` (shared by every numbered list), `close_frameshift_routes` | While the routes card is on screen. Closing it keeps the numbers working. |
 
 ### Flying a carrier route
 
@@ -638,3 +693,297 @@ another app.
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
 
 The commands are `HideFrameShiftHudCommand` and `ShowFrameShiftHudCommand`; `FrameShiftTacticalHud` picks the line.
+
+---
+
+## Build engineering
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 2 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+The step after the shopping list. FrameShift knows the blueprints, their material costs, which engineer offers which
+module at which grade, where each works, and the user's access to each from `EngineerProgress`. Elite Intel knows
+where the ship is, plots the route, sets the reminder, keeps the card and reads each `EngineerCraft`. FrameShift
+says what is left and who can do it; Elite Intel does the flying.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_build_engineering"}` in `tools`. Elite Intel offers the engineering
+commands only while it is declared together with the two ship-build tools, because a build is picked from their list.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_build_engineering", "arguments": {"buildId": "<build id>", "shipId": 12, "language": "de"}}
+```
+
+`buildId` and `shipId` are as for `frameshift_build_parts`: the ship the build was made from, else the ship being
+flown, and Elite Intel asks again without a ship on `hull_mismatch` or `unknown_ship`. `language` is the game
+client's ([Languages](#languages)). FrameShift opens Engineering on its Engineering Planner tab while it answers. It
+reads and changes nothing: no goal is created and no blueprint pinned.
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567", "engineering": {
+   "build": {"id": "<build id>", "name": "Core mining", "hull": "anaconda"},
+   "modules": [
+     {"slot": "core:2", "journalSlot": "frameshiftdrive", "symbol": "Int_Hyperdrive_Size5_Class5",
+      "name": "Frameshift-Antrieb", "blueprint": "FSD_LongRange", "blueprintName": "Erhöhte Reichweite", "grade": 5,
+      "experimental": "special_fsd_heavy", "experimentalName": "Mass manager",
+      "fittedBlueprint": "FSD_LongRange", "fittedGrade": 3,
+      "engineer": {"name": "Felicity Farseer", "system": "Deciat", "address": "6681123623626",
+                   "station": "Farseer Inc", "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4}}],
+   "materials": [
+     {"symbol": "dataminedwake", "name": "Datamined Wake Exceptions", "category": "encoded", "grade": 5,
+      "required": 9, "owned": 4, "missing": 5}],
+   "trades": [
+     {"category": "encoded", "from": "scandatabanks", "fromName": "Classified Scan Fragment", "give": 36,
+      "to": "dataminedwake", "toName": "Datamined Wake Exceptions", "get": 5}]}}}
+```
+
+- **`modules`** are the build's engineered modules that are not yet engineered as it asks, compared with the ship
+  `shipId` names: a fitted module in that slot with the same base module, the same blueprint, at least the grade, and
+  the experimental effect when one is asked, is left out. With no ship, every engineered module of the build is
+  listed. `slot` is FrameShift's slot id, `journalSlot` the slot as the journal names it, lower case (`frameshiftdrive`,
+  `slot03_size5`, `largehardpoint1`), which Elite Intel matches `EngineerCraft` on. `blueprint` and `experimental`
+  are the game's symbols, as `EngineerCraft` writes them; `experimental` is there only while the effect is still to
+  apply. `fittedBlueprint` and `fittedGrade` are the engineering on the same base module in that slot now, absent
+  when there is none. The `*Name` fields are display names in `language`; experimental effects have no translation
+  source yet, so they come in English.
+- **`engineer`** is who FrameShift's planner picks for that module: an engineer who offers that module up to the grade
+  and works that blueprint, unlocked first, then nearest. It is absent when no engineer FrameShift knows of can do
+  it. `access` is the journal's `EngineerProgress` state in lower case: `unlocked`, `acquainted`, `invited`,
+  `known`, `barred`, or `unknown` when no record was seen. `rank` is the user's workshop grade with that engineer
+  from the journal, absent when unknown. `maxGrade` is the highest grade that engineer offers for the module.
+  `distance` is in light years from the user's current system, absent when either position is unknown. `address` is
+  the system's address, a string of digits.
+- **`materials`** is the shortfall across every listed module: the blueprint's grades above the fitted one on the
+  same blueprint (all of them otherwise), at the rolls the build plans, plus the experimental effect. Only materials
+  that are short, or whose count FrameShift does not know, are listed. `owned` and `missing` are absent when the count
+  is unknown. `category` is `raw`, `manufactured`, `encoded` or `other`.
+- **`trades`** are suggested trades at a material trader, one per short material at most: from a material of the
+  same category that the plan does not need, that the user holds enough of, for the fewest given up. One source is
+  not spent twice.
+
+Refusals are the build-parts codes: `simulated`, `not_ready`, `no_commander`, `unknown_build`,
+`build_needs_review`, `unknown_ship`, `hull_mismatch`, `loadout_unknown`, `lookup_failed` and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): at most 64 modules, 64 materials and 16 trades; symbols,
+blueprints and experimental effects of letters, digits and `_`; journal slots of lower-case letters, digits and `_`;
+grades 1 to 5; names held to plain labels; an engineer only with a plain name, a system that looks like a system
+name and an address of digits, and a known `access` (anything else counts as `unknown`). A reply without `fid` or
+its build is refused as `invalid_result`. The call uses the 5-second page timeout.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "engineer build 2" | `engineer_frameshift_build` | `frameshift_build_engineering` for that build. Offered while a builds list is held. |
+| "what engineering is left on this ship?", "use FrameShift to engineer this ship" | `get_frameshift_engineering_for_current_ship` | The build of the ship being flown, chosen as the parts command chooses it. |
+| "find a trader for my engineering materials" | `find_trader_for_frameshift_engineering` | The nearest material trader of the first suggested trade's kind (the existing trader search), with that kind's trades in the arrival reminder. Offered while the plan has trades. |
+| "clear the engineering plan" | `close_build_engineering_list` | While the plan has modules on it. |
+
+### What the user hears and sees
+
+`FrameShiftBuildEngineering` says it is asking FrameShift, then speaks one summary of these lines where they apply
+(`handler.frameshift.engineering.*`):
+
+- how many modules are left to engineer, at how many engineers;
+- the first stop: the nearest unlocked engineer with work, its base and system, and how many modules there;
+- that no engineer it needs is unlocked yet, or how many must be unlocked first, and that FrameShift's unlock tree
+  shows how;
+- the first module no engineer can do, with its grade, and how many more;
+- how many materials are short, and how many trades cover some of them.
+
+It sets a reminder at the first stop's base naming the blueprints and grades, and plots the route there unless the
+ship is already in that system.
+
+The plan goes on `BuildEngineeringCard`: a heading row per engineer stop with modules left (the engineer, the
+system), its modules under it as blueprint and grade, then the modules no engineer can do, then the short materials
+with what is held, then the trades, at most 8 rows. Like `BuildPartsCard`, it is shown only while the plotted route
+ends at a stop's system, or the ship is in one, and it ranks `STANDING`. An `EngineerCraft` on the compared ship
+(by ShipID, or any ship when the build has none) whose slot, blueprint and level meet a module, with its
+experimental effect when one is asked, ticks that module off, without a word.
+
+| outcome | the user hears |
+|---|---|
+| plan found | the summary above |
+| nothing left to engineer | `nothingLeft` |
+| FrameShift's `fid` is not the game's | the build commands' different-commander line |
+| build-parts refusals | the build-parts lines |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+## Find an engineer
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 3 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+"Who can engineer my FSD to grade 5?" FrameShift knows which engineer offers which module at which grade, where each
+works and the user's access to each. Elite Intel knows what is fitted, so it names the module the way the game does,
+by the fitted module's journal symbol, and the prompt needs no list of module names.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_find_engineer"}` in `tools`.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_find_engineer", "arguments": {"symbol": "Int_Hyperdrive_Size5_Class5", "grade": 5, "language": "de"}}
+```
+
+`symbol` is a module's journal symbol as the `Loadout` event names it, in any case. `grade` is optional, 1 to 5: the
+grade the user wants. Without it, every engineer who offers the module at any grade is listed. `language` is the game
+client's ([Languages](#languages)). FrameShift opens Engineering on its Overview tab while it answers, and changes
+nothing.
+
+```json
+{"version": 1, "type": "tool_result", "id": "<same uuid>", "source": "frameshift-command", "ok": true,
+ "data": {"fid": "F1234567",
+   "module": {"symbol": "Int_Hyperdrive_Size5_Class5", "name": "Frameshift-Antrieb"},
+   "engineers": [
+     {"name": "Felicity Farseer", "system": "Deciat", "address": "6681123623626", "station": "Farseer Inc",
+      "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4},
+     {"name": "Mel Brandon", "system": "Luchtaine", "address": "2827992680811", "station": "The Brig",
+      "access": "known", "maxGrade": 5, "distance": 21.7}]}}
+```
+
+- **`module.name`** is the module in `language`, as the outfitting screen names it.
+- **`engineers`** are the ship engineers who offer that kind of module at `grade` or above, unlocked first, then
+  nearest, at most 12. Each has the fields of a [build engineering](#build-engineering) `engineer`; `maxGrade` is the
+  highest grade they offer for this module. An empty list means none offers it at that grade.
+
+Refusals: `unknown_module` (no module has that symbol), `not_engineerable` (no engineer works on that module at
+all), and the shared `simulated`, `not_ready`, `no_commander`, `lookup_failed` and `invalid_arguments`.
+
+What Elite Intel keeps of a reply (`FrameShiftLink`): at most 12 engineers, each held to the build-engineering
+engineer rules, and the module's name as a plain label (the symbol stands in without one). A reply without `fid` is
+refused as `invalid_result`. The call uses the 5-second page timeout.
+
+### What the user says
+
+| user says | command | what happens |
+|---|---|---|
+| "who can engineer my FSD to grade 5?", "nearest engineer for my shields" | `find_frameshift_engineer` | The module named is matched against the fitted ones (below), and `frameshift_find_engineer` asked for its symbol. |
+| "navigate to engineer 2" | `navigate_to_engineer` | Plots the route to that engineer and sets the reminder. Offered while a list is held, unless the bookmark or HGE card is on screen. |
+| "next page", "next page of engineers", "previous engineer page" | `next_list_page`, `previous_list_page` | While the card is on screen. Shared by every numbered list: they turn whichever one is on screen. |
+| "close the engineer list" | `close_engineers_list` | Takes the card down. The list is kept, so a number still works. |
+
+**Which fitted module.** The model passes the module as the user named it, in English where it can. Elite Intel
+compares it with the readable names of the modules on the ship (`ModuleNames`): the common short forms first (FSD,
+AFMU, SCB, HRP, MRP, DSS), then word by word, where a plural or a word cut short still counts, then through the
+module catalogue, which also knows the names in the user's and the game client's language. When several modules
+match, the one whose name the words cover best wins ("shields" is the shield generator, not the shield cell bank),
+then the first on the ship. A module that is not fitted is said to be not fitted: FrameShift's Engineering pages
+cover the modules the user does not own.
+
+### What the user hears and sees
+
+| outcome | the user hears |
+|---|---|
+| engineers found | how many offer the module (at the grade, when one was named), the nearest unlocked one with its system and distance, or that none is unlocked yet and the unlock tree shows how; then to say "navigate to engineer" and a number |
+| one engineer | the same, and the route is plotted to them at once, with the reminder set |
+| none at that grade | `handler.frameshift.findEngineer.noneAtGrade` |
+| no such module fitted | `handler.frameshift.findEngineer.notFitted` |
+| `unknown_module`, `not_engineerable` | `handler.frameshift.findEngineer.notEngineerable` |
+| FrameShift's `fid` is not the game's | the build commands' different-commander line |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The list goes on `EngineersCard` under the module's name: each row is the number, the engineer, the grade they offer,
+the system and distance, and `LOCKED` on one not yet unlocked. It is temporary, like the HGE card. "Navigate to
+engineer 3" closes it, plots the route and sets a reminder at the engineer's base that names the module and grade. A
+locked engineer is said to be locked as the route is plotted.
+
+## Take me there
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 4 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+A FrameShift market alert names a station in another system, and the user wants to go. The game plots a route only
+to a system; the user picks the station on the left panel once there. So "take me there" plots to the alert's system,
+and nothing more.
+
+### The message
+
+FrameShift sends it on its own; it is not spoken and gets no reply:
+
+```json
+{"version": 1, "type": "alert_destination", "source": "frameshift-command", "fid": "F1234567",
+ "system": "Diaguandri", "address": "670417429889"}
+```
+
+- `address` is the system's address (id64) as digits, a string because FrameShift's JavaScript would lose digits of
+  a number past 2^53. It comes from the market search: Spansh's `system_id64`, EDData's `systemAddress`. A market row
+  without one sends nothing.
+- FrameShift sends it when it shows a market alert's pop-up (Market Alerts on, the alert enabled, a new match), for a
+  system other than the user's, by address or by name, and only while Elite Intel has accepted its registration.
+  Nothing is kept to send later. FrameShift does not speak market alerts or put them on the overlay; the pop-up in
+  its window is the alert.
+- Elite Intel ignores the message from a connection that has not registered, or with a game account, system name or
+  address it cannot use (the HGE candidates' rules; an address that is not a 64-bit number). There is no answer
+  either way.
+
+### What Elite Intel does with it
+
+`FrameShiftLink` holds the last destination for two minutes, through a disconnection: the alert was delivered either
+way. While it holds one for the game account playing and the ship is not in that system (by address; by name before
+the journal has given an address), `navigate_to_frameshift_destination` is offered:
+
+| The user says | Elite Intel |
+|---|---|
+| "take me there", "plot it", "set a course there" | Plots the route to the system and says "Plotting a route to Diaguandri. Pick the station on the left panel when we arrive." It then forgets the destination, so the phrase is not held after it has been answered. |
+
+There is no reminder: nothing in Elite Intel can steer the user to the station inside the system. A market alert has
+the station's name in FrameShift's pop-up, and that is where the user reads it.
+
+## Powerplay targets
+
+**Status:** built for V2.0, 2026-12-08 (Elite Intel `V2.0-frameshift-integration`, FrameShift
+`2.0.0-elite-intel-integration`). Not yet tested live with both apps running. Slice 5 of the
+[build plan](FrameShiftIntegrationPlan.md).
+
+FrameShift's Powerplay page keeps up to 200 target systems the user saved, each with a priority and what it was
+saved for. Elite Intel knows the pledge and finds power conflict zones, but keeps no target list.
+
+### The tool
+
+FrameShift declares `{"name": "frameshift_list_power_targets"}` in `tools`. It takes no arguments; FrameShift opens
+its Powerplay page while it answers, and changes nothing:
+
+```json
+{"fid": "F1234567", "count": 2,
+ "targets": [{"system": "Diaguandri", "address": "670417429889", "priority": "high", "type": "acquisition",
+              "distance": 18.7}]}
+```
+
+- Every saved target, whatever the Targets view filters: highest priority first, then nearest to the user, then by
+  name. The page sorts by its own filters from its own reference system, and a list read out by voice must not leave
+  out a target a forgotten page filter hides. `count` is every saved target; `targets` holds the first 50.
+- `address` is the system's address as digits, or null. `priority` is `high`, `normal` or `low`. `type` is
+  `acquisition`, `reinforcement`, `undermining`, `defence` or null. `distance` is light years from the user, or null.
+- Not sent: the note (the user's own text), and the system's power and state, which Elite Intel does not show.
+
+Elite Intel keeps a target whose system name passes the HGE candidates' rules; an unknown priority is normal, an
+unknown type or a bad address or distance is left out. Refusals: the shared `simulated`, `not_ready`,
+`no_commander`, `lookup_failed` and `invalid_arguments`.
+
+### What the user says
+
+| The user says | Elite Intel | Offered |
+|---|---|---|
+| "show my Powerplay targets" | `show_frameshift_power_targets`: lists them on the card and says how many, and how many more FrameShift keeps when it has over 50 | While FrameShift declares the tool and the user is pledged (not while the pledge is unknown) |
+| "navigate to power target 2" | `navigate_to_power_target`: closes the card and plots the route, or says the ship is already there (by address; by name for a target without one) | While a list is held and no other numbered list is on screen |
+| "next page", "next page of power targets" | `next_list_page`, `previous_list_page` | While the card is on screen. Shared by every numbered list. |
+| "close the power target list" | `close_power_targets_list`: the list is kept, so the numbers still work | While the card is on screen |
+
+### The card
+
+Titled POWERPLAY TARGETS under the power pledged to, a temporary card like the HGE candidates. Each row is the
+number, the system, HIGH or LOW (normal is not marked), what it was saved for, and the distance.
+
+The four numbered lists with a "navigate to ... N" of their own (bookmarks, HGE candidates, engineers, Powerplay
+targets) each step aside while another of them is on screen (`NumberedCards`), so the list in front of the user owns
+"navigate to number 3": `navigate_to_list_number` hands the number to that list's own command, so it means exactly
+what "navigate to engineer 3" would. Every numbered list, the builds and routes too, shares one "next page" and "previous page"
+(`next_list_page`, `previous_list_page`): only one is on screen at a time, and that is the one turned.

@@ -12,6 +12,7 @@ import elite.intel.util.StringUtls;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * "Use FrameShift to get parts for this ship" - shops for the build of the ship being flown without a list first.
@@ -50,22 +51,31 @@ public final class GetFrameShiftPartsForCurrentShipCommand implements IntelComma
         return switch (link.listBuilds(hull)) {
             case BuildsResult.Listed listed when FrameShiftBuildShopping.otherCommander(listed.fid()) ->
                     StringUtls.localizedResponse("handler.frameshift.builds.otherCommander");
-            case BuildsResult.Listed listed -> forThisShip(link, listed.builds(), FrameShiftBuildShopping.currentShipId());
+            case BuildsResult.Listed listed -> forThisShip(link, listed.builds(), FrameShiftBuildShopping.currentShipId(),
+                    build -> FrameShiftBuildShopping.shop(link, build), "handler.frameshift.builds.severalForShip");
             case BuildsResult.Refused refused -> FrameShiftBuildShopping.refused(refused.code());
             case BuildsResult.Offline ignored -> StringUtls.localizedResponse("handler.frameshift.offline");
             case BuildsResult.TimedOut ignored -> StringUtls.localizedResponse("handler.frameshift.timedOut");
         };
     }
 
-    private static String forThisShip(FrameShiftLink link, List<ShipBuild> builds, Integer shipId) {
+    /**
+     * Uses the build of the ship being flown: the one made from this ShipID, else the only build of the hull. Several
+     * go on the numbered list, and none sends the commander to FrameShift's Build Planner.
+     *
+     * @param use        what to do with the build chosen; returns the line to speak
+     * @param severalKey the line saying the builds are on screen and what to say next
+     */
+    static String forThisShip(FrameShiftLink link, List<ShipBuild> builds, Integer shipId,
+                              Function<ShipBuild, String> use, String severalKey) {
         List<ShipBuild> fromThisShip = builds.stream().filter(b -> Objects.equals(b.shipId(), shipId)).toList();
-        if (fromThisShip.size() == 1) return FrameShiftBuildShopping.shop(link, fromThisShip.getFirst());
-        if (builds.size() == 1) return FrameShiftBuildShopping.shop(link, builds.getFirst());
+        if (fromThisShip.size() == 1) return use.apply(fromThisShip.getFirst());
+        if (builds.size() == 1) return use.apply(builds.getFirst());
         if (builds.isEmpty()) {
             link.openPage(BUILD_PLANNER);
             return StringUtls.localizedResponse("handler.frameshift.builds.noneForShip");
         }
         ShipBuildsCard.getInstance().show(ShowFrameShiftShipBuildsCommand.thisShipFirst(builds, shipId));
-        return StringUtls.localizedResponse("handler.frameshift.builds.severalForShip", String.valueOf(builds.size()));
+        return StringUtls.localizedResponse(severalKey, String.valueOf(builds.size()));
     }
 }

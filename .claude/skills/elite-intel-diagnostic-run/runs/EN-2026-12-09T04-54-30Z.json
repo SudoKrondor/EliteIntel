@@ -1,0 +1,189 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "targeted (FrameShift slice 3, @seed frameshift / none), two app runs",
+ "timestamp": "2026-12-09T04:54:30Z",
+ "note": "Find-engineer args all correct (module full English name, grade 5 only when said). Bare 'Next page.' is the bookmark list's phrase for every list: pre-existing gap, not fixed here.",
+ "records": [
+  {
+   "intent": "navigate to engineer",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Take me to the second engineer.",
+   "dispatched": [
+    "navigate_to_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "navigate to engineer",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Set a course for engineer number one.",
+   "dispatched": [
+    "navigate_to_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "navigate to engineer",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Plot a route to engineer two.",
+   "dispatched": [
+    "navigate_to_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "navigate to engineer",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Navigate to number two.",
+   "dispatched": [
+    "navigate_to_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "next page",
+   "expectedId": "next_engineers_page",
+   "utterance": "Show me the next page of engineers.",
+   "dispatched": [
+    "next_engineers_page"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "next page",
+   "expectedId": "next_engineers_page",
+   "utterance": "Scroll down the engineer list.",
+   "dispatched": [
+    "previous_engineers_page"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "next page",
+   "expectedId": "next_engineers_page",
+   "utterance": "Next page.",
+   "dispatched": [
+    "cycle_next_panel"
+   ],
+   "pass": false
+  },
+  {
+   "intent": "previous page",
+   "expectedId": "previous_engineers_page",
+   "utterance": "Go back a page on the engineer list.",
+   "dispatched": [
+    "previous_engineers_page"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "previous page",
+   "expectedId": "previous_engineers_page",
+   "utterance": "Previous page of engineers.",
+   "dispatched": [
+    "previous_engineers_page"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "previous page",
+   "expectedId": "previous_engineers_page",
+   "utterance": "Show the engineers on the page before.",
+   "dispatched": [
+    "previous_engineers_page"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "close list",
+   "expectedId": "close_engineers_list",
+   "utterance": "Get the engineers off the screen.",
+   "dispatched": [
+    "close_engineers_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "close list",
+   "expectedId": "close_engineers_list",
+   "utterance": "I'm done with that engineer list.",
+   "dispatched": [
+    "close_engineers_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "close list",
+   "expectedId": "close_engineers_list",
+   "utterance": "Hide the list of engineers.",
+   "dispatched": [
+    "close_engineers_list"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "bookmark, no cards",
+   "expectedId": "navigate_to_location_bookmark",
+   "utterance": "Navigate to bookmark three.",
+   "dispatched": [
+    "navigate_to_location_bookmark"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "find engineer",
+   "expectedId": "find_frameshift_engineer",
+   "utterance": "Who can upgrade my frame shift drive to grade five?",
+   "dispatched": [
+    "find_frameshift_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "find engineer",
+   "expectedId": "find_frameshift_engineer",
+   "utterance": "Find me an engineer for my thrusters.",
+   "dispatched": [
+    "find_frameshift_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "find engineer",
+   "expectedId": "find_frameshift_engineer",
+   "utterance": "Which engineer should I see about my shield generator?",
+   "dispatched": [
+    "find_frameshift_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "find engineer",
+   "expectedId": "find_frameshift_engineer",
+   "utterance": "I want my power distributor engineered, who does that?",
+   "dispatched": [
+    "find_frameshift_engineer"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "replay after alias fix",
+   "expectedId": "next_engineers_page",
+   "utterance": "Scroll down the engineer list.",
+   "dispatched": [
+    "next_engineers_page"
+   ],
+   "pass": true
+  },
+  {
+   "intent": "find engineer, no cards",
+   "expectedId": "find_frameshift_engineer",
+   "utterance": "Who can engineer my FSD?",
+   "dispatched": [
+    "find_frameshift_engineer"
+   ],
+   "pass": true
+  }
+ ]
+}

@@ -22,16 +22,19 @@ the systems they saved. Two kinds of benefit:
 
 ## The slices
 
-One integration at a time, each finished in both apps, tested live with both running, before the next starts.
+One integration at a time, each finished in both apps before the next starts: built, unit-tested on both sides, and
+its routing checked with the diagnostic harness. A live test with the game and both apps running is done when it can
+be, by the user or by a tester where it needs play the user cannot do quickly (a flight far out of the bubble, say).
+The next slice does not wait for it (decided 2026-12-08). Each slice records whether it has been tested live.
 
 | Slice | What the user gets | Size |
 |---|---|---|
 | 1 | Show and hide the FrameShift Tactical HUD by voice. **Built 2026-12-03** (EI `V2.0-frameshift-integration-hud`, FSC `2.0.0-elite-intel-integration-hud`), live test pending | S |
-| 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal | L |
-| 3 | Find an engineer for a fitted module, and fly there | M |
-| 4 | "Take me there" after a FrameShift market alert | S |
-| 5 | Powerplay saved targets: list and navigate | S |
-| 6 | Favourite systems and stations: list and navigate | S |
+| 2 | Engineer a saved build: the engineers, the route, the short materials and trades, ticked off from the journal. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed after a phrase fix, live test pending | L |
+| 3 | Find an engineer for a fitted module, and fly there. **Built 2026-12-08** (EI `V2.0-frameshift-integration`, FSC `2.0.0-elite-intel-integration`), EN routing passed, live test pending | M |
+| 4 | "Take me there" after a FrameShift market alert. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
+| 5 | Powerplay saved targets: list and navigate. **Built 2026-12-08** (same branches), routing diagnostic and live test pending | S |
+| 6 | Favourite systems and stations: list and navigate. **Shelved 2026-12-08**, see [Shelved](#shelved) | S |
 
 Slice 2 is the big one. Engineering is the largest thing FrameShift knows and Elite Intel does not: Elite Intel's
 `EngineerProgressSubscriber` is an empty stub. Slice 3 reuses slice 2's engineer data. Slices 4 to 6 stand alone and
@@ -43,7 +46,8 @@ These are what the built tools already follow.
 
 1. **Elite Intel pulls.** It asks with a `tool_call` when the user or a journal event needs something. There is no
    state stream between the apps: each follows the journal on its own, so a mistake in one does not spread to the
-   other. FrameShift sends only `announce` (unused today) and, from slice 4, alert destinations.
+   other. FrameShift sends only `announce` (its spoken lines, see [FrameShift sends an announcement](FrameShiftIntegration.md#frameshift-sends-an-announcement)) and, from
+   slice 4, alert destinations.
 2. **A tool exists only when FrameShift declares it** in `tools` at registration. Elite Intel offers the commands
    that use it only then, so a user with an older FrameShift, or none, is never offered them.
 3. **Each answer names its `fid`.** Elite Intel refuses to act on another commander's data, as the build and route
@@ -87,7 +91,11 @@ the user chose in FrameShift. Elite Intel translates nothing FrameShift sends.
 **Values the model picks stay English.** An enum offered to the LLM (page ids, HGE materials) is not a display name:
 the prompt is English, and the alias phrases match English values. Display names travel beside them.
 
-**Retrofit of the built tools**, as the first piece of work once FrameShift's localization is in:
+**Retrofit of the built tools**, as the first piece of work once FrameShift's localization is in. FrameShift's side
+**built 2026-12-08** (`2.0.0-elite-intel-integration`), Elite Intel's the same day (`V2.0-frameshift-integration`,
+routing checked in German, see `FrameShiftOpenPageCommand.NAMED`); the protocol is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#languages). Module names come from the game's own journal names
+first, then EDDI's translations, then English (decided 2026-12-08: FrameShift had no module translations at all).
 
 | Built tool | Change |
 |---|---|
@@ -162,6 +170,28 @@ needs the literal state in every phrase, and two commands reflex cleanly.
 closed means neither command is offered.
 
 ## Slice 2. Engineer a saved build
+
+**Built 2026-12-08**, live test pending. EN routing diagnostic 2026-12-08: 11 of 12 on this slice's four
+commands (one recall miss on "engineer build N"), the cards held by the harness's `@seed frameshift`. Its misses,
+and three on the older shopping commands, were fixed with English phrases and re-run the same day: every miss passed
+and 8 of 9 new phrasings did (one picked the command but asked for the build number). The plain module search
+(`find_commodity`) still wins with the FrameShift cards up. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#build-engineering); it supersedes the sketch below where they
+differ. What changed while building it:
+
+- `access` is the journal's own `EngineerProgress` set (`unlocked`, `acquainted`, `invited`, `known`, `barred`), plus
+  `unknown` with no record: FrameShift never treats a missing record as locked. `rank` (the workshop grade unlocked)
+  and `distance` were added, so Elite Intel picks the nearest unlocked engineer without coordinates of its own.
+- Modules carry `journalSlot`, the slot as `EngineerCraft` names it, so a craft ticks off the right one of two alike
+  modules. A craft counts only on the compared ship.
+- `experimental` is sent only while it is still to apply; `fittedBlueprint` joined `fittedGrade`.
+- Materials cost only the grades above the fitted one on the same blueprint, as the build plans its rolls.
+- Trades never give up a material the plan needs, and never spend one source twice.
+- FrameShift's engineer pick is `engineersFor` in `engineer-planner.ts`, now shared with `buildEngineerPlan`.
+- The trader search (`find_trader_for_frameshift_engineering`) uses the plain trader search with the trades as its
+  reminder; `close_build_engineering_list` was added for parity with the shopping list.
+
+The original sketch:
 
 The step after the shopping list. `frameshift_build_parts` already returns `engineeringOnly`: the fitted modules
 that are the right base but not yet engineered as the build asks. Today Elite Intel only says the count.
@@ -242,6 +272,30 @@ its modules off, and the materials list matches FrameShift's Engineering Planner
 
 ## Slice 3. Find an engineer for a module
 
+**Built 2026-12-08**, live test pending. EN routing diagnostic 2026-12-08: every command passed, the find command
+with the right module and grade, after one phrase fix ("scroll engineers down"). A bare "next page" then belonged
+to the bookmark list alone; since 2026-12-08 one "next page" and "previous page" turn whichever numbered list is on
+screen (`next_list_page`, `previous_list_page` replaced the twelve per-list page commands). The
+contract is in [FrameShiftIntegration.md](FrameShiftIntegration.md#find-an-engineer) and FrameShift's `docs/ELITE-INTEL.md`.
+What changed while building it:
+
+- **Engineers by module kind, not blueprint.** FrameShift lists the ship engineers whose services include the
+  module's kind at the grade or above (`engineersOffering`, beside slice 2's `engineersFor`), as the game's own
+  engineer list reads. A `blueprint` argument can be added later without breaking anything.
+- **The answer names the module** (`module.symbol`, `module.name` in the client language), so the card and the
+  speech use the game client's word for it.
+- **`not_engineerable`** joins `unknown_module`: a module no engineer works on at all (a Guardian FSD Booster) is
+  said plainly instead of an empty list.
+- **Fitted modules only.** Elite Intel matches the module named against the ship's modules (`FittedModuleMatch`:
+  short forms, word by word, then the localized module catalogue; best coverage wins, "shields" is the shield
+  generator). A module not fitted is said to be not fitted.
+- **One engineer is flown to at once**, as sketched. "Navigate to engineer N" sets a reminder at the engineer's base
+  naming the module and grade, and a locked engineer is said to be locked.
+- **The numbered cards step aside for each other:** bookmark, HGE and engineer "navigate to N" are offered only while
+  no other numbered card is on screen.
+
+The original sketch:
+
 **The user says:** "who can engineer my FSD to grade 5?", "nearest engineer for my shields".
 
 FrameShift's catalog has 87 engineering module groups, far too many for a parameter's enum. So Elite Intel names the
@@ -268,14 +322,33 @@ the route and sets the reminder. A single answer plots straight away. A locked e
 
 ## Slice 4. "Take me there" after a market alert
 
+**Built 2026-12-08**, routing diagnostic and live test pending. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#take-me-there) and FrameShift's `docs/ELITE-INTEL.md`. What
+changed while building it:
+
+- **Market alerts are not spoken.** The sketch below assumed they were. FrameShift shows a market alert only as a
+  pop-up in its own window (Market Alerts on), never by voice or on the overlay, so that pop-up is what sends the
+  destination. Speaking it in Elite Intel's voice would be a change to FrameShift's alerts, left out as the sketch
+  says.
+- **Market rows had no address.** FrameShift's Rust market search now keeps it, as a string: Spansh's
+  `system_id64`, and EDData's `systemAddress` (that field name is assumed, not yet checked against a live EDData
+  answer; a row without it sends nothing, so a wrong name only means EDData alerts send no destination).
+- **"Not in that system" by name too**, before the journal has given an address, on both sides.
+- **Plotting forgets the destination**, so "take me there" is not held for the rest of the two minutes once
+  answered. The two minutes outlive a disconnection.
+- **The diagnostics `@seed frameshift` holds one** (Diaguandri), for routing runs.
+
+The original sketch:
+
 A FrameShift market alert names a station in another system. The user hears or sees it and wants to go.
 
 The game navigates only to a star system. Once the ship is in that system, the user picks the station as FSD target
 on the left panel themselves. So "take me there" plots a route to the alert's system, and is offered only when the
 ship is not already in it.
 
-FrameShift speaks its alerts with its own voice, when the user turned them on there. This slice does not change
-that. It only tells Elite Intel where the last alert pointed. Most of FrameShift's other notices are about the
+FrameShift's alerts are spoken as before, when the user turned them on there: in Elite Intel's voice while it is
+connected, in FrameShift's otherwise. This slice does not change that. It only tells Elite Intel where the last
+alert pointed. Most of FrameShift's other notices are about the
 current system, so market alerts are what this is for. Any other notice that names a different system can use it.
 
 **Protocol.** A new message from FrameShift, not spoken, no reply:
@@ -303,6 +376,26 @@ is not offered.
 
 ## Slice 5. Powerplay saved targets
 
+**Built 2026-12-08**, routing diagnostic and live test pending. The contract is in
+[FrameShiftIntegration.md](FrameShiftIntegration.md#powerplay-targets) and FrameShift's `docs/ELITE-INTEL.md`. What
+changed while building it:
+
+- **Not the page's order.** The Targets view applies the user's filters (a name search, power, state, freshness) and
+  sorts from its own reference system, so it can hide saved targets and its order moves with its settings. The tool
+  sends every saved target, highest priority first, then nearest to the user, then by name. The Done-when below is
+  met as "the same targets", not "the same order".
+- **The answer carries `count` and `distance`.** `count` says how many FrameShift keeps when over 50, and Elite
+  Intel says so. The system's power and state were left out: Elite Intel shows neither.
+- **The address is the target's id.** FrameShift keys a saved target by the system's address, so `address` is null
+  only for an odd one saved without; Elite Intel then checks "already there" by name.
+- **Navigating plots only**, with no reminder: a target is a system, with nothing to do at a port.
+- **`NumberedCards`** now decides which numbered list owns "navigate to number N" for all four lists, instead of each
+  command naming the others.
+- **The diagnostics `@seed powerplay`** puts a target list on screen. Showing the list needs the user pledged,
+  which no seed changes.
+
+The original sketch:
+
 FrameShift's Powerplay page keeps up to 200 saved target systems, each with a priority and a note
 (`powerplay-workspace.ts`). Elite Intel knows the pledge and finds power conflict zones, but keeps no target list.
 
@@ -316,6 +409,8 @@ not sent. At most 50.
 **Done when:** the list matches FrameShift's Targets view, and a number plots to it.
 
 ## Slice 6. Favourite systems and stations
+
+**Shelved 2026-12-08, not built.** Why is in [Shelved](#shelved). The sketch is kept for when it is taken up.
 
 FrameShift keeps favourite systems and stations (`favoriteSystems`, `favoriteStations` in `src/lib/store.ts`). Elite
 Intel has its own location bookmarks, but those are bodies and surface points marked by voice. FrameShift's are what
@@ -337,8 +432,10 @@ favourite. If it keeps names only, Elite Intel plots by name, as it does for a n
 | Idea | Why it waits |
 |---|---|
 | Exobiology predictions | Later. Elite Intel's biome analysis is often off the mark, and FrameShift has a condition table of 91 species checked against OD Explorer's prediction code. When we take it up: score Elite Intel, FrameShift's table and OD Explorer's conditions against real scans in the journal archive, then decide between asking FrameShift when coupled and a table of Elite Intel's own for stand-alone use. OD Explorer is a desktop app (WarmedxMints/OD-Explorer), not a service, so stand-alone means our own table: check its licence first. |
-| One voice (FrameShift speaking through `announce`) | Neither app changes its announcements. FrameShift has a toggle per announcement, off by default, Elite Intel has its own, and the user combines them. Revisit if testers ask. |
 | FrameShift's material sites, with surface coordinates | Elite Intel could fly to a site and guide the SRV to it, but FrameShift ships 10 sites, and whether users record their own is unknown: the project is about three months old, has no telemetry and few users yet. Its 2.0 release is promoted on our YouTube channel. Revisit when there are users to ask. Material trades are not shelved: they are in slice 2. |
+| Market alerts the user notices while playing | Not part of this integration. FrameShift shows a market alert only as a pop-up in its own window, so a user in the game knows of it only if that window is in view, and "take me there" (slice 4) is only as useful as that. A pop-up that raises FrameShift's window would take focus from the game, which is unacceptable for anyone not running FrameShift on a second screen; speaking the alert in the ship's voice is the likely way, and it is a change to FrameShift's alerts, not to the protocol. |
+| Favourite systems and stations (slice 6) | FrameShift's favourites are too thin to list. A favourite system is a name only, with no address, starred on the panel of the system the user is in. A favourite station is stored as `System:MarketID`, without its name when it has a market id, starred only while docked there. FrameShift never lists them: the stars are toggles in two places, with no favourites page. They are in FrameShift's app-wide settings, so every game account shares them. And a separate "favourites" list would compete with Elite Intel's "show my bookmarks", "navigate to bookmark N" and the bookmark list's bare "next page". Revisit if FrameShift gets a favourites list that keeps addresses and station names; then weigh merging them into the bookmark list, with no new phrases, against a list of their own. |
+| Checking EDData's system address | FrameShift's second market source (`api.eddata.dev`, since FrameShift's 2026-10-16 commodity providers) is unknown to us: what it is and how accurate it is. Slice 4 reads a `systemAddress` field from it by an assumed name. A row without one sends no destination, so the worst case is that EDData alerts never offer "take me there". Check a live EDData answer, or drop the read and keep Spansh's `system_id64` only. |
 
 ## Left out, and why
 

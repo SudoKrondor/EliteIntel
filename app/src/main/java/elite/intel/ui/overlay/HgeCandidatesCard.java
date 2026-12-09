@@ -101,8 +101,9 @@ public final class HgeCandidatesCard implements HudObjectiveSource {
     }
 
     /**
-     * The card: every system the search found, under the material searched for, and the page the commander turned
-     * to, which is all the overlay shows of it (see {@link HudPage}). Pure, so it can be tested without the overlay.
+     * The card: every system the search found, under the material searched for as the game client names it, and the
+     * page the commander turned to, which is all the overlay shows of it (see {@link HudPage}). Pure, so it can be
+     * tested without the overlay.
      */
     static Optional<HudObjective> card(HgeSearch found, int page) {
         List<HgeSystem> systems = found.systems();
@@ -113,7 +114,7 @@ public final class HgeCandidatesCard implements HudObjectiveSource {
             rows.add(HudRow.of(HudText.count(i + 1), system.name() + "  " + lightYears(system.distanceLy())));
         }
         return Optional.of(new HudObjective("hgeCandidates", HudText.get("overlay.card.title.hgeCandidates"),
-                found.material().toUpperCase(Locale.ROOT), rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
+                found.materialName().toUpperCase(Locale.ROOT), rows, HudObjective.PRIORITY_ACTIVE, new HudPage(page)));
     }
 
     /** A distance the way FrameShift shows one: a single decimal place, in the app language's digits. */

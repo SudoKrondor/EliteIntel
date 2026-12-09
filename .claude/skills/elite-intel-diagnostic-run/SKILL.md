@@ -107,6 +107,14 @@ utterances generated lazily between feeds (step 3: generate everything UP FRONT)
   `srv`, `on_foot`) — only for special cases; prefer `@visible`. Applies immediately, no turn.
 - `@fighter on` / `@fighter off` = toggle the fighter-deployed gate manually (usually unnecessary —
   `@visible` covers it).
+- `@seed <name>` = fill overlay cards with made-up rows, for commands offered only while a card holds
+  something (diagnostics mode records the command that would fill it, never runs it). `@seed frameshift`
+  holds a FrameShift builds list, shopping list, engineering plan with trades and engineer list (the card on
+  screen) all at once, so "build N", "clear the shopping list", "find a trader for my engineering materials",
+  "navigate to engineer N" and their neighbours are offered together, and a FrameShift alert's destination for
+  "take me there" (held two minutes: seed again before testing it later); `powerplay` puts a Powerplay target list on screen
+  (for "navigate to power target N" and its pages; showing the list itself needs the commander pledged); `@seed none` empties them. Emit it before `@visible`, since `@visible` probes visibility with the
+  card state already in place. FrameShift-gated commands also need FrameShift registered with the tool.
 - `@lang <CODE>` = switch the app's command language at runtime. **Do not use this to set the run
   language** — it is too late for the semantic reducer, which freezes its language at construction.
   Set the run language via `language.txt` (step 5) instead. (Kept only for ad-hoc TTS-language
@@ -140,7 +148,7 @@ Each line is `<UTC-timestamp> <marker>`:
 - `DIAG visible=<actionId> state=<ctx>` — `@visible` set the context so `<actionId>` is visible.
   `state=unknown-action` = the id did not resolve (fix it); `main_ship(fallback)` = it was never
   visible in any probe state.
-- `DIAG status=<ctx>` / `DIAG fighter=<bool>` — a manual directive was applied.
+- `DIAG status=<ctx>` / `DIAG fighter=<bool>` / `DIAG seed=<name>` — a manual directive was applied.
 - `LOG` / `DBG` / `AI` / `USER` — mirrored SYSTEM LOG, useful for diagnosing a miss.
 
 ### Pass criterion

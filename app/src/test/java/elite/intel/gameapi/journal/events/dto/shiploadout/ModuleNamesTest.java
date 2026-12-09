@@ -65,6 +65,14 @@ class ModuleNamesTest {
     }
 
     @Test
+    void theKindLeavesOutRatingMountAndSize() {
+        assertEquals("Frame Shift Drive", ModuleNames.kind("int_hyperdrive_size5_class5"));
+        assertEquals("Beam Laser", ModuleNames.kind("Hpt Beamlaser Gimbal Large"));
+        assertEquals("Bi-Weave Shield Generator", ModuleNames.kind("int_shieldgenerator_size5_class5_fast"));
+        assertEquals("", ModuleNames.kind(" "));
+    }
+
+    @Test
     void anEmptyCodeHasNoName() {
         assertEquals("", ModuleNames.readable(null));
         assertEquals("", ModuleNames.readable("  "));

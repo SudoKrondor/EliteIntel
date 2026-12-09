@@ -1,0 +1,64 @@
+{
+ "language": "EN",
+ "count": 3,
+ "mode": "targeted",
+ "timestamp": "20261209T055753Z",
+ "records": [
+  {
+   "intent": "number N (power targets)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Navigate to number one.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "number N (power targets)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Take me to number four.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "number N (power targets)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Let's go to number two.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "number N (engineers)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Plot a route to number one.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "number N (engineers)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Number two, take me there.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "number N (engineers)",
+   "expectedId": "navigate_to_list_number",
+   "utterance": "Navigate to number one on the list.",
+   "dispatched": "navigate_to_list_number",
+   "pass": true
+  },
+  {
+   "intent": "named engineer (engineers list)",
+   "expectedId": "navigate_to_engineer",
+   "utterance": "Navigate to engineer two.",
+   "dispatched": "navigate_to_engineer",
+   "pass": true
+  },
+  {
+   "intent": "number N, no list on screen (shared command must not be offered)",
+   "expectedId": "navigate_to_location_bookmark",
+   "utterance": "Navigate to number two.",
+   "dispatched": "navigate_to_location_bookmark",
+   "pass": true
+  }
+ ]
+}

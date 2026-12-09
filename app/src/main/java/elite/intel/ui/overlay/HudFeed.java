@@ -282,6 +282,8 @@ public final class HudFeed {
                 // The FrameShift ship-build shopping list: real work the commander asked for, standing until the last
                 // part is bought, and after the commodity card for the same reason that one follows construction.
                 BuildPartsCard.getInstance(),
+                // Its engineering twin: the same kind of standing work, after it because the parts are bought first.
+                BuildEngineeringCard.getInstance(),
                 // Ahead of exobiology, its equal in rank: in a system the commander discovered, the survey
                 // as a whole is the card in supercruise. It stands aside by itself when the ship is at a
                 // body with sampling to do, which is when the exobiology card says more.

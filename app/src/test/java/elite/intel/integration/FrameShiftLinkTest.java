@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -164,6 +165,12 @@ class FrameShiftLinkTest {
         assertTrue(pages.getFirst().label().length() <= FrameShiftLink.MAX_LABEL_LENGTH);
         assertFalse(pages.getFirst().label().contains("<"));
         assertEquals("nolabel", pages.get(1).label());
+    }
+
+    @Test
+    void labelsKeepTheirApostrophesStraightOrTypographic() {
+        assertEquals("Vue d'ensemble", FrameShiftLink.cleanLabel("Vue d'ensemble", "overview"));
+        assertEquals("Vue d\u2019ensemble", FrameShiftLink.cleanLabel("Vue d\u2019ensemble", "overview"));
     }
 
     @Test
@@ -398,6 +405,23 @@ class FrameShiftLinkTest {
         assertEquals(List.of(true), notices, "the replaced connection closing is not a disconnect");
         noticed.onClose(second, true);
         assertEquals(List.of(true, false), notices);
+    }
+
+    @Test
+    void aLanguageChangeReRegistersSilentlyAndKeepsLinesInFlight() {
+        List<Boolean> notices = new CopyOnWriteArrayList<>();
+        FrameShiftLink noticed = new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, notices::add);
+        FakePeer peer = new FakePeer();
+        noticed.onMessage(peer, REGISTER);
+        noticed.onMessage(peer, announce("a1", "Hello"));
+
+        noticed.onMessage(peer, REGISTER.replace("\"Materials\"", "\"Materialien\"").replace("\"Dashboard\"", "\"Übersicht\""));
+
+        assertEquals(List.of("Materialien", "Übersicht"), noticed.pages().stream().map(Page::label).toList());
+        assertEquals(List.of(true), notices, "the user changing FrameShift's language is not a new connection");
+        assertTrue(peer.last().get("speechLifecycle").getAsBoolean());
+        speech.lines.getLast().handle().complete();
+        assertEquals(1, finished(peer).size(), "a line accepted before the change still reports its end");
     }
 
     @Test
@@ -779,6 +803,73 @@ class FrameShiftLinkTest {
         assertEquals(200, arguments.get("radius").getAsInt());
     }
 
+    /** A link whose game client runs in {@code client}. */
+    private FrameShiftLink linkInClientLanguage(Language client) {
+        return new FrameShiftLink(Duration.ofSeconds(5), Duration.ofSeconds(5), speech, () -> now, connected -> { },
+                () -> Optional.of(client));
+    }
+
+    @Test
+    void theHgeCallNamesTheGameClientsLanguage() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> german.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertEquals("Pharmaceutical Isolators", arguments.get("material").getAsString(), "the material stays English");
+    }
+
+    @Test
+    void brazilianPortugueseIsNamedAsFrameShiftSpellsIt() throws Exception {
+        FrameShiftLink brazilian = linkInClientLanguage(Language.PTBZ);
+        FakePeer peer = new FakePeer();
+        brazilian.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> brazilian.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertEquals("pt-BR", peer.awaitToolCall().getAsJsonObject("arguments").get("language").getAsString());
+    }
+
+    @Test
+    void aLanguageTheGameClientDoesNotShipInIsLeftOut() throws Exception {
+        FrameShiftLink italian = linkInClientLanguage(Language.IT);
+        FakePeer peer = new FakePeer();
+        italian.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> italian.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertFalse(peer.awaitToolCall().getAsJsonObject("arguments").has("language"),
+                "FrameShift refuses a language the game does not ship in");
+    }
+
+    @Test
+    void withNoClientLanguageKnownNoneIsSent() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        CompletableFuture.supplyAsync(() -> link.findHge("Pharmaceutical Isolators", OptionalInt.empty()));
+        assertFalse(peer.awaitToolCall().getAsJsonObject("arguments").has("language"));
+    }
+
+    @Test
+    void theCardNamesTheMaterialAsTheClientDoesOrElseAsDeclared() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HGE);
+
+        FrameShiftLink.HgeResult named = answerHge(peer, OptionalInt.empty(), """
+                {"material":"Pharmaceutical Isolators","materialName":"Pharmazeutische\\n<Isolatoren>","radius":250,
+                 "systems":[{"name":"La Rochelle","distance":16.1}]}""");
+        FrameShiftLink.HgeSearch search = assertInstanceOf(FrameShiftLink.HgeResult.Found.class, named).search();
+        assertEquals("Pharmaceutical Isolators", search.material());
+        assertEquals("Pharmazeutische Isolatoren", search.materialName(), "cleaned as any label is");
+
+        peer.sent.clear();
+        FrameShiftLink.HgeResult unnamed = answerHge(peer, OptionalInt.empty(), """
+                {"material":"Pharmaceutical Isolators","radius":250,"systems":[{"name":"La Rochelle","distance":16.1}]}""");
+        assertEquals("Pharmaceutical Isolators",
+                assertInstanceOf(FrameShiftLink.HgeResult.Found.class, unnamed).search().materialName());
+    }
+
     @Test
     void aMaterialNotDeclaredSendsNothing() {
         FakePeer peer = new FakePeer();
@@ -980,6 +1071,16 @@ class FrameShiftLinkTest {
     }
 
     @Test
+    void buildPartsNameTheGameClientsLanguage() throws Exception {
+        FrameShiftLink french = linkInClientLanguage(Language.FR);
+        FakePeer peer = new FakePeer();
+        french.onMessage(peer, REGISTER_BUILDS);
+
+        CompletableFuture.supplyAsync(() -> french.buildParts("b-1", 12));
+        assertEquals("fr", peer.awaitToolCall().getAsJsonObject("arguments").get("language").getAsString());
+    }
+
+    @Test
     void buildPartsWithNoShipSendNone() throws Exception {
         FakePeer peer = new FakePeer();
         link.onMessage(peer, REGISTER_BUILDS);
@@ -1000,6 +1101,214 @@ class FrameShiftLinkTest {
 
         assertInstanceOf(FrameShiftLink.PartsResult.Refused.class, link.buildParts("not an id", 1));
         assertEquals(before, peer.sent.size());
+    }
+
+    // --- Build engineering ---
+
+    private static final String REGISTER_ENGINEERING = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_build_engineering\"}");
+
+    @Test
+    void buildEngineeringIsOfferedOnlyWithTheShipBuildTools() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersBuildEngineering());
+        assertInstanceOf(FrameShiftLink.EngineeringResult.Offline.class, link.buildEngineering("b-1", null));
+
+        link.onMessage(new FakePeer(), REGISTER_ENGINEERING.replace("{\"name\":\"frameshift_list_builds\"},", ""));
+        assertFalse(link.offersBuildEngineering(), "a build is picked from the list, so the list must be there too");
+
+        link.onMessage(new FakePeer(), REGISTER_ENGINEERING);
+        assertTrue(link.offersBuildEngineering());
+    }
+
+    @Test
+    void buildEngineeringReadsModulesEngineersMaterialsAndTradesByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ENGINEERING);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        FrameShiftLink.EngineeringResult result = answer(peer, () -> link.buildEngineering("b-1", 12), """
+                {"fid":"F1234","engineering":{"build":{"id":"b-1","name":"Core mining","hull":"anaconda"},
+                 "modules":[
+                  {"slot":"core:2","journalSlot":"frameshiftdrive","symbol":"Int_Hyperdrive_Size5_Class5",
+                   "name":"Frame Shift Drive","blueprint":"FSD_LongRange","blueprintName":"Increased range","grade":5,
+                   "experimental":"special_fsd_heavy","experimentalName":"Mass Manager",
+                   "fittedBlueprint":"FSD_LongRange","fittedGrade":3,
+                   "engineer":{"name":"Felicity Farseer","system":"Deciat","address":"6681123623626",
+                     "station":"Farseer Inc","access":"unlocked","rank":5,"maxGrade":5,"distance":92.4}},
+                  {"journalSlot":"Bad Slot!","symbol":"Int_ShieldGenerator_Size5_Class5","blueprint":"ShieldGenerator_Reinforced",
+                   "grade":3,"engineer":{"name":"Lei Cheung","system":"<script>","access":"unlocked"}},
+                  {"symbol":"Int_Sensors","blueprint":"drop me","grade":5},
+                  {"symbol":"Int_Sensors","blueprint":"Sensor_LongRange","grade":6},
+                  {"symbol":"Hpt_Laser","blueprint":"Weapon_Overcharged","grade":2,
+                   "engineer":{"name":"Tod \\"The Blaster\\" McQuinn","system":"Wolf 397","access":"wizard"}}],
+                 "materials":[
+                  {"symbol":"dataminedwake","name":"Datamined Wake Exceptions","category":"encoded","grade":5,
+                   "required":9,"owned":4,"missing":5},
+                  {"symbol":"meta_alloys","name":"Meta-Alloys","category":"other","required":1},
+                  {"symbol":"bad symbol","required":3},
+                  {"symbol":"arsenic","category":"raw","required":-1}],
+                 "trades":[
+                  {"category":"encoded","from":"scandatabanks","fromName":"Classified Scan Databanks","give":216,
+                   "to":"dataminedwake","toName":"Datamined Wake Exceptions","get":1},
+                  {"category":"other","from":"a","to":"b","give":1,"get":1},
+                  {"category":"raw","from":"iron","to":"nickel","give":0,"get":1}]}}""", sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("frameshift_build_engineering", sent.get().get("tool").getAsString());
+        assertEquals("b-1", arguments.get("buildId").getAsString());
+        assertEquals(12, arguments.get("shipId").getAsInt());
+        var found = assertInstanceOf(FrameShiftLink.EngineeringResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        FrameShiftLink.BuildEngineering engineering = found.engineering();
+        assertEquals("Core mining", engineering.buildName());
+        assertEquals(3, engineering.modules().size(), "a module with a bad blueprint or grade is dropped");
+
+        FrameShiftLink.EngineeringModule fsd = engineering.modules().getFirst();
+        assertEquals(new FrameShiftLink.EngineeringModule("frameshiftdrive", "Int_Hyperdrive_Size5_Class5",
+                "Frame Shift Drive", "FSD_LongRange", "Increased range", 5, "special_fsd_heavy", "Mass Manager",
+                "FSD_LongRange", 3, new FrameShiftLink.Engineer("Felicity Farseer", "Deciat", 6681123623626L,
+                "Farseer Inc", FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4)), fsd);
+
+        FrameShiftLink.EngineeringModule shield = engineering.modules().get(1);
+        assertNull(shield.journalSlot());
+        assertNull(shield.engineer(), "an engineer in a system that is not one is dropped");
+        assertEquals("ShieldGenerator_Reinforced", shield.blueprintName(), "no name falls back to the symbol");
+
+        FrameShiftLink.Engineer tod = engineering.modules().get(2).engineer();
+        assertEquals("Tod The Blaster McQuinn", tod.name());
+        assertEquals(FrameShiftLink.EngineerAccess.UNKNOWN, tod.access());
+        assertNull(tod.address());
+        assertNull(tod.distanceLy());
+
+        assertEquals(List.of(
+                new FrameShiftLink.ShortMaterial("dataminedwake", "Datamined Wake Exceptions",
+                        FrameShiftLink.MaterialKind.ENCODED, 9, 4, 5),
+                new FrameShiftLink.ShortMaterial("meta_alloys", "Meta-Alloys", FrameShiftLink.MaterialKind.OTHER,
+                        1, null, null)), engineering.materials());
+        assertEquals(List.of(new FrameShiftLink.MaterialTrade(FrameShiftLink.MaterialKind.ENCODED, "scandatabanks",
+                        "Classified Scan Databanks", 216, "dataminedwake", "Datamined Wake Exceptions", 1)),
+                engineering.trades(), "a trade with no trader kind, or of nothing, is dropped");
+    }
+
+    @Test
+    void buildEngineeringNamesTheClientLanguageAndSendsNoShipWhenThereIsNone() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_ENGINEERING);
+
+        CompletableFuture.supplyAsync(() -> german.buildEngineering("b-1", null));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertFalse(arguments.has("shipId"));
+    }
+
+    @Test
+    void buildEngineeringNamingNoBuildOrAccountIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_ENGINEERING);
+
+        var noBuild = answer(peer, () -> link.buildEngineering("b-1", 1),
+                "{\"fid\":\"F1\",\"engineering\":{\"modules\":[]}}", new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, noBuild).code());
+        FakePeer second = new FakePeer();
+        link.onMessage(second, REGISTER_ENGINEERING);
+        var noAccount = answer(second, () -> link.buildEngineering("b-1", 1),
+                "{\"engineering\":{\"build\":{\"id\":\"b-1\",\"hull\":\"python\"}}}",
+                new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, noAccount).code());
+
+        int before = second.sent.size();
+        assertInstanceOf(FrameShiftLink.EngineeringResult.Refused.class, link.buildEngineering("not an id", 1));
+        assertEquals(before, second.sent.size(), "an id that is not one is never sent");
+    }
+
+    // --- Find an engineer ---
+
+    private static final String REGISTER_FIND_ENGINEER = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_find_engineer\"}");
+
+    @Test
+    void findEngineerIsOfferedOnlyWhenDeclared() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersFindEngineer());
+        assertInstanceOf(FrameShiftLink.EngineerSearchResult.Offline.class,
+                link.findEngineer("Int_Hyperdrive_Size5_Class5", 5));
+
+        link.onMessage(new FakePeer(), REGISTER_FIND_ENGINEER);
+        assertTrue(link.offersFindEngineer());
+    }
+
+    @Test
+    void findEngineerSendsTheSymbolAndGradeAndKeepsEngineersByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_FIND_ENGINEER);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 15; i++) {
+            many.append(",{\"name\":\"Engineer ").append(i).append("\",\"system\":\"Sol\",\"maxGrade\":5}");
+        }
+
+        FrameShiftLink.EngineerSearchResult result = answer(peer,
+                () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", 5), """
+                {"fid":"F1234","module":{"symbol":"Int_Hyperdrive_Size5_Class5","name":"Frame Shift Drive"},
+                 "engineers":[
+                  {"name":"Felicity Farseer","system":"Deciat","address":"6681123623626","station":"Farseer Inc",
+                   "access":"unlocked","rank":5,"maxGrade":5,"distance":92.4},
+                  {"name":"Nobody","system":"<script>"},
+                  "not an engineer"%s]}""".formatted(many), sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("frameshift_find_engineer", sent.get().get("tool").getAsString());
+        assertEquals("Int_Hyperdrive_Size5_Class5", arguments.get("symbol").getAsString());
+        assertEquals(5, arguments.get("grade").getAsInt());
+        var found = assertInstanceOf(FrameShiftLink.EngineerSearchResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        assertEquals("Frame Shift Drive", found.found().moduleName());
+        assertEquals(FrameShiftLink.MAX_FOUND_ENGINEERS, found.found().engineers().size(),
+                "a bad engineer is dropped and the list is capped");
+        assertEquals(new FrameShiftLink.Engineer("Felicity Farseer", "Deciat", 6681123623626L, "Farseer Inc",
+                FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4), found.found().engineers().getFirst());
+        assertEquals("Engineer 0", found.found().engineers().get(1).name());
+    }
+
+    @Test
+    void findEngineerLeavesOutAGradeOutOfRangeAndNamesTheClientLanguage() throws Exception {
+        FrameShiftLink german = linkInClientLanguage(Language.DE);
+        FakePeer peer = new FakePeer();
+        german.onMessage(peer, REGISTER_FIND_ENGINEER);
+
+        CompletableFuture.supplyAsync(() -> german.findEngineer("Int_ShieldGenerator_Size5_Class5", 9));
+        JsonObject arguments = peer.awaitToolCall().getAsJsonObject("arguments");
+        assertEquals("de", arguments.get("language").getAsString());
+        assertFalse(arguments.has("grade"));
+    }
+
+    @Test
+    void findEngineerNamingNoAccountIsRefusedAndABadSymbolIsNeverSent() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_FIND_ENGINEER);
+
+        var noAccount = answer(peer, () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", null),
+                "{\"engineers\":[]}", new java.util.concurrent.atomic.AtomicReference<>());
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.EngineerSearchResult.Refused.class, noAccount).code());
+
+        FakePeer second = new FakePeer();
+        link.onMessage(second, REGISTER_FIND_ENGINEER);
+        var noName = answer(second, () -> link.findEngineer("Int_Hyperdrive_Size5_Class5", null),
+                "{\"fid\":\"F1\",\"engineers\":[]}", new java.util.concurrent.atomic.AtomicReference<>());
+        var found = assertInstanceOf(FrameShiftLink.EngineerSearchResult.Found.class, noName);
+        assertEquals("Int_Hyperdrive_Size5_Class5", found.found().moduleName(), "no name: the symbol stands in");
+        assertTrue(found.found().engineers().isEmpty());
+
+        int before = second.sent.size();
+        assertInstanceOf(FrameShiftLink.EngineerSearchResult.Refused.class, link.findEngineer("Int Hyperdrive", 5));
+        assertEquals(before, second.sent.size(), "a symbol that is not one is never sent");
     }
 
     // --- Saved routes ---
@@ -1170,5 +1479,95 @@ class FrameShiftLinkTest {
 
         var refused = assertInstanceOf(FrameShiftLink.HudResult.Refused.class, pending.get(2, TimeUnit.SECONDS));
         assertEquals("hud_failed", refused.code());
+    }
+
+    // --- Powerplay targets ---
+
+    private static final String REGISTER_POWER_TARGETS = REGISTER_BUILDS.replace(
+            "{\"name\":\"frameshift_build_parts\"}",
+            "{\"name\":\"frameshift_build_parts\"},{\"name\":\"frameshift_list_power_targets\"}");
+
+    @Test
+    void powerTargetsAreOfferedOnlyWhenDeclared() {
+        link.onMessage(new FakePeer(), REGISTER_BUILDS);
+        assertFalse(link.offersPowerTargets());
+        assertInstanceOf(FrameShiftLink.PowerTargetsResult.Offline.class, link.listPowerTargets());
+
+        link.onMessage(new FakePeer(), REGISTER_POWER_TARGETS);
+        assertTrue(link.offersPowerTargets());
+    }
+
+    @Test
+    void powerTargetsAreAskedWithNoArgumentsAndKeptByTheRules() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_POWER_TARGETS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 55; i++) many.append(",{\"system\":\"Sol\"}");
+
+        FrameShiftLink.PowerTargetsResult result = answer(peer, link::listPowerTargets, """
+                {"fid":"F1234","count":120,"targets":[
+                  {"system":"Diaguandri","address":"670417429889","priority":"high","type":"acquisition","distance":18.7},
+                  {"system":"<bad>","priority":"high"},
+                  {"system":"Sol","address":"12a","priority":"urgent","type":"conquest","distance":-1}%s]}"""
+                .formatted(many), sent);
+
+        assertEquals(0, sent.get().getAsJsonObject("arguments").size());
+        var found = assertInstanceOf(FrameShiftLink.PowerTargetsResult.Found.class, result);
+        assertEquals("F1234", found.fid());
+        assertEquals(120, found.found().count());
+        assertEquals(FrameShiftLink.MAX_POWER_TARGETS, found.found().targets().size(), "the bad one is skipped");
+        assertEquals(new FrameShiftLink.PowerTarget("Diaguandri", 670417429889L, FrameShiftLink.TargetPriority.HIGH,
+                FrameShiftLink.TargetType.ACQUISITION, 18.7), found.found().targets().getFirst());
+        assertEquals(new FrameShiftLink.PowerTarget("Sol", null, FrameShiftLink.TargetPriority.NORMAL, null, null),
+                found.found().targets().get(1), "unknown values are left out, not guessed");
+    }
+
+    // --- Alert destination ("take me there") ---
+
+    private static String alertDestination(String fid, String system, String address) {
+        return """
+                {"version":1,"type":"alert_destination","source":"frameshift-command",
+                 "fid":"%s","system":"%s","address":"%s"}""".formatted(fid, system, address);
+    }
+
+    @Test
+    void anAlertDestinationIsHeldForTwoMinutesFromTheRegisteredConnectionOnly() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertTrue(link.alertDestination().isEmpty(), "nothing is taken before registration");
+
+        link.onMessage(peer, REGISTER);
+        link.onMessage(new FakePeer(), alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertTrue(link.alertDestination().isEmpty(), "nor from another connection");
+
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+        assertEquals(new FrameShiftLink.AlertDestination("F1234", "Diaguandri", 670417429889L),
+                link.alertDestination().orElseThrow());
+        assertEquals(1, peer.sent.size(), "it gets no answer, only the registration did");
+
+        link.onClose(peer, true);
+        now += Duration.ofMinutes(2).toNanos() - 1;
+        assertTrue(link.alertDestination().isPresent(), "it outlives the connection");
+        now += 1;
+        assertTrue(link.alertDestination().isEmpty(), "and is gone at two minutes");
+    }
+
+    @Test
+    void anUnusableAlertDestinationIsIgnoredAndTheLastGoodOneKept() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, alertDestination("F1234", "Diaguandri", "670417429889"));
+
+        link.onMessage(peer, alertDestination("F 1234", "Sol", "10477373803"));
+        link.onMessage(peer, alertDestination("F1234", "<Sol>", "10477373803"));
+        link.onMessage(peer, alertDestination("F1234", "Sol", "12a"));
+        link.onMessage(peer, alertDestination("F1234", "Sol", "99999999999999999999"));
+        link.onMessage(peer, """
+                {"version":1,"type":"alert_destination","fid":"F1234","system":"Sol"}""");
+        assertEquals("Diaguandri", link.alertDestination().orElseThrow().system());
+
+        link.forgetAlertDestination();
+        assertTrue(link.alertDestination().isEmpty());
     }
 }

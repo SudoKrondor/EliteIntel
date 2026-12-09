@@ -123,7 +123,8 @@ public final class DiagnosticsInputTailer implements ManagedService {
      * {@code @visible <actionId>} sets the game context to the first probe state where that action is visible
      * (the deterministic, test-style way to set "where we are" — preferred over guessing a context);
      * {@code @status <context>} sets a named context manually; {@code @fighter on|off} toggles the fighter-out
-     * gate. Directives take effect immediately and produce no VEGA turn.
+     * gate; {@code @seed <name>} fills overlay cards that commands need (see {@link DiagnosticsSeeds}).
+     * Directives take effect immediately and produce no VEGA turn.
      */
     private long applyDirective(String line) {
         String body = line.substring(1).trim();
@@ -153,6 +154,14 @@ public final class DiagnosticsInputTailer implements ManagedService {
                     DiagnosticsLog.write("DIAG status=" + arg);
                 } else {
                     DiagnosticsLog.write("DIAG status unknown=" + arg);
+                }
+            }
+            case "seed" -> {
+                // Cards a command needs to be offered, which diagnostics mode never fills itself.
+                if (DiagnosticsSeeds.apply(arg.toLowerCase(Locale.ROOT))) {
+                    DiagnosticsLog.write("DIAG seed=" + arg);
+                } else {
+                    DiagnosticsLog.write("DIAG seed unknown=" + arg);
                 }
             }
             case "fighter" -> {

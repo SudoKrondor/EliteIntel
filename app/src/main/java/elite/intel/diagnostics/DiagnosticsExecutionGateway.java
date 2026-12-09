@@ -41,6 +41,9 @@ public final class DiagnosticsExecutionGateway implements ExecutionGateway {
     public CompletableFuture<JsonObject> submit(ExecutionRequest request) {
         String toolName = request.toolName();
         DiagnosticsLog.write("DIAG dispatch tool=" + toolName);
+        // A separate marker, so a tester that scores which argument the model chose (a FrameShift page, a
+        // commodity) can, while the dispatch line above stays exactly as the existing parsers read it.
+        DiagnosticsLog.write("DIAG dispatch-args tool=" + toolName + " args=" + request.arguments());
         DiagnosticsPacer.getInstance().markActivity();
 
         SystemFunction fn = systemFunctions.get(toolName);

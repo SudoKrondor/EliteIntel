@@ -1,16 +1,18 @@
 package elite.intel.db.dao;
 
 import org.jdbi.v3.sqlobject.customizer.Bind;
+import org.jdbi.v3.sqlobject.customizer.Define;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 
 import java.util.List;
 
 /**
- * The ship module catalogue: the English names Spansh matches an outfitting search on, and nothing else.
+ * The ship module catalogue: the English names Spansh matches an outfitting search on.
  * <p>
- * No language columns, unlike the commodity and material tables: Spansh knows module names in English
- * only, and the game hands us no per-language module list to translate from, so the commander's words are
- * matched against English whatever they speak (see {@code FuzzySearch#fuzzyShipModuleMatch}).
+ * Spansh knows module names in English only, so the English {@code name} is what every search sends. Each
+ * game-client language has EDDI's name beside it ({@code name_<lang>_community}, migration 20005), only
+ * so a commander who says the module in their language is understood (see
+ * {@code FuzzySearch#fuzzyShipModuleMatch}). Special variants EDDI does not list have no translation.
  */
 public interface ShipModuleDao {
 
@@ -22,6 +24,20 @@ public interface ShipModuleDao {
 
     @SqlQuery("SELECT name FROM ship_modules WHERE LOWER(name) = LOWER(:name) LIMIT 1")
     String getOriginalCase(@Bind("name") String name);
+
+    /**
+     * Every translated name in one language column, lower-cased, for fuzzy matching.
+     */
+    @SqlQuery("SELECT DISTINCT LOWER(<col>) FROM ship_modules WHERE <col> IS NOT NULL ORDER BY 1")
+    List<String> getAllLocalizedNamesLowerCase(@Define("col") String col);
+
+    /**
+     * The English name behind a translated one, spaces and case aside, or null.
+     */
+    @SqlQuery("SELECT name FROM ship_modules"
+            + " WHERE REPLACE(LOWER(<col>), ' ', '') = REPLACE(LOWER(:name), ' ', '')"
+            + " ORDER BY name LIMIT 1")
+    String getEnglishByLocalizedName(@Define("col") String col, @Bind("name") String name);
 
     /**
      * Every spelling of a module the catalogue holds, spaces and case aside: the Mk II passenger cabins are

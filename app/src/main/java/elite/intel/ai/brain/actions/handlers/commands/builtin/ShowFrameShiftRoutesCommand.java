@@ -47,7 +47,7 @@ public final class ShowFrameShiftRoutesCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "List the commander's saved carrier and neutron routes from the FrameShift Command companion app, numbered on the overlay.";
+        return "List the commander's saved carrier and neutron routes from the FrameShift Command companion app, numbered on the overlay, to pick one to fly. To open or show a FrameShift page or tab (the carrier, its jump history, cargo), use frameshift_open_page.";
     }
 
     @Override

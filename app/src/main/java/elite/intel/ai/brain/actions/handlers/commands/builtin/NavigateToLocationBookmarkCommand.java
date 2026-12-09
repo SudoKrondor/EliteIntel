@@ -11,8 +11,8 @@ import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
-import elite.intel.ui.overlay.HgeCandidatesCard;
 import elite.intel.ui.overlay.LocationBookmarkCard;
+import elite.intel.ui.overlay.NumberedCards;
 import elite.intel.util.StringUtls;
 
 import java.util.List;
@@ -40,12 +40,12 @@ public final class NavigateToLocationBookmarkCommand implements IntelCommand {
     }
 
     /**
-     * Route plotting is available anywhere in the game - except while the HGE candidate card is on screen: a
-     * numbered list in front of the commander owns "navigate to number 3" (see {@link NavigateToHgeCandidateCommand}).
+     * Route plotting is available anywhere in the game - except while another numbered list is on screen: the list in
+     * front of the commander owns "navigate to number 3" (see {@link NumberedCards}).
      */
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return !HgeCandidatesCard.getInstance().isOpen();
+        return !NumberedCards.anotherOpen(LocationBookmarkCard.getInstance());
     }
 
     @Override

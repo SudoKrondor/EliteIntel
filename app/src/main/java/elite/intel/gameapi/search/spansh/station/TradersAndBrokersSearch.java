@@ -90,6 +90,16 @@ public class TradersAndBrokersSearch {
 
 
     public String location(TraderType traderType, BrokerType brokerType, Number maxDistance) {
+        return location(traderType, brokerType, maxDistance, null);
+    }
+
+    /**
+     * Finds the nearest trader or broker, says where it is, sets the arrival reminder there and returns its system.
+     *
+     * @param reminder what the arrival reminder says, or null for the usual "visit the trader at ..." line
+     * @return the system to plot to, or null when nothing was found
+     */
+    public String location(TraderType traderType, BrokerType brokerType, Number maxDistance, String reminder) {
         int distanceInLightYears = maxDistance == null ? 250 : maxDistance.intValue();
         LocationManager locationManager = LocationManager.getInstance();
         LocationDao.Coordinates galacticCoordinates = locationManager.getGalacticCoordinates();
@@ -121,7 +131,8 @@ public class TradersAndBrokersSearch {
 
         GameEventBus.publish(new AiVoxResponseEvent(announcement(result, brokerType != null, Instant.now())));
         ReminderManager.getInstance().setReminder(
-                localizedEvent("event.search.reminder", result.getStationName()), result.getSystemName(),
+                reminder != null ? reminder : localizedEvent("event.search.reminder", result.getStationName()),
+                result.getSystemName(),
                 result.getStationName(), contactOf(traderType, brokerType)
         );
         return result.getSystemName();

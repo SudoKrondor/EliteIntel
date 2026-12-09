@@ -38,21 +38,22 @@ class FrameShiftOpenPageCommandTest {
         assertEquals("page", page.getName());
         assertTrue(page.isRequired());
         assertEquals(List.of("materials", "dashboard"), page.getEnumValues());
-        assertFalse(page.getDescription().contains("materials ="), "an id that says its label is not repeated");
+        assertFalse(page.getDescription().contains("materials ="), "a page whose id says its name is not named");
         page.validate();
     }
 
     @Test
-    void tabsAreValuesAndOnlyRenamedOnesAreSpelledOut() {
+    void tabsAreValuesAndOnlyPagesTheModelMissesAreNamed() {
         link.onMessage(text -> { }, """
                 {"version":1,"type":"integration.register","client":"frameshift-command","pages":[
                  {"id":"commodities","label":"Commodities","tabs":[{"id":"my-cargo","label":"My Cargo"}]},
-                 {"id":"navigation","label":"Route Planner"}]}""");
+                 {"id":"navigation","label":"Routenplaner"}]}""");
 
         ActionParameterSpec page = command.parameters().getFirst();
         assertEquals(List.of("commodities", "commodities/my-cargo", "navigation"), page.getEnumValues());
-        assertTrue(page.getDescription().contains("navigation = Route Planner"));
-        assertFalse(page.getDescription().contains("my-cargo ="));
+        assertTrue(page.getDescription().contains("navigation = Routenplaner"),
+                "a page whose name its id does not say is named, in FrameShift's language");
+        assertFalse(page.getDescription().contains("my-cargo ="), "every other label would cost every turn");
         page.validate();
     }
 
