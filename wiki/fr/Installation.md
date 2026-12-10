@@ -68,7 +68,7 @@ connaît beaucoup de contrôleurs que par un identifiant matériel. BindForge pr
 
 ![Contrôleurs nommés dans le Concepteur d'alias](images/ui-bindings-alias-designer.png)
 
-Ensuite, dans le [Concepteur d'alias](UI-Bindings-Tab#alias-designer), cliquez sur l'**engrenage**
+Ensuite, dans le [Concepteur d'alias](UI-Bindings-Tab#concepteur-dalias), cliquez sur l'**engrenage**
 d'un contrôleur pour libeller ses boutons, axes et chapeaux. Appuyez sur un bouton et sa case
 s'allume : vous savez lequel est lequel. Les libellés apparaissent dans l'écran Commandes du jeu et
 dans l'Éditeur de raccourcis.
@@ -105,6 +105,13 @@ les autres.
 Le jeu ne crée ses fichiers de commandes qu'une fois que vous avez modifié quelque chose, et sans eux Elite Intel ne peut
 pas piloter votre vaisseau. Terminez votre entraînement de commandant, puis dans *Options → Commandes* du jeu, réglez le
 déplacement de l'interface de la carte de la galaxie sur les touches fléchées et appliquez.
+
+### FrameShift Command, l'appli partenaire
+
+Facultatif. [FrameShift Command](FrameShift-Command) est un planificateur et un tableau de bord créé par un autre
+développeur. Installez-le, activez sa connexion Elite Intel, et VEGA peut ouvrir ses pages, faire les achats de vos
+configurations enregistrées, planifier leur ingénierie et suivre vos itinéraires enregistrés. Voir
+[FrameShift Command avec Elite Intel](FrameShift-Elite-Intel).
 
 ### Passer à un autre ordinateur
 

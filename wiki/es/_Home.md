@@ -53,9 +53,9 @@ app_fs_more: Planificar + volar →
 
 together_title: Planifica en FrameShift. *Vuela con VEGA.*
 together_lede: Cada app funciona por sí sola. Usa las dos y trabajan juntas:
-together_1: **Configuraciones de nave:** elige una configuración guardada y VEGA encuentra dónde comprar las piezas que faltan, traza la ruta y mantiene la lista de compra en tu overlay.
+together_1: **Configuraciones de nave:** elige una configuración guardada. VEGA encuentra dónde comprar las piezas que faltan y luego los ingenieros para terminarla, traza cada parada y mantiene la lista en tu overlay.
 together_2: **Búsqueda de HGE:** pregunta dónde cae un material de emisión de alto grado y vuela a un sistema por su número.
-together_3: **Rutas guardadas:** vuela las rutas de portanaves y de neutrones que importaste en FrameShift Command.
+together_3: **Rutas y objetivos:** vuela las rutas de portanaves y de neutrones que importaste, tus objetivos de Powerplay o el sistema que acaba de encontrar una alerta de mercado de FrameShift.
 together_4: **Control por voz:** abre cualquier página de FrameShift Command con la voz y escucha sus alertas con la voz de tu nave.
 together_note: No hay nada que configurar en Elite Intel: activa la conexión en FrameShift Command y VEGA te avisa cuando está conectado.
 together_link: Conoce FrameShift Command →

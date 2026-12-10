@@ -46,6 +46,8 @@ Im normalen Betrieb werden keine personenbezogenen Daten erfasst, darunter Namen
 
 - **Support-Berichte (Cloudflare und matrix.org)**: Werden über eine verschlüsselte Verbindung an ein Relay bei Cloudflare gesendet, das den Bericht in einen privaten Raum auf matrix.org stellt, den nur die Betreuer von EliteIntel öffnen können. Das Paket wird gesperrt, bevor es deinen Rechner verlässt, und nur der Schlüssel der Betreuer öffnet es, daher können weder Cloudflare noch matrix.org es lesen. Deine Beschreibung, E-Mail-Adresse, Betriebssystem und Version sind nicht gesperrt und werden lesbar in diesem Raum gespeichert. Die Betreuer nutzen einen Bericht nur, um das Problem zu finden und zu beheben, und lassen sich beim Lesen eventuell von einem KI-Assistenten helfen.
 
+- **FrameShift Command (optionale Partner-App)**: Wenn du [FrameShift Command](FrameShift-Elite-Intel) nutzt und dort die Verbindung zu Elite Intel einschaltest, sprechen die beiden Apps über eine Verbindung innerhalb deines eigenen Rechners (`127.0.0.1`). Nichts davon geht über das Internet. Elite Intel schickt FrameShift Command nur, was eine Sprachanfrage braucht, etwa dein aktuelles Schiff und die Sprache des Spielclients, und empfängt die Antwort, etwa eine Liste gespeicherter Builds, um sie in deinem Overlay zu zeigen. Für die eigenen Online-Dienste von FrameShift Command gelten dessen Einstellungen und Zustimmung, nicht diese Richtlinie.
+
 - **Nirgendwo sonst**: Es werden keine Daten verkauft oder an Dritte weitergegeben. Der vollständige Quellcode ist unter [github.com/SudoKrondor/EliteIntel](https://github.com/SudoKrondor/EliteIntel) verfügbar.
 
 ## Rechte und Auswahlmöglichkeiten

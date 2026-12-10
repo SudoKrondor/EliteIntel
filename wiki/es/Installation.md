@@ -67,7 +67,7 @@ como *Throttle* o *Pedals*, a cada mando que no lo tiene, y puedes **Omitir** es
 
 ![Mandos con nombre en el Diseñador de alias](images/ui-bindings-alias-designer.png)
 
-Después, en el [Diseñador de alias](UI-Bindings-Tab#alias-designer), pulsa el **engranaje** de un
+Después, en el [Diseñador de alias](UI-Bindings-Tab#diseñador-de-alias), pulsa el **engranaje** de un
 mando para etiquetar sus botones, ejes y hats. Pulsa un botón y su casilla se ilumina, así sabes cuál
 es cuál. Las etiquetas aparecen en la pantalla de Controles del juego y en el Editor de bindings.
 
@@ -102,6 +102,13 @@ demás.
 El juego crea sus archivos de controles solo cuando has cambiado algo, y sin ellos Elite Intel no puede manejar
 tu nave. Completa tu entrenamiento de comandante y luego, en *Opciones → Controles* del juego, pon el movimiento
 de la interfaz del mapa galáctico en las teclas de flecha y aplica.
+
+### FrameShift Command, la app asociada
+
+Opcional. [FrameShift Command](FrameShift-Command) es un planificador y panel de otro desarrollador. Instálalo,
+activa su conexión con Elite Intel, y Vega puede abrir sus páginas, comprar las piezas de tus configuraciones
+guardadas, planificar su ingeniería y volar tus rutas guardadas. Consulta
+[FrameShift Command con Elite Intel](FrameShift-Elite-Intel).
 
 ### Pasar a otro ordenador
 

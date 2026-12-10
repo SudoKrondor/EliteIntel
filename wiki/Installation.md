@@ -107,6 +107,12 @@ The game creates its control files only after you have changed something, and El
 operate your ship without them. Complete your commander training, then in the game's *Options →
 Controls*, set the galaxy map UI movement to the arrow keys and apply.
 
+### FrameShift Command, the partner app
+
+Optional. [FrameShift Command](FrameShift-Command) is a planner and dashboard by another developer. Install it,
+switch on its Elite Intel connection, and VEGA can open its pages, shop for your saved builds, plan their
+engineering and fly your saved routes. See [FrameShift Command with Elite Intel](FrameShift-Elite-Intel).
+
 ### Moving to another computer
 
 [**Backup Settings & Data**](UI-Settings-Tab) on the Services tab puts your settings, your data and

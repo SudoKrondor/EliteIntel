@@ -105,6 +105,13 @@ Das Spiel legt seine Steuerungsdateien erst an, wenn du etwas geändert hast, un
 dein Schiff nicht bedienen. Schließe dein Kommandantentraining ab und stelle dann im Spiel unter *Optionen →
 Steuerung* die UI-Bewegung der Galaxiekarte auf die Pfeiltasten und übernimm das.
 
+### FrameShift Command, die Partner-App
+
+Optional. [FrameShift Command](FrameShift-Command) ist ein Planer und Dashboard eines anderen Entwicklers. Installiere
+es, schalte seine Verbindung zu Elite Intel ein, und VEGA kann seine Seiten öffnen, für deine gespeicherten Builds
+einkaufen, ihre Modifikationen planen und deine gespeicherten Routen fliegen. Siehe
+[FrameShift Command mit Elite Intel](FrameShift-Elite-Intel).
+
 ### Umzug auf einen anderen Rechner
 
 [**Einstellungen & Daten sichern**](UI-Settings-Tab) im Reiter Dienste legt deine Einstellungen, deine Daten

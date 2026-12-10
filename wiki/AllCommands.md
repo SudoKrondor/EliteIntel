@@ -360,6 +360,28 @@ playlist"*, *"shuffle the music"*, *"play the song [title]"*. See the
 
 ---
 
+## 🔗 FrameShift Command
+
+These work only while [FrameShift Command](FrameShift-Elite-Intel) is connected. Without it, Vega does not offer
+them at all. The full list, with what each one does, is on
+[FrameShift Command with Elite Intel](FrameShift-Elite-Intel#every-command).
+
+- *"Open materials in FrameShift"* / *"show the manufactured tab in FrameShift"* — any FrameShift page or tab.
+- *"Turn off / turn on the FrameShift HUD"* — its Tactical HUD. See [Voice Control](FrameShift-Voice-Control).
+- *"Use FrameShift to find military grade alloys within 200 light years"* — HGE systems on the overlay;
+  *"navigate to candidate 3"*. See [HGE Search](FrameShift-HGE-Search).
+- *"Show my ship builds"* · *"get parts for build 2"* · *"get parts for this ship"* · *"clear the shopping list"*.
+  See [Ship Builds](FrameShift-Ship-Builds).
+- *"Engineer build 2"* · *"what engineering is left on this ship?"* · *"find a trader for my engineering
+  materials"* · *"who can engineer my FSD to grade 5?"* · *"navigate to engineer 2"*. See
+  [Engineering](FrameShift-Engineering).
+- *"List FrameShift routes"* · *"use FrameShift route 3"*. See [Saved Routes](FrameShift-Saved-Routes).
+- *"Take me there"* — after a FrameShift market alert. *"Show my Powerplay targets"* · *"navigate to power target
+  4"*. See [Market Alerts and Powerplay](FrameShift-Saved-Places).
+- On any numbered list: *"next page"* / *"previous page"* · *"navigate to number 3"*.
+
+---
+
 ## Your own commands
 
 Anything missing, you can build yourself: [Actions → Custom Commands](UI-Actions-Tab). Custom

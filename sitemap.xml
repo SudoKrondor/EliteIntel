@@ -76,30 +76,182 @@
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Command.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Command.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Command.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Command.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Command.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Command.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Command.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Elite-Intel.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Elite-Intel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Elite-Intel.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Elite-Intel.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Elite-Intel.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Elite-Intel.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Elite-Intel.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Engineering.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Engineering.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Dashboard.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Exploration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Exploration.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Exploration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Exploration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Exploration.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Exploration.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Exploration.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Getting-Started.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Getting-Started.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Getting-Started.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Getting-Started.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Getting-Started.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Materials-Engineering.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Materials-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Materials-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Materials-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Materials-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Materials-Engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Materials-Engineering.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Mining-Combat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Mining-Combat.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Navigation-Carrier.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Navigation-Carrier.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Powerplay.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Powerplay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Powerplay.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Powerplay.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Powerplay.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Powerplay.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Powerplay.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Settings.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Settings.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Settings.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Ships-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Ships-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Ships-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Ships-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Ships-Builds.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-System-Search.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-System-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-System-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-System-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-System-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-System-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-System-Search.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Tactical-HUD.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Tactical-HUD.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Tactical-HUD.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Tactical-HUD.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Tactical-HUD.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Tactical-HUD.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Tactical-HUD.html"/>
+  </url>
+  <url>
+    <loc>https://www.elite-intel.org/FrameShift-Guide-Trade.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Trade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Trade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Trade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Trade.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Trade.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Trade.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-HGE-Search.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-HGE-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-HGE-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-HGE-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-HGE-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-HGE-Search.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-HGE-Search.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Saved-Places.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Saved-Places.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Saved-Places.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Saved-Places.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Saved-Places.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Saved-Places.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Saved-Places.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Saved-Routes.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Saved-Routes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Saved-Routes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Saved-Routes.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Saved-Routes.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Saved-Routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Saved-Routes.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Ship-Builds.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Ship-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Ship-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Ship-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Ship-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Ship-Builds.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Ship-Builds.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/FrameShift-Voice-Control.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Voice-Control.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Voice-Control.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Voice-Control.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Voice-Control.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Voice-Control.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Voice-Control.html"/>
   </url>
   <url>
     <loc>https://www.elite-intel.org/General-Operation.html</loc>

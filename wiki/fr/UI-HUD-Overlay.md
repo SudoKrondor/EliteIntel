@@ -48,6 +48,8 @@ ordre :
 | 2 | **OPPORTUNITÉ FRET** | Vega a trouvé une paire achat/vente rentable pour l'espace libre de votre trajet |
 | 2 | **CHANTIER** | Vous transportez pour une construction de colonisation — avancement, ce qui reste, et quoi charger au prochain voyage |
 | 2 | **MARCHANDISE TROUVEE** / **LISTE D'ACHATS** / **VENDRE CARGO** | Une recherche de marchandise a trouvé un marché et une route y est tracée — quoi acheter (ou vendre), stock et prix |
+| 2 | **PIÈCES** | Vous faites les achats d'une [configuration de vaisseau de FrameShift Command](FrameShift-Ship-Builds) et vous vous dirigez vers un arrêt, ou êtes dans son système : chaque arrêt et les pièces à y acheter, puis les pièces qu'aucun arrêt ne vend (**AILLEURS**) |
+| 2 | **INGÉNIERIE** | Vous [modifiez une configuration de vaisseau de FrameShift Command](FrameShift-Engineering) et vous vous dirigez vers l'un de ses ingénieurs, ou êtes dans ce système : chaque ingénieur et les modules à y fabriquer, puis les matériaux qui vous manquent et les échanges qui les couvrent |
 | 3 | **EXTRACTION** | Vous avez des cibles de minage, une raffinerie montée et n'êtes pas en supercroisière — soute, drones, cibles |
 | 3 | **NOUVELLE DÉCOUVERTE** | Vous êtes dans un système contenant quelque chose que personne n'avait découvert avant vous — progression du FSS, puis la valeur de vente estimée de ses données et échantillons |
 | 3 | **EXOBIOLOGIE** | Il reste des genres à prélever dans ce système — seulement si *Annoncer les découvertes* est activé |
@@ -73,6 +75,22 @@ boost de jet plutôt qu'une impasse.
 Dites *« affiche les signets »* et la carte **SIGNETS** se place au-dessus de la carte classée jusqu'à ce que vous ayez
 fini, avec vos [signets](UI-Commander-Tab) page par page. Elle se ferme quand vous dites *« ferme les signets »*, ou
 d'elle-même après un moment sans utilisation, et la carte classée revient.
+
+Avec [FrameShift Command](FrameShift-Elite-Intel) connecté, cinq autres listes fonctionnent de la même façon :
+
+| Carte | Dites | Affiche |
+|------|-----|-------|
+| **CANDIDATS HGE** | *« Utilise FrameShift pour trouver des alliages militaires »* | Les systèmes que FrameShift Command a trouvés pour une [recherche HGE](FrameShift-HGE-Search), les plus proches d'abord, avec les distances |
+| **CONFIGURATIONS** | *« Affiche mes configurations de vaisseau »* | Les [configurations](FrameShift-Ship-Builds) enregistrées dans FrameShift Command, celles du vaisseau que vous pilotez d'abord |
+| **ITINÉRAIRES** | *« Liste les itinéraires FrameShift »* | Les [itinéraires de porte-vaisseaux et à neutrons](FrameShift-Saved-Routes) importés dans FrameShift Command |
+| **INGÉNIEURS** | *« Qui peut modifier mon réacteur FSD au grade 5 ? »* | Les [ingénieurs](FrameShift-Engineering#trouver-un-ingénieur-pour-un-module) qui travaillent sur ce module, débloqués d'abord, puis les plus proches |
+| **CIBLES POWERPLAY** | *« Montre mes cibles Powerplay »* | Les [systèmes cibles](FrameShift-Saved-Places#cibles-powerplay) enregistrés dans FrameShift Command, priorité la plus haute d'abord |
+
+Chacune est numérotée : dites le numéro pour utiliser une ligne (*« navigue vers le candidat 3 »*, *« pièces pour la
+configuration 2 »*, *« utilise l'itinéraire FrameShift 1 »*, *« naviguer vers l'ingénieur 2 »*, *« naviguer vers la
+cible Powerplay 4 »*). Une seule liste est à l'écran à la fois : *« page suivante »* et *« page précédente »* tournent
+celle-là, et *« navigue vers le numéro 3 »* mène à la ligne 3 des signets, candidats, ingénieurs ou cibles Powerplay à
+l'écran. Fermer une carte garde sa liste, donc les numéros marchent toujours.
 
 ### La conversation
 

@@ -54,9 +54,9 @@ app_fs_more: Plan + fly →
 
 together_title: Plan in FrameShift. *Fly with VEGA.*
 together_lede: Each app stands on its own. Run both and they work together:
-together_1: **Ship builds:** pick a build you saved, and VEGA finds where to buy the missing parts, plots the route and keeps the shopping list on your overlay.
+together_1: **Ship builds:** pick a build you saved. VEGA finds where to buy the missing parts, then the engineers to finish it, plots each stop and keeps the list on your overlay.
 together_2: **HGE search:** ask where a high grade emission material drops, and fly to a system by number.
-together_3: **Saved routes:** fly the carrier and neutron routes you imported into FrameShift Command.
+together_3: **Routes and targets:** fly the carrier and neutron routes you imported, your Powerplay targets, or the system a FrameShift market alert just found.
 together_4: **Voice control:** open any FrameShift Command page by voice, and hear its alerts in your ship's voice.
 together_note: Nothing to set up in Elite Intel: switch the connection on in FrameShift Command, and VEGA tells you when it is connected.
 together_link: Meet FrameShift Command →

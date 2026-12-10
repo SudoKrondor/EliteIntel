@@ -46,6 +46,8 @@ El trabajo que aceptaste siempre gana al que la app propone, en este orden:
 | 2 | **OPORTUNIDAD DE CARGA** | Vega encontró un par compra/venta rentable para el espacio libre de tu viaje |
 | 2 | **SITIO DE OBRA** | Transportas para una construcción de colonización — progreso, lo pendiente y qué cargar en el próximo viaje |
 | 2 | **MERCANCIA HALLADA** / **LISTA DE COMPRA** / **VENDER CARGA** | Una búsqueda de mercancía encontró un mercado y hay una ruta trazada hasta él — qué comprar (o vender), existencias y precio |
+| 2 | **PIEZAS** | Estás comprando las piezas de una [configuración de nave de FrameShift Command](FrameShift-Ship-Builds) y vas hacia una parada, o estás en su sistema: cada parada y las piezas que comprar allí, y después las piezas que ninguna parada vende (**EN OTRO SITIO**) |
+| 2 | **INGENIERÍA** | Estás [modificando una configuración de nave de FrameShift Command](FrameShift-Engineering) y vas hacia uno de sus ingenieros, o estás en ese sistema: cada ingeniero y los módulos que fabricar allí, y después los materiales que te faltan y los intercambios que los cubren |
 | 3 | **MINERÍA** | Tienes objetivos de minería, una refinería instalada y no estás en supercrucero — bodega, drones, objetivos |
 | 3 | **NUEVO DESCUBRIMIENTO** | Estás en un sistema con algo que nadie había descubierto antes que tú — progreso del FSS, y después el valor estimado de venta de sus datos y muestras |
 | 3 | **EXOBIOLOGÍA** | Quedan géneros por muestrear en este sistema — solo mientras *Anunciar descubrimientos* está activado |
@@ -71,6 +73,22 @@ ambas son un impulso de chorro y no un callejón sin salida.
 Di *«muestra los marcadores»* y la tarjeta **MARCADORES** se coloca sobre la tarjeta clasificada hasta que
 termines, con tus [marcadores](UI-Commander-Tab) página a página. Se cierra al decir *«cierra los marcadores»*, o
 sola tras un rato sin usarla, y vuelve la tarjeta clasificada.
+
+Con [FrameShift Command](FrameShift-Elite-Intel) conectado, cinco listas más funcionan igual:
+
+| Tarjeta | Di | Muestra |
+|------|-----|-------|
+| **CANDIDATOS HGE** | *«Usa FrameShift para buscar aleaciones de grado militar»* | Los sistemas que FrameShift Command encontró en una [búsqueda de HGE](FrameShift-HGE-Search), primero los más cercanos, con sus distancias |
+| **CONFIGURACIONES** | *«Muestra mis configuraciones de nave»* | Las [configuraciones](FrameShift-Ship-Builds) que guardaste en FrameShift Command, primero las de la nave que pilotas |
+| **RUTAS GUARDADAS** | *«Lista las rutas de FrameShift»* | Las [rutas de portanaves y de neutrones](FrameShift-Saved-Routes) que importaste en FrameShift Command |
+| **INGENIEROS** | *«¿Quién puede modificar mi motor de distorsión a grado 5?»* | Los [ingenieros](FrameShift-Engineering#buscar-un-ingeniero-para-un-módulo) que trabajan ese módulo, primero los desbloqueados y luego los más cercanos |
+| **OBJETIVOS DE POWERPLAY** | *«Muéstrame mis objetivos de Powerplay»* | Los [sistemas objetivo](FrameShift-Saved-Places#objetivos-de-powerplay) que guardaste en FrameShift Command, primero los de prioridad más alta |
+
+Cada una va numerada: di el número para usar una fila (*«navega al candidato 3»*, *«piezas para la configuración
+2»*, *«usa la ruta de FrameShift 1»*, *«llévame al ingeniero 2»*, *«llévame al objetivo de Powerplay número 4»*).
+Hay una lista en pantalla cada vez: *«siguiente página»* y *«página anterior»* pasan las páginas de esa, y *«navega
+al número 3»* va a la fila 3 de los marcadores, candidatos, ingenieros u objetivos de Powerplay en pantalla. Cerrar
+una tarjeta conserva su lista, así que los números siguen funcionando.
 
 ### La conversación
 

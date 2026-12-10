@@ -10,7 +10,8 @@ FrameShift Command tracks your progress.
 ## Import the route
 
 1. Plot the route on Spansh: **Fleet Carrier** or **Neutron Plotter**.
-2. Download it as **JSON**. A CSV file lacks the star coordinates Elite Intel needs to fly it.
+2. Download it as **JSON**. A CSV file lacks the system addresses and coordinates Elite Intel needs to fly it, and
+   FrameShift Command warns you when you import one.
 3. In FrameShift Command, open the **Route Planner** and import the file.
 
 ![FrameShift Command Route Planner](images/fsc-route-planner.png)
@@ -21,13 +22,18 @@ FrameShift Command tracks your progress.
 
 | Say | What happens |
 |---|---|
-| *"List FrameShift routes."* | Your saved routes on the overlay, numbered, each marked CARRIER or NEUTRON. |
-| *"Use FrameShift route 3."* | Loads route 3 and starts flying it. |
-| *"Next routes page"*, *"previous routes page"*, *"close the routes list"* | Works the card. Closed, the numbers still work. |
+| *"List FrameShift routes"*, *"show my saved routes"* | Your saved routes on the overlay, numbered, each marked CARRIER or NEUTRON, in the order the Route Planner lists them. |
+| *"Use FrameShift route 3"*, *"fly route 3"* | Loads route 3 and starts flying it. |
+| *"Next page"*, *"previous page"* | Turns the card. |
+| *"Close the routes list"* | Puts the card away. The numbers still work. |
 
 ![FrameShift routes on the overlay](images/ei-overlay-fsc-routes.png)
 
-Loading a route replaces the carrier route or the neutron route Elite Intel had plotted before.
+Loading a route replaces the carrier route or the neutron route Elite Intel had plotted before. FrameShift Command
+starts tracking it too, as if you had pressed its **Track** button, and VEGA says so. If FrameShift Command will not
+track it (the route was planned for another ship or another carrier), VEGA tells you why, and flies it anyway.
+
+Galaxy Plotter routes are not offered: Elite Intel cannot put such a route into the game.
 
 ### A carrier route
 
@@ -56,8 +62,9 @@ VEGA says the destination and the number of waypoints. Then fly it as usual:
 
 | You hear | What to do |
 |---|---|
-| You have no saved routes | Import one into FrameShift Command's Route Planner. |
-| The route needs re-importing as JSON | It was imported from a CSV file. Download it from Spansh as JSON and import it again. |
+| There are no saved carrier or neutron routes | Import one into FrameShift Command's Route Planner. |
+| This route has no system addresses | It was imported from a CSV file. Download it from Spansh as JSON and import it again. |
 | That route is no longer saved | It was deleted in FrameShift Command. Ask for the list again. |
-| FrameShift is following a different commander | Switch FrameShift Command to the commander you are playing. |
-| FrameShift did not answer, or is not connected | See [Voice Control](FrameShift-Voice-Control). |
+| We are already at the end of that route | There is nothing left to fly. |
+| FrameShift is following a different commander | Load the same commander in both apps. |
+| FrameShift did not answer, or is not connected | See [With Elite Intel](FrameShift-Elite-Intel#when-it-does-not-work). |

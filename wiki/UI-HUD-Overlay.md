@@ -48,6 +48,7 @@ Work you committed to always beats work the app volunteered, in this order:
 | 2 | **CONSTRUCTION SITE** | You are hauling for a colonisation build — progress, what is outstanding, and what to load on the next run |
 | 2 | **COMMODITY FOUND** / **SHOPPING LIST** / **SELL CARGO** | A commodity search found a market and a route is plotted to it — what to buy (or sell), stock and price |
 | 2 | **BUILD PARTS** | You are shopping for a [FrameShift Command ship build](FrameShift-Ship-Builds) and heading for a stop, or in its system — each stop and the parts to buy there, then the parts no stop sells (**ELSEWHERE**) |
+| 2 | **BUILD ENGINEERING** | You are [engineering a FrameShift Command ship build](FrameShift-Engineering) and heading for one of its engineers, or in that system — each engineer and the modules to craft there, then the materials you are short of and the trades that cover them |
 | 3 | **MINING** | You have mining targets, a refinery fitted, and are not in supercruise — hold, limpets, targets |
 | 3 | **NEW DISCOVERY** | You are in a system with something nobody had discovered before you — FSS progress, then what the system's data and samples are estimated to sell for |
 | 3 | **EXOBIOLOGY** | Genuses are left to sample in this system — shown only while *Announce discoveries* is on |
@@ -73,17 +74,20 @@ Say *"show bookmarks"* and the **BOOKMARKS** card sits over the ranked card unti
 it, showing your [bookmarks](UI-Commander-Tab) a page at a time. It closes when you say *"close
 bookmarks"*, or by itself after it has been left alone for a while, and the ranked card comes back.
 
-With [FrameShift Command](FrameShift-Command) connected, three more lists work the same way:
+With [FrameShift Command](FrameShift-Elite-Intel) connected, five more lists work the same way:
 
 | Card | Say | Shows |
 |------|-----|-------|
 | **HGE CANDIDATES** | *"Use FrameShift to find military grade alloys"* | The systems FrameShift Command found for an [HGE search](FrameShift-HGE-Search), nearest first, with distances |
 | **SHIP BUILDS** | *"Show my ship builds"* | The [builds](FrameShift-Ship-Builds) you saved in FrameShift Command, those for the ship you are flying first |
 | **SAVED ROUTES** | *"List FrameShift routes"* | The [carrier and neutron routes](FrameShift-Saved-Routes) you imported into FrameShift Command |
+| **ENGINEERS** | *"Who can engineer my FSD to grade 5?"* | The [engineers](FrameShift-Engineering#find-an-engineer-for-one-module) who work on that module, unlocked first, then nearest |
+| **POWERPLAY TARGETS** | *"Show my Powerplay targets"* | The [target systems](FrameShift-Saved-Places#powerplay-targets) you saved in FrameShift Command, highest priority first |
 
 Each is numbered: say the number to use a row (*"navigate to candidate 3"*, *"get parts for build 2"*, *"use
-FrameShift route 1"*). *"Next page"* and *"previous page"* turn it, and closing the card keeps the list, so the
-numbers still work.
+FrameShift route 1"*, *"navigate to engineer 2"*, *"navigate to power target 4"*). One list is on screen at a time:
+*"next page"* and *"previous page"* turn that one, and *"navigate to number 3"* goes to row 3 of the bookmarks,
+candidates, engineers or Powerplay targets on screen. Closing a card keeps its list, so the numbers still work.
 
 ### The conversation
 

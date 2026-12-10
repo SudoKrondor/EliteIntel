@@ -49,12 +49,25 @@ link_donate: Donar
 link_academy_test: Prueba de la Academia
 Mobile-HUD-Privacy: Privacidad del HUD móvil
 FrameShift-Command: Acerca de FrameShift Command
+FrameShift-Guide-Getting-Started: Primeros pasos
+FrameShift-Guide-Dashboard: Panel
+FrameShift-Guide-System-Search: Búsqueda de sistemas y HGE
+FrameShift-Guide-Materials-Engineering: Materiales e ingeniería
+FrameShift-Guide-Ships-Builds: Naves y configuraciones
+FrameShift-Guide-Trade: Comercio y alertas de mercado
+FrameShift-Guide-Mining-Combat: Minería y combate
+FrameShift-Guide-Exploration: Exploración y exobiología
+FrameShift-Guide-Navigation-Carrier: Rutas y portanaves
+FrameShift-Guide-Powerplay: Powerplay
+FrameShift-Guide-Tactical-HUD: HUD táctico
+FrameShift-Guide-Settings: Ajustes y privacidad
+FrameShift-Elite-Intel: Con Elite Intel
 FrameShift-Voice-Control: Control por voz
 FrameShift-HGE-Search: Búsqueda de HGE
-FrameShift-Ship-Builds: Configuraciones de nave
-FrameShift-Engineering: Ingeniería
+FrameShift-Ship-Builds: Piezas de configuraciones
+FrameShift-Engineering: Ingeniería de configuraciones
 FrameShift-Saved-Routes: Rutas guardadas
-FrameShift-Saved-Places: Lugares guardados
+FrameShift-Saved-Places: Alertas y Powerplay
 download: Descargar
 download_for: Descargar para {os}
 search_button: Buscar en la documentación

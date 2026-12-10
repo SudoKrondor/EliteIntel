@@ -48,6 +48,8 @@ Reihenfolge:
 | 2 | **FRACHTCHANCE** | Vega für freien Laderaum auf deiner Reise ein lohnendes Kauf-/Verkaufspaar gefunden hat |
 | 2 | **BAUSTELLE** | Du für einen Kolonisierungsbau lieferst — Fortschritt, Ausstehendes und was du beim nächsten Flug laden sollst |
 | 2 | **WARE GEFUNDEN** / **EINKAUFSLISTE** / **FRACHT VERKAUF** | Eine Warensuche einen Markt gefunden hat und eine Route dorthin geplottet ist — was zu kaufen (oder verkaufen) ist, Bestand und Preis |
+| 2 | **BUILD-TEILE** | Du für einen [Schiffs-Build aus FrameShift Command](FrameShift-Ship-Builds) einkaufst und zu einem Halt unterwegs bist oder in dessen System: jeder Halt und die Teile, die du dort kaufst, dann die Teile, die kein Halt verkauft (**ANDERSWO**) |
+| 2 | **BUILD-ENGINEERING** | Du [einen Schiffs-Build aus FrameShift Command modifizierst](FrameShift-Engineering) und zu einem seiner Ingenieure unterwegs bist oder in dessen System: jeder Ingenieur und die Module, die dort zu modifizieren sind, dann die Materialien, die dir fehlen, und die Tauschgeschäfte, die sie abdecken |
 | 3 | **BERGBAU** | Du Abbauziele hast, eine Raffinerie eingebaut ist und du nicht im Supercruise bist — Laderaum, Drohnen, Ziele |
 | 3 | **NEUE ENTDECKUNG** | Du in einem System bist, in dem etwas vor dir niemand entdeckt hat — FSS-Fortschritt, dann der geschätzte Verkaufswert der Daten und Proben des Systems |
 | 3 | **EXOBIOLOGIE** | In diesem System noch Gattungen zu beproben sind — nur solange *Entdeckungen ansagen* an ist |
@@ -73,6 +75,22 @@ denn beide sind ein Jet-Kegel-Boost und keine Sackgasse.
 Sag *„Lesezeichen anzeigen“*, und die Karte **LESEZEICHEN** liegt über der gerankten Karte, bis du fertig
 bist, und zeigt deine [Lesezeichen](UI-Commander-Tab) seitenweise. Sie schließt sich mit *„Lesezeichen
 schließen“* oder von selbst, wenn sie eine Weile unberührt bleibt, und die gerankte Karte kehrt zurück.
+
+Ist [FrameShift Command](FrameShift-Elite-Intel) verbunden, funktionieren fünf weitere Listen genauso:
+
+| Karte | Sag | Zeigt |
+|------|-----|-------|
+| **HGE-KANDIDATEN** | *„Finde mit FrameShift Militärqualitätslegierungen“* | Die Systeme, die FrameShift Command für eine [HGE-Suche](FrameShift-HGE-Search) gefunden hat, die nächsten zuerst, mit Entfernungen |
+| **SCHIFFS-BUILDS** | *„Zeige meine Schiffs-Builds“* | Die [Builds](FrameShift-Ship-Builds), die du in FrameShift Command gespeichert hast, die für das Schiff, das du fliegst, zuerst |
+| **GESPEICHERTE ROUTEN** | *„Liste FrameShift-Routen“* | Die [Träger- und Neutronenrouten](FrameShift-Saved-Routes), die du in FrameShift Command importiert hast |
+| **INGENIEURE** | *„Wer kann mein FSD auf Grad 5 modifizieren?“* | Die [Ingenieure](FrameShift-Engineering#einen-ingenieur-für-ein-modul-finden), die an diesem Modul arbeiten, freigeschaltete zuerst, dann die nächsten |
+| **POWERPLAY-ZIELE** | *„Zeig meine Powerplay-Ziele“* | Die [Zielsysteme](FrameShift-Saved-Places#powerplay-ziele), die du in FrameShift Command gespeichert hast, höchste Priorität zuerst |
+
+Jede ist nummeriert: Sag die Nummer, um eine Zeile zu nutzen (*„navigiere zu Kandidat 3“*, *„besorge Teile für
+Build 2“*, *„nutze FrameShift-Route 1“*, *„navigiere zu Ingenieur 2“*, *„navigiere zu Powerplay-Ziel 4“*). Es ist
+immer nur eine Liste auf dem Bildschirm: *„nächste Seite“* und *„vorherige Seite“* blättern diese um, und
+*„navigiere zu Nummer 3“* führt zu Zeile 3 der Lesezeichen, Kandidaten, Ingenieure oder Powerplay-Ziele auf dem
+Bildschirm. Schließt du eine Karte, bleibt ihre Liste erhalten, die Nummern funktionieren also weiter.
 
 ### Das Gespräch
 

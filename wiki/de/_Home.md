@@ -53,9 +53,9 @@ app_fs_more: Planen + fliegen →
 
 together_title: Plane in FrameShift. *Flieg mit VEGA.*
 together_lede: Jede App funktioniert für sich. Mit beiden arbeiten sie zusammen:
-together_1: **Schiffs-Builds:** Wähle einen gespeicherten Build, und VEGA findet, wo es die fehlenden Teile gibt, plottet die Route und hält die Einkaufsliste in deinem Overlay.
+together_1: **Schiffs-Builds:** Wähle einen gespeicherten Build. VEGA findet, wo es die fehlenden Teile gibt, dann die Ingenieure, die ihn fertigstellen, plottet jeden Halt und hält die Liste in deinem Overlay.
 together_2: **HGE-Suche:** Frag, wo ein Material aus hochgradigen Emissionen droppt, und flieg ein System per Nummer an.
-together_3: **Gespeicherte Routen:** Flieg die Carrier- und Neutronenrouten, die du in FrameShift Command importiert hast.
+together_3: **Routen und Ziele:** Flieg die Carrier- und Neutronenrouten, die du importiert hast, deine Powerplay-Ziele oder das System, das eine Marktmeldung von FrameShift gerade gefunden hat.
 together_4: **Sprachsteuerung:** Öffne jede Seite von FrameShift Command per Stimme und hör seine Meldungen in der Stimme deines Schiffs.
 together_note: In Elite Intel gibt es nichts einzurichten: Schalte die Verbindung in FrameShift Command ein, und VEGA sagt dir, wenn sie steht.
 together_link: FrameShift Command kennenlernen →

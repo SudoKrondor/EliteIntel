@@ -26,6 +26,7 @@ Einstellungen.
 - **Hackers Green**: Grün auf Schwarz, wie ein altes Terminal.
 - **Purple Rain**: Violett auf fast Schwarz.
 - **Red Alert**: Rot auf Schwarz.
+- **FrameShift**: Orange und Cyan auf fast schwarzem Blau, passend zu [FrameShift Command](FrameShift-Command).
 
 Standard und Hoher Kontrast sind auf gute Lesbarkeit gemacht. Die übrigen sind fürs Aussehen gemacht: Sie sind
 nicht für Farbenblindheit abgestimmt.
@@ -55,6 +56,10 @@ Eingebaute Schemata lassen sich nicht ändern: deine erste Änderung an einem la
 ### Red Alert
 
 ![Schema Red Alert](images/theme-red-alert.png)
+
+### FrameShift
+
+![Schema FrameShift](images/theme-frameshift.png)
 
 ---
 

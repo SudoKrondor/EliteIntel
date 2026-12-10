@@ -369,6 +369,29 @@ la lista»*, *«mezclar la música»*, *«pon la canción [título]»*. Ver la
 
 ---
 
+## 🔗 FrameShift Command
+
+Estas solo funcionan mientras [FrameShift Command](FrameShift-Elite-Intel) está conectado. Sin él, Vega ni siquiera
+las ofrece. La lista completa, con lo que hace cada una, está en
+[FrameShift Command con Elite Intel](FrameShift-Elite-Intel#todos-los-comandos).
+
+- *«Abre materiales en FrameShift»* / *«muestra la pestaña fabricados en FrameShift»*: cualquier página o pestaña de
+  FrameShift.
+- *«Apaga / enciende el HUD de FrameShift»*: su HUD táctico. Ver [Control por voz](FrameShift-Voice-Control).
+- *«Usa FrameShift para buscar aleaciones de grado militar en un radio de 200 años luz»*: sistemas HGE en el
+  overlay; *«navega al candidato 3»*. Ver [Búsqueda de HGE](FrameShift-HGE-Search).
+- *«Muestra mis configuraciones de nave»* · *«piezas para la configuración 2»* · *«piezas para esta nave»* ·
+  *«vacía la lista de compra»*. Ver [Configuraciones de nave](FrameShift-Ship-Builds).
+- *«Modifica la configuración 2»* · *«¿qué ingeniería le falta a esta nave?»* · *«busca un comerciante para mis
+  materiales de ingeniería»* · *«¿quién puede modificar mi motor de distorsión a grado 5?»* · *«llévame al ingeniero
+  2»*. Ver [Ingeniería](FrameShift-Engineering).
+- *«Lista las rutas de FrameShift»* · *«usa la ruta de FrameShift 3»*. Ver [Rutas guardadas](FrameShift-Saved-Routes).
+- *«Llévame allí»*: tras una alerta de mercado de FrameShift. *«Muéstrame mis objetivos de Powerplay»* · *«llévame al
+  objetivo de Powerplay número 4»*. Ver [Alertas de mercado y Powerplay](FrameShift-Saved-Places).
+- En cualquier lista numerada: *«siguiente página»* / *«página anterior»* · *«navega al número 3»*.
+
+---
+
 ## Tus propias órdenes
 
 Lo que falte, lo construyes tú: [Acciones → Comandos personalizados](UI-Actions-Tab). Los

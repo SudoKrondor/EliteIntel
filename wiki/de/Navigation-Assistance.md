@@ -20,6 +20,12 @@ Nach der Routenberechnung:
 2. **Nächstes Ziel abrufen**: Sagen Sie „Nächstes Flottenträgerziel eingeben." EliteIntel fügt den nächsten Systemnamen in das Feld ein.
 3. **Sprung planen**: Bestätigen Sie den Sprung im Spiel. Wiederholen Sie dies für jeden Streckenabschnitt der Route.
 
+### In FrameShift Command gespeicherte Routen
+
+Eine Träger- oder Neutronenroute, die Sie von Spansh in [FrameShift Command](FrameShift-Command) importiert haben,
+lässt sich genauso fliegen. Sagen Sie „Liste FrameShift-Routen“ und dann „Nutze FrameShift-Route 3“. Siehe
+[Gespeicherte Routen](FrameShift-Saved-Routes).
+
 ## Oberflächenkoordinatennavigation
 
 EliteIntel bietet sprachgeführte Navigation zu bestimmten Koordinaten auf einem Planeten oder Mond. Ein Navigationsmarker ist nicht erforderlich.

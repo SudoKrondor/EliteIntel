@@ -12,10 +12,11 @@ on the overlay, crossing parts off as you buy them.
 
 | Say | What happens |
 |---|---|
-| *"Show my ship builds."* | Your saved builds on the overlay, numbered. Builds for the ship you are flying come first. |
-| *"Get parts for build 2."* | Shops for build 2. |
-| *"Get parts for this ship."* | Shops for the build you made from the ship you are flying. With several builds for this hull, they go on the numbered card for you to pick from. |
-| *"Next builds page"*, *"previous builds page"*, *"close the builds list"* | Works the card. Closed, the numbers still work. |
+| *"Show my ship builds"* | Your saved builds on the overlay, numbered. Builds made from the ship you are flying come first. |
+| *"Get parts for build 2"*, *"where can I buy the modules for build 2?"* | Shops for build 2. |
+| *"Get parts for this ship"*, *"what modules is this ship still missing?"* | Shops for the build you made from the ship you are flying. With several builds for this hull, they go on the numbered card for you to pick from. |
+| *"Next page"*, *"previous page"* | Turns the card. |
+| *"Close the builds list"* | Puts the card away. The numbers still work. |
 
 Builds are picked by number, not by name. Two builds for one hull are normal ("Anaconda core mining", "Anaconda
 laser mining"), and a number is never misheard.
@@ -61,10 +62,13 @@ time.
 
 ![Shopping list on the overlay](images/ei-overlay-build-parts.png)
 
-**Buy a part, and it comes off the list**, whether you fit it or store it. Nothing to say.
+**Buy a part, and it comes off the list**, whether you fit it or store it, even while the card is hidden. Nothing to
+say.
 
 To see what is left, ask for the build's parts again: that also makes a fresh list. *"Clear the shopping list"* drops
 it.
+
+Then engineer it: *"engineer build 2"*. See [Engineering](FrameShift-Engineering).
 
 ---
 
@@ -82,10 +86,13 @@ it.
 
 | You hear | What to do |
 |---|---|
-| FrameShift is following a different commander | Switch FrameShift Command to the commander you are playing. |
-| You have no saved builds | Make one in **Ships & Builds** and save it. |
-| No build for this ship | FrameShift Command opens its Build Planner, ready to start one. |
-| FrameShift doesn't know this ship's loadout yet | Board the ship, or open its outfitting, so the journal records it. |
-| The build needs review | Open it in FrameShift Command: something in it no longer fits the catalog. |
-| Nothing left to buy | You have every part. VEGA still tells you what is in storage and what needs engineering. |
-| FrameShift did not answer, or is not connected | See [Voice Control](FrameShift-Voice-Control). |
+| FrameShift is following a different commander | Load the same commander in both apps. |
+| There are no saved ship builds in FrameShift | Make one in **Ships & Builds** and save it. |
+| FrameShift has no build for this ship | FrameShift Command opens its Build Planner, ready to start one. |
+| FrameShift has no recorded loadout for this ship yet | Board the ship, or open its outfitting, so the journal records it. |
+| FrameShift cannot read that build | Open it in **Ships & Builds**: something in it no longer fits the catalogue. |
+| FrameShift has not loaded the journal yet | Wait for FrameShift Command to finish reading your journals. |
+| FrameShift is showing simulated data | FrameShift Command is in its simulated replay. Reconnect your journal folder there. |
+| Nothing is left to buy | You have every part. VEGA still tells you what is in storage and what needs engineering. |
+| You do not own this hull yet | Buy the ship at a shipyard first. The parts can wait in storage. |
+| FrameShift did not answer, or is not connected | See [With Elite Intel](FrameShift-Elite-Intel#when-it-does-not-work). |

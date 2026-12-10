@@ -26,6 +26,7 @@ réglages.
 - **Hackers Green** : vert sur noir, comme un vieux terminal.
 - **Purple Rain** : violet sur presque noir.
 - **Red Alert** : rouge sur noir.
+- **FrameShift** : orange et cyan sur un bleu presque noir, pour aller avec [FrameShift Command](FrameShift-Command).
 
 Par défaut et Contraste élevé sont faits pour être faciles à lire. Les autres sont faits pour le style : ils ne
 sont pas réglés pour le daltonisme.
@@ -55,6 +56,10 @@ Les thèmes intégrés ne peuvent pas être modifiés : votre première modifica
 ### Red Alert
 
 ![Thème Red Alert](images/theme-red-alert.png)
+
+### FrameShift
+
+![Thème FrameShift](images/theme-frameshift.png)
 
 ---
 

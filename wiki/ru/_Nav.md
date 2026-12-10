@@ -49,12 +49,25 @@ link_donate: Поддержать
 link_academy_test: Тест Академии
 Mobile-HUD-Privacy: Конфиденциальность HUD-приложения
 FrameShift-Command: О FrameShift Command
+FrameShift-Guide-Getting-Started: Начало работы
+FrameShift-Guide-Dashboard: Панель
+FrameShift-Guide-System-Search: Поиск систем и HGE
+FrameShift-Guide-Materials-Engineering: Материалы и модификации
+FrameShift-Guide-Ships-Builds: Корабли и сборки
+FrameShift-Guide-Trade: Торговля и оповещения рынка
+FrameShift-Guide-Mining-Combat: Добыча и бой
+FrameShift-Guide-Exploration: Исследование и экзобиология
+FrameShift-Guide-Navigation-Carrier: Маршруты и авианосец
+FrameShift-Guide-Powerplay: Powerplay
+FrameShift-Guide-Tactical-HUD: Тактический HUD
+FrameShift-Guide-Settings: Настройки и конфиденциальность
+FrameShift-Elite-Intel: Вместе с Elite Intel
 FrameShift-Voice-Control: Голосовое управление
 FrameShift-HGE-Search: Поиск HGE
-FrameShift-Ship-Builds: Сборки кораблей
-FrameShift-Engineering: Инженерия
+FrameShift-Ship-Builds: Детали сборки
+FrameShift-Engineering: Модификации сборки
 FrameShift-Saved-Routes: Сохранённые маршруты
-FrameShift-Saved-Places: Сохранённые места
+FrameShift-Saved-Places: Оповещения и Powerplay
 download: Скачать
 download_for: Скачать для {os}
 search_button: Поиск по документации

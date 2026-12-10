@@ -1,58 +1,59 @@
-# FrameShift Command: Saved Places
+# FrameShift Command: Market Alerts and Powerplay
 
-Places you marked in [FrameShift Command](FrameShift-Command) while planning are places VEGA can fly you to.
+Places [FrameShift Command](FrameShift-Command) points you to, VEGA can fly you to.
 
 ---
 
 ## Take me there, after a market alert
 
-FrameShift Command's **Market Alerts** tell you when a station somewhere else buys or sells what you are watching.
-When one comes in, say:
+FrameShift Command's **Market Alerts** watch the markets for what you want to buy or sell. When one matches, a pop-up
+in FrameShift Command names the station. If that station is in another system, say:
 
 - *"Take me there."*
 - *"Plot it."*
+- *"Set a course there."*
 
-VEGA plots the route to that alert's system. This works for two minutes after the alert, and only while you are not
-in that system already.
+VEGA plots the route to that alert's system: *"Plotting a route to Diaguandri. Pick the station on the left panel
+when we arrive."* The game plots routes to star systems, not stations, so once you arrive, target the station on
+the left panel yourself. The pop-up has its name.
 
-The game plots routes to star systems, not stations. When you arrive, pick the station as your target on the left
-panel yourself.
+This works for two minutes after the alert, and once: after VEGA has plotted, the phrase is free again. An alert for
+the system you are in offers nothing to fly to.
+
+Market alerts are not spoken, and they do not go on Elite Intel's overlay: the pop-up in FrameShift Command is the
+alert. Set them up on FrameShift Command's [Market Alerts](FrameShift-Guide-Trade#market-alerts) page.
 
 ---
 
 ## Powerplay targets
 
-FrameShift Command's **Powerplay** page keeps the systems you marked as targets, with a priority for each. While you
-are pledged to a power:
+FrameShift Command's **Powerplay** page keeps the systems you saved as targets, each with a priority and what you
+saved it for. While you are pledged to a power:
 
 | Say | What happens |
 |---|---|
-| *"Show my FrameShift power targets."* | Your targets on the overlay, numbered, in the order FrameShift Command shows them. |
-| *"Navigate to power target 4."* | Plots the route to target 4. |
+| *"Show my Powerplay targets"* | Your targets on the overlay as **POWERPLAY TARGETS**, numbered. |
+| *"Navigate to power target 4"*, or *"navigate to number 4"* | Plots the route to target 4. |
+| *"Next page"*, *"previous page"* | Turns the card. |
+| *"Close the power target list"* | Puts the card away. The numbers still work. |
+
+The list holds every target you saved, highest priority first, then nearest, whatever the Powerplay page is filtered
+to show. A forgotten filter on the page cannot hide one. Each row has the system, **HIGH** or **LOW** (normal is not
+marked), what you saved it for (acquisition, reinforcement, undermining or defence) and the distance. VEGA shows the
+first 50, and says how many more FrameShift Command keeps.
 
 Your notes on a target stay in FrameShift Command.
 
+The command is offered only once Elite Intel knows your pledge. If VEGA does not seem to know it, load the game
+again: the pledge is in the journal at every game load.
+
 ---
 
-## Favourite systems and stations
+## When it does not work
 
-The systems and stations you starred in FrameShift Command:
-
-| Say | What happens |
+| You hear | What to do |
 |---|---|
-| *"Show my FrameShift favourites."* | Your favourites on the overlay, numbered. |
-| *"Navigate to favourite 2."* | Plots the route to favourite 2. |
-
-These are separate from Elite Intel's own location bookmarks, which mark bodies and points on a surface. See the
-[HUD overlay](UI-HUD-Overlay).
-
----
-
-## Lists and numbers
-
-Each list on the overlay works the same way: *"next page"*, *"previous page"* and *"close"* name the list
-(*"close the favourites list"*), and a closed list still answers to its numbers. While one numbered list is on
-screen, *"navigate to number 3"* means that list.
-
-If FrameShift Command did not answer, or is not connected, see
-[Voice Control](FrameShift-Voice-Control).
+| There is no FrameShift alert to go to | The two minutes have passed, or the alert was for the system you are in. |
+| You have no Powerplay targets saved in FrameShift | Save some on FrameShift Command's Powerplay page. |
+| FrameShift is following a different commander | Load the same commander in both apps. |
+| FrameShift did not answer, or is not connected | See [With Elite Intel](FrameShift-Elite-Intel#when-it-does-not-work). |
