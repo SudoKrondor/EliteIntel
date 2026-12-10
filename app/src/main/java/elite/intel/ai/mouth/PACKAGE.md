@@ -152,11 +152,11 @@ A sentence is played as it renders: `generate` streams each piece sherpa makes t
 piece goes to the playback queue on its own, the first opening the stream and an empty closing entry ending it (the
 end tone, the handle's completion, the radio gate's release). `ChunkSilenceTrimmer` cuts a piece's long quiet edges
 down to a 15 ms pad, so every piece starts and ends in near silence. That is what lets each piece be stretched
-(`TimeStretch`), filtered and drained on its own: a seam in silence cannot be heard. Only the resampler runs across
+(`TimeStretch`) and filtered on its own: a seam in silence cannot be heard. Only the resampler runs across
 the pieces, one per sentence, so its phase carries. Every piece after a sentence's first is also faded 30 ms into
 its speech: sherpa cuts where `max_len` runs out, often mid-phrase, and the model starts the next piece too high
-without the context before it. Every piece drains, so an interrupt between two pieces leaves
-nothing in the line. The `GeneratedAudio` sherpa returns at the end is not played: its audio has already streamed.
+without the context before it. Only a stream's last piece drains the line: a drain on every piece let the line run
+dry and was heard as a pause mid-sentence. The `GeneratedAudio` sherpa returns at the end is not played: its audio has already streamed.
 
 ### Critical Constraint - Never Call `tts.release()`
 
@@ -199,7 +199,7 @@ What differs:
 - **44.1 kHz native
   output**, resampled to the pipeline's `SAMPLE_RATE` (24 kHz) before the declicker, the radio filter and the playback line, so nothing downstream sees a second rate.
 - **Sentence split on `.!?` only** - comma clauses stay together so the model's own prosody carries the pause. A
-  sentence is handed to sherpa whole with `max_len=200`: sherpa splits a longer one itself and streams the pieces,
+  sentence is handed to sherpa whole with `max_len=120`: sherpa splits a longer one itself and streams the pieces,
   so its start plays while the rest renders.
 - **Text is normalised before synthesis** (`SupertonicTextNormalizer`, through the base class's overridable
   `textForSynthesis`): two-to-four-letter capitalised words are spelled letter by letter in the voice's language
