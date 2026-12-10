@@ -1,3 +1,14 @@
+# Text files are stored with LF, whatever the contributor's OS or IDE. WHY here and not in each contributor's
+# core.autocrlf: a setting on one machine is easy to miss, and an IDE can still write CRLF into a new file.
+* text=auto eol=lf
+# Windows scripts run with CRLF.
+*.bat text eol=crlf
+# Kept as committed, with CRLF: an applied migration is never edited, the StartPreset fixture is a captured game
+# file the bindings tests read as bytes, and install4j writes its own project file.
+app/src/main/resources/db-migration/01013__italian_i18n.sql -text
+app/src/test/resources/bindforge/startpreset/StartPreset.4.start -text
+Installer.install4j -text
+
 distribution/models/**/*.onnx filter=lfs diff=lfs merge=lfs -text
 distribution/models/**/*.bin filter=lfs diff=lfs merge=lfs -text
 distribution/tts/**/*.onnx filter=lfs diff=lfs merge=lfs -text

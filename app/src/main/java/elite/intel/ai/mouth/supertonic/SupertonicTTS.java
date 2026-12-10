@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
@@ -109,6 +110,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         // sherpa running with an exception pending. The first failure is kept, later pieces are dropped, and it
         // is rethrown once sherpa has returned.
         AtomicReference<RuntimeException> failure = new AtomicReference<>();
+        AtomicBoolean firstPiece = new AtomicBoolean(true);
         GeneratedAudio audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
             if (failure.get() != null) {
                 return;
@@ -117,7 +119,8 @@ public class SupertonicTTS extends SherpaOnnxTTS {
                 if (onRawChunk != null) {
                     onRawChunk.accept(samples);
                 }
-                float[] trimmed = ChunkSilenceTrimmer.trimEdges(samples, sampleRate);
+                float[] trimmed = ChunkSilenceTrimmer.trimEdges(
+                        samples, sampleRate, !firstPiece.getAndSet(false));
                 onChunk.accept(TimeStretch.speedUp(trimmed, sampleRate, rate));
             } catch (RuntimeException e) {
                 failure.set(e);
