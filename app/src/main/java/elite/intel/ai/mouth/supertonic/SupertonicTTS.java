@@ -47,12 +47,19 @@ public class SupertonicTTS extends SherpaOnnxTTS {
     static final int MAX_CHUNK_LENGTH = 120;
 
     /**
-     * WHY the model is never asked to go faster than this: above its own pace Supertonic keeps the clip's
-     * length but renders the last word as silence ("Preparing for FTL" came out "Preparing for F" about two
-     * times in three at 1.15, and still about one in ten at 1.0). At its default pace it spoke 45 of 45 whole;
-     * the rest of the pace is added afterwards by {@link TimeStretch}, which keeps the pitch.
+     * The fastest the model is asked to go; the rest of the pace is added afterwards by {@link TimeStretch}, which
+     * keeps the pitch. A slower pace (the speed slider below about 18) is rendered by the model itself, so nothing
+     * is ever slowed down after rendering.
+     * <p>
+     * WHY 1.0, the model's own pace: slower, it draws each piece out and repeats or swallows words more often. On
+     * 14 sentences (8 Italian, 6 English) x 20 seeds, transcribed by Parakeet ({@code SupertonicSeedBenchmark},
+     * 2026-12-10), voice F2 repeated 126 Italian words at 0.85 and 44 at 1.0. LILY was the same at both. WHY not
+     * faster: above its own pace the model keeps the clip's length but renders the last word as silence
+     * ("Preparing for FTL" came out "Preparing for F" two times in three at 1.15). At 1.0 that was once one in
+     * ten, before the streamed pieces and the {@code max_len} below 200; the benchmark lost no last word in 1120
+     * renders, both voices and both paces.
      */
-    private static final float MAX_MODEL_SPEED = SPEED_MULTIPLIER;
+    private static final float MAX_MODEL_SPEED = 1.0f;
 
     private static volatile SupertonicTTS instance;
 
