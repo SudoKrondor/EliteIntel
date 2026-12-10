@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WHY: the debug build (elite.intel.hud.debug) installs beside the Play app; its own name tells them apart on the
+         home screen and in the menu. -->
+    <string name="app_name" translatable="false">Elite Intel HUD (D)</string>
+</resources>

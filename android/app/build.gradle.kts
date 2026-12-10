@@ -40,6 +40,12 @@ android {
     }
 
     buildTypes {
+        // WHY the suffix: a debug build is signed with the local debug key, Play's with Google's app signing key. Under
+        // the same applicationId a sideloaded debug copy left anywhere on the phone (Private space included) makes Play
+        // refuse to install. As elite.intel.hud.debug it installs beside the Play app instead.
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
