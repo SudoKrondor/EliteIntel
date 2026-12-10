@@ -45,8 +45,9 @@ import java.util.stream.Collectors;
  * Sends the HUD to paired phones on the LAN: every card, the conversation, the overlay's colours and whether the game
  * is running. Protocol in {@code docs/integration/MobileHudProtocol.md}, feature in {@code docs/MOBILE_HUD.md}.
  * <p>
- * <b>Display only.</b> A phone can pair, say hello and answer a ping. No message it can send changes anything in
- * Elite Intel, and anything else closes the connection.
+ * <b>A display, and VEGA's ears.</b> A phone can pair, say hello and answer a ping, and work the one button the
+ * commander's voice mode gives it: Sleep/Wake in hands-free mode, push-to-talk in push-to-talk mode
+ * ({@link VoiceControl}). Nothing it can send reaches the game, and anything else closes the connection.
  * <p>
  * It listens only while the commander has switched it on, on every interface, over TLS with the PC's own
  * certificate ({@link MobileHudIdentity}). This is not the integration socket: that one stays on loopback.
@@ -79,8 +80,21 @@ public final class MobileHudServer {
     public static final int CLOSE_VERSION = 4003;
     public static final int CLOSE_BAD_MESSAGE = 4004;
     public static final int CLOSE_TURNED_OFF = 4005;
+    /**
+     * The services were stopped: WebSocket's own "going away", which the phone takes for a lost link and retries, so it
+     * keeps the cockpit through a restart and otherwise finds nothing listening - Elite Intel not running.
+     */
+    static final int CLOSE_GOING_AWAY = 1001;
 
     private static final int DEVICE_NAME_MAX = 60;
+
+    /**
+     * How long a phone's push-to-talk press holds the microphone open without being said again. The phone repeats it
+     * every second while the button is down, so a phone that drops off the Wi-Fi mid-press closes the microphone
+     * within this long rather than after the 30 seconds the socket takes to notice - with the microphone open on a
+     * room VEGA would be taking orders from.
+     */
+    static final long TALK_LEASE_MS = 2_500;
 
     private static volatile MobileHudServer instance;
 
@@ -103,6 +117,8 @@ public final class MobileHudServer {
      * What the settings dialog shows.
      *
      * @param enabled   the commander's switch
+     * @param servicesRunning Elite Intel's services are running: the socket is up only while they are, so a phone sees
+     *                  Elite Intel as not running when they are stopped
      * @param listening the socket is up
      * @param problem   why it is not, when it should be; null otherwise
      * @param port      the port it listens on
@@ -115,8 +131,8 @@ public final class MobileHudServer {
      * @param devicesRevision changes whenever a phone pairs, is forgotten or connects, so a list of {@link #devices}
      *                  needs reading again only when it moved
      */
-    public record State(boolean enabled, boolean listening, Problem problem, int port, List<String> addresses,
-                        List<String> connected, Set<String> connectedDevices, Optional<Refusal> refusal,
+    public record State(boolean enabled, boolean servicesRunning, boolean listening, Problem problem, int port,
+                        List<String> addresses, List<String> connected, Set<String> connectedDevices, Optional<Refusal> refusal,
                         long devicesRevision, List<String> publicNetworks) {
     }
 
@@ -146,6 +162,7 @@ public final class MobileHudServer {
     private final BooleanSupplier inGame;
     private final Supplier<String> language;
     private final Supplier<String> appVersion;
+    private final VoiceControl voice;
     /** Null in tests, which must not announce themselves on the network. */
     private final MobileHudAdvertiser advertiser;
 
@@ -161,6 +178,13 @@ public final class MobileHudServer {
      * cannot unsubscribe the feed between them. Taken inside {@link #broadcastLock}, never the other way round.
      */
     private final Object feedLock = new Object();
+
+    /** Guards {@link #talker} and {@link #talkUntil}. */
+    private final Object talkLock = new Object();
+    /** The phone holding push-to-talk down, or null. */
+    private WebSocket talker;
+    /** When that phone's press lapses unless it says it again. */
+    private long talkUntil;
 
     // Guarded by this.
     private WebSocketServer server;
@@ -185,6 +209,8 @@ public final class MobileHudServer {
      * The stored switch, read once and then kept, since only {@link #setEnabled} changes it.
      */
     private volatile Boolean enabled;
+    /** Written under this object's lock, so the switch and the services cannot start or stop the socket out of turn. */
+    private volatile boolean servicesRunning;
     private final AtomicLong devicesRevision = new AtomicLong();
     private int ticks;
 
@@ -231,12 +257,12 @@ public final class MobileHudServer {
      * Seam for tests: no mDNS.
      */
     MobileHudServer(MobileHudManager store, HudFeed feed, int port, BooleanSupplier inGame, Supplier<String> language,
-                    Supplier<String> appVersion) {
-        this(store, feed, port, inGame, language, appVersion, null);
+                    Supplier<String> appVersion, VoiceControl voice) {
+        this(store, feed, port, inGame, language, appVersion, voice, null);
     }
 
     MobileHudServer(MobileHudManager store, HudFeed feed, int port, BooleanSupplier inGame, Supplier<String> language,
-                    Supplier<String> appVersion, MobileHudAdvertiser advertiser) {
+                    Supplier<String> appVersion, VoiceControl voice, MobileHudAdvertiser advertiser) {
         this.advertiser = advertiser;
         this.store = store;
         this.feed = feed;
@@ -244,6 +270,8 @@ public final class MobileHudServer {
         this.inGame = inGame;
         this.language = language;
         this.appVersion = appVersion;
+        this.voice = voice;
+        voice.listen(this::voiceChanged);
     }
 
     public static MobileHudServer getInstance() {
@@ -254,7 +282,7 @@ public final class MobileHudServer {
                             () -> Status.getInstance().isInGame(),
                             () -> SystemSession.getInstance().getLanguage().name(),
                             () -> SystemSession.getInstance().readVersionFromResources(),
-                            new MobileHudAdvertiser());
+                            new MobileHudVoice(), new MobileHudAdvertiser());
                 }
             }
         }
@@ -264,15 +292,30 @@ public final class MobileHudServer {
     // -- the switch -------------------------------------------------------------
 
     /**
-     * Starts listening at app start if the commander left the switch on. Reads the setting, never writes it.
+     * The services started: listens if the commander's switch is on. Reads the setting, never writes it. The phone
+     * link lives and dies with the services, so a phone sees Elite Intel as not running while they are stopped.
      */
-    public void restore() {
-        // Deliberate catch-all boundary: at startup, a phone link that cannot start must not take anything with it.
+    public void servicesStarted() {
+        // Deliberate catch-all boundary: a phone link that cannot start must not take the services with it.
         try {
-            if (isEnabled()) start();
+            synchronized (this) {
+                servicesRunning = true;
+                if (isEnabled()) start();
+            }
         } catch (RuntimeException e) {
-            log.error("Phone HUD could not be restored: {}", e.toString());
+            log.error("Phone HUD could not start with the services: {}", e.toString());
         }
+    }
+
+    /**
+     * The services stopped: closes the socket whatever the switch says, telling each phone only that the link is going
+     * away, so it retries and then finds nothing listening rather than being told the switch was turned off.
+     */
+    public void servicesStopped() {
+        synchronized (this) {
+            servicesRunning = false;
+        }
+        stop(CLOSE_GOING_AWAY, "services stopped");
     }
 
     public boolean isEnabled() {
@@ -290,9 +333,11 @@ public final class MobileHudServer {
      */
     public void setEnabled(boolean on) {
         store.setEnabled(on);
-        enabled = on;
-        if (on) start();
-        else stop();
+        synchronized (this) {
+            enabled = on;
+            if (on && servicesRunning) start();
+        }
+        if (!on) stop();
     }
 
     synchronized void start() {
@@ -328,6 +373,10 @@ public final class MobileHudServer {
      * which is what lets the switch be turned straight back on.
      */
     void stop() {
+        stop(CLOSE_TURNED_OFF, "turned off");
+    }
+
+    private void stop(int closeCode, String closeReason) {
         pairing.withdraw();
         WebSocketServer socket;
         synchronized (this) {
@@ -341,7 +390,7 @@ public final class MobileHudServer {
         // WHY outside the lock: closing runs each connection's onClose on the socket's own thread, and that must not
         // wait for this one.
         if (socket != null) {
-            for (WebSocket conn : sessions.keySet()) conn.close(CLOSE_TURNED_OFF, "turned off");
+            for (WebSocket conn : sessions.keySet()) conn.close(closeCode, closeReason);
             try {
                 socket.stop(1000);
             } catch (InterruptedException e) {
@@ -352,6 +401,7 @@ public final class MobileHudServer {
             sessions.clear();
             stopFeeding();
         }
+        stopTalking(null);
         listening = false;
         if (advertiser != null) advertiser.stop();
     }
@@ -436,7 +486,7 @@ public final class MobileHudServer {
     public State state() {
         boolean on = isEnabled();
         List<Session> paired = sessions.values().stream().filter(Session::paired).toList();
-        return new State(on, listening, on ? problem : null, port, listening ? addresses : List.of(),
+        return new State(on, servicesRunning, listening, on ? problem : null, port, listening ? addresses : List.of(),
                 paired.stream().map(Session::name).toList(),
                 paired.stream().map(Session::tokenHash).collect(Collectors.toUnmodifiableSet()),
                 Optional.ofNullable(lastRefusal), devicesRevision.get(), listening ? publicNetworks : List.of());
@@ -453,6 +503,7 @@ public final class MobileHudServer {
 
             @Override
             public void onClose(WebSocket conn, int code, String reason, boolean remote) {
+                stopTalking(conn);
                 synchronized (feedLock) {
                     Session session = sessions.remove(conn);
                     if (session != null && session.paired()) {
@@ -520,8 +571,21 @@ public final class MobileHudServer {
             return;
         }
         if (session.paired()) {
-            // A paired phone may only answer pings. Anything else is a client bug, not a request to act on.
-            if (!message.type().equals("hud.pong")) refuse(conn, CLOSE_BAD_MESSAGE, "bad message");
+            // A paired phone may answer pings and work VEGA's ears. Anything else is a client bug, not a request.
+            switch (message.type()) {
+                case "hud.pong" -> {
+                }
+                case "hud.sleep" -> {
+                    if (message.asleep() == null) refuse(conn, CLOSE_BAD_MESSAGE, "bad message");
+                    else voice.sleep(message.asleep());
+                }
+                case "hud.ptt" -> {
+                    if (message.held() == null) refuse(conn, CLOSE_BAD_MESSAGE, "bad message");
+                    else if (message.held()) startTalking(conn);
+                    else stopTalking(conn);
+                }
+                default -> refuse(conn, CLOSE_BAD_MESSAGE, "bad message");
+            }
             return;
         }
         if (message.version() != MobileHudMessages.VERSION) {
@@ -604,6 +668,8 @@ public final class MobileHudServer {
             conn.send(MobileHudMessages.welcome(appVersion.get(), language.get(), pcName()));
             conn.send(MobileHudMessages.palette(feed.palette()));
             conn.send(MobileHudMessages.state(inGame.getAsBoolean()));
+            VoiceControl.State ears = voice.state();
+            conn.send(MobileHudMessages.voice(ears.pushToTalk(), ears.asleep()));
             String cards = lastCards;
             if (cards != null) conn.send(cards);
             feed.recentLines().forEach(line -> conn.send(MobileHudMessages.line(line)));
@@ -612,6 +678,50 @@ public final class MobileHudServer {
                 if (sessions.replace(conn, new Session(System.currentTimeMillis(), tokenHash, name)) == null) return;
                 // Subscribing only schedules a poll, so it never waits for the cards delivery that takes broadcastLock.
                 startFeeding();
+            }
+        }
+    }
+
+    // -- VEGA's ears ------------------------------------------------------------------
+
+    private void voiceChanged(VoiceControl.State ears) {
+        // A phone still holding push-to-talk when the commander turned it off would otherwise keep a press alive that
+        // the next switch back on would find.
+        if (!ears.pushToTalk()) stopTalking(null);
+        synchronized (broadcastLock) {
+            broadcast(MobileHudMessages.voice(ears.pushToTalk(), ears.asleep()));
+        }
+    }
+
+    /**
+     * A press, or the phone saying again that its button is still down. Only the first opens the microphone.
+     */
+    private void startTalking(WebSocket conn) {
+        synchronized (talkLock) {
+            if (talker == null) voice.talk(true);
+            talker = conn;
+            talkUntil = System.currentTimeMillis() + TALK_LEASE_MS;
+        }
+    }
+
+    /**
+     * Lets go of push-to-talk if {@code conn} holds it, or whoever holds it when {@code conn} is null.
+     */
+    private void stopTalking(WebSocket conn) {
+        synchronized (talkLock) {
+            if (talker == null || (conn != null && talker != conn)) return;
+            talker = null;
+            voice.talk(false);
+        }
+    }
+
+    /** A press that was not said again in time: the phone is gone, or its link is. */
+    private void lapseTalking() {
+        synchronized (talkLock) {
+            if (talker != null && System.currentTimeMillis() > talkUntil) {
+                log.warn("Phone HUD push-to-talk lapsed: the phone stopped saying it was held");
+                talker = null;
+                voice.talk(false);
             }
         }
     }
@@ -677,6 +787,7 @@ public final class MobileHudServer {
                 profilesDue = false;
                 publicNetworks = WindowsNetworkProfiles.publicNetworks();
             }
+            lapseTalking();
             long cutoff = System.currentTimeMillis() - HELLO_LIMIT_MS;
             sessions.forEach((conn, session) -> {
                 if (!session.paired() && session.openedAt() < cutoff) refuse(conn, CLOSE_BAD_MESSAGE, "no hello");

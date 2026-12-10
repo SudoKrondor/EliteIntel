@@ -20,8 +20,8 @@ android {
         // 37 brings Android 17's local network permission, which the app asks for (see LocalNetworkPermission).
         targetSdk = 37
         // Raise versionCode by one for every upload to Play, whatever the track: Play refuses a code it has seen.
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     signingConfigs {

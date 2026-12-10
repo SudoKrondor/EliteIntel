@@ -10,9 +10,10 @@ COME FUNZIONA
 • Il telefono si collega cifrato tramite la tua Wi-Fi solo a quel PC, e lo ritrova da solo se il suo indirizzo cambia.
 • Se il collegamento cade, lo schermo dice perché: niente Wi-Fi, un firewall, Elite Intel non avviato.
 
-SOLO UN DISPLAY
-• Non invia mai comandi e non controlla né il PC né il gioco.
-• Parla solo con Elite Intel sul tuo PC, e gli comunica solo ciò che aiuta a risolvere una connessione fallita (modello del telefono, versione di Android, tipo di rete), per il rapporto di assistenza di Elite Intel. Nessun account, nessuna pubblicità, nessun tracciamento.
+UN DISPLAY E UN PULSANTE
+• Un pulsante per l'IA della tua nave: pausa/riattiva, o premi per parlare se lo usi sul PC. Parli sempre nel microfono del PC; il telefono non ascolta mai.
+• Non invia mai comandi al gioco e non controlla né il PC né il gioco.
+• Parla solo con Elite Intel sul tuo PC, e oltre a quel pulsante gli comunica solo ciò che aiuta a risolvere una connessione fallita (modello del telefono, versione di Android, tipo di rete), per il rapporto di assistenza di Elite Intel. Nessun account, nessuna pubblicità, nessun tracciamento.
 
 TI SERVE
 • Elite Intel 2.0 o successivo sul tuo PC Windows o Linux.

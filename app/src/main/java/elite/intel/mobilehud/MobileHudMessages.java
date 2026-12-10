@@ -165,6 +165,16 @@ public final class MobileHudMessages {
         return text.substring(0, end).stripTrailing() + CUT;
     }
 
+    /**
+     * Which button the phone shows, and how it looks: Sleep/Wake in hands-free mode, push-to-talk in push-to-talk mode.
+     */
+    static String voice(boolean pushToTalk, boolean asleep) {
+        JsonObject message = message("hud.voice");
+        message.addProperty("mode", pushToTalk ? "ptt" : "handsFree");
+        message.addProperty("asleep", asleep);
+        return message.toString();
+    }
+
     static String ping(long millis) {
         JsonObject message = message("hud.ping");
         message.addProperty("t", millis);
@@ -188,7 +198,7 @@ public final class MobileHudMessages {
      * A message from a phone.
      *
      * @param version       the protocol version the phone speaks
-     * @param type          {@code hud.pair}, {@code hud.hello} or {@code hud.pong}
+     * @param type          {@code hud.pair}, {@code hud.hello}, {@code hud.pong}, {@code hud.sleep} or {@code hud.ptt}
      * @param code          the pairing code, for {@code hud.pair}
      * @param token         the device token, for {@code hud.hello}
      * @param device        the name the phone gives itself, for {@code hud.pair}
@@ -197,9 +207,11 @@ public final class MobileHudMessages {
      * @param diagnostics   what the phone says about itself, for {@code hud.pair} and {@code hud.hello}: kept for the
      *                      support bundle, never acted on. Null when absent, not an object, or longer than
      *                      {@link #DIAGNOSTICS_MAX_CHARS}
+     * @param asleep        the Sleep/Wake gate asked for, for {@code hud.sleep}; null when absent or not a boolean
+     * @param held          the push-to-talk button is down, for {@code hud.ptt}; null when absent or not a boolean
      */
     record ClientMessage(int version, String type, String code, String token, String device, String client,
-                         String clientVersion, JsonObject diagnostics) {
+                         String clientVersion, JsonObject diagnostics, Boolean asleep, Boolean held) {
     }
 
     /**
@@ -234,7 +246,14 @@ public final class MobileHudMessages {
             throw new BadMessage("version is not a number");
         }
         return new ClientMessage(version, type, string(json, "code"), string(json, "token"), string(json, "device"),
-                string(json, "client"), string(json, "clientVersion"), diagnostics(json));
+                string(json, "client"), string(json, "clientVersion"), diagnostics(json), bool(json, "asleep"),
+                bool(json, "held"));
+    }
+
+    private static Boolean bool(JsonObject json, String field) {
+        JsonElement value = json.get(field);
+        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean()) return null;
+        return value.getAsBoolean();
     }
 
     private static JsonObject diagnostics(JsonObject json) {

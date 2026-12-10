@@ -82,10 +82,22 @@ class HudMessagesTest {
     }
 
     @Test
+    fun theVoiceStateParses() {
+        assertEquals(ServerMessage.Voice(VoiceState(pushToTalk = false, asleep = false)),
+            HudMessages.parse(Fixtures.read("voice.json")))
+        assertEquals(ServerMessage.Voice(VoiceState(pushToTalk = true, asleep = true)),
+            HudMessages.parse(Fixtures.read("voice-ptt.json")))
+        assertEquals("a mode this app does not know shows no button", ServerMessage.Unknown("hud.voice"),
+            HudMessages.parse("""{"version":1,"type":"hud.voice","mode":"telepathy"}"""))
+    }
+
+    @Test
     fun theMessagesThisAppSendsAreTheOnesTheProtocolShows() {
         assertSameJson(Fixtures.read("pair.json"), HudMessages.pair("K7Q2-9XFM", "Pixel 7", "1.0.0"))
         assertSameJson(Fixtures.read("hello.json"), HudMessages.hello("b64url-32-random-bytes", "1.0.0"))
         assertSameJson(Fixtures.read("pong.json"), HudMessages.pong(1765000000000L))
+        assertSameJson(Fixtures.read("sleep.json"), HudMessages.sleep(true))
+        assertSameJson(Fixtures.read("ptt.json"), HudMessages.ptt(true))
     }
 
     @Test

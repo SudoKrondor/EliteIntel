@@ -117,6 +117,15 @@ class AppControllerServicesTest {
         }
     }
 
+    /** The phone HUD starts and stops with the services, so a phone shows Elite Intel as not running while they are off. */
+    @Test
+    void thePhoneHudIsAService() {
+        for (TtsProvider mainMouth : TtsProvider.values()) {
+            assertTrue(AppController.buildServices(mainMouth, TtsProvider.SUPERTONIC)
+                    .containsKey(ServiceType.MOBILE_HUD), "mouth=" + mainMouth);
+        }
+    }
+
     /**
      * The brain restart asks this to decide whether the app's own LM Studio must be started or stopped, and a creator
      * that declines - no LM Studio of the app's own - leaves nothing running.

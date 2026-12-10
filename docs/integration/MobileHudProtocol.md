@@ -10,9 +10,16 @@ another client**, for example for iOS. A client written from this document alone
 iOS client ourselves: what differs on Apple's platforms, and the ground rules for someone else's app, are in
 [MobileHudIosClient.md](MobileHudIosClient.md).
 
-**It is display-only.** A client receives and draws. No message a client may send changes anything in Elite Intel,
-starts anything, or reaches the game. The server ignores everything a client sends except the messages listed in
-[Client messages](#client-messages), and closes the connection on anything it does not understand.
+**It is a display, plus VEGA's ears.** A client receives and draws. The only things it may change are the two
+inputs to VEGA the user has a button for on the desktop: the Sleep/Wake gate (hands-free mode) and the
+push-to-talk gate (push-to-talk mode), see [`hud.voice`](#hudvoice). No message a client may send reaches the game,
+presses a key or runs a command: the user still has to speak, at the PC's microphone, for anything to happen.
+The server ignores everything a client sends except the messages listed in [Client messages](#client-messages), and
+closes the connection on anything it does not understand.
+
+These two were added on 2026-12-09, after the Android client's first closed test, without a version change: a
+client that does not know `hud.voice` ignores it, and a client only sends `hud.sleep` or `hud.ptt` once a server has
+sent `hud.voice`, so neither end can surprise an older other end.
 
 ---
 
@@ -20,7 +27,9 @@ starts anything, or reaches the game. The server ignores everything a client sen
 
 - **WebSocket over TLS** (`wss://`), on port **7498**, on the PC's LAN addresses.
 - The server listens **only while the user has turned it on** ("Show the HUD on my phone", in the overlay settings
-  dialog). When it is off, nothing listens, and a connection is refused.
+  dialog) **and Elite Intel's services are running**. Otherwise nothing listens, and a connection is refused.
+  Stopping the services closes every connection with `1001` (going away), not `4005`: to the client it is a lost
+  link, and its retries then find nothing listening - Elite Intel not running.
 - This is a different socket from the partner integration socket on `ws://127.0.0.1:7497`
   ([README.md](README.md)). That one stays on loopback and is not reachable from a phone.
 - Every message is one JSON object, UTF-8, in one text frame, with `"version": 1` and a `type`.
@@ -166,6 +175,26 @@ What the game is doing, as much as a display needs. Sent after the welcome and w
 With `inGame` false, the game is not running or is at its main menu. The Android client then shows its standby
 screen.
 
+### `hud.voice`
+
+Which voice button the client shows, and how. Sent after `hud.state` in the opening burst, and whenever either value
+changes: the user switches push-to-talk on or off in the desktop's settings, or VEGA is put to sleep or woken by
+any means (a phone, the AI tab's button, or a spoken "go to sleep").
+
+```json
+{"version": 1, "type": "hud.voice", "mode": "handsFree", "asleep": false}
+```
+
+- **`mode`** is `handsFree` or `ptt`, and is the desktop's setting: a client never chooses it.
+  - `handsFree`: VEGA listens all the time unless asleep. Show a Sleep/Wake button, answered with
+    [`hud.sleep`](#client-messages).
+  - `ptt`: VEGA hears only while a push-to-talk button is held. Show a push-to-talk button, answered with
+    [`hud.ptt`](#client-messages).
+  - A mode the client does not know: show no button at all.
+- **`asleep`** is whether the Sleep/Wake gate is closed. It means nothing under `ptt`.
+
+A server that never sends `hud.voice` (one older than this message) has no button to offer: show none.
+
 ### `hud.cards`
 
 **Every card that has something to show, in rank order, and which one is live.** Sent after the welcome and whenever
@@ -269,10 +298,32 @@ These are the only messages a client may send. Anything else closes the connecti
 | `hud.pair` | The first message of a pairing connection, optionally with [diagnostics](#diagnostics) |
 | `hud.hello` | The first message of every other connection, optionally with [diagnostics](#diagnostics) |
 | `hud.pong` | In answer to `hud.ping`, echoing its `t` |
+| `hud.sleep` | The Sleep/Wake button was pressed: `asleep` is the state asked for. Only after `hud.voice` said `handsFree` |
+| `hud.ptt` | The push-to-talk button: `held` true on the press and **again every second while it stays down**, false on the release. Only after `hud.voice` said `ptt` |
 
 ```json
 {"version": 1, "type": "hud.pong", "t": 1765000000000}
 ```
+
+```json
+{"version": 1, "type": "hud.sleep", "asleep": true}
+```
+
+```json
+{"version": 1, "type": "hud.ptt", "held": true}
+```
+
+- **`hud.sleep`** works exactly like the AI tab's button: VEGA says "Sleeping." or "I am listening.", and every
+  client hears the new state in a `hud.voice`. A `hud.sleep` for the state VEGA is already in, or one sent under
+  `ptt`, is ignored. Send the state wanted, never a toggle, so two phones pressing at once cannot cancel out.
+- **`hud.ptt`** is one more push-to-talk button beside the user's controller and mouse button: the same beep,
+  the same cut to what VEGA is saying. A press while another button already holds the microphone open changes
+  nothing, and a client's release never closes a microphone a controller holds.
+- **The press is a lease.** The server lets go of a press it has not heard again for **2.5 seconds**, and of every
+  press when the client disconnects. So a phone that drops off the Wi-Fi mid-press closes the microphone within
+  seconds, rather than after the 30 seconds the socket takes to notice. Repeat `held: true` every second while the
+  button is down.
+- A `hud.sleep` with no boolean `asleep`, or a `hud.ptt` with no boolean `held`, closes the connection with `4004`.
 
 ---
 
@@ -287,6 +338,7 @@ The server closes the connection with a WebSocket close code and a reason a clie
 | `4003` | `version` | The two sides speak different protocol versions. The reason names both, so the client can say which one to update |
 | `4004` | `bad message`, or `no hello` | (A bug in the client) |
 | `4005` | `turned off` | The user turned the feature off while the client was connected |
+| `1001` | `services stopped` | The user stopped Elite Intel's services (or is restarting them). Treat it as a lost link and keep retrying |
 
 A close with no code, or a connection that cannot be made at all, is a network problem. The Android client works
 out which one from what it can see and says so. See

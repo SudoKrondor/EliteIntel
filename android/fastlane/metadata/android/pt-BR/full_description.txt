@@ -10,9 +10,10 @@ COMO FUNCIONA
 • O celular se conecta criptografado pelo seu Wi-Fi só a esse PC, e o encontra de novo sozinho se o endereço mudar.
 • Se a conexão cair, a tela diz por quê: sem Wi-Fi, um firewall, o Elite Intel não está aberto.
 
-SÓ UMA TELA
-• Nunca envia comandos nem controla o PC ou o jogo.
-• Só fala com o Elite Intel no seu próprio PC, e só informa a ele o que ajuda a resolver uma conexão que falhou (modelo do celular, versão do Android, tipo de rede), para o relatório de suporte do Elite Intel. Sem conta, sem anúncios, sem rastreamento.
+UMA TELA E UM BOTÃO
+• Um botão para a IA da sua nave: dormir/acordar, ou apertar para falar, se você usa isso no PC. Você continua falando no microfone do PC; o celular nunca escuta.
+• Nunca envia comandos ao jogo nem controla o PC ou o jogo.
+• Só fala com o Elite Intel no seu próprio PC, e além desse botão só informa a ele o que ajuda a resolver uma conexão que falhou (modelo do celular, versão do Android, tipo de rede), para o relatório de suporte do Elite Intel. Sem conta, sem anúncios, sem rastreamento.
 
 VOCÊ PRECISA DE
 • Elite Intel 2.0 ou mais recente no seu PC com Windows ou Linux.

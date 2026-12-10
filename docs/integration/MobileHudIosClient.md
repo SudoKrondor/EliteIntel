@@ -33,7 +33,8 @@ These keep users from confusing your app with ours, and keep everyone clear of F
   `elite-intel-android`.
 - **No Frontier names, logos, fonts or HUD art.** Say in the app and in its listing that it has no link with
   Frontier Developments.
-- **Display only.** The protocol has no message that controls anything, and the server closes the connection on
+- **A display, plus VEGA's ears.** The protocol's only controls are the Sleep/Wake and push-to-talk buttons
+  ([`hud.voice`](MobileHudProtocol.md#hudvoice)). Nothing reaches the game, and the server closes the connection on
   any message it does not list. Do not look for a way around that.
 - **Nothing that names the user** in `diagnostics` (see [Diagnostics](#diagnostics)).
 

@@ -39,9 +39,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  *     <li>{@code c} - recolour the overlay, or put the colours back</li>
  *     <li>{@code n} - turn the page of the bookmarks card, as "next page" does</li>
  *     <li>{@code l} - the next of Elite Intel's languages; the server restarts so the phones hear it in the welcome</li>
+ *     <li>{@code v} - push-to-talk on or off, which swaps the phone's button between Sleep/Wake and push-to-talk</li>
  *     <li>{@code q} - quit</li>
  * </ul>
- * The same role as {@code overlay/test-feed.sh} for the overlay.
+ * The phone's Sleep/Wake button works on a pretend VEGA here, and its push-to-talk presses are printed, so both can be
+ * tried with no microphone behind them. The same role as {@code overlay/test-feed.sh} for the overlay.
  */
 public final class MobileHudDemoServer {
 
@@ -84,8 +86,9 @@ public final class MobileHudDemoServer {
 
         HudFeed feed = new HudFeed(List.of(mission, route, bookmarks), Optional::empty, () -> "CMDR Demo",
                 () -> "Nomad", Map::of);
+        DemoVoice voice = new DemoVoice();
         MobileHudServer server = new MobileHudServer(MobileHudManager.getInstance(), feed, MobileHudServer.PORT,
-                inGame::get, () -> LANGUAGES.get(language.get()), () -> "demo", new MobileHudAdvertiser());
+                inGame::get, () -> LANGUAGES.get(language.get()), () -> "demo", voice, new MobileHudAdvertiser());
         server.start();
         for (int i = 0; i < 50 && !server.state().listening(); i++) Thread.sleep(100);
         if (!server.state().listening()) {
@@ -108,7 +111,7 @@ public final class MobileHudDemoServer {
         }, 2, 12, TimeUnit.SECONDS);
 
         System.out.println("Commands: p = new code, s = game on/off, c = colours, n = next page, l = next language, "
-                + "q = quit");
+                + "v = push-to-talk on/off, q = quit");
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         boolean recoloured = false;
         String line;
@@ -128,12 +131,54 @@ public final class MobileHudDemoServer {
                     server.start();
                     System.out.println("Language " + now);
                 }
+                case "v" -> System.out.println(voice.togglePushToTalk() ? "Push-to-talk on" : "Hands-free");
                 case "q" -> {
                     server.stop();
                     System.exit(0);
                 }
-                default -> System.out.println("p, s, c, n, l or q");
+                default -> System.out.println("p, s, c, n, l, v or q");
             }
+        }
+    }
+
+    /**
+     * A pretend VEGA: the phone's Sleep/Wake works on it, and its push-to-talk is printed.
+     */
+    private static final class DemoVoice implements VoiceControl {
+        private volatile State state = new State(false, false);
+        private volatile java.util.function.Consumer<State> listener = s -> {
+        };
+
+        synchronized boolean togglePushToTalk() {
+            change(new State(!state.pushToTalk(), state.asleep()));
+            return state.pushToTalk();
+        }
+
+        @Override
+        public State state() {
+            return state;
+        }
+
+        @Override
+        public void listen(java.util.function.Consumer<State> changes) {
+            listener = changes;
+        }
+
+        @Override
+        public synchronized void sleep(boolean asleep) {
+            if (state.pushToTalk() || state.asleep() == asleep) return;
+            System.out.println(asleep ? "The phone put VEGA to sleep" : "The phone woke VEGA");
+            change(new State(false, asleep));
+        }
+
+        @Override
+        public void talk(boolean held) {
+            System.out.println(held ? "Push-to-talk HELD" : "Push-to-talk released");
+        }
+
+        private void change(State next) {
+            state = next;
+            listener.accept(next);
         }
     }
 

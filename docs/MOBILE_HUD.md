@@ -6,8 +6,17 @@ We build no iOS client: that is someone else's project, and [integration/MobileH
 is the guide for it.
 
 An Android app that shows the HUD overlay's cards full screen on a phone or tablet next to the commander's
-controls. It is for commanders who like what the overlay tells them but want a clean HUD in the game. It **only
-displays**. It never controls Elite-Intel, never sends a command, never presses a key.
+controls. It is for commanders who like what the overlay tells them but want a clean HUD in the game. It
+**displays, and has one voice button**. It never sends a command, never presses a key, never reaches the game.
+
+**The voice button** (added 2026-12-09, at the first closed testers' demand) works VEGA's input, not the game: in
+hands-free mode it is Sleep/Wake (a tap), in push-to-talk mode it is push-to-talk (held while speaking). Which one is
+the desktop's setting, never the phone's; the desktop has no new setting for it. It sits between the cards and the
+transcript in portrait and above the transcript in landscape, and is always shown once the PC says which one it is.
+A press from another room does nothing useful: the commander still has to speak at the PC's microphone. It is drawn
+like the rest (`VoiceKey`): a cut-corner glass panel with spinning rings, ripples and sparks on a press, a flare when
+it changes, and light running round its rim while a tap waits for the PC's answer. Wire format:
+[`hud.voice`](integration/MobileHudProtocol.md#hudvoice).
 
 ---
 
@@ -172,7 +181,8 @@ ones who turned the overlay off.
 - **A switch**, "Show the HUD on my phone", off by default.
 - **On Windows, while the switch is off,** one sentence on the firewall prompt to come (see
   [Windows Firewall](#windows-firewall)).
-- **Its status**, in plain words, while the switch is on: the addresses and port phones can connect to, which phones
+- **Its status**, in plain words, while the switch is on: that it waits for the services while they are stopped (a
+  phone then sees Elite Intel as not running), the addresses and port phones can connect to, which phones
   are connected now, and any problem it can see: the port taken by another program, no network address, or the last
   phone it turned away and why (see [Signal lost](#signal-lost-and-why)).
 - **A Pair a phone button**, while the switch is on, which opens the pairing dialog with the QR code.
@@ -293,8 +303,10 @@ Slice 2, built 2026-12-06:
   choice or the shipped one, and the overlay tells the feed when the commander changes one (`publishPalette`).
   `HudFeed.recentLines()` keeps the last 6 lines, each with a rising id, for a phone that has just connected.
 - **The phone server, `MobileHudServer`** (package `elite.intel.mobilehud`), separate from `IntegrationSocket`, which
-  stays on loopback. It listens on every interface, port 7498, over TLS, only while the switch is on, and starts with
-  the app if the commander left it on. It carries only the messages in the protocol spec, and closes any connection
+  stays on loopback. It listens on every interface, port 7498, over TLS, only while the switch is on and the services
+  run: it is a service (`AppController`'s `MOBILE_HUD`), so Start/Stop Services starts and stops it, and with the services
+  stopped the phone shows as Elite Intel not running. Stopping the services closes each phone with `1001`, not
+  `4005`, so the phone keeps the cockpit through a restart and otherwise says Elite Intel is not running. It carries only the messages in the protocol spec, and closes any connection
   that sends anything else. It subscribes to the feed only while a paired phone is connected. The message format is
   `MobileHudMessages`, tested against the protocol's example files.
 - **The certificate, `MobileHudIdentity`.** EC P-256, self-signed, valid 30 years, made the first time the switch is

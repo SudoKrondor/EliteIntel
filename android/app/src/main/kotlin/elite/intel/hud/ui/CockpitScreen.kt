@@ -87,12 +87,20 @@ private const val CHROME_ALPHA = 0.32f
 
 /**
  * The cards in a pager, one per page, with the transcript below them (beside them in landscape), over the ambient
- * star field.
+ * star field. The voice button ([VoiceKey]) sits between the cards and the transcript, or above the transcript in
+ * landscape, once the PC has said which one to show.
  *
  * @param goLive raised by each double-tap: go to the live card at once
+ * @param reconnecting the link is being tried again, so the voice button would reach nobody
  */
 @Composable
-fun CockpitScreen(hud: HudSnapshot, goLive: Int, modifier: Modifier = Modifier) {
+fun CockpitScreen(
+    hud: HudSnapshot,
+    goLive: Int,
+    voice: VoiceActions,
+    reconnecting: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     // WHY here and not in the pager: the two layouts are different branches, and state remembered inside one is lost
     // when the phone turns - the commander reading the third card would be thrown back to the first.
@@ -102,11 +110,23 @@ fun CockpitScreen(hud: HudSnapshot, goLive: Int, modifier: Modifier = Modifier) 
         if (landscape) {
             Row(Modifier.fillMaxSize()) {
                 CardPager(hud, goLive, pager, Modifier.weight(0.62f).fillMaxHeight())
-                Transcript(hud.lines, hud.palette, Modifier.weight(0.38f).fillMaxHeight())
+                Column(Modifier.weight(0.38f).fillMaxHeight()) {
+                    hud.voice?.let { state ->
+                        VoiceKey(state, hud.palette, !reconnecting, voice,
+                            Modifier.fillMaxWidth().padding(start = 4.dp, end = SIDE, top = VOICE_KEY_GAP)
+                                .height(VOICE_KEY_HEIGHT))
+                    }
+                    Transcript(hud.lines, hud.palette, Modifier.weight(1f).fillMaxWidth())
+                }
             }
         } else {
             Column(Modifier.fillMaxSize()) {
                 CardPager(hud, goLive, pager, Modifier.weight(1f).fillMaxWidth())
+                hud.voice?.let { state ->
+                    VoiceKey(state, hud.palette, !reconnecting, voice,
+                        Modifier.fillMaxWidth().padding(horizontal = SIDE, vertical = VOICE_KEY_GAP / 2)
+                            .height(VOICE_KEY_HEIGHT))
+                }
                 Transcript(hud.lines, hud.palette, Modifier.fillMaxWidth().height(176.dp))
             }
         }

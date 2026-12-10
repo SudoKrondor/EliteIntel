@@ -21,6 +21,13 @@
     <string name="cockpit_live">AO VIVO</string>
     <string name="cockpit_no_cards">Ainda nada para mostrar. Os cartões aparecem aqui quando o Elite Intel tiver algo para lhe dizer.</string>
     <string name="cockpit_reconnecting">A RELIGAR</string>
+    <!-- The voice button. The first four are the desktop's own words for the same things. -->
+    <string name="voice_sleep">DORMIR</string>
+    <string name="voice_wake">ACORDAR</string>
+    <string name="voice_sleeping">A dormir</string>
+    <string name="voice_push_to_talk">Apertar para falar</string>
+    <string name="voice_talk">FALAR</string>
+    <string name="voice_listening">À escuta</string>
 
     <string name="signal_lost">SEM SINAL</string>
     <string name="lost_retrying">Tenta de novo sozinho. Toque para tentar já.</string>

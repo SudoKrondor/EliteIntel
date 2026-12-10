@@ -93,6 +93,12 @@ class MobileHudMessagesTest {
     }
 
     @Test
+    void theVoiceStateMatchesTheProtocol() {
+        assertMatches("voice.json", MobileHudMessages.voice(false, false));
+        assertMatches("voice-ptt.json", MobileHudMessages.voice(true, true));
+    }
+
+    @Test
     void thePingMatchesTheProtocol() {
         assertMatches("ping.json", MobileHudMessages.ping(1765000000000L));
     }
@@ -113,13 +119,17 @@ class MobileHudMessagesTest {
     void thePhoneMessagesInTheProtocolParse() throws Exception {
         MobileHudMessages.ClientMessage pair = MobileHudMessages.parse(fixture("pair.json"));
         assertEquals(new MobileHudMessages.ClientMessage(1, "hud.pair", "K7Q2-9XFM", null, "Pixel 7",
-                "elite-intel-android", "1.0.0", null), pair);
+                "elite-intel-android", "1.0.0", null, null, null), pair);
 
         MobileHudMessages.ClientMessage hello = MobileHudMessages.parse(fixture("hello.json"));
         assertEquals("hud.hello", hello.type());
         assertEquals("b64url-32-random-bytes", hello.token());
 
         assertEquals("hud.pong", MobileHudMessages.parse(fixture("pong.json")).type());
+        assertEquals(Boolean.TRUE, MobileHudMessages.parse(fixture("sleep.json")).asleep());
+        assertEquals(Boolean.TRUE, MobileHudMessages.parse(fixture("ptt.json")).held());
+        assertNull(MobileHudMessages.parse("{\"version\": 1, \"type\": \"hud.ptt\", \"held\": \"yes\"}").held(),
+                "only a real boolean counts");
 
         MobileHudMessages.ClientMessage told = MobileHudMessages.parse(fixture("hello-diagnostics.json"));
         assertEquals("Google Pixel 7 Pro", told.diagnostics().get("model").getAsString());

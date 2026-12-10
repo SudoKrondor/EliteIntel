@@ -210,6 +210,16 @@ class HudViewModel(app: Application) : AndroidViewModel(app) {
 
     fun isPaired(): Boolean = store.load() != null
 
+    /** The Sleep/Wake button: asks the PC to put VEGA to sleep ([asleep]) or wake her. */
+    fun sleep(asleep: Boolean) {
+        link.sleep(asleep)
+    }
+
+    /** The push-to-talk button went down ([held]) or up. */
+    fun talk(held: Boolean) {
+        link.talk(held)
+    }
+
     /** The next brightness level down, and back to full after the dimmest. */
     fun cycleBrightness() {
         val next = Brightness.next(mutableBrightness.value)

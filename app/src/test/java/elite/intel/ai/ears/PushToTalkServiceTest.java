@@ -268,6 +268,63 @@ class PushToTalkServiceTest {
                 "the unmapped press opened nothing; only the marker did");
     }
 
+    @Test
+    void thePhonesButtonHoldsAndReleasesTheGateWithNoMapping() {
+        configure(true);
+        SystemSession.getInstance().setPushToTalkMouseButton(-1);
+        PushToTalkService.getInstance().start();
+        ui.clear();
+        game.clear();
+
+        DeviceBus.publish(new RemotePushToTalkEvent(true));
+        assertTrue(eventually(() -> ui.sawGate(true)), "the phone opens the gate");
+        assertTrue(game.events.stream().anyMatch(event -> event instanceof TTSInterruptEvent),
+                "and cuts VEGA off at the press, like any other button");
+
+        DeviceBus.publish(new RemotePushToTalkEvent(false));
+        assertTrue(eventually(() -> ui.sawGate(false)), "and its release closes it");
+    }
+
+    /**
+     * The commander holding the mouse button must not be cut short by a phone letting go, and must not hear a
+     * second beep and interrupt from a phone pressed meanwhile.
+     */
+    @Test
+    void thePhoneNeitherReopensNorClosesAGateAnotherButtonHolds() {
+        configure(true);
+        SystemSession.getInstance().setPushToTalkMouseButton(3);
+        PushToTalkService.getInstance().start();
+        DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 3, true));
+        assertTrue(eventually(() -> ui.sawGate(true)));
+        ui.clear();
+
+        DeviceBus.publish(new RemotePushToTalkEvent(true));
+        DeviceBus.publish(new RemotePushToTalkEvent(false));
+        // A marker behind them: the mouse's own release, which must be the only change seen.
+        DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 3, false));
+        assertTrue(eventually(() -> ui.sawGate(false)));
+
+        assertEquals(1, ui.events.stream().filter(event -> event instanceof PttButtonStateEvent).count(),
+                "only the mouse's release moved the gate");
+    }
+
+    @Test
+    void thePhonesButtonDoesNothingWhilePushToTalkIsOff() {
+        configure(false);
+        SystemSession.getInstance().setPushToTalkMouseButton(3);
+        PushToTalkService.getInstance().start();
+        ui.clear();
+
+        DeviceBus.publish(new RemotePushToTalkEvent(true));
+        // The marker: push-to-talk on again, and a mouse press that must arrive behind the phone's.
+        configure(true);
+        DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 3, true));
+        assertTrue(eventually(() -> ui.sawGate(true)));
+
+        assertEquals(1, ui.events.stream().filter(event -> event instanceof PttButtonStateEvent).count(),
+                "a press that arrived with push-to-talk off opened nothing");
+    }
+
     /**
      * DeviceBus dispatches on its own thread, so a publish returns before the service has seen the event.
      */

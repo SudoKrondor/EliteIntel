@@ -138,6 +138,10 @@ final class MobileHudSection {
 
     private static String statusText(MobileHudServer.State state) {
         StringBuilder text = new StringBuilder();
+        if (!state.servicesRunning()) {
+            // WHY first: a problem left from the last start is not what stops a phone now.
+            return getText("overlay.settings.mobile.status.servicesStopped");
+        }
         if (state.problem() == MobileHudServer.Problem.PORT_IN_USE) {
             text.append(getText("overlay.settings.mobile.status.portInUse", String.valueOf(state.port())));
         } else if (state.problem() == MobileHudServer.Problem.FAILED) {

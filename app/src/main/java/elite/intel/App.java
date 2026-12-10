@@ -16,7 +16,6 @@ import elite.intel.gameapi.JournalPreScanner;
 import elite.intel.gameapi.SubscriberRegistration;
 import elite.intel.community.CommunitySync;
 import elite.intel.gameapi.eddn.EddnListener;
-import elite.intel.mobilehud.MobileHudServer;
 import elite.intel.session.LoadSessionEvent;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
@@ -119,10 +118,6 @@ public class App {
         // The daily stats ping, and the massacre sets traded with other installs while the commander shares.
         // Background and silent: the app is whole without it.
         CommunitySync.getInstance().start();
-
-        // The phone HUD, if the commander left it on. On a thread of its own: the WebSocket library must not
-        // initialise on this one during startup (see IntegrationSocket).
-        Thread.ofPlatform().daemon().name("mobile-hud-start").start(() -> MobileHudServer.getInstance().restore());
 
         // Event subscribers
         SubscriberRegistration.registerSubscribers();

@@ -62,6 +62,15 @@ enum class Speaker { AI, USER }
 
 data class HudLine(val id: Long, val speaker: Speaker, val name: String, val text: String)
 
+/**
+ * VEGA's ears, as the PC tells them: the commander's voice mode is the PC's setting, and the phone shows the button
+ * that fits it.
+ *
+ * @param pushToTalk the button holds the microphone open; otherwise it is Sleep/Wake
+ * @param asleep the Sleep/Wake gate is closed; means nothing under push-to-talk
+ */
+data class VoiceState(val pushToTalk: Boolean, val asleep: Boolean)
+
 sealed interface ServerMessage {
     data class Welcome(val serverVersion: String, val language: String, val pc: String) : ServerMessage
     data class Paired(val token: String) : ServerMessage
@@ -72,6 +81,9 @@ sealed interface ServerMessage {
     data class Cards(val live: String?, val cards: List<HudCard>) : ServerMessage
     data class Line(val line: HudLine) : ServerMessage
     data class Ping(val t: Long) : ServerMessage
+
+    /** Which button VEGA's ears give the phone, and how it looks. */
+    data class Voice(val state: VoiceState) : ServerMessage
 
     /** A message this app does not know, from a newer PC. Ignored, as the protocol asks. */
     data class Unknown(val type: String) : ServerMessage
@@ -111,6 +123,7 @@ object HudMessages {
 
                 "hud.line" -> line(json.decodeFromJsonElement<LineDto>(message))
                 "hud.ping" -> ServerMessage.Ping(json.decodeFromJsonElement<PingDto>(message).t)
+                "hud.voice" -> voice(json.decodeFromJsonElement<VoiceDto>(message))
                 else -> ServerMessage.Unknown(type)
             }
         } catch (e: IllegalArgumentException) {
@@ -145,6 +158,20 @@ object HudMessages {
         put("t", t)
     }.toString()
 
+    /** Asks the PC to put VEGA to sleep ([asleep]) or wake her. */
+    fun sleep(asleep: Boolean): String = buildJsonObject {
+        put("version", PROTOCOL_VERSION)
+        put("type", "hud.sleep")
+        put("asleep", asleep)
+    }.toString()
+
+    /** The push-to-talk button is down ([held]), said again every second while it stays down, or up. */
+    fun ptt(held: Boolean): String = buildJsonObject {
+        put("version", PROTOCOL_VERSION)
+        put("type", "hud.ptt")
+        put("held", held)
+    }.toString()
+
     private fun card(dto: CardDto) = HudCard(
         id = dto.id,
         title = dto.title,
@@ -171,6 +198,13 @@ object HudMessages {
             else -> return ServerMessage.Unknown("hud.line")
         }
         return ServerMessage.Line(HudLine(dto.id, speaker, dto.name, dto.text))
+    }
+
+    /** A mode this app does not know shows no button at all, rather than one that would do the wrong thing. */
+    private fun voice(dto: VoiceDto): ServerMessage = when (dto.mode) {
+        "ptt" -> ServerMessage.Voice(VoiceState(pushToTalk = true, asleep = dto.asleep))
+        "handsFree" -> ServerMessage.Voice(VoiceState(pushToTalk = false, asleep = dto.asleep))
+        else -> ServerMessage.Unknown("hud.voice")
     }
 
     /** `RRGGBB` to opaque ARGB, or null for anything else. */
@@ -223,4 +257,7 @@ object HudMessages {
 
     @Serializable
     private data class PingDto(val t: Long = 0)
+
+    @Serializable
+    private data class VoiceDto(val mode: String, val asleep: Boolean = false)
 }

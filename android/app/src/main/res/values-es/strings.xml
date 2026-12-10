@@ -21,6 +21,13 @@
     <string name="cockpit_live">EN VIVO</string>
     <string name="cockpit_no_cards">Nada que mostrar todavía. Las tarjetas aparecen aquí cuando Elite Intel tiene algo que decirte.</string>
     <string name="cockpit_reconnecting">RECONECTANDO</string>
+    <!-- The voice button. The first four are the desktop's own words for the same things. -->
+    <string name="voice_sleep">DORMIR</string>
+    <string name="voice_wake">DESPERTAR</string>
+    <string name="voice_sleeping">En pausa</string>
+    <string name="voice_push_to_talk">Push to Talk</string>
+    <string name="voice_talk">HABLAR</string>
+    <string name="voice_listening">Escuchando</string>
 
     <string name="signal_lost">SIN SEÑAL</string>
     <string name="lost_retrying">Lo reintenta por sí solo. Toca para intentarlo ahora.</string>

@@ -21,6 +21,13 @@
     <string name="cockpit_live">СЕЙЧАС</string>
     <string name="cockpit_no_cards">Пока нечего показать. Карточки появятся здесь, когда Elite Intel будет что вам сообщить.</string>
     <string name="cockpit_reconnecting">ПЕРЕПОДКЛЮЧЕНИЕ</string>
+    <!-- The voice button. The first four are the desktop's own words for the same things. -->
+    <string name="voice_sleep">УСНУТЬ</string>
+    <string name="voice_wake">ПРОСНУТЬСЯ</string>
+    <string name="voice_sleeping">Сплю</string>
+    <string name="voice_push_to_talk">По кнопке</string>
+    <string name="voice_talk">ГОВОРИТЬ</string>
+    <string name="voice_listening">Слушаю</string>
 
     <string name="signal_lost">НЕТ СИГНАЛА</string>
     <string name="lost_retrying">Повторяет попытки сам. Нажмите, чтобы попробовать сейчас.</string>
