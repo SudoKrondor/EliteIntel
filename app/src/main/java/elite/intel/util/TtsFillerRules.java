@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -49,7 +50,7 @@ public final class TtsFillerRules {
      * @param input the (already-produced) speech text; may be null/blank
      * @param lang  the session language whose filler lists to apply
      * @return the input with leading fillers removed and the first letter re-capitalized,
-     * or the original (trimmed) text if removal would empty it or no rules apply
+     * or the original (trimmed) text if there was no filler, removal would empty it, or no rules apply
      */
     public static String stripLeading(String input, Language lang) {
         if (input == null) return "";
@@ -57,9 +58,11 @@ public final class TtsFillerRules {
 
         Pattern pattern = CACHE.computeIfAbsent(lang, TtsFillerRules::build);
         if (pattern == null) return input.trim();
-        if (!pattern.matcher(input).lookingAt()) return input.trim();
+        // WHY only when one was found: text with no filler comes back as it was, its first letter untouched.
+        Matcher opener = pattern.matcher(input);
+        if (!opener.lookingAt()) return input.trim();
 
-        String result = pattern.matcher(input).replaceFirst("").trim();
+        String result = input.substring(opener.end()).trim();
         if (result.isEmpty()) return input.trim(); // never strip the entire message
 
         return Character.toUpperCase(result.charAt(0)) + result.substring(1);

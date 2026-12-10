@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 /**
@@ -32,12 +33,18 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     // WHY not after "Mk.": the split runs before the normalizer, which must see "Cobra Mk. III" whole to read the mark.
     static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)\\s+(?=\\S)";
-    private static final int NUM_STEPS = 6;
+    private static final int NUM_STEPS = 10;
+    private static final float SPEED_MULTIPLIER = 0.85f;
+    /** WHY 200: sherpa splits a longer sentence itself and streams each piece through the callback as it renders. */
     static final int MAX_CHUNK_LENGTH = 200;
-    static final float WSOLA_NEUTRAL_TEMPO = 1f;
-    private static final float WSOLA_NATIVE_PACE = 1f;
-    private static final float MIN_MODEL_PACE = 0.9f;
-    private static final float MAX_MODEL_PACE = 1.5f;
+
+    /**
+     * WHY the model is never asked to go faster than this: above its own pace Supertonic keeps the clip's
+     * length but renders the last word as silence ("Preparing for FTL" came out "Preparing for F" about two
+     * times in three at 1.15, and still about one in ten at 1.0). At its default pace it spoke 45 of 45 whole;
+     * the rest of the pace is added afterwards by {@link TimeStretch}, which keeps the pitch.
+     */
+    private static final float MAX_MODEL_SPEED = SPEED_MULTIPLIER;
 
     private static volatile SupertonicTTS instance;
 
@@ -59,57 +66,35 @@ public class SupertonicTTS extends SherpaOnnxTTS {
     }
 
     @Override
-    protected GeneratedAudio generate(
+    protected void generate(
             OfflineTts tts, String text, int sid, float speed, Language language, Consumer<float[]> onChunk) {
-        return generateAtNativePace(tts, text, sid, speed, language, onChunk);
+        synthesize(tts, text, sid, speed, language, onChunk, null, null);
     }
 
-    GeneratedAudio generateForTest(
-            OfflineTts tts, String text, int sid, float speed, Language language, Consumer<float[]> onChunk) {
-        return generateAtNativePace(tts, text, sid, speed, language, onChunk);
+    /** The pace the model renders at, for the commander's {@link VoiceTuning#pace()}. */
+    static float modelPace(float speed) {
+        return Math.min(speed * SPEED_MULTIPLIER, MAX_MODEL_SPEED);
     }
 
-    GeneratedAudio generateForTest(
-            OfflineTts tts, String text, int sid, float speed, Language language,
-            Consumer<float[]> onChunk, Consumer<float[]> onRawChunk, int seed) {
-        return generateAtNativePace(tts, text, sid, speed, language, onChunk, onRawChunk, seed);
+    /** How much {@link TimeStretch} speeds the model's audio up afterwards: 1 when the model alone is fast enough. */
+    static double stretchRate(float speed) {
+        return speed * SPEED_MULTIPLIER / modelPace(speed);
     }
 
-    static float toModelPace(float speed) {
-        return MIN_MODEL_PACE + (speed - 1f) * (MAX_MODEL_PACE - MIN_MODEL_PACE);
-    }
-
-    static float nativeModelPace() {
-        return WSOLA_NATIVE_PACE;
-    }
-
-    static float wsolaTempo(float speed) {
-        return toModelPace(speed) / WSOLA_NATIVE_PACE;
-    }
-
-    static boolean shouldUseWsola(float speed) {
-        return Math.abs(wsolaTempo(speed) - WSOLA_NEUTRAL_TEMPO) > 1e-6f;
-    }
-
-    private GeneratedAudio generateAtNativePace(
-            OfflineTts tts, String text, int sid, float speed, Language language, Consumer<float[]> onChunk) {
-        return generateAtNativePace(tts, text, sid, speed, language, onChunk, null);
-    }
-
-    private GeneratedAudio generateAtNativePace(
-            OfflineTts tts, String text, int sid, float speed, Language language,
-            Consumer<float[]> onChunk, Consumer<float[]> onRawChunk) {
-        return generateAtNativePace(tts, text, sid, speed, language, onChunk, onRawChunk, null);
-    }
-
-    private GeneratedAudio generateAtNativePace(
-            OfflineTts tts, String text, int sid, float speed, Language language,
-            Consumer<float[]> onChunk, Consumer<float[]> onRawChunk, Integer seed) {
-        boolean timeStretch = shouldUseWsola(speed);
-        float modelPace = nativeModelPace();
+    /**
+     * Renders one sentence, handing {@code onChunk} each piece sherpa streams, its silent edges trimmed and its
+     * pace raised to the commander's. Package-private for the listening harness ({@code SupertonicTTSAudioTest}),
+     * which also watches the untrimmed pieces ({@code onRawChunk}) and fixes the noise ({@code seed}); production
+     * passes null for both.
+     *
+     * <p>WHY each piece is stretched on its own: after {@link ChunkSilenceTrimmer} every piece starts and ends in
+     * its kept near-silence, so a seam there cannot be heard, and the pieces need no shared state.
+     */
+    GeneratedAudio synthesize(OfflineTts tts, String text, int sid, float speed, Language language,
+                              Consumer<float[]> onChunk, Consumer<float[]> onRawChunk, Integer seed) {
         GenerationConfig genConfig = new GenerationConfig();
         genConfig.setSid(sid);
-        genConfig.setSpeed(modelPace);
+        genConfig.setSpeed(modelPace(speed));
         genConfig.setNumSteps(NUM_STEPS);
         Map<String, String> extra = new HashMap<>();
         extra.put("lang", supertonicLangCode(language));
@@ -119,30 +104,27 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         }
         genConfig.setExtra(extra);
         int sampleRate = tts.getSampleRate();
-        GeneratedAudio audio;
-        if (timeStretch) {
-            double tempo = wsolaTempo(speed);
-            try (SupertonicWsolaStream wsola = new SupertonicWsolaStream(tempo, sampleRate, samples -> {
-                onChunk.accept(samples);
-            })) {
-                audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
-                    if (onRawChunk != null) {
-                        onRawChunk.accept(samples);
-                    }
-                    wsola.write(ChunkSilenceTrimmer.trimEdges(samples, sampleRate));
-                });
+        double rate = stretchRate(speed);
+        // WHY caught here: the callback runs inside native code, and a Java exception thrown back into it leaves
+        // sherpa running with an exception pending. The first failure is kept, later pieces are dropped, and it
+        // is rethrown once sherpa has returned.
+        AtomicReference<RuntimeException> failure = new AtomicReference<>();
+        GeneratedAudio audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
+            if (failure.get() != null) {
+                return;
             }
-        } else {
-            audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
+            try {
                 if (onRawChunk != null) {
                     onRawChunk.accept(samples);
                 }
                 float[] trimmed = ChunkSilenceTrimmer.trimEdges(samples, sampleRate);
-                onChunk.accept(trimmed);
-            });
-        }
-        if (audio == null || audio.getSamples() == null || audio.getSamples().length == 0) {
-            throw new IllegalStateException("Supertonic returned empty audio for text: " + text);
+                onChunk.accept(TimeStretch.speedUp(trimmed, sampleRate, rate));
+            } catch (RuntimeException e) {
+                failure.set(e);
+            }
+        });
+        if (failure.get() != null) {
+            throw failure.get();
         }
         return audio;
     }
@@ -154,6 +136,11 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         return language == Language.RU ? RussianStress.mark(normalized) : normalized;
     }
 
+    /**
+     * Split only on sentence-ending punctuation. Keeping comma clauses together lets Supertonic control the
+     * comma pause through its own prosody instead of adding a queue boundary and gap. A sentence too long to
+     * wait for is split by sherpa ({@link #MAX_CHUNK_LENGTH}) and streamed piece by piece.
+     */
     @Override
     protected String sentenceBoundary() {
         return SENTENCE_BOUNDARY;

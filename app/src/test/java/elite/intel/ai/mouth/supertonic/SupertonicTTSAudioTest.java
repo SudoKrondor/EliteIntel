@@ -133,7 +133,7 @@ class SupertonicTTSAudioTest {
             int generatedSampleCount;
             try {
                 generationStartedNanos.set(System.nanoTime());
-                GeneratedAudio generated = tts.generateForTest(
+                GeneratedAudio generated = tts.synthesize(
                         engine,
                         modelSentence,
                         voice.getSid(),
@@ -275,9 +275,8 @@ class SupertonicTTSAudioTest {
             long rawBytes, long trimmedBytes, long writtenBytes, int partialWriteCount,
             int generatedSampleCount) {
         System.out.printf(Locale.ROOT,
-                "Audio test input speed=%.1f Sherpa pace=%.2f WSOLA tempo=%.3f active=%s%n",
-                speed, SupertonicTTS.nativeModelPace(), SupertonicTTS.wsolaTempo(speed),
-                SupertonicTTS.shouldUseWsola(speed));
+                "Audio test input speed=%.1f Sherpa pace=%.2f stretch rate=%.3f%n",
+                speed, SupertonicTTS.modelPace(speed), SupertonicTTS.stretchRate(speed));
         int codePoints = modelSentence.codePointCount(0, modelSentence.length());
         String splitNote = codePoints > SupertonicTTS.MAX_CHUNK_LENGTH
                 ? " (Sherpa splits internally)"

@@ -7,6 +7,7 @@ import elite.intel.i18n.Language;
 import java.math.BigDecimal;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 
 /**
  * A number written the way it is said aloud, in one of the languages we ship - 1320 as
@@ -33,6 +34,9 @@ public final class NumberWords {
      * typesetters. It is invisible in print and meaningless to a voice, so it comes straight back out.
      */
     private static final char SOFT_HYPHEN = '­';
+    /** A component seam where the word before it ends in a consonant and the next begins with a vowel. */
+    private static final Pattern ITALIAN_ELISION =
+            Pattern.compile("(?<=[^aeiouàèéìòù\\s])" + SOFT_HYPHEN + "(?=[aeiouàèéìòù])");
 
     /**
      * Enough for the one and two decimal places the credit rounding produces, and no more: the point of the
@@ -143,6 +147,12 @@ public final class NumberWords {
         if (spelled.indexOf(SOFT_HYPHEN) < 0) {
             return spelled;
         }
-        return spelled.replace(String.valueOf(SOFT_HYPHEN), italianComponentSpaces ? " " : "");
+        if (!italianComponentSpaces) {
+            return spelled.replace(String.valueOf(SOFT_HYPHEN), "");
+        }
+        // WHY an elision stays joined: ICU marks the seam in "vent-uno" and "cent-otto" too, and "vent" or
+        // "cent" alone is no word. The tens and the hundred drop their vowel only before a vowel.
+        String elisionsJoined = ITALIAN_ELISION.matcher(spelled).replaceAll("");
+        return elisionsJoined.replace(String.valueOf(SOFT_HYPHEN), " ");
     }
 }

@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ChunkSilenceTrimmerTest {
 
@@ -20,9 +19,20 @@ class ChunkSilenceTrimmerTest {
 
         assertEquals(630, trimmed.length);
         assertEquals(0.0f, trimmed[14]);
-        assertTrue(trimmed[15] < 0.01f);
-        assertEquals(0.1f, trimmed[44], 0.0001f);
         assertEquals(0.1f, trimmed[trimmed.length - 16]);
+    }
+
+    @Test
+    void leavesTheOnsetOfSpeechAtFullLevel() {
+        int sampleRate = 1000;
+        float[] samples = new float[sampleRate];
+        for (int i = 200; i < 800; i++) {
+            samples[i] = 0.1f;
+        }
+
+        float[] trimmed = ChunkSilenceTrimmer.trimEdges(samples, sampleRate);
+
+        assertEquals(0.1f, trimmed[15], "the first sample of speech must not be faded");
     }
 
     @Test
