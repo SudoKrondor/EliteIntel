@@ -6,8 +6,8 @@ import java.util.Arrays;
  * Speeds mono speech up without changing its pitch (WSOLA: waveform-similarity overlap-add).
  * <p>
  * Supertonic drops the end of a sentence when it is asked to speak faster than its own pace - the clip keeps
- * its length, but the last word comes out as silence (see {@link SupertonicTTS#generate}). So the model speaks
- * at a pace it renders whole, and this brings the result up to the pace the commander asked for.
+ * its length, but the last word comes out as silence (see {@code SupertonicTTS.MAX_MODEL_SPEED}). So the model
+ * speaks at most at its own pace, and this brings the result up to the pace the commander asked for.
  */
 final class TimeStretch {
 

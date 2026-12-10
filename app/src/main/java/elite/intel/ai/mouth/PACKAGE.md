@@ -220,9 +220,12 @@ What differs:
 - **Russian gets its stress
   marked** (`supertonic/stress/RussianStress`, last step of `textForSynthesis`, `RU` only). Supertonic guesses Russian stress from the letters and gets homographs wrong (`голоса`: го́лоса / голоса́). A combining acute (U+0301) after the vowel moves it, because the model decomposes its input and learned that token from é and á. A Java port of RUAccent's tiny pipeline (`Accentuator`) puts one on every word, and ё back where it was dropped (`все` -> `всё`): ё dictionary and model, then homographs judged against the sentence, then the stress dictionary or the character model. Models and dictionaries live in `distribution/tts/ruaccent-tiny2.1` (MIT), load once - at `buildOfflineTts` when the commander or the game client is Russian, else on first use - in about a second, and cost a few ms a sentence. The port only inserts marks and ё: RUAccent's own pipeline deletes characters it does not know and reflows spacing. Missing or failing models fail open to unmarked text, logged.
   `AccentuatorTest` pins the port to the Python original's output.
-- **Ten diffusion steps** (`NUM_STEPS`, raised from 8 on 2026-10-25), at a `SPEED_MULTIPLIER` of 0.85, which is also
-  the fastest the model is asked to go (`MAX_MODEL_SPEED`): faster, it drops the last word. The rest of the voice's
-  pace is added to each streamed piece by `TimeStretch`, which keeps the pitch.
+- **Ten diffusion steps** (`NUM_STEPS`, raised from 8 on 2026-10-25). The voice's pace times a `SPEED_MULTIPLIER` of
+  0.85 is the pace asked for. The model renders it itself up to its own pace, 1.0 (`MAX_MODEL_SPEED`): slower, it
+  repeats and swallows more words, faster, it drops the last word. Above 1.0 the rest is added to each streamed
+  piece by `TimeStretch`, which keeps the pitch, so nothing is ever slowed down after rendering.
+  `./gradlew app:supertonicSeedBenchmark` measures such settings: it scores renders over many seeds by the words
+  Parakeet hears swallowed or added.
 - **Each voice is tuned on its
   own** (`VoiceTuning`: speed, a 0-150% volume trim on top of the Voice/Radio level, and a six-band `VoiceEqualizer` - low shelf, four peaks, high shelf, ±12 dB). The settings live in the shared
   `supertonic_voice_tuning` table (migration `12016`, one row per tuned voice) and are read through
