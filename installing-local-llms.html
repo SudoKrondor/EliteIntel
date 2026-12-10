@@ -1,103 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Choose your LLM  EliteIntel</title>
-    <meta name="description" content="Elite Intel needs a language model (LLM) to understand your commands and answer your questions.">
-    <link rel="canonical" href="https://www.elite-intel.org/installing-local-llms.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/installing-local-llms.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/installing-local-llms.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/installing-local-llms.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/installing-local-llms.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/installing-local-llms.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/installing-local-llms.html">
-    <meta property="og:title" content="Choose your LLM  EliteIntel">
-    <meta property="og:description" content="Elite Intel needs a language model (LLM) to understand your commands and answer your questions.">
-    <meta property="og:url" content="https://www.elite-intel.org/installing-local-llms.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose your LLM · Elite Intel</title>
+<meta name="description" content="Elite Intel needs a language model (LLM) to understand your commands and answer your questions.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/installing-local-llms.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/installing-local-llms.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/installing-local-llms.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/installing-local-llms.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/installing-local-llms.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/installing-local-llms.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/installing-local-llms.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/installing-local-llms.html">
+<meta property="og:title" content="Choose your LLM · Elite Intel">
+<meta property="og:description" content="Elite Intel needs a language model (LLM) to understand your commands and answer your questions.">
+<meta property="og:url" content="https://www.elite-intel.org/installing-local-llms.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><span class="locale-current">EN</span><a href="fr/installing-local-llms.html" class="locale-link">FR</a><a href="es/installing-local-llms.html" class="locale-link">ES</a><a href="de/installing-local-llms.html" class="locale-link">DE</a><a href="uk/installing-local-llms.html" class="locale-link">UK</a><a href="ru/installing-local-llms.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-lab" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="installing-local-llms.html" class="active">LLM Lab</a>
+      <a href="General-Operation.html">How Do I…?</a>
+      <a href="index.html#community">Community</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Language">EN</summary><div class="lang-list"><span class="on">EN <small>English</small></span><a href="fr/installing-local-llms.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="es/installing-local-llms.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="de/installing-local-llms.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="uk/installing-local-llms.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="ru/installing-local-llms.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">User Interface</a><a href="UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="UI-Color-Themes.html" class="sub">Color Themes</a><a href="UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="UI-Bindings-Tab.html" class="sub">BindForge Tab</a><a href="UI-Settings-Tab.html" class="sub">Services Tab</a><a href="UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="UI-HUD-Overlay.html" class="sub">HUD Overlay</a></div></details>
+    <details class="sec-lab" open><summary>LLM Lab</summary><div class="grp"><a href="installing-local-llms.html" class="active" aria-current="page">Choose your LLM</a><a href="cloud-llm-options.html" class="sub">Cloud LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="General-Operation.html">General Operation</a><a href="AllCommands.html">All Commands &amp; Queries</a><a href="Obscure-System-Commands.html">System Commands</a><a href="Custom-Commands.html">Make Your Own Commands</a><a href="TradeRoutePlotting.html">Trade &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Privacy Policy</a><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="Contact.html">Contact Developer</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="installing-local-llms.html">LLM Lab</a><span>/</span><span class="here">Choose your LLM</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">LLM Lab</span>
+      <h1>Choose your LLM</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="images/elite-logo.png" class="inline" height="20" alt=""> Home</a>
-            <a href="test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">App</div>
-            <a href="Installation.html" class="nav-link"><img src="images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> User Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Vega Tab</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="images/commander.png" class="inline" height="20" alt=""> Commander Tab</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="images/themes.png" class="inline" height="20" alt=""> Color Themes</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="images/actions.png" class="inline" height="20" alt=""> Actions Tab</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="images/keyboard.png" class="inline" height="20" alt=""> BindForge Tab</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="images/services.png" class="inline" height="20" alt=""> Services Tab</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="images/speaker.png" class="inline" height="20" alt=""> Jukebox Tab</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="images/stats.png" class="inline" height="20" alt=""> Stats Tab</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> HUD Overlay</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link active"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> Choose your LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Cloud LLM</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Headless Ubuntu Server</a>
-
-            <div class="nav-section">How Do I…?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> General Operation</a>
-            <a href="AllCommands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> All Commands &amp; Queries</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> System Commands</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Make Your Own Commands</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Trade &amp; Profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Search the Galaxy</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Discovery &amp; ExoBiology</a>
-            <a href="Colonisation.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Pirate Missions</a>
-
-            <div class="nav-section">Community</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="images/communications.png" class="inline" height="20" alt=""> Matrix Chat ↗</a>
-            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ New to Matrix? Start here</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Privacy Policy</a>
-            <a href="Contact.html" class="nav-link">📧 Contact Developer</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>Choose your LLM</h1>
 <p>Elite Intel needs a language model (LLM) to understand your commands and answer your questions.
 There are two ways to get one, and both are set up in <strong>Services → AI Services → Language Model (LLM)</strong>:</p>
 <table>
@@ -121,7 +93,7 @@ There are two ways to get one, and both are set up in <strong>Services → AI Se
 </tbody></table>
 <p><img src="images/llm-setup.png" alt="LLM setup"></p>
 <hr>
-<h2>Option 1: Local (LM Studio)</h2>
+<h2 id="option-1-local-lm-studio">Option 1: Local (LM Studio)<a class="anchor" href="#option-1-local-lm-studio" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The left side of the panel, <strong>LMStudio Setup</strong>:</p>
 <table>
 <thead>
@@ -141,7 +113,7 @@ There are two ways to get one, and both are set up in <strong>Services → AI Se
 </tbody></table>
 <p>LM Studio is the only local inference server Elite Intel supports, and <code>google/gemma-4-e4b</code> is the
 only supported local model. There are two ways to run it.</p>
-<h3>On your gaming PC: Elite Intel sets it up</h3>
+<h3 id="on-your-gaming-pc-elite-intel-sets-it-up">On your gaming PC: Elite Intel sets it up<a class="anchor" href="#on-your-gaming-pc-elite-intel-sets-it-up" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>If your PC can run the game and the model together, a button appears under the <strong>LMStudio Setup</strong> fields.
 Press <strong>Install LM Studio</strong>, and Elite Intel:</p>
 <ol>
@@ -170,7 +142,7 @@ does not work for you, the <a href="AMD-RX-7800XT-LLM-Setup.html">AMD guide</a> 
 <p>Already have LM Studio? The button says <strong>Set up LM Studio</strong> instead. It adds the model and fills in the
 fields, and leaves your LM Studio otherwise exactly as it is: Elite Intel never starts, stops or removes an
 LM Studio you installed yourself.</p>
-<h3>On a second PC: set it up yourself</h3>
+<h3 id="on-a-second-pc-set-it-up-yourself">On a second PC: set it up yourself<a class="anchor" href="#on-a-second-pc-set-it-up-yourself" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>If your gaming PC can&#39;t hold the game and the model together, run LM Studio on another PC on your network
 that runs nothing but the model, and put that PC&#39;s address in <strong>Address</strong>. The gaming PC then does no
 inference work.</p>
@@ -206,7 +178,7 @@ useful.</li>
 <td>AMD-specific setup</td>
 </tr>
 </tbody></table>
-<h3>Why <code>google/gemma-4-e4b</code> specifically?</h3>
+<h3 id="why-googlegemma-4-e4b-specifically">Why <code>google/gemma-4-e4b</code> specifically?<a class="anchor" href="#why-googlegemma-4-e4b-specifically" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Elite Intel is a command parser and data analysis tool, not a conversational chatbot. Writing
 natural-sounding banter is not enough. The model has to work out the right action from what you
 said, analyse game data, and return structured results instead of an essay or HTML. Not every model
@@ -223,7 +195,7 @@ support function calling, so it cannot run the companion and no longer works wit
 you are following an older guide, ignore it and install <code>google/gemma-4-e4b</code>.</p>
 </blockquote>
 <hr>
-<h2>Option 2: Cloud</h2>
+<h2 id="option-2-cloud">Option 2: Cloud<a class="anchor" href="#option-2-cloud" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The right side of the panel, <strong>Cloud Setup</strong>:</p>
 <ol>
 <li>Pick your provider from the <strong>Provider</strong> list.</li>
@@ -264,7 +236,7 @@ Elite Intel picks the right one for your provider.</p>
 </tbody></table>
 <p>How to get a key from each provider: <a href="cloud-llm-options.html">Cloud LLM setup</a>.</p>
 <hr>
-<h2>Which one should I use?</h2>
+<h2 id="which-one-should-i-use">Which one should I use?<a class="anchor" href="#which-one-should-i-use" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>Run LM Studio locally if:</strong></p>
 <ul>
 <li>Your gaming PC has 24 GB of video memory on one card (an RTX 3090 or better), or about 20 GB across two
@@ -281,19 +253,44 @@ or more: Elite Intel sets it up for you</li>
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Previous / Next">
+      <a class="panel prev" href="UI-HUD-Overlay.html"><div class="panel-in"><small>← Previous</small><b>HUD Overlay</b></div></a>
+      <a class="panel next" href="cloud-llm-options.html"><div class="panel-in"><small>Next →</small><b>Cloud LLM</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <ol><li><a href="#option-1-local-lm-studio" class="h2">Option 1: Local (LM Studio)</a></li><li><a href="#on-your-gaming-pc-elite-intel-sets-it-up" class="h3">On your gaming PC: Elite Intel sets it up</a></li><li><a href="#on-a-second-pc-set-it-up-yourself" class="h3">On a second PC: set it up yourself</a></li><li><a href="#why-googlegemma-4-e4b-specifically" class="h3">Why google/gemma-4-e4b specifically?</a></li><li><a href="#option-2-cloud" class="h2">Option 2: Cloud</a></li><li><a href="#which-one-should-i-use" class="h2">Which one should I use?</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">User Interface</a></li><li><a href="AllCommands.html">All Commands &amp; Queries</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="installing-local-llms.html">Choose your LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
 </body>
 </html>

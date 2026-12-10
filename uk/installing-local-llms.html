@@ -1,103 +1,75 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вибір LLM  EliteIntel</title>
-    <meta name="description" content="Elite Intel потрібна мовна модель (LLM), щоб розуміти ваші команди й відповідати на запитання.">
-    <link rel="canonical" href="https://www.elite-intel.org/uk/installing-local-llms.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/installing-local-llms.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/installing-local-llms.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/installing-local-llms.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/installing-local-llms.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/installing-local-llms.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/installing-local-llms.html">
-    <meta property="og:title" content="Вибір LLM  EliteIntel">
-    <meta property="og:description" content="Elite Intel потрібна мовна модель (LLM), щоб розуміти ваші команди й відповідати на запитання.">
-    <meta property="og:url" content="https://www.elite-intel.org/uk/installing-local-llms.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вибір LLM · Elite Intel</title>
+<meta name="description" content="Elite Intel потрібна мовна модель (LLM), щоб розуміти ваші команди й відповідати на запитання.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/installing-local-llms.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/installing-local-llms.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/installing-local-llms.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/installing-local-llms.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/installing-local-llms.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/installing-local-llms.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/installing-local-llms.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/installing-local-llms.html">
+<meta property="og:title" content="Вибір LLM · Elite Intel">
+<meta property="og:description" content="Elite Intel потрібна мовна модель (LLM), щоб розуміти ваші команди й відповідати на запитання.">
+<meta property="og:url" content="https://www.elite-intel.org/uk/installing-local-llms.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../installing-local-llms.html" class="locale-link">EN</a><a href="../fr/installing-local-llms.html" class="locale-link">FR</a><a href="../es/installing-local-llms.html" class="locale-link">ES</a><a href="../de/installing-local-llms.html" class="locale-link">DE</a><span class="locale-current">UK</span><a href="../ru/installing-local-llms.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-lab" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="installing-local-llms.html" class="active">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../installing-local-llms.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/installing-local-llms.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/installing-local-llms.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/installing-local-llms.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/installing-local-llms.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a></div></details>
+    <details class="sec-lab" open><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html" class="active" aria-current="page">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="installing-local-llms.html">LLM-лабораторія</a><span>/</span><span class="here">Обрати LLM</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">LLM-лабораторія</span>
+      <h1>Вибір LLM</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Головна</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Застосунок</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Встановлення</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Інтерфейс</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Вкладка «Вега»</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Вкладка «Командир»</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Колірні теми</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Вкладка «Дії»</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Вкладка «Сервіси»</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Вкладка «Музика»</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Вкладка «Статистика»</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-накладка</a>
-
-            <div class="nav-section">Вікі</div>
-            <a href="installing-local-llms.html" class="nav-link active"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Обрати LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Хмарний LLM</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Сервер Ubuntu без GUI</a>
-
-            <div class="nav-section">Як це зробити?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Загальне використання</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Всі команди</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Системні команди</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Власні команди</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Торгівля та прибуток</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Пошук по галактиці</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Дослідження</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Колонізація</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Навігація</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Піратські місії</a>
-
-            <div class="nav-section">Спільнота</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Чат Matrix ↗</a>
-            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ Уперше в Matrix? Почніть тут</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Політика конфіденційності</a>
-            <a href="Contact.html" class="nav-link">📧 Зв&#39;язатися з розробником</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>Вибір LLM</h1>
 <p>Elite Intel потрібна мовна модель (LLM), щоб розуміти ваші команди й відповідати на запитання.
 Підключити її можна двома способами, і обидва налаштовуються в розділі <strong>Сервіси → Сервіси
 ШІ → Мовна модель (LLM)</strong>:</p>
@@ -122,7 +94,7 @@
 </tbody></table>
 <p><img src="../images/llm-setup.png" alt="Налаштування LLM"></p>
 <hr>
-<h2>Варіант 1: локально (LM Studio)</h2>
+<h2 id="варіант-1-локально-lm-studio">Варіант 1: локально (LM Studio)<a class="anchor" href="#варіант-1-локально-lm-studio" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ліва частина панелі, <strong>LMStudio</strong>:</p>
 <table>
 <thead>
@@ -142,7 +114,7 @@
 </tbody></table>
 <p>LM Studio — єдиний локальний сервер інференції, який підтримує Elite Intel, а
 <code>google/gemma-4-e4b</code> — єдина підтримувана локальна модель.</p>
-<h3>На ігровому ПК: Elite Intel усе налаштує сам</h3>
+<h3 id="на-ігровому-пк-elite-intel-усе-налаштує-сам">На ігровому ПК: Elite Intel усе налаштує сам<a class="anchor" href="#на-ігровому-пк-elite-intel-усе-налаштує-сам" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Якщо ваш ПК тягне гру й модель одночасно, під полями <strong>LMStudio</strong> з&#39;являється кнопка. Натисніть
 <strong>Встановити LM Studio</strong>, і Elite Intel:</p>
 <ol>
@@ -171,7 +143,7 @@ LM Studio — безкоштовна програма від Element Labs, а н
 <p>Уже маєте LM Studio? Тоді кнопка називається <strong>Налаштувати LM Studio</strong>. Вона додасть модель і заповнить поля,
 а в усьому іншому залишить ваш LM Studio як є: Elite Intel ніколи не запускає, не зупиняє й не видаляє
 LM Studio, який ви встановили самі.</p>
-<h3>На другому ПК: налаштуйте самі</h3>
+<h3 id="на-другому-пк-налаштуйте-самі">На другому ПК: налаштуйте самі<a class="anchor" href="#на-другому-пк-налаштуйте-самі" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Якщо ігровий ПК не вміщує гру й модель разом, запустіть LM Studio на іншому ПК у мережі, який зайнятий лише
 моделлю, і вкажіть його адресу в полі <strong>Адреса</strong>. Тоді ігровий ПК зовсім не займається інференцією.</p>
 <p>ПК для LLM потрібно:</p>
@@ -182,7 +154,7 @@ LM Studio, який ви встановили самі.</p>
 </ul>
 <p>Довідкова таблиця з відеокарт від <strong>Kevin Rank</strong>:
 <a href="https://docs.google.com/spreadsheets/d/1ZyPgTvlVg7ueemHEV-3J3j3tAynShIyxTs8rd59rips/edit?usp=sharing">Довідник з GPU</a></p>
-<h3>Посібники зі встановлення</h3>
+<h3 id="посібники-зі-встановлення">Посібники зі встановлення<a class="anchor" href="#посібники-зі-встановлення" aria-hidden="true" tabindex="-1">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -207,7 +179,7 @@ LM Studio, який ви встановили самі.</p>
 <td>Встановлення без GUI на окрему машину для інференції</td>
 </tr>
 </tbody></table>
-<h3>Чому саме <code>google/gemma-4-e4b</code>?</h3>
+<h3 id="чому-саме-googlegemma-4-e4b">Чому саме <code>google/gemma-4-e4b</code>?<a class="anchor" href="#чому-саме-googlegemma-4-e4b" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Elite Intel — це парсер команд та інструмент аналізу даних, а не чат-бот для розмов. Уміння
 природно підтримувати розмову недостатньо. Модель має за вашими словами визначити потрібну дію,
 проаналізувати ігрові дані й повернути структурований результат, а не твір чи HTML. Не всі моделі
@@ -225,7 +197,7 @@ Elite Intel. Якщо ви дотримуєтеся старого посібн�
 <code>google/gemma-4-e4b</code>.</p>
 </blockquote>
 <hr>
-<h2>Варіант 2: хмара</h2>
+<h2 id="варіант-2-хмара">Варіант 2: хмара<a class="anchor" href="#варіант-2-хмара" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Права частина панелі, <strong>Хмарне налаштування</strong>:</p>
 <ol>
 <li>Оберіть провайдера у списку <strong>Провайдер</strong>.</li>
@@ -266,7 +238,7 @@ Elite Intel. Якщо ви дотримуєтеся старого посібн�
 </tbody></table>
 <p>Як отримати ключ у кожного провайдера: <a href="cloud-llm-options.html">Налаштування хмарної LLM</a>.</p>
 <hr>
-<h2>Що обрати?</h2>
+<h2 id="що-обрати">Що обрати?<a class="anchor" href="#що-обрати" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>Запускайте LM Studio локально, якщо:</strong></p>
 <ul>
 <li>на ігровому ПК 24 ГБ відеопам&#39;яті на одній карті (RTX 3090 або краща) чи близько 20 ГБ на двох і більше:
@@ -283,19 +255,44 @@ Elite Intel усе налаштує сам</li>
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="UI-HUD-Overlay.html"><div class="panel-in"><small>← Назад</small><b>HUD-накладка</b></div></a>
+      <a class="panel next" href="cloud-llm-options.html"><div class="panel-in"><small>Далі →</small><b>Хмарний LLM</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#варіант-1-локально-lm-studio" class="h2">Варіант 1: локально (LM Studio)</a></li><li><a href="#на-ігровому-пк-elite-intel-усе-налаштує-сам" class="h3">На ігровому ПК: Elite Intel усе налаштує сам</a></li><li><a href="#на-другому-пк-налаштуйте-самі" class="h3">На другому ПК: налаштуйте самі</a></li><li><a href="#посібники-зі-встановлення" class="h3">Посібники зі встановлення</a></li><li><a href="#чому-саме-googlegemma-4-e4b" class="h3">Чому саме google/gemma-4-e4b?</a></li><li><a href="#варіант-2-хмара" class="h2">Варіант 2: хмара</a></li><li><a href="#що-обрати" class="h2">Що обрати?</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
 </body>
 </html>

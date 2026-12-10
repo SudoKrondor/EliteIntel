@@ -1,103 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer vos propres commandes  EliteIntel</title>
-    <meta name="description" content="Une commande perso est une macro : une liste d&#39;étapes — appuis de touches, pauses, texte saisi,">
-    <link rel="canonical" href="https://www.elite-intel.org/fr/Custom-Commands.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Custom-Commands.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Custom-Commands.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Custom-Commands.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Custom-Commands.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Custom-Commands.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Custom-Commands.html">
-    <meta property="og:title" content="Créer vos propres commandes  EliteIntel">
-    <meta property="og:description" content="Une commande perso est une macro : une liste d&#39;étapes — appuis de touches, pauses, texte saisi,">
-    <meta property="og:url" content="https://www.elite-intel.org/fr/Custom-Commands.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer vos propres commandes · Elite Intel</title>
+<meta name="description" content="Une commande perso est une macro : une liste d&#39;étapes — appuis de touches, pauses, texte saisi,">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/Custom-Commands.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Custom-Commands.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Custom-Commands.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Custom-Commands.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Custom-Commands.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Custom-Commands.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Custom-Commands.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/Custom-Commands.html">
+<meta property="og:title" content="Créer vos propres commandes · Elite Intel">
+<meta property="og:description" content="Une commande perso est une macro : une liste d&#39;étapes — appuis de touches, pauses, texte saisi,">
+<meta property="og:url" content="https://www.elite-intel.org/fr/Custom-Commands.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../Custom-Commands.html" class="locale-link">EN</a><span class="locale-current">FR</span><a href="../es/Custom-Commands.html" class="locale-link">ES</a><a href="../de/Custom-Commands.html" class="locale-link">DE</a><a href="../uk/Custom-Commands.html" class="locale-link">UK</a><a href="../ru/Custom-Commands.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-how" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html" class="active">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../Custom-Commands.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/Custom-Commands.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/Custom-Commands.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/Custom-Commands.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/Custom-Commands.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how" open><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html" class="active" aria-current="page">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="General-Operation.html">Comment faire ?</a><span>/</span><span class="here">Créer vos propres commandes</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">Comment faire ?</span>
+      <h1>Créer vos propres commandes</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Accueil</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Application</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Onglet Vega</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Onglet Commandant</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Thèmes de couleur</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Onglet Actions</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Onglet Services</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Onglet Jukebox</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Onglet Statistiques</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Choisir votre LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM cloud</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Serveur Ubuntu headless</a>
-
-            <div class="nav-section">Comment faire ?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Opération générale</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Toutes les commandes</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commandes système</a>
-            <a href="Custom-Commands.html" class="nav-link active"><img src="../images/journal.png" class="inline" height="20" alt=""> Créer vos propres commandes</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commerce et profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorer la galaxie</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploration &amp; Exobiologie</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Missions pirates</a>
-
-            <div class="nav-section">Communauté</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
-            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ Nouveau sur Matrix ? Commencez ici</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Politique de confidentialité</a>
-            <a href="Contact.html" class="nav-link">📧 Contacter le développeur</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>Créer vos propres commandes</h1>
 <p>Une commande perso est une macro : une liste d&#39;étapes — appuis de touches, pauses, texte saisi,
 phrases prononcées — qui s&#39;exécute quand vous dites l&#39;une de vos phrases. Utilisez-en une quand les
 commandes intégrées ne font pas ce que vous voulez, ou quand vous répétez sans cesse la même suite
@@ -105,7 +77,7 @@ de touches.</p>
 <p>Les commandes perso se trouvent dans <a href="UI-Actions-Tab.html">Actions → Commandes perso</a>. Cette page en
 construit deux de A à Z.</p>
 <hr>
-<h2>Avant de commencer</h2>
+<h2 id="avant-de-commencer">Avant de commencer<a class="anchor" href="#avant-de-commencer" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>Un modèle de langage doit tourner.</strong> Il génère la clé d&#39;action et associe vos phrases.
 Démarrez d&#39;abord les services dans l&#39;<a href="UI-Vega-Tab.html">onglet Vega</a>.</li>
@@ -115,12 +87,12 @@ L&#39;<a href="UI-Bindings-Tab.html">onglet BindForge</a> montre ce qui manque, 
 raccourcis requis par VEGA</strong> le corrige d&#39;un coup.</li>
 </ul>
 <hr>
-<h2>Exemple 1 : contre-mesures en une phrase</h2>
+<h2 id="exemple-1--contre-mesures-en-une-phrase">Exemple 1 : contre-mesures en une phrase<a class="anchor" href="#exemple-1--contre-mesures-en-une-phrase" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Objectif : dire <em>« lance les contre-mesures »</em> et obtenir dissipateur thermique, paillettes et
 cellule de bouclier, avec confirmation de Vega.</p>
-<h3>1. Créer la commande</h3>
+<h3 id="1-créer-la-commande">1. Créer la commande<a class="anchor" href="#1-créer-la-commande" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Ouvrez <strong>Actions → Commandes perso</strong> et cliquez sur <strong>Nouveau</strong>.</p>
-<h3>2. Nom et phrases</h3>
+<h3 id="2-nom-et-phrases">2. Nom et phrases<a class="anchor" href="#2-nom-et-phrases" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p><strong>Nom :</strong> <code>Contre-mesures</code></p>
 </li>
@@ -134,12 +106,12 @@ paquet défensif
 <p>Écrivez les phrases comme vous les diriez vraiment sous pression. Elles doivent être <strong>différentes
 des commandes intégrées</strong> — une phrase qui appartient déjà à une commande intégrée (<em>« chaff »</em>,
 <em>« lance un dissipateur thermique »</em>) est refusée, car Vega ne pourrait jamais les distinguer.</p>
-<h3>3. Générer la clé d&#39;action</h3>
+<h3 id="3-générer-la-clé-daction">3. Générer la clé d&#39;action<a class="anchor" href="#3-générer-la-clé-daction" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Cliquez sur <strong>Générer</strong>. Le modèle de langage transforme vos phrases en clé <code>snake_case</code> anglaise,
 comme <code>deploy_all_countermeasures</code>. Impossible de la saisir à la main — elle devient le nom que voit
 le modèle et doit donc avoir une forme qu&#39;il peut toujours restituer. Elle est en anglais même si vos
 phrases ne le sont pas.</p>
-<h3>4. Ajouter les étapes</h3>
+<h3 id="4-ajouter-les-étapes">4. Ajouter les étapes<a class="anchor" href="#4-ajouter-les-étapes" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Cliquez sur <strong>Ajouter une étape</strong> pour chacune. Dans la fenêtre, choisissez le <strong>Type</strong> puis
 remplissez ce qu&#39;il demande. La liste <strong>Raccourci</strong> est libellée comme l&#39;écran Commandes du jeu —
 <em>Commandes du vaisseau / Cooling / Deploy Heatsink</em> — et vous pouvez y taper pour filtrer (essayez
@@ -191,13 +163,13 @@ remplissez ce qu&#39;il demande. La liste <strong>Raccourci</strong> est libell�
 </tr>
 </tbody></table>
 <p>Utilisez <strong>Modifier l&#39;étape</strong>, <strong>Supprimer l&#39;étape</strong> et les boutons <strong>▲ ▼</strong> pour ajuster l&#39;ordre.</p>
-<h3>5. Enregistrer et tester</h3>
+<h3 id="5-enregistrer-et-tester">5. Enregistrer et tester<a class="anchor" href="#5-enregistrer-et-tester" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Cliquez sur <strong>Enregistrer</strong>. Si quelque chose cloche, un message de validation vous dit quoi — voir
 <em>Dépannage</em> en bas de cette page. La commande apparaît maintenant dans la liste.</p>
 <p>Testez-la en la disant : <em>« Lance les contre-mesures. »</em> Vous pouvez aussi la taper dans le chat du jeu :
 <code>@Vega lance les contre-mesures</code>.</p>
 <hr>
-<h2>Exemple 2 : une route vers un lieu que vous visitez souvent</h2>
+<h2 id="exemple-2--une-route-vers-un-lieu-que-vous-visitez-souvent">Exemple 2 : une route vers un lieu que vous visitez souvent<a class="anchor" href="#exemple-2--une-route-vers-un-lieu-que-vous-visitez-souvent" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Vega ne trace pas de route vers un système nommé à voix haute — les noms sont ce que la
 reconnaissance vocale rate le plus. Pour un lieu fréquent, une macro pilote la carte galactique pour
 vous, toujours de la même façon.</p>
@@ -319,7 +291,7 @@ phrases et la clé vides, pour que les deux commandes ne se ressemblent jamais.<
 <p>Lancez une telle macro <strong>en vol</strong>, carte galactique fermée — la première étape l&#39;ouvre, et sur une
 carte déjà ouverte elle la fermerait.</p>
 <hr>
-<h2>Les types d&#39;étape</h2>
+<h2 id="les-types-détape">Les types d&#39;étape<a class="anchor" href="#les-types-détape" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -366,7 +338,7 @@ Pression de touche aux touches sans raccourci, comme Entrée dans un champ de te
 raccourci qui ouvre une recherche, ou <strong>Pression de touche : Entrée</strong> pour le chat des
 communications. Sinon les lettres arrivent aux commandes du vaisseau comme des appuis de touches.</p>
 <hr>
-<h2>Conseils</h2>
+<h2 id="conseils">Conseils<a class="anchor" href="#conseils" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>Les délais sont la solution habituelle.</strong> Si une étape semble sautée, le jeu n&#39;était pas prêt.
 Allongez le délai qui la précède, ou poussez <strong>Cadence des saisies clavier</strong> dans
@@ -382,7 +354,7 @@ sauvegarde</strong> le récupère.</li>
 perso ont été chargées et combien ont échoué à la validation.</li>
 </ul>
 <hr>
-<h2>Dépannage</h2>
+<h2 id="dépannage">Dépannage<a class="anchor" href="#dépannage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Les messages de validation à l&#39;enregistrement s&#39;affichent en anglais.</p>
 <table>
 <thead>
@@ -431,19 +403,44 @@ perso ont été chargées et combien ont échoué à la validation.</li>
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="Obscure-System-Commands.html"><div class="panel-in"><small>← Précédent</small><b>Commandes système</b></div></a>
+      <a class="panel next" href="TradeRoutePlotting.html"><div class="panel-in"><small>Suivant →</small><b>Commerce et profit</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#avant-de-commencer" class="h2">Avant de commencer</a></li><li><a href="#exemple-1--contre-mesures-en-une-phrase" class="h2">Exemple 1 : contre-mesures en une phrase</a></li><li><a href="#1-créer-la-commande" class="h3">1. Créer la commande</a></li><li><a href="#2-nom-et-phrases" class="h3">2. Nom et phrases</a></li><li><a href="#3-générer-la-clé-daction" class="h3">3. Générer la clé d&#39;action</a></li><li><a href="#4-ajouter-les-étapes" class="h3">4. Ajouter les étapes</a></li><li><a href="#5-enregistrer-et-tester" class="h3">5. Enregistrer et tester</a></li><li><a href="#exemple-2--une-route-vers-un-lieu-que-vous-visitez-souvent" class="h2">Exemple 2 : une route vers un lieu que vous visitez souvent</a></li><li><a href="#les-types-détape" class="h2">Les types d&#39;étape</a></li><li><a href="#conseils" class="h2">Conseils</a></li><li><a href="#dépannage" class="h2">Dépannage</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
 </body>
 </html>

@@ -1,103 +1,75 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LM Studio на сервері Ubuntu без GUI  EliteIntel</title>
-    <meta name="description" content="&gt; Elite Intel: цей посібник налаштовує окрему машину в локальній мережі, на якій LM Studio працює для Elite Intel. Після цього вкажіть у полі Адреса на вкладці ">
-    <link rel="canonical" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LM-Studio-Ubuntu-Server.html">
-    <meta property="og:title" content="LM Studio на сервері Ubuntu без GUI  EliteIntel">
-    <meta property="og:description" content="&gt; Elite Intel: цей посібник налаштовує окрему машину в локальній мережі, на якій LM Studio працює для Elite Intel. Після цього вкажіть у полі Адреса на вкладці ">
-    <meta property="og:url" content="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LM Studio на сервері Ubuntu без GUI · Elite Intel</title>
+<meta name="description" content="&gt; Elite Intel: цей посібник налаштовує окрему машину в локальній мережі, на якій LM Studio працює для Elite Intel. Після цього вкажіть у полі Адреса на вкладці ">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LM-Studio-Ubuntu-Server.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/LM-Studio-Ubuntu-Server.html">
+<meta property="og:title" content="LM Studio на сервері Ubuntu без GUI · Elite Intel">
+<meta property="og:description" content="&gt; Elite Intel: цей посібник налаштовує окрему машину в локальній мережі, на якій LM Studio працює для Elite Intel. Після цього вкажіть у полі Адреса на вкладці ">
+<meta property="og:url" content="https://www.elite-intel.org/uk/LM-Studio-Ubuntu-Server.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../LM-Studio-Ubuntu-Server.html" class="locale-link">EN</a><a href="../fr/LM-Studio-Ubuntu-Server.html" class="locale-link">FR</a><a href="../es/LM-Studio-Ubuntu-Server.html" class="locale-link">ES</a><a href="../de/LM-Studio-Ubuntu-Server.html" class="locale-link">DE</a><span class="locale-current">UK</span><a href="../ru/LM-Studio-Ubuntu-Server.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-lab" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="installing-local-llms.html" class="active">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../LM-Studio-Ubuntu-Server.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/LM-Studio-Ubuntu-Server.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/LM-Studio-Ubuntu-Server.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/LM-Studio-Ubuntu-Server.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/LM-Studio-Ubuntu-Server.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a></div></details>
+    <details class="sec-lab" open><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub active" aria-current="page">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="installing-local-llms.html">LLM-лабораторія</a><span>/</span><span class="here">Сервер Ubuntu без GUI</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">LLM-лабораторія</span>
+      <h1>LM Studio на сервері Ubuntu без GUI</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Головна</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Застосунок</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Встановлення</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Інтерфейс</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Вкладка «Вега»</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Вкладка «Командир»</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Колірні теми</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Вкладка «Дії»</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Вкладка «Сервіси»</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Вкладка «Музика»</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Вкладка «Статистика»</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> HUD-накладка</a>
-
-            <div class="nav-section">Вікі</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Обрати LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Хмарний LLM</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub active"><img src="../images/ai.png" class="inline" height="20" alt=""> Сервер Ubuntu без GUI</a>
-
-            <div class="nav-section">Як це зробити?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Загальне використання</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Всі команди</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Системні команди</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Власні команди</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Торгівля та прибуток</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Пошук по галактиці</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Дослідження</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Колонізація</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Навігація</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Піратські місії</a>
-
-            <div class="nav-section">Спільнота</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Чат Matrix ↗</a>
-            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ Уперше в Matrix? Почніть тут</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Політика конфіденційності</a>
-            <a href="Contact.html" class="nav-link">📧 Зв&#39;язатися з розробником</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>LM Studio на сервері Ubuntu без GUI</h1>
 <blockquote>
 <p>Посібник надано <strong>Wim</strong></p>
 </blockquote>
@@ -107,10 +79,10 @@
 <hr>
 <h1>Частина 1. Ubuntu Server як хост для локального ШІ / LM Studio</h1>
 <p><strong>Посібник із чистого базового встановлення</strong><br><strong>Рекомендована база:</strong> Ubuntu Server 24.04 LTS (amd64)<br><strong>Дата документа:</strong> 12 вересня 2026</p>
-<h2>1. Призначення</h2>
+<h2 id="1-призначення">1. Призначення<a class="anchor" href="#1-призначення" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Цей посібник готує чисту машину з Ubuntu Server для роботи локального ШІ без графічного інтерфейсу, наприклад LM Studio / llmster. Він навмисно закінчується до встановлення самого LM Studio. Мета — невеликий і зрозумілий сервер із робочими мережею, SSH, оновленнями, брандмауером і, за потреби, перевіреним драйвером NVIDIA.</p>
 <p>Це не посібник із відновлення чи діагностики обладнання. Передбачається, що машина стабільно працює на штатних налаштуваннях CPU/RAM, а важливі дані вже збережено.</p>
-<h2>2. Яка версія Ubuntu?</h2>
+<h2 id="2-яка-версія-ubuntu">2. Яка версія Ubuntu?<a class="anchor" href="#2-яка-версія-ubuntu" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Для консервативного, довговічного ШІ-сервера цей посібник використовує <strong>Ubuntu Server 24.04 LTS (Noble Numbat)</strong>. Canonical забезпечує стандартне обслуговування безпеки Ubuntu 24.04 LTS до травня 2029 року. Ubuntu 26.04 LTS також доступна і є новішою LTS, але 24.04 і надалі повністю підтримується та залишається зрілою основою для систем, де стабільність важливіша за найновіше ядро й користувацьке оточення.</p>
 <p>Для зовсім нового встановлення, коли новому обладнанню потрібен найсвіжіший стек ядра й драйверів, Ubuntu 26.04 LTS — теж розумний вибір. Команди в цьому посібнику навмисно стандартні й мають лишитися майже такими самими.</p>
 <p>Офіційні посилання:</p>
@@ -119,7 +91,7 @@
 <li><a href="https://documentation.ubuntu.com/release-notes/24.04/">https://documentation.ubuntu.com/release-notes/24.04/</a></li>
 <li><a href="https://ubuntu.com/server/docs/tutorial/basic-installation/">https://ubuntu.com/server/docs/tutorial/basic-installation/</a></li>
 </ul>
-<h2>3. Перед встановленням</h2>
+<h2 id="3-перед-встановленням">3. Перед встановленням<a class="anchor" href="#3-перед-встановленням" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Підготуйте:</p>
 <ul>
 <li>64-бітну машину Intel/AMD (amd64).</li>
@@ -130,7 +102,7 @@
 <li>Для інференсу на GPU — підтримувану відеокарту NVIDIA, правильно встановлену й підключену до живлення.</li>
 </ul>
 <p>Якщо раніше CPU або RAM працювали з розгоном, перед введенням машини в роботу як сервера поверніть стабільні штатні налаштування. Середовища виконання ШІ та компіляція модулів ядра можуть виявити нестабільність, яка не проявляється за легшого навантаження.</p>
-<h2>4. Встановлення Ubuntu Server</h2>
+<h2 id="4-встановлення-ubuntu-server">4. Встановлення Ubuntu Server<a class="anchor" href="#4-встановлення-ubuntu-server" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Завантажте інсталятор Ubuntu Server і дотримуйтеся звичайного порядку. Для простого виділеного сервера:</p>
 <ol>
 <li>Виберіть мову й розкладку клавіатури.</li>
@@ -141,7 +113,7 @@
 <li>Пропустіть додаткові серверні snap-пакети, якщо вони вам спеціально не потрібні.</li>
 <li>Завершіть встановлення й перезавантажтеся.</li>
 </ol>
-<h2>5. Перший вхід і оновлення системи</h2>
+<h2 id="5-перший-вхід-і-оновлення-системи">5. Перший вхід і оновлення системи<a class="anchor" href="#5-перший-вхід-і-оновлення-системи" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Увійдіть локально або через SSH, потім оновіть індекс пакетів і встановлені пакети:</p>
 <pre><code class="language-bash">sudo apt update
 sudo apt upgrade -y
@@ -153,7 +125,7 @@ sudo apt upgrade -y
 <pre><code class="language-bash">lsb_release -a
 uname -r
 </code></pre>
-<h2>6. Невеликий набір інструментів адміністрування</h2>
+<h2 id="6-невеликий-набір-інструментів-адміністрування">6. Невеликий набір інструментів адміністрування<a class="anchor" href="#6-невеликий-набір-інструментів-адміністрування" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>На ШІ-сервері без GUI корисні такі пакети:</p>
 <pre><code class="language-bash">sudo apt install -y \
   openssh-server \
@@ -168,7 +140,7 @@ uname -r
 <p>Переконайтеся, що SSH увімкнено:</p>
 <pre><code class="language-bash">systemctl status ssh --no-pager
 </code></pre>
-<h2>7. Доступ через SSH</h2>
+<h2 id="7-доступ-через-ssh">7. Доступ через SSH<a class="anchor" href="#7-доступ-через-ssh" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Дізнайтеся поточну адресу сервера:</p>
 <pre><code class="language-bash">ip -br address
 </code></pre>
@@ -182,7 +154,7 @@ ssh-copy-id YOUR_USER@SERVER_IP
 <p>Перевірте новий сеанс SSH, перш ніж змінювати налаштування парольної автентифікації. Не заблокуйте собі доступ до віддаленого сервера.</p>
 <p>Офіційна довідка з OpenSSH:
 <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">https://ubuntu.com/server/docs/how-to/security/openssh-server/</a></p>
-<h2>8. Базовий брандмауер</h2>
+<h2 id="8-базовий-брандмауер">8. Базовий брандмауер<a class="anchor" href="#8-базовий-брандмауер" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Перед увімкненням UFW дозвольте SSH:</p>
 <pre><code class="language-bash">sudo ufw allow OpenSSH
 sudo ufw enable
@@ -192,7 +164,7 @@ sudo ufw status verbose
 <p>Порт API LM Studio за замовчуванням — 1234. <strong>Поки що не відкривайте його.</strong> Додайте потрібне правило, коли LM Studio буде встановлено і стане зрозуміло, яким клієнтам потрібен до нього доступ.</p>
 <p>Офіційна довідка з брандмауера:
 <a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">https://ubuntu.com/server/docs/how-to/security/firewalls/</a></p>
-<h2>9. Драйвер NVIDIA</h2>
+<h2 id="9-драйвер-nvidia">9. Драйвер NVIDIA<a class="anchor" href="#9-драйвер-nvidia" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Пропустіть цей розділ, якщо сервер використовуватиме інференс на CPU або прискорювач не від NVIDIA.</p>
 <p>Спочатку оновіть систему й за потреби перезавантажтеся. Потім дозвольте Ubuntu визначити відповідні обчислювальні драйвери NVIDIA:</p>
 <pre><code class="language-bash">sudo ubuntu-drivers list --gpgpu
@@ -207,14 +179,14 @@ sudo ufw status verbose
 <pre><code class="language-bash">nvidia-smi
 </code></pre>
 <p>Успішний вивід <code>nvidia-smi</code> показує відеокарту, версію драйвера, температуру, VRAM і таблицю процесів.</p>
-<h3>Примітка щодо Secure Boot</h3>
+<h3 id="примітка-щодо-secure-boot">Примітка щодо Secure Boot<a class="anchor" href="#примітка-щодо-secure-boot" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Secure Boot вимагає сумісних підписаних модулів ядра. Інструмент <code>ubuntu-drivers</code> — бажаний спосіб встановлення, бо він призначений для правильного вибору драйверів із пакетів Ubuntu. Якщо модуль NVIDIA не завантажується, перевірте стан Secure Boot, перш ніж знову й знову перевстановлювати драйвери:</p>
 <pre><code class="language-bash">mokutil --sb-state
 </code></pre>
 <p>Не вимикайте Secure Boot просто за звичкою як перший крок. Якщо ваша комбінація прошивки й драйвера має проблеми з підписом або реєстрацією MOK, розв&#39;язуйте їх свідомо й документуйте зміну в BIOS.</p>
 <p>Офіційна довідка з NVIDIA в Ubuntu:
 <a href="https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/">https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/</a></p>
-<h2>10. Підсумкова перевірка готовності</h2>
+<h2 id="10-підсумкова-перевірка-готовності">10. Підсумкова перевірка готовності<a class="anchor" href="#10-підсумкова-перевірка-готовності" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Виконайте:</p>
 <pre><code class="language-bash">hostnamectl
 ip -br address
@@ -235,10 +207,10 @@ nvidia-smi    # NVIDIA systems only
 <li>перевірений драйвер NVIDIA, якщо застосовно.</li>
 </ul>
 <p>Сервер готовий до встановлення LM Studio / llmster.</p>
-<h2>11. Що навмисно не розглядається</h2>
+<h2 id="11-що-навмисно-не-розглядається">11. Що навмисно не розглядається<a class="anchor" href="#11-що-навмисно-не-розглядається" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ця база не налаштовує сховище NAS/Samba, Docker, бази даних, вебсервери, RAID, нестандартну розмітку дисків, VPN, Pi-hole/DNS, графічні оточення, CUDA Toolkit чи ПЗ для конкретних застосунків. Для цього потрібні окремі посібники.</p>
 <p>Окремий CUDA Toolkit <strong>не потрібен лише для запуску LM Studio на підтримуваній відеокарті NVIDIA</strong>; використовуйте стек середовища виконання й драйверів, який підтримує LM Studio, якщо тільки іншому застосунку спеціально не потрібен набір розробника CUDA.</p>
-<h2>12. Основи обслуговування</h2>
+<h2 id="12-основи-обслуговування">12. Основи обслуговування<a class="anchor" href="#12-основи-обслуговування" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Періодично встановлюйте звичайні оновлення:</p>
 <pre><code class="language-bash">sudo apt update
 sudo apt upgrade
@@ -250,7 +222,7 @@ fi
 </code></pre>
 <p>Перед переходом на новий великий випуск Ubuntu прочитайте його примітки до випуску й зробіть резервну копію сервера. Перехід між випусками — це не те саме, що звичайні оновлення пакетів.</p>
 <hr>
-<h2>Офіційні джерела</h2>
+<h2 id="офіційні-джерела">Офіційні джерела<a class="anchor" href="#офіційні-джерела" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li>Документація Ubuntu Server: <a href="https://ubuntu.com/server/docs/">https://ubuntu.com/server/docs/</a></li>
 <li>Цикл випусків Ubuntu: <a href="https://ubuntu.com/about/release-cycle">https://ubuntu.com/about/release-cycle</a></li>
@@ -264,19 +236,19 @@ fi
 <hr>
 <h1>Частина 2. LM Studio як сервер без GUI та керування моделями</h1>
 <p><strong>Встановлення, вибір моделі, квантизація, служба API та перемикання моделей</strong><br><strong>Ціль:</strong> сервер Linux/Ubuntu без GUI<br><strong>Дата документа:</strong> 12 вересня 2026</p>
-<h2>1. Призначення</h2>
+<h2 id="1-призначення-1">1. Призначення<a class="anchor" href="#1-призначення-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Цей посібник починається з чистого сервера Ubuntu, на якому вже працюють мережа, SSH і — для прискорення NVIDIA — перевірений драйвер GPU. Він встановлює середовище LM Studio без GUI, пояснює, як вибирати й завантажувати моделі, за бажанням відкриває локальний API та пропонує інтерактивний Bash-скрипт для перемикання моделей.</p>
 <p>Серверний компонент LM Studio називається <strong>llmster</strong>. Програма командного рядка для керування ним — <strong>lms</strong>. Графічний робочий стіл не потрібен.</p>
 <p>Офіційна документація з роботи без GUI:
 <a href="https://lmstudio.ai/docs/developer/core/headless">https://lmstudio.ai/docs/developer/core/headless</a></p>
-<h2>2. Три назви, які варто розуміти</h2>
+<h2 id="2-три-назви-які-варто-розуміти">2. Три назви, які варто розуміти<a class="anchor" href="#2-три-назви-які-варто-розуміти" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>LM Studio</strong> — продукт і екосистема загалом.</li>
 <li><strong>llmster</strong> — серверний демон без GUI. Він виконує службу інференсу без графічного інтерфейсу.</li>
 <li><strong>lms</strong> — CLI для завантаження, вивантаження, перегляду та обслуговування моделей.</li>
 </ul>
 <p>На виділеному Linux-сервері для інференсу зв&#39;язка llmster + lms зазвичай найчистіша.</p>
-<h2>3. Встановлення llmster / lms</h2>
+<h2 id="3-встановлення-llmster--lms">3. Встановлення llmster / lms<a class="anchor" href="#3-встановлення-llmster--lms" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Встановлюйте від імені звичайного користувача, під яким працюватиме служба, а не від root:</p>
 <pre><code class="language-bash">curl -fsSL https://lmstudio.ai/install.sh | bash
 </code></pre>
@@ -294,7 +266,7 @@ lms --help
 <pre><code class="language-bash">echo &#39;export PATH=&quot;$HOME/.lmstudio/bin:$PATH&quot;&#39; &gt;&gt; ~/.bashrc
 source ~/.bashrc
 </code></pre>
-<h2>4. Пошук і завантаження моделей</h2>
+<h2 id="4-пошук-і-завантаження-моделей">4. Пошук і завантаження моделей<a class="anchor" href="#4-пошук-і-завантаження-моделей" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>lms get</code> без зазначення моделі показує рекомендації:</p>
 <pre><code class="language-bash">lms get
 </code></pre>
@@ -317,7 +289,7 @@ source ~/.bashrc
 <p>Використовуйте назви квантизацій, які справді пропонуються для цієї моделі; не кожна модель публікується в усіх форматах.</p>
 <p>Офіційна документація із завантаження моделей:
 <a href="https://lmstudio.ai/docs/cli/local-models/get">https://lmstudio.ai/docs/cli/local-models/get</a></p>
-<h2>5. Розмір моделі та квантизація — пояснення для початківців</h2>
+<h2 id="5-розмір-моделі-та-квантизація--пояснення-для-початківців">5. Розмір моделі та квантизація — пояснення для початківців<a class="anchor" href="#5-розмір-моделі-та-квантизація--пояснення-для-початківців" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Модель містить мільярди навчених числових значень — <strong>ваг</strong>. Вища точність чисел зберігає ці значення точніше, але займає більше місця на диску та в RAM/VRAM. <strong>Квантизація</strong> стискає модель, подаючи ці значення меншою кількістю біт.</p>
 <p>Корисна аналогія — якісний аудіозапис: Q8 зберігає більше деталей, Q6 стискає трохи сильніше, Q4 — ще сильніше. Це все версії тієї самої навченої моделі; Q8 не додає чарівним чином нового навчання чи знань.</p>
 <p>Типове тлумачення:</p>
@@ -350,9 +322,9 @@ source ~/.bashrc
 </tr>
 </tbody></table>
 <p>LM Studio сам радить вибирати 4-бітний варіант або вище, якщо машина його потягне.</p>
-<h3>Важливе правило</h3>
+<h3 id="важливе-правило">Важливе правило<a class="anchor" href="#важливе-правило" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Не вибирайте Q8 лише тому, що 8 більше за 4.</strong> Вибирайте найменшу квантизацію, яка надійно справляється з вашим реальним завданням. Додаткова точність цінна лише тоді, коли вона покращує відповіді, міркування, роботу з інструментами чи стабільність настільки, щоб виправдати постійно більшу витрату пам&#39;яті.</p>
-<h2>6. Розмір моделі — не те саме, що її інтелект</h2>
+<h2 id="6-розмір-моделі--не-те-саме-що-її-інтелект">6. Розмір моделі — не те саме, що її інтелект<a class="anchor" href="#6-розмір-моделі--не-те-саме-що-її-інтелект" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Квантизація й розмір моделі — різні рішення.</p>
 <p>Більша й здібніша модель з помірною квантизацією може перевершити меншу модель у Q8 на складних міркуваннях. І навпаки, маленька модель Q4 може ідеально підходити для швидкого тлумачення команд.</p>
 <p>Під час вибору моделі враховуйте:</p>
@@ -365,7 +337,7 @@ source ~/.bashrc
 <li><strong>Підтримку інструментів:</strong> якщо застосунку потрібен нативний виклик функцій/інструментів, вибирайте модель, навчену й підтримувану для цього.</li>
 </ol>
 <p>Правильний вибір залежить від завдання. Перевіряйте на реальних запитах, а не лише за результатами бенчмарків.</p>
-<h2>7. Оцінка пам&#39;яті перед завантаженням</h2>
+<h2 id="7-оцінка-памяті-перед-завантаженням">7. Оцінка пам&#39;яті перед завантаженням<a class="anchor" href="#7-оцінка-памяті-перед-завантаженням" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LM Studio може оцінити витрату ресурсів, не завантажуючи модель:</p>
 <pre><code class="language-bash">lms load publisher/model-name \
   --context-length 8192 \
@@ -373,7 +345,7 @@ source ~/.bashrc
   --estimate-only
 </code></pre>
 <p>Це оцінка, а не гарантія. Перевірте реально завантажену модель через <code>lms ps</code>, <code>nvidia-smi</code> і справжній інференс.</p>
-<h2>8. Завантаження та вивантаження моделей</h2>
+<h2 id="8-завантаження-та-вивантаження-моделей">8. Завантаження та вивантаження моделей<a class="anchor" href="#8-завантаження-та-вивантаження-моделей" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Завантажте отриману модель у пам&#39;ять:</p>
 <pre><code class="language-bash">lms load publisher/model-name --context-length 8192 --gpu max
 </code></pre>
@@ -389,7 +361,7 @@ source ~/.bashrc
 </code></pre>
 <p>Офіційна довідка:
 <a href="https://lmstudio.ai/docs/cli/local-models/load">https://lmstudio.ai/docs/cli/local-models/load</a></p>
-<h2>9. Запуск HTTP API</h2>
+<h2 id="9-запуск-http-api">9. Запуск HTTP API<a class="anchor" href="#9-запуск-http-api" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Для доступу лише з самого сервера:</p>
 <pre><code class="language-bash">lms server start --bind 127.0.0.1 --port 1234
 </code></pre>
@@ -408,7 +380,7 @@ source ~/.bashrc
 </code></pre>
 <p>Офіційна довідка щодо сервера:
 <a href="https://lmstudio.ai/docs/cli/serve/server-start">https://lmstudio.ai/docs/cli/serve/server-start</a></p>
-<h2>10. Перевірка запиту інференсу</h2>
+<h2 id="10-перевірка-запиту-інференсу">10. Перевірка запиту інференсу<a class="anchor" href="#10-перевірка-запиту-інференсу" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>OpenAI-сумісний API можна перевірити через <code>curl</code>:</p>
 <pre><code class="language-bash">curl -s http://127.0.0.1:1234/v1/chat/completions \
   -H &#39;Content-Type: application/json&#39; \
@@ -421,7 +393,7 @@ source ~/.bashrc
   }&#39; | jq
 </code></pre>
 <p>Замініть ідентифікатор моделі на той, що показує <code>lms ps</code> або <code>/v1/models</code>.</p>
-<h2>11. Автозапуск LM Studio під час завантаження системи</h2>
+<h2 id="11-автозапуск-lm-studio-під-час-завантаження-системи">11. Автозапуск LM Studio під час завантаження системи<a class="anchor" href="#11-автозапуск-lm-studio-під-час-завантаження-системи" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LM Studio документує запуск llmster як завдання автозапуску systemd. Замініть <code>YOUR_USER</code>, ключ моделі, довжину контексту та мережеву прив&#39;язку на свої значення.</p>
 <p>Створіть службу:</p>
 <pre><code class="language-bash">sudo nano /etc/systemd/system/lmstudio.service
@@ -455,7 +427,7 @@ systemctl status lmstudio.service --no-pager
 <pre><code class="language-bash">lms ps
 curl -s http://127.0.0.1:1234/v1/models | jq
 </code></pre>
-<h3>Якщо швидкий запуск CLI видає <code>Text file busy</code></h3>
+<h3 id="якщо-швидкий-запуск-cli-видає-text-file-busy">Якщо швидкий запуск CLI видає <code>Text file busy</code><a class="anchor" href="#якщо-швидкий-запуск-cli-видає-text-file-busy" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>На деяких системах другий виклик <code>lms</code> одразу після <code>lms daemon up</code> може конфліктувати із запуском демона. Лише якщо ви справді натрапили на цю помилку, додайте коротку паузу між двома рядками <code>ExecStartPre</code>:</p>
 <pre><code class="language-ini">ExecStartPre=/home/YOUR_USER/.lmstudio/bin/lms daemon up
 ExecStartPre=/bin/sleep 5
@@ -464,7 +436,7 @@ ExecStartPre=/home/YOUR_USER/.lmstudio/bin/lms load ...
 <p>Не додавайте обхідних рішень наперед, якщо проста служба працює.</p>
 <p>Офіційна довідка щодо завдання автозапуску:
 <a href="https://lmstudio.ai/docs/developer/core/headless_llmster">https://lmstudio.ai/docs/developer/core/headless_llmster</a></p>
-<h2>12. Інтерактивний перемикач моделей</h2>
+<h2 id="12-інтерактивний-перемикач-моделей">12. Інтерактивний перемикач моделей<a class="anchor" href="#12-інтерактивний-перемикач-моделей" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Супровідний скрипт <code>lmstudio-model-switcher.sh</code> (повний текст наприкінці сторінки) виводить просте нумероване меню <strong>ключів завантажених моделей</strong>. Він:</p>
 <ol>
 <li>перевіряє, що llmster запущено;</li>
@@ -490,14 +462,14 @@ LMS_BIND=0.0.0.0 \
 LMS_PORT=1234 \
 ~/bin/lmstudio-model-switcher.sh
 </code></pre>
-<h3>Важливо: варіанти / квантизації моделей</h3>
+<h3 id="важливо-варіанти--квантизації-моделей">Важливо: варіанти / квантизації моделей<a class="anchor" href="#важливо-варіанти--квантизації-моделей" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>LM Studio розрізняє <strong>логічний ключ моделі</strong> та її завантажені варіанти квантизації. Завантаження <code>publisher/model@q4_k_m</code> вибирає, яку квантизацію зберігати, а під час завантаження в пам&#39;ять зазвичай використовується логічний ключ моделі, який показує <code>lms ls</code>.</p>
 <p>Якщо ви зберігаєте кілька квантизацій однієї логічної моделі, перегляньте їх так:</p>
 <pre><code class="language-bash">lms ls --variants
 lms ls --json | jq
 </code></pre>
 <p>Поведінка вибору варіантів змінювалася між версіями CLI LM Studio, тому перед автоматизацією перемикання квантизацій звіртеся з <code>lms get --help</code> / <code>lms load --help</code> встановленої версії. Доданий скрипт навмисно перемикає <strong>ключі моделей</strong> — це стабільна й зрозуміла операція для посібника загального призначення.</p>
-<h2>13. Зміна моделі за замовчуванням під час завантаження системи</h2>
+<h2 id="13-зміна-моделі-за-замовчуванням-під-час-завантаження-системи">13. Зміна моделі за замовчуванням під час завантаження системи<a class="anchor" href="#13-зміна-моделі-за-замовчуванням-під-час-завантаження-системи" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Інтерактивний перемикач змінює те, що завантажено <strong>зараз</strong>. Якщо служба systemd явно завантажує модель під час старту, після перезавантаження знову завантажиться модель, прописана в <code>/etc/systemd/system/lmstudio.service</code>.</p>
 <p>Щоб зробити іншу модель постійною моделлю за замовчуванням:</p>
 <pre><code class="language-bash">sudo nano /etc/systemd/system/lmstudio.service
@@ -507,7 +479,7 @@ lms ls --json | jq
 sudo systemctl restart lmstudio.service
 </code></pre>
 <p>У складнішій конфігурації можна використовувати JIT-завантаження моделей замість закріплення однієї моделі під час старту. LM Studio підтримує JIT-завантаження та автоматичне вивантаження; це корисно, коли застосунки вибирають моделі динамічно.</p>
-<h2>14. Моніторинг сервера</h2>
+<h2 id="14-моніторинг-сервера">14. Моніторинг сервера<a class="anchor" href="#14-моніторинг-сервера" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Завантажені моделі:</p>
 <pre><code class="language-bash">lms ps
 </code></pre>
@@ -526,7 +498,7 @@ sudo systemctl restart lmstudio.service
 <p>Журнали LM Studio можна також переглядати в потоці через CLI:</p>
 <pre><code class="language-bash">lms log stream
 </code></pre>
-<h2>15. Практичний порядок вибору моделі</h2>
+<h2 id="15-практичний-порядок-вибору-моделі">15. Практичний порядок вибору моделі<a class="anchor" href="#15-практичний-порядок-вибору-моделі" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Розумний спосіб вибрати модель:</p>
 <ol>
 <li>Спочатку визначте реальне завдання.</li>
@@ -539,7 +511,7 @@ sudo systemctl restart lmstudio.service
 <li>Якщо навіть Q8 маленької моделі недостатньо, спробуйте <strong>більшу/кращу модель з помірною квантизацією</strong>, а не розраховуйте, що ще більша точність розв&#39;яже проблему.</li>
 </ol>
 <p>Так вибір моделі лишається емпіричним, а не числовим: <strong>найкраща модель — це найменша/найшвидша конфігурація, яка надійно задовольняє потреби застосунку.</strong></p>
-<h2>16. Контрольний список для усунення несправностей</h2>
+<h2 id="16-контрольний-список-для-усунення-несправностей">16. Контрольний список для усунення несправностей<a class="anchor" href="#16-контрольний-список-для-усунення-несправностей" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Якщо LM Studio поводиться не так, як очікувалося, перевірте в такому порядку:</p>
 <pre><code class="language-bash">lms --version
 lms daemon up
@@ -560,11 +532,11 @@ free -h
 sudo ufw status numbered
 </code></pre>
 <p>Якщо локальний доступ працює, а віддалений ні, перевірте адресу прив&#39;язки, правила брандмауера, маршрутизацію та автентифікацію API, перш ніж змінювати модель.</p>
-<h2>17. Що цей посібник навмисно залишає відкритим</h2>
+<h2 id="17-що-цей-посібник-навмисно-залишає-відкритим">17. Що цей посібник навмисно залишає відкритим<a class="anchor" href="#17-що-цей-посібник-навмисно-залишає-відкритим" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Він не приписує однієї універсальної моделі. Обладнання, завдання, довжина контексту, архітектура моделі та потрібні можливості надто різняться. Він також не вимагає окремого CUDA Toolkit, Docker, графічного робочого столу чи інтеграцій з конкретними застосунками.</p>
 <p>Коли сервер стабільний, посібники для конкретних застосунків можуть визначити свою модель, контекст, кінцеву точку API, автентифікацію та вимоги до продуктивності.</p>
 <hr>
-<h2>Офіційні джерела</h2>
+<h2 id="офіційні-джерела-1">Офіційні джерела<a class="anchor" href="#офіційні-джерела-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li>CLI LM Studio: <a href="https://lmstudio.ai/docs/cli">https://lmstudio.ai/docs/cli</a></li>
 <li>Робота без GUI / llmster: <a href="https://lmstudio.ai/docs/developer/core/headless">https://lmstudio.ai/docs/developer/core/headless</a></li>
@@ -576,7 +548,7 @@ sudo ufw status numbered
 <li>Швидкий старт REST API: <a href="https://lmstudio.ai/docs/developer/rest/quickstart">https://lmstudio.ai/docs/developer/rest/quickstart</a></li>
 </ul>
 <hr>
-<h2>Додаток: <code>lmstudio-model-switcher.sh</code></h2>
+<h2 id="додаток-lmstudio-model-switchersh">Додаток: <code>lmstudio-model-switcher.sh</code><a class="anchor" href="#додаток-lmstudio-model-switchersh" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Збережіть це як <code>lmstudio-model-switcher.sh</code>, потім встановіть, як описано в частині 2, § 12.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
@@ -672,19 +644,44 @@ else
 fi
 </code></pre>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="AMD-RX-7800XT-LLM-Setup.html"><div class="panel-in"><small>← Назад</small><b>AMD RX Series</b></div></a>
+      <a class="panel next" href="General-Operation.html"><div class="panel-in"><small>Далі →</small><b>Загальне використання</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#1-призначення" class="h2">1. Призначення</a></li><li><a href="#2-яка-версія-ubuntu" class="h2">2. Яка версія Ubuntu?</a></li><li><a href="#3-перед-встановленням" class="h2">3. Перед встановленням</a></li><li><a href="#4-встановлення-ubuntu-server" class="h2">4. Встановлення Ubuntu Server</a></li><li><a href="#5-перший-вхід-і-оновлення-системи" class="h2">5. Перший вхід і оновлення системи</a></li><li><a href="#6-невеликий-набір-інструментів-адміністрування" class="h2">6. Невеликий набір інструментів адміністрування</a></li><li><a href="#7-доступ-через-ssh" class="h2">7. Доступ через SSH</a></li><li><a href="#8-базовий-брандмауер" class="h2">8. Базовий брандмауер</a></li><li><a href="#9-драйвер-nvidia" class="h2">9. Драйвер NVIDIA</a></li><li><a href="#примітка-щодо-secure-boot" class="h3">Примітка щодо Secure Boot</a></li><li><a href="#10-підсумкова-перевірка-готовності" class="h2">10. Підсумкова перевірка готовності</a></li><li><a href="#11-що-навмисно-не-розглядається" class="h2">11. Що навмисно не розглядається</a></li><li><a href="#12-основи-обслуговування" class="h2">12. Основи обслуговування</a></li><li><a href="#офіційні-джерела" class="h2">Офіційні джерела</a></li><li><a href="#1-призначення-1" class="h2">1. Призначення</a></li><li><a href="#2-три-назви-які-варто-розуміти" class="h2">2. Три назви, які варто розуміти</a></li><li><a href="#3-встановлення-llmster--lms" class="h2">3. Встановлення llmster / lms</a></li><li><a href="#4-пошук-і-завантаження-моделей" class="h2">4. Пошук і завантаження моделей</a></li><li><a href="#5-розмір-моделі-та-квантизація--пояснення-для-початківців" class="h2">5. Розмір моделі та квантизація — пояснення для початківців</a></li><li><a href="#важливе-правило" class="h3">Важливе правило</a></li><li><a href="#6-розмір-моделі--не-те-саме-що-її-інтелект" class="h2">6. Розмір моделі — не те саме, що її інтелект</a></li><li><a href="#7-оцінка-памяті-перед-завантаженням" class="h2">7. Оцінка пам&#39;яті перед завантаженням</a></li><li><a href="#8-завантаження-та-вивантаження-моделей" class="h2">8. Завантаження та вивантаження моделей</a></li><li><a href="#9-запуск-http-api" class="h2">9. Запуск HTTP API</a></li><li><a href="#10-перевірка-запиту-інференсу" class="h2">10. Перевірка запиту інференсу</a></li><li><a href="#11-автозапуск-lm-studio-під-час-завантаження-системи" class="h2">11. Автозапуск LM Studio під час завантаження системи</a></li><li><a href="#якщо-швидкий-запуск-cli-видає-text-file-busy" class="h3">Якщо швидкий запуск CLI видає Text file busy</a></li><li><a href="#12-інтерактивний-перемикач-моделей" class="h2">12. Інтерактивний перемикач моделей</a></li><li><a href="#важливо-варіанти--квантизації-моделей" class="h3">Важливо: варіанти / квантизації моделей</a></li><li><a href="#13-зміна-моделі-за-замовчуванням-під-час-завантаження-системи" class="h2">13. Зміна моделі за замовчуванням під час завантаження системи</a></li><li><a href="#14-моніторинг-сервера" class="h2">14. Моніторинг сервера</a></li><li><a href="#15-практичний-порядок-вибору-моделі" class="h2">15. Практичний порядок вибору моделі</a></li><li><a href="#16-контрольний-список-для-усунення-несправностей" class="h2">16. Контрольний список для усунення несправностей</a></li><li><a href="#17-що-цей-посібник-навмисно-залишає-відкритим" class="h2">17. Що цей посібник навмисно залишає відкритим</a></li><li><a href="#офіційні-джерела-1" class="h2">Офіційні джерела</a></li><li><a href="#додаток-lmstudio-model-switchersh" class="h2">Додаток: lmstudio-model-switcher.sh</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
 </body>
 </html>

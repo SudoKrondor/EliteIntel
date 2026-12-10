@@ -1,103 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BindForge — the BindForge Tab  EliteIntel</title>
-    <meta name="description" content="protects your Elite Dangerous controls from outside the game: keyboard, mouse, joystick, HOTAS and">
-    <link rel="canonical" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Bindings-Tab.html">
-    <meta property="og:title" content="BindForge — the BindForge Tab  EliteIntel">
-    <meta property="og:description" content="protects your Elite Dangerous controls from outside the game: keyboard, mouse, joystick, HOTAS and">
-    <meta property="og:url" content="https://www.elite-intel.org/UI-Bindings-Tab.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BindForge — the BindForge Tab · Elite Intel</title>
+<meta name="description" content="protects your Elite Dangerous controls from outside the game: keyboard, mouse, joystick, HOTAS and">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/UI-Bindings-Tab.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<meta property="og:title" content="BindForge — the BindForge Tab · Elite Intel">
+<meta property="og:description" content="protects your Elite Dangerous controls from outside the game: keyboard, mouse, joystick, HOTAS and">
+<meta property="og:url" content="https://www.elite-intel.org/UI-Bindings-Tab.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><span class="locale-current">EN</span><a href="fr/UI-Bindings-Tab.html" class="locale-link">FR</a><a href="es/UI-Bindings-Tab.html" class="locale-link">ES</a><a href="de/UI-Bindings-Tab.html" class="locale-link">DE</a><a href="uk/UI-Bindings-Tab.html" class="locale-link">UK</a><a href="ru/UI-Bindings-Tab.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-ei" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html" class="active">Elite Intel</a>
+      <a href="installing-local-llms.html">LLM Lab</a>
+      <a href="General-Operation.html">How Do I…?</a>
+      <a href="index.html#community">Community</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Language">EN</summary><div class="lang-list"><span class="on">EN <small>English</small></span><a href="fr/UI-Bindings-Tab.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="es/UI-Bindings-Tab.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="de/UI-Bindings-Tab.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="uk/UI-Bindings-Tab.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="ru/UI-Bindings-Tab.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei" open><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">User Interface</a><a href="UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="UI-Color-Themes.html" class="sub">Color Themes</a><a href="UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="UI-Bindings-Tab.html" class="sub active" aria-current="page">BindForge Tab</a><a href="UI-Settings-Tab.html" class="sub">Services Tab</a><a href="UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="UI-HUD-Overlay.html" class="sub">HUD Overlay</a></div></details>
+    <details class="sec-lab"><summary>LLM Lab</summary><div class="grp"><a href="installing-local-llms.html">Choose your LLM</a><a href="cloud-llm-options.html" class="sub">Cloud LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="General-Operation.html">General Operation</a><a href="AllCommands.html">All Commands &amp; Queries</a><a href="Obscure-System-Commands.html">System Commands</a><a href="Custom-Commands.html">Make Your Own Commands</a><a href="TradeRoutePlotting.html">Trade &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Privacy Policy</a><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="Contact.html">Contact Developer</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="Installation.html">Elite Intel</a><span>/</span><span class="here">BindForge Tab</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">Elite Intel</span>
+      <h1>BindForge — the BindForge Tab</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="images/elite-logo.png" class="inline" height="20" alt=""> Home</a>
-            <a href="test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">App</div>
-            <a href="Installation.html" class="nav-link"><img src="images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> User Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Vega Tab</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="images/commander.png" class="inline" height="20" alt=""> Commander Tab</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="images/themes.png" class="inline" height="20" alt=""> Color Themes</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="images/actions.png" class="inline" height="20" alt=""> Actions Tab</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub active"><img src="images/keyboard.png" class="inline" height="20" alt=""> BindForge Tab</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="images/services.png" class="inline" height="20" alt=""> Services Tab</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="images/speaker.png" class="inline" height="20" alt=""> Jukebox Tab</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="images/stats.png" class="inline" height="20" alt=""> Stats Tab</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> HUD Overlay</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="images/microchip-ai.png" class="inline" height="20" alt=""> Choose your LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Cloud LLM</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="images/ai.png" class="inline" height="20" alt=""> Headless Ubuntu Server</a>
-
-            <div class="nav-section">How Do I…?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> General Operation</a>
-            <a href="AllCommands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> All Commands &amp; Queries</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> System Commands</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Make Your Own Commands</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Trade &amp; Profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Search the Galaxy</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Discovery &amp; ExoBiology</a>
-            <a href="Colonisation.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="images/journal.png" class="inline" height="20" alt=""> Pirate Missions</a>
-
-            <div class="nav-section">Community</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="images/communications.png" class="inline" height="20" alt=""> Matrix Chat ↗</a>
-            <a href="Matrix-How-To.html" class="nav-link nav-sub">❓ New to Matrix? Start here</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Privacy Policy</a>
-            <a href="Contact.html" class="nav-link">📧 Contact Developer</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h1>BindForge — the BindForge Tab</h1>
 <p><img src="images/keyboard.png" class="inline" height="20" alt="BindForge"> <strong>BindForge</strong> edits and
 protects your Elite Dangerous controls from outside the game: keyboard, mouse, joystick, HOTAS and
 pedals. It looks after all the files behind them — your <code>.binds</code> files, the preset file that says
@@ -138,7 +110,7 @@ needs a keyboard key for Vega to operate it. The <strong>AI access</strong> colu
 </blockquote>
 <hr>
 <p><a id="the-first-time-you-open-it"></a></p>
-<h2>The first time you open it</h2>
+<h2 id="the-first-time-you-open-it">The first time you open it<a class="anchor" href="#the-first-time-you-open-it" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Before it changes anything, BindForge sets itself up once. <strong>Everything is backed up first, and that
 backup is kept forever.</strong></p>
 <ol>
@@ -156,7 +128,7 @@ you edit, and your game files stay untouched until you press <strong>Apply</stro
 through it again later, use <strong>Run First-Time Startup Again</strong> in
 <a href="#game-install-locations">Game Install Locations</a>.</p>
 <p><a id="make-your-game-copies-match"></a></p>
-<h3>Make your game copies match</h3>
+<h3 id="make-your-game-copies-match">Make your game copies match<a class="anchor" href="#make-your-game-copies-match" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>All copies of the game share one set of controls, but each keeps its own list of your controllers and
 button names. When the lists disagree, your controls can work in one copy and fall back to keyboard
 and mouse in another. <strong>Make Your Game Copies Match</strong> fixes that in three steps:</p>
@@ -175,7 +147,7 @@ questions and sets everything up the way one copy has it.</li>
 <p>Nothing changes until the last step, and everything is backed up first. A controller that only one
 copy knows is added to the others, and an old second name the game never used is tidied away, with
 its controls moved to the name the game uses. <strong>Not now</strong> leaves your files as they are.</p>
-<h3>New to Elite Dangerous?</h3>
+<h3 id="new-to-elite-dangerous">New to Elite Dangerous?<a class="anchor" href="#new-to-elite-dangerous" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>A brand new commander has no control files at all, and Vega tells you so. Complete your commander
 training, then in the game&#39;s <em>Options → Controls</em>, set the galaxy map UI movement to the arrow keys
 and apply. That creates the files and Vega can read them.</p>
@@ -185,7 +157,7 @@ yours a <strong>Name</strong>, then press <strong>Apply</strong> to write it to 
 restore a backup from <a href="#player-backups">Player Backups</a> instead.</p>
 <hr>
 <p><a id="the-apply-bar"></a></p>
-<h2>The Apply bar</h2>
+<h2 id="the-apply-bar">The Apply bar<a class="anchor" href="#the-apply-bar" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The bar above the sub-tabs holds the <strong>User Configuration Folder</strong> and the <strong>Discard</strong> and <strong>Apply</strong>
 buttons.</p>
 <p><strong>User Configuration Folder</strong> is where your <code>.binds</code> files and the preset file live, and on Windows
@@ -224,10 +196,10 @@ Controls screen after applying. Vega reminds you.</p>
 <strong>Discard</strong> or <strong>Go back</strong>.</p>
 <p><strong>Don&#39;t show this again.</strong> Apply&#39;s confirmation, Apply&#39;s report, first-time startup&#39;s report and the
 Bind Editor&#39;s <em>Saved.</em> each have this box. A report you have quieted still shows when it has a problem
-or news to tell you. <strong>Reset warnings</strong>, on <a href="UI-Settings-Tab#warnings">Services → Push To Talk and Other
+or news to tell you. <strong>Reset warnings</strong>, on <a href="UI-Settings-Tab.html#warnings">Services → Push To Talk and Other
 Settings</a>, brings them all back.</p>
 <p><a id="several-installations-on-linux"></a></p>
-<h3>Several installations on Linux</h3>
+<h3 id="several-installations-on-linux">Several installations on Linux<a class="anchor" href="#several-installations-on-linux" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>On Windows, every copy of the game reads its controls from one folder. On Linux, each copy runs in
 its own Wine or Proton prefix and keeps its own. With two or more of them, a <strong>Playing:</strong> list appears
 on the bar, left of the User Configuration Folder. It names the copy Elite Intel reads your controls
@@ -237,7 +209,7 @@ switches to it. You can also pick one by hand.</p>
 is left as it is, and the report says so. Play that copy once, and BindForge offers its changes the
 next time you apply.</p>
 <p><a id="read-only"></a></p>
-<h3>Read only while an installation is missing</h3>
+<h3 id="read-only-while-an-installation-is-missing">Read only while an installation is missing<a class="anchor" href="#read-only-while-an-installation-is-missing" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>If one of your game installations cannot be found — usually because its drive is unplugged —
 BindForge turns <strong>read only</strong>. The bar says which installation is missing, Vega tells you at startup,
 and nothing on the tab can be changed, so that installation never falls out of step with the others.</p>
@@ -245,7 +217,7 @@ and nothing on the tab can be changed, so that installation never falls out of s
 <a href="#game-install-locations">Game Install Locations</a> if it is gone for good. <strong>Override</strong> on the bar
 turns editing back on until Elite Intel closes: Apply then writes to the installations that are
 there, and when the missing one returns it is compared at the next start and you choose what to keep.</p>
-<h3>When the game changed your files</h3>
+<h3 id="when-the-game-changed-your-files">When the game changed your files<a class="anchor" href="#when-the-game-changed-your-files" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>The game can change its own files, and a game update can reset them. BindForge compares them with its
 working copy the first time you open the tab in a session, and again at every Apply. If they differ,
 Vega tells you at startup, and <strong>Your control files changed</strong> opens. It lists each file with what was
@@ -289,7 +261,7 @@ Nothing is deleted, and you can open that folder yourself. A binds file without 
 copied into your files with a version in its name, unless you already have one by that name.</p>
 <hr>
 <p><a id="alias-designer"></a></p>
-<h2>Alias Designer</h2>
+<h2 id="alias-designer">Alias Designer<a class="anchor" href="#alias-designer" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="images/ui-bindings-alias-designer.png" alt="Alias Designer"></p>
 <p>Out of the box, the game knows many controllers only by a hardware ID, and its Controls screen shows
 their buttons as anonymous numbers. The Alias Designer gives each controller a real name, and each
@@ -303,14 +275,14 @@ hardware ID. The game cannot tell them apart, so only one is listed, and a warni
 says so. No name can fix this: give one of them a different product ID (PID) in its maker&#39;s tool,
 such as VKBDevCfg for VKB, and plug it in again.</p>
 <p><a id="naming-a-controller"></a></p>
-<h3>Naming a controller</h3>
+<h3 id="naming-a-controller">Naming a controller<a class="anchor" href="#naming-a-controller" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>When a controller has no name, <strong>Name your controllers</strong> walks you through naming it. It runs after
 first-time startup and on <strong>Check Again</strong>, and you can start it for a single controller from its
 gear icon. <strong>Skip</strong> takes the default name.</p>
 <p>A name uses the letters A to Z, digits, <code>-</code> and <code>_</code>, and must start with a letter, with no spaces or
 accents. It cannot be too close to a name already in use. Any bindings that know the controller only
 by its hardware ID move to the new name when you apply.</p>
-<h3>The Device Editor</h3>
+<h3 id="the-device-editor">The Device Editor<a class="anchor" href="#the-device-editor" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Press the <strong>gear</strong> on a device&#39;s row to open it.</p>
 <p><img src="images/ui-bindings-device-editor.png" alt="Device Editor"></p>
 <ul>
@@ -333,7 +305,7 @@ and where. <strong>Undo Clear</strong> puts them back.</li>
 <p>On one of Frontier&#39;s built-in devices you can change the labels. To use a name of your own, plug it
 in and type the name in the box: your entry goes ahead of Frontier&#39;s, and typing Frontier&#39;s name
 again goes back.</p>
-<h3>When your hardware changes</h3>
+<h3 id="when-your-hardware-changes">When your hardware changes<a class="anchor" href="#when-your-hardware-changes" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>If a named controller your bindings use is missing, Vega tells you: its bindings will not load until
 it is connected. A firmware update can also change a controller&#39;s product ID, and
 a replacement has a new one. BindForge can spot this, and <strong>Is this the same controller?</strong> asks which
@@ -344,7 +316,7 @@ up on unexpected buttons. <strong>Review in Bind Editor</strong> takes you strai
 </blockquote>
 <hr>
 <p><a id="binding-profile"></a></p>
-<h2>Bind Editor</h2>
+<h2 id="bind-editor">Bind Editor<a class="anchor" href="#bind-editor" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="images/ui-tab-bindings-profile.png" alt="Bind Editor"></p>
 <p>The <strong>Editing</strong> line at the top names the binds file you are looking at. To open a different one, use
 <a href="#bindings-file">Bindings File</a> under <em>Bind File Management</em>.</p>
@@ -410,7 +382,7 @@ show where the hits are.</li>
 your custom commands.</li>
 <li><strong><a href="#auto-assign-vega-required-binds">Auto-Assign VEGA Required Binds</a></strong> — see below.</li>
 </ul>
-<h3>Assigning a button or key</h3>
+<h3 id="assigning-a-button-or-key">Assigning a button or key<a class="anchor" href="#assigning-a-button-or-key" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Click either slot of a row to open <strong>Assign control</strong>. The dialog shows both slots as cards, and the
 highlighted card is the one your next input goes into. Click the other card to fill that one instead,
 or use the swap button between them to exchange Primary and Secondary.</p>
@@ -444,7 +416,7 @@ Vega uses, the dialog warns you. <strong>Save</strong> keeps your changes as edi
 <blockquote>
 <p><strong>Gamepads are only partly supported so far.</strong> Gamepad sticks cannot be assigned here yet.</p>
 </blockquote>
-<h3>Assigning an axis</h3>
+<h3 id="assigning-an-axis">Assigning an axis<a class="anchor" href="#assigning-an-axis" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Axis controls, such as pitch, yaw and throttle, sit among the other rows and open a dialog of their
 own.</p>
 <p><img src="images/ui-bindings-axis.png" alt="Assign an axis"></p>
@@ -453,7 +425,7 @@ own.</p>
 range</em> or <em>Forward only</em>). Several controls can share one axis, and that is normal: the dialog tells
 you what else is on it, and you decide.</p>
 <p><a id="anomalies"></a></p>
-<h3>Anomalies</h3>
+<h3 id="anomalies">Anomalies<a class="anchor" href="#anomalies" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="images/ui-bindings-anomalies.png" alt="Anomalies"></p>
 <p>The rows that are in conflict, gathered in one place, with their count on the tab. These are the same
 rows the section tabs draw in red, and clicking one opens the same dialog. <strong>When Vega warns you about
@@ -482,19 +454,19 @@ Escape opens that menu anyway.</li>
 closes the game or leaves your session.</li>
 </ul>
 <p><a id="dead-zones-and-sensitivity"></a></p>
-<h3>Dead Zones &amp; Sensitivity</h3>
+<h3 id="dead-zones--sensitivity">Dead Zones &amp; Sensitivity<a class="anchor" href="#dead-zones--sensitivity" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="images/ui-bindings-settings.png" alt="Dead Zones & Sensitivity"></p>
 <p>The sensitivities, dead zones and power curves your binds file holds, grouped the way the game groups
 them. Each has a slider and a number beside it. Drag the slider, or type a number and press Enter.</p>
 <p>The slider covers the same range as the game&#39;s own slider. The number is the exact value, and it is
 the only way past the slider&#39;s limits. A value already outside them stays as it is until you move it.</p>
 <p><a id="toggles"></a></p>
-<h3>Toggles</h3>
+<h3 id="toggles">Toggles<a class="anchor" href="#toggles" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Every on/off setting your binds file holds, such as the game&#39;s toggle and headlook options, grouped
 the way the game groups them. Each is a button reading <strong>On</strong> or <strong>Off</strong>: press it to switch. Like
 every change here, it is an edit until you <strong>Apply</strong>.</p>
 <p><a id="auto-assign-vega-required-binds"></a></p>
-<h3>Auto-Assign VEGA Required Binds</h3>
+<h3 id="auto-assign-vega-required-binds">Auto-Assign VEGA Required Binds<a class="anchor" href="#auto-assign-vega-required-binds" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>One button that gives a safe, layout-friendly keyboard key to every control <strong>Vega presses</strong> that has
 none, including the controls your custom commands use. Other controls are left as they are; to bind
 one of those, click its Primary or Secondary cell.</p>
@@ -509,7 +481,7 @@ left, or no slot it could edit safely. Two controls stay <strong>unbound on purp
 command presses it).</p>
 <hr>
 <p><a id="preset-editor"></a></p>
-<h2>Preset Editor</h2>
+<h2 id="preset-editor">Preset Editor<a class="anchor" href="#preset-editor" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><img src="images/ui-bindings-preset-editor.png" alt="Preset Editor"></p>
 <p>The game reads its controls in four sections — <strong>General</strong>, <strong>Ship</strong>, <strong>SRV</strong> and <strong>On-Foot</strong> — and
 each section loads the binds file its line in the preset file names. The Preset Editor shows those four
@@ -526,7 +498,7 @@ you.</li>
 <p>As everywhere on the tab, nothing is written until you press <strong>Apply</strong>, and <strong>Discard</strong> puts the
 dropdowns back.</p>
 <p><a id="which-binds-file"></a></p>
-<h3>Which binds file does Vega read?</h3>
+<h3 id="which-binds-file-does-vega-read">Which binds file does Vega read?<a class="anchor" href="#which-binds-file-does-vega-read" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Vega reads the keys it presses from <strong>one</strong> binds file. If your four sections use different files,
 the first time you open the BindForge tab in a session it asks <strong>Which binds file?</strong> and lists them.
 Pick one, and it asks whether that should be <strong>the only binds file the game uses</strong>:</p>
@@ -542,10 +514,10 @@ startup — route plotting is the usual casualty, because the galaxy map keys ma
 is using.</p>
 <hr>
 <p><a id="binding-management"></a></p>
-<h2>Bind File Management</h2>
+<h2 id="bind-file-management">Bind File Management<a class="anchor" href="#bind-file-management" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Your files, with two tabs of its own: <strong>Game Install Locations</strong> and <strong>Player Backups</strong>.</p>
 <p><a id="game-install-locations"></a></p>
-<h3>Game Install Locations</h3>
+<h3 id="game-install-locations">Game Install Locations<a class="anchor" href="#game-install-locations" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="images/ui-bindings-install-locations.png" alt="Game install locations"></p>
 <p><a id="bindings-file"></a></p>
 <p><strong>Bindings File</strong> lists your binds files, including any edits not applied. Choose one and press
@@ -589,7 +561,7 @@ and journals. <strong>Remove</strong> stops BindForge backing up or writing to o
 again straight away, from the files in your game folders, with a backup first. Nothing is written to
 the game until you confirm its summary, and any edits not applied are thrown away.</p>
 <p><a id="player-backups"></a></p>
-<h3>Player Backups</h3>
+<h3 id="player-backups">Player Backups<a class="anchor" href="#player-backups" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><img src="images/ui-tab-bindings-management.png" alt="Player backups"></p>
 <p>Protecting your controls is the main reason BindForge exists. A complex setup takes hours to build,
 and a game update can reset it. BindForge backs everything up on its own, and each backup is one
@@ -660,19 +632,44 @@ would delete your backups along with it.</p>
 <hr>
 <p>Community 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Previous / Next">
+      <a class="panel prev" href="UI-Actions-Tab.html"><div class="panel-in"><small>← Previous</small><b>Actions Tab</b></div></a>
+      <a class="panel next" href="UI-Settings-Tab.html"><div class="panel-in"><small>Next →</small><b>Services Tab</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <ol><li><a href="#the-first-time-you-open-it" class="h2">The first time you open it</a></li><li><a href="#make-your-game-copies-match" class="h3">Make your game copies match</a></li><li><a href="#new-to-elite-dangerous" class="h3">New to Elite Dangerous?</a></li><li><a href="#the-apply-bar" class="h2">The Apply bar</a></li><li><a href="#several-installations-on-linux" class="h3">Several installations on Linux</a></li><li><a href="#read-only-while-an-installation-is-missing" class="h3">Read only while an installation is missing</a></li><li><a href="#when-the-game-changed-your-files" class="h3">When the game changed your files</a></li><li><a href="#alias-designer" class="h2">Alias Designer</a></li><li><a href="#naming-a-controller" class="h3">Naming a controller</a></li><li><a href="#the-device-editor" class="h3">The Device Editor</a></li><li><a href="#when-your-hardware-changes" class="h3">When your hardware changes</a></li><li><a href="#bind-editor" class="h2">Bind Editor</a></li><li><a href="#assigning-a-button-or-key" class="h3">Assigning a button or key</a></li><li><a href="#assigning-an-axis" class="h3">Assigning an axis</a></li><li><a href="#anomalies" class="h3">Anomalies</a></li><li><a href="#dead-zones--sensitivity" class="h3">Dead Zones &amp; Sensitivity</a></li><li><a href="#toggles" class="h3">Toggles</a></li><li><a href="#auto-assign-vega-required-binds" class="h3">Auto-Assign VEGA Required Binds</a></li><li><a href="#preset-editor" class="h2">Preset Editor</a></li><li><a href="#which-binds-file-does-vega-read" class="h3">Which binds file does Vega read?</a></li><li><a href="#bind-file-management" class="h2">Bind File Management</a></li><li><a href="#game-install-locations" class="h3">Game Install Locations</a></li><li><a href="#player-backups" class="h3">Player Backups</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">User Interface</a></li><li><a href="AllCommands.html">All Commands &amp; Queries</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="installing-local-llms.html">Choose your LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
 </body>
 </html>

@@ -1,107 +1,79 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Install LM Studio Windows  EliteIntel</title>
-    <meta name="description" content="Faire tourner un LLM localement garde toutes les données privées et hors ligne. Aucun abonnement n&#39;est requis. Des coûts matériels et électriques s&#39;appliquent.">
-    <link rel="canonical" href="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Install-LM-Studio-Windows.html">
-    <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Install-LM-Studio-Windows.html">
-    <meta property="og:title" content="Install LM Studio Windows  EliteIntel">
-    <meta property="og:description" content="Faire tourner un LLM localement garde toutes les données privées et hors ligne. Aucun abonnement n&#39;est requis. Des coûts matériels et électriques s&#39;appliquent.">
-    <meta property="og:url" content="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.elite-intel.org/images/site-preview.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM local – Configuration Windows (LM Studio) · Elite Intel</title>
+<meta name="description" content="Faire tourner un LLM localement garde toutes les données privées et hors ligne. Aucun abonnement n&#39;est requis. Des coûts matériels et électriques s&#39;appliquent.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Install-LM-Studio-Windows.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/Install-LM-Studio-Windows.html">
+<meta property="og:title" content="LLM local – Configuration Windows (LM Studio) · Elite Intel">
+<meta property="og:description" content="Faire tourner un LLM localement garde toutes les données privées et hors ligne. Aucun abonnement n&#39;est requis. Des coûts matériels et électriques s&#39;appliquent.">
+<meta property="og:url" content="https://www.elite-intel.org/fr/Install-LM-Studio-Windows.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
 </head>
-<body>
-
-<header class="site-header">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <a class="site-logo" href="../index.html">ELITE<span>INTEL</span></a>
-    <nav class="header-actions">
-        <img src="../images/windows.png" alt="Windows" class="os-icon" title="Windows">
-        <img src="../images/linux.png" alt="Linux" class="os-icon" title="Linux">
-        <a class="btn-primary" href="https://github.com/SudoKrondor/EliteIntel/releases/latest" target="_blank" rel="noopener">Download</a>
-        <a class="btn-secondary" href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Community</a>
-        <a class="btn-donate" href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD" target="_blank" rel="noopener">Donate</a>
-        <a class="btn-patreon" href="https://www.patreon.com/cw/SudoKrondor" target="_blank" rel="noopener">Patreon</a>
-        <a class="btn-ghost" href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub</a>
-        <div class="locale-switcher"><a href="../Install-LM-Studio-Windows.html" class="locale-link">EN</a><span class="locale-current">FR</span><a href="../es/Install-LM-Studio-Windows.html" class="locale-link">ES</a><a href="../de/Install-LM-Studio-Windows.html" class="locale-link">DE</a><a href="../uk/Install-LM-Studio-Windows.html" class="locale-link">UK</a><a href="../ru/Install-LM-Studio-Windows.html" class="locale-link">RU</a></div>
+<body class="docs-page sec-lab" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="installing-local-llms.html" class="active">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
     </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../Install-LM-Studio-Windows.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/Install-LM-Studio-Windows.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/Install-LM-Studio-Windows.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/Install-LM-Studio-Windows.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/Install-LM-Studio-Windows.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
 </header>
 
-<div class="sidebar-overlay" id="overlay"></div>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a></div></details>
+    <details class="sec-lab" open><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub active" aria-current="page">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
 
-<div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <nav class="wiki-nav">
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="installing-local-llms.html">Labo LLM</a><span>/</span><span class="here">LM Studio  Windows</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">Labo LLM</span>
+      <h1>LLM local – Configuration Windows (LM Studio)</h1>
+    </header>
+    <article class="md">
 
-            <a href="index.html" class="nav-link"><img src="../images/elite-logo.png" class="inline" height="20" alt=""> Accueil</a>
-            <a href="../test/index.html" class="nav-link">🎓 Academy Test</a>
-
-            <div class="nav-section">Application</div>
-            <a href="Installation.html" class="nav-link"><img src="../images/release.png" class="inline" height="20" alt=""> Installation</a>
-            <a href="UI.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Interface</a>
-            <a href="UI-Vega-Tab.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Onglet Vega</a>
-            <a href="UI-Commander-Tab.html" class="nav-link nav-sub"><img src="../images/commander.png" class="inline" height="20" alt=""> Onglet Commandant</a>
-            <a href="UI-Color-Themes.html" class="nav-link nav-sub"><img src="../images/themes.png" class="inline" height="20" alt=""> Thèmes de couleur</a>
-            <a href="UI-Actions-Tab.html" class="nav-link nav-sub"><img src="../images/actions.png" class="inline" height="20" alt=""> Onglet Actions</a>
-            <a href="UI-Bindings-Tab.html" class="nav-link nav-sub"><img src="../images/keyboard.png" class="inline" height="20" alt=""> BindForge</a>
-            <a href="UI-Settings-Tab.html" class="nav-link nav-sub"><img src="../images/services.png" class="inline" height="20" alt=""> Onglet Services</a>
-            <a href="UI-Jukebox-Tab.html" class="nav-link nav-sub"><img src="../images/speaker.png" class="inline" height="20" alt=""> Onglet Jukebox</a>
-            <a href="UI-Stats-Tab.html" class="nav-link nav-sub"><img src="../images/stats.png" class="inline" height="20" alt=""> Onglet Statistiques</a>
-            <a href="UI-HUD-Overlay.html" class="nav-link nav-sub"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Overlay HUD</a>
-
-            <div class="nav-section">Wiki</div>
-            <a href="installing-local-llms.html" class="nav-link"><img src="../images/microchip-ai.png" class="inline" height="20" alt=""> Choisir votre LLM</a>
-            <a href="cloud-llm-options.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LLM cloud</a>
-            <a href="Install-LM-Studio-Linux.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Linux</a>
-            <a href="Install-LM-Studio-Windows.html" class="nav-link nav-sub active"><img src="../images/ai.png" class="inline" height="20" alt=""> LM Studio  Windows</a>
-            <a href="AMD-RX-7800XT-LLM-Setup.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> AMD RX Series</a>
-            <a href="LM-Studio-Ubuntu-Server.html" class="nav-link nav-sub"><img src="../images/ai.png" class="inline" height="20" alt=""> Serveur Ubuntu headless</a>
-
-            <div class="nav-section">Comment faire ?</div>
-            <a href="General-Operation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Opération générale</a>
-            <a href="AllCommands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Toutes les commandes</a>
-            <a href="Obscure-System-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commandes système</a>
-            <a href="Custom-Commands.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Créer vos propres commandes</a>
-            <a href="TradeRoutePlotting.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Commerce et profit</a>
-            <a href="Search-galaxy-with-EliteIntel.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Explorer la galaxie</a>
-            <a href="Discovery-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Exploration &amp; Exobiologie</a>
-            <a href="Colonisation.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Colonisation</a>
-            <a href="Navigation-Assistance.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Navigation</a>
-            <a href="Pirate-Massacre-Mission-Tracking.html" class="nav-link"><img src="../images/journal.png" class="inline" height="20" alt=""> Missions pirates</a>
-
-            <div class="nav-section">Communauté</div>
-            <a href="https://app.element.io/#/room/#krondor:matrix.org" class="nav-link nav-external" target="_blank" rel="noopener"><img src="../images/communications.png" class="inline" height="20" alt=""> Chat Matrix ↗</a>
-            <a href="../Matrix-How-To.html" class="nav-link nav-sub">❓ Nouveau sur Matrix ? Commencez ici</a>
-            <a href="https://www.youtube.com/@SudoKrondor" class="nav-link nav-external" target="_blank" rel="noopener">&#9654; YouTube &#8599;</a>
-            <a href="https://github.com/SudoKrondor/EliteIntel" class="nav-link nav-external" target="_blank" rel="noopener">&#8903; GitHub &#8599;</a>
-
-            <a href="Privacy.html" class="nav-link">🔒 Politique de confidentialité</a>
-            <a href="Contact.html" class="nav-link">📧 Contacter le développeur</a>
-        </nav>
-    </aside>
-    <main class="content" id="content" role="main">
-        <div class="content-inner markdown-body" id="content-inner">
-<h2>LLM local – Configuration Windows (LM Studio)</h2>
 <p>Faire tourner un LLM localement garde toutes les données privées et hors ligne. Aucun abonnement n&#39;est requis. Des coûts matériels et électriques s&#39;appliquent.</p>
 <p>Il nécessite <a href="https://lmstudio.ai">LM Studio</a> et un GPU suffisamment puissant.</p>
 <hr>
-<h3>À qui s&#39;adresse ce guide</h3>
+<h3 id="à-qui-sadresse-ce-guide">À qui s&#39;adresse ce guide<a class="anchor" href="#à-qui-sadresse-ce-guide" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Ce guide installe LM Studio à la main sur un PC qui <strong>ne fait tourner que le modèle</strong> : un second PC de votre
 réseau, pendant que le jeu tourne sur votre PC de jeu, qui ne supporte alors plus aucune charge d&#39;inférence.</p>
 <blockquote>
@@ -110,14 +82,14 @@ RTX 3090 (24 Go) ou mieux, ou deux cartes ou plus totalisant environ 20 Go, Elit
 configure LM Studio pour vous : voir
 <a href="installing-local-llms.html">Choisir votre LLM</a>.</p>
 </blockquote>
-<h3>Matériel du PC du LLM</h3>
+<h3 id="matériel-du-pc-du-llm">Matériel du PC du LLM<a class="anchor" href="#matériel-du-pc-du-llm" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><strong>12 Go de mémoire vidéo.</strong> Le modèle en prend environ 6,3 Go, ce qui laisse de la marge.</li>
 <li><strong>Une puissance de calcul de classe RTX 3080 ou mieux.</strong> Une carte plus lente peut charger le modèle, mais
 répond trop lentement pour être utile.</li>
 </ul>
 <hr>
-<h3>Modèle recommandé</h3>
+<h3 id="modèle-recommandé">Modèle recommandé<a class="anchor" href="#modèle-recommandé" aria-hidden="true" tabindex="-1">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -142,10 +114,10 @@ Voir <a href="installing-local-llms.html">Choisir votre LLM</a>.</p>
 <blockquote>
 <p><strong>Note :</strong> La vidéo montre d&#39;anciennes versions de LM Studio et d&#39;Elite Intel. Là où elle diffère des étapes ci-dessous, suivez les étapes ci-dessous.</p>
 </blockquote>
-<div class="yt-embed"><iframe src="https://www.youtube.com/embed/F5RgRRePrTo" title="YouTube video" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div class="yt-embed"><a class="yt" href="https://www.youtube.com/watch?v=F5RgRRePrTo" data-id="F5RgRRePrTo" style="background-image:url('https://i.ytimg.com/vi/F5RgRRePrTo/hqdefault.jpg')" aria-label="Lire la vidéo"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
 
 <hr>
-<h3>Étape 1 – Installer LM Studio</h3>
+<h3 id="étape-1--installer-lm-studio">Étape 1 – Installer LM Studio<a class="anchor" href="#étape-1--installer-lm-studio" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Ouvrez <strong>PowerShell</strong> et exécutez :</p>
 <pre><code class="language-powershell">irm https://lmstudio.ai/install.ps1 | iex
 </code></pre>
@@ -157,7 +129,7 @@ Voir <a href="installing-local-llms.html">Choisir votre LLM</a>.</p>
 <p><strong>Note :</strong> Si l&#39;application de bureau LM Studio est déjà installée, le CLI <code>lms</code> peut déjà être disponible. Exécutez <code>lms --help</code> avant de lancer le script d&#39;installation.</p>
 </blockquote>
 <hr>
-<h3>Étape 2 – Télécharger le modèle</h3>
+<h3 id="étape-2--télécharger-le-modèle">Étape 2 – Télécharger le modèle<a class="anchor" href="#étape-2--télécharger-le-modèle" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Démarrez le serveur d&#39;arrière-plan de LM Studio, puis téléchargez le modèle :</p>
 <pre><code class="language-powershell">lms daemon up
 lms get google/gemma-4-e4b
@@ -173,7 +145,7 @@ un avec les flèches et Entrée.</p>
 <pre><code class="language-powershell">lms import C:\chemin\vers\le-modele.gguf
 </code></pre>
 <hr>
-<h3>Étape 3 – Démarrer le serveur</h3>
+<h3 id="étape-3--démarrer-le-serveur">Étape 3 – Démarrer le serveur<a class="anchor" href="#étape-3--démarrer-le-serveur" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Chargez le modèle et démarrez le serveur d&#39;inférence :</p>
 <pre><code class="language-powershell">lms daemon up
 lms load google/gemma-4-e4b --context-length 8192 --gpu max
@@ -196,7 +168,7 @@ lms server start --bind 0.0.0.0
 <p>⚠️ <strong>Important :</strong> Le serveur LM Studio ne <strong>survit pas</strong> aux redémarrages. Exécutez à nouveau les trois commandes de l&#39;étape 3 après chaque redémarrage, ou utilisez l&#39;une des options de démarrage automatique ci-dessous.</p>
 </blockquote>
 <hr>
-<h3>Étape 4 – (Optionnel) Démarrage automatique au démarrage</h3>
+<h3 id="étape-4--optionnel-démarrage-automatique-au-démarrage">Étape 4 – (Optionnel) Démarrage automatique au démarrage<a class="anchor" href="#étape-4--optionnel-démarrage-automatique-au-démarrage" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Deux options sont disponibles pour maintenir le serveur en fonctionnement après les redémarrages. Si vous avez suivi l&#39;étape 1, utilisez l&#39;<strong>option A</strong>. L&#39;option B ne concerne que ceux qui ont aussi installé l&#39;application de bureau LM Studio.</p>
 <h4>Option A – Planificateur de tâches (sans application de bureau)</h4>
 <p>Enregistrez d&#39;abord ce script sous <code>start-lmstudio.ps1</code> dans un emplacement permanent (par ex. <code>C:\Scripts\</code>) :</p>
@@ -231,7 +203,7 @@ lms server start --bind 0.0.0.0
 <p>⚠️ <strong>Longueur de contexte :</strong> Avec cette option, LM Studio ne charge le modèle qu&#39;à l&#39;arrivée de la première requête, avec les réglages <strong>par défaut</strong> du modèle au lieu du <code>--context-length 8192</code> de l&#39;étape 3. Ouvrez les réglages par défaut du modèle dans l&#39;application de bureau et réglez la <strong>longueur de contexte</strong> sur <strong>8192</strong>. Sinon, la fenêtre de contexte risque d&#39;être trop petite.</p>
 </blockquote>
 <hr>
-<h3>Étape 5 – Configurer Elite Intel</h3>
+<h3 id="étape-5--configurer-elite-intel">Étape 5 – Configurer Elite Intel<a class="anchor" href="#étape-5--configurer-elite-intel" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Sur le PC de jeu :</strong> Dans Elite Intel, ouvrez <strong>Services → Services IA</strong>. Sous <strong>Modèle de langage (LLM)</strong>, sélectionnez <strong>LMStudio</strong> :</p>
 <ul>
 <li><strong>Adresse</strong> : <code>http://LLM_PC_IP:1234/v1/chat/completions</code>, en remplaçant <code>LLM_PC_IP</code> par l&#39;adresse du PC du LLM sur votre réseau (<code>ipconfig</code> sur le PC du LLM l&#39;affiche).</li>
@@ -242,19 +214,44 @@ lms server start --bind 0.0.0.0
 <hr>
 <p>Communauté 👉<a href="https://app.element.io/#/room/#krondor:matrix.org"><strong>Matrix</strong></a>👈</p>
 
-        </div>
-    </main>
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="Install-LM-Studio-Linux.html"><div class="panel-in"><small>← Précédent</small><b>LM Studio  Linux</b></div></a>
+      <a class="panel next" href="AMD-RX-7800XT-LLM-Setup.html"><div class="panel-in"><small>Suivant →</small><b>AMD RX Series</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#à-qui-sadresse-ce-guide" class="h3">À qui s&#39;adresse ce guide</a></li><li><a href="#matériel-du-pc-du-llm" class="h3">Matériel du PC du LLM</a></li><li><a href="#modèle-recommandé" class="h3">Modèle recommandé</a></li><li><a href="#étape-1--installer-lm-studio" class="h3">Étape 1 – Installer LM Studio</a></li><li><a href="#étape-2--télécharger-le-modèle" class="h3">Étape 2 – Télécharger le modèle</a></li><li><a href="#étape-3--démarrer-le-serveur" class="h3">Étape 3 – Démarrer le serveur</a></li><li><a href="#étape-4--optionnel-démarrage-automatique-au-démarrage" class="h3">Étape 4 – (Optionnel) Démarrage automatique au démarrage</a></li><li><a href="#étape-5--configurer-elite-intel" class="h3">Étape 5 – Configurer Elite Intel</a></li></ol>
+  </aside>
 </div>
 
-<script>
-(function(){
-    var h=document.getElementById('hamburger'),s=document.getElementById('sidebar'),o=document.getElementById('overlay');
-    function open(){s.classList.add('open');o.classList.add('active');h.setAttribute('aria-expanded','true');h.classList.add('is-open');}
-    function close(){s.classList.remove('open');o.classList.remove('active');h.setAttribute('aria-expanded','false');h.classList.remove('is-open');}
-    h.addEventListener('click',function(){s.classList.contains('open')?close():open();});
-    o.addEventListener('click',close);
-    document.querySelectorAll('.nav-link').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<900)close();});});
-})();
-</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
 </body>
 </html>

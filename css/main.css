@@ -1,35 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
 
 /* ── Design tokens ──
-   Elite Intel V1.2 UI palette (HUD_COLOR_* in the app), by 60-30-10 role.
-   Two teal/blue values keep the app's alpha so they composite identically. */
+   Elite Intel V2.0 site palette: the app's FrameShift theme
+   (app/src/main/resources/themes/frameshift.json), so the site and the app match
+   FrameShift Command's orange/cyan look. Values name the theme key they come from. */
 :root {
   /* 60: dark surfaces */
-  --hud-bg:            #0B0F14;
-  --hud-bg-panel:      #111820;
-  --hud-bg-raised:     #161F29;
-  --hud-scrim:         #0000008C;
+  --hud-bg:            #040B10;   /* applicationBackground */
+  --hud-bg-panel:      #031017;   /* panelBackground */
+  --hud-bg-raised:     #0A1620;   /* tableCellBackground */
+  --hud-scrim:         #000000B0; /* modalScrim */
 
-  /* 30: teal structure, slate lines, body text */
-  --hud-teal:          #33D7E8A6;
-  --hud-teal-solid:    #33D7E8;
-  --hud-teal-deep:     #1B6F7B;
-  --hud-line:          #24313A;
-  --hud-line-strong:   #3A4C58;
-  --hud-line-header:   #5F7480;
-  --hud-line-control:  #566874;
-  --hud-text:          #A9B8C2;
-  --hud-text-strong:   #E6E6E6;
-  --hud-text-soft:     #72A2B4;
-  --hud-text-dim:      #7F909B;
-  --hud-text-disabled: #566874;
+  /* 30: frames, lines, body text */
+  --hud-frame:         #A65A0D;   /* frameBorder */
+  --hud-line:          #223643;   /* panelSeparator */
+  --hud-line-strong:   #2E4757;
+  --hud-line-header:   #4E6372;   /* disabled */
+  --hud-line-control:  #708797;   /* controlDecoration */
+  --hud-text:          #A2C2D2;   /* secondaryText */
+  --hud-text-strong:   #DCEAF2;   /* primaryText */
+  --hud-text-soft:     #89B1C8;   /* readoutLabel */
+  --hud-text-dim:      #708797;   /* systemLogText */
+  --hud-text-disabled: #4E6372;   /* disabled */
 
   /* 10: accents */
-  --hud-blue:          #6EA7FFBF;
-  --hud-blue-solid:    #6EA7FF;
-  --hud-cyan:          #5CE1EE;
-  --hud-green:         #7CE8A8;
-  --hud-red:           #E8602C;
+  --hud-accent:        #FF8100;   /* primaryAction, mainTabActiveBackground */
+  --hud-accent-solid:  #FF9A3D;   /* hover over an orange fill */
+  --hud-on-accent:     #040B10;   /* selectedText: text on an orange or cyan fill */
+  --hud-info:          #59DCF3;   /* information */
+  --hud-info-solid:    #8BE7F7;   /* hover over a cyan fill */
+  --hud-green:         #42D795;   /* success */
+  --hud-red:           #FF5C5C;   /* danger */
 
   --header-h:         56px;
   --sidebar-w:        270px;
@@ -59,9 +60,9 @@ body {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--header-h);
-  background: rgba(11, 15, 20, 0.92);
+  background: rgba(4, 11, 16, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--hud-blue);
+  border-bottom: 2px solid var(--hud-frame);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -79,8 +80,8 @@ body {
   text-decoration: none;
   flex-shrink: 0;
 }
-.site-logo span { color: var(--hud-teal); transition: color 0.18s; }
-.site-logo:hover span { color: var(--hud-cyan); }
+.site-logo span { color: var(--hud-accent); transition: color 0.18s; }
+.site-logo:hover span { color: var(--hud-info); }
 
 .header-actions {
   margin-left: auto;
@@ -97,8 +98,8 @@ body {
 }
 
 .btn-primary {
-  background: var(--hud-blue);
-  color: #000;
+  background: var(--hud-accent);
+  color: var(--hud-on-accent);
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
@@ -110,15 +111,15 @@ body {
   transition: background 0.18s;
 }
 .btn-primary:hover {
-  background: var(--hud-blue-solid);
-  color: #000;
+  background: var(--hud-accent-solid);
+  color: var(--hud-on-accent);
 }
 
 
 
 .btn-secondary {
-    background: var(--hud-teal);
-    color: #000;
+    background: var(--hud-info);
+    color: var(--hud-on-accent);
     font-family: 'Rajdhani', sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
@@ -130,15 +131,15 @@ body {
     transition: background 0.18s;
 }
 .btn-secondary:hover {
-    background: var(--hud-teal-solid);
-    color: #000;
+    background: var(--hud-info-solid);
+    color: var(--hud-on-accent);
 }
 
 
 
 .btn-donate {
     background: var(--hud-green);
-    color: #000;
+    color: var(--hud-on-accent);
     font-family: 'Rajdhani', sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
@@ -151,14 +152,14 @@ body {
 }
 .btn-donate:hover {
     filter: brightness(1.12);
-    color: #000;
+    color: var(--hud-on-accent);
 }
 
 
 
 .btn-patreon {
     background: var(--hud-red);
-    color: #000;
+    color: var(--hud-on-accent);
     font-family: 'Rajdhani', sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
@@ -171,13 +172,13 @@ body {
 }
 .btn-patreon:hover {
     filter: brightness(1.12);
-    color: #000;
+    color: var(--hud-on-accent);
 }
 
 
 
 .btn-ghost {
-  color: var(--hud-teal);
+  color: var(--hud-accent);
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
   font-size: 0.85rem;
@@ -190,8 +191,8 @@ body {
   transition: color 0.18s, border-color 0.18s;
 }
 .btn-ghost:hover {
-  color: var(--hud-cyan);
-  border-color: var(--hud-cyan);
+  color: var(--hud-info);
+  border-color: var(--hud-info);
 }
 
 /* ── Hamburger ── */
@@ -278,7 +279,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--hud-teal);
+  color: var(--hud-accent);
   padding: 1.2rem 1.2rem 0.35rem;
 }
 .wiki-nav .nav-section:first-child { padding-top: 0.5rem; }
@@ -297,14 +298,14 @@ body {
   line-height: 1.4;
 }
 .nav-link:hover {
-  color: var(--hud-cyan);
+  color: var(--hud-info);
   background: var(--hud-bg-raised);
-  border-left-color: var(--hud-teal);
+  border-left-color: var(--hud-accent);
 }
 .nav-link.active {
-  color: #000;
-  background: var(--hud-blue);
-  border-left-color: var(--hud-blue-solid);
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+  border-left-color: var(--hud-accent-solid);
 }
 .nav-link.active img.inline { filter: brightness(0); }
 .nav-link.nav-sub {
@@ -313,16 +314,16 @@ body {
   font-weight: 400;
   color: var(--hud-text-dim);
 }
-.nav-link.nav-sub:hover { color: var(--hud-cyan); }
-.nav-link.nav-sub.active { color: #000; }
+.nav-link.nav-sub:hover { color: var(--hud-info); }
+.nav-link.nav-sub.active { color: var(--hud-on-accent); }
 .nav-link.nav-external {
   font-size: 0.86rem;
   color: var(--hud-text-dim);
   font-weight: 400;
 }
 .nav-link.nav-external:hover {
-  color: var(--hud-cyan);
-  border-left-color: var(--hud-teal);
+  color: var(--hud-info);
+  border-left-color: var(--hud-accent);
 }
 
 /* ══════════════════════════════════════════
@@ -342,8 +343,8 @@ body {
 
 .error {
   color: var(--hud-red);
-  background: rgba(232, 96, 44, 0.08);
-  border: 1px solid rgba(232, 96, 44, 0.3);
+  background: rgba(255, 92, 92, 0.08);
+  border: 1px solid rgba(255, 92, 92, 0.3);
   border-radius: 4px;
   padding: 1rem;
 }
@@ -370,13 +371,13 @@ body {
 .markdown-body h1 {
   color: var(--hud-text-strong);
   font-size: clamp(1.7rem, 4vw, 2.4rem);
-  border-bottom: 1px solid var(--hud-line-header);
+  border-bottom: 1px solid var(--hud-frame);
   padding-bottom: 0.5rem;
   margin: 0 0 1.5rem;
 }
 
 .markdown-body h2 {
-  color: var(--hud-teal);
+  color: var(--hud-accent);
   font-size: 1.45rem;
   border-bottom: 1px solid var(--hud-line-strong);
   padding-bottom: 0.3rem;
@@ -405,7 +406,7 @@ body {
 
 /* ── Links ── */
 .markdown-body a {
-  color: var(--hud-cyan);
+  color: var(--hud-info);
   text-decoration: none;
   transition: color 0.15s;
 }
@@ -427,7 +428,7 @@ body {
   margin: 0.5rem 0 0.8rem;
 }
 .markdown-body li { margin: 0.3rem 0; }
-.markdown-body li::marker { color: var(--hud-teal); }
+.markdown-body li::marker { color: var(--hud-accent); }
 .markdown-body ul ul,
 .markdown-body ol ul { margin: 0.2rem 0; }
 
@@ -435,7 +436,7 @@ body {
 .markdown-body pre {
   background: var(--hud-bg-panel);
   border: 1px solid var(--hud-line);
-  border-left: 3px solid var(--hud-teal-deep);
+  border-left: 3px solid var(--hud-frame);
   border-radius: 5px;
   padding: 1rem 1.2rem;
   margin: 1rem 0;
@@ -473,7 +474,7 @@ body {
 }
 .markdown-body th {
   background: var(--hud-bg-panel);
-  color: var(--hud-teal);
+  color: var(--hud-accent);
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -521,7 +522,7 @@ body {
 
 /* ── Blockquotes ── */
 .markdown-body blockquote {
-  border-left: 3px solid var(--hud-teal);
+  border-left: 3px solid var(--hud-accent);
   background: var(--hud-bg-panel);
   margin: 1rem 0;
   padding: 0.7rem 1.2rem;
@@ -548,12 +549,12 @@ body {
 }
 .copy-btn:hover {
   background: var(--hud-bg-raised);
-  color: var(--hud-cyan);
-  border-color: var(--hud-cyan);
+  color: var(--hud-info);
+  border-color: var(--hud-info);
 }
 .copy-btn.copied {
   color: var(--hud-green);
-  border-color: rgba(124, 232, 168, 0.4);
+  border-color: rgba(66, 215, 149, 0.4);
 }
 
 /* ══════════════════════════════════════════
@@ -619,8 +620,8 @@ body {
   color: var(--hud-text-strong);
 }
 .locale-current {
-  background: var(--hud-blue);
-  color: #000;
+  background: var(--hud-accent);
+  color: var(--hud-on-accent);
   cursor: default;
 }
 /* Locale that has no translation of this page yet: shown, but not clickable. */
