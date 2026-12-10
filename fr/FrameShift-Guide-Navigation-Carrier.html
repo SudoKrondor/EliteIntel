@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command : planificateur d&#39;itinéraire et porte-vaisseaux · Elite Intel</title>
+<meta name="description" content="Le Planificateur d&#39;itinéraire suit un itinéraire à neutrons ou de porte-vaisseaux que vous avez tracé sur">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:title" content="FrameShift Command : planificateur d&#39;itinéraire et porte-vaisseaux · Elite Intel">
+<meta property="og:description" content="Le Planificateur d&#39;itinéraire suit un itinéraire à neutrons ou de porte-vaisseaux que vous avez tracé sur">
+<meta property="og:url" content="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../FrameShift-Guide-Navigation-Carrier.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/FrameShift-Guide-Navigation-Carrier.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Navigation-Carrier.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Navigation-Carrier.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Navigation-Carrier.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub active" aria-current="page">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Itinéraires et porte-vaisseaux</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command : planificateur d&#39;itinéraire et porte-vaisseaux</h1>
+    </header>
+    <article class="md">
+
+<p>Le <strong>Planificateur d&#39;itinéraire</strong> suit un itinéraire à neutrons ou de porte-vaisseaux que vous avez tracé sur
+<a href="https://spansh.co.uk">Spansh</a>, étape par étape, au fil de vos arrivées. La page <strong>Porte-vaisseaux</strong> affiche votre
+propre porte-vaisseaux : où il se trouve, son prochain saut et ses services, avec une fenêtre de compte à rebours qui
+reste par-dessus le jeu. Les deux fonctionnent hors ligne, à partir du journal du jeu.</p>
+<hr>
+<h2 id="planificateur-ditinéraire">Planificateur d&#39;itinéraire<a class="anchor" href="#planificateur-ditinéraire" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Ouvrez <strong>Navigation</strong> dans le menu (sous <strong>OPÉRATIONS</strong>). La page a pour titre <strong>Planificateur d&#39;itinéraire</strong>.
+FrameShift Command ne trace pas d&#39;itinéraires lui-même et n&#39;en trace jamais dans le jeu : il importe un itinéraire
+terminé depuis Spansh et en suit la progression.</p>
+<h3 id="obtenir-un-itinéraire-sur-spansh">Obtenir un itinéraire sur Spansh<a class="anchor" href="#obtenir-un-itinéraire-sur-spansh" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Sur spansh.co.uk, tracez un itinéraire avec le <strong>Neutron Plotter</strong> ou le planificateur <strong>Fleet Carrier</strong>.</li>
+<li>Téléchargez l&#39;itinéraire terminé au format <strong>JSON</strong>. C&#39;est le format à utiliser.</li>
+</ol>
+<p>Un fichier CSV fonctionne aussi dans FrameShift Command, mais seulement avec des en-têtes de colonnes en anglais, et
+il ne contient pas les adresses des systèmes. Elite Intel ne peut pas suivre un itinéraire sans elles : un itinéraire
+importé depuis un CSV peut donc être suivi ici, mais pas piloté à la voix. Les itinéraires du Galaxy Plotter et les
+listes de corps d&#39;exploration sont refusés : utilisez un export du Neutron Plotter ou du planificateur Fleet Carrier.</p>
+<h3 id="limporter">L&#39;importer<a class="anchor" href="#limporter" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Cliquez sur <strong>Importer un fichier Spansh</strong> et choisissez le fichier. Il est lu sur votre ordinateur ; rien ne
+part en ligne. Le fichier peut faire jusqu&#39;à 2 Mo, avec 2 à 2 000 systèmes.</li>
+<li>L&#39;aperçu <strong>Importer un itinéraire</strong> affiche le nombre d&#39;étapes, le départ et l&#39;arrivée, et s&#39;il s&#39;agit de <strong>Sauts
+du porte-vaisseaux</strong> ou de <strong>Points de passage du vaisseau</strong>. Vérifiez la liste <strong>Étapes de l&#39;itinéraire</strong>.</li>
+<li>Changez le <strong>Nom de l&#39;itinéraire</strong> si vous le souhaitez. Au départ, c&#39;est le nom du fichier.</li>
+<li>Ouvrez <strong>Détails du fichier</strong> pour lire les éventuels avertissements, par exemple qu&#39;un fichier CSV n&#39;a pas
+d&#39;adresses de systèmes, ou que le fichier n&#39;a pas d&#39;estimations de tritium.</li>
+<li>Cliquez sur <strong>Enregistrer et suivre</strong> pour le suivre tout de suite, ou sur <strong>Enregistrer pour plus tard</strong> pour
+garder l&#39;itinéraire que vous suivez déjà. <strong>Annuler l&#39;import</strong> l&#39;abandonne.</li>
+</ol>
+<p><img src="../images/fsc-guide-route-planner.png" alt="Planificateur d'itinéraire suivant un itinéraire de porte-vaisseaux"></p>
+<h3 id="itinéraires-enregistrés">Itinéraires enregistrés<a class="anchor" href="#itinéraires-enregistrés" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>La liste <strong>Itinéraires enregistrés</strong> garde jusqu&#39;à 20 itinéraires (elle affiche <strong>N / 20</strong>), chacun marqué <strong>Suivi
+en cours</strong>, <strong>En pause</strong>, <strong>Terminé</strong> ou <strong>Enregistré</strong>. Cliquez sur un itinéraire pour le consulter. Cela ne change
+pas l&#39;itinéraire que vous suivez : <strong>Afficher l&#39;itinéraire suivi</strong> vous y ramène. Pour suivre l&#39;itinéraire que vous
+consultez, cliquez sur <strong>Suivre l&#39;itinéraire</strong> (ou <strong>Reprendre l&#39;itinéraire</strong> s&#39;il est en pause, <strong>Recommencer
+l&#39;itinéraire</strong> s&#39;il est terminé).</p>
+<p>Sous <strong>Actions sur l&#39;itinéraire</strong>, vous pouvez <strong>Renommer</strong> un itinéraire, l&#39;<strong>Exporter</strong> dans un fichier ou le
+<strong>Supprimer</strong>. Vous ne pouvez pas supprimer l&#39;itinéraire que vous suivez.</p>
+<h3 id="suivre-un-itinéraire">Suivre un itinéraire<a class="anchor" href="#suivre-un-itinéraire" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Le suivi affiche le <strong>SYSTÈME SUIVANT</strong> en grands caractères, le nombre d&#39;étapes atteintes et les années-lumière
+restantes. La progression avance toute seule chaque fois que vous arrivez dans le système suivant.</p>
+<ul>
+<li><strong>Copier le système suivant</strong> place le nom du système suivant dans le presse-papiers, prêt à être collé dans la
+carte de la galaxie. Chaque ligne des <strong>Étapes de l&#39;itinéraire</strong> a son propre bouton de copie.</li>
+<li><strong>Pause</strong> arrête le suivi. L&#39;itinéraire garde sa position.</li>
+<li><strong>Marquer comme atteint</strong> compte l&#39;étape suivante comme atteinte. Ne l&#39;utilisez que lorsqu&#39;une arrivée a été
+manquée.</li>
+<li>Sous <strong>Actions sur l&#39;itinéraire</strong> pendant le suivi : <strong>Étape précédente</strong> recule d&#39;une étape, et <strong>Corriger la
+prochaine étape</strong> avec <strong>Définir la prochaine étape</strong> vous place sur n&#39;importe quelle étape de la liste.</li>
+</ul>
+<p>Un itinéraire est lié au vaisseau ou au porte-vaisseaux pour lequel il a été prévu. Si vous changez, la page vous le
+signale : revenez-y pour continuer le suivi. Les itinéraires à neutrons listent des points de passage, pas chaque
+saut, et les valeurs de tritium d&#39;un itinéraire de porte-vaisseaux sont les estimations du fichier, pas votre
+réservoir.</p>
+<h3 id="hud-de-navigation-windows-uniquement">HUD de navigation (Windows uniquement)<a class="anchor" href="#hud-de-navigation-windows-uniquement" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Le bouton engrenage à côté de <strong>Importer un fichier Spansh</strong> ouvre les paramètres du <strong>HUD de navigation</strong>. Le HUD de
+navigation est une petite fenêtre qui reste par-dessus le jeu et affiche le système suivant et votre progression. Il
+ne fonctionne que sous Windows. Sous Linux, ses commandes sont grisées.</p>
+<ul>
+<li><strong>Afficher le HUD</strong> l&#39;active. <strong>Verrouiller la position et la taille</strong> et <strong>Clics traversants</strong> laissent votre
+souris atteindre le jeu. <strong>Récupérer / déverrouiller le HUD</strong> le ramène au milieu de l&#39;écran si vous l&#39;avez perdu.</li>
+<li><strong>Mode</strong> : <strong>Minimal navigation</strong>, <strong>Neutron / ship navigation</strong> (ajoute le boost, l&#39;état du FSD, les étapes de
+ravitaillement et à neutrons) ou <strong>Fleet Carrier navigation</strong> (ajoute le compte à rebours du départ et l&#39;estimation
+de tritium).</li>
+<li>Des curseurs règlent l&#39;opacité, l&#39;échelle, la taille de police et la taille de la fenêtre.</li>
+<li><strong>Raccourcis globaux facultatifs</strong> : activez <strong>Activer les raccourcis globaux</strong> pour le masquer et l&#39;afficher avec
+Ctrl+Alt+N et copier le système suivant avec Ctrl+Alt+C. Vous pouvez choisir d&#39;autres touches Ctrl+Alt.</li>
+</ul>
+<p>Jouez en mode sans bordure ou fenêtré : le plein écran exclusif peut le masquer.</p>
+<hr>
+<h2 id="porte-vaisseaux">Porte-vaisseaux<a class="anchor" href="#porte-vaisseaux" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La page <strong>Porte-vaisseaux</strong> affiche le porte-vaisseaux que vous possédez, tel que le journal du jeu l&#39;a enregistré en
+dernier. Si elle indique <strong>Aucun porte-vaisseaux possédé enregistré</strong>, ouvrez une fois l&#39;écran de gestion de votre
+porte-vaisseaux dans le jeu. Les porte-vaisseaux d&#39;escadron et ceux où vous vous êtes seulement amarré ne sont pas
+affichés.</p>
+<ul>
+<li><strong>Vue d&#39;ensemble</strong> : le nom du porte-vaisseaux, son indicatif et sa position, le <strong>Saut programmé</strong> avec un compte
+à rebours en direct et <strong>Copier la destination</strong>, puis le <strong>Tritium</strong>, la <strong>Capacité libre</strong>, l&#39;<strong>Accès à
+l&#39;amarrage</strong> et les principaux services.</li>
+<li><strong>Services</strong> : chaque service du porte-vaisseaux, marqué <strong>Actif</strong>, <strong>Suspendu</strong> ou <strong>Non installé</strong>.</li>
+<li><strong>Historique des sauts</strong> : vos 50 derniers sauts, chacun <strong>Demandé</strong>, <strong>Annulé</strong> ou <strong>Confirmé</strong>.</li>
+</ul>
+<p>Tout ici est le dernier état enregistré. Le compte à rebours continue quand le jeu se ferme, mais un compte à rebours
+à zéro ne signifie pas que le porte-vaisseaux a sauté : la page attend que le jeu signale le saut. Les changements
+faits pendant que FrameShift Command ne tournait pas apparaissent dès que le jeu les écrit, par exemple la prochaine
+fois que vous ouvrez la gestion du porte-vaisseaux.</p>
+<h3 id="la-superposition-du-compte-à-rebours-de-saut">La superposition du compte à rebours de saut<a class="anchor" href="#la-superposition-du-compte-à-rebours-de-saut" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Cochez <strong>Afficher la superposition de saut</strong> en bas de la page. Une petite fenêtre affiche <strong>SAUT DANS</strong> avec le
+compte à rebours, la destination et l&#39;heure de départ. Elle reste au premier plan, que le jeu tourne ou non. Elle
+fonctionne sous Windows et sous Linux, même si la note de la page ne mentionne que Windows.</p>
+<p><img src="../images/fsc-guide-carrier-overlay.png" alt="Superposition du compte à rebours de saut du porte-vaisseaux par-dessus le jeu"></p>
+<p>Faites glisser son en-tête pour la déplacer. Cliquez sur <strong>Paramètres de la superposition</strong> dans la page pour :</p>
+<ul>
+<li><strong>Verrouiller la position</strong>, et <strong>Clics transmis au jeu</strong> (les boutons de la superposition ne fonctionnent plus
+tant que c&#39;est activé).</li>
+<li><strong>Afficher les services</strong> : ajoute les tuiles Réparation, Ravitaillement, Réarmement et Marché.</li>
+<li><strong>Largeur</strong>, <strong>Taille du texte</strong> et <strong>Opacité du fond</strong>.</li>
+<li><strong>En haut à droite</strong> / <strong>En bas à droite</strong> : la place dans ce coin de son écran.</li>
+<li><strong>Déverrouiller et recentrer la superposition</strong> : la ramène si elle est perdue ou verrouillée.</li>
+</ul>
+<p>Le × sur la superposition la masque. Jouez en mode sans bordure ou fenêtré : le plein écran exclusif peut la masquer.</p>
+<hr>
+<h2 id="avec-elite-intel">Avec Elite Intel<a class="anchor" href="#avec-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel liste les itinéraires de porte-vaisseaux et à neutrons que vous avez enregistrés dans le planificateur
+d&#39;itinéraire et suit celui que vous choisissez, pendant que FrameShift Command en suit la progression. Voir
+<a href="FrameShift-Saved-Routes.html">Itinéraires enregistrés</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>← Précédent</small><b>Exploration et exobiologie</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Powerplay.html"><div class="panel-in"><small>Suivant →</small><b>Powerplay</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#planificateur-ditinéraire" class="h2">Planificateur d&#39;itinéraire</a></li><li><a href="#obtenir-un-itinéraire-sur-spansh" class="h3">Obtenir un itinéraire sur Spansh</a></li><li><a href="#limporter" class="h3">L&#39;importer</a></li><li><a href="#itinéraires-enregistrés" class="h3">Itinéraires enregistrés</a></li><li><a href="#suivre-un-itinéraire" class="h3">Suivre un itinéraire</a></li><li><a href="#hud-de-navigation-windows-uniquement" class="h3">HUD de navigation (Windows uniquement)</a></li><li><a href="#porte-vaisseaux" class="h2">Porte-vaisseaux</a></li><li><a href="#la-superposition-du-compte-à-rebours-de-saut" class="h3">La superposition du compte à rebours de saut</a></li><li><a href="#avec-elite-intel" class="h2">Avec Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: Dashboard · Elite Intel</title>
+<meta name="description" content="Das Dashboard ist die Schiffsinformationskonsole von FrameShift Command: dein Kommandant und dein Schiff, das System,">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/de/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Dashboard.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Dashboard.html">
+<meta property="og:title" content="FrameShift Command: Dashboard · Elite Intel">
+<meta property="og:description" content="Das Dashboard ist die Schiffsinformationskonsole von FrameShift Command: dein Kommandant und dein Schiff, das System,">
+<meta property="og:url" content="https://www.elite-intel.org/de/FrameShift-Guide-Dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Kopieren" data-copied="Kopiert" data-download-for="Download für {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menü">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-Labor</a>
+      <a href="General-Operation.html">Wie mache ich...?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Doku durchsuchen</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Sprache">DE</summary><div class="lang-list"><a href="../FrameShift-Guide-Dashboard.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Dashboard.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Dashboard.html" hreflang="es" lang="es">ES <small>Español</small></a><span class="on">DE <small>Deutsch</small></span><a href="../uk/FrameShift-Guide-Dashboard.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Dashboard.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menü">
+    <input class="nav-filter" type="search" placeholder="Seiten filtern" aria-label="Seiten filtern">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Benutzeroberfläche</a><a href="UI-Vega-Tab.html" class="sub">Reiter Vega</a><a href="UI-Commander-Tab.html" class="sub">Reiter Kommandant</a><a href="UI-Color-Themes.html" class="sub">Farbschemata</a><a href="UI-Actions-Tab.html" class="sub">Reiter Aktionen</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Reiter Dienste</a><a href="UI-Jukebox-Tab.html" class="sub">Reiter Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Reiter Statistik</a><a href="UI-HUD-Overlay.html" class="sub">HUD-Overlay</a><a href="Mobile-HUD.html" class="sub">HUD-App fürs Handy</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Über FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Erste Schritte</a><a href="FrameShift-Guide-Dashboard.html" class="sub active" aria-current="page">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Systemsuche &amp; HGE-Suche</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materialien &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Schiffe &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Handel &amp; Marktmeldungen</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Bergbau &amp; Kampf</a><a href="FrameShift-Guide-Exploration.html" class="sub">Erkundung &amp; Exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Routenplaner &amp; Träger</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Taktisches HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Einstellungen &amp; Datenschutz</a><a href="FrameShift-Elite-Intel.html">Mit Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Sprachsteuerung</a><a href="FrameShift-HGE-Search.html" class="sub">HGE-Suche</a><a href="FrameShift-Ship-Builds.html" class="sub">Build-Teile</a><a href="FrameShift-Engineering.html" class="sub">Build-Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Gespeicherte Routen</a><a href="FrameShift-Saved-Places.html" class="sub">Meldungen &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-Labor</summary><div class="grp"><a href="installing-local-llms.html">LLM auswählen</a><a href="cloud-llm-options.html" class="sub">Cloud-LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless-Ubuntu-Server</a></div></details>
+    <details class="sec-how"><summary>Wie mache ich...?</summary><div class="grp"><a href="General-Operation.html">Allgemeiner Betrieb</a><a href="AllCommands.html">Alle Befehle</a><a href="Obscure-System-Commands.html">Systembefehle</a><a href="Custom-Commands.html">Eigene Befehle erstellen</a><a href="TradeRoutePlotting.html">Handel &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Galaxie erkunden</a><a href="Discovery-Assistance.html">Entdeckung &amp; Exobiologie</a><a href="Colonisation.html">Kolonisierung</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Piraten-Missionen</a><a href="../test/index.html">Akademie-Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix-Chat ↗</a><a href="../Matrix-How-To.html" class="sub">Neu bei Matrix? Hier starten</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Datenschutzrichtlinie</a><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a><a href="Contact.html">Entwickler kontaktieren</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Startseite</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Dashboard</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: Dashboard</h1>
+    </header>
+    <article class="md">
+
+<p>Das Dashboard ist die Schiffsinformationskonsole von FrameShift Command: dein Kommandant und dein Schiff, das System,
+in dem du bist, die Station, an der du liegst, und was du bei diesem Besuch in diesem System gefunden hast. Es stammt
+aus deinem Spieljournal und funktioniert deshalb offline.</p>
+<p><img src="../images/fsc-guide-dashboard.png" alt="Dashboard von FrameShift Command"></p>
+<hr>
+<h2 id="die-felder">Die Felder<a class="anchor" href="#die-felder" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Fahre mit der Maus über einen Wert, um zu sehen, woher er stammt und von wann er ist. Ein Wert, den das Journal
+FrameShift Command noch nicht mitgeteilt hat, steht als <strong>Nicht verfügbar</strong> oder unbekannt da; FrameShift Command
+rät nicht.</p>
+<h3 id="kommandant--schiff">KOMMANDANT / SCHIFF<a class="anchor" href="#kommandant--schiff" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dein Name, Rang, <strong>Zugehörigkeit der Macht</strong>, <strong>Staffel</strong>, <strong>Kontostand</strong> und <strong>Lokaler Ruf</strong>, dazu das Schiff, das
+du fliegst, mit <strong>Sprungreichweite</strong>, <strong>Frachtkapazität</strong>, <strong>Treibstoffkapazität</strong>, <strong>Rumpfintegrität</strong>,
+<strong>Schildstärke</strong>, <strong>Rückkaufkosten</strong> und <strong>DPS (Burst)</strong>. Eine mit <strong>max.</strong> markierte Sprungreichweite ist das
+Maximum laut Spiel, kein Wert für deine aktuelle Beladung. <strong>Aktuelle Ausstattung</strong> öffnet das Schiff unter
+<a href="FrameShift-Guide-Ships-Builds.html">Schiffe und Konfigurationen</a>.</p>
+<h3 id="aktuelles-system">AKTUELLES SYSTEM<a class="anchor" href="#aktuelles-system" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Zugehörigkeit</strong>, <strong>Regierung</strong>, <strong>Sicherheit</strong>, <strong>Wirtschaft</strong>, <strong>Bevölkerung</strong> und <strong>Kontrollierende Fraktion</strong>
+des Systems, seine Koordinaten und wie viele Himmelskörper, Körper mit Ringen und Stationen du dort beobachtet hast.
+Die Zahlen sind das, was dein Journal gesehen hat, keine vollständige Erfassung. Der Stern neben dem Namen markiert
+das System als Favorit. <strong>Systemdetails anzeigen</strong> öffnet es in der <a href="FrameShift-Guide-System-Search.html">Systemsuche</a>.</p>
+<p>Das Radarbild ist Dekoration, und die Grafik von System und Station ist eine Illustration, nicht der echte Ort.</p>
+<h3 id="das-stationsfeld">Das Stationsfeld<a class="anchor" href="#das-stationsfeld" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Sein Titel sagt, wo du bist: <strong>ANGEDOCKT AN STATION</strong>, <strong>AKTUELLER ORT – NICHT ANGEDOCKT</strong> oder
+<strong>AKTUELLER ORT – ZU FUSS</strong>. Angedockt zeigt es Typ der Station, Entfernung vom Ankunftsstern, Fraktion,
+<strong>Landeplätze</strong> und <strong>Stationszustand</strong>, dann die Kacheln <strong>Stationsdienstleistungen</strong>. Auch eine Station kannst du
+mit dem Stern als Favorit markieren.</p>
+<p>Die Kacheln zeigen die Dienste, die die Station aufgeführt hat. Eine leuchtende Kachel, die du anklicken kannst,
+öffnet die passende Seite:</p>
+<table>
+<thead>
+<tr>
+<th>Kachel</th>
+<th>Öffnet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ausrüstung</strong></td>
+<td>Die Modulsuche in der <a href="FrameShift-Guide-System-Search.html#den-n%C3%A4chsten-h%C3%A4ndler-f%C3%BCr-ein-modul-finden">Systemsuche</a></td>
+</tr>
+<tr>
+<td><strong>Werft</strong></td>
+<td><a href="FrameShift-Guide-Ships-Builds.html">Schiffe und Konfigurationen</a></td>
+</tr>
+<tr>
+<td><strong>Warenmarkt</strong></td>
+<td><a href="FrameShift-Guide-Trade.html#handelswaren">Handelswaren</a></td>
+</tr>
+<tr>
+<td><strong>Missionstafel</strong></td>
+<td><a href="FrameShift-Guide-Trade.html#missionen">Missionen</a></td>
+</tr>
+<tr>
+<td><strong>Händler</strong></td>
+<td>Materialhändler und Technologiehändler in der <a href="FrameShift-Guide-System-Search.html">Systemsuche</a></td>
+</tr>
+</tbody></table>
+<p>FrameShift Command leitet die Dienste einer Station nie aus ihrem Typ ab. Hat das Journal keine Dienstliste, steht
+dort <strong>Keine bestätigte Dienstleistungsliste verfügbar.</strong> Ist EDSM eingeschaltet (<strong>Einstellungen → Anbieter und
+Datenschutz → EDSM</strong>), prüft es zusätzlich den Community-Bericht von EDSM zur Station und markiert diese Daten mit
+<strong>Von der Community gemeldet</strong>. Journaldaten sind mit <strong>Journal bestätigt</strong> markiert.</p>
+<h3 id="ki-suche--assistent">KI-SUCHE / ASSISTENT<a class="anchor" href="#ki-suche--assistent" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Ein Feld für eine Frage, etwa „nächster Materialhändler“. Ein Druck auf den Pfeil öffnet die <strong>KI-Suche</strong> mit deiner
+Frage schon eingetragen; abgeschickt wird sie erst, wenn du das tust. Sie braucht deinen eigenen OpenAI-Schlüssel und
+deine Zustimmung. Bis dahin steht dort <strong>Optional · in den Einstellungen konfigurieren</strong>. Siehe
+<a href="FrameShift-Guide-Settings.html#ki-suche">KI-Suche</a>.</p>
+<h3 id="routenknopf">Routenknopf<a class="anchor" href="#routenknopf" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Ist auf der Galaxiekarte eine Route geplottet, zeigt die Werkzeugleiste <strong>Erkundungsroute · N Wegpunkte</strong>. Der Knopf
+öffnet die Route unter <a href="FrameShift-Guide-Exploration.html">Erkundung</a>.</p>
+<hr>
+<h2 id="entdeckungen-im-aktuellen-system">Entdeckungen im aktuellen System<a class="anchor" href="#entdeckungen-im-aktuellen-system" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Unten sammelt <strong>Entdeckungen im aktuellen System</strong>, was FrameShift Command bei diesem Besuch in diesem System bemerkt
+hat, in drei Feldern:</p>
+<ul>
+<li><strong>Abbau:</strong> Hotspots und unberührte Ringe. <strong>Rohstoffabbau öffnen</strong> führt zu
+<a href="FrameShift-Guide-Mining-Combat.html">Rohstoffabbau</a>.</li>
+<li><strong>HGE:</strong> bestätigte und vorhergesagte High Grade Emissions. <strong>HGE-Suche öffnen</strong> führt zur
+<a href="FrameShift-Guide-System-Search.html#hge-suche">HGE-Suche</a>.</li>
+<li><strong>Exobiologie:</strong> eine Übersichtskarte, wenn hier Leben möglich ist. <strong>Erkundung öffnen</strong> zeigt die Einzelheiten.</li>
+</ul>
+<p>Markiere einen Eintrag als gelesen oder verwirf ihn. Das X oben in einem Feld leert dieses Feld für diesen Besuch.
+Zieh am unteren Rand, um das Fenster höher oder niedriger zu machen; der Zurücksetzen-Knopf stellt wieder die
+automatische Höhe ein.</p>
+<hr>
+<h2 id="ankunftsmeldungen">Ankunftsmeldungen<a class="anchor" href="#ankunftsmeldungen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Wenn du in ein System springst, sagt dir FrameShift Command, was dort wissenswert ist:</p>
+<table>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Wann</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hochwertige Emissionen bestätigt</strong></td>
+<td>Dein Journal zeigt in diesem System eine HGE, die noch nicht abgelaufen ist. Die verbleibende Zeit wird angezeigt.</td>
+</tr>
+<tr>
+<td><strong>Mögliche HGE-Materialien</strong></td>
+<td>Fraktionszustand und Zugehörigkeit des Systems passen zu den Regeln für ein HGE-Material. Das ist eine Vorhersage, kein Signal.</td>
+</tr>
+<tr>
+<td><strong>Abbau-Hotspot mit unberührten Reserven erkannt</strong> / <strong>Abbau-Hotspot erkannt</strong></td>
+<td>Du hast hier einen Ring mit Hotspots kartiert, oder Spansh hat bei eingeschaltetem Spansh Berichte darüber für dieses System.</td>
+</tr>
+</tbody></table>
+<p>Eine Meldung erscheint für ein paar Sekunden als kleine Karte. <strong>Details öffnen</strong> bringt dich an die richtige Stelle:
+eine bestätigte HGE zu <strong>Bestätigt im aktuellen System</strong> in der HGE-Suche, eine vorhergesagte zu
+<strong>Kandidatensysteme finden</strong> mit schon eingetragenem Material, eine Bergbaumeldung zu Rohstoffabbau. Mehrere
+Ankünfte reihen sich ein. Jede Meldung landet außerdem in Entdeckungen im aktuellen System, sodass du sie später
+lesen kannst.</p>
+<p>Meldungen kommen nur aus dem laufenden Spiel. Sie erscheinen nicht für deine Journal-Historie, nicht in der
+simulierten Wiedergabe und nicht für das System, in dem du beim Start von FrameShift Command bist: Du brauchst
+zuerst einen Sprung.</p>
+<p>Vorhergesagte HGEs hängen von Fraktionszuständen ab, die sich ändern, und Spansh-Berichte können veraltet sein.</p>
+<h3 id="popup-einstellungen">Popup-Einstellungen<a class="anchor" href="#popup-einstellungen" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Unter <strong>Einstellungen → Benachrichtigungen und Overlay</strong>:</p>
+<ul>
+<li><strong>Benachrichtigungsziel:</strong> <strong>Nur FrameShift Command</strong> (Standard), <strong>Nur Elite Dangerous-Spiel-Overlay</strong>,
+<strong>App und Spiel-Overlay</strong> oder <strong>Popup-Benachrichtigungen deaktiviert</strong>. Mit ausgeschalteten Popups landen die
+Meldungen trotzdem in Entdeckungen im aktuellen System.</li>
+<li><strong>Popup-Dauer:</strong> 3, 5 oder 10 Sekunden. <strong>Einen Benachrichtigungston abspielen</strong> fügt einen Ton hinzu.</li>
+<li><strong>Benachrichtigungskategorien:</strong> Schalte <strong>HGE</strong> oder <strong>Abbau</strong> aus, um diese Meldungen ganz abzustellen.</li>
+</ul>
+<p>Die Spiel-Overlay-Optionen zeigen die Karten über dem Spiel selbst. Sie gibt es <strong>nur unter Windows</strong>: Unter Linux
+erscheinen Meldungen nur in FrameShift Command. Monitor, Position und Größe findest du unter
+<a href="FrameShift-Guide-Settings.html#benachrichtigungen-und-overlay">Einstellungen</a>. FrameShift Command kann HGE- und
+Bergbaumeldungen auch aussprechen, sobald du die <a href="FrameShift-Guide-Settings.html#sprachansagen">Sprachansagen</a>
+einschaltest.</p>
+<hr>
+<h2 id="materialien-gesammelt">MATERIALIEN GESAMMELT<a class="anchor" href="#materialien-gesammelt" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sammelst du beim Spielen Materialien ein, erscheint oben im Dashboard die Meldung <strong>MATERIALIEN GESAMMELT</strong>. Sie
+listet deine letzten Funde mit deinem Bestand im Verhältnis zum Limit und zeigt, wie viel <strong>Platz frei</strong> du noch
+hast. Nach 30 Sekunden verschwindet sie, oder du schließt sie mit ihrem X.</p>
+<hr>
+<h2 id="anpassen">Anpassen<a class="anchor" href="#anpassen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Anpassen</strong> in der Werkzeugleiste öffnet die Einstellungen des Dashboards. Mit <strong>Fertig</strong> schließt du sie.</p>
+<ul>
+<li><strong>Abstände:</strong> <strong>Kompakt</strong> oder <strong>Komfortabel</strong>.</li>
+<li><strong>Nicht aufgeführte Stationsdienste anzeigen:</strong> zeigt auch die Dienste, die eine Station nicht aufgeführt hat,
+ausgegraut und als <strong>Nicht aufgeführt</strong> markiert.</li>
+<li><strong>Layout speichern</strong>, <strong>Gespeichertes laden</strong> und <strong>Standard wiederherstellen</strong> bewahren dein Dashboard-Layout auf
+und stellen es wieder her. Layouts liegen im Fensterspeicher der App, nicht in der Datenbank; eine
+Datenbanksicherung enthält sie also nicht.</li>
+</ul>
+<hr>
+<h2 id="mit-elite-intel">Mit Elite Intel<a class="anchor" href="#mit-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sag <em>„Öffne das Dashboard in FrameShift“</em>, und Vega holt FrameShift Command auf diese Seite. Sind die Sprachansagen
+an und ist <strong>Über Elite Intel sprechen</strong> an, spricht Vega die Ankunftsmeldungen mit der Stimme deines Schiffs.
+Siehe <a href="FrameShift-Voice-Control.html">Sprachsteuerung</a> und <a href="FrameShift-Elite-Intel.html">FrameShift Command mit Elite Intel</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Zurück / Weiter">
+      <a class="panel prev" href="FrameShift-Guide-Getting-Started.html"><div class="panel-in"><small>← Zurück</small><b>Erste Schritte</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-System-Search.html"><div class="panel-in"><small>Weiter →</small><b>Systemsuche &amp; HGE-Suche</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Auf dieser Seite">
+    <h4>Auf dieser Seite</h4>
+    <ol><li><a href="#die-felder" class="h2">Die Felder</a></li><li><a href="#kommandant--schiff" class="h3">KOMMANDANT / SCHIFF</a></li><li><a href="#aktuelles-system" class="h3">AKTUELLES SYSTEM</a></li><li><a href="#das-stationsfeld" class="h3">Das Stationsfeld</a></li><li><a href="#ki-suche--assistent" class="h3">KI-SUCHE / ASSISTENT</a></li><li><a href="#routenknopf" class="h3">Routenknopf</a></li><li><a href="#entdeckungen-im-aktuellen-system" class="h2">Entdeckungen im aktuellen System</a></li><li><a href="#ankunftsmeldungen" class="h2">Ankunftsmeldungen</a></li><li><a href="#popup-einstellungen" class="h3">Popup-Einstellungen</a></li><li><a href="#materialien-gesammelt" class="h2">MATERIALIEN GESAMMELT</a></li><li><a href="#anpassen" class="h2">Anpassen</a></li><li><a href="#mit-elite-intel" class="h2">Mit Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Werkzeuge der nächsten Generation für Elite Dangerous. Auf Linux gebaut, für jedes Cockpit gemacht.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Benutzeroberfläche</a></li><li><a href="AllCommands.html">Alle Befehle</a></li><li><a href="Mobile-HUD.html">HUD-App fürs Handy</a></li></ul></div>
+      <div><h4>LLM-Labor</h4><ul><li><a href="installing-local-llms.html">LLM auswählen</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix-Chat ↗</a></li><li><a href="../Matrix-How-To.html">Neu bei Matrix? Hier starten</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Spenden</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="Privacy.html">Datenschutzrichtlinie</a></li><li><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a></li><li><a href="Contact.html">Entwickler kontaktieren</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Behalte die kritischen Schiffssysteme jederzeit manuell im Griff.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Doku durchsuchen" data-index="search-index.js" data-empty="Kein Treffer. Versuch es mit weniger Buchstaben.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Seiten und Überschriften suchen…" aria-label="Doku durchsuchen">
+    <ul></ul>
+    <div class="hint">↑↓ wählen · ↵ öffnen · Esc schließen</div>
+  </div></div>
+</div>
+</body>
+</html>

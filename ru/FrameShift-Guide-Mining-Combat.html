@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: добыча и бой · Elite Intel</title>
+<meta name="description" content="У FrameShift Command есть кабина реального времени для каждого из этих занятий: Добыча">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:title" content="FrameShift Command: добыча и бой · Elite Intel">
+<meta property="og:description" content="У FrameShift Command есть кабина реального времени для каждого из этих занятий: Добыча">
+<meta property="og:url" content="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../FrameShift-Guide-Mining-Combat.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Mining-Combat.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Mining-Combat.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Mining-Combat.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Mining-Combat.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub active" aria-current="page">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Добыча и бой</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: добыча и бой</h1>
+    </header>
+    <article class="md">
+
+<p>У <a href="FrameShift-Command.html">FrameShift Command</a> есть кабина реального времени для каждого из этих занятий: <strong>Добыча</strong>
+следит за дроном-изыскателем, очистительным заводом и грузом, а <strong>Боевые операции</strong> следят за вашим кораблём, вашей
+целью и наградами. Обе работают по игровому журналу, пока вы играете. Добыча также умеет искать места для добычи.</p>
+<hr>
+<h2 id="добыча">Добыча<a class="anchor" href="#добыча" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>У страницы <strong>Добыча</strong> два режима: <strong>Добыча в реальном времени</strong> и <strong>Места и поиск</strong>. Она открывается в режиме
+добычи в реальном времени, если вы недавно разведывали астероиды, и запоминает последний использованный режим.</p>
+<h3 id="добыча-в-реальном-времени">Добыча в реальном времени<a class="anchor" href="#добыча-в-реальном-времени" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../images/fsc-guide-live-mining.png" alt="Кабина добычи в реальном времени во время сеанса"></p>
+<p>Значок рядом с заголовком показывает, свежие это данные (<strong>Текущее состояние</strong>) или старые (<strong>Последние данные ·
+устарели</strong>). Панели показывают:</p>
+<ul>
+<li><strong>Текущий разведанный астероид</strong>: содержание (высокое, среднее или низкое), сколько осталось, ядро (богатая
+жила), если дрон-изыскатель его нашёл, и уровень запасов кольца.</li>
+<li><strong>Данные дрона-изыскателя</strong>: материалы в астероиде, в процентах.</li>
+<li><strong>Дроны</strong>: дроны в трюме и оценка того, сколько дронов-сборщиков ещё работает.</li>
+<li><strong>Переработанное и груз</strong> и <strong>Сеанс добычи</strong>: сколько вы переработали и собрали за сеанс, сколько астероидов
+расколото и <strong>Оценочная стоимость переработанного</strong> всего и в час.</li>
+<li><strong>Оснащение для добычи · настроено</strong>, <strong>Недавняя добыча</strong> и <strong>История сеансов</strong>.</li>
+</ul>
+<p>Если корабль перегревается или в опасности, появляется предупреждающий баннер.</p>
+<p><strong>Сеансы.</strong> Когда <strong>Автозапуск сессий</strong> включён (по умолчанию), сеанс начинается сам, как только вы начинаете
+добычу. Можно также нажать <strong>Начать сеанс</strong>. <strong>Остановить</strong> завершает его, а <strong>Сбросить сеанс</strong> начинает новый.
+Сеанс добычи также заканчивается, когда вы покидаете место: прыгаете, входите в суперкруиз, выпускаете SRV или
+истребитель, меняете корабль или выходите из игры. Прошлые сеансы перечислены в <strong>История сеансов</strong>.</p>
+<p><strong>Оценка цен.</strong> Значения — это оценки, а не заработанные кредиты. Разверните <strong>Оценка цен · источники и цены
+вручную</strong>, чтобы уточнить их:</p>
+<ul>
+<li><strong>Получить цены продажи поблизости</strong> ищет покупателей в пределах 100 св. лет с отчётами не старше суток. Используются
+те же рыночные сервисы, что и на странице «Товары» (см.
+<a href="FrameShift-Guide-Trade.html#%D0%BE%D1%82%D0%BA%D1%83%D0%B4%D0%B0-%D0%B1%D0%B5%D1%80%D1%83%D1%82%D1%81%D1%8F-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D1%80%D1%8B%D0%BD%D0%BA%D0%B0">Торговля</a>), и поиск запускается только по нажатию.
+<strong>Остановить поиск</strong> отменяет его.</li>
+<li>Или впишите свою цену в Cr/т для товара и нажмите <strong>Сохранить цены вручную</strong>. Очистите поле, чтобы убрать свою
+цену.</li>
+</ul>
+<p>Число дронов-сборщиков — оценка по времени. Игра не сообщает нагрев в процентах, содержимое ячеек завода и осколки,
+поэтому FrameShift Command их не показывает.</p>
+<h3 id="поиск-места-для-добычи">Поиск места для добычи<a class="anchor" href="#поиск-места-для-добычи" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Места и поиск</strong> ищет по вашим собственным сканированиям и отчётам сообщества.</p>
+<ol>
+<li>Выберите <strong>Добыча на астероидах</strong> или <strong>Добыча на поверхности (Rhino)</strong>.</li>
+<li>Для астероидов выберите <strong>Известные места</strong> (горячие точки, отсканированные вами или другими) или <strong>Места для
+разведки</strong> (кольца, тип которых может содержать товар, ещё не исследованные). Для добычи на поверхности с Rhino
+используйте <strong>Известные места</strong>.</li>
+<li>Выберите <strong>Товар</strong> (астероиды) или <strong>Покрытие ресурсов</strong> (Rhino).</li>
+<li>Оставьте <strong>Опорная система</strong> пустым, чтобы искать вокруг текущей системы, или впишите систему. Задайте <strong>Радиус
+поиска</strong> (от 100 до 5000 св. лет).</li>
+<li>При желании сузьте поиск: <strong>Запасы</strong> и <strong>Тип кольца</strong> (астероиды), <strong>Источник</strong> (<strong>Журнал + сообщество</strong> или
+<strong>Только подтверждённые журналом</strong>), <strong>Возраст наблюдения</strong>, минимальное число горячих точек или мест, <strong>Только
+опорная система</strong> и <strong>Только избранное</strong>. <strong>Сбросить фильтры</strong> сбрасывает их.</li>
+<li>Нажмите <strong>Найти места</strong>.</li>
+</ol>
+<p>Таблицу <strong>Места добычи</strong> можно сортировать по расстоянию, свежести, уровню запасов или числу отчётов.
+<strong>Подробности</strong> показывает место, где можно нажать <strong>Копировать систему</strong>, <strong>Добавить в избранное</strong> или открыть
+поиск продажи на странице «Товары».</p>
+<p>Что нужно знать:</p>
+<ul>
+<li>Поиск по данным сообщества использует Spansh: включите <strong>Разрешить поиск поблизости через Spansh</strong> в
+<strong>Настройки → Поставщики и конфиденциальность → Spansh</strong>. Без этого поиск идёт только по сканированиям из вашего
+журнала.</li>
+<li>Число горячих точек не говорит о том, перекрываются ли они, и о том, какова выработка. Кольцо для разведки — это
+кандидат, а не подтверждённая горячая точка.</li>
+<li>Места для Rhino считаются по телам. FrameShift Command не может сказать, какой ресурс в месте и где на теле оно
+находится.</li>
+<li>Отчёты сообщества могут быть устаревшими или неполными. Если места нет в списке, это не доказывает, что там ничего
+нет.</li>
+</ul>
+<h3 id="продажа-добытого">Продажа добытого<a class="anchor" href="#продажа-добытого" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Внизу режима <strong>Места и поиск</strong> блок <strong>Продажа добытых ресурсов</strong> содержит выбор <strong>Продать товар</strong> и кнопку
+<strong>Открыть «Товары» → «Продажа»</strong>, которая запускает поиск продажи этого товара на странице «Товары». На странице
+«Товары» также есть панель <strong>Добыча → Продажа ресурсов</strong>, которая оценивает выручку по найденным покупателям.</p>
+<hr>
+<h2 id="боевые-операции">Боевые операции<a class="anchor" href="#боевые-операции" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>У страницы <strong>Боевые операции</strong> четыре вкладки:</p>
+<table>
+<thead>
+<tr>
+<th>Вкладка</th>
+<th>Что она показывает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Текущий бой</strong></td>
+<td>Ваш корабль, последняя просканированная цель, итоги текущего сеанса и последние события.</td>
+</tr>
+<tr>
+<td><strong>Цели</strong></td>
+<td>Пилоты, которых вы недавно сканировали.</td>
+</tr>
+<tr>
+<td><strong>Награды</strong></td>
+<td>Итоги сеанса и <strong>Награды и погашения</strong>: награды за голову и боевые облигации, начисленные и полученные.</td>
+</tr>
+<tr>
+<td><strong>История</strong></td>
+<td><strong>Завершённые боевые сеансы</strong> с их итогами и <strong>История записанных операций</strong>.</td>
+</tr>
+</tbody></table>
+<p><img src="../images/fsc-guide-live-combat.png" alt="Вкладка «Текущий бой»"></p>
+<p>На вкладке <strong>Текущий бой</strong> поверху идёт <strong>Мой корабль — боевое состояние</strong>: корпус, щиты, точки подвеса, группа
+огня, деления распределителя энергии, топливо, груз, помощь в полёте, режим тишины, массовая блокировка и нагрев,
+вместе с вашим оружием и боезапасом. Баннер предупреждает вас, например, <strong>ПОД АТАКОЙ</strong>, <strong>ЩИТЫ ОТКЛЮЧЕНЫ</strong> или
+<strong>ПЕРЕХВАТ</strong>. Ниже <strong>Текущая просканированная цель</strong> показывает пилота, ранг, правовой статус, фракцию и награду за
+голову.</p>
+<p>Это последние значения, о которых сообщила игра. Боезапас не убывает по мере стрельбы, заряд щита в процентах
+недоступен, а деления показывают, куда вы направили энергию, а не сколько осталось в конденсаторе.</p>
+<p><strong>Сеансы.</strong> Боевой сеанс начинается сам при боевой активности (или нажмите <strong>Начать сеанс</strong>). Он сохраняет итоги
+при суперкруизе, стыковке и прыжках и заканчивается, когда вы выходите из игры, меняете корабль, теряете корабль
+или нажимаете <strong>Остановить</strong>. <strong>Сбросить сеанс</strong> отправляет текущий сеанс в <strong>История</strong> и начинает новый. Награды за
+голову и облигации считаются как начисления, а не как убийства.</p>
+<p><strong>Расстановка панелей.</strong> Нажмите <strong>Упорядочить панели</strong>, затем перетащите панель за маркер или используйте её
+кнопки со стрелками. Когда закончите, нажмите <strong>Готово</strong>. <strong>Сбросить порядок панелей</strong> возвращает исходный порядок.
+Порядок сохраняется для каждого командира.</p>
+<p>Боевым операциям не нужны онлайн-сервисы.</p>
+<hr>
+<h2 id="настройки-кабины-и-голосовые-оповещения">Настройки кабины и голосовые оповещения<a class="anchor" href="#настройки-кабины-и-голосовые-оповещения" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>У каждой кабины свои <strong>Настройки кабины</strong> (на панели инструментов), так что добыча и бой настраиваются отдельно:</p>
+<ul>
+<li><strong>Автозапуск сессий</strong>: начинать сеанс при добыче или боевой активности. Изначально включено.</li>
+<li><strong>Уведомления в реальном времени</strong>: показывать оповещения кабины во всплывающих окнах. Изначально выключено.</li>
+<li><strong>Соответствующие голосовые оповещения</strong>: произносить оповещения кабины вслух. Изначально выключено.</li>
+<li><strong>Показывать оценку стоимости</strong>, <strong>Компактный вид</strong>, <strong>Недавняя история</strong> (сколько событий хранить) и
+переключатели, чтобы скрыть ненужные панели.</li>
+<li>Только для добычи: <strong>Переопределить общую ёмкость дронов-сборщиков</strong> и <strong>Переопределить время жизни
+дрона-сборщика (секунды)</strong>, чтобы поправить оценку дронов-сборщиков под ваши контроллеры дронов.</li>
+</ul>
+<p>Голосовым оповещениям нужны ещё два переключателя в <strong>Настройки → Голосовые объявления</strong>: голосовые объявления
+должны быть включены, вместе с <strong>Оповещения панели добычи в реальном времени (по желанию)</strong> или <strong>Оповещения боевой
+панели (по желанию)</strong>. Оповещения добычи сообщают о хороших показаниях дрона-изыскателя, богатом ядре, заполнении
+или переполнении трюма и о нагреве. Боевые оповещения сообщают о повреждении корпуса, отключении и восстановлении
+щитов, атаках, перехватах, потере истребителя и начисленных наградах и облигациях. Каждое оповещение выжидает
+некоторое время, прежде чем повториться.</p>
+<p>Тактический HUD показывает сведения о добыче и бое поверх самой игры: см.
+<a href="FrameShift-Guide-Tactical-HUD.html">Тактический HUD</a>.</p>
+<hr>
+<h2 id="вместе-с-elite-intel">Вместе с Elite Intel<a class="anchor" href="#вместе-с-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel умеет голосом открывать «Добычу» и «Боевые операции», а также включать и выключать тактический HUD: см.
+<a href="FrameShift-Voice-Control.html">Голосовое управление</a>. Если включено <strong>Озвучивать через Elite Intel</strong>, «Вега» произносит
+оповещения кабины: см. <a href="FrameShift-Elite-Intel.html#%D0%BE%D0%B4%D0%B8%D0%BD-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81-%D0%B4%D0%BB%D1%8F-%D0%BE%D0%B1%D0%BE%D0%B8%D1%85-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9">Один голос для обоих приложений</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="FrameShift-Guide-Trade.html"><div class="panel-in"><small>← Назад</small><b>Торговля и оповещения рынка</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>Далее →</small><b>Исследование и экзобиология</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#добыча" class="h2">Добыча</a></li><li><a href="#добыча-в-реальном-времени" class="h3">Добыча в реальном времени</a></li><li><a href="#поиск-места-для-добычи" class="h3">Поиск места для добычи</a></li><li><a href="#продажа-добытого" class="h3">Продажа добытого</a></li><li><a href="#боевые-операции" class="h2">Боевые операции</a></li><li><a href="#настройки-кабины-и-голосовые-оповещения" class="h2">Настройки кабины и голосовые оповещения</a></li><li><a href="#вместе-с-elite-intel" class="h2">Вместе с Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

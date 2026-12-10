@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: Getting Started · Elite Intel</title>
+<meta name="description" content="This page takes you from download to a working FrameShift Command: install it, connect it to">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Getting-Started.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html">
+<meta property="og:title" content="FrameShift Command: Getting Started · Elite Intel">
+<meta property="og:description" content="This page takes you from download to a working FrameShift Command: install it, connect it to">
+<meta property="og:url" content="https://www.elite-intel.org/FrameShift-Guide-Getting-Started.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM Lab</a>
+      <a href="General-Operation.html">How Do I…?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Language">EN</summary><div class="lang-list"><span class="on">EN <small>English</small></span><a href="fr/FrameShift-Guide-Getting-Started.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="es/FrameShift-Guide-Getting-Started.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="de/FrameShift-Guide-Getting-Started.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="uk/FrameShift-Guide-Getting-Started.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="ru/FrameShift-Guide-Getting-Started.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">User Interface</a><a href="UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="UI-Color-Themes.html" class="sub">Color Themes</a><a href="UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="UI-Bindings-Tab.html" class="sub">BindForge Tab</a><a href="UI-Settings-Tab.html" class="sub">Services Tab</a><a href="UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="UI-HUD-Overlay.html" class="sub">HUD Overlay</a><a href="Mobile-HUD.html" class="sub">Phone HUD App</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">About FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub active" aria-current="page">Getting Started</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">System Search &amp; HGE Finder</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materials &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Ships &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Trade &amp; Market Alerts</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Mining &amp; Combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Explorer &amp; Exobiology</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Route Planner &amp; Carrier</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Settings &amp; Privacy</a><a href="FrameShift-Elite-Intel.html">With Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Voice Control</a><a href="FrameShift-HGE-Search.html" class="sub">HGE Search</a><a href="FrameShift-Ship-Builds.html" class="sub">Build Parts</a><a href="FrameShift-Engineering.html" class="sub">Build Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Saved Routes</a><a href="FrameShift-Saved-Places.html" class="sub">Alerts &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM Lab</summary><div class="grp"><a href="installing-local-llms.html">Choose your LLM</a><a href="cloud-llm-options.html" class="sub">Cloud LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="General-Operation.html">General Operation</a><a href="AllCommands.html">All Commands &amp; Queries</a><a href="Obscure-System-Commands.html">System Commands</a><a href="Custom-Commands.html">Make Your Own Commands</a><a href="TradeRoutePlotting.html">Trade &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Privacy Policy</a><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="Contact.html">Contact Developer</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Getting Started</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: Getting Started</h1>
+    </header>
+    <article class="md">
+
+<p>This page takes you from download to a working <a href="FrameShift-Command.html">FrameShift Command</a>: install it, connect it to
+your game journal, find your way around the menu, keep it up to date and keep your data safe.</p>
+<hr>
+<h2 id="install">Install<a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Download FrameShift Command from Dominik&#39;s releases page:
+<strong><a href="https://github.com/Domo1702/frameshift-command-releases">github.com/Domo1702/frameshift-command-releases</a></strong></p>
+<ul>
+<li><strong>Windows:</strong> run the setup <code>.exe</code>. FrameShift Command needs Microsoft Edge WebView2, which most PCs have; if
+yours does not, the installer downloads it, so stay online. The installer is not code-signed, so Windows may warn
+you before it runs.</li>
+<li><strong>Linux (x86-64):</strong> install the <code>.deb</code> or <code>.rpm</code> with your package manager, or make the AppImage executable and
+start it (some distributions need FUSE for AppImages). FrameShift Command needs WebKitGTK 4.1 and GTK 3; the DEB
+and RPM pull them in.</li>
+</ul>
+<hr>
+<h2 id="connect-your-game-journal">Connect your game journal<a class="anchor" href="#connect-your-game-journal" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Dangerous writes a journal of everything you do. FrameShift Command reads it and never changes it. It also
+never uploads it.</p>
+<h3 id="where-the-journal-is">Where the journal is<a class="anchor" href="#where-the-journal-is" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Where FrameShift Command looks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td><code>Saved Games\Frontier Developments\Elite Dangerous</code> in your user folder</td>
+</tr>
+<tr>
+<td>Linux, Steam with Proton (also Flatpak Steam)</td>
+<td>The game&#39;s Proton prefix, under <code>steamapps/compatdata/359320</code>, in every Steam library you have</td>
+</tr>
+<tr>
+<td>Linux, other launchers (Lutris, Heroic and others)</td>
+<td>Not found by itself: use <strong>Browse</strong></td>
+</tr>
+</tbody></table>
+<h3 id="first-run">First run<a class="anchor" href="#first-run" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Start FrameShift Command. With no commander loaded yet, the Dashboard shows <strong>WELCOME, COMMANDER</strong>.</li>
+<li>If it found your journal folder, it says <strong>Journal folder detected on this computer.</strong> Press <strong>Import detected
+journals</strong>.</li>
+<li>If it did not, press <strong>Connect journals</strong>. This opens <strong>Settings → Journal Connection</strong>. Press <strong>Browse</strong>, pick
+the folder, then press <strong>Import &amp; watch</strong>.</li>
+</ol>
+<p>FrameShift Command first imports your whole journal history. That can take a moment with years of play. Then it keeps
+watching for new lines while you play. It remembers the folder and reconnects on its own the next time you start it.</p>
+<p><strong>Disconnect</strong>, on the same settings page, stops the watching. What it already imported stays.</p>
+<p><img src="images/fsc-guide-welcome.png" alt="FrameShift Command welcome card"></p>
+<h3 id="pick-your-commander">Pick your commander<a class="anchor" href="#pick-your-commander" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The drop-down at the top of the window chooses whose records you see. <strong>Following active commander</strong> shows whoever
+you are playing right now. Each commander is listed with the game mode: <strong>Live</strong>, <strong>Live Odyssey</strong> or <strong>Legacy</strong>.
+Legacy has its own records; Live and Live Odyssey share one.</p>
+<p>Next to it you see your credits, your ship and your system. Credits between game loads are an estimate: they settle
+each time you load the game.</p>
+<h3 id="is-it-connected">Is it connected?<a class="anchor" href="#is-it-connected" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The bar at the top of each page shows the state of the journal connection, <strong>Last sync</strong> and the <strong>Data sources</strong>
+you have switched on.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Watching</strong></td>
+<td>Connected. New events show up as you play.</td>
+</tr>
+<tr>
+<td><strong>Importing</strong></td>
+<td>Reading your journal history.</td>
+</tr>
+<tr>
+<td><strong>Disconnected</strong></td>
+<td>No journal folder connected.</td>
+</tr>
+<tr>
+<td><strong>Simulated</strong></td>
+<td>You are looking at the simulated replay, not your own records.</td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td>Something went wrong. Check the folder under <strong>Settings → Journal Connection</strong>.</td>
+</tr>
+</tbody></table>
+<h3 id="try-it-without-the-game">Try it without the game<a class="anchor" href="#try-it-without-the-game" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Try simulated replay</strong>, on the welcome card, loads a made-up commander so you can look around. A banner says
+<strong>SIMULATED REPLAY · All commander records shown here are simulated.</strong> and <strong>Advance replay</strong> steps it forward. The
+replay never touches your real records, and it makes no online lookups.</p>
+<p>To leave it, connect your journal folder again: <strong>Settings → Journal Connection → Import &amp; watch</strong>.</p>
+<hr>
+<h2 id="the-main-menu">The main menu<a class="anchor" href="#the-main-menu" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The menu on the left has the Dashboard at the top, then three groups. Under <strong>Settings → Display &amp; Replay →
+Interface</strong>, <strong>Navigation layout</strong> switches between <strong>Full sidebar</strong>, <strong>Icon rail</strong> and <strong>Automatic</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it is for</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dashboard</strong></td>
+<td>Your ship, system and station at a glance, and this visit&#39;s discoveries.</td>
+<td><a href="FrameShift-Guide-Dashboard.html">Dashboard</a></td>
+</tr>
+<tr>
+<td><strong>GALAXY INTELLIGENCE</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>System Search</strong></td>
+<td>Find systems, stations and services around you.</td>
+<td><a href="FrameShift-Guide-System-Search.html">System Search</a></td>
+</tr>
+<tr>
+<td><strong>HGE Finder</strong></td>
+<td>Where to find high grade emissions for a material.</td>
+<td><a href="FrameShift-Guide-System-Search.html#hge-finder">System Search</a></td>
+</tr>
+<tr>
+<td><strong>Missions</strong></td>
+<td>Your accepted missions, their progress and a suggested stop order.</td>
+<td><a href="FrameShift-Guide-Trade.html#missions">Trade</a></td>
+</tr>
+<tr>
+<td><strong>Materials</strong></td>
+<td>Your materials, and where to get more.</td>
+<td><a href="FrameShift-Guide-Materials-Engineering.html#materials">Materials and Engineering</a></td>
+</tr>
+<tr>
+<td><strong>Commodities</strong></td>
+<td>Where to buy and sell, trade routes and your cargo.</td>
+<td><a href="FrameShift-Guide-Trade.html#commodities">Trade</a></td>
+</tr>
+<tr>
+<td><strong>OPERATIONS</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Engineering</strong></td>
+<td>Engineers, blueprints and engineering plans.</td>
+<td><a href="FrameShift-Guide-Materials-Engineering.html#engineering">Materials and Engineering</a></td>
+</tr>
+<tr>
+<td><strong>Ships &amp; Builds</strong></td>
+<td>Your fleet, stored modules and saved builds.</td>
+<td><a href="FrameShift-Guide-Ships-Builds.html">Ships and Builds</a></td>
+</tr>
+<tr>
+<td><strong>Mining</strong></td>
+<td>A live mining cockpit, and a search for hotspots.</td>
+<td><a href="FrameShift-Guide-Mining-Combat.html#mining">Mining and Combat</a></td>
+</tr>
+<tr>
+<td><strong>Combat Operations</strong></td>
+<td>A live combat cockpit: your ship, your target, bounties and bonds.</td>
+<td><a href="FrameShift-Guide-Mining-Combat.html#combat-operations">Mining and Combat</a></td>
+</tr>
+<tr>
+<td><strong>Navigation</strong></td>
+<td>The Route Planner: import and follow Spansh routes.</td>
+<td><a href="FrameShift-Guide-Navigation-Carrier.html#route-planner">Navigation and Carrier</a></td>
+</tr>
+<tr>
+<td><strong>Explorer</strong></td>
+<td>Bodies, scans, your plotted route, exobiology and unsold earnings.</td>
+<td><a href="FrameShift-Guide-Exploration.html">Exploration</a></td>
+</tr>
+<tr>
+<td><strong>Powerplay</strong></td>
+<td>Your pledge, rank and merits, and target systems.</td>
+<td><a href="FrameShift-Guide-Powerplay.html">Powerplay</a></td>
+</tr>
+<tr>
+<td><strong>Fleet Carrier</strong></td>
+<td>Your carrier, its services and jumps.</td>
+<td><a href="FrameShift-Guide-Navigation-Carrier.html#fleet-carrier">Navigation and Carrier</a></td>
+</tr>
+<tr>
+<td><strong>UTILITIES</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>AI Search</strong></td>
+<td>Ask questions about your records, using your own OpenAI key.</td>
+<td><a href="FrameShift-Guide-Settings.html#ai-search">Settings</a></td>
+</tr>
+<tr>
+<td><strong>Market Alerts</strong></td>
+<td>Saved market searches, re-checked while FrameShift Command is open.</td>
+<td><a href="FrameShift-Guide-Trade.html#market-alerts">Trade</a></td>
+</tr>
+<tr>
+<td><strong>Galaxy Map</strong></td>
+<td>A list of the systems you have visited.</td>
+<td><a href="FrameShift-Guide-System-Search.html#galaxy-map">System Search</a></td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>Journal, display, notifications, voice, privacy and data.</td>
+<td><a href="FrameShift-Guide-Settings.html">Settings</a></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="updates">Updates<a class="anchor" href="#updates" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Windows.</strong> FrameShift Command checks for a new version when it starts and every six hours. When there is one, a
+banner names it. Nothing downloads until you press <strong>Update now</strong>. The app then
+closes, installs and reopens. Your settings and journal data are kept. <strong>Remind me later</strong> hides the banner. You can
+check by hand, or switch the automatic check off, under <strong>Settings → Data &amp; Updates → Application Updates</strong>.</p>
+<p><strong>Linux.</strong> Updates on Linux are manual. Download the newer package from the releases page and install it over the
+old one, the same way you installed it. Your data stays.</p>
+<hr>
+<h2 id="your-data">Your data<a class="anchor" href="#your-data" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Everything FrameShift Command knows sits in one database on your computer, <code>frameshift.sqlite</code>:</p>
+<ul>
+<li><strong>Windows:</strong> <code>%APPDATA%\com.frameshift.command\</code></li>
+<li><strong>Linux:</strong> <code>~/.local/share/com.frameshift.command/</code></li>
+</ul>
+<p><strong>Settings → Data &amp; Updates → Database &amp; Diagnostics → Read diagnostics</strong> shows the exact path. API keys (OpenAI,
+EliteHub) are not in the database: they go in your system&#39;s credential store (Windows Credential Manager, or GNOME
+Keyring or KWallet on Linux).</p>
+<h3 id="back-up">Back up<a class="anchor" href="#back-up" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Press <strong>Settings → Data &amp; Updates → Database &amp; Diagnostics → Export SQLite backup</strong> and save the file
+<code>frameshift-backup.sqlite</code>. It holds your private journal records, so keep it private. Page layouts you saved are not
+in it.</p>
+<h3 id="restore">Restore<a class="anchor" href="#restore" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There is no restore button. To restore by hand:</p>
+<ol>
+<li>Close FrameShift Command.</li>
+<li>Move the current <code>frameshift.sqlite</code>, and the files next to it that end in <code>-wal</code> and <code>-shm</code>, somewhere safe.</li>
+<li>Copy your backup into the folder and rename it <code>frameshift.sqlite</code>.</li>
+<li>Start FrameShift Command.</li>
+</ol>
+<p>Your journals are the real record. If the database is ever lost, moving it aside and importing your journals again
+rebuilds your commander. What exists only in FrameShift Command, like saved builds and routes, needs the backup.</p>
+<hr>
+<h2 id="language">Language<a class="anchor" href="#language" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Settings → Language &amp; Voice</strong> has two separate choices.</p>
+<ul>
+<li><strong>Application language:</strong> <strong>Follow Elite Dangerous</strong>, <strong>Follow operating system</strong> or <strong>Choose manually</strong>.
+FrameShift Command is in English, German, French, Spanish, Russian and Brazilian Portuguese. A new install
+follows your operating system. The translations are new and still being reviewed by native speakers. A few labels
+stay in English.</li>
+<li><strong>Speech language:</strong> <strong>Match application language</strong>, or any of the six. You can read in German and hear English,
+for example. Speech needs the voice engine: see
+<a href="FrameShift-Guide-Settings.html#voice-announcements">Settings, Voice and Privacy</a>.</li>
+</ul>
+<hr>
+<h2 id="with-elite-intel">With Elite Intel<a class="anchor" href="#with-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Run Elite Intel alongside FrameShift Command and VEGA can open its pages by voice, speak its announcements in your
+ship&#39;s voice and fly the plans you make in it. See <a href="FrameShift-Elite-Intel.html">FrameShift Command with Elite Intel</a> to
+connect the two apps.</p>
+
+    </article>
+    <nav class="pager" aria-label="Previous / Next">
+      <a class="panel prev" href="FrameShift-Command.html"><div class="panel-in"><small>← Previous</small><b>About FrameShift Command</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Dashboard.html"><div class="panel-in"><small>Next →</small><b>Dashboard</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <ol><li><a href="#install" class="h2">Install</a></li><li><a href="#connect-your-game-journal" class="h2">Connect your game journal</a></li><li><a href="#where-the-journal-is" class="h3">Where the journal is</a></li><li><a href="#first-run" class="h3">First run</a></li><li><a href="#pick-your-commander" class="h3">Pick your commander</a></li><li><a href="#is-it-connected" class="h3">Is it connected?</a></li><li><a href="#try-it-without-the-game" class="h3">Try it without the game</a></li><li><a href="#the-main-menu" class="h2">The main menu</a></li><li><a href="#updates" class="h2">Updates</a></li><li><a href="#your-data" class="h2">Your data</a></li><li><a href="#back-up" class="h3">Back up</a></li><li><a href="#restore" class="h3">Restore</a></li><li><a href="#language" class="h2">Language</a></li><li><a href="#with-elite-intel" class="h2">With Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">User Interface</a></li><li><a href="AllCommands.html">All Commands &amp; Queries</a></li><li><a href="Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="installing-local-llms.html">Choose your LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: Routenplaner und Flottenträger · Elite Intel</title>
+<meta name="description" content="Der Routenplaner folgt einer Neutronen- oder Flottenträger-Route, die du auf Spansh">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:title" content="FrameShift Command: Routenplaner und Flottenträger · Elite Intel">
+<meta property="og:description" content="Der Routenplaner folgt einer Neutronen- oder Flottenträger-Route, die du auf Spansh">
+<meta property="og:url" content="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Kopieren" data-copied="Kopiert" data-download-for="Download für {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menü">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-Labor</a>
+      <a href="General-Operation.html">Wie mache ich...?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Doku durchsuchen</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Sprache">DE</summary><div class="lang-list"><a href="../FrameShift-Guide-Navigation-Carrier.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Navigation-Carrier.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Navigation-Carrier.html" hreflang="es" lang="es">ES <small>Español</small></a><span class="on">DE <small>Deutsch</small></span><a href="../uk/FrameShift-Guide-Navigation-Carrier.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Navigation-Carrier.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menü">
+    <input class="nav-filter" type="search" placeholder="Seiten filtern" aria-label="Seiten filtern">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Benutzeroberfläche</a><a href="UI-Vega-Tab.html" class="sub">Reiter Vega</a><a href="UI-Commander-Tab.html" class="sub">Reiter Kommandant</a><a href="UI-Color-Themes.html" class="sub">Farbschemata</a><a href="UI-Actions-Tab.html" class="sub">Reiter Aktionen</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Reiter Dienste</a><a href="UI-Jukebox-Tab.html" class="sub">Reiter Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Reiter Statistik</a><a href="UI-HUD-Overlay.html" class="sub">HUD-Overlay</a><a href="Mobile-HUD.html" class="sub">HUD-App fürs Handy</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Über FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Erste Schritte</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Systemsuche &amp; HGE-Suche</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materialien &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Schiffe &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Handel &amp; Marktmeldungen</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Bergbau &amp; Kampf</a><a href="FrameShift-Guide-Exploration.html" class="sub">Erkundung &amp; Exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub active" aria-current="page">Routenplaner &amp; Träger</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Taktisches HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Einstellungen &amp; Datenschutz</a><a href="FrameShift-Elite-Intel.html">Mit Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Sprachsteuerung</a><a href="FrameShift-HGE-Search.html" class="sub">HGE-Suche</a><a href="FrameShift-Ship-Builds.html" class="sub">Build-Teile</a><a href="FrameShift-Engineering.html" class="sub">Build-Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Gespeicherte Routen</a><a href="FrameShift-Saved-Places.html" class="sub">Meldungen &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-Labor</summary><div class="grp"><a href="installing-local-llms.html">LLM auswählen</a><a href="cloud-llm-options.html" class="sub">Cloud-LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless-Ubuntu-Server</a></div></details>
+    <details class="sec-how"><summary>Wie mache ich...?</summary><div class="grp"><a href="General-Operation.html">Allgemeiner Betrieb</a><a href="AllCommands.html">Alle Befehle</a><a href="Obscure-System-Commands.html">Systembefehle</a><a href="Custom-Commands.html">Eigene Befehle erstellen</a><a href="TradeRoutePlotting.html">Handel &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Galaxie erkunden</a><a href="Discovery-Assistance.html">Entdeckung &amp; Exobiologie</a><a href="Colonisation.html">Kolonisierung</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Piraten-Missionen</a><a href="../test/index.html">Akademie-Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix-Chat ↗</a><a href="../Matrix-How-To.html" class="sub">Neu bei Matrix? Hier starten</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Datenschutzrichtlinie</a><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a><a href="Contact.html">Entwickler kontaktieren</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Startseite</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Routenplaner &amp; Träger</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: Routenplaner und Flottenträger</h1>
+    </header>
+    <article class="md">
+
+<p>Der <strong>Routenplaner</strong> folgt einer Neutronen- oder Flottenträger-Route, die du auf <a href="https://spansh.co.uk">Spansh</a>
+geplottet hast, Stopp für Stopp, während du ankommst. Die Seite <strong>Flottenträger</strong> zeigt deinen eigenen Träger: wo er
+ist, seinen nächsten Sprung und seine Dienste, mit einem Countdown-Fenster, das über dem Spiel bleibt. Beides
+funktioniert offline, aus dem Spieljournal.</p>
+<hr>
+<h2 id="routenplaner">Routenplaner<a class="anchor" href="#routenplaner" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Öffne im Menü <strong>Navigation</strong> (unter <strong>EINSÄTZE</strong>). Die Seite trägt die Überschrift <strong>Routenplaner</strong>. FrameShift
+Command plottet selbst keine Routen und plottet nie eine im Spiel: Es importiert eine fertige Route von Spansh und
+verfolgt sie.</p>
+<h3 id="eine-route-von-spansh-holen">Eine Route von Spansh holen<a class="anchor" href="#eine-route-von-spansh-holen" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Plotte auf spansh.co.uk eine Route mit dem <strong>Neutron Plotter</strong> oder dem Planer <strong>Fleet Carrier</strong>.</li>
+<li>Lade die fertige Route als <strong>JSON</strong> herunter. Das ist das Format, das du nehmen solltest.</li>
+</ol>
+<p>Eine CSV-Datei funktioniert in FrameShift Command auch, aber nur mit englischen Spaltenüberschriften, und sie enthält
+keine Systemadressen. Ohne die kann Elite Intel keine Route fliegen; eine aus CSV importierte Route lässt sich hier
+also verfolgen, aber nicht per Stimme fliegen. Routen aus dem Galaxy Plotter und Listen von Himmelskörpern für die
+Erkundung werden abgelehnt: Nutze einen Export aus dem Neutron Plotter oder dem Fleet Carrier-Planer.</p>
+<h3 id="importieren">Importieren<a class="anchor" href="#importieren" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Klicke auf <strong>Spansh-Datei importieren</strong> und wähle die Datei. Sie wird auf deinem Computer gelesen; nichts geht
+online. Die Datei darf bis zu 2 MB groß sein, mit 2 bis 2.000 Systemen.</li>
+<li>Die Vorschau <strong>Route importieren</strong> zeigt die Zahl der Stopps, Start und Ende und ob es sich um
+<strong>Flottenträger-Sprünge</strong> oder <strong>Schiffswegpunkte</strong> handelt. Prüfe die Liste <strong>Routenstopps</strong>.</li>
+<li>Ändere auf Wunsch den <strong>Routenname</strong>. Er beginnt als Dateiname.</li>
+<li>Öffne <strong>Dateidetails</strong>, um Warnungen zu lesen, zum Beispiel dass eine CSV-Datei keine Systemadressen hat oder dass
+die Datei keine Tritiumschätzungen enthält.</li>
+<li>Klicke auf <strong>Speichern &amp; verfolgen</strong>, um ihr jetzt zu folgen, oder auf <strong>Für später speichern</strong>, um die Route zu
+behalten, der du gerade folgst. <strong>Import abbrechen</strong> verwirft sie.</li>
+</ol>
+<p><img src="../images/fsc-guide-route-planner.png" alt="Routenplaner verfolgt eine Flottenträger-Route"></p>
+<h3 id="gespeicherte-routen">Gespeicherte Routen<a class="anchor" href="#gespeicherte-routen" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Die Liste <strong>Gespeicherte Routen</strong> behält bis zu 20 Routen (sie zeigt <strong>N / 20</strong>), jede markiert als
+<strong>Wird verfolgt</strong>, <strong>Pausiert</strong>, <strong>Abgeschlossen</strong> oder <strong>Gespeichert</strong>. Klicke auf eine Route, um sie anzusehen. Das
+ändert nicht die Route, der du folgst: <strong>Verfolgte Route anzeigen</strong> bringt dich zu ihr zurück. Um der angesehenen Route
+zu folgen, klicke auf <strong>Route verfolgen</strong> (oder <strong>Route fortsetzen</strong>, wenn sie pausiert ist, <strong>Route neu starten</strong>,
+wenn sie fertig ist).</p>
+<p>Unter <strong>Routenaktionen</strong> kannst du eine Route <strong>Umbenennen</strong>, als Datei <strong>Exportieren</strong> oder <strong>Löschen</strong>. Die Route,
+die du gerade verfolgst, kannst du nicht löschen.</p>
+<h3 id="einer-route-folgen">Einer Route folgen<a class="anchor" href="#einer-route-folgen" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Der Tracker zeigt das <strong>NÄCHSTE SYSTEM</strong> in großer Schrift, wie viele Stopps du erreicht hast und die verbleibenden
+Lichtjahre. Der Fortschritt rückt jedes Mal von selbst weiter, wenn du im nächsten System ankommst.</p>
+<ul>
+<li><strong>Nächstes System kopieren</strong> legt den Namen des nächsten Systems in die Zwischenablage, bereit zum Einfügen in die
+Galaxiekarte. Jede Zeile in <strong>Routenstopps</strong> hat ihren eigenen Kopierknopf.</li>
+<li><strong>Pause</strong> hält die Verfolgung an. Die Route behält ihre Position.</li>
+<li><strong>Als erreicht markieren</strong> zählt den nächsten Stopp als erreicht. Nutze das nur, wenn eine Ankunft verpasst wurde.</li>
+<li>Unter <strong>Routenaktionen</strong> während der Verfolgung: <strong>Vorheriger Stopp</strong> geht einen Stopp zurück, und
+<strong>Nächsten Stopp korrigieren</strong> mit <strong>Nächsten Stopp festlegen</strong> setzt dich auf einen beliebigen Stopp der Liste.</li>
+</ul>
+<p>Eine Route ist an das Schiff oder den Träger gebunden, für das bzw. den sie geplant wurde. Wechselst du, sagt die
+Seite das: Wechsle zurück, um die Verfolgung fortzusetzen. Neutronenrouten listen Wegpunkte, nicht jeden Sprung, und
+die Tritiumwerte in einer Trägerroute sind die Schätzungen aus der Datei, nicht dein Tank.</p>
+<h3 id="navigations-hud-nur-windows">Navigations-HUD (nur Windows)<a class="anchor" href="#navigations-hud-nur-windows" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Der Zahnrad-Knopf neben <strong>Spansh-Datei importieren</strong> öffnet die Einstellungen des <strong>Navigations-HUD</strong>. Das
+Navigations-HUD ist ein kleines Fenster, das über dem Spiel bleibt und das nächste System und deinen Fortschritt
+zeigt. Es funktioniert nur unter Windows. Unter Linux sind seine Bedienelemente ausgegraut.</p>
+<ul>
+<li><strong>HUD anzeigen</strong> schaltet es ein. <strong>Position und Größe sperren</strong> und <strong>Durchklicken</strong> lassen deine Maus zum Spiel
+durch. <strong>HUD wiederherstellen / entsperren</strong> holt es in die Bildschirmmitte zurück, wenn du es verloren hast.</li>
+<li><strong>Modus</strong>: <strong>Minimal navigation</strong>, <strong>Neutron / ship navigation</strong> (zusätzlich Boost, FSA-Zustand, Tank- und
+Neutronenstopps) oder <strong>Fleet Carrier navigation</strong> (zusätzlich Abflug-Countdown und Tritiumschätzung).</li>
+<li>Schieberegler stellen Deckkraft, Skalierung, Schriftgröße und Fenstergröße ein.</li>
+<li><strong>Optionale globale Tastenkürzel</strong>: Schalte <strong>Globale Tastenkürzel aktivieren</strong> ein, um es mit Strg+Alt+N aus- und
+einzublenden und das nächste System mit Strg+Alt+C zu kopieren. Du kannst andere Strg+Alt-Tasten wählen.</li>
+</ul>
+<p>Spiele im randlosen Modus oder im Fenstermodus: Exklusives Vollbild kann es verdecken.</p>
+<hr>
+<h2 id="flottenträger">Flottenträger<a class="anchor" href="#flottenträger" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Die Seite <strong>Flottenträger</strong> zeigt den Träger, der dir gehört, so wie das Spieljournal ihn zuletzt verzeichnet hat.
+Steht dort <strong>Kein eigener Flottenträger erfasst</strong>, öffne im Spiel einmal die Trägerverwaltung. Staffelträger und
+Träger, an denen du nur angedockt hast, werden nicht gezeigt.</p>
+<ul>
+<li><strong>Übersicht</strong>: Name, Rufzeichen und Standort des Trägers, der <strong>Geplante Sprung</strong> mit Live-Countdown und
+<strong>Ziel kopieren</strong>, dann <strong>Tritium</strong>, <strong>Freie Kapazität</strong>, <strong>Andockzugang</strong> und die wichtigsten Dienste.</li>
+<li><strong>Dienstleistungen</strong>: jeder Trägerdienst, jeweils <strong>Aktiv</strong>, <strong>Ausgesetzt</strong> oder <strong>Nicht installiert</strong>.</li>
+<li><strong>Sprungverlauf</strong>: deine letzten 50 Sprünge, jeweils <strong>Angefordert</strong>, <strong>Abgebrochen</strong> oder <strong>Bestätigt</strong>.</li>
+</ul>
+<p>Alles hier ist der zuletzt erfasste Zustand. Der Countdown läuft weiter, wenn das Spiel geschlossen wird, aber ein
+Countdown auf null heißt nicht, dass der Träger gesprungen ist: Die Seite wartet darauf, dass das Spiel den Sprung
+meldet. Änderungen, die du vorgenommen hast, während FrameShift Command nicht lief, erscheinen, sobald das Spiel sie
+schreibt, zum Beispiel wenn du die Trägerverwaltung das nächste Mal öffnest.</p>
+<h3 id="das-sprung-countdown-overlay">Das Sprung-Countdown-Overlay<a class="anchor" href="#das-sprung-countdown-overlay" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Setze unten auf der Seite den Haken bei <strong>Sprung-Overlay anzeigen</strong>. Ein kleines Fenster zeigt <strong>SPRUNG IN</strong> mit dem
+Countdown, das Ziel und die Abflugzeit. Es bleibt im Vordergrund, ob das Spiel läuft oder nicht. Es funktioniert
+unter Windows und Linux, auch wenn der Hinweis auf der Seite nur Windows nennt.</p>
+<p><img src="../images/fsc-guide-carrier-overlay.png" alt="Sprung-Countdown-Overlay des Trägers über dem Spiel"></p>
+<p>Zieh an seiner Kopfzeile, um es zu verschieben. Klicke auf der Seite auf <strong>Overlay-Einstellungen</strong> für:</p>
+<ul>
+<li><strong>Position sperren</strong> und <strong>Zum Spiel durchklicken</strong> (die Knöpfe des Overlays funktionieren nicht, solange das an
+ist).</li>
+<li><strong>Dienstleistungen anzeigen</strong>: fügt Kacheln für Reparatur, Auftanken, Aufmunitionieren und Markt hinzu.</li>
+<li><strong>Breite</strong>, <strong>Textgröße</strong> und <strong>Hintergrund-Deckkraft</strong>.</li>
+<li><strong>Oben rechts</strong> / <strong>Unten rechts</strong>: rastet es in dieser Ecke seines Bildschirms ein.</li>
+<li><strong>Overlay entsperren und zentrieren</strong>: holt es zurück, wenn es verloren oder gesperrt ist.</li>
+</ul>
+<p>Das × auf dem Overlay blendet es aus. Spiele im randlosen Modus oder im Fenstermodus: Exklusives Vollbild kann es
+verdecken.</p>
+<hr>
+<h2 id="mit-elite-intel">Mit Elite Intel<a class="anchor" href="#mit-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel listet die Träger- und Neutronenrouten, die du im Routenplaner gespeichert hast, und fliegt die, die du
+wählst, während FrameShift Command sie verfolgt. Siehe <a href="FrameShift-Saved-Routes.html">Gespeicherte Routen</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Zurück / Weiter">
+      <a class="panel prev" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>← Zurück</small><b>Erkundung &amp; Exobiologie</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Powerplay.html"><div class="panel-in"><small>Weiter →</small><b>Powerplay</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Auf dieser Seite">
+    <h4>Auf dieser Seite</h4>
+    <ol><li><a href="#routenplaner" class="h2">Routenplaner</a></li><li><a href="#eine-route-von-spansh-holen" class="h3">Eine Route von Spansh holen</a></li><li><a href="#importieren" class="h3">Importieren</a></li><li><a href="#gespeicherte-routen" class="h3">Gespeicherte Routen</a></li><li><a href="#einer-route-folgen" class="h3">Einer Route folgen</a></li><li><a href="#navigations-hud-nur-windows" class="h3">Navigations-HUD (nur Windows)</a></li><li><a href="#flottenträger" class="h2">Flottenträger</a></li><li><a href="#das-sprung-countdown-overlay" class="h3">Das Sprung-Countdown-Overlay</a></li><li><a href="#mit-elite-intel" class="h2">Mit Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Werkzeuge der nächsten Generation für Elite Dangerous. Auf Linux gebaut, für jedes Cockpit gemacht.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Benutzeroberfläche</a></li><li><a href="AllCommands.html">Alle Befehle</a></li><li><a href="Mobile-HUD.html">HUD-App fürs Handy</a></li></ul></div>
+      <div><h4>LLM-Labor</h4><ul><li><a href="installing-local-llms.html">LLM auswählen</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix-Chat ↗</a></li><li><a href="../Matrix-How-To.html">Neu bei Matrix? Hier starten</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Spenden</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="Privacy.html">Datenschutzrichtlinie</a></li><li><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a></li><li><a href="Contact.html">Entwickler kontaktieren</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Behalte die kritischen Schiffssysteme jederzeit manuell im Griff.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Doku durchsuchen" data-index="search-index.js" data-empty="Kein Treffer. Versuch es mit weniger Buchstaben.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Seiten und Überschriften suchen…" aria-label="Doku durchsuchen">
+    <ul></ul>
+    <div class="hint">↑↓ wählen · ↵ öffnen · Esc schließen</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command : minage et combat · Elite Intel</title>
+<meta name="description" content="FrameShift Command a un cockpit en direct pour chacun : Minage suit votre prospecteur, votre">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:title" content="FrameShift Command : minage et combat · Elite Intel">
+<meta property="og:description" content="FrameShift Command a un cockpit en direct pour chacun : Minage suit votre prospecteur, votre">
+<meta property="og:url" content="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../FrameShift-Guide-Mining-Combat.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/FrameShift-Guide-Mining-Combat.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Mining-Combat.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Mining-Combat.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Mining-Combat.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub active" aria-current="page">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Minage et combat</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command : minage et combat</h1>
+    </header>
+    <article class="md">
+
+<p><a href="FrameShift-Command.html">FrameShift Command</a> a un cockpit en direct pour chacun : <strong>Minage</strong> suit votre prospecteur, votre
+raffinerie et votre cargaison, et <strong>Opérations de combat</strong> suit votre vaisseau, votre cible et vos primes. Les deux
+fonctionnent à partir du journal du jeu pendant que vous jouez. Minage peut aussi chercher des endroits où miner.</p>
+<hr>
+<h2 id="minage">Minage<a class="anchor" href="#minage" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La page <strong>Minage</strong> a deux vues : <strong>Minage en direct</strong> et <strong>Sites et recherches</strong>. Elle s&#39;ouvre sur Minage en direct
+quand vous avez prospecté récemment, et retient la dernière vue utilisée.</p>
+<h3 id="minage-en-direct">Minage en direct<a class="anchor" href="#minage-en-direct" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../images/fsc-guide-live-mining.png" alt="Cockpit de minage en direct pendant une session"></p>
+<p>Le badge à côté du titre indique si les relevés sont en direct (<strong>État en direct</strong>) ou anciens (<strong>Dernier relevé ·
+obsolète</strong>). Les panneaux affichent :</p>
+<ul>
+<li><strong>Astéroïde prospecté actuel</strong> : la teneur (Élevé, Moyen ou Faible), ce qu&#39;il reste, un noyau (filon principal) si
+le prospecteur en a trouvé un, et le niveau de réserve de l&#39;anneau.</li>
+<li><strong>Relevé de prospection</strong> : les matériaux de l&#39;astéroïde, en pourcentage.</li>
+<li><strong>Drones</strong> : les drones dans votre soute, et une estimation du nombre de collecteurs encore au travail.</li>
+<li><strong>Unités raffinées et cargaison</strong> et <strong>Session de minage</strong> : ce que vous avez raffiné et collecté pendant cette
+session, les astéroïdes fracturés, et la <strong>Valeur raffinée estimée</strong> au total et par heure.</li>
+<li><strong>Configuration de minage · Configurée</strong>, <strong>Activité de minage récente</strong> et <strong>Historique des sessions</strong>.</li>
+</ul>
+<p>Un bandeau d&#39;avertissement apparaît quand le vaisseau surchauffe ou est en danger.</p>
+<p><strong>Sessions.</strong> Avec <strong>Démarrer les sessions automatiquement</strong> activé (par défaut), une session démarre toute seule
+quand vous commencez à miner. Vous pouvez aussi cliquer sur <strong>Démarrer la session</strong>. <strong>Arrêter</strong> y met fin, et
+<strong>Réinitialiser la session</strong> en commence une nouvelle. Une session de minage se termine aussi quand vous quittez
+l&#39;endroit : saut, passage en supercroisière, lancement d&#39;un SRV ou d&#39;un chasseur, changement de vaisseau ou
+déconnexion. Les sessions passées sont listées sous <strong>Historique des sessions</strong>.</p>
+<p><strong>Estimations de prix.</strong> Les valeurs sont des estimations, pas des crédits gagnés. Dépliez <strong>Estimations de prix ·
+sources et prix manuels</strong> pour les améliorer :</p>
+<ul>
+<li><strong>Récupérer les prix de vente à proximité</strong> cherche des acheteurs à moins de 100 al avec des rapports de moins d&#39;un
+jour. Il utilise les mêmes services de marché que la page Marchandises (voir
+<a href="FrameShift-Guide-Trade.html#origine-des-donn%C3%A9es-de-march%C3%A9">Commerce</a>) et ne tourne que quand vous cliquez dessus.
+<strong>Arrêter la recherche</strong> l&#39;annule.</li>
+<li>Ou saisissez votre propre prix en Cr/t pour une marchandise et cliquez sur <strong>Enregistrer les prix manuels</strong>. Videz
+un champ pour retirer votre prix.</li>
+</ul>
+<p>Le nombre de collecteurs est une estimation fondée sur le temps. Le jeu n&#39;indique ni la chaleur en pourcentage, ni le
+contenu des bacs de la raffinerie, ni les fragments, FrameShift Command ne les affiche donc pas.</p>
+<h3 id="trouver-où-miner">Trouver où miner<a class="anchor" href="#trouver-où-miner" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Sites et recherches</strong> cherche dans vos propres scans et dans les rapports de la communauté.</p>
+<ol>
+<li>Choisissez <strong>Minage d&#39;astéroïdes</strong> ou <strong>Minage de surface au Rhino</strong>.</li>
+<li>Pour les astéroïdes, choisissez <strong>Sites signalés</strong> (points chauds que vous ou d&#39;autres avez scannés) ou <strong>Sites à
+prospecter</strong> (anneaux dont le type peut contenir la marchandise, encore à explorer). Pour le minage de surface au
+Rhino, utilisez <strong>Sites signalés</strong>.</li>
+<li>Choisissez la <strong>Marchandise</strong> (astéroïdes) ou la <strong>Couverture des ressources</strong> (Rhino).</li>
+<li>Laissez <strong>Système de référence</strong> vide pour chercher autour de votre système actuel, ou saisissez-en un. Réglez le
+<strong>Rayon de recherche</strong> (100 à 5 000 al).</li>
+<li>Affinez la recherche si vous le souhaitez : <strong>Réserve</strong> et <strong>Type d&#39;anneau</strong> (astéroïdes), <strong>Source</strong> (**Journal<ul>
+<li>communauté** ou <strong>Confirmé par le journal uniquement</strong>), <strong>Ancienneté de l&#39;observation</strong>, le nombre minimal de
+points chauds ou de sites, <strong>Système de référence uniquement</strong> et <strong>Favoris uniquement</strong>. <strong>Réinitialiser les
+filtres</strong> les efface.</li>
+</ul>
+</li>
+<li>Cliquez sur <strong>Rechercher des sites</strong>.</li>
+</ol>
+<p>Le tableau <strong>Sites de minage</strong> peut être trié par distance, fraîcheur, niveau de réserve ou nombre de signalements.
+<strong>Voir les détails</strong> affiche un site, où vous pouvez <strong>Copier le système</strong>, <strong>Ajouter aux favoris</strong>, ou ouvrir la
+recherche de vente de Marchandises.</p>
+<p>À savoir :</p>
+<ul>
+<li>Les recherches communautaires utilisent Spansh : activez <strong>Autoriser les recherches de proximité Spansh</strong> dans
+<strong>Paramètres → Services et confidentialité → Spansh</strong>. Sans cela, seuls les scans de votre propre journal sont
+cherchés.</li>
+<li>Un nombre de points chauds ne dit pas s&#39;ils se chevauchent, ni quel est le rendement. Un anneau à prospecter est
+un candidat, pas un point chaud confirmé.</li>
+<li>Les sites Rhino sont comptés par corps. FrameShift Command ne peut pas savoir quelle ressource contient un site, ni
+où il se trouve sur le corps.</li>
+<li>Les rapports communautaires peuvent être dépassés ou incomplets. Un lieu absent de la liste ne prouve pas qu&#39;il n&#39;y
+a rien.</li>
+</ul>
+<h3 id="vendre-ce-que-vous-avez-miné">Vendre ce que vous avez miné<a class="anchor" href="#vendre-ce-que-vous-avez-miné" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>En bas de <strong>Sites et recherches</strong>, <strong>Vendre les ressources minées</strong> propose un sélecteur <strong>Vendre la marchandise</strong> et
+<strong>Ouvrir Marchandises → Vendre</strong>, qui lance une recherche de vente pour elle dans la page Marchandises. La page
+Marchandises a aussi un panneau <strong>Minage → Vendre les ressources</strong> qui estime vos revenus d&#39;après les acheteurs
+trouvés.</p>
+<hr>
+<h2 id="opérations-de-combat">Opérations de combat<a class="anchor" href="#opérations-de-combat" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Opérations de combat</strong> a quatre onglets :</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Ce qu&#39;il affiche</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Combat en direct</strong></td>
+<td>Votre vaisseau, la dernière cible scannée, les totaux de cette session et les événements récents.</td>
+</tr>
+<tr>
+<td><strong>Cibles</strong></td>
+<td>Les pilotes scannés récemment.</td>
+</tr>
+<tr>
+<td><strong>Primes</strong></td>
+<td>Les totaux de la session, et <strong>Gains et encaissements</strong> : primes et obligations de combat obtenues et encaissées.</td>
+</tr>
+<tr>
+<td><strong>Historique</strong></td>
+<td><strong>Sessions de combat terminées</strong> avec leurs totaux, et <strong>Historique des opérations enregistrées</strong>.</td>
+</tr>
+</tbody></table>
+<p><img src="../images/fsc-guide-live-combat.png" alt="Onglet Combat en direct"></p>
+<p>Dans <strong>Combat en direct</strong>, <strong>Mon vaisseau — État de combat</strong> occupe le haut : coque, boucliers, points d&#39;emport,
+groupe de tir, répartition d&#39;énergie, carburant, cargaison, assistance de vol, mode silencieux, blocage de masse et
+chaleur, avec vos armes et leurs munitions. Un bandeau vous avertit, par exemple <strong>ATTAQUE EN COURS</strong>, <strong>BOUCLIERS
+HORS SERVICE</strong> ou <strong>INTERDICTION SIGNALÉE</strong>. En dessous, <strong>Cible scannée actuelle</strong> affiche le pilote, son rang, son
+statut légal, sa faction et sa prime.</p>
+<p>Ce sont les dernières valeurs signalées par le jeu. Les munitions ne diminuent pas pendant que vous tirez, la charge
+du bouclier en pourcentage n&#39;est pas disponible, et la répartition d&#39;énergie montre où vous avez mis l&#39;énergie, pas
+ce qu&#39;il reste dans le condensateur.</p>
+<p><strong>Sessions.</strong> Une session de combat démarre toute seule dès qu&#39;il y a de l&#39;activité de combat (ou cliquez sur
+<strong>Démarrer la session</strong>). Elle garde ses totaux à travers la supercroisière, l&#39;amarrage et les sauts, et se termine
+quand vous vous déconnectez, changez de vaisseau ou perdez votre vaisseau, ou quand vous cliquez sur <strong>Arrêter</strong>.
+<strong>Réinitialiser la session</strong> range la session en cours dans <strong>Historique</strong> et en commence une nouvelle. Les primes et
+obligations obtenues sont comptées comme des gains, pas comme des éliminations.</p>
+<p><strong>Disposer les panneaux.</strong> Cliquez sur <strong>Disposer les panneaux</strong>, puis faites glisser un panneau par sa poignée ou
+utilisez ses boutons fléchés. Cliquez sur <strong>Terminer la disposition</strong> quand vous avez fini. <strong>Réinitialiser l&#39;ordre
+des panneaux</strong> les remet en place. L&#39;ordre est conservé pour chaque commandant.</p>
+<p>Opérations de combat ne nécessite aucun service en ligne.</p>
+<hr>
+<h2 id="paramètres-du-cockpit-et-alertes-vocales">Paramètres du cockpit et alertes vocales<a class="anchor" href="#paramètres-du-cockpit-et-alertes-vocales" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Chaque cockpit a ses propres <strong>Paramètres du cockpit</strong> (dans la barre d&#39;outils), le minage et le combat se règlent
+donc séparément :</p>
+<ul>
+<li><strong>Démarrer les sessions automatiquement</strong> : démarre une session sur une activité de minage ou de combat. Activé au
+départ.</li>
+<li><strong>Notifications en direct</strong> : affiche les alertes du cockpit en fenêtres contextuelles. Désactivé au départ.</li>
+<li><strong>Annonces vocales éligibles</strong> : prononce les alertes du cockpit. Désactivé au départ.</li>
+<li><strong>Afficher les estimations de valeur</strong>, <strong>Affichage compact</strong>, <strong>Historique récent</strong> (combien d&#39;événements
+garder), et des interrupteurs pour masquer les panneaux que vous n&#39;utilisez pas.</li>
+<li>Minage uniquement : <strong>Remplacement de la capacité totale des collecteurs</strong> et <strong>Remplacement de la durée de vie des
+collecteurs (secondes)</strong>, pour corriger l&#39;estimation des collecteurs selon vos contrôleurs de drones.</li>
+</ul>
+<p>Les alertes vocales ont besoin de deux interrupteurs de plus, dans <strong>Paramètres → Annonces vocales</strong> : les annonces
+vocales doivent être activées, avec <strong>Alertes en direct du cockpit de minage (sur activation)</strong> ou <strong>Alertes du
+cockpit de combat (sur activation)</strong>. Les alertes de minage couvrent un bon relevé de prospection, un filon
+principal, une soute qui se remplit ou est pleine, et la chaleur. Les alertes de combat couvrent les dégâts à la
+coque, la perte et le retour des boucliers, les attaques, les interdictions, un chasseur perdu, et les primes et
+obligations obtenues. Chaque alerte attend un moment avant de se répéter.</p>
+<p>Le HUD tactique affiche des informations de minage et de combat par-dessus le jeu : voir
+<a href="FrameShift-Guide-Tactical-HUD.html">HUD tactique</a>.</p>
+<hr>
+<h2 id="avec-elite-intel">Avec Elite Intel<a class="anchor" href="#avec-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel peut ouvrir Minage et Opérations de combat à la voix, et activer ou désactiver le HUD tactique : voir
+<a href="FrameShift-Voice-Control.html">Commande vocale</a>. Avec <strong>Parler via Elite Intel</strong> activé, VEGA prononce les alertes du
+cockpit : voir <a href="FrameShift-Elite-Intel.html#une-seule-voix-pour-les-deux-applis">Une seule voix pour les deux applis</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="FrameShift-Guide-Trade.html"><div class="panel-in"><small>← Précédent</small><b>Commerce et alertes de marché</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>Suivant →</small><b>Exploration et exobiologie</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#minage" class="h2">Minage</a></li><li><a href="#minage-en-direct" class="h3">Minage en direct</a></li><li><a href="#trouver-où-miner" class="h3">Trouver où miner</a></li><li><a href="#vendre-ce-que-vous-avez-miné" class="h3">Vendre ce que vous avez miné</a></li><li><a href="#opérations-de-combat" class="h2">Opérations de combat</a></li><li><a href="#paramètres-du-cockpit-et-alertes-vocales" class="h2">Paramètres du cockpit et alertes vocales</a></li><li><a href="#avec-elite-intel" class="h2">Avec Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

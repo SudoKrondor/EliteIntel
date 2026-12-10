@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: торговля, оповещения рынка и миссии · Elite Intel</title>
+<meta name="description" content="FrameShift Command находит, где купить и продать товар, планирует торговые маршруты с одним">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Trade.html">
+<meta property="og:title" content="FrameShift Command: торговля, оповещения рынка и миссии · Elite Intel">
+<meta property="og:description" content="FrameShift Command находит, где купить и продать товар, планирует торговые маршруты с одним">
+<meta property="og:url" content="https://www.elite-intel.org/ru/FrameShift-Guide-Trade.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../FrameShift-Guide-Trade.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Trade.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Trade.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Trade.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Trade.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub active" aria-current="page">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Торговля и оповещения рынка</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: торговля, оповещения рынка и миссии</h1>
+    </header>
+    <article class="md">
+
+<p><a href="FrameShift-Command.html">FrameShift Command</a> находит, где купить и продать товар, планирует торговые маршруты с одним
+товаром, оценивает ваш груз, следит за рынками в ожидании нужной вам цены и отслеживает принятые миссии.</p>
+<hr>
+<h2 id="товары">Товары<a class="anchor" href="#товары" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>На странице <strong>Товары</strong> четыре вкладки: <strong>Купить</strong>, <strong>Продать</strong>, <strong>Торговые маршруты</strong> и <strong>Мой груз</strong>. Панель поиска
+вверху общая для всех.</p>
+<p><img src="../images/fsc-guide-commodities-search.png" alt="Страница «Товары» с результатами поиска на вкладке «Продать»"></p>
+<h3 id="поиск-покупателя-или-продавца">Поиск покупателя или продавца<a class="anchor" href="#поиск-покупателя-или-продавца" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Откройте вкладку <strong>Купить</strong>, чтобы найти, где купить, или <strong>Продать</strong>, чтобы найти, где продать.</li>
+<li>Выберите <strong>Товар</strong>. <strong>Тип товара</strong> сужает список до <strong>Редкие товары</strong> или <strong>Обычные товары</strong>.</li>
+<li>Проверьте <strong>Опорная система</strong>. Она следует за вашей текущей системой при прыжках, пока вы не впишете систему
+сами. Кнопка с лупой (<strong>Использовать текущую систему из журнала</strong>) снова включает следование за вами.</li>
+<li>Задайте <strong>Радиус поиска</strong> (от 25 до 500 св. лет), <strong>Макс. возраст данных рынка</strong> (от 1 до 720 часов) и <strong>Объём
+груза</strong> в тоннах. В списке будут только рынки с достаточным предложением или спросом на этот объём. На вкладке
+<strong>Продать</strong> можно также задать <strong>Минимальный спрос</strong>.</li>
+<li>Изначально <strong>Только большие площадки</strong> включено, а <strong>Планетарные порты</strong> выключено. Настройте их под свой корабль.</li>
+<li>Нажмите <strong>Найти рынки</strong>.</li>
+</ol>
+<p>В результатах указаны станция, цена, предложение или спрос, расстояние, посадочные площадки и <strong>Возраст данных
+рынка</strong> (зелёная точка означает моложе часа, голубая моложе суток, янтарная старше). <strong>Копировать систему</strong> копирует
+название системы для галактической карты. Стрелки листают строки. <strong>Больше отчётов</strong> запрашивает у источника
+следующую страницу отчётов.</p>
+<p>Когда вы пристыкованы в опорной системе, к результатам добавляется рынок самой станции в том виде, в каком его
+записала игра. Ваши собственные более свежие данные заменяют более старый отчёт сообщества.</p>
+<h3 id="планирование-торгового-маршрута">Планирование торгового маршрута<a class="anchor" href="#планирование-торгового-маршрута" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Откройте <strong>Торговые маршруты</strong>, выберите товар и задайте радиус и <strong>Объём груза</strong>.</li>
+<li>Проверьте <strong>Бюджет покупки Cr</strong> (заполняется по вашим кредитам) и задайте <strong>Мин. валовая прибыль, Cr</strong>.</li>
+<li>Нажмите <strong>Найти маршруты</strong>. FrameShift Command ищет продавцов, ждёт пару секунд, ищет покупателей и составляет пары
+там, где может сесть ваш корабль.</li>
+<li><strong>Сортировка</strong> упорядочивает список по прибыли, прибыли на тонну, расстоянию, наименьшему числу прыжков или
+свежести отчётов.</li>
+<li>Нажмите на маршрут, чтобы загрузить его в карточку <strong>Планировщик торговых маршрутов</strong>. <strong>Добавить в планировщик
+маршрута</strong> сохраняет его (до 20), <strong>Сведения о рынке</strong> показывает оба рынка, а <strong>Копировать системы</strong> копирует оба
+названия. <strong>Сохранённые маршруты</strong> перечисляет сохранённые вами маршруты: нажмите на маршрут, чтобы загрузить его,
+или <strong>Убрать</strong>, чтобы удалить.</li>
+</ol>
+<p>FrameShift Command нужен объём вашего трюма, который он читает из игрового журнала: если он пишет, что объём
+неизвестен, загрузите игру на этом корабле, пока FrameShift Command запущен. Расстояния считаются по прямой, а
+<strong>Прыжков (минимум)</strong> — это наименьшее число прыжков при вашей дальности без усиления, а не проложенный маршрут.
+Валовая прибыль не учитывает текущие расходы и падение цены, когда вы продаёте много за раз.</p>
+<h3 id="мой-груз">Мой груз<a class="anchor" href="#мой-груз" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Мой груз</strong> показывает, что лежит в трюме, с колонками <strong>Затраты на приобретение</strong>, <strong>Ожидаемая выручка от
+продажи</strong> и <strong>Валовая прибыль</strong>. <strong>Найти лучших покупателей</strong> переключает на <strong>Продать</strong> и ищет этот товар. Груз
+миссий и краденый груз помечены, и так их искать нельзя. Затраты показаны, только если FrameShift Command видел, как
+вы купили весь объём, поэтому у добытого груза их нет. Выручка заполняется, когда поиск на вкладке <strong>Продать</strong> найдёт
+покупателя с достаточным спросом.</p>
+<h3 id="станция-стыковки">Станция стыковки<a class="anchor" href="#станция-стыковки" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Под вкладками блок <strong>Товары станции стыковки</strong> показывает станцию, у которой вы пристыкованы, и её рынок. Выберите там
+товар и нажмите <strong>Найти покупателей</strong>, <strong>Найти самого дешёвого продавца</strong> или <strong>Найти торговый маршрут</strong>. Если у
+станции ещё нет рынка, один раз откройте в игре экран товарного рынка этой станции.</p>
+<h3 id="откуда-берутся-данные-рынка">Откуда берутся данные рынка<a class="anchor" href="#откуда-берутся-данные-рынка" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Цены рынков приходят из двух сервисов сообщества. Разверните под результатами панель <strong>Источник данных рынка,
+согласие и офлайн-режим</strong>, чтобы выбрать:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Провайдер</strong></th>
+<th>Что он делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Автоматически с резервным источником</strong></td>
+<td>Пробует Spansh, затем EDData, используя только разрешённые вами.</td>
+</tr>
+<tr>
+<td><strong>Spansh</strong> или <strong>EDData</strong></td>
+<td>Использует только этот сервис.</td>
+</tr>
+<tr>
+<td><strong>Только локальный журнал (офлайн)</strong></td>
+<td>Показывает только рынок станции, у которой вы пристыкованы.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Spansh включается в <strong>Настройки → Поставщики и конфиденциальность → Spansh</strong> параметром <strong>Разрешить поиск
+поблизости через Spansh</strong>.</li>
+<li>EDData включается здесь же, на странице «Товары», параметром <strong>Разрешить запросы к EDData (система и фильтры)</strong>.
+В настройках его нет.</li>
+<li>Отправляется только сам поиск: система, товар, радиус и фильтры. Ваш журнал и имя командира не отправляются.</li>
+<li><strong>Обновить</strong> повторяет поиск без сохранённых результатов.</li>
+</ul>
+<p>Отчёты сообщества неполны и могут быть давностью в часы или дни: проверяйте <strong>Возраст данных рынка</strong> и цену в игре.
+Рынки флотоносцев не учитываются. Запускать поиск можно раз в две секунды. <strong>Мой груз</strong> и <strong>Товары станции
+стыковки</strong> работают без всяких онлайн-сервисов.</p>
+<h3 id="поле-для-вопросов">Поле для вопросов<a class="anchor" href="#поле-для-вопросов" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>На панели <strong>Поиск / ИИ-помощник</strong> есть поле для вопроса, например «Где продать 120 т платины в пределах 100 св.
+лет?». Это поле — не ИИ. FrameShift Command выделяет товар, покупку или продажу, радиус и тоннаж, выполняет обычный
+поиск по рынкам и показывает до трёх станций. Отвечает оно только на английском.</p>
+<p><strong>Спросить настроенный ИИ</strong> — это часть с ИИ: она отправляет ваш вопрос в OpenAI. Она работает, только если вы
+настроили ассистента OpenAI со своим ключом в <strong>Настройки → Поставщики и конфиденциальность</strong> (см.
+<a href="FrameShift-Guide-Settings.html">Настройки, голос и конфиденциальность</a>) и поиск вернул результаты.</p>
+<hr>
+<h2 id="оповещения-рынка">Оповещения рынка<a class="anchor" href="#оповещения-рынка" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Оповещение рынка — это сохранённый поиск по товарам, который FrameShift Command повторяет по таймеру и сообщает вам,
+когда рынок достигает вашей цены.</p>
+<p><img src="../images/fsc-guide-market-alerts.png" alt="Страница «Оповещения о рынке» с одним оповещением"></p>
+<h3 id="создание-оповещения">Создание оповещения<a class="anchor" href="#создание-оповещения" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>На странице <strong>Товары</strong> настройте поиск на вкладке <strong>Купить</strong> или <strong>Продать</strong>: товар, опорная система, радиус,
+фильтры и <strong>Объём груза</strong>. На странице <strong>Оповещения о рынке</strong> кнопка <strong>Создать из поиска товаров</strong> ведёт туда.</li>
+<li>Разверните <strong>Источник данных рынка, согласие и офлайн-режим</strong> и нажмите <strong>Сохранить оповещение для поиска</strong>.</li>
+<li>Откройте <strong>Оповещения о рынке</strong>. Новое оповещение уже там, выключенное.</li>
+<li>Задайте <strong>Цена, Cr/т</strong>. Оповещение на покупку срабатывает при <strong>Покупка по цене не выше</strong> этой цены, на продажу
+при <strong>Продажа по цене не ниже</strong>. Цена изначально равна 0, поэтому задайте её первой: оповещение на продажу с
+ценой 0 срабатывает на любого покупателя.</li>
+<li>Проверьте <strong>Мин. предложение, т</strong> (покупка) или <strong>Мин. спрос, т</strong> (продажа). Изначально там ваш объём груза.</li>
+<li>Выберите <strong>Интервал проверки</strong>: 5, 15, 30 или 60 минут.</li>
+<li>Отметьте <strong>Плановые проверки</strong>, чтобы включить оповещение. Снимите отметку, чтобы его остановить.</li>
+</ol>
+<p>Оповещение можно переименовать; у каждого командира их может быть до 30. <strong>Проверить сейчас</strong> запускает проверку
+немедленно, <strong>Открыть поиск</strong> открывает поиск на странице «Товары», а <strong>Убрать</strong> удаляет оповещение. У каждого
+оповещения видно, когда оно проверялось в последний раз и сколько рынков подошло.</p>
+<h3 id="как-выполняются-проверки">Как выполняются проверки<a class="anchor" href="#как-выполняются-проверки" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Проверки идут, только пока FrameShift Command открыт: закройте его, и ничего проверяться не будет. Он выполняет не
+больше одного оповещения раз в 30 секунд, поэтому при большом количестве оповещений проверки могут идти позже
+выбранных интервалов. Оповещение использует те же источники данных, что и «Товары», поэтому нужен включённый Spansh
+или EDData. Оповещение, сохранённое с <strong>Только локальный журнал (офлайн)</strong>, никогда ничего не найдёт.</p>
+<h3 id="всплывающее-окно">Всплывающее окно<a class="anchor" href="#всплывающее-окно" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Когда список подходящих рынков меняется, в FrameShift Command на несколько секунд появляется всплывающее окно
+<strong>Новый отчёт о рынке</strong>. В нём указаны оповещение, станция и система, а также цена из отчёта. <strong>Сохранённые
+оповещения</strong> открывает страницу. Всплывающие окна появляются, пока оповещение включено. <strong>Проверить сейчас</strong> обновляет
+оповещение без всплывающего окна.</p>
+<p>Отчёт может запаздывать, поэтому совпадение не гарантирует актуальную цену. Проверьте её в игре, прежде чем лететь.</p>
+<hr>
+<h2 id="миссии">Миссии<a class="anchor" href="#миссии" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Страница <strong>Миссии</strong> показывает принятые вами миссии по данным игрового журнала. Миссий, предлагаемых на доске
+заданий, в журнале нет, поэтому они здесь не появляются.</p>
+<h3 id="журнал-миссий">Журнал миссий<a class="anchor" href="#журнал-миссий" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Поиск миссий…</strong> ищет по всем полям. <strong>Пункт назначения</strong> или <strong>Тип</strong> группируют список.</li>
+<li><strong>Показать историю</strong> добавляет выполненные, проваленные и брошенные миссии.</li>
+<li>У каждой миссии указаны фракция, пункт назначения, награда, срок и статус. Миссия с истёкшим сроком остаётся
+<strong>Активна</strong> с пометкой <strong>Срок истёк; ожидается статус от игры</strong>, пока игра не сообщит, чем она закончилась.</li>
+</ul>
+<h3 id="планировщик-пунктов-назначения">Планировщик пунктов назначения<a class="anchor" href="#планировщик-пунктов-назначения" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Разверните <strong>Планировщик пунктов назначения</strong>, чтобы упорядочить остановки по миссиям.</p>
+<ol>
+<li>У каждого пункта назначения активной миссии есть флажок. Снимите его у тех, которые хотите пропустить.</li>
+<li>Если положение пункта неизвестно, нажмите <strong>Найти недостающие координаты через EDSM</strong>. Для этого нужен <strong>Разрешить
+запросы систем в EDSM</strong> в <strong>Настройки → Поставщики и конфиденциальность → EDSM</strong>.</li>
+<li>Планировщик показывает остановки по порядку, с расстоянием от предыдущей.</li>
+</ol>
+<p>Он упорядочивает до 20 пунктов назначения по расстоянию по прямой. Он не прокладывает прыжки и не проверяет топливо,
+допуски, место в трюме или сроки: проверяйте это в игре.</p>
+<hr>
+<h2 id="вместе-с-elite-intel">Вместе с Elite Intel<a class="anchor" href="#вместе-с-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel умеет голосом открывать «Товары» и их вкладки, «Миссии» и «Оповещения рынка»: см.
+<a href="FrameShift-Voice-Control.html">Голосовое управление</a>. Когда всплывающее окно оповещения называет станцию в другой
+системе, скажите <em>«Вези меня туда»</em>, и «Вега» проложит маршрут: см.
+<a href="FrameShift-Saved-Places.html#%D0%B2%D0%B5%D0%B7%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8F-%D1%82%D1%83%D0%B4%D0%B0-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D0%BE%D0%BF%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D1%80%D1%8B%D0%BD%D0%BA%D0%B0">«Вези меня туда» после оповещения рынка</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="FrameShift-Guide-Ships-Builds.html"><div class="panel-in"><small>← Назад</small><b>Корабли и сборки</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Mining-Combat.html"><div class="panel-in"><small>Далее →</small><b>Добыча и бой</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#товары" class="h2">Товары</a></li><li><a href="#поиск-покупателя-или-продавца" class="h3">Поиск покупателя или продавца</a></li><li><a href="#планирование-торгового-маршрута" class="h3">Планирование торгового маршрута</a></li><li><a href="#мой-груз" class="h3">Мой груз</a></li><li><a href="#станция-стыковки" class="h3">Станция стыковки</a></li><li><a href="#откуда-берутся-данные-рынка" class="h3">Откуда берутся данные рынка</a></li><li><a href="#поле-для-вопросов" class="h3">Поле для вопросов</a></li><li><a href="#оповещения-рынка" class="h2">Оповещения рынка</a></li><li><a href="#создание-оповещения" class="h3">Создание оповещения</a></li><li><a href="#как-выполняются-проверки" class="h3">Как выполняются проверки</a></li><li><a href="#всплывающее-окно" class="h3">Всплывающее окно</a></li><li><a href="#миссии" class="h2">Миссии</a></li><li><a href="#журнал-миссий" class="h3">Журнал миссий</a></li><li><a href="#планировщик-пунктов-назначения" class="h3">Планировщик пунктов назначения</a></li><li><a href="#вместе-с-elite-intel" class="h2">Вместе с Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

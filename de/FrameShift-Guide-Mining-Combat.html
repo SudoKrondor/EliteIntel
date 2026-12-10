@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: Bergbau und Kampf · Elite Intel</title>
+<meta name="description" content="FrameShift Command hat für beides ein Live-Cockpit: Rohstoffabbau verfolgt deinen">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Mining-Combat.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:title" content="FrameShift Command: Bergbau und Kampf · Elite Intel">
+<meta property="og:description" content="FrameShift Command hat für beides ein Live-Cockpit: Rohstoffabbau verfolgt deinen">
+<meta property="og:url" content="https://www.elite-intel.org/de/FrameShift-Guide-Mining-Combat.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Kopieren" data-copied="Kopiert" data-download-for="Download für {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menü">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-Labor</a>
+      <a href="General-Operation.html">Wie mache ich...?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Doku durchsuchen</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Sprache">DE</summary><div class="lang-list"><a href="../FrameShift-Guide-Mining-Combat.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Mining-Combat.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Mining-Combat.html" hreflang="es" lang="es">ES <small>Español</small></a><span class="on">DE <small>Deutsch</small></span><a href="../uk/FrameShift-Guide-Mining-Combat.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Mining-Combat.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menü">
+    <input class="nav-filter" type="search" placeholder="Seiten filtern" aria-label="Seiten filtern">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Benutzeroberfläche</a><a href="UI-Vega-Tab.html" class="sub">Reiter Vega</a><a href="UI-Commander-Tab.html" class="sub">Reiter Kommandant</a><a href="UI-Color-Themes.html" class="sub">Farbschemata</a><a href="UI-Actions-Tab.html" class="sub">Reiter Aktionen</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Reiter Dienste</a><a href="UI-Jukebox-Tab.html" class="sub">Reiter Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Reiter Statistik</a><a href="UI-HUD-Overlay.html" class="sub">HUD-Overlay</a><a href="Mobile-HUD.html" class="sub">HUD-App fürs Handy</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Über FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Erste Schritte</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Systemsuche &amp; HGE-Suche</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materialien &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Schiffe &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Handel &amp; Marktmeldungen</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub active" aria-current="page">Bergbau &amp; Kampf</a><a href="FrameShift-Guide-Exploration.html" class="sub">Erkundung &amp; Exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Routenplaner &amp; Träger</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Taktisches HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Einstellungen &amp; Datenschutz</a><a href="FrameShift-Elite-Intel.html">Mit Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Sprachsteuerung</a><a href="FrameShift-HGE-Search.html" class="sub">HGE-Suche</a><a href="FrameShift-Ship-Builds.html" class="sub">Build-Teile</a><a href="FrameShift-Engineering.html" class="sub">Build-Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Gespeicherte Routen</a><a href="FrameShift-Saved-Places.html" class="sub">Meldungen &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-Labor</summary><div class="grp"><a href="installing-local-llms.html">LLM auswählen</a><a href="cloud-llm-options.html" class="sub">Cloud-LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless-Ubuntu-Server</a></div></details>
+    <details class="sec-how"><summary>Wie mache ich...?</summary><div class="grp"><a href="General-Operation.html">Allgemeiner Betrieb</a><a href="AllCommands.html">Alle Befehle</a><a href="Obscure-System-Commands.html">Systembefehle</a><a href="Custom-Commands.html">Eigene Befehle erstellen</a><a href="TradeRoutePlotting.html">Handel &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Galaxie erkunden</a><a href="Discovery-Assistance.html">Entdeckung &amp; Exobiologie</a><a href="Colonisation.html">Kolonisierung</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Piraten-Missionen</a><a href="../test/index.html">Akademie-Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix-Chat ↗</a><a href="../Matrix-How-To.html" class="sub">Neu bei Matrix? Hier starten</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Datenschutzrichtlinie</a><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a><a href="Contact.html">Entwickler kontaktieren</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Startseite</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Bergbau &amp; Kampf</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: Bergbau und Kampf</h1>
+    </header>
+    <article class="md">
+
+<p><a href="FrameShift-Command.html">FrameShift Command</a> hat für beides ein Live-Cockpit: <strong>Rohstoffabbau</strong> verfolgt deinen
+Prospektor, deine Raffinerie und deine Fracht, und <strong>Kampfeinsätze</strong> verfolgt dein Schiff, dein Ziel und deine
+Kopfgelder. Beide arbeiten beim Spielen mit dem Spieljournal. Rohstoffabbau kann außerdem nach Abbauorten suchen.</p>
+<hr>
+<h2 id="rohstoffabbau">Rohstoffabbau<a class="anchor" href="#rohstoffabbau" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Die Seite <strong>Rohstoffabbau</strong> hat zwei Ansichten: <strong>Abbau live</strong> und <strong>Orte &amp; Suchen</strong>. Hast du vor Kurzem prospektiert,
+öffnet sie sich auf Abbau live, und sie merkt sich die zuletzt genutzte Ansicht.</p>
+<h3 id="abbau-live">Abbau live<a class="anchor" href="#abbau-live" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../images/fsc-guide-live-mining.png" alt="Cockpit Abbau live während einer Sitzung"></p>
+<p>Das Abzeichen neben der Überschrift zeigt, ob die Werte live sind (<strong>Live-Status</strong>) oder alt
+(<strong>Zuletzt gemeldet · veraltet</strong>). Die Felder zeigen:</p>
+<ul>
+<li><strong>Aktuell untersuchter Asteroid</strong>: den Gehalt (Hoch, Mittel oder Niedrig), was noch übrig ist, einen Kern
+(Motherlode), falls der Prospektor einen gefunden hat, und den Reservenstand des Rings.</li>
+<li><strong>Erzsuche-Anzeige</strong>: die Materialien im Asteroiden, in Prozent.</li>
+<li><strong>Drohnen</strong>: Drohnen in deinem Laderaum und eine Schätzung, wie viele Sammeldrohnen noch arbeiten.</li>
+<li><strong>Raffinierte Einheiten &amp; Fracht</strong> und <strong>Abbausitzung</strong>: was du in dieser Sitzung raffiniert und gesammelt hast,
+geknackte Asteroiden und <strong>Geschätzter Raffinadewert</strong> insgesamt und pro Stunde.</li>
+<li><strong>Abbau-Ausstattung · konfiguriert</strong>, <strong>Letzte Abbauaktivität</strong> und <strong>Sitzungsverlauf</strong>.</li>
+</ul>
+<p>Ein Warnbanner erscheint, wenn das Schiff überhitzt oder in Gefahr ist.</p>
+<p><strong>Sitzungen.</strong> Mit <strong>Sitzungen automatisch starten</strong> (Standard: an) beginnt eine Sitzung von selbst, sobald du mit
+dem Abbau anfängst. Du kannst auch auf <strong>Sitzung starten</strong> klicken. <strong>Stopp</strong> beendet sie, und
+<strong>Sitzung zurücksetzen</strong> beginnt eine neue. Eine Abbausitzung endet auch, wenn du den Ort verlässt: springen, in den
+Supercruise gehen, ein SRV oder einen Jäger starten, das Schiff wechseln oder dich ausloggen. Frühere Sitzungen
+stehen unter <strong>Sitzungsverlauf</strong>.</p>
+<p><strong>Preisschätzungen.</strong> Die Werte sind Schätzungen, keine verdienten Credits. Klappe
+<strong>Preisschätzungen · Quellen und manuelle Preise</strong> auf, um sie zu verbessern:</p>
+<ul>
+<li><strong>Verkaufspreise in der Nähe abrufen</strong> sucht Käufer innerhalb von 100 Lj mit Berichten, die jünger als ein Tag
+sind. Es nutzt dieselben Marktdienste wie die Seite Handelswaren (siehe
+<a href="FrameShift-Guide-Trade.html#woher-die-marktdaten-kommen">Handel</a>) und läuft nur, wenn du darauf klickst.
+<strong>Abfrage stoppen</strong> bricht es ab.</li>
+<li>Oder gib für eine Ware deinen eigenen Preis in Cr/t ein und klicke auf <strong>Manuelle Preise speichern</strong>. Leere ein
+Feld, um deinen Preis zu entfernen.</li>
+</ul>
+<p>Die Zahl der Sammeldrohnen ist eine zeitbasierte Schätzung. Das Spiel meldet weder die Hitze in Prozent noch den
+Inhalt der Raffineriebehälter oder Fragmente, daher zeigt FrameShift Command sie nicht.</p>
+<h3 id="einen-abbauort-finden">Einen Abbauort finden<a class="anchor" href="#einen-abbauort-finden" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Orte &amp; Suchen</strong> durchsucht deine eigenen Scans und die Berichte der Community.</p>
+<ol>
+<li>Wähle <strong>Asteroidenbergbau</strong> oder <strong>Oberflächenbergbau mit dem Rhino</strong>.</li>
+<li>Für Asteroiden wähle <strong>Gemeldete Fundorte</strong> (Hotspots, die du oder andere gescannt haben) oder
+<strong>Prospektionsorte</strong> (Ringe, deren Typ die Ware enthalten kann, noch zu erkunden). Für Oberflächenbergbau mit dem
+Rhino nutze <strong>Gemeldete Fundorte</strong>.</li>
+<li>Wähle die <strong>Ware</strong> (Asteroiden) oder <strong>Rohstoffabdeckung</strong> (Rhino).</li>
+<li>Lass <strong>Referenzsystem</strong> leer, um rund um dein aktuelles System zu suchen, oder gib eines ein. Stelle den
+<strong>Suchradius</strong> ein (100 bis 5.000 Lj).</li>
+<li>Grenze die Suche auf Wunsch ein: <strong>Reserven</strong> und <strong>Ringtyp</strong> (Asteroiden), <strong>Quelle</strong> (<strong>Journal + Community</strong>
+oder <strong>Nur im Journal bestätigt</strong>), <strong>Alter der Beobachtung</strong>, die Mindestzahl an Hotspots oder Fundorten,
+<strong>Nur Referenzsystem</strong> und <strong>Nur Favoriten</strong>. <strong>Filter zurücksetzen</strong> löscht sie.</li>
+<li>Klicke auf <strong>Orte suchen</strong>.</li>
+</ol>
+<p>Die Tabelle <strong>Abbauorte</strong> lässt sich nach Entfernung, Aktualität, Reservenstand oder Zahl der Meldungen sortieren.
+<strong>Details ansehen</strong> zeigt einen Ort; dort kannst du <strong>System kopieren</strong>, <strong>Zu Favoriten hinzufügen</strong> oder die
+Verkaufssuche unter Handelswaren öffnen.</p>
+<p>Gut zu wissen:</p>
+<ul>
+<li>Community-Suchen nutzen Spansh: Schalte <strong>Spansh-Suchen in der Nähe erlauben</strong> unter
+<strong>Einstellungen → Anbieter und Datenschutz → Spansh</strong> ein. Ohne das werden nur deine eigenen Journal-Scans
+durchsucht.</li>
+<li>Eine Hotspot-Zahl sagt dir nicht, ob sich Hotspots überlappen oder wie hoch der Ertrag ist. Ein Prospektionsring
+ist ein Kandidat, kein bestätigter Hotspot.</li>
+<li>Rhino-Fundorte werden pro Himmelskörper gezählt. FrameShift Command kann nicht sagen, welchen Rohstoff ein Fundort
+hat oder wo auf dem Himmelskörper er liegt.</li>
+<li>Community-Berichte können veraltet oder unvollständig sein. Fehlt ein Ort in der Liste, ist das kein Beweis, dass
+dort nichts ist.</li>
+</ul>
+<h3 id="verkaufen-was-du-abgebaut-hast">Verkaufen, was du abgebaut hast<a class="anchor" href="#verkaufen-was-du-abgebaut-hast" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Unten unter <strong>Orte &amp; Suchen</strong> hat <strong>Abbaurohstoffe verkaufen</strong> eine Auswahl <strong>Ware verkaufen</strong> und
+<strong>Handelswaren → Verkaufen öffnen</strong>, das auf der Seite Handelswaren eine Verkaufssuche dafür ausführt. Die Seite
+Handelswaren hat außerdem ein Feld <strong>Rohstoffabbau → Rohstoffe verkaufen</strong>, das deinen Erlös anhand der gefundenen
+Käufer schätzt.</p>
+<hr>
+<h2 id="kampfeinsätze">Kampfeinsätze<a class="anchor" href="#kampfeinsätze" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Kampfeinsätze</strong> hat vier Reiter:</p>
+<table>
+<thead>
+<tr>
+<th>Reiter</th>
+<th>Was er zeigt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Live-Kampf</strong></td>
+<td>Dein Schiff, das zuletzt gescannte Ziel, die Summen dieser Sitzung und die letzten Ereignisse.</td>
+</tr>
+<tr>
+<td><strong>Ziele</strong></td>
+<td>Die Piloten, die du vor Kurzem gescannt hast.</td>
+</tr>
+<tr>
+<td><strong>Kopfgelder</strong></td>
+<td>Die Summen der Sitzung und <strong>Belohnungen &amp; Einlösungen</strong>: zugesprochene und eingelöste Kopfgelder und Kampfanleihen.</td>
+</tr>
+<tr>
+<td><strong>Verlauf</strong></td>
+<td><strong>Abgeschlossene Kampfsitzungen</strong> mit ihren Summen und <strong>Erfasster Einsatzverlauf</strong>.</td>
+</tr>
+</tbody></table>
+<p><img src="../images/fsc-guide-live-combat.png" alt="Reiter Live-Kampf"></p>
+<p>Unter <strong>Live-Kampf</strong> zieht sich <strong>Mein Schiff – Kampfstatus</strong> über den oberen Rand: Rumpf, Schilde,
+Waffenhalterungen, Feuergruppe, Energieverteiler-Pips, Treibstoff, Fracht, Flugassistent, Schleichfahrt,
+Massensperre und Hitze, mit deinen Waffen und ihrer Munition. Ein Banner warnt dich, zum Beispiel
+<strong>UNTER BESCHUSS</strong>, <strong>SCHILDE AUSGEFALLEN</strong> oder <strong>ABFANGEN GEMELDET</strong>. Darunter zeigt <strong>Aktuell gescanntes Ziel</strong>
+Pilot, Rang, rechtlichen Status, Fraktion und Kopfgeld.</p>
+<p>Das sind die letzten Werte, die das Spiel gemeldet hat. Die Munition zählt beim Feuern nicht herunter, die
+Schildladung in Prozent ist nicht verfügbar, und die Pips zeigen, wohin du Energie verteilt hast, nicht, was noch im
+Kondensator ist.</p>
+<p><strong>Sitzungen.</strong> Eine Kampfsitzung beginnt von selbst bei Kampfaktivität (oder klicke auf <strong>Sitzung starten</strong>). Sie
+behält ihre Summen über Supercruise, Andocken und Sprünge hinweg und endet, wenn du dich ausloggst, das Schiff
+wechselst oder verlierst oder auf <strong>Stopp</strong> klickst. <strong>Sitzung zurücksetzen</strong> legt die aktuelle Sitzung unter
+<strong>Verlauf</strong> ab und beginnt eine neue. Zugesprochene Kopfgelder und Kampfanleihen zählen als Belohnungen, nicht als
+Abschüsse.</p>
+<p><strong>Felder anordnen.</strong> Klicke auf <strong>Panels anordnen</strong>, dann zieh ein Feld an seinem Griff oder nutze seine
+Pfeilknöpfe. Klicke auf <strong>Anordnen beenden</strong>, wenn du fertig bist. <strong>Panel-Reihenfolge zurücksetzen</strong> stellt sie
+wieder her. Die Reihenfolge wird für jeden Kommandanten gespeichert.</p>
+<p>Kampfeinsätze braucht keinen Online-Dienst.</p>
+<hr>
+<h2 id="cockpit-einstellungen-und-sprachwarnungen">Cockpit-Einstellungen und Sprachwarnungen<a class="anchor" href="#cockpit-einstellungen-und-sprachwarnungen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Jedes Cockpit hat eigene <strong>Cockpit-Einstellungen</strong> (in der Werkzeugleiste), Bergbau und Kampf richtest du also
+getrennt ein:</p>
+<ul>
+<li><strong>Sitzungen automatisch starten</strong>: startet eine Sitzung bei Abbau- oder Kampfaktivität. Anfangs an.</li>
+<li><strong>Live-Benachrichtigungen</strong>: zeigt die Warnungen des Cockpits als Pop-ups. Anfangs aus.</li>
+<li><strong>Passende Sprachansagen</strong>: spricht die Warnungen des Cockpits aus. Anfangs aus.</li>
+<li><strong>Wertschätzungen anzeigen</strong>, <strong>Kompakte Darstellung</strong>, <strong>Letzter Verlauf</strong> (wie viele Ereignisse behalten werden)
+und Schalter, um Felder auszublenden, die du nicht nutzt.</li>
+<li>Nur Bergbau: <strong>Gesamtkapazität der Sammeldrohnen überschreiben</strong> und
+<strong>Lebensdauer der Sammeldrohnen überschreiben (Sekunden)</strong>, um die Schätzung der Sammeldrohnen an deine
+Drohnensteuerungen anzupassen.</li>
+</ul>
+<p>Sprachwarnungen brauchen zwei weitere Schalter unter <strong>Einstellungen → Sprachansagen</strong>: Die Sprachansagen müssen an
+sein, mit <strong>Live-Warnungen des Bergbau-Cockpits (optional)</strong> oder <strong>Warnungen des Kampf-Cockpits (optional)</strong>.
+Bergbauwarnungen melden einen guten Prospektor-Wert, eine Motherlode, einen sich füllenden oder vollen Laderaum und
+Hitze. Kampfwarnungen melden Rumpfschaden, ausgefallene und wieder aufgebaute Schilde, Angriffe, Abfangversuche,
+einen verlorenen Jäger sowie zugesprochene Kopfgelder und Kampfanleihen. Jede Warnung wartet eine Weile, bevor sie
+sich wiederholt.</p>
+<p>Das taktische HUD zeigt Bergbau- und Kampfinformationen über dem Spiel selbst: siehe
+<a href="FrameShift-Guide-Tactical-HUD.html">Taktisches HUD</a>.</p>
+<hr>
+<h2 id="mit-elite-intel">Mit Elite Intel<a class="anchor" href="#mit-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel kann Rohstoffabbau und Kampfeinsätze per Stimme öffnen und das taktische HUD ein- oder ausschalten: siehe
+<a href="FrameShift-Voice-Control.html">Sprachsteuerung</a>. Ist <strong>Über Elite Intel sprechen</strong> an, spricht Vega die Warnungen der
+Cockpits: siehe <a href="FrameShift-Elite-Intel.html#eine-stimme-f%C3%BCr-beide-apps">Eine Stimme für beide Apps</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Zurück / Weiter">
+      <a class="panel prev" href="FrameShift-Guide-Trade.html"><div class="panel-in"><small>← Zurück</small><b>Handel &amp; Marktmeldungen</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>Weiter →</small><b>Erkundung &amp; Exobiologie</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Auf dieser Seite">
+    <h4>Auf dieser Seite</h4>
+    <ol><li><a href="#rohstoffabbau" class="h2">Rohstoffabbau</a></li><li><a href="#abbau-live" class="h3">Abbau live</a></li><li><a href="#einen-abbauort-finden" class="h3">Einen Abbauort finden</a></li><li><a href="#verkaufen-was-du-abgebaut-hast" class="h3">Verkaufen, was du abgebaut hast</a></li><li><a href="#kampfeinsätze" class="h2">Kampfeinsätze</a></li><li><a href="#cockpit-einstellungen-und-sprachwarnungen" class="h2">Cockpit-Einstellungen und Sprachwarnungen</a></li><li><a href="#mit-elite-intel" class="h2">Mit Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Werkzeuge der nächsten Generation für Elite Dangerous. Auf Linux gebaut, für jedes Cockpit gemacht.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Benutzeroberfläche</a></li><li><a href="AllCommands.html">Alle Befehle</a></li><li><a href="Mobile-HUD.html">HUD-App fürs Handy</a></li></ul></div>
+      <div><h4>LLM-Labor</h4><ul><li><a href="installing-local-llms.html">LLM auswählen</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix-Chat ↗</a></li><li><a href="../Matrix-How-To.html">Neu bei Matrix? Hier starten</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Spenden</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="Privacy.html">Datenschutzrichtlinie</a></li><li><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a></li><li><a href="Contact.html">Entwickler kontaktieren</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Behalte die kritischen Schiffssysteme jederzeit manuell im Griff.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Doku durchsuchen" data-index="search-index.js" data-empty="Kein Treffer. Versuch es mit weniger Buchstaben.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Seiten und Überschriften suchen…" aria-label="Doku durchsuchen">
+    <ul></ul>
+    <div class="hint">↑↓ wählen · ↵ öffnen · Esc schließen</div>
+  </div></div>
+</div>
+</body>
+</html>

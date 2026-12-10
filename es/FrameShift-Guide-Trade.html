@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: comercio, alertas de mercado y misiones · Elite Intel</title>
+<meta name="description" content="FrameShift Command encuentra dónde comprar y vender una mercancía, planifica rutas comerciales">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Trade.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Trade.html">
+<meta property="og:title" content="FrameShift Command: comercio, alertas de mercado y misiones · Elite Intel">
+<meta property="og:description" content="FrameShift Command encuentra dónde comprar y vender una mercancía, planifica rutas comerciales">
+<meta property="og:url" content="https://www.elite-intel.org/es/FrameShift-Guide-Trade.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../FrameShift-Guide-Trade.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Trade.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/FrameShift-Guide-Trade.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Trade.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Trade.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Descargar</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menú">
+    <input class="nav-filter" type="search" placeholder="Filtrar páginas" aria-label="Filtrar páginas">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Instalación</a><a href="UI.html">Interfaz</a><a href="UI-Vega-Tab.html" class="sub">Pestaña Vega</a><a href="UI-Commander-Tab.html" class="sub">Pestaña Comandante</a><a href="UI-Color-Themes.html" class="sub">Temas de color</a><a href="UI-Actions-Tab.html" class="sub">Pestaña Acciones</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Pestaña Servicios</a><a href="UI-Jukebox-Tab.html" class="sub">Pestaña Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Pestaña Estadísticas</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">App de HUD para el teléfono</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Acerca de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Primeros pasos</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Panel</a><a href="FrameShift-Guide-System-Search.html" class="sub">Búsqueda de sistemas y HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materiales e ingeniería</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Naves y configuraciones</a><a href="FrameShift-Guide-Trade.html" class="sub active" aria-current="page">Comercio y alertas de mercado</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minería y combate</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploración y exobiología</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Rutas y portanaves</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD táctico</a><a href="FrameShift-Guide-Settings.html" class="sub">Ajustes y privacidad</a><a href="FrameShift-Elite-Intel.html">Con Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Control por voz</a><a href="FrameShift-HGE-Search.html" class="sub">Búsqueda de HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Piezas de configuraciones</a><a href="FrameShift-Engineering.html" class="sub">Ingeniería de configuraciones</a><a href="FrameShift-Saved-Routes.html" class="sub">Rutas guardadas</a><a href="FrameShift-Saved-Places.html" class="sub">Alertas y Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Laboratorio LLM</summary><div class="grp"><a href="installing-local-llms.html">Elegir tu LLM</a><a href="cloud-llm-options.html" class="sub">LLM en la nube</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Servidor Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>¿Cómo hago...?</summary><div class="grp"><a href="General-Operation.html">Operación general</a><a href="AllCommands.html">Todos los comandos</a><a href="Obscure-System-Commands.html">Comandos del sistema</a><a href="Custom-Commands.html">Crear tus propios comandos</a><a href="TradeRoutePlotting.html">Comercio y beneficio</a><a href="Search-galaxy-with-EliteIntel.html">Explorar la galaxia</a><a href="Discovery-Assistance.html">Exploración &amp; Exobiología</a><a href="Colonisation.html">Colonización</a><a href="Navigation-Assistance.html">Navegación</a><a href="Pirate-Massacre-Mission-Tracking.html">Misiones pirata</a><a href="../test/index.html">Prueba de la Academia</a></div></details>
+    <details class="sec-comm"><summary>Comunidad</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">¿Nuevo en Matrix? Empieza aquí</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Política de privacidad</a><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a><a href="Contact.html">Contactar al desarrollador</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Comercio y alertas de mercado</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: comercio, alertas de mercado y misiones</h1>
+    </header>
+    <article class="md">
+
+<p><a href="FrameShift-Command.html">FrameShift Command</a> encuentra dónde comprar y vender una mercancía, planifica rutas comerciales
+de una sola mercancía, valora tu carga, vigila los mercados en busca del precio que quieres y sigue tus misiones
+aceptadas.</p>
+<hr>
+<h2 id="mercancías">Mercancías<a class="anchor" href="#mercancías" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La página <strong>Mercancías</strong> tiene cuatro pestañas: <strong>Comprar</strong>, <strong>Vender</strong>, <strong>Rutas comerciales</strong> y <strong>Mi carga</strong>. La
+barra de búsqueda de arriba es común a todas.</p>
+<p><img src="../images/fsc-guide-commodities-search.png" alt="Página Mercancías con resultados de una búsqueda de venta"></p>
+<h3 id="busca-un-comprador-o-un-vendedor">Busca un comprador o un vendedor<a class="anchor" href="#busca-un-comprador-o-un-vendedor" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Abre la pestaña <strong>Comprar</strong> para saber dónde comprar, o <strong>Vender</strong> para saber dónde vender.</li>
+<li>Elige la <strong>Mercancía</strong>. <strong>Tipo de mercancías</strong> reduce la lista a <strong>Mercancías raras</strong> o <strong>Mercancías estándar</strong>.</li>
+<li>Revisa el <strong>Sistema de referencia</strong>. Sigue a tu sistema actual a medida que saltas, hasta que escribas uno tú. El
+botón de la lupa (<strong>Usar el sistema actual del diario</strong>) hace que vuelva a seguirte.</li>
+<li>Ajusta <strong>Radio de búsqueda</strong> (de 25 a 500 LY), <strong>Antigüedad máx. del mercado</strong> (de 1 a 720 horas) y <strong>Cantidad de
+carga</strong> en toneladas. Solo aparecen los mercados con oferta o demanda suficiente para esa cantidad. En <strong>Vender</strong>
+también puedes ajustar <strong>Demanda mínima</strong>.</li>
+<li>Al principio <strong>Solo plataformas grandes</strong> está activado y <strong>Puertos planetarios</strong> desactivado. Cámbialos según tu
+nave.</li>
+<li>Haz clic en <strong>Buscar mercados</strong>.</li>
+</ol>
+<p>Los resultados muestran la estación, el precio, la oferta o la demanda, la distancia, las plataformas de aterrizaje y
+la <strong>Antigüedad del mercado</strong> (un punto verde significa menos de una hora, cian menos de un día, ámbar más). <strong>Copiar
+sistema</strong> copia el nombre del sistema para el mapa galáctico. Las flechas pasan las páginas de filas. <strong>Más
+informes</strong> trae del proveedor la siguiente página de informes.</p>
+<p>Cuando estás atracado en el sistema de referencia, se incorpora el mercado de la propia estación, tal como lo
+registró el juego. Una lectura tuya más reciente sustituye a un informe más antiguo de la comunidad.</p>
+<h3 id="planifica-una-ruta-comercial">Planifica una ruta comercial<a class="anchor" href="#planifica-una-ruta-comercial" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Abre <strong>Rutas comerciales</strong>, elige la mercancía y ajusta el radio y la <strong>Cantidad de carga</strong>.</li>
+<li>Revisa <strong>Presupuesto de compra Cr</strong> (se rellena con tus créditos) y ajusta un <strong>Margen bruto mínimo Cr</strong>.</li>
+<li>Haz clic en <strong>Buscar rutas</strong>. FrameShift Command busca vendedores, espera un par de segundos, busca compradores y
+los empareja allí donde tu nave puede aterrizar.</li>
+<li><strong>Ordenar</strong> la lista por margen, margen por tonelada, distancia, menos saltos o informes más recientes.</li>
+<li>Haz clic en una ruta para cargarla en la tarjeta <strong>Planificador de rutas comerciales</strong>. <strong>Añadir al planificador
+de rutas</strong> la guarda (hasta 20), <strong>Ver detalles del mercado</strong> muestra los dos mercados y <strong>Copiar sistemas</strong> copia
+los dos nombres. <strong>Rutas guardadas</strong> enumera las que guardaste: haz clic en una para cargarla, o <strong>Eliminar</strong>.</li>
+</ol>
+<p>FrameShift Command necesita tu espacio de carga, que lee del diario del juego: si dice que el espacio es desconocido,
+carga la partida en esa nave mientras FrameShift Command está en marcha. Las distancias son en línea recta, y
+<strong>Saltos (mínimo)</strong> es el menor número de saltos que permite tu alcance sin impulso, no una ruta trazada. El margen
+bruto no incluye los costes de operación ni la bajada de precio cuando vendes mucho de una vez.</p>
+<h3 id="mi-carga">Mi carga<a class="anchor" href="#mi-carga" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Mi carga</strong> enumera lo que hay en tu bodega, con <strong>Coste de adquisición</strong>, <strong>Ingresos de venta estimados</strong> y
+<strong>Margen bruto</strong>. <strong>Buscar los mejores compradores</strong> cambia a <strong>Vender</strong> y busca esa mercancía. La carga de misiones y
+la carga robada están marcadas y no se pueden buscar así. El coste solo se muestra cuando FrameShift Command te vio
+comprarla toda, así que la carga minada no tiene. Los ingresos se rellenan en cuanto una búsqueda en <strong>Vender</strong> ha
+encontrado un comprador con demanda suficiente.</p>
+<h3 id="la-estación-de-atraque">La estación de atraque<a class="anchor" href="#la-estación-de-atraque" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Debajo de las pestañas, <strong>Mercancías de la estación de atraque</strong> muestra la estación en la que estás atracado y su
+mercado. Elige allí una mercancía y haz clic en <strong>Buscar compradores</strong>, <strong>Buscar el origen más barato</strong> o <strong>Buscar
+ruta comercial</strong> para buscarla. Si la estación todavía no tiene mercado, abre una vez la pantalla de mercancías de la
+estación en el juego.</p>
+<h3 id="de-dónde-salen-los-datos-de-mercado">De dónde salen los datos de mercado<a class="anchor" href="#de-dónde-salen-los-datos-de-mercado" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Los precios de mercado vienen de dos servicios de la comunidad. Despliega el panel <strong>Fuente del mercado,
+consentimiento y ajustes sin conexión</strong> debajo de los resultados para elegir:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Proveedor</strong></th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Automático con alternativa</strong></td>
+<td>Prueba Spansh y después EDData, usando solo los que hayas permitido.</td>
+</tr>
+<tr>
+<td><strong>Spansh</strong> o <strong>EDData</strong></td>
+<td>Usa solo ese servicio.</td>
+</tr>
+<tr>
+<td><strong>Solo diario local (sin conexión)</strong></td>
+<td>Muestra solo el mercado de la estación en la que estás atracado.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Spansh se activa en <strong>Ajustes → Proveedores y privacidad → Spansh</strong> con <strong>Permitir búsquedas cercanas en Spansh</strong>.</li>
+<li>EDData se activa aquí, en la página Mercancías, con <strong>Permitir consultas a EDData (sistema y filtros)</strong>. No está en
+Ajustes.</li>
+<li>Solo se envía la búsqueda en sí: sistema, mercancía, radio y filtros. Tu diario y tu nombre de comandante, no.</li>
+<li><strong>Actualizar</strong> repite la búsqueda sin los resultados guardados.</li>
+</ul>
+<p>Los informes de la comunidad están incompletos y pueden tener horas o días: revisa la <strong>Antigüedad del mercado</strong> y el
+precio en el juego. Los mercados de los transportadores de flota no están incluidos. Puedes hacer una búsqueda cada
+dos segundos. <strong>Mi carga</strong> y <strong>Mercancías de la estación de atraque</strong> funcionan sin ningún servicio en línea.</p>
+<h3 id="el-cuadro-de-preguntas">El cuadro de preguntas<a class="anchor" href="#el-cuadro-de-preguntas" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>El panel <strong>Búsqueda con IA / Asistente</strong> tiene un cuadro de preguntas, como «¿Dónde puedo vender 120 t de platino a
+menos de 100 LY?». Este cuadro no es IA. FrameShift Command extrae la mercancía, si es compra o venta, el alcance y
+las toneladas, hace una búsqueda de mercado normal y enumera hasta tres estaciones. Sus respuestas solo están en
+inglés.</p>
+<p><strong>Preguntar a la IA configurada</strong> es la parte de IA: envía tu pregunta a OpenAI. Solo funciona cuando has configurado
+el asistente de OpenAI con tu propia clave en <strong>Ajustes → Proveedores y privacidad</strong> (consulta
+<a href="FrameShift-Guide-Settings.html">Ajustes, voz y privacidad</a>) y una búsqueda ha devuelto resultados.</p>
+<hr>
+<h2 id="alertas-de-mercado">Alertas de mercado<a class="anchor" href="#alertas-de-mercado" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Una alerta de mercado es una búsqueda de Mercancías guardada que FrameShift Command repite cada cierto tiempo y que te
+avisa cuando un mercado llega a tu precio.</p>
+<p><img src="../images/fsc-guide-market-alerts.png" alt="Página Alertas de mercado con una alerta"></p>
+<h3 id="crea-una-alerta">Crea una alerta<a class="anchor" href="#crea-una-alerta" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>En <strong>Mercancías</strong>, prepara una búsqueda en <strong>Comprar</strong> o <strong>Vender</strong>: mercancía, sistema de referencia, radio,
+filtros y <strong>Cantidad de carga</strong>. En <strong>Alertas de mercado</strong>, <strong>Crear desde la búsqueda de mercancías</strong> te lleva
+allí.</li>
+<li>Despliega <strong>Fuente del mercado, consentimiento y ajustes sin conexión</strong> y haz clic en <strong>Guardar alerta de
+búsqueda</strong>.</li>
+<li>Abre <strong>Alertas de mercado</strong>. La alerta nueva está ahí, desactivada.</li>
+<li>Ajusta <strong>Precio Cr/t</strong>. Una alerta de compra coincide con <strong>Comprar a este precio o menos</strong>, una de venta con
+<strong>Vender a este precio o más</strong>. El precio empieza en 0, así que ajústalo primero: una alerta de venta en 0 coincide
+con cualquier comprador.</li>
+<li>Revisa <strong>Mínimo oferta t</strong> (compra) o <strong>Mínimo demanda t</strong> (venta). Empieza con tu cantidad de carga.</li>
+<li>Elige un <strong>Intervalo de comprobación</strong>: 5, 15, 30 o 60 minutos.</li>
+<li>Marca <strong>Comprobaciones programadas</strong> para activar la alerta. Desmárcala para detenerla.</li>
+</ol>
+<p>Puedes cambiar el nombre de una alerta y tener hasta 30 por comandante. <strong>Comprobar ahora</strong> la ejecuta al momento,
+<strong>Abrir búsqueda</strong> abre la búsqueda en Mercancías y <strong>Eliminar</strong> la borra. Cada alerta muestra cuándo se comprobó por
+última vez y cuántos mercados coincidieron.</p>
+<h3 id="cómo-se-hacen-las-comprobaciones">Cómo se hacen las comprobaciones<a class="anchor" href="#cómo-se-hacen-las-comprobaciones" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Las comprobaciones solo se hacen mientras FrameShift Command está abierto: ciérralo y no se comprueba nada. Ejecuta
+como mucho una alerta cada 30 segundos, así que con muchas alertas las comprobaciones pueden llegar más tarde que los
+intervalos que elegiste. Una alerta usa las mismas fuentes de mercado que Mercancías, así que necesita Spansh o EDData
+activados. Una alerta guardada con <strong>Solo diario local (sin conexión)</strong> nunca encuentra nada.</p>
+<h3 id="la-ventana-emergente">La ventana emergente<a class="anchor" href="#la-ventana-emergente" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Cuando cambia la lista de mercados que coinciden, aparece en FrameShift Command durante unos segundos una ventana
+emergente <strong>Nuevo informe de mercado</strong>. Nombra la alerta, la estación y el sistema, y el precio notificado. <strong>Ver
+alertas guardadas</strong> abre la página. Las ventanas emergentes aparecen mientras la alerta está activada. <strong>Comprobar
+ahora</strong> actualiza la alerta sin ventana emergente.</p>
+<p>Un informe puede llegar con retraso, así que una coincidencia no garantiza el precio actual. Compruébalo en el juego
+antes de volar.</p>
+<hr>
+<h2 id="misiones">Misiones<a class="anchor" href="#misiones" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La página <strong>Misiones</strong> enumera las misiones que has aceptado, a partir del diario del juego. Las misiones que se
+ofrecen en un tablón de misiones no están en el diario, así que no aparecen.</p>
+<h3 id="registro-de-misiones">Registro de misiones<a class="anchor" href="#registro-de-misiones" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Buscar misiones…</strong> busca en todos los campos. <strong>Destino</strong> o <strong>Tipo</strong> agrupan la lista.</li>
+<li><strong>Incluir historial</strong> añade las misiones completadas, fallidas y abandonadas.</li>
+<li>Cada misión muestra su facción, destino, recompensa, caducidad y estado. Una misión que ha pasado su plazo sigue
+<strong>Activa</strong> y se marca como <strong>Caducada; esperando el estado del juego</strong> hasta que el juego notifica cómo terminó.</li>
+</ul>
+<h3 id="planificador-de-destinos">Planificador de destinos<a class="anchor" href="#planificador-de-destinos" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Despliega <strong>Planificador de destinos</strong> para ordenar las paradas de tus misiones.</p>
+<ol>
+<li>Cada destino de una misión activa tiene una casilla. Desmarca los que quieras dejar fuera.</li>
+<li>Si la posición de un destino es desconocida, haz clic en <strong>Resolver las coordenadas que faltan a través de EDSM</strong>.
+Necesita <strong>Permitir consultas de sistemas a EDSM</strong> en <strong>Ajustes → Proveedores y privacidad → EDSM</strong>.</li>
+<li>El planificador enumera las paradas en orden, con la distancia desde la anterior.</li>
+</ol>
+<p>Ordena hasta 20 destinos por distancia en línea recta. No traza saltos ni comprueba combustible, permisos, espacio de
+carga ni plazos: compruébalos en el juego.</p>
+<hr>
+<h2 id="con-elite-intel">Con Elite Intel<a class="anchor" href="#con-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel puede abrir Mercancías, sus pestañas, Misiones y Alertas de mercado por voz: consulta
+<a href="FrameShift-Voice-Control.html">Control por voz</a>. Cuando la ventana emergente de una alerta nombra una estación de otro
+sistema, di <em>«Llévame allí»</em> y Vega traza la ruta: consulta
+<a href="FrameShift-Saved-Places.html#ll%C3%A9vame-all%C3%AD-tras-una-alerta-de-mercado">Llévame allí, tras una alerta de mercado</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Anterior / Siguiente">
+      <a class="panel prev" href="FrameShift-Guide-Ships-Builds.html"><div class="panel-in"><small>← Anterior</small><b>Naves y configuraciones</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Mining-Combat.html"><div class="panel-in"><small>Siguiente →</small><b>Minería y combate</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="En esta página">
+    <h4>En esta página</h4>
+    <ol><li><a href="#mercancías" class="h2">Mercancías</a></li><li><a href="#busca-un-comprador-o-un-vendedor" class="h3">Busca un comprador o un vendedor</a></li><li><a href="#planifica-una-ruta-comercial" class="h3">Planifica una ruta comercial</a></li><li><a href="#mi-carga" class="h3">Mi carga</a></li><li><a href="#la-estación-de-atraque" class="h3">La estación de atraque</a></li><li><a href="#de-dónde-salen-los-datos-de-mercado" class="h3">De dónde salen los datos de mercado</a></li><li><a href="#el-cuadro-de-preguntas" class="h3">El cuadro de preguntas</a></li><li><a href="#alertas-de-mercado" class="h2">Alertas de mercado</a></li><li><a href="#crea-una-alerta" class="h3">Crea una alerta</a></li><li><a href="#cómo-se-hacen-las-comprobaciones" class="h3">Cómo se hacen las comprobaciones</a></li><li><a href="#la-ventana-emergente" class="h3">La ventana emergente</a></li><li><a href="#misiones" class="h2">Misiones</a></li><li><a href="#registro-de-misiones" class="h3">Registro de misiones</a></li><li><a href="#planificador-de-destinos" class="h3">Planificador de destinos</a></li><li><a href="#con-elite-intel" class="h2">Con Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
+</body>
+</html>

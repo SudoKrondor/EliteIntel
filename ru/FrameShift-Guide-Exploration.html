@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: исследование и экзобиология · Elite Intel</title>
+<meta name="description" content="Страница Исследование в FrameShift Command следит за вашими исследованиями по игровому">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Exploration.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Exploration.html">
+<meta property="og:title" content="FrameShift Command: исследование и экзобиология · Elite Intel">
+<meta property="og:description" content="Страница Исследование в FrameShift Command следит за вашими исследованиями по игровому">
+<meta property="og:url" content="https://www.elite-intel.org/ru/FrameShift-Guide-Exploration.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../FrameShift-Guide-Exploration.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Exploration.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Exploration.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Exploration.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Exploration.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub active" aria-current="page">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Исследование и экзобиология</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: исследование и экзобиология</h1>
+    </header>
+    <article class="md">
+
+<p>Страница <strong>Исследование</strong> в <a href="FrameShift-Command.html">FrameShift Command</a> следит за вашими исследованиями по игровому
+журналу: тела в текущей системе, ваш маршрут, виды, образцы которых вы собираете, и сколько стоят ваши непроданные
+данные. Она работает без сети. Два онлайн-сервиса, EDSM и Canonn, дополняют её, если вы их включите.</p>
+<p>На странице четыре вкладки: <strong>Обзор</strong>, <strong>Активный маршрут</strong>, <strong>Система и тела</strong> и <strong>Экзобиология</strong>. Кнопка <strong>История
+и открытия</strong> и шестерёнка (настройки) находятся вверху.</p>
+<hr>
+<h2 id="обзор">Обзор<a class="anchor" href="#обзор" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-explorer-overview.png" alt="Обзор раздела «Исследование»"></p>
+<ul>
+<li><strong>Текущая система</strong> перечисляет тела, сначала тела с биологическими сигналами, с их типом, сигналами, степенью
+изученности, расстоянием от точки прибытия и оценочной стоимостью. <strong>Показать все тела</strong> показывает остальные.
+Метка вверху сообщает, завершено ли сканирование системы. Нажмите на тело, чтобы увидеть подробности.</li>
+<li><strong>Маршрут</strong> показывает проложенный маршрут и сколько систем осталось. <strong>Открыть планировщик маршрута</strong> открывает
+вкладку <strong>Активный маршрут</strong>.</li>
+<li><strong>Экзобиологические находки</strong> перечисляют виды на телах текущей системы, насколько FrameShift Command уверен в
+каждом (от <strong>Определено</strong> до <strong>Прогноз</strong> и одних только сигналов), ваши образцы и базовую стоимость.</li>
+</ul>
+<h3 id="оценка-заработка">Оценка заработка<a class="anchor" href="#оценка-заработка" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Полоса вверху вкладок <strong>Обзор</strong> и <strong>Экзобиология</strong> показывает <strong>Картография (оценка)</strong> и <strong>Экзобиология
+(оценка)</strong>: сколько стоят ещё не проданные данные с момента последней продажи или последней гибели. У каждой
+по два значения:</p>
+<ul>
+<li><strong>База</strong>: стоимость без бонусов.</li>
+<li><strong>С бонусом первооткрывателя</strong>*: стоимость, если каждый анализ окажется первым зарегистрированным, то есть пять
+баз. Это лучший случай, а не обещание.</li>
+</ul>
+<p>Это оценки. Кредиты вы получаете, только когда продаёте данные, а частичные продажи или отсутствующие журналы могут
+сделать оценку неверной.</p>
+<hr>
+<h2 id="активный-маршрут">Активный маршрут<a class="anchor" href="#активный-маршрут" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Активный маршрут</strong> следит за одним маршрутом одновременно. Выберите его в <strong>Режим маршрута</strong>:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Режим маршрута</strong></th>
+<th>Маршрут</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Маршрут из игры</strong></td>
+<td>Маршрут, проложенный в игре. FrameShift Command только читает его: прокладывайте или сбрасывайте его в игре.</td>
+</tr>
+<tr>
+<td><strong>Импортированный CSV</strong></td>
+<td>Маршрут из файла Spansh <code>.csv</code>. Нажмите <strong>Импорт CSV</strong> и выберите файл.</td>
+</tr>
+<tr>
+<td><strong>Сохранённые пункты назначения</strong></td>
+<td>Ваш собственный список. Впишите <strong>Название системы</strong> и нажмите <strong>Добавить пункт назначения</strong>.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Остановки маршрута</strong> перечисляют все системы с пометками «текущая», «посещена» или «не посещена» и кнопкой
+копирования.</li>
+<li><strong>Обзор маршрута</strong> показывает следующую путевую точку, оставшиеся прыжки и расстояние, а также конечный пункт.</li>
+<li>Нажмите на остановку, чтобы увидеть её в <strong>Выбранная путевая точка</strong>: её звезду, расстояние от вас, посещали ли вы
+её и была ли она открыта до вас.</li>
+<li><strong>Экспорт маршрута</strong> сохраняет маршрут в файл CSV.</li>
+</ul>
+<p>Сохранённые пункты назначения и импортированные маршруты никогда не меняют маршрут в игре: прокладывайте его там
+сами. Этот маршрут также не связан с Планировщиком маршрута на странице <strong>Навигация</strong>: см.
+<a href="FrameShift-Guide-Navigation-Carrier.html">Навигация и флотоносец</a>.</p>
+<p>При включённом EDSM название пункта назначения тёплого красного цвета означает, что в EDSM о нём записи нет, а
+серое, что EDSM эту систему знает. Отсутствие записи в EDSM не доказывает, что там никто не бывал.</p>
+<hr>
+<h2 id="система-и-тела">Система и тела<a class="anchor" href="#система-и-тела" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Выберите любую записанную систему в <strong>Записанная система</strong> (текущая помечена <strong>Текущее местоположение</strong>). Таблица
+<strong>Тела системы</strong> перечисляет каждое тело с его типом, расстоянием от точки прибытия, состоянием сканирования
+(картографировано, отсканировано или только сигнал), биологическими сигналами, атмосферой и гравитацией, а также
+оценочной стоимостью. <strong>Поиск тел</strong> и <strong>Категория тела</strong> сужают список. <strong>Подробности</strong> открывает тело, а кнопка с
+листком открывает его на вкладке <strong>Экзобиология</strong>.</p>
+<hr>
+<h2 id="экзобиология">Экзобиология<a class="anchor" href="#экзобиология" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-exobiology.png" alt="Вкладка «Экзобиология» с отслеживаемым видом"></p>
+<h3 id="сбор-образцов-вида">Сбор образцов вида<a class="anchor" href="#сбор-образцов-вида" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Выберите тело в <strong>Выберите записанное тело</strong>. <strong>Текущее тело</strong> показывает его атмосферу, гравитацию, температуру
+и биологические сигналы.</li>
+<li><strong>Помощник по экзобиологии</strong> перечисляет виды, которые могут там расти, каждый со своими основаниями. Один лишь
+сигнал рода не говорит, какой это вид: прогнозы по условиям тела — это возможности, а не находки.</li>
+<li>Нажмите <strong>Отслеживать вид</strong> у того вида, образцы которого собираете. <strong>Отслеживаемые виды</strong> показывает ваши
+образцы (из 3) и его базовую стоимость.</li>
+<li><strong>Биологическое исследование</strong> перечисляет все виды на теле с их образцами и статусом.</li>
+</ol>
+<h3 id="трекер">Трекер<a class="anchor" href="#трекер" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Трекер поверхности</strong> (переключается кнопкой <strong>Показать прогнозы</strong>) показывает ваш курс, ваше положение, ближайший
+взятый образец и расстояние, на которое нужно от него отойти, чтобы следующий образец засчитался. Он работает только
+по записанным вами образцам.</p>
+<p><strong>Трекер в отдельном окне</strong> открывает те же подсказки в маленьком отдельном окне, чтобы держать его рядом с игрой.
+Для этого нужно настольное приложение (Windows или Linux), а не браузер.</p>
+<hr>
+<h2 id="история-и-открытия">История и открытия<a class="anchor" href="#история-и-открытия" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>История и открытия</strong> открывает окно <strong>История исследований и открытия</strong> с тремя вкладками: <strong>История</strong> (что вы
+наблюдали), <strong>Контрольный список</strong> (организмы, которые вы записали) и <strong>Продажи</strong>. Ищите по системе, телу или виду,
+фильтруйте по <strong>Дата записи</strong> и категории и используйте <strong>Экспорт отфильтрованного CSV</strong>. Здесь только ваш
+собственный журнал: новое для вашего командира не значит новое для галактики.</p>
+<hr>
+<h2 id="уведомления-исследователя">Уведомления исследователя<a class="anchor" href="#уведомления-исследователя" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Шестерёнка открывает <strong>Уведомления исследователя</strong>, в которых три части.</p>
+<p><strong>Аналитика экзобиологии</strong> (также в <strong>Настройки → Поставщики и конфиденциальность</strong>, для каждого командира):</p>
+<ul>
+<li><strong>Включить экзобиологическую аналитику</strong>: главный переключатель функций экзобиологии.</li>
+<li><strong>Учитывать отчёты сообщества</strong> и <strong>Автоматически обновлять данные сообщества по прибытии</strong>: использовать
+наблюдения Canonn.</li>
+<li><strong>Прогнозы по условиям среды</strong>: предлагать виды по условиям на теле.</li>
+<li><strong>Минимальная базовая стоимость для уведомления по экзобиологии (Cr)</strong>: изначально 10 000 000. Более мелкие находки
+уведомлений не вызывают.</li>
+<li><strong>Разрешить запросы систем к Canonn (только чтение)</strong>: согласие на Canonn, выключено, пока вы его не включите.</li>
+</ul>
+<p><strong>Оповещения об открытиях</strong>: <strong>Подтверждённые биологические сигналы</strong>, <strong>Генетический анализ завершён</strong> и
+<strong>Генетический образец записан</strong> включены; <strong>Запись в Кодексе добавлена</strong> и <strong>Ценное отсканированное тело</strong>
+выключены. Оповещения приходят только от новых событий во время игры: обновления маршрута, прибытия, импортированная
+история и воспроизведение остаются беззвучными.</p>
+<p><strong>Где появляются уведомления</strong>: те же настройки доставки, что и в <strong>Настройки → Уведомления и оверлей</strong>. <strong>Куда
+выводить уведомления</strong> отправляет их в FrameShift Command, поверх игры, туда и туда или никуда. Всплывающие окна
+поверх игры работают только в Windows: в Linux они появляются в FrameShift Command. См.
+<a href="FrameShift-Guide-Settings.html">Настройки, голос и конфиденциальность</a>.</p>
+<hr>
+<h2 id="онлайн-сервисы">Онлайн-сервисы<a class="anchor" href="#онлайн-сервисы" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Оба выключены, пока вы их не включите, и ни один не получает ваш журнал или имя командира.</p>
+<ul>
+<li><strong>EDSM</strong> (<strong>Настройки → Поставщики и конфиденциальность → EDSM</strong>, <strong>Разрешить запросы систем в EDSM</strong>): отправляет
+названия систем вашего маршрута в EDSM, чтобы раскрасить известные ему пункты назначения. Результаты хранятся
+шесть часов.</li>
+<li><strong>Canonn</strong> (<strong>Разрешить запросы систем к Canonn (только чтение)</strong>, через шестерёнку исследователя или в
+настройках): отправляет текущую систему в Canonn за наблюдениями видов от сообщества. Результаты хранятся шесть
+часов.</li>
+</ul>
+<p>Наблюдения сообщества могут быть неполными или устаревшими. Тела, сканирования, образцы, прогресс маршрута, стоимости
+и история берутся из вашего журнала и работают без них.</p>
+<hr>
+<h2 id="вместе-с-elite-intel">Вместе с Elite Intel<a class="anchor" href="#вместе-с-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel умеет голосом открывать «Исследование» и каждую его вкладку: см.
+<a href="FrameShift-Voice-Control.html">Голосовое управление</a>. Если включено <strong>Озвучивать через Elite Intel</strong>, «Вега» произносит
+оповещения FrameShift Command об открытиях: см.
+<a href="FrameShift-Elite-Intel.html#%D0%BE%D0%B4%D0%B8%D0%BD-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81-%D0%B4%D0%BB%D1%8F-%D0%BE%D0%B1%D0%BE%D0%B8%D1%85-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9">Один голос для обоих приложений</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="FrameShift-Guide-Mining-Combat.html"><div class="panel-in"><small>← Назад</small><b>Добыча и бой</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Navigation-Carrier.html"><div class="panel-in"><small>Далее →</small><b>Маршруты и авианосец</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#обзор" class="h2">Обзор</a></li><li><a href="#оценка-заработка" class="h3">Оценка заработка</a></li><li><a href="#активный-маршрут" class="h2">Активный маршрут</a></li><li><a href="#система-и-тела" class="h2">Система и тела</a></li><li><a href="#экзобиология" class="h2">Экзобиология</a></li><li><a href="#сбор-образцов-вида" class="h3">Сбор образцов вида</a></li><li><a href="#трекер" class="h3">Трекер</a></li><li><a href="#история-и-открытия" class="h2">История и открытия</a></li><li><a href="#уведомления-исследователя" class="h2">Уведомления исследователя</a></li><li><a href="#онлайн-сервисы" class="h2">Онлайн-сервисы</a></li><li><a href="#вместе-с-elite-intel" class="h2">Вместе с Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

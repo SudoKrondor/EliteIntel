@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: матеріали та інженерія · Elite Intel</title>
+<meta name="description" content="Сторінка Materials у FrameShift Command показує, які інженерні матеріали у вас є, де взяти">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Materials-Engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Materials-Engineering.html">
+<meta property="og:title" content="FrameShift Command: матеріали та інженерія · Elite Intel">
+<meta property="og:description" content="Сторінка Materials у FrameShift Command показує, які інженерні матеріали у вас є, де взяти">
+<meta property="og:url" content="https://www.elite-intel.org/uk/FrameShift-Guide-Materials-Engineering.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../FrameShift-Guide-Materials-Engineering.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Materials-Engineering.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Materials-Engineering.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Materials-Engineering.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/FrameShift-Guide-Materials-Engineering.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a><a href="Mobile-HUD.html" class="sub">HUD-застосунок для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Про FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Початок роботи</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Пошук систем і HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub active" aria-current="page">Матеріали та інженерія</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Кораблі та збірки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торгівля й ринкові сповіщення</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Видобуток і бій</a><a href="FrameShift-Guide-Exploration.html" class="sub">Дослідження й екзобіологія</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршрути й носій флоту</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Налаштування й конфіденційність</a><a href="FrameShift-Elite-Intel.html">З Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосове керування</a><a href="FrameShift-HGE-Search.html" class="sub">Пошук HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Деталі збірки</a><a href="FrameShift-Engineering.html" class="sub">Інженерія збірки</a><a href="FrameShift-Saved-Routes.html" class="sub">Збережені маршрути</a><a href="FrameShift-Saved-Places.html" class="sub">Сповіщення й Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Матеріали та інженерія</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: матеріали та інженерія</h1>
+    </header>
+    <article class="md">
+
+<p>Сторінка <strong>Materials</strong> у <a href="FrameShift-Command.html">FrameShift Command</a> показує, які інженерні матеріали у вас є, де взяти
+ще і що дасть обмін у торговця матеріалами. <strong>Engineering</strong> відстежує ваш прогрес з інженерами й планує відкриття,
+креслення і матеріали, яких вони коштують. Обидві працюють офлайн, з вашого журналу гри та довідкових даних, що
+постачаються разом із застосунком.</p>
+<hr>
+<h2 id="матеріали">Матеріали<a class="anchor" href="#матеріали" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Виберіть <strong>RAW</strong>, <strong>MANUFACTURED</strong> або <strong>ENCODED</strong>. Матеріали згруповано за сімействами, по одному рядку на кожне, у
+тому порядку, у якому їх показує торговець матеріалами. Кожна плитка показує клас матеріалу, скільки його у вас
+відносно того, скільки можна нести, і скільки ще потрібно вашим збереженим збіркам і цілям: <strong>Short N</strong> або
+<strong>Ready · N planned</strong>.</p>
+<p><img src="../images/fsc-guide-materials.png" alt="FrameShift Command, Materials, найкращі місця для матеріалу"></p>
+<h3 id="фільтрування-запасів">Фільтрування запасів<a class="anchor" href="#фільтрування-запасів" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Search materials…</strong> знаходить матеріал за назвою.</li>
+<li><strong>Grade</strong> показує лише один клас.</li>
+<li><strong>Owned only</strong>, <strong>Missing for builds</strong> і <strong>Watchlist only</strong> звужують сітку. Зірка на плитці додає матеріал до
+списку спостереження.</li>
+<li><strong>Family</strong> показує одне сімейство; <strong>Sort</strong> перемикає між <strong>Trader order</strong> і <strong>Alphabetical</strong>.</li>
+<li><strong>Reset filters</strong> скидає всі фільтри.</li>
+</ul>
+<p>Ваш вибір зберігається для кожного командира окремо. Матеріали Вартових і таргоїдів позначено <strong>Non-tradable
+materials</strong>. Там, де застосунок не може довести ліміт, він пише <strong>Limit unverified</strong>, а не вгадує.</p>
+<h3 id="де-взяти-матеріал">Де взяти матеріал<a class="anchor" href="#де-взяти-матеріал" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Клацніть плитку. Діалог має п&#39;ять вкладок:</p>
+<ul>
+<li><strong>Best locations</strong>: відомі місця з довідкових даних. Фільтруйте їх за <strong>All</strong>, <strong>Surface</strong>, <strong>HGE</strong>, <strong>Mission</strong>
+або <strong>Other</strong>. Клацніть назву системи чи координати, щоб скопіювати їх. Для місця на поверхні <strong>Track Location</strong>
+відкриває Surface Tracker. Для матеріалу High Grade Emissions <strong>Find HGE Candidates</strong> відкриває
+<a href="FrameShift-Guide-System-Search.html#%D0%BF%D0%BE%D1%88%D1%83%D0%BA-hge">HGE Finder</a>, готовий до пошуку.</li>
+<li><strong>Details</strong>: як добувають матеріал і скільки його потрібно вашим збіркам і цілям.</li>
+<li><strong>Used in</strong>: збережені збірки й креслення, у яких він використовується.</li>
+<li><strong>Traders</strong>: що дає обмін і найближчі торговці матеріалами потрібного типу. <strong>Search traders within 100 LY</strong>
+потребує <strong>Settings → Providers &amp; Privacy → Spansh → Allow Spansh nearby searches</strong>. <strong>Find nearby material
+traders</strong> відкриває <a href="FrameShift-Guide-System-Search.html">System Search</a> з фільтром за цим торговцем.</li>
+<li><strong>Notes</strong>: нотатки про фарм і посилання.</li>
+</ul>
+<p>Довідкове місце є ділянкою, а не обіцянкою: те, що ви дісталися координат, не доводить, що там є поклад.</p>
+<p><strong>Ваші власні місця.</strong> На <strong>Best locations</strong> кнопка <strong>Personal location</strong> відкриває форму: система, тіло, назва
+місця, широта, довгота, дата, коли ви його бачили, і нотатки. Позначте <strong>I personally verified this material at
+these coordinates.</strong>, потім <strong>Save personal location</strong>. Ваші місця зберігаються окремо від довідкових.</p>
+<h3 id="планування-обміну">Планування обміну<a class="anchor" href="#планування-обміну" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Відкрийте <strong>Trade planner</strong>. Виберіть <strong>Category</strong>, що ви віддаєте (<strong>Give</strong>), що отримуєте (<strong>Receive</strong>) і скільки
+хочете (<strong>Quantity wanted</strong>). Планувальник показує <strong>Bundle rate</strong>, скільки треба віддати, і <strong>Projected stock after
+trade</strong>. Рядок під ним повідомляє, чи вистачає вам на обмін і чи вміститься результат у ліміт. Обмін на клас вище в
+одному сімействі коштує 6 за 1; на клас нижче дає 3 за 1; обмін між сімействами коштує дорожче. Матеріали Odyssey і
+Вартових обмінювати не можна. Ваш запас змінюється лише тоді, коли гра повідомить про обмін.</p>
+<h3 id="трекер-поверхні">Трекер поверхні<a class="anchor" href="#трекер-поверхні" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Surface Tracker є невеликим вікном, яке веде вас до місця на поверхні пішки або на SRV. Він відкривається з <strong>Track
+Location</strong>, кнопкою <strong>Tracker</strong> на сторінці Materials або кнопкою <strong>Surface Tracker</strong>, яка лишається на кожній
+сторінці, поки задано ціль. Він показує компас із напрямком повороту, ваші координати й координати цілі, відстань
+поверхнею і вашу висоту, а коли ви в межах <strong>Arrival threshold (m)</strong> (спочатку 100 м), пише <strong>TARGET REACHED</strong>.
+<strong>Stop tracking</strong> завершує стеження.</p>
+<p>У <strong>Tracker settings</strong> параметр <strong>Always on top</strong> тримає вікно поверх гри; для цього грайте у вікні без рамок, бо
+ексклюзивний повноекранний режим ховає інші вікна. Працює у Windows і Linux.</p>
+<hr>
+<h2 id="інженерія">Інженерія<a class="anchor" href="#інженерія" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Сторінка має чотири вкладки: <strong>Overview</strong>, <strong>Engineering Planner</strong>, <strong>Unlock Tree</strong> і <strong>Pinned Blueprints</strong>.</p>
+<h3 id="огляд">Огляд<a class="anchor" href="#огляд" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Усі інженери, згруповані за відстанню по прямій від вашої поточної системи (<strong>In this system</strong>, <strong>Within 100 LY</strong> і
+так далі). <strong>Search engineers…</strong> знаходить інженера за ім&#39;ям або за тим, що він модифікує. Кожна картка показує, як
+далеко ви просунулися з цим інженером (<strong>Invited</strong>, <strong>Unlocked</strong> тощо), максимальний клас кожного типу модифікацій,
+ваш рівень доступу і креслення, які він пропонує. Для інженера, який вас запросив, <strong>To unlock</strong> перелічує, чого він
+вимагає, а <strong>View requirements on Inara</strong> відкриває подробиці у браузері.</p>
+<p>Ваш прогрес береться лише з журналу гри. Інженер, якого ви ніколи не зустрічали в журналі, показаний як невідомий,
+а часткові поставки не відстежуються.</p>
+<h3 id="планувальник-модифікацій">Планувальник модифікацій<a class="anchor" href="#планувальник-модифікацій" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../images/fsc-guide-engineering-planner.png" alt="FrameShift Command, Engineering Planner, планувальник креслень"></p>
+<p>Угорі <strong>Engineering focus</strong> звужує інженерів до одного виду роботи (наприклад, <strong>Jump Range / FSD</strong> або <strong>Shields</strong>).
+<strong>Guidance &amp; Next Steps</strong> підказує, що робити далі.</p>
+<p>Щоб спланувати креслення, скористайтеся <strong>Engineering Blueprint Planner</strong>:</p>
+<ol>
+<li>Виберіть <strong>Engineering category</strong>, потім <strong>Compatible module</strong>. Ваші власні модулі й збережені збірки йдуть першими.</li>
+<li>Виберіть <strong>Blueprint</strong>, <strong>Desired grade</strong> і <strong>Experimental effect</strong> або <strong>None</strong>.</li>
+<li>За бажанням дайте ціль назву в <strong>Goal name</strong>.</li>
+<li>Перевірте <strong>Estimated remaining rolls — editable, not guaranteed</strong>: скільки спроб ви очікуєте на кожен клас.
+Змініть їх під свою вдачу. <strong>Use recorded module progress for budget</strong> бере за основу те, що вже є на вашому
+модулі.</li>
+<li>Прочитайте <strong>Combined material budget</strong>: потрібно, записано й бракує для кожного матеріалу, з можливим обміном
+там, де він допоможе.</li>
+<li>Натисніть <strong>Save engineering goal</strong>.</li>
+</ol>
+<p>Щоб спланувати цілий корабель, скористайтеся <strong>Plan a saved ship build</strong> у <strong>Personal Engineering Goals</strong>: <strong>Select a
+local build</strong>, потім <strong>Save build engineering goal</strong>. Кожна ціль показує наступний крок і матеріали, яких їй ще
+бракує. Ціль можна призупинити, змінити, позначити виконаною (<strong>Mark locally complete</strong>) або видалити.</p>
+<h3 id="дерево-відкриття">Дерево відкриття<a class="anchor" href="#дерево-відкриття" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Граф того, хто кого вам рекомендує: у легенді <strong>Unlocked</strong>, <strong>Invited</strong> і <strong>Unknown</strong>. Клацніть інженера, щоб побачити
+його систему (з <strong>Copy</strong>) і <strong>Unlock Requirements · evidence checklist</strong>. Якщо журнал не може сказати, чи виконали ви
+вимогу, запишіть це самі в <strong>Manual tracking</strong>. <strong>Add unlock goal</strong> додає відкриття до ваших цілей. Ручна позначка є
+нотаткою для вас: вона ніколи не змінює ваш доступ у грі.</p>
+<h3 id="закріплені-креслення">Закріплені креслення<a class="anchor" href="#закріплені-креслення" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Записуйте, яке креслення ви збираєтеся закріпити в кожного інженера. Ці закріплення існують лише у FrameShift
+Command: вони не читають і не встановлюють ваших закріплень у грі, тож узгоджуйте їх вручну. Цілі, закріплення й ручні
+записи зберігаються для кожного командира окремо.</p>
+<hr>
+<h2 id="з-elite-intel">З Elite Intel<a class="anchor" href="#з-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Запитайте VEGA, яких модифікацій ще потребує збережена збірка або хто може модифікувати один із ваших встановлених
+модулів: див. <a href="FrameShift-Engineering.html">Інженерія</a>. Відкривайте Materials на потрібній вкладці
+(<em>«відкрий вкладку виготовлених матеріалів у фреймшифті»</em>) або будь-яку вкладку Engineering голосом: див.
+<a href="FrameShift-Voice-Control.html">Голосове керування</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="FrameShift-Guide-System-Search.html"><div class="panel-in"><small>← Назад</small><b>Пошук систем і HGE</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Ships-Builds.html"><div class="panel-in"><small>Далі →</small><b>Кораблі та збірки</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#матеріали" class="h2">Матеріали</a></li><li><a href="#фільтрування-запасів" class="h3">Фільтрування запасів</a></li><li><a href="#де-взяти-матеріал" class="h3">Де взяти матеріал</a></li><li><a href="#планування-обміну" class="h3">Планування обміну</a></li><li><a href="#трекер-поверхні" class="h3">Трекер поверхні</a></li><li><a href="#інженерія" class="h2">Інженерія</a></li><li><a href="#огляд" class="h3">Огляд</a></li><li><a href="#планувальник-модифікацій" class="h3">Планувальник модифікацій</a></li><li><a href="#дерево-відкриття" class="h3">Дерево відкриття</a></li><li><a href="#закріплені-креслення" class="h3">Закріплені креслення</a></li><li><a href="#з-elite-intel" class="h2">З Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li><li><a href="Mobile-HUD.html">HUD-застосунок для телефона</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
+</body>
+</html>

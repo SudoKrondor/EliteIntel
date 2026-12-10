@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: HUD táctico y superposiciones · Elite Intel</title>
+<meta name="description" content="El HUD táctico dibuja paneles sobre tu cabina: lo que necesitas para la minería, la exobiología o el combate, y">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Tactical-HUD.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Tactical-HUD.html">
+<meta property="og:title" content="FrameShift Command: HUD táctico y superposiciones · Elite Intel">
+<meta property="og:description" content="El HUD táctico dibuja paneles sobre tu cabina: lo que necesitas para la minería, la exobiología o el combate, y">
+<meta property="og:url" content="https://www.elite-intel.org/es/FrameShift-Guide-Tactical-HUD.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../FrameShift-Guide-Tactical-HUD.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Tactical-HUD.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/FrameShift-Guide-Tactical-HUD.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Tactical-HUD.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Tactical-HUD.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Descargar</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menú">
+    <input class="nav-filter" type="search" placeholder="Filtrar páginas" aria-label="Filtrar páginas">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Instalación</a><a href="UI.html">Interfaz</a><a href="UI-Vega-Tab.html" class="sub">Pestaña Vega</a><a href="UI-Commander-Tab.html" class="sub">Pestaña Comandante</a><a href="UI-Color-Themes.html" class="sub">Temas de color</a><a href="UI-Actions-Tab.html" class="sub">Pestaña Acciones</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Pestaña Servicios</a><a href="UI-Jukebox-Tab.html" class="sub">Pestaña Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Pestaña Estadísticas</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">App de HUD para el teléfono</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Acerca de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Primeros pasos</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Panel</a><a href="FrameShift-Guide-System-Search.html" class="sub">Búsqueda de sistemas y HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materiales e ingeniería</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Naves y configuraciones</a><a href="FrameShift-Guide-Trade.html" class="sub">Comercio y alertas de mercado</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minería y combate</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploración y exobiología</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Rutas y portanaves</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub active" aria-current="page">HUD táctico</a><a href="FrameShift-Guide-Settings.html" class="sub">Ajustes y privacidad</a><a href="FrameShift-Elite-Intel.html">Con Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Control por voz</a><a href="FrameShift-HGE-Search.html" class="sub">Búsqueda de HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Piezas de configuraciones</a><a href="FrameShift-Engineering.html" class="sub">Ingeniería de configuraciones</a><a href="FrameShift-Saved-Routes.html" class="sub">Rutas guardadas</a><a href="FrameShift-Saved-Places.html" class="sub">Alertas y Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Laboratorio LLM</summary><div class="grp"><a href="installing-local-llms.html">Elegir tu LLM</a><a href="cloud-llm-options.html" class="sub">LLM en la nube</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Servidor Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>¿Cómo hago...?</summary><div class="grp"><a href="General-Operation.html">Operación general</a><a href="AllCommands.html">Todos los comandos</a><a href="Obscure-System-Commands.html">Comandos del sistema</a><a href="Custom-Commands.html">Crear tus propios comandos</a><a href="TradeRoutePlotting.html">Comercio y beneficio</a><a href="Search-galaxy-with-EliteIntel.html">Explorar la galaxia</a><a href="Discovery-Assistance.html">Exploración &amp; Exobiología</a><a href="Colonisation.html">Colonización</a><a href="Navigation-Assistance.html">Navegación</a><a href="Pirate-Massacre-Mission-Tracking.html">Misiones pirata</a><a href="../test/index.html">Prueba de la Academia</a></div></details>
+    <details class="sec-comm"><summary>Comunidad</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">¿Nuevo en Matrix? Empieza aquí</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Política de privacidad</a><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a><a href="Contact.html">Contactar al desarrollador</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">HUD táctico</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: HUD táctico y superposiciones</h1>
+    </header>
+    <article class="md">
+
+<p>El <strong>HUD táctico</strong> dibuja paneles sobre tu cabina: lo que necesitas para la minería, la exobiología o el combate, y
+tarjetas de alerta en directo, leídos del diario del juego. Es experimental. FrameShift Command también tiene algunas
+ventanas más pequeñas que se quedan encima del juego; aparecen al final de esta página.</p>
+<hr>
+<h2 id="qué-muestra-el-hud">Qué muestra el HUD<a class="anchor" href="#qué-muestra-el-hud" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>El HUD tiene un diseño para cada actividad. Cada uno tiene una franja arriba con el nombre del modo, paneles a la
+izquierda y a la derecha, una franja abajo y las tarjetas de alerta.</p>
+<table>
+<thead>
+<tr>
+<th>Diseño</th>
+<th>Izquierda</th>
+<th>Derecha</th>
+<th>Abajo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Minería</strong></td>
+<td>Tu último escaneo del dron prospector</td>
+<td>La sesión de minería: carga, drones, refinado, núcleos</td>
+<td>La salida de minería</td>
+</tr>
+<tr>
+<td><strong>Exobiología</strong></td>
+<td>Seguimiento de muestras: especie, progreso</td>
+<td>Estudio de superficie: posición, rumbo, altitud</td>
+<td>La expedición</td>
+</tr>
+<tr>
+<td><strong>Combate</strong></td>
+<td>Información del objetivo</td>
+<td>Tu estado defensivo</td>
+<td>Misiones de combate y sesión</td>
+</tr>
+<tr>
+<td><strong>Notificaciones</strong></td>
+<td>Lectura de la nave: escudos, casco, combustible, carga</td>
+<td>Navegación</td>
+<td>Tu ubicación</td>
+</tr>
+</tbody></table>
+<p>El diseño de Minería tiene además una indicación de <strong>Aviso del dron prospector</strong>. El HUD elige el diseño según lo
+que estés haciendo (consulta <a href="#hud-adaptativo-y-realidad-virtual">HUD adaptativo</a>).</p>
+<p><img src="../images/fsc-guide-tactical-hud.png" alt="HUD táctico sobre la cabina mientras se mina"></p>
+<hr>
+<h2 id="actívalo">Actívalo<a class="anchor" href="#actívalo" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Asegúrate de que el diario está conectado (<strong>Ajustes → Conexión al diario</strong>).</li>
+<li>Pon el juego en modo sin bordes o en ventana.</li>
+<li>Abre <strong>Ajustes → HUD táctico — experimental</strong> y activa <strong>Activar HUD táctico</strong>.</li>
+</ol>
+<p>El HUD arranca enseguida con los datos de tu diario en directo, y de nuevo cada vez que arranca FrameShift Command,
+hasta que lo desactives. Desactivarlo detiene el HUD y conserva tus diseños. La pestaña <strong>Resumen</strong> tiene
+<strong>Iniciar</strong>, <strong>Parar</strong> y <strong>Reiniciar</strong> por si los necesitas.</p>
+<h3 id="pruébalo-con-datos-de-demostración">Pruébalo con datos de demostración<a class="anchor" href="#pruébalo-con-datos-de-demostración" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>En <strong>Resumen</strong>, haz clic en <strong>Iniciar modo de prueba del prototipo</strong>. El HUD muestra datos de demostración, marcados
+como <strong>DATOS DE DEMOSTRACIÓN</strong>, para que puedas verlo sin volar. <strong>Monitor de prueba del escritorio</strong> elige la pantalla
+que usa en este modo (−1 es tu pantalla principal). Haz clic en <strong>Iniciar</strong> para volver a los datos en directo.</p>
+<hr>
+<h2 id="colócalo">Colócalo<a class="anchor" href="#colócalo" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La <strong>Vista previa de cabina</strong>, a la izquierda de los ajustes, muestra el HUD tal como se verá. Elige <strong>Minería</strong>,
+<strong>Exobiología</strong>, <strong>Combate</strong> o <strong>Notificaciones</strong> encima de ella para escoger el diseño que estás editando. Arrastra un
+panel en la vista previa para moverlo, o selecciónalo y usa las teclas de flecha.</p>
+<p>En la pestaña <strong>Editor de diseño</strong>:</p>
+<ul>
+<li><strong>Panel que editar</strong>: el panel izquierdo o el derecho, la franja de arriba o la de abajo, o el <strong>Aviso del dron
+prospector</strong> (solo Minería). Cada uno se puede ocultar con su interruptor de mostrar.</li>
+<li><strong>Escala del panel</strong>, <strong>Opacidad del panel</strong>, <strong>% horizontal</strong> y <strong>% vertical</strong>. Los paneles laterales tienen además
+<strong>Giro (eje Y)</strong> e <strong>Inclinación</strong>, para ajustarlos al ángulo de tu cabina.</li>
+<li><strong>Tema</strong>: <strong>Color de acento del HUD</strong> (naranja por defecto), <strong>Opacidad del HUD</strong>, <strong>Opacidad de fondo</strong>, <strong>Tamaño
+de fuente en 1080p</strong>, <strong>Grosor del borde</strong> e <strong>Intensidad del brillo</strong>.</li>
+<li><strong>Restablecer este diseño</strong> restablece el diseño que estás editando. <strong>Restablecer valores predeterminados del
+HUD</strong>, abajo del todo de la página, lo restablece todo.</li>
+</ul>
+<p><strong>Perfiles de diseño</strong> guarda conjuntos completos de diseños, por ejemplo uno por monitor. Escribe un <strong>Nombre de
+perfil</strong> y haz clic en <strong>Guardar los diseños actuales</strong>. Elige un <strong>Perfil guardado</strong> y haz clic en <strong>Cargar diseños</strong>
+para volver a él.</p>
+<hr>
+<h2 id="notificaciones">Notificaciones<a class="anchor" href="#notificaciones" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La pestaña <strong>Notificaciones</strong> configura las tarjetas de alerta del HUD. Son independientes de las ventanas emergentes
+propias de FrameShift Command.</p>
+<ul>
+<li><strong>Preajuste de notificaciones</strong>: <strong>Equilibrado</strong> (el predeterminado), <strong>Mínimo</strong>, <strong>Solo críticas</strong>, o uno ajustado
+para <strong>Minería</strong>, <strong>Exobiología</strong>, <strong>Combate</strong> o <strong>Exploración</strong>. Si cambias una regla tú mismo, pasa a
+<strong>Personalizado</strong>.</li>
+<li><strong>Mostrar notificaciones en directo</strong>, <strong>Notificaciones compactas</strong> y <strong>Resumir los avisos perdidos</strong> (un recuento
+de los avisos que te perdiste mientras el HUD estaba oculto).</li>
+<li><strong>Privacidad para streamers</strong>, activada por defecto, oculta los detalles de las comunicaciones y de los avisos del
+ala.</li>
+<li><strong>Leer en voz alta las notificaciones aptas</strong> lee las alertas en voz alta. Necesita la categoría <strong>Otros</strong> activada
+en <strong>Ajustes → Avisos de voz</strong>.</li>
+<li><strong>Reglas de categoría</strong>: elige una <strong>Categoría de notificación</strong> (seguridad de la nave, minería, combate, misiones,
+etc.) y actívala o desactívala, ajusta su <strong>Prioridad mínima</strong>, un <strong>Tiempo de espera de la categoría</strong> y cuánto
+tiempo se quedan sus tarjetas.</li>
+<li><strong>Historial de notificaciones en directo</strong> enumera las alertas anteriores, con búsqueda y filtros. Se borra cuando
+se cierra FrameShift Command, salvo que actives <strong>Conservar el historial entre reinicios</strong>.</li>
+</ul>
+<hr>
+<h2 id="visibilidad">Visibilidad<a class="anchor" href="#visibilidad" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>El HUD se oculta solo en los menús y los mapas, así que nunca tapa el mapa galáctico, los servicios de la estación, el
+FSS, etc. La pestaña <strong>Visibilidad</strong> los enumera como interruptores, todos activados por defecto, además de <strong>Ocultar
+cuando el juego pierde el foco</strong>. También se oculta cuando el juego está minimizado.</p>
+<p>Algunas pantallas no dan ninguna señal que el HUD pueda leer, como el menú de Escape y las cámaras externas. Para
+esas, configura un <strong>Atajo de ocultación de emergencia</strong>: al principio está <strong>No asignado</strong>; elige uno entre
+Ctrl+Shift+F1 y Ctrl+Shift+F12. Si otro programa tiene esa tecla, la página lo indica; elige otra. El atajo, o el
+botón <strong>Ocultación de emergencia</strong>, oculta el HUD al instante. Sigue oculto hasta que haces clic en <strong>Reanudar cuando
+sea posible</strong>.</p>
+<hr>
+<h2 id="hud-adaptativo-y-realidad-virtual">HUD adaptativo y realidad virtual<a class="anchor" href="#hud-adaptativo-y-realidad-virtual" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>HUD adaptativo</strong> elige el diseño según lo que estés haciendo: minería, exobiología, combate, viaje, comercio. Pon
+<strong>Modo de HUD solicitado</strong> en <strong>Automático</strong>, o fija un diseño. Un <strong>Preajuste adaptativo</strong> (<strong>Equilibrio
+inteligente</strong>, <strong>Centrado en el combate</strong>, <strong>Centrado en la exploración</strong> y otros) decide a qué presta atención y con
+qué facilidad toma el control el combate.</p>
+<p><strong>Realidad virtual</strong> muestra los paneles en tu visor a través de SteamVR. Arranca SteamVR y después pon el <strong>Destino
+de presentación</strong> en <strong>Solo RV</strong>, <strong>Escritorio y RV</strong> o <strong>Automático</strong> (<strong>Solo escritorio</strong> es el predeterminado). En
+<strong>Diseño espacial</strong> colocas cada panel a tu alrededor; el centro de tu vista se deja despejado.</p>
+<hr>
+<h2 id="plataformas">Plataformas<a class="anchor" href="#plataformas" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Windows</strong>: juega en modo sin bordes o en ventana.</li>
+<li><strong>Linux</strong>: necesita una sesión X11 con compositor, o XWayland en un escritorio Wayland, con el juego (Proton)
+ejecutándose en el mismo XWayland. Una sesión Wayland nativa sin XWayland se rechaza.</li>
+<li>La pantalla completa exclusiva no está soportada en ninguno de los dos sistemas.</li>
+</ul>
+<p>Si algo falla, la pestaña <strong>Diagnóstico</strong> tiene consejos. En <strong>Revisar el informe de soporte</strong>, <strong>Descargar el
+informe de soporte</strong> guarda un informe para enviárselo al autor de FrameShift Command.</p>
+<hr>
+<h2 id="otras-superposiciones">Otras superposiciones<a class="anchor" href="#otras-superposiciones" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ventana</th>
+<th>Qué es</th>
+<th>Cómo activarla</th>
+<th>Plataformas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HUD táctico</td>
+<td>Los paneles de cabina de esta página</td>
+<td><strong>Ajustes → HUD táctico — experimental → Activar HUD táctico</strong></td>
+<td>Windows, Linux</td>
+</tr>
+<tr>
+<td>Superposición de salto del transportador</td>
+<td>La cuenta atrás de salto de tu transportador, siempre visible</td>
+<td>Página Transportador de flota → <strong>Mostrar superposición de salto</strong></td>
+<td>Windows, Linux</td>
+</tr>
+<tr>
+<td>HUD de navegación</td>
+<td>El siguiente sistema de la ruta que sigues</td>
+<td>Página Navegación → engranaje → <strong>Mostrar HUD</strong></td>
+<td>Solo Windows</td>
+</tr>
+<tr>
+<td>Ventanas emergentes de descubrimientos en el juego</td>
+<td>Las alertas de FrameShift Command mostradas sobre el juego</td>
+<td><strong>Ajustes → Notificaciones y superposición → Ventanas emergentes → Destino de las notificaciones</strong></td>
+<td>Solo Windows</td>
+</tr>
+<tr>
+<td>Seguimiento de superficie / Seguimiento de exobiología</td>
+<td>Una brújula hacia un sitio de materiales o un organismo, en su propia ventana</td>
+<td>Materiales → <strong>Seguimiento</strong>; Exploración → <strong>Separar seguimiento</strong></td>
+<td>Windows, Linux</td>
+</tr>
+</tbody></table>
+<p>Ninguna de ellas toca el juego en sí. Todas necesitan el modo sin bordes o en ventana. Consulta
+<a href="FrameShift-Guide-Navigation-Carrier.html">Planificador de rutas y transportador de flota</a> para la superposición del
+transportador y el HUD de navegación, <a href="FrameShift-Guide-Settings.html">Ajustes</a> para las ventanas emergentes, y
+<a href="FrameShift-Guide-Exploration.html">Exploración</a> y <a href="FrameShift-Guide-Materials-Engineering.html">Materiales e ingeniería</a> para
+los seguimientos.</p>
+<hr>
+<h2 id="con-elite-intel">Con Elite Intel<a class="anchor" href="#con-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Di <em>«Apaga el HUD de FrameShift»</em> o <em>«Muestra el HUD táctico»</em>: consulta
+<a href="FrameShift-Voice-Control.html#encender-o-apagar-el-hud-t%C3%A1ctico">Control por voz</a>. Con Elite Intel conectado, las alertas
+habladas del HUD llegan con la voz de Vega: consulta
+<a href="FrameShift-Elite-Intel.html#una-voz-para-las-dos-apps">Una voz para las dos apps</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Anterior / Siguiente">
+      <a class="panel prev" href="FrameShift-Guide-Powerplay.html"><div class="panel-in"><small>← Anterior</small><b>Powerplay</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Settings.html"><div class="panel-in"><small>Siguiente →</small><b>Ajustes y privacidad</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="En esta página">
+    <h4>En esta página</h4>
+    <ol><li><a href="#qué-muestra-el-hud" class="h2">Qué muestra el HUD</a></li><li><a href="#actívalo" class="h2">Actívalo</a></li><li><a href="#pruébalo-con-datos-de-demostración" class="h3">Pruébalo con datos de demostración</a></li><li><a href="#colócalo" class="h2">Colócalo</a></li><li><a href="#notificaciones" class="h2">Notificaciones</a></li><li><a href="#visibilidad" class="h2">Visibilidad</a></li><li><a href="#hud-adaptativo-y-realidad-virtual" class="h2">HUD adaptativo y realidad virtual</a></li><li><a href="#plataformas" class="h2">Plataformas</a></li><li><a href="#otras-superposiciones" class="h2">Otras superposiciones</a></li><li><a href="#con-elite-intel" class="h2">Con Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
+</body>
+</html>

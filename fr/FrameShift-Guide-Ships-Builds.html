@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command : vaisseaux et configurations · Elite Intel</title>
+<meta name="description" content="Vaisseaux et configurations, dans FrameShift Command, affiche les vaisseaux et les modules">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html">
+<meta property="og:title" content="FrameShift Command : vaisseaux et configurations · Elite Intel">
+<meta property="og:description" content="Vaisseaux et configurations, dans FrameShift Command, affiche les vaisseaux et les modules">
+<meta property="og:url" content="https://www.elite-intel.org/fr/FrameShift-Guide-Ships-Builds.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../FrameShift-Guide-Ships-Builds.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/FrameShift-Guide-Ships-Builds.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Ships-Builds.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Ships-Builds.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Ships-Builds.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub active" aria-current="page">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Vaisseaux et configurations</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command : vaisseaux et configurations</h1>
+    </header>
+    <article class="md">
+
+<p><strong>Vaisseaux et configurations</strong>, dans <a href="FrameShift-Command.html">FrameShift Command</a>, affiche les vaisseaux et les modules
+entreposés que votre journal de jeu a enregistrés, et vous permet de planifier des configurations de vaisseau et de
+les enregistrer. Tout fonctionne hors ligne et rien ne change dans le jeu : une configuration est un plan, pas votre
+vaisseau.</p>
+<p>La page a quatre onglets : <strong>Ma flotte</strong>, <strong>Modules entreposés</strong>, <strong>Planificateur de configurations</strong> et
+<strong>Configurations enregistrées</strong>.</p>
+<hr>
+<h2 id="ma-flotte">Ma flotte<a class="anchor" href="#ma-flotte" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Vos vaisseaux tels que le journal les a vus en dernier. Choisissez-en un pour voir son nom, l&#39;endroit où il a été
+enregistré en dernier, son rachat, sa portée de saut et la fraîcheur de sa configuration. Un vaisseau que vous
+n&#39;avez pas piloté depuis un moment affiche sa dernière configuration connue.</p>
+<ul>
+<li><strong>Voir la configuration</strong> liste chaque emplacement : module, classe et catégorie, ingénierie et valeur.</li>
+<li><strong>Créer depuis la configuration enregistrée</strong> démarre un brouillon dans le <strong>Planificateur de configurations</strong> à
+partir de ce vaisseau tel qu&#39;il est équipé. C&#39;est le moyen le plus rapide de planifier des changements sur un
+vaisseau que vous possédez.</li>
+<li><strong>Créer un brouillon vide</strong> démarre un brouillon sur cette coque sans aucun équipement.</li>
+</ul>
+<h3 id="visionneuse-du-modèle-de-vaisseau">Visionneuse du modèle de vaisseau<a class="anchor" href="#visionneuse-du-modèle-de-vaisseau" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Voir le modèle du vaisseau</strong> affiche l&#39;illustration de la coque (<strong>Coque</strong>) ou une photo (<strong>Photo</strong>). Sous <strong>Modèle
+3D et commandes de la visionneuse</strong>, vous pouvez ajouter votre propre modèle 3D : <strong>Importer un maillage 3D</strong> accepte
+un fichier GLB ou STL de moins de 25 Mo avec moins de 400 000 triangles (un GLB doit contenir ses textures). Le
+modèle est conservé pour cette coque. Faites glisser pour le tourner, utilisez la molette pour zoomer ; <strong>Rotation
+automatique</strong> et <strong>Réinitialiser la vue</strong> font le reste. <strong>Remplacer le maillage</strong> et <strong>Supprimer le maillage</strong> le
+changent ou le retirent.</p>
+<hr>
+<h2 id="modules-entreposés">Modules entreposés<a class="anchor" href="#modules-entreposés" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Chaque module que le journal a enregistré en entrepôt, avec le nombre de modules modifiés et l&#39;endroit où ils sont.
+Filtrez par <strong>Type de module</strong>, <strong>Taille</strong>, <strong>Lieu d&#39;entreposage</strong> et <strong>État d&#39;ingénierie</strong>, ou cherchez par nom.</p>
+<ul>
+<li><strong>Planifier un transfert</strong> montre ce qu&#39;implique un transfert. Le transfert lui-même se fait dans le jeu.</li>
+<li><strong>Utiliser la configuration de base dans le brouillon</strong> place le même module dans un emplacement correspondant de
+votre brouillon. Seul le module de base est copié, pas son ingénierie.</li>
+</ul>
+<hr>
+<h2 id="planificateur-de-configurations">Planificateur de configurations<a class="anchor" href="#planificateur-de-configurations" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-build-planner.png" alt="FrameShift Command, Planificateur de configurations, configuration du module"></p>
+<h3 id="planifier-une-configuration-étape-par-étape">Planifier une configuration, étape par étape<a class="anchor" href="#planifier-une-configuration-étape-par-étape" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Choisissez une <strong>Coque</strong> et saisissez un <strong>Nom de la configuration</strong>. Une <strong>Configuration de départ</strong> (par exemple
+<strong>Explorateur</strong> ou <strong>Minage de cœur</strong>) installe un équipement cohérent pour commencer ; <strong>Personnalisé</strong> part de
+zéro. Changer de coque démarre un nouveau brouillon.</li>
+<li>Dans <strong>Agencement de la configuration</strong>, ouvrez <strong>Modules principaux</strong>, <strong>Modules optionnels</strong>, <strong>Points
+d&#39;emport</strong> ou <strong>Supports utilitaires</strong> et cliquez sur un emplacement.</li>
+<li>Dans <strong>Configuration du module</strong>, choisissez un <strong>Module compatible</strong>, ou <strong>Réutiliser un module entreposé
+enregistré (configuration de base uniquement)</strong>. Réglez sa <strong>Priorité d&#39;alimentation</strong>.</li>
+<li>Pour l&#39;ingénierie, choisissez le <strong>Plan d&#39;ingénierie</strong>, le <strong>Grade cible</strong>, les <strong>Jets restants au grade cible</strong>
+et un <strong>Effet expérimental (matériaux uniquement)</strong>. La fenêtre affiche les <strong>Matériaux requis</strong> et les
+<strong>Ingénieurs disponibles pour ce plan et ce grade</strong>, avec <strong>Ouvrir dans Ingénierie</strong>.</li>
+<li><strong>Trouver où acheter</strong> ouvre la
+<a href="FrameShift-Guide-System-Search.html#trouver-le-vendeur-le-plus-proche-dun-module">recherche d&#39;équipement</a> pour trouver
+le vendeur le plus proche (il faut que Spansh soit activé dans <strong>Paramètres → Services et confidentialité</strong>).</li>
+<li>Appuyez sur <strong>Appliquer au brouillon</strong>. Recommencez pour chaque emplacement.</li>
+<li>Surveillez les valeurs en haut : <strong>Estimation du bouclier</strong>, <strong>Modèle d&#39;intégrité de la coque</strong>, <strong>Masse à
+vide</strong>, <strong>Consommation d&#39;énergie</strong>, <strong>Estimation d&#39;un saut</strong> et <strong>Coût d&#39;achat de base</strong>. Sous <strong>Validation de la
+configuration et plan de matériaux</strong>, réglez la <strong>Cargaison embarquée (t)</strong> et le <strong>Carburant embarqué (t)</strong>, et
+vérifiez quels modules restent alimentés.</li>
+<li>Si vous le souhaitez, notez un <strong>Rôle (libellé local)</strong> et des <strong>Notes</strong> sous <strong>Notes et rôle de la
+configuration</strong>.</li>
+<li>Appuyez sur <strong>Enregistrer</strong>. Si une configuration de ce nom existe, confirmez <strong>Remplacer la configuration
+enregistrée ?</strong></li>
+</ol>
+<p>Votre brouillon survit aux changements de page et aux redémarrages, mais il n&#39;est pas enregistré tant que vous
+n&#39;appuyez pas sur <strong>Enregistrer</strong>.</p>
+<blockquote>
+<p><strong>Seules les configurations enregistrées comptent.</strong> Elite Intel, les objectifs d&#39;ingénierie et les besoins en
+matériaux de la page Matériaux lisent vos configurations enregistrées. Un brouillon non enregistré leur est
+invisible.</p>
+</blockquote>
+<h3 id="trouver-une-configuration-de-saut">Trouver une configuration de saut<a class="anchor" href="#trouver-une-configuration-de-saut" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Recherche de configuration de saut sous contraintes</strong> cherche la meilleure portée de saut en ne changeant que le
+réacteur FSD et le générateur. Saisissez un <strong>Coût maximal de la configuration complète (Cr)</strong> et une <strong>Capacité de
+soute minimale (t)</strong>, appuyez sur <strong>Trouver une configuration de saut</strong>, puis sur <strong>Appliquer le candidat au
+brouillon</strong> ou <strong>Écarter le candidat</strong>.</p>
+<h3 id="ce-qui-est-modélisé-et-ce-qui-ne-lest-pas">Ce qui est modélisé et ce qui ne l&#39;est pas<a class="anchor" href="#ce-qui-est-modélisé-et-ce-qui-ne-lest-pas" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Les coûts sont les prix de base du catalogue.</li>
+<li>L&#39;ingénierie modifie la masse, l&#39;énergie et la portée de saut dans les valeurs affichées. Les résistances, les
+dégâts par seconde, la vitesse, la thermique et les effets des expérimentaux sur les statistiques apparaissent comme
+<strong>NON MODÉLISÉ</strong>.</li>
+<li>L&#39;<strong>Estimation du bouclier</strong> est la puissance totale du bouclier, pas son état actuel.</li>
+<li>Les données des vaisseaux et des modules sont fournies avec l&#39;application, à partir des données publiées par
+Coriolis. Coriolis lui-même n&#39;est pas utilisé.</li>
+</ul>
+<hr>
+<h2 id="configurations-enregistrées">Configurations enregistrées<a class="anchor" href="#configurations-enregistrées" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-saved-builds.png" alt="FrameShift Command, Configurations enregistrées, comparaison de configurations"></p>
+<p>La <strong>Bibliothèque des configurations enregistrées</strong> liste vos configurations. Cherchez-les, filtrez par vaisseau et
+triez par <strong>Dernière mise à jour</strong> ou <strong>Nom (A–Z)</strong>. Pour la configuration sélectionnée :</p>
+<ul>
+<li><strong>Charger la configuration</strong> l&#39;ouvre dans le Planificateur de configurations pour la modifier.</li>
+<li><strong>Dupliquer</strong> en fait une copie pour essayer une variante.</li>
+<li><strong>Matériaux d&#39;ingénierie manquants</strong> liste les matériaux qui vous manquent pour son ingénierie.</li>
+<li><strong>Comparer avec</strong> choisit une deuxième configuration. <strong>Comparaison des statistiques clés</strong> montre les différences
+côte à côte.</li>
+<li><strong>Supprimer</strong> l&#39;efface, après confirmation.</li>
+</ul>
+<h3 id="importer-et-exporter">Importer et exporter<a class="anchor" href="#importer-et-exporter" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>FrameShift Command lit et écrit deux formats : <strong>FrameShift JSON</strong> et <strong>SLEF</strong>, le format de configuration que
+partagent de nombreux outils pour Elite (fichiers jusqu&#39;à 500 Ko). Utilisez <strong>Exporter FrameShift JSON</strong> ou
+<strong>Exporter SLEF</strong> sur une configuration, et <strong>Importer FrameShift JSON / SLEF</strong> pour en faire entrer une. Si un
+fichier SLEF contient plusieurs configurations, vous en choisissez une. Un import devient un brouillon non
+enregistré : lisez les avertissements, puis appuyez sur <strong>Enregistrer</strong> pour le garder. Il n&#39;y a pas d&#39;import ni
+d&#39;export Coriolis ou EDSY.</p>
+<p>Les configurations sont conservées dans la base de données de FrameShift Command, un ensemble par commandant.</p>
+<hr>
+<h2 id="avec-elite-intel">Avec Elite Intel<a class="anchor" href="#avec-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Choisissez une configuration enregistrée par son numéro : VEGA trouve où acheter les pièces qui vous manquent, trace
+l&#39;itinéraire et garde une liste d&#39;achats sur l&#39;overlay : voir <a href="FrameShift-Ship-Builds.html">Configurations de vaisseau</a>.
+Demandez ensuite quels ingénieurs la configuration demande : voir <a href="FrameShift-Engineering.html">Ingénierie</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="FrameShift-Guide-Materials-Engineering.html"><div class="panel-in"><small>← Précédent</small><b>Matériaux et ingénierie</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Trade.html"><div class="panel-in"><small>Suivant →</small><b>Commerce et alertes de marché</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#ma-flotte" class="h2">Ma flotte</a></li><li><a href="#visionneuse-du-modèle-de-vaisseau" class="h3">Visionneuse du modèle de vaisseau</a></li><li><a href="#modules-entreposés" class="h2">Modules entreposés</a></li><li><a href="#planificateur-de-configurations" class="h2">Planificateur de configurations</a></li><li><a href="#planifier-une-configuration-étape-par-étape" class="h3">Planifier une configuration, étape par étape</a></li><li><a href="#trouver-une-configuration-de-saut" class="h3">Trouver une configuration de saut</a></li><li><a href="#ce-qui-est-modélisé-et-ce-qui-ne-lest-pas" class="h3">Ce qui est modélisé et ce qui ne l&#39;est pas</a></li><li><a href="#configurations-enregistrées" class="h2">Configurations enregistrées</a></li><li><a href="#importer-et-exporter" class="h3">Importer et exporter</a></li><li><a href="#avec-elite-intel" class="h2">Avec Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

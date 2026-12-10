@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: кораблі та збірки · Elite Intel</title>
+<meta name="description" content="Ships &amp; Builds у FrameShift Command показує кораблі й модулі на складі, які записав ваш">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Ships-Builds.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Ships-Builds.html">
+<meta property="og:title" content="FrameShift Command: кораблі та збірки · Elite Intel">
+<meta property="og:description" content="Ships &amp; Builds у FrameShift Command показує кораблі й модулі на складі, які записав ваш">
+<meta property="og:url" content="https://www.elite-intel.org/uk/FrameShift-Guide-Ships-Builds.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../FrameShift-Guide-Ships-Builds.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Ships-Builds.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Ships-Builds.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Ships-Builds.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/FrameShift-Guide-Ships-Builds.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a><a href="Mobile-HUD.html" class="sub">HUD-застосунок для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Про FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Початок роботи</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Пошук систем і HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Матеріали та інженерія</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub active" aria-current="page">Кораблі та збірки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торгівля й ринкові сповіщення</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Видобуток і бій</a><a href="FrameShift-Guide-Exploration.html" class="sub">Дослідження й екзобіологія</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршрути й носій флоту</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Налаштування й конфіденційність</a><a href="FrameShift-Elite-Intel.html">З Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосове керування</a><a href="FrameShift-HGE-Search.html" class="sub">Пошук HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Деталі збірки</a><a href="FrameShift-Engineering.html" class="sub">Інженерія збірки</a><a href="FrameShift-Saved-Routes.html" class="sub">Збережені маршрути</a><a href="FrameShift-Saved-Places.html" class="sub">Сповіщення й Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Кораблі та збірки</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: кораблі та збірки</h1>
+    </header>
+    <article class="md">
+
+<p><strong>Ships &amp; Builds</strong> у <a href="FrameShift-Command.html">FrameShift Command</a> показує кораблі й модулі на складі, які записав ваш
+журнал гри, і дає планувати й зберігати збірки кораблів. Усе працює офлайн і нічого не змінює в грі: збірка є планом,
+а не вашим кораблем.</p>
+<p>Сторінка має чотири вкладки: <strong>My Fleet</strong>, <strong>Stored Modules</strong>, <strong>Build Planner</strong> і <strong>Saved Builds</strong>.</p>
+<hr>
+<h2 id="мій-флот">Мій флот<a class="anchor" href="#мій-флот" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Ваші кораблі такими, якими журнал бачив їх востаннє. Виберіть корабель, щоб побачити його назву, де його записано
+востаннє, вартість викупу, дальність стрибка і наскільки свіжі дані про оснащення. Корабель, на якому ви давно не
+літали, показує останнє відоме оснащення.</p>
+<ul>
+<li><strong>View Loadout</strong> перелічує всі слоти: модуль, клас і рейтинг, модифікації та вартість.</li>
+<li><strong>Create From Recorded Loadout</strong> створює чернетку в <strong>Build Planner</strong> з корабля в його поточному оснащенні. Це
+найшвидший спосіб спланувати зміни корабля, який у вас є.</li>
+<li><strong>Create Empty Draft</strong> створює чернетку на цьому корпусі без жодного модуля.</li>
+</ul>
+<h3 id="перегляд-моделі-корабля">Перегляд моделі корабля<a class="anchor" href="#перегляд-моделі-корабля" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>View Ship Model</strong> показує ілюстрацію корпусу (<strong>Hull</strong>) або фото (<strong>Photo</strong>). У <strong>3D model &amp; viewer controls</strong>
+можна додати власну 3D-модель: <strong>Import 3D mesh</strong> приймає файл GLB або STL до 25 МБ і менше ніж 400 000 трикутників
+(GLB має містити текстури всередині). Модель зберігається для цього корпусу. Перетягуйте, щоб обертати, прокручуйте,
+щоб масштабувати; <strong>Auto rotate</strong> і <strong>Reset view</strong> роблять решту. <strong>Replace mesh</strong> і <strong>Remove mesh</strong> замінюють або
+прибирають модель.</p>
+<hr>
+<h2 id="модулі-на-складі">Модулі на складі<a class="anchor" href="#модулі-на-складі" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Усі модулі, які журнал записав на складі, зі зазначенням, скільки з них модифіковано і де вони лежать. Фільтруйте за
+<strong>Module Type</strong>, <strong>Size</strong>, <strong>Storage Location</strong> і <strong>Engineering State</strong> або шукайте за назвою.</p>
+<ul>
+<li><strong>Plan Transfer</strong> показує, що включає переміщення. Саме переміщення ви влаштовуєте в грі.</li>
+<li><strong>Use Base Fit In Build Draft</strong> ставить такий самий модуль у відповідний слот вашої чернетки. Копіюється лише
+базовий модуль, без модифікацій.</li>
+</ul>
+<hr>
+<h2 id="планувальник-збірок">Планувальник збірок<a class="anchor" href="#планувальник-збірок" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-build-planner.png" alt="FrameShift Command, Build Planner, Module Configuration"></p>
+<h3 id="покрокове-планування-збірки">Покрокове планування збірки<a class="anchor" href="#покрокове-планування-збірки" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Виберіть <strong>Hull</strong> і впишіть <strong>Build Name</strong>. <strong>Starter Fit</strong> (наприклад, <strong>Exploration</strong> або <strong>Core mining</strong>)
+заповнює розумне оснащення для початку; <strong>Custom</strong> починає з нуля. Зміна корпусу починає нову чернетку.</li>
+<li>У <strong>Build Layout</strong> відкрийте <strong>Core Internals</strong>, <strong>Optional Internals</strong>, <strong>Hardpoints</strong> або <strong>Utility Mounts</strong> і
+клацніть слот.</li>
+<li>У <strong>Module Configuration</strong> виберіть <strong>Compatible module</strong> або <strong>Reuse recorded stored module (base fit only)</strong>.
+Задайте <strong>Power priority</strong>.</li>
+<li>Для модифікацій виберіть <strong>Engineering blueprint</strong>, <strong>Target grade</strong>, <strong>Remaining rolls at target grade</strong> і
+<strong>Experimental effect (materials only)</strong>. Діалог показує <strong>Required Materials</strong> і <strong>Available Engineers For This
+Blueprint &amp; Grade</strong> з кнопкою <strong>Open in Engineering</strong>.</li>
+<li><strong>Find Where To Buy</strong> відкриває <a href="FrameShift-Guide-System-Search.html#%D0%BD%D0%B0%D0%B9%D0%B1%D0%BB%D0%B8%D0%B6%D1%87%D0%B8%D0%B9-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B2%D0%B5%D1%86%D1%8C-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F">пошук оснащення</a>,
+щоб знайти найближчого продавця (для цього в <strong>Settings → Providers &amp; Privacy</strong> має бути ввімкнено Spansh).</li>
+<li>Натисніть <strong>Apply to Draft</strong>. Повторіть для кожного слота.</li>
+<li>Стежте за показниками вгорі: <strong>Shield Estimate</strong>, <strong>Hull Integrity Model</strong>, <strong>Dry Mass</strong>, <strong>Power Usage</strong>,
+<strong>Single Jump Estimate</strong> і <strong>Base Purchase Cost</strong>. У <strong>Build Validation &amp; Material Plan</strong> задайте <strong>Cargo load (t)</strong>
+і <strong>Fuel load (t)</strong> та перевірте, які модулі лишаються під живленням.</li>
+<li>За бажанням запишіть <strong>Role (local label)</strong> і <strong>Notes</strong> у <strong>Build Notes &amp; Role</strong>.</li>
+<li>Натисніть <strong>Save</strong>. Якщо збірка з такою назвою вже є, підтвердьте <strong>Replace Saved Build?</strong></li>
+</ol>
+<p>Чернетка переживає перехід на інші сторінки й перезапуск, але не зберігається, доки ви не натиснете <strong>Save</strong>.</p>
+<blockquote>
+<p><strong>Враховуються лише збережені збірки.</strong> Elite Intel, інженерні цілі й потреби в матеріалах на сторінці Materials
+читають ваші збережені збірки. Незбережена чернетка для них невидима.</p>
+</blockquote>
+<h3 id="підбір-під-дальність-стрибка">Підбір під дальність стрибка<a class="anchor" href="#підбір-під-дальність-стрибка" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Constrained Jump Fit Search</strong> шукає найкращу дальність стрибка, змінюючи лише рушій стрибка (FSD) і силову
+установку. Введіть <strong>Maximum full-fit cost (Cr)</strong> і <strong>Minimum cargo capacity (t)</strong>, натисніть <strong>Find jump fit</strong>,
+потім <strong>Apply candidate to draft</strong> або <strong>Discard candidate</strong>.</p>
+<h3 id="що-моделюється-а-що-ні">Що моделюється, а що ні<a class="anchor" href="#що-моделюється-а-що-ні" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Вартість є базовою ціною з каталогу.</li>
+<li>Модифікації змінюють масу, енергоспоживання й дальність стрибка в показниках. Опори, шкода за секунду, швидкість,
+тепло й вплив експериментальних ефектів на характеристики <strong>NOT MODELLED</strong> (не моделюються).</li>
+<li><strong>Shield Estimate</strong> є повною міцністю щита, а не поточним станом.</li>
+<li>Дані про кораблі й модулі постачаються разом із застосунком і взяті з опублікованих даних Coriolis. Сам Coriolis не
+використовується.</li>
+</ul>
+<hr>
+<h2 id="збережені-збірки">Збережені збірки<a class="anchor" href="#збережені-збірки" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../images/fsc-guide-saved-builds.png" alt="FrameShift Command, Saved Builds, порівняння збірок"></p>
+<p><strong>Saved Build Library</strong> перелічує ваші збірки. Шукайте їх, фільтруйте за кораблем і сортуйте за <strong>Last updated</strong> або
+<strong>Name (A–Z)</strong>. Для вибраної збірки:</p>
+<ul>
+<li><strong>Load Build</strong> відкриває її в Build Planner для змін.</li>
+<li><strong>Duplicate</strong> робить копію, щоб спробувати варіант.</li>
+<li><strong>Engineering Materials Missing</strong> перелічує матеріали, яких вам бракує для її модифікацій.</li>
+<li><strong>Compare With</strong> вибирає другу збірку. <strong>Key Statistics Comparison</strong> показує відмінності поруч.</li>
+<li><strong>Delete</strong> видаляє її після підтвердження.</li>
+</ul>
+<h3 id="імпорт-і-експорт">Імпорт і експорт<a class="anchor" href="#імпорт-і-експорт" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>FrameShift Command читає й записує два формати: <strong>FrameShift JSON</strong> і <strong>SLEF</strong>, формат оснащення, спільний для
+багатьох інструментів Elite (файли до 500 КБ). Скористайтеся <strong>Export FrameShift JSON</strong> або <strong>Export SLEF</strong> на
+збірці, а <strong>Import FrameShift JSON / SLEF</strong> завантажує збірку. Якщо у файлі SLEF кілька оснащень, ви вибираєте одне.
+Імпорт стає незбереженою чернеткою: прочитайте попередження, потім натисніть <strong>Save</strong>, щоб зберегти. Імпорту й
+експорту для Coriolis чи EDSY немає.</p>
+<p>Збірки зберігаються у власній базі даних FrameShift Command, окремий набір для кожного командира.</p>
+<hr>
+<h2 id="з-elite-intel">З Elite Intel<a class="anchor" href="#з-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Виберіть збережену збірку за номером, і VEGA знайде, де купити деталі, яких бракує, прокладе маршрут і триматиме
+список покупок на оверлеї: див. <a href="FrameShift-Ship-Builds.html">Збірки кораблів</a>. Потім запитайте, які інженери потрібні
+збірці: див. <a href="FrameShift-Engineering.html">Інженерія</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="FrameShift-Guide-Materials-Engineering.html"><div class="panel-in"><small>← Назад</small><b>Матеріали та інженерія</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Trade.html"><div class="panel-in"><small>Далі →</small><b>Торгівля й ринкові сповіщення</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#мій-флот" class="h2">Мій флот</a></li><li><a href="#перегляд-моделі-корабля" class="h3">Перегляд моделі корабля</a></li><li><a href="#модулі-на-складі" class="h2">Модулі на складі</a></li><li><a href="#планувальник-збірок" class="h2">Планувальник збірок</a></li><li><a href="#покрокове-планування-збірки" class="h3">Покрокове планування збірки</a></li><li><a href="#підбір-під-дальність-стрибка" class="h3">Підбір під дальність стрибка</a></li><li><a href="#що-моделюється-а-що-ні" class="h3">Що моделюється, а що ні</a></li><li><a href="#збережені-збірки" class="h2">Збережені збірки</a></li><li><a href="#імпорт-і-експорт" class="h3">Імпорт і експорт</a></li><li><a href="#з-elite-intel" class="h2">З Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li><li><a href="Mobile-HUD.html">HUD-застосунок для телефона</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
+</body>
+</html>

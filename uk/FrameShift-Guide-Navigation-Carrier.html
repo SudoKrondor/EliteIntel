@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: планувальник маршрутів і носій флоту · Elite Intel</title>
+<meta name="description" content="Route Planner стежить за нейтронним маршрутом або маршрутом носія флоту, який ви проклали на">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Navigation-Carrier.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:title" content="FrameShift Command: планувальник маршрутів і носій флоту · Elite Intel">
+<meta property="og:description" content="Route Planner стежить за нейтронним маршрутом або маршрутом носія флоту, який ви проклали на">
+<meta property="og:url" content="https://www.elite-intel.org/uk/FrameShift-Guide-Navigation-Carrier.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лабораторія</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../FrameShift-Guide-Navigation-Carrier.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Guide-Navigation-Carrier.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Guide-Navigation-Carrier.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Navigation-Carrier.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/FrameShift-Guide-Navigation-Carrier.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a><a href="Mobile-HUD.html" class="sub">HUD-застосунок для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Про FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Початок роботи</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Пошук систем і HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Матеріали та інженерія</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Кораблі та збірки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торгівля й ринкові сповіщення</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Видобуток і бій</a><a href="FrameShift-Guide-Exploration.html" class="sub">Дослідження й екзобіологія</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub active" aria-current="page">Маршрути й носій флоту</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Налаштування й конфіденційність</a><a href="FrameShift-Elite-Intel.html">З Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосове керування</a><a href="FrameShift-HGE-Search.html" class="sub">Пошук HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Деталі збірки</a><a href="FrameShift-Engineering.html" class="sub">Інженерія збірки</a><a href="FrameShift-Saved-Routes.html" class="sub">Збережені маршрути</a><a href="FrameShift-Saved-Places.html" class="sub">Сповіщення й Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Маршрути й носій флоту</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: планувальник маршрутів і носій флоту</h1>
+    </header>
+    <article class="md">
+
+<p><strong>Route Planner</strong> стежить за нейтронним маршрутом або маршрутом носія флоту, який ви проклали на
+<a href="https://spansh.co.uk">Spansh</a>, зупинка за зупинкою, у міру того як ви прибуваєте. Сторінка <strong>Fleet Carrier</strong> показує
+ваш власний носій: де він, його наступний стрибок і послуги, а також вікно зворотного відліку, яке лишається поверх
+гри. Обидві працюють офлайн, із журналу гри.</p>
+<hr>
+<h2 id="планувальник-маршрутів">Планувальник маршрутів<a class="anchor" href="#планувальник-маршрутів" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Відкрийте в меню <strong>Navigation</strong> (у групі <strong>OPERATIONS</strong>). Сторінка має заголовок <strong>Route Planner</strong>. FrameShift Command
+сам маршрутів не прокладає і ніколи не прокладає їх у грі: він імпортує готовий маршрут зі Spansh і стежить за ним.</p>
+<h3 id="маршрут-зі-spansh">Маршрут зі Spansh<a class="anchor" href="#маршрут-зі-spansh" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>На spansh.co.uk прокладіть маршрут за допомогою <strong>Neutron Plotter</strong> або планувальника <strong>Fleet Carrier</strong>.</li>
+<li>Завантажте готовий маршрут у форматі <strong>JSON</strong>. Саме цей формат і варто використовувати.</li>
+</ol>
+<p>Файл CSV у FrameShift Command теж працює, але лише з англійськими заголовками стовпців, і в ньому немає адрес систем.
+Elite Intel не може вести вас маршрутом без них, тож маршрут, імпортований із CSV, тут можна відстежувати, але не
+пролетіти голосом. Маршрути Galaxy Plotter і списки тіл для дослідження відхиляються: використовуйте експорт Neutron
+Plotter або Fleet Carrier.</p>
+<h3 id="імпорт">Імпорт<a class="anchor" href="#імпорт" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Натисніть <strong>Import Spansh file</strong> і виберіть файл. Він читається на вашому комп&#39;ютері; нічого не йде в мережу. Файл
+може мати до 2 МБ і від 2 до 2000 систем.</li>
+<li>Попередній перегляд <strong>Import route</strong> показує кількість зупинок, початок і кінець, і чи це <strong>Fleet Carrier jumps</strong>,
+чи <strong>Ship waypoints</strong>. Перевірте список <strong>Route stops</strong>.</li>
+<li>За бажанням змініть <strong>Route name</strong>. Спочатку це назва файлу.</li>
+<li>Відкрийте <strong>File details</strong>, щоб прочитати попередження, наприклад, що у файлі CSV немає адрес систем або що у
+файлі немає оцінок тритію.</li>
+<li>Натисніть <strong>Save &amp; track</strong>, щоб одразу стежити за маршрутом, або <strong>Save for later</strong>, щоб лишити поточний маршрут.
+<strong>Cancel import</strong> відкидає імпорт.</li>
+</ol>
+<p><img src="../images/fsc-guide-route-planner.png" alt="Route Planner відстежує маршрут носія"></p>
+<h3 id="збережені-маршрути">Збережені маршрути<a class="anchor" href="#збережені-маршрути" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Список <strong>Saved routes</strong> зберігає до 20 маршрутів (показує <strong>N / 20</strong>), кожен із позначкою <strong>Tracking</strong>, <strong>Paused</strong>,
+<strong>Completed</strong> або <strong>Saved</strong>. Клацніть маршрут, щоб переглянути його. Це не змінює маршрут, за яким ви летите: <strong>Show
+tracking route</strong> повертає до нього. Щоб летіти маршрутом, який ви переглядаєте, натисніть <strong>Track route</strong> (або
+<strong>Resume route</strong>, якщо його призупинено, <strong>Restart route</strong>, якщо його завершено).</p>
+<p>У <strong>Route actions</strong> маршрут можна перейменувати (<strong>Rename</strong>), експортувати у файл (<strong>Export</strong>) або видалити
+(<strong>Delete</strong>). Маршрут, за яким ви стежите, видалити не можна.</p>
+<h3 id="політ-за-маршрутом">Політ за маршрутом<a class="anchor" href="#політ-за-маршрутом" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Трекер показує великим шрифтом <strong>NEXT SYSTEM</strong>, скільки зупинок ви вже пройшли і скільки світлових років лишилося.
+Прогрес просувається сам щоразу, коли ви прибуваєте в наступну систему.</p>
+<ul>
+<li><strong>Copy next system</strong> копіює назву наступної системи в буфер обміну, щоб вставити її в галактичну карту. Кожен рядок
+<strong>Route stops</strong> має власну кнопку копіювання.</li>
+<li><strong>Pause</strong> зупиняє стеження. Маршрут зберігає своє місце.</li>
+<li><strong>Mark reached</strong> зараховує наступну зупинку як пройдену. Користуйтеся цим, лише коли прибуття пропущено.</li>
+<li>У <strong>Route actions</strong> під час стеження: <strong>Previous stop</strong> повертає на одну зупинку назад, а <strong>Correct next stop</strong> із
+<strong>Set next stop</strong> переносить вас на будь-яку зупинку зі списку.</li>
+</ul>
+<p>Маршрут прив&#39;язаний до корабля чи носія, для якого його спланували. Якщо ви пересядете, сторінка про це скаже:
+поверніться, щоб продовжити стеження. Нейтронні маршрути перелічують точки маршруту, а не кожен стрибок, а дані про
+тритій у маршруті носія є оцінками з файлу, а не вмістом вашого бака.</p>
+<h3 id="навігаційний-hud-лише-windows">Навігаційний HUD (лише Windows)<a class="anchor" href="#навігаційний-hud-лише-windows" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Кнопка-шестерня поруч з <strong>Import Spansh file</strong> відкриває налаштування <strong>Navigation HUD</strong>. Navigation HUD є невеликим
+вікном, яке лишається поверх гри й показує наступну систему і ваш прогрес. Він працює лише у Windows. У Linux його
+елементи керування сірі.</p>
+<ul>
+<li><strong>Show HUD</strong> вмикає його. <strong>Lock position and size</strong> і <strong>Click through</strong> дають мишці доступ до гри. <strong>Recover /
+unlock HUD</strong> повертає його в центр екрана, якщо ви його загубили.</li>
+<li><strong>Mode</strong>: <strong>Minimal navigation</strong>, <strong>Neutron / ship navigation</strong> (додає буст, стан FSD, дозаправку й нейтронні
+зупинки) або <strong>Fleet Carrier navigation</strong> (додає зворотний відлік до відльоту й оцінку тритію).</li>
+<li>Повзунки задають прозорість, масштаб, розмір шрифту й розмір вікна.</li>
+<li><strong>Optional global shortcuts</strong>: увімкніть <strong>Enable global shortcuts</strong>, щоб ховати й показувати його клавішами
+Ctrl+Alt+N і копіювати наступну систему клавішами Ctrl+Alt+C. Можна вибрати інші клавіші з Ctrl+Alt.</li>
+</ul>
+<p>Грайте у вікні без рамок або у віконному режимі: ексклюзивний повноекранний режим може його ховати.</p>
+<hr>
+<h2 id="носій-флоту">Носій флоту<a class="anchor" href="#носій-флоту" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Сторінка <strong>Fleet Carrier</strong> показує ваш носій флоту таким, яким його востаннє записав журнал гри. Якщо там написано
+<strong>No owned carrier recorded</strong>, відкрийте один раз у грі екран керування носієм. Носії ескадрилей і носії, на яких ви
+лише стикувалися, не показуються.</p>
+<ul>
+<li><strong>Overview</strong>: назва носія, позивний і розташування, <strong>Scheduled jump</strong> із живим зворотним відліком і <strong>Copy
+destination</strong>, далі <strong>Tritium</strong>, <strong>Free capacity</strong>, <strong>Docking access</strong> і основні послуги.</li>
+<li><strong>Services</strong>: усі послуги носія, кожна <strong>Active</strong>, <strong>Suspended</strong> або <strong>Not installed</strong>.</li>
+<li><strong>Jump history</strong>: ваші останні 50 стрибків, кожен <strong>Requested</strong>, <strong>Cancelled</strong> або <strong>Confirmed</strong>.</li>
+</ul>
+<p>Усе тут є останнім записаним станом. Зворотний відлік триває й після закриття гри, але нуль на лічильнику не
+означає, що носій стрибнув: сторінка чекає, доки гра повідомить про стрибок. Зміни, зроблені, поки FrameShift
+Command не працював, з&#39;являються, щойно гра їх запише, наприклад, коли ви наступного разу відкриєте керування носієм.</p>
+<h3 id="оверлей-зворотного-відліку-стрибка">Оверлей зворотного відліку стрибка<a class="anchor" href="#оверлей-зворотного-відліку-стрибка" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Позначте <strong>Show jump overlay</strong> унизу сторінки. Невелике вікно показує <strong>JUMP IN</strong> зі зворотним відліком, пунктом
+призначення й часом відльоту. Воно лишається поверх усього, незалежно від того, чи запущено гру. Працює у Windows і
+Linux, хоча примітка на сторінці згадує лише Windows.</p>
+<p><img src="../images/fsc-guide-carrier-overlay.png" alt="Оверлей зворотного відліку стрибка носія поверх гри"></p>
+<p>Перетягуйте його за заголовок, щоб перемістити. Натисніть <strong>Overlay settings</strong> на сторінці, щоб налаштувати:</p>
+<ul>
+<li><strong>Lock position</strong> і <strong>Click through to game</strong> (кнопки оверлея не працюють, поки цей режим увімкнено).</li>
+<li><strong>Show services</strong>: додає плитки Repair, Refuel, Rearm і Market.</li>
+<li><strong>Width</strong>, <strong>Text size</strong> і <strong>Background opacity</strong>.</li>
+<li><strong>Top right</strong> / <strong>Bottom right</strong>: прикріплює його до цього кута свого екрана.</li>
+<li><strong>Unlock and recenter overlay</strong>: повертає його, якщо він загубився або заблокований.</li>
+</ul>
+<p>Хрестик × на оверлеї ховає його. Грайте у вікні без рамок або у віконному режимі: ексклюзивний повноекранний режим
+може його ховати.</p>
+<hr>
+<h2 id="з-elite-intel">З Elite Intel<a class="anchor" href="#з-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel перелічує маршрути носія й нейтронні маршрути, які ви зберегли в Route Planner, і веде вас тим, який ви
+виберете, а FrameShift Command тим часом стежить за ним. Див. <a href="FrameShift-Saved-Routes.html">Збережені маршрути</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="FrameShift-Guide-Exploration.html"><div class="panel-in"><small>← Назад</small><b>Дослідження й екзобіологія</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Powerplay.html"><div class="panel-in"><small>Далі →</small><b>Powerplay</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#планувальник-маршрутів" class="h2">Планувальник маршрутів</a></li><li><a href="#маршрут-зі-spansh" class="h3">Маршрут зі Spansh</a></li><li><a href="#імпорт" class="h3">Імпорт</a></li><li><a href="#збережені-маршрути" class="h3">Збережені маршрути</a></li><li><a href="#політ-за-маршрутом" class="h3">Політ за маршрутом</a></li><li><a href="#навігаційний-hud-лише-windows" class="h3">Навігаційний HUD (лише Windows)</a></li><li><a href="#носій-флоту" class="h2">Носій флоту</a></li><li><a href="#оверлей-зворотного-відліку-стрибка" class="h3">Оверлей зворотного відліку стрибка</a></li><li><a href="#з-elite-intel" class="h2">З Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li><li><a href="Mobile-HUD.html">HUD-застосунок для телефона</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
+</body>
+</html>

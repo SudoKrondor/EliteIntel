@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command : paramètres, voix et confidentialité · Elite Intel</title>
+<meta name="description" content="FrameShift Command fonctionne à partir du journal du jeu, sur votre ordinateur. Tout ce qui va en ligne, et tout ce">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Guide-Settings.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Guide-Settings.html">
+<meta property="og:title" content="FrameShift Command : paramètres, voix et confidentialité · Elite Intel">
+<meta property="og:description" content="FrameShift Command fonctionne à partir du journal du jeu, sur votre ordinateur. Tout ce qui va en ligne, et tout ce">
+<meta property="og:url" content="https://www.elite-intel.org/fr/FrameShift-Guide-Settings.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../FrameShift-Guide-Settings.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/FrameShift-Guide-Settings.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Guide-Settings.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Guide-Settings.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Guide-Settings.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub active" aria-current="page">Paramètres et confidentialité</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Paramètres et confidentialité</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command : paramètres, voix et confidentialité</h1>
+    </header>
+    <article class="md">
+
+<p>FrameShift Command fonctionne à partir du journal du jeu, sur votre ordinateur. Tout ce qui va en ligne, et tout ce
+qu&#39;il dit à voix haute, est quelque chose que vous activez ici. Cette page passe en revue les <strong>Paramètres</strong>, les
+annonces vocales, la page Recherche IA, et ce qui quitte votre ordinateur, et quand.</p>
+<hr>
+<h2 id="les-sections-des-paramètres">Les sections des paramètres<a class="anchor" href="#les-sections-des-paramètres" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Ce qu&#39;elle contient</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Connexion au journal</strong></td>
+<td>Le dossier des journaux : <strong>Parcourir</strong>, <strong>Importer et surveiller</strong>, <strong>Déconnecter</strong>. Voir <a href="FrameShift-Guide-Getting-Started.html#connecter-le-journal-du-jeu">Premiers pas</a>.</td>
+</tr>
+<tr>
+<td><strong>Affichage et rejeu</strong></td>
+<td><strong>Taille de texte</strong>, <strong>Disposition de la navigation</strong>, <strong>Interface compacte</strong>, <strong>Toujours au premier plan (cette session)</strong> et le rejeu simulé.</td>
+</tr>
+<tr>
+<td><strong>Notifications et superposition</strong></td>
+<td>Où s&#39;affichent les fenêtres de découverte, pendant combien de temps, et de quels types. Voir plus bas.</td>
+</tr>
+<tr>
+<td><strong>HUD tactique — expérimental</strong></td>
+<td>Le HUD dessiné par-dessus votre cockpit. Voir <a href="FrameShift-Guide-Tactical-HUD.html">HUD tactique</a>.</td>
+</tr>
+<tr>
+<td><strong>Langue et voix</strong></td>
+<td>Langue de l&#39;application et langue des annonces. Voir <a href="FrameShift-Guide-Getting-Started.html#langue">Premiers pas</a>.</td>
+</tr>
+<tr>
+<td><strong>Annonces vocales</strong></td>
+<td>Le moteur vocal, les voix et ce qui est prononcé. Voir plus bas.</td>
+</tr>
+<tr>
+<td><strong>Services et confidentialité</strong></td>
+<td>Chaque service en ligne, avec son propre interrupteur. Voir plus bas.</td>
+</tr>
+<tr>
+<td><strong>Intégrations</strong></td>
+<td>La connexion à Elite Intel. Voir la fin de cette page.</td>
+</tr>
+<tr>
+<td><strong>Données et mises à jour</strong></td>
+<td><strong>Exporter une sauvegarde SQLite</strong>, <strong>Lire les diagnostics</strong> et les mises à jour. Voir <a href="FrameShift-Guide-Getting-Started.html#vos-donn%C3%A9es">Premiers pas</a>.</td>
+</tr>
+</tbody></table>
+<p><strong>Toujours au premier plan (cette session)</strong> garde FrameShift Command au-dessus des autres fenêtres jusqu&#39;à ce que
+vous le fermiez ; ce réglage n&#39;est pas enregistré.</p>
+<hr>
+<h2 id="notifications-et-superposition">Notifications et superposition<a class="anchor" href="#notifications-et-superposition" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Ces réglages décident comment s&#39;affichent les avis de découverte et d&#39;arrivée. Sans fenêtres contextuelles, les avis
+vont quand même dans les Découvertes du système actuel du
+<a href="FrameShift-Guide-Dashboard.html#d%C3%A9couvertes-du-syst%C3%A8me-actuel">tableau de bord</a>.</p>
+<p><strong>Affichage des fenêtres contextuelles</strong></p>
+<ul>
+<li><strong>Destination des notifications :</strong> <strong>FrameShift Command uniquement</strong> (par défaut), <strong>Superposition en jeu
+d&#39;Elite Dangerous uniquement</strong>, <strong>Application et superposition en jeu</strong> ou <strong>Fenêtres contextuelles désactivées</strong>.</li>
+<li><strong>Durée des fenêtres contextuelles :</strong> 3, 5 ou 10 secondes. <strong>Émettre un seul son de notification :</strong> désactivé
+par défaut.</li>
+</ul>
+<p><strong>Alertes de découverte</strong></p>
+<ul>
+<li><strong>Catégories de notifications :</strong> <strong>Exobiologie</strong>, <strong>Minage</strong>, <strong>HGE</strong>, <strong>Powerplay</strong>, <strong>Combat</strong>, <strong>Navigation</strong>.
+En désactiver une arrête les nouveaux avis de ce type, à la fois les fenêtres contextuelles et l&#39;historique.</li>
+<li><strong>Afficher les cartes de collecte d&#39;échantillons :</strong> une carte pour chaque échantillon génétique, avec la
+progression et la valeur estimée.</li>
+</ul>
+<p><strong>Superposition en jeu</strong> (Windows uniquement)</p>
+<ul>
+<li>Affiche les cartes par-dessus le jeu. Choisissez d&#39;abord une destination qui inclut la superposition en jeu ;
+réglez ensuite <strong>Écran</strong> (<strong>Automatique — client du jeu</strong> trouve l&#39;écran où se trouve le jeu), <strong>Position</strong>,
+<strong>Taille des fenêtres contextuelles</strong> et <strong>Opacité</strong>.</li>
+<li>La ligne d&#39;état vous dit si FrameShift Command voit le jeu. Les cartes ne s&#39;affichent que lorsque le jeu est au
+premier plan. <strong>Tester la superposition</strong> envoie une carte de test : revenez dans le jeu dans les 30 secondes pour
+la voir.</li>
+<li>Jouez en mode sans bordure ou fenêtré. Le plein écran exclusif peut masquer les cartes.</li>
+</ul>
+<p>Sous Linux, les options de superposition en jeu sont grisées, et les avis ne s&#39;affichent que dans FrameShift Command.</p>
+<hr>
+<h2 id="annonces-vocales">Annonces vocales<a class="anchor" href="#annonces-vocales" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>FrameShift Command peut prononcer ses avis : HGE, exobiologie, points chauds de minage, et plus encore. Il utilise
+Supertonic, les mêmes 45 voix qu&#39;Elite Intel, générées sur votre propre ordinateur. Rien n&#39;est envoyé en ligne pour
+parler.</p>
+<h3 id="installer-le-moteur-vocal">Installer le moteur vocal<a class="anchor" href="#installer-le-moteur-vocal" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Le moteur vocal n&#39;est pas inclus dans le programme d&#39;installation. Installez-le une fois, dans <strong>Paramètres →
+Annonces vocales</strong> :</p>
+<ol>
+<li>Sous Linux, la page n&#39;affiche que <strong>Installer le moteur vocal</strong> tant que ce n&#39;est pas fait ; les réglages de voix
+apparaissent ensuite. Sous Windows, ouvrez l&#39;onglet <strong>Bibliothèque de voix</strong>.</li>
+<li>Appuyez sur <strong>Télécharger et installer Supertonic</strong> (environ 155 Mo). Les fichiers sont téléchargés, vérifiés et
+décompressés.</li>
+<li>Quand la case indique <strong>Vérifié et installé</strong>, c&#39;est terminé. Tout fonctionne hors ligne à partir de là.</li>
+</ol>
+<p>Pas d&#39;internet sur le PC de jeu ? <strong>Importer les archives d&#39;origine</strong> accepte à la place les deux fichiers de
+téléchargement d&#39;origine.</p>
+<h3 id="les-onglets">Les onglets<a class="anchor" href="#les-onglets" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Général :</strong> <strong>Activer les annonces vocales</strong> (désactivé tant que vous ne l&#39;activez pas). <strong>Niveau d&#39;annonce</strong>
+choisit <strong>Découvertes et échantillons importants</strong> (par défaut) ou <strong>Toutes les catégories activées</strong>. Aussi
+<strong>Volume vocal principal</strong>, <strong>Débit vocal global</strong>, <strong>Masquer les annonces répétées pendant cette visite du
+système</strong>, et <strong>Tester une annonce</strong>.</li>
+<li><strong>Attribution des voix :</strong> quatre catégories, chacune avec sa voix, son volume, son débit et ses interrupteurs :<ul>
+<li><strong>HGE :</strong> <strong>HGE confirmés</strong>, <strong>Opportunités HGE prévues</strong>, <strong>Signaux confirmés sur le point d&#39;expirer</strong>.</li>
+<li><strong>Exobiologie :</strong> <strong>Signaux biologiques</strong>, <strong>Échantillons génétiques</strong>, <strong>Analyse terminée</strong>, <strong>Découvertes de
+grande valeur</strong>.</li>
+<li><strong>Minage :</strong> <strong>Points chauds confirmés</strong>, <strong>Réserves vierges confirmées</strong>, <strong>Gisements signalés par la
+communauté</strong>.</li>
+<li><strong>Autres :</strong> événements Powerplay, alertes du cockpit de combat et guidage de navigation. Désactivé par défaut.</li>
+</ul>
+</li>
+<li><strong>Bibliothèque de voix :</strong> parcourez les 45 voix, <strong>Écouter l&#39;exemple</strong> pour en entendre une, et attribuez-la à une
+catégorie.</li>
+<li><strong>Avancé :</strong> threads du processeur, cache audio, et <strong>Choisir le dossier de stockage du modèle</strong> pour garder les
+voix ailleurs.</li>
+</ul>
+<p><strong>Arrêter la lecture</strong>, en haut, coupe aussitôt la parole. Les <strong>Catégories de notifications</strong> ci-dessus s&#39;appliquent
+toujours : un type désactivé là n&#39;est pas prononcé non plus.</p>
+<h3 id="où-va-le-son">Où va le son<a class="anchor" href="#où-va-le-son" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Windows :</strong> <strong>Périphérique de sortie vocale</strong> choisit la sortie, ou <strong>Sortie par défaut de Windows</strong>. Si le
+périphérique choisi disparaît, la parole s&#39;arrête jusqu&#39;à ce que vous en choisissiez un autre.</li>
+<li><strong>Linux :</strong> la parole sort sur la sortie par défaut de votre système, via PipeWire ou PulseAudio (ou ALSA, où le
+curseur de volume n&#39;a aucun effet). Dirigez-la dans vos paramètres de son.</li>
+</ul>
+<p>Avec Elite Intel connecté, VEGA peut prononcer ces lignes à la place : voir <a href="#avec-elite-intel">Avec Elite Intel</a>.</p>
+<hr>
+<h2 id="services-et-confidentialité">Services et confidentialité<a class="anchor" href="#services-et-confidentialité" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Chaque service en ligne a son propre interrupteur dans <strong>Paramètres → Services et confidentialité</strong>, et tous sont
+désactivés au départ. Aucun ne tourne pendant le rejeu simulé. Les données communautaires peuvent être dépassées :
+FrameShift Command indique quand chaque rapport a été fait.</p>
+<ul>
+<li><strong>EDSM :</strong> <strong>Autoriser les recherches de systèmes EDSM</strong>. Détails des stations et des systèmes depuis EDSM,
+utilisés par la Recherche de systèmes, la Recherche d&#39;HGE, Missions, Exploration et le tableau de bord.</li>
+<li><strong>Spansh :</strong> <strong>Autoriser les recherches de proximité Spansh</strong>. Recherches autour d&#39;un système : stations, services,
+marchés, candidats HGE et points chauds de minage.</li>
+<li><strong>Renseignements Powerplay :</strong> <strong>Activer les données communautaires EliteHub</strong> ajoute les données Powerplay
+d&#39;EliteHub à la page Powerplay. Une clé EliteHub est facultative.</li>
+<li><strong>Renseignements exobiologiques :</strong> <strong>Autoriser les recherches de systèmes Canonn en lecture seule</strong> ajoute les
+observations communautaires de vie de Canonn.</li>
+<li><strong>Assistant OpenAI :</strong> pour la Recherche IA, voir plus bas.</li>
+<li><strong>EDData</strong> n&#39;est pas ici : son interrupteur, <strong>Autoriser les requêtes EDData (système et filtres)</strong>, se trouve sur
+la page <a href="FrameShift-Guide-Trade.html">Marchandises</a>.</li>
+</ul>
+<hr>
+<h2 id="recherche-ia">Recherche IA<a class="anchor" href="#recherche-ia" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>La Recherche IA répond à des questions sur vos propres enregistrements : vos vaisseaux, matériaux, ingénieurs,
+missions et configurations enregistrées. Elle peut aussi vous ébaucher une configuration de vaisseau. Elle utilise
+OpenAI avec votre propre clé, et vous payez OpenAI pour ce que vous utilisez. Tout le reste de FrameShift Command
+fonctionne sans elle.</p>
+<h3 id="la-configurer">La configurer<a class="anchor" href="#la-configurer" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Obtenez une clé API auprès d&#39;OpenAI.</li>
+<li>Ouvrez <strong>Paramètres → Services et confidentialité → Assistant OpenAI</strong>.</li>
+<li>Activez <strong>Autoriser le partage à la demande du contexte du commandant avec l&#39;IA</strong>.</li>
+<li>Collez la clé dans <strong>Clé API</strong> et appuyez sur <strong>Enregistrer la clé de façon sécurisée</strong>. L&#39;état passe à <strong>Clé
+configurée</strong>.</li>
+<li>Choisissez un <strong>Modèle</strong>. <strong>Supprimer la clé</strong> efface de nouveau la clé.</li>
+</ol>
+<h3 id="poser-une-question">Poser une question<a class="anchor" href="#poser-une-question" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Ouvrez <strong>Recherche IA</strong> depuis le menu, ou écrivez dans la zone du tableau de bord. Saisissez une question et
+appuyez sur la flèche. Les réponses sont construites à partir de ce que votre journal a enregistré, plus les rapports
+communautaires déjà enregistrés depuis les services que vous avez activés. La Recherche IA ne consulte rien en direct,
+vérifiez donc les prix et les stocks dans le jeu. La conversation n&#39;est pas enregistrée : elle s&#39;efface quand vous
+changez de commandant.</p>
+<h3 id="ébaucher-une-configuration">Ébaucher une configuration<a class="anchor" href="#ébaucher-une-configuration" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Demandez un vaisseau pour une tâche, comme l&#39;exploration ou le minage de cœur. Une réponse peut contenir jusqu&#39;à trois
+cartes <strong>Brouillon de départ</strong>, avec le coût, la portée de saut, la soute et l&#39;énergie. <strong>Appliquer le brouillon au
+planificateur</strong> ouvre le brouillon dans <a href="FrameShift-Guide-Ships-Builds.html">Vaisseaux et configurations</a>, où le
+planificateur calcule les vraies valeurs. Rien n&#39;est enregistré tant que vous ne l&#39;enregistrez pas. Vérifiez les
+ingénieurs et les stocks avant d&#39;acheter.</p>
+<h3 id="ce-qui-est-envoyé">Ce qui est envoyé<a class="anchor" href="#ce-qui-est-envoyé" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Uniquement quand vous appuyez sur envoyer : votre question, et les enregistrements que l&#39;IA demande à FrameShift
+Command, comme votre système actuel, vos matériaux, vaisseaux, ingénieurs, missions et vos configurations
+enregistrées récentes. Votre nom d&#39;utilisateur est retiré des chemins de fichiers. OpenAI reçoit la consigne de ne pas
+conserver la requête. Aucune requête n&#39;est jamais envoyée à cause d&#39;un événement survenu dans le jeu.</p>
+<hr>
+<h2 id="ce-qui-quitte-votre-ordinateur">Ce qui quitte votre ordinateur<a class="anchor" href="#ce-qui-quitte-votre-ordinateur" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Rien n&#39;est envoyé depuis votre journal : ni le journal, ni le nom de votre commandant, ni votre historique. Il n&#39;y a
+aucun envoi vers Inara ou EDDN.</p>
+<table>
+<thead>
+<tr>
+<th>Interrupteur</th>
+<th>Ce qui est envoyé</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vérifier automatiquement les mises à jour</strong> (activé dès le départ)</td>
+<td>Une requête vers la page des versions sur GitHub ; aucune donnée de commandant</td>
+<td>Au démarrage puis toutes les six heures ; le téléchargement seulement quand vous appuyez sur <strong>Mettre à jour maintenant</strong></td>
+</tr>
+<tr>
+<td><strong>Autoriser les recherches de systèmes EDSM</strong></td>
+<td>Les noms des systèmes que vous recherchez</td>
+<td>Quand vous cherchez ; quand vous arrivez dans un système ; en arrière-plan pour les systèmes d&#39;un itinéraire tracé</td>
+</tr>
+<tr>
+<td><strong>Autoriser les recherches de proximité Spansh</strong></td>
+<td>Le système autour duquel vous cherchez, la portée et vos filtres</td>
+<td>Quand vous cherchez ; aussi après chaque saut, pour les candidats HGE et les points chauds de minage proches de vous</td>
+</tr>
+<tr>
+<td><strong>Activer les données communautaires EliteHub</strong></td>
+<td>Les noms de systèmes, la puissance et l&#39;état que vous avez choisis</td>
+<td>Quand vous cherchez, et avec l&#39;<strong>Actualisation automatique de Powerplay</strong>, qui réutilise les résultats pendant dix minutes</td>
+</tr>
+<tr>
+<td><strong>Autoriser les recherches de systèmes Canonn en lecture seule</strong></td>
+<td>Le nom du système où vous êtes</td>
+<td>À l&#39;arrivée, ou quand vous appuyez sur <strong>Actualiser les données communautaires</strong></td>
+</tr>
+<tr>
+<td><strong>Autoriser les requêtes EDData</strong> (page Marchandises)</td>
+<td>Un nom de système, la marchandise et la portée</td>
+<td>Quand vous cherchez des marchés avec EDData</td>
+</tr>
+<tr>
+<td><strong>Autoriser le partage à la demande du contexte du commandant avec l&#39;IA</strong></td>
+<td>Votre question et les enregistrements que l&#39;IA demande</td>
+<td>Uniquement quand vous envoyez une question</td>
+</tr>
+<tr>
+<td><strong>Télécharger et installer Supertonic</strong></td>
+<td>Un téléchargement normal depuis GitHub</td>
+<td>Uniquement quand vous appuyez dessus</td>
+</tr>
+<tr>
+<td><strong>Activer la connexion Elite Intel</strong></td>
+<td>Des commandes de page et des lignes à prononcer, uniquement à l&#39;intérieur de votre ordinateur</td>
+<td>Tant que la connexion est active</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="avec-elite-intel">Avec Elite Intel<a class="anchor" href="#avec-elite-intel" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Paramètres → Intégrations → Elite Intel</strong> relie FrameShift Command à Elite Intel qui tourne sur le même ordinateur.
+Activez <strong>Activer la connexion Elite Intel</strong>, et VEGA peut ouvrir les pages de FrameShift Command, activer et
+désactiver son HUD tactique, et utiliser vos configurations, itinéraires et cibles Powerplay enregistrés. Avec les
+annonces vocales activées et <strong>Parler via Elite Intel</strong> activé, VEGA prononce les annonces de FrameShift Command avec
+la voix de votre vaisseau, et les deux applications ne parlent donc jamais en même temps. Voir
+<a href="FrameShift-Elite-Intel.html">FrameShift Command avec Elite Intel</a> et <a href="FrameShift-Voice-Control.html">Commande vocale</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="FrameShift-Guide-Tactical-HUD.html"><div class="panel-in"><small>← Précédent</small><b>HUD tactique</b></div></a>
+      <a class="panel next" href="FrameShift-Elite-Intel.html"><div class="panel-in"><small>Suivant →</small><b>Avec Elite Intel</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#les-sections-des-paramètres" class="h2">Les sections des paramètres</a></li><li><a href="#notifications-et-superposition" class="h2">Notifications et superposition</a></li><li><a href="#annonces-vocales" class="h2">Annonces vocales</a></li><li><a href="#installer-le-moteur-vocal" class="h3">Installer le moteur vocal</a></li><li><a href="#les-onglets" class="h3">Les onglets</a></li><li><a href="#où-va-le-son" class="h3">Où va le son</a></li><li><a href="#services-et-confidentialité" class="h2">Services et confidentialité</a></li><li><a href="#recherche-ia" class="h2">Recherche IA</a></li><li><a href="#la-configurer" class="h3">La configurer</a></li><li><a href="#poser-une-question" class="h3">Poser une question</a></li><li><a href="#ébaucher-une-configuration" class="h3">Ébaucher une configuration</a></li><li><a href="#ce-qui-est-envoyé" class="h3">Ce qui est envoyé</a></li><li><a href="#ce-qui-quitte-votre-ordinateur" class="h2">Ce qui quitte votre ordinateur</a></li><li><a href="#avec-elite-intel" class="h2">Avec Elite Intel</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command · Elite Intel</title>
+<meta name="description" content="una app de escritorio de acompañamiento para Elite Dangerous: Odyssey, creada por Dominik Hajdek. Lee los diarios">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/FrameShift-Command.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Command.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Command.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Command.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Command.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Command.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Command.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Command.html">
+<meta property="og:title" content="FrameShift Command · Elite Intel">
+<meta property="og:description" content="una app de escritorio de acompañamiento para Elite Dangerous: Odyssey, creada por Dominik Hajdek. Lee los diarios">
+<meta property="og:url" content="https://www.elite-intel.org/es/FrameShift-Command.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../FrameShift-Command.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Command.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/FrameShift-Command.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Command.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/FrameShift-Command.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Descargar</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menú">
+    <input class="nav-filter" type="search" placeholder="Filtrar páginas" aria-label="Filtrar páginas">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Instalación</a><a href="UI.html">Interfaz</a><a href="UI-Vega-Tab.html" class="sub">Pestaña Vega</a><a href="UI-Commander-Tab.html" class="sub">Pestaña Comandante</a><a href="UI-Color-Themes.html" class="sub">Temas de color</a><a href="UI-Actions-Tab.html" class="sub">Pestaña Acciones</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Pestaña Servicios</a><a href="UI-Jukebox-Tab.html" class="sub">Pestaña Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Pestaña Estadísticas</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">App de HUD para el teléfono</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html" class="active" aria-current="page">Acerca de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Primeros pasos</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Panel</a><a href="FrameShift-Guide-System-Search.html" class="sub">Búsqueda de sistemas y HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materiales e ingeniería</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Naves y configuraciones</a><a href="FrameShift-Guide-Trade.html" class="sub">Comercio y alertas de mercado</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minería y combate</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploración y exobiología</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Rutas y portanaves</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD táctico</a><a href="FrameShift-Guide-Settings.html" class="sub">Ajustes y privacidad</a><a href="FrameShift-Elite-Intel.html">Con Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Control por voz</a><a href="FrameShift-HGE-Search.html" class="sub">Búsqueda de HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Piezas de configuraciones</a><a href="FrameShift-Engineering.html" class="sub">Ingeniería de configuraciones</a><a href="FrameShift-Saved-Routes.html" class="sub">Rutas guardadas</a><a href="FrameShift-Saved-Places.html" class="sub">Alertas y Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Laboratorio LLM</summary><div class="grp"><a href="installing-local-llms.html">Elegir tu LLM</a><a href="cloud-llm-options.html" class="sub">LLM en la nube</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Servidor Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>¿Cómo hago...?</summary><div class="grp"><a href="General-Operation.html">Operación general</a><a href="AllCommands.html">Todos los comandos</a><a href="Obscure-System-Commands.html">Comandos del sistema</a><a href="Custom-Commands.html">Crear tus propios comandos</a><a href="TradeRoutePlotting.html">Comercio y beneficio</a><a href="Search-galaxy-with-EliteIntel.html">Explorar la galaxia</a><a href="Discovery-Assistance.html">Exploración &amp; Exobiología</a><a href="Colonisation.html">Colonización</a><a href="Navigation-Assistance.html">Navegación</a><a href="Pirate-Massacre-Mission-Tracking.html">Misiones pirata</a><a href="../test/index.html">Prueba de la Academia</a></div></details>
+    <details class="sec-comm"><summary>Comunidad</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">¿Nuevo en Matrix? Empieza aquí</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Política de privacidad</a><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a><a href="Contact.html">Contactar al desarrollador</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Acerca de FrameShift Command</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command</h1>
+    </header>
+    <article class="md">
+
+<p><img src="../images/frameshift-command.png" class="inline" height="20" alt="FrameShift Command"> <strong>FrameShift Command</strong> es
+una app de escritorio de acompañamiento para <em>Elite Dangerous: Odyssey</em>, creada por <strong>Dominik Hajdek</strong>. Lee los diarios
+del juego y los convierte en un espacio de trabajo con lo que tu comandante tiene, sabe y ha planeado: materiales e
+ingeniería, naves y configuraciones guardadas, misiones, mercados, minería, combate, exploración y exobiología, rutas,
+tu portanaves y Powerplay. También dibuja su propio <strong>HUD táctico</strong> sobre el juego. Funciona en Windows y Linux.</p>
+<p>FrameShift Command funciona por sí solo. Además es la app asociada de Elite Intel: usa las dos y Vega puede abrir sus
+páginas y volar los planes que hagas en él. Consulta <a href="FrameShift-Elite-Intel.html">FrameShift Command con Elite Intel</a>.</p>
+<p><img src="../images/fsc-dashboard.png" alt="Panel de FrameShift Command"></p>
+<hr>
+<h2 id="conseguir-frameshift-command">Conseguir FrameShift Command<a class="anchor" href="#conseguir-frameshift-command" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Descárgalo de la página de versiones de Dominik:
+<strong><a href="https://github.com/Domo1702/frameshift-command-releases">github.com/Domo1702/frameshift-command-releases</a></strong></p>
+<ul>
+<li><strong>Windows:</strong> el instalador <code>.exe</code>. FrameShift Command se actualiza solo desde dentro de la app.</li>
+<li><strong>Linux:</strong> <code>.deb</code>, <code>.rpm</code> o AppImage. Encuentra la carpeta de diarios de una instalación de Steam/Proton, incluido
+Steam en Flatpak. Para actualizar, instala el paquete más nuevo de la misma página.</li>
+</ul>
+<p>En el primer arranque ofrece importar los diarios que encontró, y después sigue el juego en directo. Consulta
+<a href="FrameShift-Guide-Getting-Started.html">Primeros pasos</a>.</p>
+<hr>
+<h2 id="qué-hace">Qué hace<a class="anchor" href="#qué-hace" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué sirve</th>
+<th>Guía</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Panel</strong></td>
+<td>Tu comandante, tu nave, el sistema y la estación actuales de un vistazo, y lo que ha aparecido en esta visita.</td>
+<td><a href="FrameShift-Guide-Dashboard.html">Panel</a></td>
+</tr>
+<tr>
+<td><strong>Búsqueda de sistemas</strong>, <strong>Buscador de HGE</strong>, <strong>Mapa galáctico</strong></td>
+<td>Busca sistemas, estaciones, servicios y vendedores de módulos. Encuentra dónde deberían caer las emisiones de alto grado.</td>
+<td><a href="FrameShift-Guide-System-Search.html">Búsqueda de sistemas</a></td>
+</tr>
+<tr>
+<td><strong>Materiales</strong>, <strong>Ingeniería</strong></td>
+<td>Tus existencias de materiales, dónde conseguirlos, intercambios, progreso y desbloqueos de ingenieros, planes de planos.</td>
+<td><a href="FrameShift-Guide-Materials-Engineering.html">Materiales e ingeniería</a></td>
+</tr>
+<tr>
+<td><strong>Naves y configuraciones</strong></td>
+<td>Tu flota y tus módulos almacenados. Planifica, guarda y compara configuraciones.</td>
+<td><a href="FrameShift-Guide-Ships-Builds.html">Naves y configuraciones</a></td>
+</tr>
+<tr>
+<td><strong>Mercancías</strong>, <strong>Alertas del mercado</strong>, <strong>Misiones</strong></td>
+<td>Comprar, vender, rutas comerciales, avisos cuando un mercado coincide, tus misiones y sus paradas.</td>
+<td><a href="FrameShift-Guide-Trade.html">Comercio</a></td>
+</tr>
+<tr>
+<td><strong>Minería</strong>, <strong>Operaciones de combate</strong></td>
+<td>Cabinas de minería y combate en directo, con totales de la sesión. Búsqueda de puntos calientes.</td>
+<td><a href="FrameShift-Guide-Mining-Combat.html">Minería y combate</a></td>
+</tr>
+<tr>
+<td><strong>Exploración</strong></td>
+<td>Cuerpos, escaneos, la ruta, predicciones y muestras de exobiología, lo que valen tus datos.</td>
+<td><a href="FrameShift-Guide-Exploration.html">Exploración</a></td>
+</tr>
+<tr>
+<td><strong>Navegación</strong>, <strong>Transportador de flota</strong></td>
+<td>Sigue una ruta de portanaves o de neutrones de Spansh. La cuenta atrás del salto de tu portanaves.</td>
+<td><a href="FrameShift-Guide-Navigation-Carrier.html">Rutas y portanaves</a></td>
+</tr>
+<tr>
+<td><strong>Powerplay</strong></td>
+<td>Tu juramento, rango y méritos. Sistemas objetivo. Inteligencia de la comunidad.</td>
+<td><a href="FrameShift-Guide-Powerplay.html">Powerplay</a></td>
+</tr>
+<tr>
+<td><strong>HUD táctico</strong></td>
+<td>El overlay propio de FrameShift Command dentro del juego, y sus otros overlays.</td>
+<td><a href="FrameShift-Guide-Tactical-HUD.html">HUD táctico</a></td>
+</tr>
+<tr>
+<td><strong>Ajustes</strong>, <strong>Búsqueda con IA</strong></td>
+<td>Idiomas, avisos de voz, servicios en línea y lo que se les envía.</td>
+<td><a href="FrameShift-Guide-Settings.html">Ajustes, voz y privacidad</a></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="tus-datos-siguen-siendo-tuyos">Tus datos siguen siendo tuyos<a class="anchor" href="#tus-datos-siguen-siendo-tuyos" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>FrameShift Command solo lee tus diarios: nunca los modifica y nunca los sube. Todo lo que registra funciona sin
+conexión. Los servicios en línea que puede usar (EDSM, Spansh, Canonn, EliteHub, EDData y OpenAI para su Búsqueda
+con IA) están todos desactivados hasta que tú los activas, y a cada uno se le envía solo lo que necesita su
+búsqueda. Lo único que hace en línea desde el principio es comprobar si hay una versión nueva. Consulta
+<a href="FrameShift-Guide-Settings.html#qu%C3%A9-sale-de-tu-ordenador">Qué sale de tu ordenador</a>.</p>
+<hr>
+<h2 id="idiomas">Idiomas<a class="anchor" href="#idiomas" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>FrameShift Command está en inglés, francés, alemán, español, ruso y portugués de Brasil. Puede seguir el idioma
+del juego, el de tu ordenador o uno que elijas, y puede hablar en un idioma distinto del que muestra. Las
+traducciones son nuevas: si una palabra suena mal, dilo.</p>
+<hr>
+<h2 id="ayuda-y-comentarios">Ayuda y comentarios<a class="anchor" href="#ayuda-y-comentarios" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>FrameShift Command:</strong> <a href="https://github.com/Domo1702/frameshift-command-releases">la página de versiones de Dominik</a>.</li>
+<li><strong>Elite Intel, o las dos apps juntas:</strong> nuestro <a href="https://app.element.io/#/room/#krondor:matrix.org">chat de Matrix</a>.
+Cuando informes de un problema con las dos, di qué versión de cada app usas.</li>
+</ul>
+<blockquote>
+<p>Elite Dangerous y sus recursos pertenecen a Frontier Developments. FrameShift Command es una app de
+acompañamiento independiente, igual que Elite Intel.</p>
+</blockquote>
+
+    </article>
+    <nav class="pager" aria-label="Anterior / Siguiente">
+      <a class="panel prev" href="Mobile-HUD.html"><div class="panel-in"><small>← Anterior</small><b>App de HUD para el teléfono</b></div></a>
+      <a class="panel next" href="FrameShift-Guide-Getting-Started.html"><div class="panel-in"><small>Siguiente →</small><b>Primeros pasos</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="En esta página">
+    <h4>En esta página</h4>
+    <ol><li><a href="#conseguir-frameshift-command" class="h2">Conseguir FrameShift Command</a></li><li><a href="#qué-hace" class="h2">Qué hace</a></li><li><a href="#tus-datos-siguen-siendo-tuyos" class="h2">Tus datos siguen siendo tuyos</a></li><li><a href="#idiomas" class="h2">Idiomas</a></li><li><a href="#ayuda-y-comentarios" class="h2">Ayuda y comentarios</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
+</body>
+</html>

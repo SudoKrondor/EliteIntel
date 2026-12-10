@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameShift Command: голосовое управление · Elite Intel</title>
+<meta name="description" content="Когда FrameShift Command подключён, его страницы можно открывать, не отпуская джойстик, а">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/FrameShift-Voice-Control.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/FrameShift-Voice-Control.html">
+<meta property="og:title" content="FrameShift Command: голосовое управление · Elite Intel">
+<meta property="og:description" content="Когда FrameShift Command подключён, его страницы можно открывать, не отпуская джойстик, а">
+<meta property="og:url" content="https://www.elite-intel.org/ru/FrameShift-Voice-Control.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-fs" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs active">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../FrameShift-Voice-Control.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/FrameShift-Voice-Control.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/FrameShift-Voice-Control.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/FrameShift-Voice-Control.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/FrameShift-Voice-Control.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs" open><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub active" aria-current="page">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="FrameShift-Command.html">FrameShift Command</a><span>/</span><span class="here">Голосовое управление</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">FrameShift Command</span>
+      <h1>FrameShift Command: голосовое управление</h1>
+    </header>
+    <article class="md">
+
+<p>Когда <a href="FrameShift-Elite-Intel.html">FrameShift Command подключён</a>, его страницы можно открывать, не отпуская джойстик, а
+его тактический HUD можно включать и выключать.</p>
+<hr>
+<h2 id="открыть-страницу-или-вкладку">Открыть страницу или вкладку<a class="anchor" href="#открыть-страницу-или-вкладку" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Назовите страницу и скажите «фреймшифт», чтобы «Вега» поняла, о каком приложении речь:</p>
+<ul>
+<li><em>«Открой материалы во фреймшифте.»</em></li>
+<li><em>«Открой вкладку произведённые во фреймшифте.»</em></li>
+<li><em>«Переключи фреймшифт на планировщик модификаций.»</em></li>
+<li><em>«Открой поиск HGE во фреймшифте.»</em></li>
+</ul>
+<p>FrameShift Command переходит на эту страницу, а «Вега» говорит, какую открыла. Назовите вкладку, и страница
+откроется на ней. Назовите только страницу, и она откроется на той вкладке, где была в последний раз.</p>
+<p><img src="../images/fsc-materials-tab.png" alt="FrameShift Command, Материалы, Произведённые"></p>
+<p>Страницы, которые можно открыть:</p>
+<table>
+<thead>
+<tr>
+<th>Страница</th>
+<th>Вкладки, которые можно назвать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Панель</td>
+<td></td>
+</tr>
+<tr>
+<td>Поиск систем</td>
+<td></td>
+</tr>
+<tr>
+<td>Поиск HGE</td>
+<td></td>
+</tr>
+<tr>
+<td>Миссии</td>
+<td></td>
+</tr>
+<tr>
+<td>Материалы</td>
+<td>Сырьё, Произведённые, Закодированные, Планировщик обмена</td>
+</tr>
+<tr>
+<td>Товары</td>
+<td>Купить, Продать, Торговые маршруты, Мой груз</td>
+</tr>
+<tr>
+<td>Модификации</td>
+<td>Обзор, Планировщик модификаций, Дерево доступа, Закреплённые чертежи</td>
+</tr>
+<tr>
+<td>Корабли и сборки</td>
+<td>Мой флот, Модули на хранении, Планировщик сборок, Сохранённые сборки</td>
+</tr>
+<tr>
+<td>Добыча</td>
+<td></td>
+</tr>
+<tr>
+<td>Боевые операции</td>
+<td></td>
+</tr>
+<tr>
+<td>Планировщик маршрута</td>
+<td></td>
+</tr>
+<tr>
+<td>Исследование</td>
+<td>Обзор, Активный маршрут, Система и тела, Экзобиология</td>
+</tr>
+<tr>
+<td>Powerplay</td>
+<td></td>
+</tr>
+<tr>
+<td>Флотоносец</td>
+<td>Обзор, Услуги, История прыжков</td>
+</tr>
+<tr>
+<td>Поиск с ИИ</td>
+<td></td>
+</tr>
+<tr>
+<td>Оповещения рынка</td>
+<td></td>
+</tr>
+<tr>
+<td>Карта галактики</td>
+<td></td>
+</tr>
+<tr>
+<td>Настройки</td>
+<td>Тактический HUD</td>
+</tr>
+</tbody></table>
+<p>Называйте страницу так, как её показывает FrameShift Command, на его собственном языке. FrameShift Command сообщает
+Elite Intel свои страницы при каждом подключении и ещё раз, когда вы меняете его язык, поэтому страницу, добавленную
+в новой версии FrameShift Command, можно открыть без обновления Elite Intel.</p>
+<hr>
+<h2 id="включить-или-выключить-тактический-hud">Включить или выключить тактический HUD<a class="anchor" href="#включить-или-выключить-тактический-hud" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>У FrameShift Command есть собственный внутриигровой оверлей, <a href="FrameShift-Guide-Tactical-HUD.html">тактический HUD</a>. Его
+можно выключить или вернуть:</p>
+<ul>
+<li><em>«Выключи худ фреймшифта.»</em> / <em>«Скрой тактический худ.»</em> / <em>«Спрячь худ фреймшифта.»</em></li>
+<li><em>«Включи худ фреймшифта.»</em> / <em>«Покажи тактический худ.»</em> / <em>«Верни худ фреймшифта.»</em></li>
+</ul>
+<p>Это то же самое, что переключатель <strong>Включить тактический HUD</strong> на странице тактического HUD во FrameShift Command,
+и этот переключатель следует тому, что вы сказали. Речь обо всём HUD целиком: какие карточки он показывает и где, вы
+настраиваете во FrameShift Command. Собственный <a href="UI-HUD-Overlay.html">HUD-оверлей</a> Elite Intel устроен отдельно, и
+<em>«покажи оверлей»</em> и <em>«скрой оверлей»</em> по-прежнему действуют только на него.</p>
+<table>
+<thead>
+<tr>
+<th>Вы слышите</th>
+<th>Что это значит</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«HUD FrameShift включён»</td>
+<td>Он включён и рисуется.</td>
+</tr>
+<tr>
+<td>«HUD FrameShift включён. Он появится, как только этот экран это позволит»</td>
+<td>Он включён, но на этом экране скрыт, например на карте галактики. Он вернётся, когда вы уйдёте с этого экрана.</td>
+</tr>
+<tr>
+<td>«…экстренное скрытие всё ещё держит его за экраном»</td>
+<td>Включение HUD снимает и экстренное скрытие FrameShift Command, но на этот раз не получилось. Нажмите <strong>Возобновить, когда возможно</strong> в разделе <strong>Видимость</strong> настроек его тактического HUD.</td>
+</tr>
+<tr>
+<td>«HUD FrameShift ещё не готов»</td>
+<td>FrameShift Command ещё запускается. Попробуйте чуть позже.</td>
+</tr>
+</tbody></table>
+<p><img src="../images/fsc-tactical-hud.png" alt="Тактический HUD FrameShift Command"></p>
+<hr>
+<h2 id="если-не-работает">Если не работает<a class="anchor" href="#если-не-работает" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Вы слышите</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«FrameShift не подключён»</td>
+<td>Запустите FrameShift Command и проверьте <strong>Настройки → Интеграции → Elite Intel</strong>.</td>
+</tr>
+<tr>
+<td>«FrameShift не ответил»</td>
+<td>FrameShift Command занят или завис. Попробуйте ещё раз. Если это повторяется, перезапустите его.</td>
+</tr>
+<tr>
+<td>«Во FrameShift нет такой страницы»</td>
+<td>Этой страницы или вкладки нет в вашей версии FrameShift Command. Посмотрите в таблице выше или в самом приложении.</td>
+</tr>
+<tr>
+<td>«FrameShift не смог открыть…»</td>
+<td>FrameShift Command отказал. Причину он показывает на своём экране.</td>
+</tr>
+</tbody></table>
+<p>Чтобы «Вега» озвучивала оповещения FrameShift Command, см.
+<a href="FrameShift-Elite-Intel.html#%D0%BE%D0%B4%D0%B8%D0%BD-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81-%D0%B4%D0%BB%D1%8F-%D0%BE%D0%B1%D0%BE%D0%B8%D1%85-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9">Один голос для обоих приложений</a>.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="FrameShift-Elite-Intel.html"><div class="panel-in"><small>← Назад</small><b>Вместе с Elite Intel</b></div></a>
+      <a class="panel next" href="FrameShift-HGE-Search.html"><div class="panel-in"><small>Далее →</small><b>Поиск HGE</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#открыть-страницу-или-вкладку" class="h2">Открыть страницу или вкладку</a></li><li><a href="#включить-или-выключить-тактический-hud" class="h2">Включить или выключить тактический HUD</a></li><li><a href="#если-не-работает" class="h2">Если не работает</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>
