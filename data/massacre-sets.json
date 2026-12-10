@@ -1217,10 +1217,10 @@
       "reporters": 1,
       "lastSeen": "2026-04-30",
       "resourceSites": {
-        "standard": 5,
-        "low": 6,
-        "high": 4,
-        "hazardous": 2
+        "standard": 10,
+        "low": 12,
+        "high": 8,
+        "hazardous": 4
       },
       "indexed": true
     },
@@ -1483,10 +1483,10 @@
       "reporters": 1,
       "lastSeen": "2026-12-02",
       "resourceSites": {
-        "standard": 1,
-        "low": 7,
-        "high": 6,
-        "hazardous": 5
+        "standard": 3,
+        "low": 21,
+        "high": 18,
+        "hazardous": 15
       },
       "indexed": true
     },
@@ -1607,10 +1607,10 @@
       "reporters": 2,
       "lastSeen": "2026-03-28",
       "resourceSites": {
-        "standard": 1,
-        "low": 7,
-        "high": 6,
-        "hazardous": 5
+        "standard": 3,
+        "low": 21,
+        "high": 18,
+        "hazardous": 15
       },
       "indexed": true
     },
