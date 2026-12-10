@@ -32,7 +32,7 @@ comms_local: Local
 
 fleet_eyebrow: La flotte
 fleet_title: Trois applis. *Un cockpit.*
-fleet_lede: Elite Intel est prêt à voler dès aujourd'hui. Elite Intel 2.0 apporte deux compagnons : un écran de cockpit sur votre téléphone, et FrameShift Command pour planifier sur un écran pendant que vous pilotez à la voix.
+fleet_lede: Elite Intel V1.2 est prêt à voler dès aujourd'hui. Elite Intel V2.0 arrive très bientôt et apporte deux compagnons : un écran de cockpit sur votre téléphone, et FrameShift Command pour planifier sur un écran pendant que vous pilotez à la voix.
 soon_badge: Bientôt
 soon_more: Arrive avec la 2.0
 chip_linux_short: Linux

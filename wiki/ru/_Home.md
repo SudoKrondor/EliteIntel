@@ -32,7 +32,7 @@ comms_local: Локально
 
 fleet_eyebrow: Флот
 fleet_title: Три приложения. *Один кокпит.*
-fleet_lede: Elite Intel готов к полёту уже сегодня. Elite Intel 2.0 добавит двух спутников: дисплей кокпита на вашем телефоне и FrameShift Command, чтобы планировать на одном экране, пока вы летаете голосом.
+fleet_lede: Elite Intel V1.2 готов к полёту уже сегодня. Elite Intel V2.0 выйдет совсем скоро и добавит двух спутников: дисплей кокпита на вашем телефоне и FrameShift Command, чтобы планировать на одном экране, пока вы летаете голосом.
 soon_badge: Скоро
 soon_more: Выйдет с версией 2.0
 chip_linux_short: Linux

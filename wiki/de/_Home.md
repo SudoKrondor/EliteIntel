@@ -32,7 +32,7 @@ comms_local: Lokal
 
 fleet_eyebrow: Die Flotte
 fleet_title: Drei Apps. *Ein Cockpit.*
-fleet_lede: Elite Intel fliegt schon heute. Mit Elite Intel 2.0 kommen zwei Begleiter dazu: ein Cockpit-Display auf deinem Handy und FrameShift Command, mit dem du auf einem Bildschirm planst, während du per Stimme fliegst.
+fleet_lede: Elite Intel V1.2 fliegt schon heute. Elite Intel V2.0 erscheint schon sehr bald und bringt zwei Begleiter mit: ein Cockpit-Display auf deinem Handy und FrameShift Command, mit dem du auf einem Bildschirm planst, während du per Stimme fliegst.
 soon_badge: Demnächst
 soon_more: Kommt mit 2.0
 chip_linux_short: Linux
