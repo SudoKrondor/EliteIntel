@@ -148,12 +148,8 @@ rocm-smi
 
 **En veille (aucun modèle chargé) :**
 
-![rocm-smi output with no model running](images/rocm-smi-without-game-running-example.png)
-
 En veille, le GPU consomme une puissance minimale (~9W), les horloges sont proches du plancher, et l'utilisation de la VRAM est faible (~44%).
 
 **Sous charge (modèle + jeu en cours simultanément) :**
 
-![rocm-smi output with Elite Dangerous and EliteIntel running](images/rocm-smi-with-game-and-Elite-Intel-running-example.png)
-
-Sous charge combinée, vous devriez observer une augmentation significative de l'utilisation de la VRAM (71% dans cet exemple), une hausse de l'utilisation du GPU et une augmentation de la consommation électrique (~147W). Cela confirme que le modèle réside en VRAM et que l'inférence s'exécute sur le GPU.
+Sous charge combinée, vous devriez observer une augmentation significative de l'utilisation de la VRAM (jusqu'à environ 71%), une hausse de l'utilisation du GPU et une augmentation de la consommation électrique (~147W). Cela confirme que le modèle réside en VRAM et que l'inférence s'exécute sur le GPU.

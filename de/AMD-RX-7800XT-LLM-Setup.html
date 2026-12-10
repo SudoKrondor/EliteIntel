@@ -181,11 +181,9 @@ source ~/.config/fish/config.fish
 <pre><code class="language-bash">rocm-smi
 </code></pre>
 <p><strong>Im Leerlauf (kein Modell geladen):</strong></p>
-<p><img src="../images/rocm-smi-without-game-running-example.png" alt="rocm-smi-Ausgabe ohne laufendes Modell"></p>
 <p>Im Leerlauf zieht die GPU minimale Leistung (<del>9 W), Taktraten liegen nahe dem Minimum und die VRAM-Nutzung ist gering (</del>44 %).</p>
 <p><strong>Unter Last (Modell und Spiel laufen gleichzeitig):</strong></p>
-<p><img src="../images/rocm-smi-with-game-and-Elite-Intel-running-example.png" alt="rocm-smi-Ausgabe mit laufendem Elite Dangerous und EliteIntel"></p>
-<p>Unter kombinierter Last sollte die VRAM-Nutzung deutlich ansteigen (in diesem Beispiel 71 %), die GPU-Auslastung zunehmen und die Leistungsaufnahme entsprechend steigen (~147 W). Dies bestätigt, dass das Modell im VRAM liegt und Inferenz auf der GPU ausgeführt wird.</p>
+<p>Unter kombinierter Last sollte die VRAM-Nutzung deutlich ansteigen (auf etwa 71 %), die GPU-Auslastung zunehmen und die Leistungsaufnahme entsprechend steigen (~147 W). Dies bestätigt, dass das Modell im VRAM liegt und Inferenz auf der GPU ausgeführt wird.</p>
 
     </article>
     <nav class="pager" aria-label="Zurück / Weiter">

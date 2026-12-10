@@ -109,6 +109,13 @@ const SECTIONS = [
     ] },
 ];
 
+// One build.js serves every branch, and a branch may not hold every page (the production
+// site has no FrameShift Command or phone HUD pages until 2.0 ships). A page with no English
+// .md drops out of the sidebar, footer and home page; a section left with no pages drops out too.
+const HAS_PAGE = p => fs.existsSync(path.join(WIKI_DIR, `${p}.md`));
+for (const s of SECTIONS) s.pages = s.pages.filter(p => !Array.isArray(p) || HAS_PAGE(p[0]));
+for (let i = SECTIONS.length - 1; i >= 0; i--) if (!SECTIONS[i].pages.some(Array.isArray)) SECTIONS.splice(i, 1);
+
 // Pages that exist but are not in the sidebar still need a section for colour and breadcrumbs.
 const EXTRA_SECTION = { 'Customizing-your-AI': 'ei' };
 
@@ -546,13 +553,13 @@ function footer(ctx) {
         <a class="wordmark" href="${href('Home')}"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
         <p class="foot-tag">${esc(nav.footer_tagline)}</p>
       </div>
-      ${col('Elite Intel', ['Installation', 'UI', 'AllCommands', 'Mobile-HUD'].map(p => li(href(p), label(p))))}
+      ${col('Elite Intel', ['Installation', 'UI', 'AllCommands', 'Mobile-HUD'].filter(HAS_PAGE).map(p => li(href(p), label(p))))}
       ${col(nav.section_lab, ['installing-local-llms', 'Install-LM-Studio-Linux', 'Install-LM-Studio-Windows', 'AMD-RX-7800XT-LLM-Setup'].map(p => li(href(p), label(p))))}
       ${col(nav.section_community, [
           li(LINKS.matrix, stripEmoji(nav.link_matrix)), li(href('Matrix-How-To'), label('Matrix-How-To')),
           li(LINKS.youtube, stripEmoji(nav.link_youtube)), li(LINKS.github, stripEmoji(nav.link_github)),
           li(LINKS.patreon, nav.link_patreon), li(LINKS.donate, nav.link_donate)])}
-      ${col(nav.footer_legal, ['Privacy', 'Mobile-HUD-Privacy', 'Contact'].map(p => li(href(p), label(p))))}
+      ${col(nav.footer_legal, ['Privacy', 'Mobile-HUD-Privacy', 'Contact'].filter(HAS_PAGE).map(p => li(href(p), label(p))))}
     </div>
     <div class="foot-base">
       <span>${esc(nav.footer_note)}</span>
@@ -679,6 +686,19 @@ function renderHome(ctx) {
     const img = p => `${assetBase}images/${p}`;
     const page = 'Home';
     const canonical = locale.urlBase;
+    // The phone HUD and FrameShift Command cards link to their pages. On a branch without those
+    // pages (production before 2.0) they still show, unlinked, with a "coming soon" tag.
+    const hasHud = HAS_PAGE('Mobile-HUD');
+    const hasFs  = HAS_PAGE('FrameShift-Command');
+    const partnerCard = (to, colour, inner) => HAS_PAGE(to)
+        ? `<a class="panel${colour ? ' ' + colour : ''} app-card${colour ? ' ' + colour : ''} reveal" href="${href(to)}"><div class="panel-in">${inner}
+      </div></a>`
+        : `<div class="panel${colour ? ' ' + colour : ''} app-card${colour ? ' ' + colour : ''} soon reveal"><div class="panel-in">${inner}
+      </div></div>`;
+    const soonTag = to => HAS_PAGE(to) ? '' : `<span class="soon-tag">${esc(h.soon_badge)}</span>`;
+    const more = (to, text) => HAS_PAGE(to)
+        ? `<span class="more">${esc(text)}</span>`
+        : `<span class="more soon">${esc(h.soon_more)}</span>`;
 
     const chips = list => list.map(([c, k]) => `<span class="chip${c ? ' ' + c : ''}">${esc(h[k])}</span>`).join('');
     const comms = [1, 2, 3, 4, 5, 6].map(n => {
@@ -740,7 +760,7 @@ ${header(ctx, { page, section: null, solid: false, menuTarget: '.main-nav' })}
       <div class="platforms">
         <span class="chip green"><span class="dot"></span>${esc(h.chip_linux)}</span>
         <span class="chip"><span class="dot"></span>${esc(h.chip_windows)}</span>
-        <span class="chip"><span class="dot"></span>${esc(h.chip_android)}</span>
+        ${hasHud ? `<span class="chip"><span class="dot"></span>${esc(h.chip_android)}</span>` : ''}
         <span class="chip"><span class="dot"></span>${esc(h.chip_languages)}</span>
       </div>
     </div>
@@ -773,7 +793,7 @@ ${header(ctx, { page, section: null, solid: false, menuTarget: '.main-nav' })}
     </div>
     <div class="fleet">
       <a class="panel app-card reveal" href="${href('Installation')}"><div class="panel-in">
-        <div class="shot"><img src="${img('V2.0.png')}" alt="${esc(h.app_ei_alt)}" loading="lazy"></div>
+        <div class="shot"><img src="${img('app_ei_shot' in h ? h.app_ei_shot : 'V2.0.png')}" alt="${esc(h.app_ei_alt)}" loading="lazy"></div>
         <div class="body">
           <span class="ver">${esc(h.app_ei_ver)}</span>
           <h3>Elite <em>Intel</em></h3>
@@ -782,27 +802,25 @@ ${header(ctx, { page, section: null, solid: false, menuTarget: '.main-nav' })}
           <span class="more">${esc(h.app_ei_more)}</span>
         </div>
       </div></a>
-      <a class="panel app-card reveal" href="${href('Mobile-HUD')}"><div class="panel-in">
-        <div class="shot phone"><img src="${img('mobile-hud-landscape.png')}" alt="${esc(h.app_hud_alt)}" loading="lazy"></div>
+      ${partnerCard('Mobile-HUD', '', `
+        <div class="shot phone"><img src="${img('mobile-hud-landscape.png')}" alt="${esc(h.app_hud_alt)}" loading="lazy">${soonTag('Mobile-HUD')}</div>
         <div class="body">
           <span class="ver">${esc(h.app_hud_ver)}</span>
           <h3>Elite Intel <em>HUD</em></h3>
           <p>${esc(h.app_hud_text)}</p>
           <div class="chips">${chips([['green', 'chip_android_version'], ['', 'chip_display_only']])}</div>
-          <span class="more">${esc(h.app_hud_more)}</span>
-        </div>
-      </div></a>
-      <a class="panel orange app-card orange reveal" href="${href('FrameShift-Command')}"><div class="panel-in">
-        <div class="shot"><img src="${img('fsc-dashboard.png')}" alt="${esc(h.app_fs_alt)}" loading="lazy"></div>
+          ${more('Mobile-HUD', h.app_hud_more)}
+        </div>`)}
+      ${partnerCard('FrameShift-Command', 'orange', `
+        <div class="shot"><img src="${img('fsc-dashboard.png')}" alt="${esc(h.app_fs_alt)}" loading="lazy">${soonTag('FrameShift-Command')}</div>
         <div class="body">
           <span class="ver">${esc(h.app_fs_ver)}</span>
           <h3>FrameShift <em>Command</em></h3>
           <p>${esc(h.app_fs_text)}</p>
           <span class="by">${esc(h.app_fs_by)}</span>
           <div class="chips">${chips([['orange', 'chip_linux_short'], ['orange', 'chip_windows']])}</div>
-          <span class="more">${esc(h.app_fs_more)}</span>
-        </div>
-      </div></a>
+          ${more('FrameShift-Command', h.app_fs_more)}
+        </div>`)}
     </div>
 
     <div class="together reveal">
@@ -815,9 +833,11 @@ ${header(ctx, { page, section: null, solid: false, menuTarget: '.main-nav' })}
           <li>${inline(h.together_3)}</li>
           <li>${inline(h.together_4)}</li>
         </ul>
-        <p class="together-note">${esc(h.together_note)} <a href="${href('FrameShift-Command')}">${esc(h.together_link)}</a></p>
+        <p class="together-note">${esc(h.together_note)} ${hasFs
+            ? `<a href="${href('FrameShift-Command')}">${esc(h.together_link)}</a>`
+            : `<span class="soon-note">${esc(h.soon_more)}</span>`}</p>
       </div>
-      <div class="panel orange together-shot"><div class="panel-in"><img src="${img('fsc-and-ei-side-by-side.png')}" alt="${esc(h.together_alt)}" loading="lazy"></div></div>
+      <div class="panel orange together-shot"><div class="panel-in"><img src="${img('fsc-and-ei-side-by-side.png')}" alt="${esc(h.together_alt)}" loading="lazy">${soonTag('FrameShift-Command')}</div></div>
     </div>
   </div>
 </section>

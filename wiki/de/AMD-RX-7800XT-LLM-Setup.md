@@ -148,12 +148,8 @@ rocm-smi
 
 **Im Leerlauf (kein Modell geladen):**
 
-![rocm-smi-Ausgabe ohne laufendes Modell](images/rocm-smi-without-game-running-example.png)
-
 Im Leerlauf zieht die GPU minimale Leistung (~9 W), Taktraten liegen nahe dem Minimum und die VRAM-Nutzung ist gering (~44 %).
 
 **Unter Last (Modell und Spiel laufen gleichzeitig):**
 
-![rocm-smi-Ausgabe mit laufendem Elite Dangerous und EliteIntel](images/rocm-smi-with-game-and-Elite-Intel-running-example.png)
-
-Unter kombinierter Last sollte die VRAM-Nutzung deutlich ansteigen (in diesem Beispiel 71 %), die GPU-Auslastung zunehmen und die Leistungsaufnahme entsprechend steigen (~147 W). Dies bestätigt, dass das Modell im VRAM liegt und Inferenz auf der GPU ausgeführt wird.
+Unter kombinierter Last sollte die VRAM-Nutzung deutlich ansteigen (auf etwa 71 %), die GPU-Auslastung zunehmen und die Leistungsaufnahme entsprechend steigen (~147 W). Dies bestätigt, dass das Modell im VRAM liegt und Inferenz auf der GPU ausgeführt wird.

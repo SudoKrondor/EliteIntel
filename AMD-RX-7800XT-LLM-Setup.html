@@ -180,11 +180,9 @@ source ~/.config/fish/config.fish
 <pre><code class="language-bash">rocm-smi
 </code></pre>
 <p><strong>Idle (no model loaded):</strong></p>
-<p><img src="images/rocm-smi-without-game-running-example.png" alt="rocm-smi output with no model running"></p>
 <p>At idle the GPU draws minimal power (<del>9W), clocks are near-floor, and VRAM usage is low (</del>44%).</p>
 <p><strong>Under load (model + game running simultaneously):</strong></p>
-<p><img src="images/rocm-smi-with-game-and-Elite-Intel-running-example.png" alt="rocm-smi output with Elite Dangerous and EliteIntel running"></p>
-<p>Under combined load you should see VRAM usage climb significantly (71% in this example), GPU utilisation rise, and power draw increase accordingly (~147W). This confirms the model is resident in VRAM and inference is running on the GPU.</p>
+<p>Under combined load you should see VRAM usage climb significantly (to around 71%), GPU utilisation rise, and power draw increase accordingly (~147W). This confirms the model is resident in VRAM and inference is running on the GPU.</p>
 
     </article>
     <nav class="pager" aria-label="Previous / Next">

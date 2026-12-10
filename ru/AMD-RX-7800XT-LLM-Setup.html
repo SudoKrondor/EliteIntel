@@ -181,11 +181,9 @@ source ~/.config/fish/config.fish
 <pre><code class="language-bash">rocm-smi
 </code></pre>
 <p><strong>В режиме ожидания (модель не загружена):</strong></p>
-<p><img src="../images/rocm-smi-without-game-running-example.png" alt="rocm-smi output with no model running"></p>
 <p>В режиме ожидания GPU потребляет минимум энергии (<del>9 Вт), тактовые частоты близки к минимуму, использование VRAM невысокое (</del>44%).</p>
 <p><strong>Под нагрузкой (модель и игра запущены одновременно):</strong></p>
-<p><img src="../images/rocm-smi-with-game-and-Elite-Intel-running-example.png" alt="rocm-smi output with Elite Dangerous and EliteIntel running"></p>
-<p>При совокупной нагрузке использование VRAM должно заметно вырасти (71% в данном примере), утилизация GPU — увеличиться, а энергопотребление — возрасти (~147 Вт). Это подтверждает, что модель находится в VRAM и инференс выполняется на GPU.</p>
+<p>При совокупной нагрузке использование VRAM должно заметно вырасти (примерно до 71%), утилизация GPU — увеличиться, а энергопотребление — возрасти (~147 Вт). Это подтверждает, что модель находится в VRAM и инференс выполняется на GPU.</p>
 
     </article>
     <nav class="pager" aria-label="Назад / Далее">

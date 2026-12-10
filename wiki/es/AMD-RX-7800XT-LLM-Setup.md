@@ -148,12 +148,8 @@ rocm-smi
 
 **En reposo (sin modelo cargado):**
 
-![rocm-smi output with no model running](images/rocm-smi-without-game-running-example.png)
-
 En reposo, la GPU consume una potencia mínima (~9 W), los relojes están cerca del mínimo y el uso de VRAM es bajo (~44%).
 
 **Bajo carga (modelo y juego ejecutándose simultáneamente):**
 
-![rocm-smi output with Elite Dangerous and EliteIntel running](images/rocm-smi-with-game-and-Elite-Intel-running-example.png)
-
-Bajo carga combinada deberías ver cómo el uso de VRAM aumenta significativamente (71% en este ejemplo), sube la utilización de la GPU y el consumo de energía crece proporcionalmente (~147 W). Esto confirma que el modelo reside en la VRAM y que la inferencia se está ejecutando en la GPU.
+Bajo carga combinada deberías ver cómo el uso de VRAM aumenta significativamente (hasta alrededor del 71%), sube la utilización de la GPU y el consumo de energía crece proporcionalmente (~147 W). Esto confirma que el modelo reside en la VRAM y que la inferencia se está ejecutando en la GPU.

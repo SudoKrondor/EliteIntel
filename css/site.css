@@ -331,6 +331,15 @@ section { padding: 110px 0; position: relative; }
 .app-card .more { font: 700 13px/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; }
 .app-card.orange .more, .app-card.orange h3 em { color: var(--orange); }
 .app-card h3 em { font-style: normal; color: var(--cyan); }
+/* A partner app not out yet (the production site before 2.0): shown, not linked, tagged "coming soon". */
+.app-card.soon { cursor: default; }
+.app-card.soon .shot img { filter: saturate(.55) brightness(.6); }
+.app-card.soon:hover .shot img { transform: none; }
+.soon-tag { position: absolute; top: 14px; right: 14px; padding: 7px 12px; font: 700 12px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); background: rgba(2, 6, 11, .88); border: 1px solid currentColor; box-shadow: 0 0 18px rgba(0, 200, 255, .25); }
+.app-card.orange .soon-tag, .together-shot .soon-tag { color: var(--orange); box-shadow: 0 0 18px rgba(255, 129, 0, .25); }
+.app-card .more.soon { color: var(--dim); }
+.soon-note { font: 700 13px/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); white-space: nowrap; }
+.together-shot .panel-in { position: relative; }
 .by { font-size: 14px; color: var(--dim); }
 
 /* ── capability grid ── */
