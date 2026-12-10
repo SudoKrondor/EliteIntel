@@ -1,0 +1,1 @@
+Novo: um botão de voz para a IA da sua nave, entre os cartões e a conversa (acima da conversa na horizontal). Falando com as mãos livres, toque para fazer a IA dormir ou acordar. Com apertar para falar, segure enquanto fala no microfone do PC. O celular nunca escuta. Requer uma versão de teste atualizada do Elite Intel 2.0 no PC; com uma mais antiga o botão não aparece.

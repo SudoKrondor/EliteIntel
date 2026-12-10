@@ -34,6 +34,12 @@ object Motion {
     /** The reconnecting strip over the cockpit while a dropped link is tried again. */
     const val RECONNECTING_PERIOD = 1.8f
 
+    /** The voice button breathing while VEGA sleeps. */
+    const val VOICE_ASLEEP_PERIOD = 4.0f
+
+    /** The light that runs along the voice button's foot. */
+    const val VOICE_TICKS_PERIOD = 2.9f
+
     /** The ambient sweep line, top to bottom. */
     const val SWEEP_PERIOD = 9.0f
 
@@ -50,6 +56,7 @@ object Motion {
     val PULSE_PERIODS = listOf(
         LIVE_BEACON_PERIOD, CRITICAL_PERIOD, WARN_PULSE_SECONDS, EDGE_PULSE_PERIOD, STANDBY_BREATH_PERIOD,
         GLITCH_INTERVAL, RADAR_PERIOD, RECONNECTING_PERIOD, SWEEP_PERIOD, FLICKER_PERIOD, STAR_TWINKLE_MIN,
+        VOICE_ASLEEP_PERIOD, VOICE_TICKS_PERIOD,
     )
 
     /** 0 to 1 and back, once per [period] seconds. */

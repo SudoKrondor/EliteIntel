@@ -23,6 +23,8 @@ import elite.intel.hud.hud.HudSnapshot
 import elite.intel.hud.hud.PaletteRole
 import elite.intel.hud.ui.Anchor
 import elite.intel.hud.ui.HudType
+import elite.intel.hud.ui.VOICE_KEY_GAP
+import elite.intel.hud.ui.VOICE_KEY_HEIGHT
 import elite.intel.hud.ui.asColor
 import elite.intel.hud.ui.text
 import kotlinx.coroutines.delay
@@ -78,8 +80,8 @@ private fun demoWords(resources: Resources): DemoWords = DemoWords(
 
 /**
  * Says the data is made up, all the time the demo runs, so no screenshot of it passes for the real thing. Just above
- * the page dots in portrait (the cockpit's transcript, 176 dp, and the dots, 24 dp, are fixed at the bottom); under
- * the card in landscape, where the transcript is beside it.
+ * the page dots in portrait (the cockpit's transcript, 176 dp, the voice button and the dots, 24 dp, are fixed at the
+ * bottom); under the card in landscape, where the transcript is beside it.
  */
 @Composable
 fun DemoTag(palette: HudPalette, landscape: Boolean, modifier: Modifier = Modifier) {
@@ -91,7 +93,8 @@ fun DemoTag(palette: HudPalette, landscape: Boolean, modifier: Modifier = Modifi
             text(measurer, label, HudType.hint, color, size.width * 0.31f, size.height - 36.dp.toPx(), Anchor.CENTER)
         } else {
             val height = measurer.measure(label, HudType.hint).size.height
-            text(measurer, label, HudType.hint, color, size.width / 2f, size.height - 206.dp.toPx() - height,
+            val below = 206.dp + VOICE_KEY_HEIGHT + VOICE_KEY_GAP
+            text(measurer, label, HudType.hint, color, size.width / 2f, size.height - below.toPx() - height,
                 Anchor.CENTER)
         }
     }

@@ -10,9 +10,10 @@ COMMENT ÇA MARCHE
 • Le téléphone se connecte, chiffré, par votre Wi-Fi à ce seul PC, et le retrouve tout seul si son adresse change.
 • Quand la liaison tombe, l'écran dit pourquoi : pas de Wi-Fi, un pare-feu, Elite Intel pas lancé.
 
-UN ÉCRAN, RIEN DE PLUS
-• Il n'envoie jamais de commande et ne contrôle ni votre PC ni le jeu.
-• Il ne parle qu'à Elite Intel sur votre propre PC, et ne lui transmet que ce qui aide à réparer une connexion ratée (modèle du téléphone, version d'Android, type de réseau), pour le rapport d'assistance d'Elite Intel. Pas de compte, pas de publicité, pas de pistage.
+UN ÉCRAN ET UN BOUTON
+• Un bouton pour l'IA de votre vaisseau : dormir/se réveiller, ou push-to-talk si vous l'utilisez sur votre PC. Vous parlez toujours dans le micro de votre PC ; le téléphone n'écoute jamais.
+• Il n'envoie jamais de commande au jeu et ne contrôle ni votre PC ni le jeu.
+• Il ne parle qu'à Elite Intel sur votre propre PC, et en dehors de ce bouton ne lui transmet que ce qui aide à réparer une connexion ratée (modèle du téléphone, version d'Android, type de réseau), pour le rapport d'assistance d'Elite Intel. Pas de compte, pas de publicité, pas de pistage.
 
 IL VOUS FAUT
 • Elite Intel 2.0 ou plus récent sur votre PC Windows ou Linux.

@@ -38,6 +38,9 @@ import elite.intel.util.PlayBeepEvent;
  * The mouse button is a second trigger, not a replacement: a commander who flies on a HOTAS walks and drives
  * on mouse and keyboard, and has no controller in hand on foot. It arrives on the same bus as a controller
  * button, from the pseudo-device {@link DeviceService#MOUSE_DEVICE_ID}, and holds the gate the same way.
+ * <p>
+ * The phone HUD's button is a third trigger ({@link RemotePushToTalkEvent}). It needs no mapping: the phone shows it
+ * only while push-to-talk is on, and a press that arrives after the commander turned it off is ignored here.
  */
 public final class PushToTalkService implements ManagedService {
 
@@ -47,6 +50,12 @@ public final class PushToTalkService implements ManagedService {
      * No device is holding the gate open.
      */
     private static final int NO_DEVICE = -1;
+
+    /**
+     * The phone HUD's button, which is no device of {@link DeviceService}'s: below {@link #NO_DEVICE}, so it can never
+     * meet a real device's id or the mouse's.
+     */
+    private static final int REMOTE_DEVICE = -2;
 
     /**
      * The device whose button is currently holding the gate open, so a controller that disconnects mid-hold
@@ -104,12 +113,39 @@ public final class PushToTalkService implements ManagedService {
             return;
         }
         if (event.pressed()) {
-            announcePress();
-            holdingDeviceId = event.deviceId();
-            PushToTalkHoldTap.observe(true);
-            UiBus.publish(new PttButtonStateEvent(true));
+            press(event.deviceId());
             return;
         }
+        release();
+    }
+
+    /**
+     * The phone's button. A press while another button already holds the gate is ignored rather than beeping and
+     * cutting VEGA off a second time, and the phone's release closes only a gate the phone opened: a commander
+     * holding the HOTAS button is never cut short by a phone.
+     */
+    @Subscribe
+    public void onRemoteButton(RemotePushToTalkEvent event) {
+        if (!SystemSession.getInstance().isPushToTalkEnabled()) {
+            return;
+        }
+        if (event.held()) {
+            if (holdingDeviceId == NO_DEVICE) {
+                press(REMOTE_DEVICE);
+            }
+        } else if (holdingDeviceId == REMOTE_DEVICE) {
+            release();
+        }
+    }
+
+    private void press(int deviceId) {
+        announcePress();
+        holdingDeviceId = deviceId;
+        PushToTalkHoldTap.observe(true);
+        UiBus.publish(new PttButtonStateEvent(true));
+    }
+
+    private void release() {
         // Close the gate first. GameEventBus dispatches on this thread, and the capture loop records the
         // frame the release lands in on purpose (so the last word is not clipped) - so a beep published
         // ahead of the release can still be sounding inside that frame and land in the recording. That

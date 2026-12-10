@@ -1,0 +1,1 @@
+New: a voice button for your ship's AI, between the cards and the conversation (above the conversation in landscape). Talking hands-free, tap it to put the AI to sleep or wake it. Using push-to-talk, hold it while you speak into your PC's microphone. The phone never listens. Needs an up-to-date Elite Intel 2.0 test build on your PC; with an older one the button does not appear.

@@ -37,6 +37,7 @@ import elite.intel.hud.hud.HudPalette
 import elite.intel.hud.link.LinkState
 import elite.intel.hud.link.LocalNetworkPermission
 import elite.intel.hud.link.LostReason
+import elite.intel.hud.protocol.VoiceState
 import elite.intel.hud.ui.fx.BurnInDrift
 import elite.intel.hud.ui.fx.LocalHudTime
 import elite.intel.hud.ui.fx.hudLight
@@ -56,8 +57,16 @@ fun HudApp(viewModel: HudViewModel) {
         if (granted) viewModel.retryNow()
     }
     val look by viewModel.look.collectAsStateWithLifecycle()
-    // The demo draws through the same screens as a PC that is connected, and in the language they speak.
-    val demoHud = if (ui is HudUi.Demo) rememberDemoHud(resourcesIn(look.language)) else null
+    // The demo draws through the same screens as a PC that is connected, and in the language they speak. Its
+    // Sleep/Wake button works on a pretend VEGA, so whoever tries it sees what the button does.
+    var demoAsleep by rememberSaveable { mutableStateOf(false) }
+    val demoHud = if (ui is HudUi.Demo) {
+        rememberDemoHud(resourcesIn(look.language)).copy(voice = VoiceState(pushToTalk = false, asleep = demoAsleep))
+    } else null
+    val voice = remember(ui is HudUi.Demo) {
+        if (ui is HudUi.Demo) VoiceActions(sleep = { demoAsleep = it }, talk = {})
+        else VoiceActions(viewModel::sleep, viewModel::talk)
+    }
     val linkState = (ui as? HudUi.Link)?.state ?: demoHud?.let { LinkState.Connected(it) }
     // Asked for the moment there is a PC to reach, once: Android 17 refuses the LAN without it, silently.
     LaunchedEffect(linkState is LinkState.Connecting) {
@@ -135,7 +144,7 @@ fun HudApp(viewModel: HudViewModel) {
                             val (x, y) = BurnInDrift.at(time.floatValue)
                             IntOffset(x.dp.roundToPx(), y.dp.roundToPx())
                         }) {
-                            LinkScreen(linkState ?: LinkState.Idle, goLive, palette)
+                            LinkScreen(linkState ?: LinkState.Idle, goLive, palette, voice)
                             if (screen is HudUi.Demo) DemoTag(palette, landscape)
                             if (linkFlash > 0) LinkFlash(linkFlash, palette)
                         }
@@ -165,7 +174,7 @@ fun HudApp(viewModel: HudViewModel) {
 }
 
 @Composable
-private fun LinkScreen(state: LinkState, goLive: Int, palette: HudPalette) {
+private fun LinkScreen(state: LinkState, goLive: Int, palette: HudPalette, voice: VoiceActions) {
     when (state) {
         LinkState.Idle -> Unit
         is LinkState.Connecting -> ConnectingScreen(state.pc, state.pairing, palette)
@@ -176,7 +185,7 @@ private fun LinkScreen(state: LinkState, goLive: Int, palette: HudPalette) {
                 when (state.hud.inGame) {
                     null -> LinkEstablishedScreen(state.hud.pc, state.hud.palette)
                     false -> StandbyScreen(state.hud.pc, state.hud.palette)
-                    true -> CockpitScreen(state.hud, goLive)
+                    true -> CockpitScreen(state.hud, goLive, voice, state.reconnecting)
                 }
             }
             if (state.reconnecting) ReconnectingBand(state.hud.palette)

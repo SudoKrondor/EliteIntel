@@ -10,9 +10,10 @@ SO FUNKTIONIERT ES
 • Das Handy verbindet sich verschlüsselt über dein WLAN mit genau diesem PC und findet ihn von selbst wieder, wenn sich seine Adresse ändert.
 • Bricht die Verbindung ab, sagt der Bildschirm warum: kein WLAN, eine Firewall, Elite Intel läuft nicht.
 
-NUR EIN DISPLAY
-• Es sendet nie Befehle und steuert weder deinen PC noch das Spiel.
-• Es spricht nur mit Elite Intel auf deinem eigenen PC und meldet ihm nur, was bei Verbindungsproblemen hilft (Handymodell, Android-Version, Netzwerkart), für den Support-Bericht von Elite Intel. Kein Konto, keine Werbung, kein Tracking.
+EIN DISPLAY UND EINE TASTE
+• Eine Taste für die KI deines Schiffs: Schlafen/Aufwachen, oder Push-to-Talk, wenn du es am PC nutzt. Du sprichst weiter ins Mikrofon deines PCs; das Handy hört nie zu.
+• Es sendet nie Spielbefehle und steuert weder deinen PC noch das Spiel.
+• Es spricht nur mit Elite Intel auf deinem eigenen PC und meldet ihm außer dieser Taste nur, was bei Verbindungsproblemen hilft (Handymodell, Android-Version, Netzwerkart), für den Support-Bericht von Elite Intel. Kein Konto, keine Werbung, kein Tracking.
 
 DU BRAUCHST
 • Elite Intel 2.0 oder neuer auf deinem Windows- oder Linux-PC.

@@ -52,7 +52,8 @@ public final class MobileHudReport {
                 .append("Switch: ").append(state.enabled() ? "on" : "off").append('\n');
         if (state.enabled()) {
             text.append("Server: ").append(state.listening() ? "listening on port " + state.port() : "not listening");
-            if (state.problem() != null) text.append(" - ").append(state.problem());
+            if (!state.servicesRunning()) text.append(" - services stopped");
+            else if (state.problem() != null) text.append(" - ").append(state.problem());
             text.append('\n')
                     .append("Addresses in the QR code, best first: ").append(list(state.addresses())).append('\n')
                     .append("Advertised over mDNS on: ").append(list(advertised)).append('\n');

@@ -18,7 +18,7 @@ class MobileHudReportTest {
     private static final long DEC_6_2200 = 1_765_058_400_000L;
 
     private static MobileHudServer.State on(Set<String> connected) {
-        return new MobileHudServer.State(true, true, null, 7498, List.of("10.1.1.2", "10.1.1.3"),
+        return new MobileHudServer.State(true, true, true, null, 7498, List.of("10.1.1.2", "10.1.1.3"),
                 List.of("Alex's Pixel"), connected, Optional.empty(), 1, List.of("Guest Wi-Fi"));
     }
 

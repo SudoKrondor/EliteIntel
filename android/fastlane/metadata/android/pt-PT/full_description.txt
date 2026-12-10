@@ -10,9 +10,10 @@ COMO FUNCIONA
 • O telemóvel liga-se cifrado pela sua rede Wi-Fi apenas a esse PC, e volta a encontrá-lo sozinho se o endereço mudar.
 • Se a ligação cair, o ecrã diz porquê: sem Wi-Fi, uma firewall, o Elite Intel não está aberto.
 
-SÓ UM ECRÃ
-• Nunca envia comandos nem controla o PC ou o jogo.
-• Só fala com o Elite Intel no seu próprio PC, e só lhe comunica o que ajuda a resolver uma ligação falhada (modelo do telemóvel, versão do Android, tipo de rede), para o relatório de suporte do Elite Intel. Sem conta, sem anúncios, sem rastreio.
+UM ECRÃ E UM BOTÃO
+• Um botão para a IA da sua nave: dormir/acordar, ou apertar para falar, se o usa no PC. Continua a falar para o microfone do PC; o telemóvel nunca escuta.
+• Nunca envia comandos ao jogo nem controla o PC ou o jogo.
+• Só fala com o Elite Intel no seu próprio PC, e além desse botão só lhe comunica o que ajuda a resolver uma ligação falhada (modelo do telemóvel, versão do Android, tipo de rede), para o relatório de suporte do Elite Intel. Sem conta, sem anúncios, sem rastreio.
 
 PRECISA DE
 • Elite Intel 2.0 ou mais recente no seu PC Windows ou Linux.

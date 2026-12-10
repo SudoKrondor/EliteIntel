@@ -33,6 +33,7 @@ import elite.intel.gameapi.AuxiliaryFilesMonitor;
 import elite.intel.gameapi.DeferredNotificationMonitor;
 import elite.intel.gameapi.JournalParser;
 import elite.intel.gameapi.journal.MissingMissionMonitor;
+import elite.intel.mobilehud.MobileHudServer;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.session.VegaControlsHold;
@@ -709,6 +710,17 @@ public class AppController {
         services.put(ServiceType.NOTIFICATION_MONITOR, new ServiceHolder(DeferredNotificationMonitor::getInstance));
         services.put(ServiceType.MISSING_MISSION_MONITOR, new ServiceHolder(MissingMissionMonitor::getInstance));
         services.put(ServiceType.WEB_SOCKET, new ServiceHolder(IntegrationSocket::getInstance));
+        // The phone HUD listens only while the services run (if its switch is on), so a phone shows Elite Intel as not
+        // running while they are stopped. Before the game-file monitors, which stay last.
+        services.put(ServiceType.MOBILE_HUD, new ServiceHolder(() -> new ManagedService() {
+            public void start() {
+                MobileHudServer.getInstance().servicesStarted();
+            }
+
+            public void stop() {
+                MobileHudServer.getInstance().servicesStopped();
+            }
+        }));
         // Diagnostics also stubs the live game-file monitors: AuxiliaryFilesMonitor re-reads the game's stale
         // Status.json every 120 ms and JournalParser tails the real journal, both of which would overwrite the
         // Status/session the harness sets via @visible/@status/@event - defeating deterministic context control
@@ -789,7 +801,7 @@ public class AppController {
 
     enum ServiceType {
         MOUTH, RADIO_MOUTH, EARS, HANDS, DEVICE, PUSH_TO_TALK,
-        LOCAL_LLM_HOST, VEGA, NOTIFICATION_MONITOR, MISSING_MISSION_MONITOR, WEB_SOCKET, PLAYED_INSTALLATION,
-        JOURNAL_PARSER, AUXILIARY_FILES_MONITOR
+        LOCAL_LLM_HOST, VEGA, NOTIFICATION_MONITOR, MISSING_MISSION_MONITOR, WEB_SOCKET, MOBILE_HUD,
+        PLAYED_INSTALLATION, JOURNAL_PARSER, AUXILIARY_FILES_MONITOR
     }
 }

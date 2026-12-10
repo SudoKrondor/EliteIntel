@@ -53,12 +53,14 @@ class MobileHudServerTest {
     private final HudFeed feed = new HudFeed(
             List.of(() -> Optional.of(new HudObjective("route", "ROUTE", null, List.of(HudRow.of("NEXT", "Sol"))))),
             Optional::empty, () -> "CMDR", () -> "Nomad", Map::of);
+    private final FakeVoice voice = new FakeVoice();
     private final List<Phone> phones = new ArrayList<>();
     private MobileHudServer server;
 
     @BeforeEach
     void startTheServer() throws InterruptedException {
-        server = new MobileHudServer(MobileHudManager.getInstance(), feed, 0, inGame::get, () -> "EN", () -> "2.0.0000");
+        server = new MobileHudServer(MobileHudManager.getInstance(), feed, 0, inGame::get, () -> "EN", () -> "2.0.0000",
+                voice);
         server.start();
         long deadline = System.currentTimeMillis() + WAIT_S * 1000;
         while (!server.state().listening() && System.currentTimeMillis() < deadline) Thread.sleep(20);
@@ -86,6 +88,9 @@ class MobileHudServerTest {
         assertEquals("hud.welcome", phone.next().get("type").getAsString(), "the welcome comes straight after");
         assertEquals("hud.palette", phone.next().get("type").getAsString());
         assertTrue(phone.next("hud.state").get("inGame").getAsBoolean());
+        JsonObject ears = phone.next("hud.voice");
+        assertEquals("handsFree", ears.get("mode").getAsString(), "the phone is told which button to show");
+        assertFalse(ears.get("asleep").getAsBoolean());
         JsonObject cards = phone.next("hud.cards");
         assertEquals("route", cards.get("live").getAsString());
 
@@ -222,7 +227,108 @@ class MobileHudServerTest {
         pushy.send(hello(token));
         pushy.next("hud.welcome");
         pushy.send("{\"version\": 1, \"type\": \"hud.command\", \"action\": \"deploy_hardpoints\"}");
-        assertEquals(MobileHudServer.CLOSE_BAD_MESSAGE, pushy.closeCode(), "display only");
+        assertEquals(MobileHudServer.CLOSE_BAD_MESSAGE, pushy.closeCode(), "VEGA's ears, never the game");
+
+        Phone vague = connect();
+        vague.send(hello(token));
+        vague.next("hud.welcome");
+        vague.send("{\"version\": 1, \"type\": \"hud.sleep\"}");
+        assertEquals(MobileHudServer.CLOSE_BAD_MESSAGE, vague.closeCode(), "a sleep that does not say which way");
+        assertTrue(voice.asked.isEmpty(), "and nothing reached VEGA");
+    }
+
+    @Test
+    void aPhoneCanPutVegaToSleepAndHearsTheStateEveryPhoneHears() throws Exception {
+        String token = pairPhone("Pixel 7");
+        Phone phone = connect();
+        phone.send(hello(token));
+        phone.next("hud.voice");
+
+        phone.send(MobileHudMessagesTest.fixture("sleep.json"));
+
+        assertEquals("sleep true", voice.asked.poll(WAIT_S, TimeUnit.SECONDS));
+        voice.announce(new VoiceControl.State(false, true));
+        assertTrue(phone.next("hud.voice").get("asleep").getAsBoolean());
+
+        voice.announce(new VoiceControl.State(true, true));
+        assertEquals("ptt", phone.next("hud.voice").get("mode").getAsString(),
+                "the commander switching to push-to-talk changes the phone's button");
+    }
+
+    @Test
+    void pushToTalkIsHeldUntilTheReleaseAndLetGoWhenThePhoneGoes() throws Exception {
+        voice.announce(new VoiceControl.State(true, false));
+        String token = pairPhone("Pixel 7");
+        Phone phone = connect();
+        phone.send(hello(token));
+        phone.next("hud.voice");
+
+        phone.send(ptt(true));
+        phone.send(ptt(true));
+        assertEquals("talk true", voice.asked.poll(WAIT_S, TimeUnit.SECONDS));
+        phone.send(ptt(false));
+        assertEquals("talk false", voice.asked.poll(WAIT_S, TimeUnit.SECONDS),
+                "the press said again opened nothing more; the release closed it");
+
+        phone.send(ptt(true));
+        assertEquals("talk true", voice.asked.poll(WAIT_S, TimeUnit.SECONDS));
+        phone.closeBlocking();
+        assertEquals("talk false", voice.asked.poll(WAIT_S, TimeUnit.SECONDS), "a phone that leaves lets go");
+    }
+
+    @Test
+    void aPressThePhoneStopsSayingLapses() throws Exception {
+        voice.announce(new VoiceControl.State(true, false));
+        String token = pairPhone("Pixel 7");
+        Phone phone = connect();
+        phone.send(hello(token));
+        phone.next("hud.voice");
+
+        phone.send(ptt(true));
+        assertEquals("talk true", voice.asked.poll(WAIT_S, TimeUnit.SECONDS));
+
+        // Still connected, but silent: a phone whose Wi-Fi went, which the socket would take 30 seconds to notice.
+        String lapsed = voice.asked.poll(MobileHudServer.TALK_LEASE_MS + 3_000, TimeUnit.MILLISECONDS);
+        assertEquals("talk false", lapsed, "the microphone closes within the lease and a tick");
+    }
+
+    private static String ptt(boolean held) {
+        return "{\"version\": 1, \"type\": \"hud.ptt\", \"held\": " + held + "}";
+    }
+
+    /**
+     * VEGA's ears as the server sees them: what it was asked, in order, and a state the test sets.
+     */
+    private static final class FakeVoice implements VoiceControl {
+        final BlockingQueue<String> asked = new LinkedBlockingQueue<>();
+        private volatile State state = new State(false, false);
+        private volatile java.util.function.Consumer<State> listener = s -> {
+        };
+
+        void announce(State next) {
+            state = next;
+            listener.accept(next);
+        }
+
+        @Override
+        public State state() {
+            return state;
+        }
+
+        @Override
+        public void listen(java.util.function.Consumer<State> changes) {
+            listener = changes;
+        }
+
+        @Override
+        public void sleep(boolean asleep) {
+            asked.add("sleep " + asleep);
+        }
+
+        @Override
+        public void talk(boolean held) {
+            asked.add("talk " + held);
+        }
     }
 
     @Test
@@ -252,6 +358,44 @@ class MobileHudServerTest {
         assertEquals(MobileHudServer.CLOSE_TURNED_OFF, phone.closeCode());
         assertFalse(server.state().listening());
         assertTrue(server.beginPairing().isEmpty(), "nothing to pair with while off");
+    }
+
+    @Test
+    void stoppingTheServicesLetsThePhoneGoWithoutSayingTheSwitchIsOff() throws Exception {
+        String token = pairPhone("Pixel 7");
+        Phone phone = connect();
+        phone.send(hello(token));
+        phone.next("hud.welcome");
+
+        server.servicesStopped();
+
+        // Going away, not 4005: the phone retries, finds nothing listening and says Elite Intel is not running.
+        assertEquals(MobileHudServer.CLOSE_GOING_AWAY, phone.closeCode());
+        assertFalse(server.state().listening());
+        assertFalse(server.state().servicesRunning());
+    }
+
+    @Test
+    void theSwitchListensOnlyWhileTheServicesRun() throws Exception {
+        server.servicesStopped();
+
+        server.setEnabled(true);
+        assertFalse(server.state().listening(), "switch on, services stopped: nothing listens");
+
+        server.servicesStarted();
+        long deadline = System.currentTimeMillis() + WAIT_S * 1000;
+        while (!server.state().listening() && System.currentTimeMillis() < deadline) Thread.sleep(20);
+        assertTrue(server.state().listening(), "the services started with the switch on");
+    }
+
+    @Test
+    void theServicesDoNotListenWithTheSwitchOff() {
+        server.setEnabled(false);
+
+        server.servicesStarted();
+
+        assertTrue(server.state().servicesRunning());
+        assertFalse(server.state().listening());
     }
 
     @Test

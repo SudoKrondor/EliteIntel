@@ -4,6 +4,7 @@ import elite.intel.hud.protocol.HudCard
 import elite.intel.hud.protocol.HudLine
 import elite.intel.hud.protocol.RowState
 import elite.intel.hud.protocol.ServerMessage
+import elite.intel.hud.protocol.VoiceState
 
 /**
  * The overlay's colour roles and the colours they ship with (the desktop's `HudOverlayColor`), used until the PC
@@ -42,6 +43,7 @@ data class HudPalette(val colors: Map<PaletteRole, Int> = PaletteRole.entries.as
  * Everything the PC has told this phone, as one value: what the screens draw.
  *
  * @param inGame null until the PC has said, so the phone shows neither the cards nor standby before it knows
+ * @param voice null until the PC has said, and from a PC too old to say: then there is no button
  */
 data class HudSnapshot(
     val pc: String = "",
@@ -52,6 +54,7 @@ data class HudSnapshot(
     val cards: List<HudCard> = emptyList(),
     val live: String? = null,
     val lines: List<HudLine> = emptyList(),
+    val voice: VoiceState? = null,
 ) {
 
     fun apply(message: ServerMessage): HudSnapshot = when (message) {
@@ -62,6 +65,7 @@ data class HudSnapshot(
         is ServerMessage.GameState -> copy(inGame = message.inGame)
         is ServerMessage.Cards -> copy(cards = message.cards, live = message.live)
         is ServerMessage.Line -> copy(lines = withLine(message.line))
+        is ServerMessage.Voice -> copy(voice = message.state)
         is ServerMessage.Paired, is ServerMessage.Ping, is ServerMessage.Unknown -> this
     }
 

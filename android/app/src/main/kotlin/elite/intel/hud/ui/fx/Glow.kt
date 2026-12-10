@@ -6,7 +6,12 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -60,6 +65,18 @@ fun DrawScope.glowRect(color: Color, topLeft: Offset, size: Size, corner: Float)
         canvas.drawRoundRect(topLeft.x, topLeft.y, topLeft.x + size.width, topLeft.y + size.height, corner, corner, paint)
     }
     drawRoundRect(color, topLeft, size, CornerRadius(corner))
+}
+
+/** An outline, round-jointed, with a halo on the GLOW tier. */
+fun DrawScope.glowPath(color: Color, path: Path, width: Float) {
+    halo(color, width * 3f + 4f) { canvas, paint ->
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = width * 2.5f
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeJoin = Paint.Join.ROUND
+        canvas.drawPath(path.asAndroidPath(), paint)
+    }
+    drawPath(path, color, style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
 /** Text with a halo of its own colour, on the GLOW tier only. */

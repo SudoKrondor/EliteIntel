@@ -10,9 +10,10 @@ HOW IT WORKS
 • The phone connects over your home Wi-Fi, encrypted, to that PC alone, and finds it again by itself if its address changes.
 • When the link drops, the screen says why: no Wi-Fi, a firewall, Elite Intel not running.
 
-A DISPLAY, NOTHING MORE
-• It never sends commands and never controls your PC or the game.
-• It talks to nothing but Elite Intel on your own PC, and tells it only what helps fix a failed connection (phone model, Android version, network type), for Elite Intel's support report. No account, no ads, no tracking.
+A DISPLAY, AND ONE BUTTON
+• One button for your ship's AI: Sleep/Wake, or push-to-talk if you use push-to-talk on your PC. You still speak into your PC's microphone; the phone never listens.
+• It never sends game commands and never controls your PC or the game.
+• It talks to nothing but Elite Intel on your own PC, and besides that button tells it only what helps fix a failed connection (phone model, Android version, network type), for Elite Intel's support report. No account, no ads, no tracking.
 
 YOU NEED
 • Elite Intel 2.0 or later on your Windows or Linux PC.

@@ -103,6 +103,13 @@ class HudLink(
     /** Where the addresses being tried came from: `code`, `saved` or `rediscovered` (see [PhoneDiagnostics]). */
     private var foundBy = "saved"
 
+    /** The socket of the session the PC has welcomed, for the voice button; null between sessions. */
+    @Volatile
+    private var live: WebSocket? = null
+
+    /** Says the push-to-talk press again every second while the button is down. Main thread only. */
+    private var talking: Job? = null
+
     fun connect(to: LinkTarget) {
         holdExpiry?.cancel()
         job?.cancel()
@@ -126,7 +133,32 @@ class HudLink(
         wake.trySend(Unit)
     }
 
+    /** Asks the PC to put VEGA to sleep or wake her. Dropped while there is no link: the button shows no change. */
+    fun sleep(asleep: Boolean) {
+        live?.send(HudMessages.sleep(asleep))
+    }
+
+    /**
+     * The push-to-talk button went down or up. While it is down the press is said again every second: the PC lets go of
+     * a press it stops hearing, so a phone that drops off the Wi-Fi mid-press cannot leave the microphone open.
+     */
+    fun talk(held: Boolean) {
+        talking?.cancel()
+        talking = null
+        if (held) {
+            talking = scope.launch {
+                while (isActive) {
+                    live?.send(HudMessages.ptt(true))
+                    delay(TALK_REPEAT_MS)
+                }
+            }
+        } else {
+            live?.send(HudMessages.ptt(false))
+        }
+    }
+
     fun stop() {
+        talk(false)
         holdExpiry?.cancel()
         job?.cancel()
         job = null
@@ -245,43 +277,50 @@ class HudLink(
         )
         var hud = lastHud?.takeIf { it.pc == target.pcName } ?: HudSnapshot(pc = target.pcName)
         var welcomed = false
-        while (true) {
-            // The PC pings every 5 seconds, so 15 seconds of silence means the link is gone even if the socket
-            // has not noticed yet.
-            val event = withTimeoutOrNull(SILENCE_LIMIT_MS) { events.receive() }
-                ?: return SessionEnd(LostReason.LINK_LOST, welcomed)
-            when (event) {
-                is SocketEvent.Message -> {
-                    val message = try {
-                        HudMessages.parse(event.text)
-                    } catch (e: BadMessage) {
-                        // One message this app cannot read is no reason to drop a working link.
-                        continue
-                    }
-                    when (message) {
-                        is ServerMessage.Paired -> paired(saved(target, message.token).also(onPaired))
-                        is ServerMessage.Ping -> socket.send(HudMessages.pong(message.t))
-                        is ServerMessage.Welcome -> {
-                            welcomed = true
-                            // The PC has heard about them in the hello it just answered.
-                            tally.clear()
+        try {
+            while (true) {
+                // The PC pings every 5 seconds, so 15 seconds of silence means the link is gone even if the socket
+                // has not noticed yet.
+                val event = withTimeoutOrNull(SILENCE_LIMIT_MS) { events.receive() }
+                    ?: return SessionEnd(LostReason.LINK_LOST, welcomed)
+                when (event) {
+                    is SocketEvent.Message -> {
+                        val message = try {
+                            HudMessages.parse(event.text)
+                        } catch (e: BadMessage) {
+                            // One message this app cannot read is no reason to drop a working link.
+                            continue
                         }
-                        else -> Unit
+                        when (message) {
+                            is ServerMessage.Paired -> paired(saved(target, message.token).also(onPaired))
+                            is ServerMessage.Ping -> socket.send(HudMessages.pong(message.t))
+                            is ServerMessage.Welcome -> {
+                                welcomed = true
+                                live = socket
+                                // The PC has heard about them in the hello it just answered.
+                                tally.clear()
+                            }
+                            else -> Unit
+                        }
+                        hud = hud.apply(message)
+                        lastHud = hud
+                        if (welcomed) mutableState.value = LinkState.Connected(hud)
                     }
-                    hud = hud.apply(message)
-                    lastHud = hud
-                    if (welcomed) mutableState.value = LinkState.Connected(hud)
-                }
 
-                is SocketEvent.Closing -> {
-                    socket.close(event.code, null)
-                    return SessionEnd(SignalDiagnosis.closeReason(event.code, event.reason), welcomed)
-                }
+                    is SocketEvent.Closing -> {
+                        socket.close(event.code, null)
+                        return SessionEnd(SignalDiagnosis.closeReason(event.code, event.reason), welcomed)
+                    }
 
-                is SocketEvent.Closed -> return SessionEnd(SignalDiagnosis.closeReason(event.code, event.reason), welcomed)
-                is SocketEvent.Failure -> return SessionEnd(LostReason.LINK_LOST, welcomed)
-                is SocketEvent.Opened -> Unit
+                    is SocketEvent.Closed ->
+                        return SessionEnd(SignalDiagnosis.closeReason(event.code, event.reason), welcomed)
+
+                    is SocketEvent.Failure -> return SessionEnd(LostReason.LINK_LOST, welcomed)
+                    is SocketEvent.Opened -> Unit
+                }
             }
+        } finally {
+            live = null
         }
     }
 
@@ -335,6 +374,9 @@ class HudLink(
         const val OPEN_TIMEOUT_MS = 6_000L
         const val SILENCE_LIMIT_MS = 15_000L
         const val GOING_AWAY = 1001
+
+        /** How often a held push-to-talk is said again: well inside the PC's 2.5-second lease. */
+        const val TALK_REPEAT_MS = 1_000L
 
         /** 1, 2, 4, 8 seconds, then every 10: soon enough to notice the PC coming back, gentle on the battery. */
         fun backoffMs(failures: Int): Long = minOf(10_000L, 1_000L shl (failures - 1).coerceIn(0, 4))

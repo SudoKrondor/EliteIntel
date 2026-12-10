@@ -45,6 +45,11 @@ class AppStringsTest {
             quotes("lost_pairing_expired_body", "overlay.settings.mobile.pair")
             quotes("lost_not_listening_body", "overlay.settings.mobile.enable")
             quotes("lost_turned_off_body", "overlay.settings.mobile.enable")
+            // The voice button says what the AI tab says.
+            quotes("voice_sleep", "ai.action.sleep")
+            quotes("voice_wake", "ai.action.wake")
+            quotes("voice_sleeping", "hud.state.sleeping")
+            quotes("voice_push_to_talk", "hud.state.pushToTalk")
         }
     }
 

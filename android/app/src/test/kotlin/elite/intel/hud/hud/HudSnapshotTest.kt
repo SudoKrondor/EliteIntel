@@ -4,6 +4,7 @@ import elite.intel.hud.protocol.HudLine
 import elite.intel.hud.protocol.RowState
 import elite.intel.hud.protocol.ServerMessage
 import elite.intel.hud.protocol.Speaker
+import elite.intel.hud.protocol.VoiceState
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -40,5 +41,12 @@ class HudSnapshotTest {
     fun theGameStateIsUnknownUntilThePcSays() {
         assertEquals(null, HudSnapshot().inGame)
         assertEquals(false, HudSnapshot().apply(ServerMessage.GameState(false)).inGame)
+    }
+
+    @Test
+    fun thereIsNoVoiceButtonUntilThePcSaysWhichOne() {
+        assertEquals("a PC too old to say shows no button", null, HudSnapshot().voice)
+        val told = HudSnapshot().apply(ServerMessage.Voice(VoiceState(pushToTalk = true, asleep = false)))
+        assertEquals(VoiceState(pushToTalk = true, asleep = false), told.voice)
     }
 }
