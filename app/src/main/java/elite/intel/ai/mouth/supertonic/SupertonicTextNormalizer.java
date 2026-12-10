@@ -53,6 +53,17 @@ final class SupertonicTextNormalizer {
     // A dash with space on both sides, which the model writes as a pause ("Surface temperature - 150").
     private static final Pattern DASH_AS_PAUSE = Pattern.compile("\\s+-+(?=\\s)");
     private static final Pattern REPEATED_COMMA = Pattern.compile(",(?:\\s*,)+");
+    // A count before a unit symbol the voice would spell ("5 h" as "cinque acca"), with or without the space. WHY
+    // matched while the count is still digits: one takes the singular ("un chilometro"), and only digits say it
+    // was one. WHY lower case only: an upper case letter after a number is a code or a body, not a unit.
+    private static final Pattern ITALIAN_UNIT_AFTER_COUNT = Pattern.compile(
+            "(?<![\\p{L}\\p{N}.,])([-−]?\\d+(?:[.,]\\d+)*)\\s?(km|h|min|s)(?![\\p{L}\\p{M}\\p{N}_])");
+    // Each unit as {singular after "un", plural}. WHY "un'ora": "ora" is feminine and elides, as it is written.
+    private static final Map<String, String[]> ITALIAN_UNIT_WORDS = Map.of(
+            "km", new String[]{"un chilometro", "chilometri"},
+            "h", new String[]{"un'ora", "ore"},
+            "min", new String[]{"un minuto", "minuti"},
+            "s", new String[]{"un secondo", "secondi"});
     private static final Map<String, String> ITALIAN_SPOKEN_REPLACEMENTS = Map.ofEntries(
             // WHY split: Supertonic misreads a verb with its pronoun attached. Apart, each keeps its own sound.
             Map.entry("riattivati", "riattiva ti"),
@@ -118,6 +129,8 @@ final class SupertonicTextNormalizer {
                     "ye", "zeta"),
             Language.IT, List.of("a", "bi", "ci", "di", "e", "effe", "gi", "acca", "i", "i lunga", "cappa",
                     "elle", "emme", "enne", "o", "pi", "cu", "erre", "esse", "ti", "u", "vi", "doppia vu",
+                    // WHY "ix" and not "ics", the letter's written name: Supertonic reads "ics" as "isc", and "ix"
+                    // comes out as the "ics" an Italian says.
                     "ix", "ipsilon", "zeta"),
             Language.PT, List.of("á", "bê", "cê", "dê", "é", "efe", "guê", "agá", "i", "jota", "capa", "ele",
                     "eme", "ene", "ó", "pê", "quê", "erre", "esse", "tê", "u", "vê", "duplo vê", "xis",
@@ -136,9 +149,10 @@ final class SupertonicTextNormalizer {
 
     static String normalize(String text, Language language) {
         String withDegrees = degreesInWords(text, language);
+        String withUnits = language == Language.IT ? italianUnitsInWords(withDegrees) : withDegrees;
         // WHY first: left as Roman numerals the acronym pass spells them ("eye eye eye"). As digits, the
         // whole-number pass below says them in the voice's language.
-        String withMarkNumbers = markNumbersToSpokenForm(withDegrees, language);
+        String withMarkNumbers = markNumbersToSpokenForm(withUnits, language);
         String withEliteRanks = eliteRankNumeralsToDigits(withMarkNumbers);
         String withSectorCodes = sectorCodesInWords(withEliteRanks, language);
         String withSpokenCodes = letterHyphenatedNumbersInWords(withSectorCodes, language);
@@ -232,6 +246,23 @@ final class SupertonicTextNormalizer {
         StringBuffer result = new StringBuffer();
         while (matcher.find()) {
             matcher.appendReplacement(result, Matcher.quoteReplacement(spokenLetters(matcher.group(1), language)));
+        }
+        matcher.appendTail(result);
+        return result.toString();
+    }
+
+    /**
+     * "5 h" as "5 ore" and "1 km" as "un chilometro", so the number pass says the count and the voice says the unit
+     * as a word rather than spelling its symbol.
+     */
+    private static String italianUnitsInWords(String text) {
+        Matcher matcher = ITALIAN_UNIT_AFTER_COUNT.matcher(text);
+        StringBuffer result = new StringBuffer();
+        while (matcher.find()) {
+            String count = matcher.group(1);
+            String[] words = ITALIAN_UNIT_WORDS.get(matcher.group(2));
+            String spoken = count.equals("1") ? words[0] : count + " " + words[1];
+            matcher.appendReplacement(result, Matcher.quoteReplacement(spoken));
         }
         matcher.appendTail(result);
         return result.toString();

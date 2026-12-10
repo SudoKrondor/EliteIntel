@@ -425,4 +425,28 @@ class SupertonicTextNormalizerTest {
                 SupertonicTextNormalizer.normalize(StringUtls.sanitizeTts("Jumping to Synuefe XO-R b19-3."),
                         Language.EN));
     }
+
+    @Test
+    void saysItalianUnitSymbolsAsWords() {
+        assertEquals("cinque ore e trenta minuti",
+                SupertonicTextNormalizer.normalize("5 h e 30 min", Language.IT));
+        assertEquals("tra dieci secondi", SupertonicTextNormalizer.normalize("tra 10s", Language.IT));
+        assertEquals("dodici chilometri", SupertonicTextNormalizer.normalize("12 km", Language.IT));
+    }
+
+    @Test
+    void saysOneOfAnItalianUnitInTheSingular() {
+        assertEquals("un chilometro, un'ora, un minuto, un secondo",
+                SupertonicTextNormalizer.normalize("1 km, 1 h, 1 min, 1 s", Language.IT));
+    }
+
+    @Test
+    void leavesItalianUnitWordsWithoutACountAlone() {
+        assertEquals("distanza in chilometri", SupertonicTextNormalizer.normalize("distanza in km", Language.IT));
+    }
+
+    @Test
+    void leavesUnitSymbolsInOtherLanguagesToTheExistingRules() {
+        assertEquals("five aitch", SupertonicTextNormalizer.normalize("5 h", Language.EN));
+    }
 }

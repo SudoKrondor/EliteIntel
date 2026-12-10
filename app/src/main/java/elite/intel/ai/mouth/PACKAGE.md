@@ -153,7 +153,9 @@ piece goes to the playback queue on its own, the first opening the stream and an
 end tone, the handle's completion, the radio gate's release). `ChunkSilenceTrimmer` cuts a piece's long quiet edges
 down to a 15 ms pad, so every piece starts and ends in near silence. That is what lets each piece be stretched
 (`TimeStretch`), filtered and drained on its own: a seam in silence cannot be heard. Only the resampler runs across
-the pieces, one per sentence, so its phase carries. Every piece drains, so an interrupt between two pieces leaves
+the pieces, one per sentence, so its phase carries. Every piece after a sentence's first is also faded 30 ms into
+its speech: sherpa cuts where `max_len` runs out, often mid-phrase, and the model starts the next piece too high
+without the context before it. Every piece drains, so an interrupt between two pieces leaves
 nothing in the line. The `GeneratedAudio` sherpa returns at the end is not played: its audio has already streamed.
 
 ### Critical Constraint - Never Call `tts.release()`
