@@ -150,12 +150,8 @@ rocm-smi
 
 **Idle (no model loaded):**
 
-![rocm-smi output with no model running](images/rocm-smi-without-game-running-example.png)
-
 At idle the GPU draws minimal power (~9W), clocks are near-floor, and VRAM usage is low (~44%).
 
 **Under load (model + game running simultaneously):**
 
-![rocm-smi output with Elite Dangerous and EliteIntel running](images/rocm-smi-with-game-and-Elite-Intel-running-example.png)
-
-Under combined load you should see VRAM usage climb significantly (71% in this example), GPU utilisation rise, and power draw increase accordingly (~147W). This confirms the model is resident in VRAM and inference is running on the GPU.
+Under combined load you should see VRAM usage climb significantly (to around 71%), GPU utilisation rise, and power draw increase accordingly (~147W). This confirms the model is resident in VRAM and inference is running on the GPU.

@@ -179,11 +179,9 @@ source ~/.config/fish/config.fish
 <pre><code class="language-bash">rocm-smi
 </code></pre>
 <p><strong>En reposo (sin modelo cargado):</strong></p>
-<p><img src="../images/rocm-smi-without-game-running-example.png" alt="rocm-smi output with no model running"></p>
 <p>En reposo, la GPU consume una potencia mínima (<del>9 W), los relojes están cerca del mínimo y el uso de VRAM es bajo (</del>44%).</p>
 <p><strong>Bajo carga (modelo y juego ejecutándose simultáneamente):</strong></p>
-<p><img src="../images/rocm-smi-with-game-and-Elite-Intel-running-example.png" alt="rocm-smi output with Elite Dangerous and EliteIntel running"></p>
-<p>Bajo carga combinada deberías ver cómo el uso de VRAM aumenta significativamente (71% en este ejemplo), sube la utilización de la GPU y el consumo de energía crece proporcionalmente (~147 W). Esto confirma que el modelo reside en la VRAM y que la inferencia se está ejecutando en la GPU.</p>
+<p>Bajo carga combinada deberías ver cómo el uso de VRAM aumenta significativamente (hasta alrededor del 71%), sube la utilización de la GPU y el consumo de energía crece proporcionalmente (~147 W). Esto confirma que el modelo reside en la VRAM y que la inferencia se está ejecutando en la GPU.</p>
 
     </article>
     <nav class="pager" aria-label="Anterior / Siguiente">
