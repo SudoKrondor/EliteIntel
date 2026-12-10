@@ -85,13 +85,21 @@ into one category and list one category, and one value per bookmark keeps both s
 
 - **Category column** in the Bookmarks table, after Star System.
 - **Category field** in the bookmark dialog (double-click a row), under Display Name. A plain text field, at most
-  **50 characters**, counted as the user sees them (an emoji is one). Leading and trailing spaces are dropped, and a blank field clears the category.
+  **50 characters**, counted as the user sees them (an emoji is one). Leading and trailing spaces are dropped, a run
+  of spaces inside it is kept as one, and a blank field clears the category.
 - **Set Category button** with Export, Import and Delete. It asks for a name and applies it to the ticked rows that
   are showing, as Export and Delete do. A blank name clears the category on those rows.
 - **Search** also looks through the category, so typing *exobiology* in the search box lists that category.
 
 A category exists only while a bookmark carries it. There is no separate list of categories to manage, and no
 rename-everywhere: to rename one, search for it, tick the rows and use Set Category.
+
+**Case does not make two categories** (Krondor, 2026-12-09, from the code review). A category typed in another case
+than one already in use is saved under the spelling in use: "engineers" typed where "Engineers" exists files into
+"Engineers" (`LocationBookmark.spelledAs`), when saved from the dialog, by Set Category and on import. The rows being
+changed do not count as "in use", so ticking every bookmark of a category and retyping it is how its spelling
+changes. The search already ignores case, and the planned voice filter needs one answer to "is this the same
+category?".
 
 **Why no category list or manager** (Alan, 2026-12-08): keep it simple until categories have proven themselves.
 
@@ -103,6 +111,8 @@ rename-everywhere: to rename one, search for it, tick the rows and use Set Categ
 - An import keeps the category written in the file. An entry that is a duplicate is still not imported, so its
   category is not merged into the existing bookmark - import adds, it never changes what is there.
 - A category longer than 50 characters in a hand-edited file is cut to 50.
+- A category that differs only in case from one already in use, or from one earlier in the same file, comes in
+  under that spelling.
 
 **A category never makes a bookmark unique** (Alan, 2026-12-08). Two bookmarks are the same place when
 `LocationBookmark.samePlaceAs` says so: same system and station or planet, and for a surface spot the same
@@ -151,6 +161,7 @@ Not part of this step. Planned once the UI version has been used for a while:
 | 2026-12-08 | Set Category button for the ticked, showing rows | Alan |
 | 2026-12-08 | Export carries the category in format 1; import keeps it | Alan |
 | 2026-12-08 | Category limit raised from 25 to 50 characters, counted as the user sees them | Alan |
+| 2026-12-09 | Case does not make two categories: the spelling in use wins; inner spaces collapse to one | Krondor |
 | 2026-12-08 | Dialog save and Set Category each one transaction, off the Swing thread, with an error message | Alan |
 
 ## Open questions

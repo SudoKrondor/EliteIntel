@@ -338,7 +338,7 @@ public class LocationBookmarksTabPanel extends JPanel {
             } catch (RuntimeException e) {
                 // WHY: the edge of this thread - Database.withDao wraps every failure in a RuntimeException, and an
                 // uncaught one would end the thread silently with the table left as it was.
-                log.warn("Could not save bookmark changes: {}", e.getMessage(), e);
+                log.error("Could not save bookmark changes: {}", e.getMessage(), e);
                 SwingUtilities.invokeLater(() -> HudConfirmDialog.info(this, getText("bookmarks.dialog.title"),
                         getText("bookmarks.save.error"), getText("button.ok")));
             }

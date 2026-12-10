@@ -2,6 +2,8 @@ package elite.intel.gameapi.bookmarks;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class LocationBookmarkTest {
@@ -59,6 +61,18 @@ class LocationBookmarkTest {
         assertEquals("Exobiology", LocationBookmark.system("Sol").withCategory("  Exobiology ").category());
         assertNull(LocationBookmark.system("Sol").withCategory("Trade").withCategory("   ").category());
         assertNull(LocationBookmark.storedCategory(null));
+    }
+
+    @Test
+    void spacesInsideACategoryAreMadeOne() {
+        assertEquals("Guardian sites", LocationBookmark.storedCategory(" Guardian   sites\t"));
+    }
+
+    @Test
+    void aCategoryTakesTheSpellingInUseWhateverItsCase() {
+        assertEquals("Engineers", LocationBookmark.spelledAs("engineers", List.of("Trade", "Engineers")));
+        assertEquals("Mining", LocationBookmark.spelledAs("Mining", List.of("Trade")));
+        assertNull(LocationBookmark.spelledAs(null, List.of("Trade")));
     }
 
     @Test

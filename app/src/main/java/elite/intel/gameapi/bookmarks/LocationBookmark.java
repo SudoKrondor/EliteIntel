@@ -1,5 +1,6 @@
 package elite.intel.gameapi.bookmarks;
 
+import java.util.Collection;
 import java.util.Locale;
 
 /**
@@ -16,7 +17,8 @@ import java.util.Locale;
  * @param longitude   degrees, for {@link Kind#SURFACE}; else null
  * @param displayName what the commander renamed it to; null until they do, and the card shows the place
  * @param category    the user's category for it, such as Exobiology; null when it has none. Never part of what
- *                    makes two bookmarks the same place (see {@link #samePlaceAs})
+ *                    makes two bookmarks the same place (see {@link #samePlaceAs}). Case does not make two
+ *                    categories (see {@link #spelledAs})
  */
 public record LocationBookmark(long id, Kind kind, String starSystem, String stationName, String planetName,
                                Double latitude, Double longitude, String displayName,
@@ -99,16 +101,28 @@ public record LocationBookmark(long id, Kind kind, String starSystem, String sta
     }
 
     /**
-     * A category as it is kept: trimmed, cut to {@link #MAX_CATEGORY_LENGTH} characters, and null when there is
-     * nothing left, which means "no category".
+     * A category as it is kept: trimmed, with each run of spaces inside it made one space, cut to
+     * {@link #MAX_CATEGORY_LENGTH} characters, and null when there is nothing left, which means "no category".
      */
     public static String storedCategory(String name) {
         if (name == null || name.isBlank()) return null;
-        String trimmed = name.strip();
+        String trimmed = name.strip().replaceAll("\\s+", " ");
         // WHY: the Bookmarks page never lets more be typed, so only a hand-edited import file reaches this cut.
         // Counted in code points, so the cut never leaves half of an emoji behind.
         if (trimmed.codePointCount(0, trimmed.length()) <= MAX_CATEGORY_LENGTH) return trimmed;
         return trimmed.substring(0, trimmed.offsetByCodePoints(0, MAX_CATEGORY_LENGTH)).strip();
+    }
+
+    /**
+     * The spelling to keep a category under: one of {@code inUse} that differs from it only in case, else the
+     * category as given. "engineers" typed where "Engineers" is already used files into that one.
+     * <p>
+     * WHY: a category is one group to the user whatever its case - the search already ignores case, and a voice
+     * filter will too - so the Category column must never show two spellings of one group.
+     */
+    public static String spelledAs(String category, Collection<String> inUse) {
+        if (category == null) return null;
+        return inUse.stream().filter(category::equalsIgnoreCase).findFirst().orElse(category);
     }
 
     /**

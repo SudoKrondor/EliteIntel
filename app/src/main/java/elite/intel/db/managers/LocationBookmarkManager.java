@@ -7,6 +7,7 @@ import elite.intel.gameapi.bookmarks.LocationBookmark;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -50,15 +51,18 @@ public final class LocationBookmarkManager {
 
     /**
      * Adds bookmarks from an export file, skipping any place already on the list - or already earlier in the
-     * same file. They go to the bottom of the list in the order the file had them.
+     * same file. They go to the bottom of the list in the order the file had them. A category that differs only in
+     * case from one already in use comes in under that one's spelling.
      *
      * @return how many were added
      */
     public synchronized int importAll(List<LocationBookmark> incoming) {
         List<LocationBookmark> known = new ArrayList<>(inOrder());
         List<LocationBookmark> fresh = new ArrayList<>();
-        for (LocationBookmark bookmark : incoming) {
-            if (known.stream().anyMatch(bookmark::samePlaceAs)) continue;
+        for (LocationBookmark read : incoming) {
+            if (known.stream().anyMatch(read::samePlaceAs)) continue;
+            LocationBookmark bookmark =
+                    read.withCategory(LocationBookmark.spelledAs(read.category(), categoriesOf(known)));
             known.add(bookmark);
             fresh.add(bookmark);
         }
@@ -67,18 +71,12 @@ public final class LocationBookmarkManager {
     }
 
     /**
-     * Gives a bookmark the commander's own name; a blank name takes the rename back.
-     */
-    public void rename(long id, String displayName) {
-        Database.withDao(LocationBookmarkDao.class, dao -> dao.rename(id, LocationBookmark.storedName(displayName)));
-    }
-
-    /**
      * Puts these bookmarks in a category, by row id, in one transaction; a blank category takes them out of the one
-     * they were in.
+     * they were in. A category already in use that differs only in case keeps its spelling (see
+     * {@link LocationBookmark#spelledAs}).
      */
     public synchronized void setCategory(Collection<Long> ids, String category) {
-        String stored = LocationBookmark.storedCategory(category);
+        String stored = LocationBookmark.spelledAs(LocationBookmark.storedCategory(category), categoriesExcept(ids));
         Database.withDao(LocationBookmarkDao.class, dao -> {
             dao.setCategoryOfAll(ids, stored);
             return null;
@@ -90,10 +88,26 @@ public final class LocationBookmarkManager {
      * the rename back, and a blank category takes it out of its category.
      */
     public synchronized void update(long id, String displayName, String category) {
+        String stored = LocationBookmark.spelledAs(LocationBookmark.storedCategory(category),
+                categoriesExcept(List.of(id)));
         Database.withDao(LocationBookmarkDao.class, dao -> {
-            dao.update(id, LocationBookmark.storedName(displayName), LocationBookmark.storedCategory(category));
+            dao.update(id, LocationBookmark.storedName(displayName), stored);
             return null;
         });
+    }
+
+    /**
+     * The categories the other bookmarks carry.
+     * <p>
+     * WHY leave out the rows being changed: retyping every bookmark of a category in another case is how the user
+     * changes its spelling, and their own old spelling must not win over it.
+     */
+    private List<String> categoriesExcept(Collection<Long> ids) {
+        return categoriesOf(inOrder().stream().filter(b -> !ids.contains(b.id())).toList());
+    }
+
+    private static List<String> categoriesOf(List<LocationBookmark> bookmarks) {
+        return bookmarks.stream().map(LocationBookmark::category).filter(Objects::nonNull).toList();
     }
 
     /**

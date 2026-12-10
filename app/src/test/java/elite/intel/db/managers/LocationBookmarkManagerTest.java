@@ -87,18 +87,6 @@ class LocationBookmarkManagerTest {
     }
 
     @Test
-    void aRenameIsKeptAndABlankNameTakesItBack() {
-        bookmarks.save(LocationBookmark.station("Bookmark Eurybia", "Demolition Unlimited"));
-        long id = bookmarks.byNumber(1).orElseThrow().id();
-
-        bookmarks.rename(id, " Liz Ryder - Engineer ");
-        assertEquals("Liz Ryder - Engineer", bookmarks.byNumber(1).orElseThrow().displayName());
-
-        bookmarks.rename(id, "");
-        assertFalse(bookmarks.byNumber(1).orElseThrow().isRenamed());
-    }
-
-    @Test
     void anImportGoesToTheBottomInTheFilesOrderAndSkipsWhatIsAlreadyThere() {
         bookmarks.save(LocationBookmark.system("Bookmark Known"));
 
@@ -178,6 +166,45 @@ class LocationBookmarkManagerTest {
 
         bookmarks.setCategory(List.of(all.get(0).id()), "");
         assertEquals(Arrays.asList(null, null, "Exobiology"), categories());
+    }
+
+    @Test
+    void aCategoryTypedInAnotherCaseFilesIntoTheOneInUse() {
+        bookmarks.save(LocationBookmark.system("Bookmark A"));
+        bookmarks.save(LocationBookmark.system("Bookmark B"));
+        bookmarks.save(LocationBookmark.system("Bookmark C"));
+        List<LocationBookmark> all = bookmarks.inOrder();
+
+        bookmarks.setCategory(List.of(all.get(0).id()), "Engineers");
+        bookmarks.setCategory(List.of(all.get(1).id()), "engineers");
+        bookmarks.update(all.get(2).id(), "", "ENGINEERS");
+
+        assertEquals(List.of("Engineers", "Engineers", "Engineers"), categories());
+    }
+
+    @Test
+    void retypingEveryBookmarkOfACategoryChangesItsSpelling() {
+        bookmarks.save(LocationBookmark.system("Bookmark A"));
+        bookmarks.save(LocationBookmark.system("Bookmark B"));
+        List<Long> ids = bookmarks.inOrder().stream().map(LocationBookmark::id).toList();
+        bookmarks.setCategory(ids, "engineers");
+
+        bookmarks.setCategory(ids, "Engineers");
+
+        assertEquals(List.of("Engineers", "Engineers"), categories());
+    }
+
+    @Test
+    void anImportedCategoryTakesTheSpellingInUse() {
+        bookmarks.save(LocationBookmark.system("Bookmark Known"));
+        bookmarks.setCategory(List.of(bookmarks.byNumber(1).orElseThrow().id()), "Trade");
+
+        bookmarks.importAll(List.of(
+                LocationBookmark.system("Bookmark First").withCategory("TRADE"),
+                LocationBookmark.system("Bookmark Second").withCategory("Mining"),
+                LocationBookmark.system("Bookmark Third").withCategory("mining")));
+
+        assertEquals(List.of("Trade", "Trade", "Mining", "Mining"), categories());
     }
 
     @Test
