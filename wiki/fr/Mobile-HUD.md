@@ -6,8 +6,9 @@ itinéraire et vos favoris, et ce que vous et Vega venez de dire, en direct.
 
 ![Le HUD sur téléphone avec une carte de mission de massacre](images/mobile-hud-cockpit.png)
 
-Ce n'est **qu'un écran**. Il n'envoie jamais de commande et ne contrôle ni votre PC ni le jeu. Il ne parle qu'à
-Elite Intel sur votre propre PC, par votre réseau domestique, chiffré.
+C'est **un écran avec un bouton** : le bouton vocal, qui endort et réveille Vega, ou sert de push-to-talk. Il
+n'envoie jamais de commande et ne contrôle ni votre PC ni le jeu. Il ne parle qu'à Elite Intel sur votre propre PC,
+par votre réseau domestique, chiffré.
 
 ## Ce qu'il vous faut
 
@@ -44,6 +45,21 @@ section.
 
 L'appli parle la langue d'Elite Intel, pas celle du téléphone, et reprend les couleurs de l'overlay. Changez l'une
 ou l'autre sur le PC et le téléphone suit.
+
+## Le bouton vocal
+
+Entre les cartes et la conversation (au-dessus de la conversation quand le téléphone est à l'horizontale), un bouton
+pour Vega. Ce qu'il fait suit votre réglage sur le PC :
+
+- **En mains libres :** touchez **DORMIR** pour endormir Vega, et **SE RÉVEILLER** pour réveiller Vega, comme avec
+  le bouton de l'[onglet Vega](UI-Vega-Tab) ou en disant « va dormir ». Vega répond à voix haute, et le bouton
+  affiche **À L'ÉCOUTE** ou **ENDORMI**.
+- **En push-to-talk :** maintenez **PARLER** pendant que vous parlez, et relâchez quand vous avez fini, comme votre
+  propre bouton push-to-talk. Vous parlez dans le micro de votre PC comme toujours : le téléphone n'écoute jamais.
+
+Si le téléphone perd le Wi-Fi pendant que vous maintenez **PARLER**, Elite Intel ferme le micro de lui-même en
+quelques secondes. Le bouton demande une version d'Elite Intel 2.0 du 9 décembre 2026 ou plus récente ; avec une
+plus ancienne, il n'apparaît pas.
 
 ## Quand il ne peut pas se connecter
 

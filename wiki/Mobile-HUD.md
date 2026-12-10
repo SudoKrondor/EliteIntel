@@ -6,8 +6,9 @@ just said, live.
 
 ![The phone HUD showing a massacre mission card](images/mobile-hud-cockpit.png)
 
-It is a **display only**. It never sends commands and never controls your PC or the game. It talks to nothing but
-Elite Intel on your own PC, over your home network, encrypted.
+It is a **display with one button**: the voice button, which puts Vega to sleep and wakes Vega up, or works as
+push-to-talk. It never sends commands and never controls your PC or the game. It talks to nothing but Elite Intel
+on your own PC, over your home network, encrypted.
 
 ## What you need
 
@@ -41,6 +42,20 @@ tablets can be paired, and each one can be forgotten on its own with **Forget** 
 
 The app speaks Elite Intel's language, not the phone's, and uses the overlay's colours. Change either on the PC
 and the phone follows.
+
+## The voice button
+
+Between the cards and the conversation (above the conversation when the phone is sideways) is one button for Vega.
+What it does follows your setting on the PC:
+
+- **Talking hands-free:** tap **SLEEP** to put Vega to sleep, and **WAKE UP** to wake Vega again, like the button on
+  the [Vega tab](UI-Vega-Tab) or saying "go to sleep". Vega answers out loud, and the button shows **LISTENING** or
+  **SLEEPING**.
+- **Using push-to-talk:** hold **TALK** while you speak, and let go when you are done, like your own push-to-talk
+  button. You speak into your PC's microphone as always: the phone never listens.
+
+If the phone loses Wi-Fi while you hold **TALK**, Elite Intel closes the microphone by itself within a few seconds.
+The button needs an Elite Intel 2.0 build from December 9, 2026 or later; with an older one it does not appear.
 
 ## When it cannot connect
 

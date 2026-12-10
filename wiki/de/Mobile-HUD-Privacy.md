@@ -3,7 +3,7 @@
 Diese Richtlinie gilt für **Elite Intel HUD**, die Android-App, die das HUD von Elite Intel auf einem Handy oder
 Tablet zeigt. Die Desktop-App hat [eine eigene Richtlinie](Privacy).
 
-*Zuletzt aktualisiert: 6. Dezember 2026*
+*Zuletzt aktualisiert: 9. Dezember 2026*
 
 ## Kurz gesagt
 
@@ -48,12 +48,17 @@ neuesten dieser Angaben für jedes Handy auf deinem PC und nimmt sie in seinen S
 nummeriert statt benannt. Der Bericht verlässt deinen PC nur, wenn du ihn uns schickst (**Send Report** in Elite
 Intel); wir nutzen ihn nur, um den Fehler zu beheben. **Vergessen** löscht auch diese Angaben.
 
+Wenn du die Sprachtaste benutzt, meldet das Handy deinem PC, dass sie gedrückt wurde: schlafen oder aufwachen, oder
+dass Push-to-Talk gehalten wird (jede Sekunde erneut, solange du hältst) oder losgelassen wurde. Elite Intel handelt
+danach wie bei seinen eigenen Tasten und speichert nichts davon.
+
 ## Berechtigungen
 
 - **Kamera**: nur, um den QR-Code zum Koppeln zu lesen. Das Bild wird auf dem Handy gelesen und nie gespeichert
   oder gesendet.
 - **Lokales Netzwerk** (ab Android 17), **Netzwerkzugriff** und **Netzwerkstatus**: um deinen PC in deinem eigenen
   Netzwerk zu erreichen und dir zu sagen, wenn das Handy nicht im WLAN ist.
+- Die App fragt **nicht** nach dem Mikrofon. Du sprichst ins Mikrofon deines PCs; das Handy nimmt nie Ton auf.
 
 ## Kinder
 

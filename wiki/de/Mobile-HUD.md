@@ -6,8 +6,9 @@ was du und Vega gerade gesagt habt, live.
 
 ![Das Handy-HUD mit einer Massaker-Missionskarte](images/mobile-hud-cockpit.png)
 
-Es ist **nur ein Display**. Es sendet nie Befehle und steuert weder deinen PC noch das Spiel. Es spricht nur mit
-Elite Intel auf deinem eigenen PC, über dein Heimnetz, verschlüsselt.
+Es ist **ein Display mit einer Taste**: der Sprachtaste, die Vega schlafen legt und weckt oder als Push-to-Talk
+dient. Es sendet nie Befehle und steuert weder deinen PC noch das Spiel. Es spricht nur mit Elite Intel auf deinem
+eigenen PC, über dein Heimnetz, verschlüsselt.
 
 ## Was du brauchst
 
@@ -43,6 +44,21 @@ werden.
 
 Die App spricht die Sprache von Elite Intel, nicht die des Handys, und nutzt die Farben des Overlays. Ändere
 eins davon am PC, und das Handy folgt.
+
+## Die Sprachtaste
+
+Zwischen den Karten und dem Gespräch (im Querformat über dem Gespräch) sitzt eine Taste für Vega. Was sie tut,
+richtet sich nach deiner Einstellung am PC:
+
+- **Freihändig sprechen:** Tippe auf **SCHLAFEN**, um Vega schlafen zu legen, und auf **AUFWACHEN**, um Vega wieder
+  zu wecken, wie mit der Taste im [Reiter Vega](UI-Vega-Tab) oder mit „geh schlafen“. Vega antwortet laut, und die
+  Taste zeigt **HÖRT ZU** oder **SCHLAFEND**.
+- **Push-to-Talk:** Halte **SPRECHEN** gedrückt, während du sprichst, und lass los, wenn du fertig bist, wie deine
+  eigene Push-to-Talk-Taste. Du sprichst wie immer ins Mikrofon deines PCs: Das Handy hört nie zu.
+
+Verliert das Handy das WLAN, während du **SPRECHEN** hältst, schließt Elite Intel das Mikrofon nach wenigen Sekunden
+von selbst. Die Taste braucht einen Build von Elite Intel 2.0 vom 9. Dezember 2026 oder neuer; mit einem älteren
+erscheint sie nicht.
 
 ## Wenn es keine Verbindung bekommt
 

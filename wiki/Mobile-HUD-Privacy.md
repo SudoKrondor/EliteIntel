@@ -3,7 +3,7 @@
 This policy covers **Elite Intel HUD**, the Android app that shows Elite Intel's HUD on a phone or tablet. The
 desktop app has [its own policy](Privacy).
 
-*Last Updated: December 6, 2026*
+*Last Updated: December 9, 2026*
 
 ## In short
 
@@ -45,11 +45,16 @@ since the last one that worked, and why. Elite Intel keeps the latest of these f
 them in its support report, with the phone numbered instead of named. The report leaves your PC only when you send
 it to us (**Send Report** in Elite Intel); we use it only to fix what went wrong. **Forget** deletes these too.
 
+When you use the voice button, the phone tells your PC that it was pressed: sleep or wake, or that push-to-talk is
+held (said again every second while you hold it) or let go. Elite Intel acts on it as it does on its own buttons,
+and keeps no record of it.
+
 ## Permissions
 
 - **Camera**: only to read the pairing QR code. The picture is read on the phone and never stored or sent.
 - **Local network** (Android 17 and later), **network access** and **network state**: to reach your PC on your
   own network, and to tell you when the phone is not on Wi-Fi.
+- The app does **not** ask for the microphone. You speak into your PC's microphone; the phone never records sound.
 
 ## Children
 

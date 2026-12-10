@@ -6,8 +6,9 @@ marcadores, y lo que tú y Vega acabáis de decir, en directo.
 
 ![El HUD en el teléfono con una tarjeta de misión de masacre](images/mobile-hud-cockpit.png)
 
-Es **solo una pantalla**. Nunca envía órdenes ni controla tu PC o el juego. Solo habla con Elite Intel en tu
-propio PC, por tu red doméstica, cifrado.
+Es **una pantalla con un botón**: el botón de voz, que duerme y despierta a Vega, o sirve para pulsar y hablar.
+Nunca envía órdenes ni controla tu PC o el juego. Solo habla con Elite Intel en tu propio PC, por tu red doméstica,
+cifrado.
 
 ## Qué necesitas
 
@@ -42,6 +43,21 @@ sección.
 
 La app habla el idioma de Elite Intel, no el del teléfono, y usa los colores del overlay. Cambia cualquiera de los
 dos en el PC y el teléfono lo sigue.
+
+## El botón de voz
+
+Entre las tarjetas y la conversación (encima de la conversación con el teléfono en horizontal) hay un botón para
+Vega. Lo que hace depende de tu ajuste en el PC:
+
+- **Con manos libres:** toca **DORMIR** para dormir a Vega, y **DESPERTAR** para despertar a Vega, como con el
+  botón de la [pestaña Vega](UI-Vega-Tab) o diciendo «a dormir». Vega responde en voz alta, y el botón muestra
+  **ESCUCHANDO** o **EN PAUSA**.
+- **Con pulsar para hablar:** mantén **HABLAR** mientras hablas, y suéltalo al terminar, como tu propio botón de
+  pulsar para hablar. Hablas al micrófono de tu PC como siempre: el teléfono nunca escucha.
+
+Si el teléfono pierde el Wi-Fi mientras mantienes **HABLAR**, Elite Intel cierra el micrófono por sí solo en unos
+segundos. El botón necesita una versión de Elite Intel 2.0 del 9 de diciembre de 2026 o posterior; con una anterior
+no aparece.
 
 ## Cuando no puede conectarse
 

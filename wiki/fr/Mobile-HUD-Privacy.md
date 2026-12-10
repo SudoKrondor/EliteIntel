@@ -3,7 +3,7 @@
 Cette politique concerne **Elite Intel HUD**, l'appli Android qui affiche le HUD d'Elite Intel sur un téléphone ou
 une tablette. L'application de bureau a [sa propre politique](Privacy).
 
-*Dernière mise à jour : 6 décembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 ## En bref
 
@@ -48,12 +48,17 @@ récentes de ces informations pour chaque téléphone, sur votre PC, et les met 
 téléphone y étant numéroté et non nommé. Le rapport ne quitte votre PC que si vous nous l'envoyez (**Send Report**
 dans Elite Intel) ; nous ne l'utilisons que pour corriger le problème. **Oublier** les efface aussi.
 
+Quand vous utilisez le bouton vocal, le téléphone dit à votre PC qu'il a été pressé : dormir ou se réveiller, ou que
+le push-to-talk est maintenu (redit chaque seconde tant que vous le maintenez) ou relâché. Elite Intel agit comme
+pour ses propres boutons, et n'en garde aucune trace.
+
 ## Autorisations
 
 - **Appareil photo** : uniquement pour lire le QR code d'appairage. L'image est lue sur le téléphone, jamais
   enregistrée ni envoyée.
 - **Réseau local** (Android 17 et plus récent), **accès au réseau** et **état du réseau** : pour joindre votre PC
   sur votre propre réseau, et vous dire quand le téléphone n'est pas en Wi-Fi.
+- L'appli ne demande **pas** le micro. Vous parlez dans le micro de votre PC ; le téléphone n'enregistre jamais de son.
 
 ## Enfants
 
