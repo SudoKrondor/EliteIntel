@@ -189,6 +189,23 @@ class SupertonicTextNormalizerTest {
     }
 
     @Test
+    void keepsAnElidedItalianNumberComponentJoined() {
+        assertEquals("ventuno ventotto trentuno novantotto",
+                SupertonicTextNormalizer.normalize("21 28 31 98", Language.IT));
+        assertEquals("centotto cento uno cento ventuno",
+                SupertonicTextNormalizer.normalize("108 101 121", Language.IT));
+        assertEquals("ventun mila due mila uno",
+                SupertonicTextNormalizer.normalize("21000 2001", Language.IT));
+    }
+
+    @Test
+    void spellsOnlyShortLetterRunsBeforeANumber() {
+        assertEquals("Deploying ess ar vee one now",
+                SupertonicTextNormalizer.normalize("Deploying SRV1 now", Language.EN));
+        assertEquals("version2", SupertonicTextNormalizer.normalize("version2", Language.EN));
+    }
+
+    @Test
     void readsSeveralThousandsGroupsAsOneNumberWhicheverSeparatorTheModelUsed() {
         assertEquals("Hai un milione due cento trenta quattro mila cinque cento sessanta sette crediti.",
                 SupertonicTextNormalizer.normalize("Hai 1,234,567 crediti.", Language.IT));

@@ -67,13 +67,14 @@ final class SupertonicTextNormalizer {
             Map.entry("dimenticalo", "dimentica lo"),
             // WHY the accent: it marks the stress, which Supertonic otherwise puts on the wrong syllable.
             Map.entry("anomalie", "anomalìe"),
+            // WHY split: Supertonic stresses these on the wrong syllable. Cut where it falls, the stress lands right.
             Map.entry("bussola", "busso la"),
             Map.entry("trattino", "tra ttino"),
             // WHY respelled: English words, which an Italian voice reads with Italian vowels.
             Map.entry("binding", "bai nding"),
             Map.entry("bindforge", "baindforge"),
             Map.entry("elite", "e lit"),
-            //WHY mispelled: words corrected for pronunciation
+            // WHY expanded: an abbreviation the voice would otherwise spell or mumble.
             Map.entry("km", "chilometri"));
     // WHY: a wake word that ends the text gets a full stop, so it does not run into the next utterance. Inside a
     // sentence one would cut it in two, since SupertonicTTS splits on sentence-ending punctuation.
@@ -98,8 +99,10 @@ final class SupertonicTextNormalizer {
             "(?<![\\p{L}\\p{N}])([A-Z]{2})-([A-Z])\\s+([a-h])(\\d+)((?:-\\d+)?)(?![\\p{L}\\p{N}])");
     private static final Pattern LETTER_HYPHENATED_NUMBER =
             Pattern.compile("(?<![\\p{L}\\p{N}])([A-Za-z])(\\d+(?:-\\d+)+)(?![\\p{L}\\p{N}])");
+    // A code of letters run into a number, "SRV1", "NG65", "d65", spelled letter by letter, in every language. WHY at
+    // most four letters, as the acronym rule: a longer run ("version2") is a word, not a code.
     private static final Pattern LETTERS_NUMBER_CODE =
-            Pattern.compile("(?<![\\p{L}\\p{N}])((?:[A-Z]+|[a-z]+))(\\d+)(?![\\p{L}\\p{N}])");
+            Pattern.compile("(?<![\\p{L}\\p{N}])((?:[A-Z]{1,4}|[a-z]{1,4}))(\\d+)(?![\\p{L}\\p{N}])");
     private static final Map<Language, List<String>> LETTER_NAMES = Map.of(
             Language.EN, List.of("ay", "bee", "see", "dee", "ee", "eff", "gee", "aitch", "eye", "jay", "kay",
                     "ell", "em", "en", "oh", "pee", "cue", "ar", "ess", "tee", "you", "vee", "double you",

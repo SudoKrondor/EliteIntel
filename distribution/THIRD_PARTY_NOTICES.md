@@ -56,16 +56,6 @@ The dependency is unmodified and is included in `elite_intel.jar` by the Gradle 
 
 The dependency is unmodified and is included in `elite_intel.jar` by the Gradle Shadow plugin. EliteIntel's source and Gradle build scripts provide what is needed to rebuild the combined JAR against an interface-compatible version of the library.
 
-## TarsosDSP core 2.5
-
-- Maven coordinates: `be.tarsos.dsp:core:2.5`
-- Purpose: incremental WSOLA time stretching of Supertonic callback audio at GUI paces of 1.5 and above.
-- License: GNU General Public License, version 3.0.
-- Source: [TarsosDSP 2.5](https://github.com/JorenSix/TarsosDSP/tree/2.5).
-
-The dependency is unmodified and is included in `elite_intel.jar` by the Gradle Shadow plugin. The GPL-3.0 text is
-packaged under `META-INF/licenses/`.
-
 ## Supertonic-3 TTS model
 
 `tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11` bundles the quantized ONNX weights and voice data for Supertone Inc.'s Supertonic-3 text-to-speech model, run locally through the sherpa-onnx JNI bindings as EliteIntel's offline TTS engine.

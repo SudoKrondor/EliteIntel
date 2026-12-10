@@ -1,7 +1,6 @@
 package elite.intel.ai.mouth.sherpa;
 
 import com.google.common.eventbus.Subscribe;
-import com.k2fsa.sherpa.onnx.GeneratedAudio;
 import com.k2fsa.sherpa.onnx.OfflineTts;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
@@ -135,11 +134,13 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     protected abstract OfflineTts buildOfflineTts();
 
     /**
-     * One sentence of speech from the model.
+     * Renders one sentence, streaming its audio to {@code onChunk} as it is made, and returns once it is all
+     * rendered. The pieces are mono float samples at the model's own rate ({@code tts.getSampleRate()}), in
+     * order, each starting and ending where a seam cannot be heard; the pipeline plays them as they come.
      *
      * @param speed 1.0 is the model's own pace; the voice's {@link VoiceTuning#pace()} as the commander set it
      */
-    protected abstract GeneratedAudio generate(
+    protected abstract void generate(
             OfflineTts tts, String text, int sid, float speed, Language language, Consumer<float[]> onChunk);
 
     /**
@@ -573,69 +574,36 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 resetNumericLocale();
                 VoiceTuning tuning = tuningOf(task.voiceName());
                 SynthesisTask currentTask = task;
+                // WHY one resampler per sentence: it carries its phase from piece to piece, so the seams line up.
+                int modelRate = tts.getSampleRate();
+                Resampler resampler = modelRate == SAMPLE_RATE ? null : new Resampler(modelRate, SAMPLE_RATE, 1);
                 AtomicInteger streamedChunks = new AtomicInteger();
                 Consumer<float[]> onChunk = samples -> {
-                    if (samples == null || samples.length == 0
-                            || isObsolete(currentTask.handle(), currentTask.generation())) {
+                    if (samples.length == 0 || isObsolete(currentTask.handle(), currentTask.generation())) {
                         return;
                     }
-                    int chunkIndex = streamedChunks.getAndIncrement();
-                    boolean startsStream = chunkIndex == 0;
-                    byte[] pcm = prepareStreamChunk(currentTask, tuning, samples, startsStream);
+                    boolean startsStream = streamedChunks.getAndIncrement() == 0;
+                    byte[] pcm = prepareStreamChunk(currentTask, tuning, samples, resampler, startsStream);
                     enqueueStreamPcm(currentTask, pcm, startsStream);
                 };
-                GeneratedAudio audio = generate(
-                        tts,
-                        spokenText(task),
-                        sidOf(task.voiceName()),
-                        tuning.pace(),
-                        task.language(),
-                        onChunk
-                );
+                generate(tts, spokenText(task), sidOf(task.voiceName()), tuning.pace(), task.language(), onChunk);
 
-                if (streamedChunks.get() > 0) {
-                    byte[] ending = task.lastSentence() && task.effects().tones()
-                            ? TransmissionAudio.withTones(new byte[0], task.effects(), false, true,
-                                    (task.isRadio() ? systemSession.getRadioVolume()
-                                            : systemSession.getVoiceVolume()) / 100f)
-                            : new byte[0];
-                    playbackQueue.put(new PlaybackTask(
-                            ending, task.generation(), false, true, task.lastSentence(), task.handle()));
-                    continue;
-                }
-                if (audio == null || audio.getSamples() == null || audio.getSamples().length == 0) {
+                if (streamedChunks.get() == 0) {
+                    if (isObsolete(task.handle(), task.generation())) {
+                        continue;
+                    }
                     log.warn("{}: empty audio for: {}", engineName, task.text());
                     task.handle().fail(new IllegalStateException(engineName + " produced empty audio"));
                     continue;
                 }
-                if (isObsolete(task.handle(), task.generation())) {
-                    continue;
-                }
-
-                byte[] pcm = floatToPcm16(audio.getSamples());
-                // A model generating at its own rate (Supertonic 3 at 44100 Hz) is brought to the pipeline's
-                // rate here. Playing a higher-rate clip through a lower-rate line stretches it out and drops
-                // the pitch, sounding slow.
-                if (audio.getSampleRate() != SAMPLE_RATE) {
-                    pcm = new Resampler(audio.getSampleRate(), SAMPLE_RATE, 1).resample(pcm, pcm.length);
-                }
-
-                // The voice's own EQ shapes the clean voice, so any radio processing below sits on top of it.
-                VoiceEqualizer.apply(pcm, SAMPLE_RATE, tuning.eq());
-                AudioDeClicker.sanitize(pcm, 5);
-                // WHY before the volume: the enhanced processor compresses, and would level a quiet slider
-                // setting back up to nearly full loudness.
-                TransmissionAudio.processVoice(pcm, task.isRadio(), task.effects());
-                // The radio has a level of its own: this engine is the only one that voices a transmission
-                // (Google drops them), so the fork between the two sliders lives here alone. The voice's own
-                // trim rides on top of whichever it is.
+                // The stream's last entry: the closing tone of the last sentence, and the end of the stream that
+                // completes the handle and releases the radio gate.
                 int volume = task.isRadio() ? systemSession.getRadioVolume() : systemSession.getVoiceVolume();
-                AudioDeClicker.applyVolume(pcm, volume / 100f * tuning.volumeGain());
-                SupertonicBoost.apply(pcm);
-                pcm = TransmissionAudio.withTones(pcm, task.effects(), task.firstSentence(), task.lastSentence(),
-                        volume / 100f);
+                byte[] ending = task.lastSentence() && task.effects().tones()
+                        ? TransmissionAudio.withTones(new byte[0], task.effects(), false, true, volume / 100f)
+                        : new byte[0];
                 playbackQueue.put(new PlaybackTask(
-                        pcm, task.generation(), true, true, task.lastSentence(), task.handle()));
+                        ending, task.generation(), false, true, task.lastSentence(), task.handle()));
 
             } catch (InterruptedException e) {
                 if (task != null) {
@@ -646,6 +614,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             } catch (Exception e) {
                 if (task != null) {
                     task.handle().fail(e);
+                    // WHY: a failure after the sentence's pieces have played leaves no end of stream to come.
+                    endMainPlayback(task.handle());
                 }
                 log.warn("{} synthesis error: {}", engineName, e.getMessage(), e);
             } finally {
@@ -657,18 +627,30 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
         }
     }
 
+    /**
+     * One streamed piece made ready to play. A model generating at its own rate (Supertonic 3 at 44100 Hz) is
+     * brought to the pipeline's rate here: a higher-rate clip played through a lower-rate line sounds slow.
+     * <p>
+     * WHY the filters may start fresh on every piece: {@link #generate} cuts the stream only where it is near
+     * silent, so the EQ, radio filter and compressor have no running tail to carry across.
+     */
     private byte[] prepareStreamChunk(
-            SynthesisTask task, VoiceTuning tuning, float[] samples, boolean startsStream) {
+            SynthesisTask task, VoiceTuning tuning, float[] samples, Resampler resampler, boolean startsStream) {
         byte[] pcm = floatToPcm16(samples);
-        int sampleRate = tts.getSampleRate();
-        if (sampleRate != SAMPLE_RATE) {
-            pcm = new Resampler(sampleRate, SAMPLE_RATE, 1).resample(pcm, pcm.length);
+        if (resampler != null) {
+            pcm = resampler.resample(pcm, pcm.length);
         }
+        // The voice's own EQ shapes the clean voice, so any radio processing below sits on top of it.
         VoiceEqualizer.apply(pcm, SAMPLE_RATE, tuning.eq());
         if (startsStream) {
             AudioDeClicker.sanitize(pcm, 5);
         }
+        // WHY before the volume: the enhanced processor compresses, and would level a quiet slider
+        // setting back up to nearly full loudness.
         TransmissionAudio.processVoice(pcm, task.isRadio(), task.effects());
+        // The radio has a level of its own: this engine is the only one that voices a transmission
+        // (Google drops them), so the fork between the two sliders lives here alone. The voice's own
+        // trim rides on top of whichever it is.
         int volume = task.isRadio() ? systemSession.getRadioVolume() : systemSession.getVoiceVolume();
         AudioDeClicker.applyVolume(pcm, volume / 100f * tuning.volumeGain());
         SupertonicBoost.apply(pcm);
@@ -790,11 +772,12 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 persistentLine.write(audioData, offset, thisChunk);
             }
 
+            // WHY every piece drains, not only a stream's last: an interrupt that lands between two pieces finds
+            // no playback to flush, so nothing may be left in the line. Pieces end in near silence, so the
+            // moment the line runs dry between them cannot be heard.
             boolean completed = stillWanted(task);
-            if (task.endsStream()) {
-                if (completed) persistentLine.drain();
-                else persistentLine.flush();
-            }
+            if (completed) persistentLine.drain();
+            else persistentLine.flush();
             return completed;
         } finally {
             currentLine.set(null);
