@@ -15,8 +15,8 @@ import java.util.Optional;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * Everything known about one bookmark, with its Display Name - the one thing the commander can change - in an
- * editable field.
+ * Everything known about one bookmark, with its Display Name and Category - the two things the user can change -
+ * in editable fields.
  * <p>
  * The field opens on what the overlay shows today. Saving it unchanged, or clearing it, leaves the bookmark
  * unrenamed, so it keeps following the app language for its coordinates and VEGA keeps naming the place.
@@ -25,15 +25,17 @@ public final class LocationBookmarkDialog extends JDialog {
 
     private final LocationBookmark bookmark;
     private final JTextField nameField = AppTheme.makeTextField();
+    private final JTextField categoryField;
     /**
-     * The name to store: null for "not renamed". Only meaningful once {@link #saved} is set.
+     * What to store. Only meaningful once {@link #saved} is set.
      */
-    private String result;
+    private Changes result;
     private boolean saved;
 
     private LocationBookmarkDialog(Component parent, LocationBookmark bookmark) {
         super(SwingUtilities.getWindowAncestor(parent), getText("bookmarks.dialog.title"), ModalityType.APPLICATION_MODAL);
         this.bookmark = bookmark;
+        this.categoryField = LocationBookmarkCategoryField.create(bookmark.category());
         buildUi();
     }
 
@@ -42,18 +44,19 @@ public final class LocationBookmarkDialog extends JDialog {
      *
      * @return the commander's choice; empty when they cancelled
      */
-    public static Optional<Rename> edit(Component parent, LocationBookmark bookmark) {
+    public static Optional<Changes> edit(Component parent, LocationBookmark bookmark) {
         LocationBookmarkDialog dialog = new LocationBookmarkDialog(parent, bookmark);
         AppTheme.runWithModalScrim(SwingUtilities.getWindowAncestor(parent), () -> dialog.setVisible(true));
-        return dialog.saved ? Optional.of(new Rename(dialog.result)) : Optional.empty();
+        return dialog.saved ? Optional.of(dialog.result) : Optional.empty();
     }
 
     /**
      * What Save asks for.
      *
      * @param displayName the new name, or null to go back to naming the place
+     * @param category    the category as typed; blank for none
      */
-    public record Rename(String displayName) {
+    public record Changes(String displayName, String category) {
     }
 
     private void buildUi() {
@@ -94,6 +97,7 @@ public final class LocationBookmarkDialog extends JDialog {
 
         nameField.setText(LocationBookmarkCard.label(bookmark));
         addRow(panel, gbc, getText("bookmarks.column.displayName"), nameField);
+        addRow(panel, gbc, getText("bookmarks.column.category"), categoryField);
         addValue(panel, gbc, "bookmarks.field.kind", getText("bookmarks.kind." + bookmark.kind().name()));
         addValue(panel, gbc, "bookmarks.column.starSystem", bookmark.starSystem());
         addValue(panel, gbc, "bookmarks.field.station", bookmark.stationName());
@@ -128,7 +132,7 @@ public final class LocationBookmarkDialog extends JDialog {
     private void save() {
         String typed = LocationBookmark.storedName(nameField.getText());
         String unrenamed = LocationBookmarkCard.label(bookmark.withDisplayName(null));
-        result = typed == null || typed.equals(unrenamed) ? null : typed;
+        result = new Changes(typed == null || typed.equals(unrenamed) ? null : typed, categoryField.getText());
         saved = true;
         dispose();
     }

@@ -14,6 +14,9 @@ import java.util.List;
  * A JSON object with a format number and the bookmarks in the order the list shows them. Row ids are
  * not written - they mean nothing in another database - and a bookmark the commander never renamed is
  * written without a name, so it comes in named the way the importing app names places.
+ * <p>
+ * The category came later as one more field, without a new format number: a version that does not know the field
+ * still reads the file and leaves the category out, where a new number would make it refuse the whole file.
  */
 public final class LocationBookmarkFile {
 
@@ -56,7 +59,7 @@ public final class LocationBookmarkFile {
     }
 
     private record Entry(String kind, String starSystem, String stationName, String planetName,
-                         Double latitude, Double longitude, String displayName) {
+                         Double latitude, Double longitude, String displayName, String category) {
     }
 
     private LocationBookmarkFile() {
@@ -65,7 +68,7 @@ public final class LocationBookmarkFile {
     public static String toJson(List<LocationBookmark> bookmarks) {
         List<Entry> entries = bookmarks.stream()
                 .map(b -> new Entry(b.kind().name(), b.starSystem(), b.stationName(), b.planetName(),
-                        b.latitude(), b.longitude(), b.displayName()))
+                        b.latitude(), b.longitude(), b.displayName(), b.category()))
                 .toList();
         return GSON.toJson(new Document(FORMAT, entries));
     }
@@ -127,7 +130,7 @@ public final class LocationBookmarkFile {
             case SURFACE -> blank(entry.planetName()) || !onGlobe(entry.latitude(), entry.longitude()) ? null
                     : LocationBookmark.surface(system, entry.planetName(), entry.latitude(), entry.longitude());
         };
-        return bookmark == null ? null : bookmark.withDisplayName(entry.displayName());
+        return bookmark == null ? null : bookmark.withDisplayName(entry.displayName()).withCategory(entry.category());
     }
 
     private static boolean onGlobe(Double latitude, Double longitude) {
