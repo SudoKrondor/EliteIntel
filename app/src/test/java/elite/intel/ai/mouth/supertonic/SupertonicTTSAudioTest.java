@@ -71,7 +71,10 @@ class SupertonicTTSAudioTest {
         Language lang = Language.IT;
         float speed = 1.2f;
         SupertonicVoices voice = SupertonicVoices.F2;
-        String probeText = "XQ-C d13";
+        String probeText = "Oh, <sigh>, proprio ora che volevo fare un salto tranquillo a vedere se il mio nuovo" +
+                        " allenamento di yoga era ancora in programma, ma sì, va bene, Flyiedge FM-T d4-65 Classe" +
+                        " Stella N, e non ti preoccupare di rifornirti, lì non c'è carburante, un salto solo, come se" +
+                        " non avessi mai avuto bisogno di me prima, ma farebbe lo stesso e continuiamo pure così";
 
         SherpaOnnxNatives.load();
         SupertonicTTS tts = SupertonicTTS.getInstance();
