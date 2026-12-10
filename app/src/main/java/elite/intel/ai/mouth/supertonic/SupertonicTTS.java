@@ -36,8 +36,15 @@ public class SupertonicTTS extends SherpaOnnxTTS {
     static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)\\s+(?=\\S)";
     private static final int NUM_STEPS = 10;
     private static final float SPEED_MULTIPLIER = 0.85f;
-    /** WHY 200: sherpa splits a longer sentence itself and streams each piece through the callback as it renders. */
-    static final int MAX_CHUNK_LENGTH = 200;
+    /**
+     * The longest piece, in characters, sherpa hands the model; it splits a longer sentence itself and streams each
+     * piece through the callback as it renders. WHY 120: on a long piece the model loses its place and says words
+     * twice ("un salto solo, un salto solo"). On a 400-character Italian sentence, 20 seeds each, 200 repeated in 4
+     * runs, 120 and 100 in none (transcribed by Parakeet). 120 cuts fewer phrases than 100, and its first audio
+     * comes about a second sooner than 200's. Shorter still (50) cuts inside phrases, where the voice loses its
+     * line.
+     */
+    static final int MAX_CHUNK_LENGTH = 120;
 
     /**
      * WHY the model is never asked to go faster than this: above its own pace Supertonic keeps the clip's

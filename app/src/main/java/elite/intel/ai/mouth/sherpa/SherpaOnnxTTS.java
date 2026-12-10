@@ -772,12 +772,14 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 persistentLine.write(audioData, offset, thisChunk);
             }
 
-            // WHY every piece drains, not only a stream's last: an interrupt that lands between two pieces finds
-            // no playback to flush, so nothing may be left in the line. Pieces end in near silence, so the
-            // moment the line runs dry between them cannot be heard.
+            // WHY only a stream's last piece drains: a drain lets the line run dry, and the next piece then starts
+            // from an empty line, which is heard as a pause between pieces of one sentence. An interrupt that
+            // lands between two pieces finds at most the line's buffer (100 ms) still to play.
             boolean completed = stillWanted(task);
-            if (completed) persistentLine.drain();
-            else persistentLine.flush();
+            if (task.endsStream()) {
+                if (completed) persistentLine.drain();
+                else persistentLine.flush();
+            }
             return completed;
         } finally {
             currentLine.set(null);
