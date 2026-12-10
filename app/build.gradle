@@ -302,6 +302,28 @@ tasks.register('supertonicAudioTest', Test) {
     }
 }
 
+// Run with: ./gradlew app:supertonicSeedBenchmark [-Pseeds=40] [-Pvoice=F2] [-Pspeed=20] [-Planguages=IT,EN]
+//           [-Pcorpus=/path/sentences.txt] [-PwavSeeds=10,80]
+// Renders a set of sentences under many Supertonic seeds and counts, per seed, the words swallowed and added, as
+// Parakeet hears them (see SupertonicSeedBenchmark). speed is the voice settings' slider (0-100, 20 is the
+// default); corpus lines are LANGUAGE|text, the default set is test resource supertonic/seed-benchmark-corpus.txt.
+// Writes results.csv, summary.txt and WAVs of the best and worst seeds (plus wavSeeds) to
+// app/build/supertonic-seed-benchmark. Needs the models in distribution/, no audio device. Slow: about 4 s a render.
+tasks.register('supertonicSeedBenchmark', JavaExec) {
+    description = 'Scores Supertonic seeds by the words they swallow or repeat, transcribed by Parakeet.'
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'elite.intel.ai.mouth.supertonic.SupertonicSeedBenchmark'
+    systemProperty 'elite.intel.db.url', 'jdbc:sqlite:file:testdb?mode=memory&cache=shared&busy_timeout=5000'
+    systemProperty 'elite.intel.db.commander.url', 'file:testcmdr_{fid}?mode=memory&cache=shared'
+    systemProperty 'elite.intel.db.pool.size', '1'
+    systemProperty 'java.awt.headless', 'true'
+    systemProperty 'outDir', layout.buildDirectory.dir('supertonic-seed-benchmark').get().asFile.absolutePath
+    ['seeds', 'voice', 'speed', 'languages', 'corpus', 'wavSeeds'].each { name ->
+        if (project.hasProperty(name)) systemProperty name, project.property(name)
+    }
+}
+
 // Run with: ./gradlew app:subscriberTest
 // The 184 async subscriber tests the default `test` task filters out, above. They pass
 // on a developer machine; they are excluded from CI for timing, not for correctness.

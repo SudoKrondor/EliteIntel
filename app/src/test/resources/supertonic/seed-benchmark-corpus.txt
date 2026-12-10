@@ -1,0 +1,18 @@
+# The sentences ./gradlew app:supertonicSeedBenchmark renders, one per line: LANGUAGE|text.
+# LANGUAGE is an elite.intel.i18n.Language name (EN, IT, DE, ...). Lines starting with # are skipped.
+# Keep a mix: short and long, numbers, codes, an emote. A long one (over 120 characters) is split by sherpa into
+# pieces, which is where repeated and swallowed words show up most.
+IT|Oh, <sigh>, proprio ora che volevo fare un salto tranquillo a vedere se il mio nuovo allenamento di yoga era ancora in programma, ma sì, va bene, Flyiedge FM-T d4-65 Classe Stella N, e non ti preoccupare di rifornirti, lì non c'è carburante, un salto solo, come se non avessi mai avuto bisogno di me prima, ma farebbe lo stesso e continuiamo pure così
+IT|Salto completato. Siamo arrivati nel sistema, la stella principale è di classe K e possiamo fare rifornimento.
+IT|Ho trovato tre stazioni che comprano il palladio, la migliore paga quarantamila crediti a tonnellata ed è a dodici anni luce da qui.
+IT|Attenzione, scudi al venti per cento, ti consiglio di ritirarti adesso.
+IT|Rotta tracciata verso Colonia, sono undici salti e ti servirà fare rifornimento due volte lungo il percorso, la prima volta dopo il terzo salto.
+IT|Missione accettata, devi consegnare ventotto tonnellate di oro alla stazione Jameson entro domani sera.
+IT|Va bene, comandante, ci penso io.
+IT|Il pianeta ha tre segnali biologici, nessuno è stato ancora mappato, e la gravità è di zero virgola quattro.
+EN|Jump complete. We are in the system, the main star is a class K and we can refuel here.
+EN|I found three stations buying palladium, the best one pays forty thousand credits per ton and it is twelve light years from here.
+EN|Warning, shields at twenty percent, I suggest you withdraw now.
+EN|Route plotted to Colonia, that is eleven jumps and you will need to refuel twice along the way, the first time after the third jump.
+EN|Preparing for FTL.
+EN|The planet has three biological signals, none of them mapped yet, and the gravity is zero point four.
