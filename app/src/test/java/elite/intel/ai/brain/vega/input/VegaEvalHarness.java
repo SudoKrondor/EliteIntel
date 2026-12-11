@@ -9,6 +9,7 @@ import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.queries.IntelQuery;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
 import elite.intel.ai.brain.inference.lmstudio.LMStudioClient;
+import elite.intel.ai.brain.inference.lmstudio.install.LiveTestLmStudio;
 import elite.intel.ai.brain.inference.mistral.MistralClient;
 import elite.intel.ai.brain.vega.VegaConfig;
 import elite.intel.ai.brain.vega.VegaRuntime;
@@ -153,6 +154,7 @@ public final class VegaEvalHarness {
                 rawSend = body -> MistralClient.getInstance().sendJsonRequest(body);
             }
             default -> {
+                LiveTestLmStudio.ensureServingSavedModel();
                 model = SystemSession.getInstance().getLmStudioCommandModel().trim();
                 adapter = new LmStudioLlmAdapter(model);
                 rawSend = body -> LMStudioClient.getInstance().sendJsonRequest(body);

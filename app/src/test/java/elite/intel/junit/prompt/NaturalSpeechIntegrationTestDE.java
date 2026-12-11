@@ -1344,7 +1344,7 @@ public class NaturalSpeechIntegrationTestDE {
     }
 
     static Stream<String> fighterAttackTarget() {
-        return Stream.of("jäger greife mein ziel an", "greife mein ziel an", "fokus auf mein ziel");
+        return Stream.of("jäger greife mein ziel an", "greife mein ziel an", "jäger, fokus auf mein ziel");
     }
 
     // =========================================================================

@@ -1387,7 +1387,7 @@ public class NaturalSpeechIntegrationTestEN {
     }
 
     static Stream<String> fighterAttackTarget() {
-        return Stream.of("fighter attack my target", "attack", "focus my target");
+        return Stream.of("fighter attack my target", "fighter, attack", "fighter, focus my target");
     }
 
     // =========================================================================

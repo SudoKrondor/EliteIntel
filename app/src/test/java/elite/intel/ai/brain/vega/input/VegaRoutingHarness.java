@@ -7,6 +7,7 @@ import elite.intel.ai.brain.actions.handlers.CommandHandlerFactory;
 import elite.intel.ai.brain.actions.handlers.QueryHandlerFactory;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
+import elite.intel.ai.brain.inference.lmstudio.install.LiveTestLmStudio;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.brain.vega.diag.VegaDiagnostics;
 import elite.intel.ai.brain.vega.execution.ExecutionGateway;
@@ -118,6 +119,15 @@ public final class VegaRoutingHarness {
     private VegaSubsystemGate gate;
     private ThoughtDispatcher dispatcher;
     private Language previousLanguage;
+    /**
+     * The commander's push-to-talk setting, put back at shutdown; {@code null} when nothing is to be put back.
+     */
+    private Boolean previousPushToTalk;
+    /**
+     * Puts the commander's settings back when the JVM ends before {@link #shutdown()} ran - a run stopped from the
+     * IDE. WHY: a stopped run once left push-to-talk off in the developer's own database.
+     */
+    private Thread restoreOnExit;
     private long bootSavedFlags;
     private long bootSavedFlags2;
     private boolean statusSaved;
@@ -146,6 +156,13 @@ public final class VegaRoutingHarness {
         Database.init().close(); // init() returns an open pooled handle; close it so the pool isn't starved
         previousLanguage = SystemSession.getInstance().getLanguage();
         SystemSession.getInstance().setLanguage(language);
+        // WHY: with push-to-talk on, wake and sleep are hidden from the LLM (WakeupCommand/SleepCommand
+        // isVisibleForLLM), so their cases would fail on the developer's own setting, whatever the model does.
+        previousPushToTalk = SystemSession.getInstance().isPushToTalkEnabled();
+        SystemSession.getInstance().setPushToTalkEnabled(false);
+        restoreOnExit = new Thread(this::restoreSettings, "routing-harness-restore");
+        Runtime.getRuntime().addShutdownHook(restoreOnExit);
+        LiveTestLmStudio.ensureServingSavedModel();
         CommandRegistry.getInstance().load();
         QueryRegistry.getInstance().load();
         MemoryFactSourceRegistry.getInstance().load();
@@ -213,7 +230,8 @@ public final class VegaRoutingHarness {
     }
 
     /**
-     * Stops the subsystem and restores the previous language and status snapshot; safe if never booted.
+     * Stops the subsystem and restores the previous language, push-to-talk setting and status snapshot; safe if never
+     * booted.
      */
     public void shutdown() {
         if (uiRegistered) {
@@ -231,9 +249,34 @@ public final class VegaRoutingHarness {
             Status.getInstance().setStatus(snapshot);
             statusSaved = false;
         }
-        if (previousLanguage != null) {
-            SystemSession.getInstance().setLanguage(previousLanguage);
-            previousLanguage = null;
+        restoreSettings();
+        if (restoreOnExit != null) {
+            try {
+                Runtime.getRuntime().removeShutdownHook(restoreOnExit);
+            } catch (IllegalStateException exiting) {
+                // WHY nothing: the JVM is already exiting, and the hook finds the settings restored.
+            }
+            restoreOnExit = null;
+        }
+    }
+
+    /**
+     * Puts back the language and push-to-talk setting {@link #boot()} changed; does nothing the second time.
+     */
+    private synchronized void restoreSettings() {
+        try {
+            if (previousLanguage != null) {
+                SystemSession.getInstance().setLanguage(previousLanguage);
+                previousLanguage = null;
+            }
+            if (previousPushToTalk != null) {
+                SystemSession.getInstance().setPushToTalkEnabled(previousPushToTalk);
+                previousPushToTalk = null;
+            }
+        } catch (RuntimeException databaseGone) {
+            // WHY broad: at JVM exit the database may already be closed; say so rather than fail the exit.
+            System.out.println("VEGA routing harness: could not restore the language and push-to-talk setting: "
+                    + databaseGone.getMessage());
         }
     }
 

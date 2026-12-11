@@ -335,6 +335,10 @@ tasks.register('localIntegrationTest', Test) {
         includeTags 'local-integration'
     }
     maxParallelForks = 1
+    // VEGA offers no command or query while another window has the focus, and from a desktop the focused window is
+    // the IDE or the terminal, so every phrase would be refused. Headless, GameWindowFocus cannot tell and allows them
+    // - as in the default test task. Nothing here needs a display: commands are recorded, never pressed.
+    systemProperty 'java.awt.headless', 'true'
     testLogging {
         events 'passed', 'failed', 'skipped'
         exceptionFormat = 'full'

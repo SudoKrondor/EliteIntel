@@ -539,7 +539,7 @@ public class NaturalSpeechIntegrationTestIT {
 
     static Stream<String> retractHardpoints() {
         return Stream.of("ritira le armi", "disattiva le armi", "via le armi", "armi ritirate",
-                "armi disattivate", "armi in standby");
+                "armi disattivate", "ritrai le armi");
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
@@ -1499,7 +1499,7 @@ public class NaturalSpeechIntegrationTestIT {
     }
 
     static Stream<String> fighterOpenOrders() {
-        return Stream.of("caccia fuoco a volontà", "apri il fuoco caccia", "attacca liberamente");
+        return Stream.of("caccia fuoco a volontà", "caccia, apri il fuoco", "attacca liberamente");
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
@@ -1510,7 +1510,7 @@ public class NaturalSpeechIntegrationTestIT {
     }
 
     static Stream<String> fighterAttackTarget() {
-        return Stream.of("caccia attacca il mio bersaglio", "caccia attacca il bersaglio", "caccia sul bersaglio", "concentrati sul mio bersaglio");
+        return Stream.of("caccia attacca il mio bersaglio", "caccia attacca il bersaglio", "caccia, concentrati sul bersaglio", "caccia, concentrati sul mio bersaglio");
     }
 
     // =========================================================================

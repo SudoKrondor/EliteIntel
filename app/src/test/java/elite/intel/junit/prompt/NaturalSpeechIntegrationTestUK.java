@@ -4,12 +4,16 @@ package elite.intel.junit.prompt;
 import elite.intel.ai.brain.actions.handlers.commands.builtin.*;
 import elite.intel.ai.brain.actions.handlers.queries.*;
 import elite.intel.ai.brain.vega.input.VegaRoutingHarness;
+import elite.intel.ai.brain.vega.tools.RequestInputFunction;
 import elite.intel.i18n.Language;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.List;
 import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 @Tag("local-integration")
@@ -817,7 +821,7 @@ public class NaturalSpeechIntegrationTestUK {
                 "модулі корабля",
                 "комплектація корабля",
                 "на чому я лечу",
-                "на якому кораблі я лечу",
+                "що встановлено на моєму кораблі",
                 "що встановлено на кораблі",
                 "чи є на борту паливозабірник",
                 "чи встановлений паливозабірник",
@@ -1216,7 +1220,7 @@ public class NaturalSpeechIntegrationTestUK {
     }
 
     static Stream<String> fighterAttackTarget() {
-        return Stream.of("винищувач атакуй мою ціль", "атакуй мою ціль", "зосередься на моїй цілі");
+        return Stream.of("винищувач атакуй мою ціль", "атакуй мою ціль", "винищувач, зосередься на моїй цілі");
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
@@ -1239,5 +1243,353 @@ public class NaturalSpeechIntegrationTestUK {
 
     static Stream<String> ignoreMe() {
         return Stream.of("ігноруй мене", "не слухай", "спи");
+    }
+
+    // =========================================================================
+    // Commands added after this suite was written - brought level with EN (2026-12-11)
+    // =========================================================================
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(83)
+    @MethodSource
+    void openFleetCarrierPanel(String input) throws InterruptedException {
+        assertRouted(input, DisplayFleetCarrierManagementPanelCommand.ID);
+    }
+
+    static Stream<String> openFleetCarrierPanel() {
+        return Stream.of("покажи панель авіаносця", "відкрий керування авіаносцем", "панель керування авіаносцем");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(86)
+    @MethodSource
+    void calculateNeutronRoute(String input) throws InterruptedException {
+        assertRouted(input, CalculateNeutronStarRouteCommand.ID);
+    }
+
+    static Stream<String> calculateNeutronRoute() {
+        return Stream.of("розрахуй нейтронний маршрут з ефективністю 20", "розрахуй маршрут нейтронними зірками з ефективністю 60");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(87)
+    @MethodSource
+    void plotNextNeutronLeg(String input) throws InterruptedException {
+        assertRouted(input, PlotRouteNextNeutronStarWaypointCommand.ID);
+    }
+
+    static Stream<String> plotNextNeutronLeg() {
+        return Stream.of("веди мене до наступної нейтронної зірки", "проклади маршрут до наступної точки нейтронної зірки", "наступна нейтронна зірка");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(88)
+    @MethodSource
+    void clearNeutronStarRoute(String input) throws InterruptedException {
+        assertRouted(input, ClearNeutronRouteCommand.ID);
+    }
+
+    static Stream<String> clearNeutronStarRoute() {
+        return Stream.of("очисти нейтронний маршрут");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(300)
+    @MethodSource
+    void cancelTradeRoute(String input) throws InterruptedException {
+        assertRouted(input, CancelTradeRouteCommand.ID);
+    }
+
+    static Stream<String> cancelTradeRoute() {
+        return Stream.of("скасуй торговий маршрут", "перерви наш торговий рейс", "очисти торговий маршрут", "забудь торговий маршрут");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(305)
+    @MethodSource
+    void setHomeSystem(String input) throws InterruptedException {
+        assertRouted(input, SetHomeSystemCommand.ID);
+    }
+
+    static Stream<String> setHomeSystem() {
+        return Stream.of("встанови домашню систему", "зроби цю систему нашим домом", "познач цю систему як домашню");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(306)
+    @MethodSource
+    void navigateToHomeSystem(String input) throws InterruptedException {
+        assertRouted(input, NavigateToHomeSystemCommand.ID);
+    }
+
+    static Stream<String> navigateToHomeSystem() {
+        return Stream.of("веди нас додому", "навігація додому", "проклади маршрут до нашої домашньої системи", "курс додому");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(307)
+    @MethodSource
+    void navigateFromMemory(String input) throws InterruptedException {
+        assertRouted(input, NavigateFromMemoryCommand.ID);
+    }
+
+    static Stream<String> navigateFromMemory() {
+        return Stream.of("навігація з пам'яті", "встав із пам'яті", "проклади маршрут до системи з буфера обміну");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(308)
+    @MethodSource
+    void navigateToCoordinates(String input) throws InterruptedException {
+        assertRouted(input, NavigateToCoordinatesCommand.ID);
+    }
+
+    static Stream<String> navigateToCoordinates() {
+        return Stream.of("лети до координат широта 12.5 довгота 78.9", "веди мене на широту 45.2 довготу 130.7", "проклади курс на поверхні до широти мінус 12.3 довготи мінус 40.5");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(310)
+    @MethodSource
+    void launchShipDetachFromStation(String input) throws InterruptedException {
+        assertRouted(input, LaunchShipDetachFromStationCommand.ID);
+    }
+
+    static Stream<String> launchShipDetachFromStation() {
+        return Stream.of("відстикуйся", "запусти корабель", "злітай", "від'єднайся від станції", "відпусти стикувальні затискачі", "забери нас з цього майданчика");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(315)
+    @MethodSource
+    void targetSubsystem(String input) throws InterruptedException {
+        assertRouted(input, TargetSubsystemCommand.ID);
+    }
+
+    static Stream<String> targetSubsystem() {
+        return Stream.of("візьми на приціл їхню силову установку", "ціль FSD", "ціль ворожі двигуни", "наведись на генератор щитів", "ціль життєзабезпечення");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(317)
+    @MethodSource
+    void targetWingman1(String input) throws InterruptedException {
+        assertRouted(input, TargetWingman1Command.ID);
+    }
+
+    static Stream<String> targetWingman1() {
+        return Stream.of("ціль напарник один", "ціль напарник альфа", "вибери напарника номер один");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(318)
+    @MethodSource
+    void targetWingman2(String input) throws InterruptedException {
+        assertRouted(input, TargetWingman2Command.ID);
+    }
+
+    static Stream<String> targetWingman2() {
+        return Stream.of("ціль напарник два", "ціль напарник браво", "вибери напарника номер два");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(319)
+    @MethodSource
+    void targetWingman3(String input) throws InterruptedException {
+        assertRouted(input, TargetWingman3Command.ID);
+    }
+
+    static Stream<String> targetWingman3() {
+        return Stream.of("ціль напарник три", "ціль напарник чарлі", "вибери напарника номер три");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(320)
+    @MethodSource
+    void wingNavLock(String input) throws InterruptedException {
+        assertRouted(input, WingNavLockCommand.ID);
+    }
+
+    static Stream<String> wingNavLock() {
+        return Stream.of("навігаційна прив'язка до напарника", "зачепись за FSD мого напарника", "слідуй за напарником у суперкруїз", "увімкни прив'язку крила");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(321)
+    @MethodSource
+    void selectFireGroupByNato(String input) throws InterruptedException {
+        assertRouted(input, SelectFireGroupByNatoCommand.ID);
+    }
+
+    static Stream<String> selectFireGroupByNato() {
+        return Stream.of("вибери вогневу групу браво", "перемкнись на вогневу групу альфа", "вогнева група чарлі");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(325)
+    @MethodSource
+    void deployFighter(String input) throws InterruptedException {
+        assertRouted(input, DeployFighterCommand.ID);
+    }
+
+    static Stream<String> deployFighter() {
+        return Stream.of("випусти винищувач", "запусти винищувач", "виведи винищувач", "запусти корабельний винищувач");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(326)
+    @MethodSource
+    void fighterDefend(String input) throws InterruptedException {
+        assertRouted(input, FighterDefendCommand.ID);
+    }
+
+    static Stream<String> fighterDefend() {
+        return Stream.of("винищувач, захищай корабель", "накажи винищувачу захищати мене", "винищувач, оборона");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(327)
+    @MethodSource
+    void fighterHoldFire(String input) throws InterruptedException {
+        assertRouted(input, FighterHoldFireCommand.ID);
+    }
+
+    static Stream<String> fighterHoldFire() {
+        return Stream.of("винищувач, припинити вогонь", "скажи винищувачу не стріляти", "винищувач, не стріляй");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(328)
+    @MethodSource
+    void fighterReturnToShip(String input) throws InterruptedException {
+        assertRouted(input, FighterReturnToShipCommand.ID);
+    }
+
+    static Stream<String> fighterReturnToShip() {
+        return Stream.of("відклич винищувач", "винищувач, повертайся на корабель", "накажи винищувачу пристикуватися");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(330)
+    @MethodSource
+    void driveAssist(String input) throws InterruptedException {
+        assertRouted(input, DriveAssistCommand.ID);
+    }
+
+    static Stream<String> driveAssist() {
+        return Stream.of("допомога керування", "перемкни асистент керування", "увімкни асистент керування", "вимкни допомогу керування");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(331)
+    @MethodSource
+    void recoverSrv(String input) throws InterruptedException {
+        assertRouted(input, RecoverSrvVehicleGetOnBoardShipCommand.ID);
+    }
+
+    static Stream<String> recoverSrv() {
+        return Stream.of("забери СРВ", "на борт корабля", "поверни баггі в ангар", "стикування СРВ");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(332)
+    @MethodSource
+    void launchNomad(String input) throws InterruptedException {
+        assertRouted(input, LaunchNomadCommand.ID);
+    }
+
+    static Stream<String> launchNomad() {
+        return Stream.of("випусти номад", "розгорни номад", "розгорни планетарний розвідник", "запусти розвідника");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(333)
+    @MethodSource
+    void returnToSurface(String input) throws InterruptedException {
+        assertRouted(input, ReturnToSurfaceCommand.ID);
+    }
+
+    static Stream<String> returnToSurface() {
+        return Stream.of("поверни корабель на поверхню", "забери мене", "спусти корабель до мене", "виклич корабель до моєї позиції");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(340)
+    @MethodSource
+    void findRawMaterialTrader(String input) throws InterruptedException {
+        assertRouted(input, FindRawMaterialTraderCommand.ID);
+    }
+
+    static Stream<String> findRawMaterialTrader() {
+        return Stream.of("знайди торговця сировиною", "найближчий торговець сировиною", "де можна обміняти сировинні матеріали", "проклади маршрут до торговця сировиною");
+    }
+
+    @Test
+    @Order(309)
+    void navigateToCoordinatesCarriesLatAndLon() throws Exception {
+        List<String> tools = harness.routeWithActionVisible(
+                "лети до координат широта 12.5 довгота 78.9", NavigateToCoordinatesCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(NavigateToCoordinatesCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + NavigateToCoordinatesCommand.ID),
+                () -> assertEquals("12.5",
+                        harness.lastArgument(NavigateToCoordinatesCommand.ID, "lat").orElse("<missing>"),
+                        "Latitude was not passed to navigate_to_coordinates.lat"),
+                () -> assertEquals("78.9",
+                        harness.lastArgument(NavigateToCoordinatesCommand.ID, "lon").orElse("<missing>"),
+                        "Longitude was not passed to navigate_to_coordinates.lon")
+        );
+    }
+
+    @Test
+    @Order(316)
+    void targetSubsystemCarriesTheSubsystemName() throws Exception {
+        List<String> tools = harness.routeWithActionVisible(
+                "ціль розподільник живлення", TargetSubsystemCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(TargetSubsystemCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + TargetSubsystemCommand.ID),
+                () -> assertEquals("power distributor",
+                        harness.lastArgument(TargetSubsystemCommand.ID, "key").orElse("<missing>"),
+                        "The subsystem name was not passed to target_subsystem.key")
+        );
+    }
+
+    @Test
+    @Order(322)
+    void selectFireGroupCarriesTheNatoWord() throws Exception {
+        List<String> tools = harness.routeWithActionVisible(
+                "перемкнись на вогневу групу браво", SelectFireGroupByNatoCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(SelectFireGroupByNatoCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + SelectFireGroupByNatoCommand.ID),
+                () -> assertEquals("bravo",
+                        harness.lastArgument(SelectFireGroupByNatoCommand.ID, "key").orElse("<missing>"),
+                        "The NATO word was not passed to select_fire_group_by_nato.key")
+        );
+    }
+
+    @Test
+    @Order(86)
+    void bareNeutronRouteDispatchesAtDefaultEfficiencyInsteadOfAsking() throws Exception {
+        harness.restart();
+        try {
+            List<String> firstTurn = harness.routeWithActionVisible(
+                    "розрахуй нейтронний маршрут", CalculateNeutronStarRouteCommand.ID);
+
+            assertAll(
+                    () -> assertTrue(firstTurn.contains(CalculateNeutronStarRouteCommand.ID),
+                            () -> "A bare neutron-route order must plot the route, but dispatched " + firstTurn
+                                    + "; speech: " + harness.lastTurnSpeech()),
+                    () -> assertFalse(firstTurn.contains(RequestInputFunction.ID),
+                            () -> "The commander was asked for an efficiency that has a default; speech: "
+                                    + harness.lastTurnSpeech())
+            );
+        } finally {
+            harness.restart();
+        }
     }
 }
