@@ -21,8 +21,8 @@ A clear and concise description of what the bug is.
 
 Use the bug icon in the app (AI tab) right after the problem happens, before restarting the app: the logs start over at every start.
 
-- Quickest: **Send Report** in the app. It reaches the team straight away, and you do not need to open an issue here at all.
-- To report here instead: **Save to File Instead**, then attach the file ending in **`_LOCKED.zip`**. Only the team can open it. **Never attach the other file** (the readable one): this page is public.
+- **Send Report** in the app. It reaches the team straight away, and you do not need to open an issue here at all.
+- If sending fails, the app's SYSTEM LOG names the file it kept, ending in **`_LOCKED.zip`**. Attach that file here. Only the team can open it.
 
 **To Reproduce**
 Steps to reproduce the behavior:

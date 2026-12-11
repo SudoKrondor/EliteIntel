@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;
@@ -29,6 +30,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeMap;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -781,11 +783,38 @@ public final class SupportBundle {
         }
     }
 
+    /**
+     * Where the build stamps the commit it came from (see {@code generateBuildCommit} in {@code app/build.gradle}).
+     */
+    static final String BUILD_COMMIT_RESOURCE = "/build-commit.txt";
+
+    private static final Pattern BUILD_COMMIT =
+            Pattern.compile("[0-9a-f]{40}( \\(dirty\\))?");
+
+    /**
+     * The commit this build came from, {@code " (dirty)"} after it if the build had uncommitted changes, or
+     * {@code unknown}.
+     * <p>
+     * WHY it is in the manifest: a production build has a tag named like its version, but a development build
+     * (v-2.0.0000, from branch V2.0) has none. Without the commit, a report from a development build can only be
+     * read against the branch as it is today, which may not be the code the commander ran.
+     */
+    static String buildCommit() {
+        try (InputStream in = SupportBundle.class.getResourceAsStream(BUILD_COMMIT_RESOURCE)) {
+            if (in == null) return "unknown";
+            String line = new String(in.readNBytes(200), StandardCharsets.UTF_8).strip();
+            return BUILD_COMMIT.matcher(line).matches() ? line : "unknown";
+        } catch (IOException e) {
+            return "unknown";
+        }
+    }
+
     private static String manifest(Sources sources, List<String> included, List<String> omitted) {
         StringBuilder text = new StringBuilder()
                 .append("Elite Intel support bundle\n")
                 .append("Created: ").append(java.time.ZonedDateTime.now()).append('\n')
                 .append("App version: ").append(sources.appVersion()).append('\n')
+                .append("Build commit: ").append(buildCommit()).append('\n')
                 .append("OS: ").append(System.getProperty("os.name"))
                 .append(' ').append(System.getProperty("os.version"))
                 .append(" (").append(System.getProperty("os.arch")).append(")\n")

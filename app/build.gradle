@@ -197,12 +197,69 @@ sourceSets {
             include '**/scripts/*.sh'
             include '**/scripts/*.bat'
             include 'version.txt'
+            include 'build-commit.txt'
             include 'support/support-bundle-key-*.pem'
             include '**/native/**/*.so'
             include '**/native/**/*.dll'
         }
     }
 }
+
+// The commit a build came from, written to build-commit.txt on the classpath and into every support bundle's
+// bundle-info.txt. A production build has a tag named like its version, but a development build (v-2.0.0000 from
+// branch V2.0) has none, so without this a bug report cannot say which code it ran.
+// Read through a ValueSource so the configuration cache sees a new commit; "unknown" without git or a .git folder.
+abstract class GitCommitValueSource implements ValueSource<String, GitCommitParameters> {
+    @javax.inject.Inject
+    abstract org.gradle.process.ExecOperations getExecOperations()
+
+    @Override
+    String obtain() {
+        try {
+            String dir = parameters.repoDir.get().asFile.absolutePath
+            String sha = git(dir, 'rev-parse', 'HEAD')
+            if (sha == null || !(sha ==~ /[0-9a-f]{40}/)) return 'unknown'
+            String changes = git(dir, 'status', '--porcelain', '--untracked-files=no')
+            return changes ? sha + ' (dirty)' : sha
+        } catch (Exception ignored) {
+            return 'unknown'
+        }
+    }
+
+    String git(String dir, String... args) {
+        def out = new ByteArrayOutputStream()
+        // The spec is named: inside this class a bare commandLine(...) would resolve against the class, not the spec.
+        def result = execOperations.exec { spec ->
+            spec.commandLine(['git', '-C', dir] + args.toList())
+            spec.standardOutput = out
+            spec.errorOutput = new ByteArrayOutputStream()
+            spec.ignoreExitValue = true
+        }
+        return result.exitValue == 0 ? out.toString('UTF-8').trim() : null
+    }
+}
+
+interface GitCommitParameters extends ValueSourceParameters {
+    DirectoryProperty getRepoDir()
+}
+
+def buildCommit = providers.of(GitCommitValueSource) {
+    parameters.repoDir.set(rootProject.layout.projectDirectory)
+}
+
+def generateBuildCommit = tasks.register('generateBuildCommit') {
+    description = 'Writes the git commit this build came from to build-commit.txt.'
+    def commit = buildCommit
+    def outputDir = layout.buildDirectory.dir('generated/build-commit')
+    inputs.property('commit', commit)
+    outputs.dir(outputDir)
+    doLast {
+        def file = outputDir.get().file('build-commit.txt').asFile
+        file.parentFile.mkdirs()
+        file.text = commit.get() + '\n'
+    }
+}
+sourceSets.main.resources.srcDir(generateBuildCommit)
 
 // Flatten all LWJGL3 native DLLs / SOs out of their versioned JAR paths into one flat dir.
 // SdlInputService points LWJGL3 here via org.lwjgl.system.SharedLibraryExtractPath so the

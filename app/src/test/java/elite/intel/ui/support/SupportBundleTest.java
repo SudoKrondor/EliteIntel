@@ -149,6 +149,18 @@ class SupportBundleTest {
     }
 
     @Test
+    void theManifestNamesTheBuildCommit(@TempDir Path tmp) throws IOException {
+        Path zip = tmp.resolve("bundle.zip");
+
+        SupportBundle.writeTo(zip, new SupportBundle.Sources("v-2.0.0000", "log", null, null, null));
+
+        // A development build has no tag, so the commit is the only way to read its report against the code it ran.
+        String manifest = unzip(zip).get(SupportBundle.INFO_ENTRY);
+        assertTrue(manifest.matches("(?s).*\nApp version: v-2\\.0\\.0000\nBuild commit: [0-9a-f]{40}( \\(dirty\\))?\n.*"),
+                manifest);
+    }
+
+    @Test
     void carriesTheMicrophoneReportWhenOneIsSupplied(@TempDir Path tmp) throws IOException {
         Path zip = tmp.resolve("bundle.zip");
 

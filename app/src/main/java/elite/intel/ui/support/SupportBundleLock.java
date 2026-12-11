@@ -74,9 +74,6 @@ public final class SupportBundleLock {
             Only the Elite Intel team can open it, so it is safe to attach to a public GitHub issue.
             Nobody else can read the logs, game journal or settings inside it.
 
-            If you saved it yourself: your readable copy is the file beside it with the same name,
-            without _LOCKED. That one is yours to read. Do not post it publicly.
-
             How it is locked: docs/SUPPORT_BUNDLE_LOCKING.md in https://github.com/SudoKrondor/EliteIntel
             """;
 

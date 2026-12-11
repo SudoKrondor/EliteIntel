@@ -5,10 +5,10 @@
 the first release that ships the key").
 
 Every Support Bundle that leaves the commander's machine leaves **locked**, so that only the Elite Intel team can
-open it. **Send Report** locks the bundle before it uploads it to the team's Matrix room. A bundle saved to a file
-gets a second, locked copy, for a commander who wants to attach it to a public GitHub issue. **Send Report** stays
-the one way the app reports a bug: straight to the team's Matrix room, which Krondor watches with notifications on.
-GitHub issues reach him late.
+open it. **Send Report** locks the bundle before it uploads it to the team's Matrix room. **Send Report** is the one
+way the app reports a bug: straight to the team's Matrix room, which Krondor watches with notifications on. GitHub
+issues reach him late. The app never offers a readable bundle (**Save to File Instead** was removed in V2.0, see
+"No readable copy").
 
 ---
 
@@ -21,10 +21,10 @@ reports (see `SupportBundle`). It goes two places:
   AI agent reads it there. Nobody else sees it. But anyone who reads the code sees a bundle sent somewhere
   unencrypted, and cannot know who can open that room. So it is locked as well: a locked bundle asks the reader to
   trust nothing but the team key.
-- **Save to File Instead** writes it to the commander's own drive. Reading their own data is their right.
+- **Save to File Instead** (until V2.0) wrote it to the commander's own drive.
 
-The other gap is what a commander does next with a saved file. Some open a GitHub issue and attach the zip, and a GitHub
-issue is public. The journal then hands anyone the commander's name and FID, other players' direct, wing and
+The other gap was what a commander did next with a saved file. Some opened a GitHub issue and attached the zip, and a
+GitHub issue is public. The journal then hands anyone the commander's name and FID, other players' direct, wing and
 squadron chat (`ReceiveText`), friends and crew names, ship names, carrier callsign and a timestamped location
 history. The app log adds the Windows user folder, which is often the person's real name.
 
@@ -33,8 +33,8 @@ history. The app log adds the Windows user folder, which is often the person's r
 | Case | Protected? |
 |---|---|
 | A bundle attached to a public GitHub issue | **Yes**: the locked copy is unreadable without the team key |
-| The commander's own saved copy | No, by design: it is their data |
-| A commander who attaches the readable zip anyway | No. The file names and the README steer them, nothing more |
+| A commander who attaches a readable zip anyway | There is none to attach since V2.0 (V1.2 still writes one) |
+| A forged bundle: someone locks a zip they wrote | **No.** The public key ships in the jar, so anyone can lock anything. Locking keeps a bundle private, it does not prove the app wrote it. The team's tools treat every bundle as untrusted |
 | A bundle sent with **Send Report**: at the relay, at rest on matrix.org (the room is not end-to-end encrypted) | **Yes**: only the locked copy is sent |
 | Transit to the relay | TLS, and the bundle inside is locked |
 
@@ -47,43 +47,36 @@ stood before this. The worst case is the old status quo.
 
 ### The report dialog (`BugReportDialog`)
 
-The same three buttons. **Send Report** sends the locked copy (see below), with nothing new for the commander to
-do. **Save to File Instead** now writes two files.
-The explanation text gains one sentence: a saved bundle comes as a readable copy and a locked copy, and only the
-locked one belongs on GitHub.
+Two buttons: **Send Report**, which sends the locked copy (see below), and **Cancel**.
 
-### Save to File: two files
+### No readable copy (V2.0)
 
-The file chooser picks the readable zip as today. The locked copy is written beside it:
+V1.2 had a third button, **Save to File Instead**, which wrote a readable zip and its `_LOCKED.zip` beside it.
+V2.0 removed it (decided 2026-12-11, Krondor): a readable bundle is one a commander can be talked into opening,
+editing and posting, to GitHub or to the Matrix support room, and the team's tools read what comes in. With no
+readable copy, the only bundle a commander ever holds is a locked one, and the only one the app makes is deleted as
+soon as it is locked.
 
-```
-elite_intel_support_<ts>.zip          readable - the commander's own copy
-elite_intel_support_<ts>_LOCKED.zip   locked   - attach this one to a GitHub issue
-```
-
-The SYSTEM LOG line names both files and says which one to attach. If writing the locked copy fails, the readable
-one stays, and the line says the locked copy could not be made (with the reason). It must never claim a locked copy
-that does not exist.
+This does not stop a determined forger (see the table above), only the easy route. What stops a forged bundle from
+steering the team's tools is how they read it: in code, keeping only expected fields, never as instructions.
 
 The locked copy must stay a `.zip`: GitHub refuses issue attachments with an unknown extension.
 
 ### Send Report: the locked copy is what goes
 
-`AiTabPanel.sendBugReport` writes the readable bundle in the temp folder, writes its `_LOCKED.zip` beside it, and
-uploads **only the locked one**. A sent report deletes both.
+`AiTabPanel.sendBugReport` writes the readable bundle in the temp folder, writes its `_LOCKED.zip` beside it,
+deletes the readable one (whether locking worked or not), and uploads **only the locked one**. A sent report deletes
+the locked one too.
 
-**Nothing unlocked is ever uploaded.** If locking fails, the report fails with it (`failedKept`, naming the readable
-bundle, see below). Sending the readable one instead would bring back exactly what this closes. Locking fails only on
-a full disk or a broken build, because the key ships in the jar.
+**Nothing unlocked is ever uploaded.** If locking fails, the report fails with it (`failed`, naming no file, see
+below). Sending the readable one instead would bring back exactly what this closes. Locking fails only on a full disk
+or a broken build, because the key ships in the jar.
 
 ### When the upload fails
 
-A failed or refused upload (`failedKept`, `tooLarge`, `rateLimited`) keeps both files in the temp folder and tells
-the commander to post the bundle by hand. The message names the locked one as the file to post.
-
-The message texts did not change: they already name a file, and that file is now the locked one. If locking itself
-failed, there is no locked copy, so the message names the readable bundle and the cause goes to the log. The report
-has already failed by then, and naming no file at all would leave the commander with nothing to send.
+A failed or refused upload (`failedKept`, `tooLarge`, `rateLimited`) keeps the locked copy in the temp folder and
+tells the commander to post it by hand. If locking itself failed, there is no locked copy and the readable one is
+already gone, so the message (`failed`) names no file and the cause goes to the log. The commander can ask on Matrix.
 
 
 **Known limit:** a bundle over the relay's 25 MB cap cannot be sent, and GitHub's cap for issue attachments is
@@ -92,9 +85,8 @@ shrinks a lot). The message says so, and the commander can ask on Matrix.
 
 ### The issue template (`.github/ISSUE_TEMPLATE/bug_report.md`)
 
-Its "debug-dump" section was stale (it predated the Support Bundle). It now says: **Send Report** in the app is
-quickest and needs no issue at all; to report on GitHub instead, attach the `_LOCKED.zip`, **never** the readable
-zip.
+It says: **Send Report** in the app needs no issue at all; if sending fails, attach the `_LOCKED.zip` the SYSTEM
+LOG names.
 
 ---
 
@@ -104,8 +96,7 @@ zip.
 
 ```
 elite_intel_support_<ts>_LOCKED.zip
-├── README.txt      plain English: what this is, that only the Elite Intel team can open it,
-│                   and that the commander's readable copy sits beside it on their drive
+├── README.txt      plain English: what this is, and that only the Elite Intel team can open it
 └── bundle.locked   the encrypted readable zip, byte for byte
 ```
 
@@ -280,14 +271,12 @@ All with a key pair generated in the test, never the real one:
 - the outer zip holds exactly `README.txt` and `bundle.locked`
 - the OAEP parameters are SHA-256 / MGF1-SHA-256 (decrypt with an explicitly built SHA-256 spec)
 - the shipped public key resource for `CURRENT_KEY_ID` exists, parses, and is RSA with at least 4096 bits
-- Save to File: both files are written, and a failure to lock keeps the readable one and reports the failure
 
 ## Strings
 
-Four new keys in all nine `gui*.properties` locales: `support.report.explanation.saved` (appended to the dialog's
-explanation), and
-`ai.section.systemMessages.save.successLocked`, `.partialLocked` and `.lockFailed` (the save messages). The
-translations say "encrypted" where English says "locked". The upload-failure messages are unchanged (see above).
+The translations say "encrypted" where English says "locked". The upload-failure messages are unchanged (see
+above). V2.0 removed the save keys with **Save to File Instead**: `support.report.saveToFile`,
+`support.report.explanation.saved` and every `ai.section.systemMessages.save.*`.
 
 `README.txt` inside the locked zip is English only: it is read on GitHub, by the team and by other commanders, as
 well as by the commander who saved it.
@@ -323,8 +312,7 @@ report would fail.
 - **A "Send and Open GitHub Issue" button** (built, then removed the same day). It sent the report and then opened a
   pre-filled GitHub issue naming it. A commander who has never heard of GitHub lands on a sign-in page and cannot
   tell whether the report went, and every report would then need handling in two places, one of them slow.
-- **An "include real names" or "do not lock" checkbox.** No expert toggles: the readable copy is always there for
-  the commander, and the locked one is always there for GitHub.
+- **An "include real names" or "do not lock" checkbox.** No expert toggles.
 
 ## Still owed
 
