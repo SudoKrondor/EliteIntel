@@ -84,20 +84,26 @@ final class SupertonicSeedBenchmark {
 
         SherpaOnnxNatives.load();
         SupertonicTTS tts = SupertonicTTS.getInstance();
-        OfflineTts engine = tts.buildOfflineTts();
+        String voiceBin = System.getProperty("voiceBin", "");
+        OfflineTts engine = tts.buildOfflineTts(voiceBin.isBlank() ? null : Path.of(voiceBin));
         OfflineRecognizer recognizer = parakeet();
         try {
             System.out.printf("Voice %s, pace %.2f, max_len %d, seeds 1-%d, %d sentences: %d renders%n",
                     voice.name(), pace, SupertonicTTS.MAX_CHUNK_LENGTH, seedCount, lines.size(),
                     seedCount * lines.size());
             Score[][] scores = new Score[lines.size()][seedCount + 1];
+            long renderNanos = 0;
+            long audioSamples = 0;
             try (PrintWriter csv = new PrintWriter(Files.newBufferedWriter(outDir.resolve("results.csv")))) {
                 csv.println("seed,sentence,reference_words,swallowed,extra,last_word_missing,transcript");
                 for (int s = 0; s < lines.size(); s++) {
                     Line line = lines.get(s);
                     List<String> reference = reference(tts, line);
                     for (int seed = 1; seed <= seedCount; seed++) {
+                        long started = System.nanoTime();
                         float[] audio = render(tts, engine, line, voice, pace, seed);
+                        renderNanos += System.nanoTime() - started;
+                        audioSamples += audio.length;
                         Score score = score(tts, line.language(), reference,
                                 transcribe(recognizer, audio, engine.getSampleRate()));
                         scores[s][seed] = score;
@@ -109,7 +115,11 @@ final class SupertonicSeedBenchmark {
                     System.out.printf("  %s done%n", line.id());
                 }
             }
-            String report = report(lines, scores, seedCount, voice, pace);
+            // WHY: a setting that renders better but slower than real time would stall the voice mid-sentence.
+            String report = report(lines, scores, seedCount, voice, pace)
+                    + String.format("Render time: %.2f s per second of speech (real-time factor; below 1 keeps up).%n",
+                    renderNanos / 1e9 / (audioSamples / (double) engine.getSampleRate()))
+                    + (voiceBin.isBlank() ? "" : "Voice styles from " + voiceBin + System.lineSeparator());
             Files.writeString(outDir.resolve("summary.txt"), report);
             System.out.println(report);
             writeListeningWavs(tts, engine, lines, scores, seedCount, voice, pace, outDir.resolve("wav"));
@@ -245,19 +255,24 @@ final class SupertonicSeedBenchmark {
         }
         out.println();
         out.println();
-        double rho = spearman(onA, onB);
-        out.printf("Does a seed's score carry over? Spearman between its score on the odd and on the even sentences: "
-                + "%.2f%n", rho);
-        out.println("  Near 1: some seeds really are better, and a fixed seed is worth choosing.");
-        out.println("  Near 0: a seed's score is luck on these sentences, and a fixed seed would only make bad "
-                + "renders repeatable.");
-        int[] bestOnA = Arrays.stream(seeds).boxed()
-                .sorted(Comparator.comparingDouble(seed -> onA[seed - 1]))
-                .limit(5).mapToInt(Integer::intValue).toArray();
-        out.printf("  The 5 best seeds on the odd sentences %s score %.1f on the even ones, against %.1f for all "
-                        + "seeds.%n", Arrays.toString(bestOnA),
-                Arrays.stream(bestOnA).mapToDouble(seed -> onB[seed - 1]).average().orElse(0),
-                Arrays.stream(onB).average().orElse(0));
+        if (lines.size() < 2) {
+            out.println("Does a seed's score carry over? Needs two sentences or more: the check compares a seed's "
+                    + "score on one half of the sentences with its score on the other half.");
+        } else {
+            double rho = spearman(onA, onB);
+            out.printf("Does a seed's score carry over? Spearman between its score on the odd and on the even sentences: "
+                    + "%.2f%n", rho);
+            out.println("  Near 1: some seeds really are better, and a fixed seed is worth choosing.");
+            out.println("  Near 0: a seed's score is luck on these sentences, and a fixed seed would only make bad "
+                    + "renders repeatable.");
+            int[] bestOnA = Arrays.stream(seeds).boxed()
+                    .sorted(Comparator.comparingDouble(seed -> onA[seed - 1]))
+                    .limit(5).mapToInt(Integer::intValue).toArray();
+            out.printf("  The 5 best seeds on the odd sentences %s score %.1f on the even ones, against %.1f for all "
+                            + "seeds.%n", Arrays.toString(bestOnA),
+                    Arrays.stream(bestOnA).mapToDouble(seed -> onB[seed - 1]).average().orElse(0),
+                    Arrays.stream(onB).average().orElse(0));
+        }
         long lastMissing = Arrays.stream(scores).flatMap(Arrays::stream).filter(score -> score != null)
                 .filter(Score::lastWordMissing).count();
         out.printf("%nLast word not heard as written: %d of %d renders (includes Parakeet mishearing it).%n",
