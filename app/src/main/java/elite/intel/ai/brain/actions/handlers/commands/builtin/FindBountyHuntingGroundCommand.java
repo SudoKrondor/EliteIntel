@@ -42,9 +42,9 @@ public final class FindBountyHuntingGroundCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "Plot a route to a star system with resource extraction sites, for bounty hunting without any "
-                + "mission. Answered from systems the commander has already flown to, within the range in light "
-                + "years given by 'key'.";
+        return "Find a resource extraction site (RES, in any language: a combat site for bounty hunting, "
+                + "nothing to mine there) and plot a route to its system, no mission needed. Answered from systems "
+                + "the commander has already flown to, within the range in light years given by 'key'.";
     }
 
     @Override

@@ -26,6 +26,7 @@ import elite.intel.ai.brain.vega.tools.SystemFunctionRegistry;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.db.util.Database;
+import elite.intel.db.util.LiveTestDatabase;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.UserInputEvent;
 import elite.intel.gameapi.journal.events.BaseEvent;
@@ -126,6 +127,7 @@ public final class VegaEvalHarness {
      * Boots the full VEGA subsystem and starts a fresh trace file.
      */
     public void boot() throws Exception {
+        LiveTestDatabase.useSnapshot(); // the run's writes go to a copy, never the developer's own database
         Cypher.initializeKey();
         Database.init().close(); // init() returns an open pooled handle; close it so the pool isn't starved
         previousLanguage = SystemSession.getInstance().getLanguage();

@@ -21,6 +21,7 @@ import elite.intel.ai.brain.vega.tools.RequestInputFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionRegistry;
 import elite.intel.db.util.Database;
+import elite.intel.db.util.LiveTestDatabase;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.UserInputEvent;
@@ -34,6 +35,7 @@ import elite.intel.ui.event.CommanderMatchInputChangedEvent;
 import elite.intel.util.Cypher;
 import elite.intel.util.json.JsonUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -114,20 +116,15 @@ public final class VegaRoutingHarness {
 
     private volatile TurnTiming lastTurnTiming = new TurnTiming(-1, -1, false);
     private volatile String lastMatchInput = "";
+    /**
+     * What the reducer offered for the last turn that missed its target, rendered while that turn's staged world
+     * was still up: replayed after {@link RoutingWorld} takes it down, a staged command is no longer offered.
+     */
+    private volatile String lastMissSelection = "";
     private volatile GameStateSnapshot lastGameStateSnapshot;
 
     private VegaSubsystemGate gate;
     private ThoughtDispatcher dispatcher;
-    private Language previousLanguage;
-    /**
-     * The commander's push-to-talk setting, put back at shutdown; {@code null} when nothing is to be put back.
-     */
-    private Boolean previousPushToTalk;
-    /**
-     * Puts the commander's settings back when the JVM ends before {@link #shutdown()} ran - a run stopped from the
-     * IDE. WHY: a stopped run once left push-to-talk off in the developer's own database.
-     */
-    private Thread restoreOnExit;
     private long bootSavedFlags;
     private long bootSavedFlags2;
     private boolean statusSaved;
@@ -152,16 +149,15 @@ public final class VegaRoutingHarness {
      * Boots VEGA subsystem pinned to this harness's language; call once per suite.
      */
     public void boot() throws Exception {
+        // WHY first: the language, push-to-talk and the staged worlds (RoutingWorld) are written to a snapshot,
+        // never to the developer's own database.
+        LiveTestDatabase.useSnapshot();
         Cypher.initializeKey();
         Database.init().close(); // init() returns an open pooled handle; close it so the pool isn't starved
-        previousLanguage = SystemSession.getInstance().getLanguage();
         SystemSession.getInstance().setLanguage(language);
         // WHY: with push-to-talk on, wake and sleep are hidden from the LLM (WakeupCommand/SleepCommand
         // isVisibleForLLM), so their cases would fail on the developer's own setting, whatever the model does.
-        previousPushToTalk = SystemSession.getInstance().isPushToTalkEnabled();
         SystemSession.getInstance().setPushToTalkEnabled(false);
-        restoreOnExit = new Thread(this::restoreSettings, "routing-harness-restore");
-        Runtime.getRuntime().addShutdownHook(restoreOnExit);
         LiveTestLmStudio.ensureServingSavedModel();
         CommandRegistry.getInstance().load();
         QueryRegistry.getInstance().load();
@@ -230,8 +226,7 @@ public final class VegaRoutingHarness {
     }
 
     /**
-     * Stops the subsystem and restores the previous language, push-to-talk setting and status snapshot; safe if never
-     * booted.
+     * Stops the subsystem and restores the status snapshot; safe if never booted.
      */
     public void shutdown() {
         if (uiRegistered) {
@@ -248,35 +243,6 @@ public final class VegaRoutingHarness {
             snapshot.setFlags2(bootSavedFlags2);
             Status.getInstance().setStatus(snapshot);
             statusSaved = false;
-        }
-        restoreSettings();
-        if (restoreOnExit != null) {
-            try {
-                Runtime.getRuntime().removeShutdownHook(restoreOnExit);
-            } catch (IllegalStateException exiting) {
-                // WHY nothing: the JVM is already exiting, and the hook finds the settings restored.
-            }
-            restoreOnExit = null;
-        }
-    }
-
-    /**
-     * Puts back the language and push-to-talk setting {@link #boot()} changed; does nothing the second time.
-     */
-    private synchronized void restoreSettings() {
-        try {
-            if (previousLanguage != null) {
-                SystemSession.getInstance().setLanguage(previousLanguage);
-                previousLanguage = null;
-            }
-            if (previousPushToTalk != null) {
-                SystemSession.getInstance().setPushToTalkEnabled(previousPushToTalk);
-                previousPushToTalk = null;
-            }
-        } catch (RuntimeException databaseGone) {
-            // WHY broad: at JVM exit the database may already be closed; say so rather than fail the exit.
-            System.out.println("VEGA routing harness: could not restore the language and push-to-talk setting: "
-                    + databaseGone.getMessage());
         }
     }
 
@@ -450,13 +416,27 @@ public final class VegaRoutingHarness {
      * is restored afterwards.
      */
     public void assertRouted(String input, String expectedAction) throws InterruptedException {
+        assertRoutedToAnyOf(input, expectedAction);
+    }
+
+    /**
+     * Like {@link #assertRouted}, for a sentence two commands answer equally well: the world is staged for
+     * {@code expectedAction}, and dispatching it or any of {@code alsoCorrect} passes. "Go to candidate number one"
+     * with the HGE list on screen is both {@code navigate_to_hge_candidate 1} and {@code navigate_to_list_number 1},
+     * which hands the number to the list's own command - the same route either way.
+     */
+    public void assertRoutedToAnyOf(String input, String expectedAction, String... alsoCorrect)
+            throws InterruptedException {
+        List<String> accepted = new ArrayList<>(List.of(alsoCorrect));
+        accepted.addFirst(expectedAction);
         List<String> tools = routeWithActionVisible(input, expectedAction);
-        if (!tools.contains(expectedAction)) {
+        if (accepted.stream().noneMatch(tools::contains)) {
             // On failure also surface what the semantic reducer offered for this input, so a miss can be told
             // apart at a glance: the reducer never proposed the target (reducer/alias problem) vs. it proposed
             // it but VEGA LLM did not pick it (prompt/model problem).
-            fail("Input: \"" + input + "\" → dispatched " + tools + " but expected \"" + expectedAction
-                    + "\"; reducer selected " + reducerSelection()
+            String expected = accepted.size() == 1 ? "\"" + expectedAction + "\"" : "one of " + accepted;
+            fail("Input: \"" + input + "\" → dispatched " + tools + " but expected " + expected
+                    + "; reducer selected " + lastMissSelection
                     + System.lineSeparator() + "LLM said: " + (turnSpeech.isEmpty() ? "<nothing>" : String.join(" | ", turnSpeech))
                     + System.lineSeparator() + "Timing: " + lastTurnTiming
                     + System.lineSeparator() + "LLM transcript for current turn:"
@@ -465,16 +445,25 @@ public final class VegaRoutingHarness {
     }
 
     /**
-     * Routes one input while forcing a game state in which {@code visibleAction} is offered to the LLM.
+     * Routes one input while forcing a game state in which {@code visibleAction} is offered to the LLM: the
+     * {@link RoutingWorld} it needs, then the first status that shows it.
+     *
+     * @throws AssertionError when no state the harness can set offers it, so the model was never given the choice
      */
     public List<String> routeWithActionVisible(String input, String visibleAction) throws InterruptedException {
         Status status = Status.getInstance();
         GameEvents.StatusEvent snapshot = status.getStatus();
         long savedFlags = snapshot.getFlags();
         long savedFlags2 = snapshot.getFlags2();
-        try {
-            applyStateFor(visibleAction, status, snapshot);
-            return route(input);
+        try (RoutingWorld.Staged ignored = RoutingWorld.stageFor(visibleAction)) {
+            if (!applyStateFor(visibleAction, status, snapshot)) {
+                fail("\"" + visibleAction + "\" is not offered in any state the routing harness can set");
+            }
+            List<String> tools = route(input);
+            if (!tools.contains(visibleAction)) {
+                lastMissSelection = reducerSelection();
+            }
+            return tools;
         } finally {
             snapshot.setFlags(savedFlags);
             snapshot.setFlags2(savedFlags2);
@@ -502,8 +491,11 @@ public final class VegaRoutingHarness {
 
     /**
      * Sets the game status to the first probe state in which {@code actionId} is visible (else main ship).
+     *
+     * @return false when {@code actionId} is a game action no probe state offers; true for one that is offered, and
+     * for a tool that is not a game action (a system function)
      */
-    private void applyStateFor(String actionId, Status status, GameEvents.StatusEvent snapshot) {
+    private boolean applyStateFor(String actionId, Status status, GameEvents.StatusEvent snapshot) {
         IntelAction action = actionsById.get(actionId);
         status.setFighterOut(false);
         if (action != null) {
@@ -512,7 +504,7 @@ public final class VegaRoutingHarness {
                 snapshot.setFlags2(candidate[1]);
                 status.setStatus(snapshot);
                 if (action.isVisibleForLLM(status)) {
-                    return; // this context makes the target visible
+                    return true; // this context makes the target visible
                 }
             }
             // Fighter orders gate on isFighterOut (a Status boolean, not a flag): try with a fighter deployed.
@@ -521,12 +513,13 @@ public final class VegaRoutingHarness {
             status.setStatus(snapshot);
             status.setFighterOut(true);
             if (action.isVisibleForLLM(status)) {
-                return;
+                return true;
             }
             status.setFighterOut(false);
         }
         snapshot.setFlags(FLAG_IN_MAIN_SHIP); // fallback
         snapshot.setFlags2(0L);
         status.setStatus(snapshot);
+        return action == null;
     }
 }
