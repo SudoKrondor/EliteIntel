@@ -12,6 +12,7 @@ import java.time.Duration;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -37,6 +38,7 @@ final class WaylandInputReport {
     private static final Path DEFAULT_XWAYLAND = Path.of("/usr/bin/Xwayland");
     private static final Pattern VERSION = Pattern.compile("(\\d+\\.\\d+(?:\\.\\d+)*)");
     private static final byte[] LIBEI = "libei.so".getBytes(StandardCharsets.US_ASCII);
+    private static final String DELETED = " (deleted)";
 
     private WaylandInputReport() {
     }
@@ -54,33 +56,61 @@ final class WaylandInputReport {
         return text.append(xwayland()).append('\n').toString();
     }
 
+    /**
+     * An Xwayland binary: the file to read and run, and the name the report gives it. They differ only for a
+     * binary replaced since it started (see {@link #running}).
+     */
+    record Binary(Path readFrom, String shown) {
+    }
+
     private static String xwayland() {
-        Path binary = runningXwayland().orElse(DEFAULT_XWAYLAND);
-        if (!Files.isRegularFile(binary)) return "Xwayland: not visible to the app (" + binary + ")";
-        String version = versionOf(binary.toString(), "-version").orElse("unknown version");
+        Binary binary = runningXwayland().orElse(new Binary(DEFAULT_XWAYLAND, DEFAULT_XWAYLAND.toString()));
+        return xwaylandLine(binary, path -> versionOf(path.toString(), "-version"));
+    }
+
+    static String xwaylandLine(Binary binary, Function<Path, Optional<String>> version) {
+        if (!Files.isRegularFile(binary.readFrom())) return "Xwayland: not visible to the app (" + binary.shown() + ")";
+        String printed = version.apply(binary.readFrom()).orElse("unknown version");
         String libei;
         try {
-            libei = linksLibei(Files.readAllBytes(binary))
+            libei = linksLibei(Files.readAllBytes(binary.readFrom()))
                     ? "libei linked - key presses pass through the compositor"
                     : "no libei - key presses stay inside Xwayland";
         } catch (IOException e) {
             libei = "libei unknown (" + e + ")";
         }
-        return "Xwayland: " + version + " (" + binary + "), " + libei;
+        return "Xwayland: " + printed + " (" + binary.shown() + "), " + libei;
+    }
+
+    /**
+     * The running Xwayland, given its {@code /proc/<pid>/exe} link and where that link points.
+     * <p>
+     * WHY the link itself is read when the target ends in {@code " (deleted)"}: that is how the kernel names a
+     * running binary whose file was replaced after it started, by a package update during the session. No file
+     * has that name, so the report said "not visible" about an Xwayland that was running. The file at the plain
+     * path is the newer build, not the one running, so it would answer for the wrong binary. The link still opens
+     * the running one, both to read and to run.
+     */
+    static Binary running(Path exeLink, Path target) {
+        String name = target.toString();
+        if (!name.endsWith(DELETED)) return new Binary(target, name);
+        return new Binary(exeLink, name.substring(0, name.length() - DELETED.length())
+                + ", replaced on disk since it started");
     }
 
     /**
      * The binary of the Xwayland actually serving this session, which on a machine with two installed is not
      * necessarily the one on the default path.
      */
-    private static Optional<Path> runningXwayland() {
+    private static Optional<Binary> runningXwayland() {
         try (Stream<Path> processes = Files.list(Path.of("/proc"))) {
             return processes
                     .filter(dir -> dir.getFileName().toString().chars().allMatch(Character::isDigit))
                     .filter(WaylandInputReport::isXwayland)
                     .map(dir -> {
                         try {
-                            return Files.readSymbolicLink(dir.resolve("exe"));
+                            Path exe = dir.resolve("exe");
+                            return running(exe, Files.readSymbolicLink(exe));
                         } catch (IOException | UnsupportedOperationException e) {
                             return null;
                         }
