@@ -303,10 +303,11 @@ tasks.register('supertonicAudioTest', Test) {
 }
 
 // Run with: ./gradlew app:supertonicSeedBenchmark [-Pseeds=40] [-Pvoice=F2] [-Pspeed=20] [-Planguages=IT,EN]
-//           [-Pcorpus=/path/sentences.txt] [-PwavSeeds=10,80]
+//           [-Pcorpus=/path/sentences.txt] [-PwavSeeds=10,80] [-PvoiceBin=/path/voice.bin]
 // Renders a set of sentences under many Supertonic seeds and counts, per seed, the words swallowed and added, as
 // Parakeet hears them (see SupertonicSeedBenchmark). speed is the voice settings' slider (0-100, 20 is the
 // default); corpus lines are LANGUAGE|text, the default set is test resource supertonic/seed-benchmark-corpus.txt.
+// voiceBin renders with another voice styles file in place of the model's voice.bin.
 // Writes results.csv, summary.txt and WAVs of the best and worst seeds (plus wavSeeds) to
 // app/build/supertonic-seed-benchmark. Needs the models in distribution/, no audio device. Slow: about 4 s a render.
 tasks.register('supertonicSeedBenchmark', JavaExec) {
@@ -319,7 +320,7 @@ tasks.register('supertonicSeedBenchmark', JavaExec) {
     systemProperty 'elite.intel.db.pool.size', '1'
     systemProperty 'java.awt.headless', 'true'
     systemProperty 'outDir', layout.buildDirectory.dir('supertonic-seed-benchmark').get().asFile.absolutePath
-    ['seeds', 'voice', 'speed', 'languages', 'corpus', 'wavSeeds'].each { name ->
+    ['seeds', 'voice', 'speed', 'languages', 'corpus', 'wavSeeds', 'voiceBin'].each { name ->
         if (project.hasProperty(name)) systemProperty name, project.property(name)
     }
 }

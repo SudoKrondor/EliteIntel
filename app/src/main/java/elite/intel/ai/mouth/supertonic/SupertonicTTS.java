@@ -217,6 +217,17 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     @Override
     protected OfflineTts buildOfflineTts() {
+        return buildOfflineTts(null);
+    }
+
+    /**
+     * Builds the engine with the given voice styles file in place of the model's own {@code voice.bin}, or the
+     * model's own when {@code voiceStyle} is null.
+     * <p>
+     * WHY a seam: the seed benchmark renders through voices edited outside the app (one voice's timbre with
+     * another's pacing) to tell which half of a voice makes it repeat words.
+     */
+    OfflineTts buildOfflineTts(Path voiceStyle) {
         // WHY here: the synthesis thread asks for a voice's tuning on every sentence, and every request is respelled
         // by the pronunciation list as it arrives. Neither should wait on its table the first time.
         SupertonicVoiceTuningManager.getInstance().load();
@@ -239,7 +250,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
                 .setVocoder(AppPaths.toNativePath(modelDir.resolve("vocoder.int8.onnx")))
                 .setTtsJson(AppPaths.toNativePath(modelDir.resolve("tts.json")))
                 .setUnicodeIndexer(AppPaths.toNativePath(modelDir.resolve("unicode_indexer.bin")))
-                .setVoiceStyle(AppPaths.toNativePath(modelDir.resolve("voice.bin")))
+                .setVoiceStyle(AppPaths.toNativePath(voiceStyle != null ? voiceStyle : modelDir.resolve("voice.bin")))
                 .build();
 
         OfflineTtsModelConfig modelConfig = OfflineTtsModelConfig.builder()
