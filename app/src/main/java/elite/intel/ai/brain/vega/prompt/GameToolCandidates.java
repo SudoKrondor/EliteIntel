@@ -90,7 +90,7 @@ public final class GameToolCandidates {
     private GameToolCandidates(GameStateSnapshot snapshot, Language language) {
         this(CommandRegistry.getInstance().byId(),
                 QueryRegistry.getInstance().byId(),
-                CustomCommandRegistry.getInstance().getCustomCommands(),
+                CustomCommandRegistry.getInstance().routable(),
                 snapshot.visibilityStatus(),
                 snapshot.gameFocused(),
                 language);
@@ -105,7 +105,7 @@ public final class GameToolCandidates {
     public GameToolCandidates(Status status) {
         this(CommandRegistry.getInstance().byId(),
                 QueryRegistry.getInstance().byId(),
-                CustomCommandRegistry.getInstance().getCustomCommands(),
+                CustomCommandRegistry.getInstance().routable(),
                 status,
                 true,
                 SystemSession.getInstance().getLanguage());

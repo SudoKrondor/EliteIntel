@@ -62,7 +62,7 @@ class GameToolCandidatesTest {
     }
 
     private static CustomCommandDefinition macro(String actionKey, String phrases) {
-        return new CustomCommandDefinition("uuid-" + actionKey, actionKey, actionKey, "", phrases, List.of());
+        return new CustomCommandDefinition(null, actionKey, actionKey, "", phrases, List.of());
     }
 
     /** Commander in the game, so only {@code isVisibleForLLM} decides. */

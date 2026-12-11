@@ -2,6 +2,7 @@ package elite.intel.ui.screen;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandRegistry;
+import elite.intel.ai.brain.actions.handlers.commands.custom.LegacyCustomCommandMove;
 import elite.intel.ai.brain.inference.lmstudio.install.LmStudioSupport;
 import elite.intel.ai.brain.vega.diag.VegaMemoryDump;
 import elite.intel.ai.ears.MicDiagnosticsReport;
@@ -16,6 +17,7 @@ import elite.intel.ui.event.*;
 import elite.intel.ui.overlay.HudOverlayPresence;
 import elite.intel.ui.overlay.HudOverlaySettingsDialog;
 import elite.intel.ui.support.AiSetupReport;
+import elite.intel.ui.support.CustomCommandsReport;
 import elite.intel.mobilehud.MobileHudReport;
 import elite.intel.ui.support.PronunciationReport;
 import elite.intel.ui.support.SupportBundle;
@@ -450,11 +452,14 @@ public class AiTabPanel extends JPanel {
                 // Taken by the bundle worker, so the memory is what VEGA held when the bundle was written.
                 VegaMemoryDump::render,
                 PronunciationReport::render,
-                MobileHudReport::render);
+                MobileHudReport::render,
+                CustomCommandsReport::render);
     }
 
     /**
-     * Where the commander's custom commands are kept, or null if that cannot be worked out.
+     * The commands file an older version kept: {@code custom_commands.json} while it is still in place (its move into
+     * the database failed), else the {@code custom_commands.v1.json} it was renamed to. Null if the folder cannot be
+     * worked out.
      * <p>
      * Null rather than a thrown exception: resolving the path creates the directory, so it can fail on a
      * read-only or missing app data directory - and a bundle that aborts over the one file the commander
@@ -462,7 +467,8 @@ public class AiTabPanel extends JPanel {
      */
     private static Path customCommandsFile() {
         try {
-            return AppPaths.getCustomCommandsFilePath();
+            Path legacy = AppPaths.getLegacyCustomCommandsFilePath();
+            return Files.exists(legacy) ? legacy : legacy.resolveSibling(LegacyCustomCommandMove.MOVED_FILE_NAME);
         } catch (IOException | RuntimeException e) {
             log.warn("Diagnostics bundle: could not resolve the custom commands file", e);
             return null;
@@ -660,7 +666,7 @@ public class AiTabPanel extends JPanel {
         }
         ttsBadge = new HudStatusReadout(getText("hud.tts"), ttsText, ttsState);
 
-        int initCmdCount = CustomCommandRegistry.getInstance().getCustomCommands().size();
+        int initCmdCount = CustomCommandRegistry.getInstance().all().size();
         bindingsBadge = new HudStatusReadout(getText("hud.bindings"), "—", StatusBadge.State.STANDBY);
         commandsBadge = new HudStatusReadout(getText("hud.commands"),
                 getText("hud.commands.summary", initCmdCount), StatusBadge.State.INFO);

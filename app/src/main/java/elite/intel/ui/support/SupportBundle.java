@@ -124,8 +124,10 @@ public final class SupportBundle {
      *                       audio devices and compares them against the saved one - work that blocks, and that
      *                       must not run on the EDT where the caller assembles the rest of this. Null when the
      *                       caller has no audio pipeline.
-     * @param customCommands {@code custom-commands/custom_commands.json}, the commander's own macros. Null
-     *                       when the caller cannot resolve the app data directory.
+     * @param customCommands the commands file an older version kept: {@code custom-commands/custom_commands.json}
+     *                       while it has not been moved into the database, {@code custom_commands.v1.json} once it
+     *                       has. What a case about the move needs. Null when the caller cannot resolve the app data
+     *                       directory.
      * @param aiSetup        the language model and voice engine in use (see {@link AiSetupReport}), written into
      *                       the manifest. Deferred for the same reason as {@code micDiagnostics}: it reads the
      *                       database. Null when the caller has no settings to report.
@@ -149,6 +151,9 @@ public final class SupportBundle {
      * @param mobileHud         the phone HUD's server and paired phones (see {@link MobileHudReport}). Deferred for the
      *                          same reason as {@code micDiagnostics}: it reads the database. Null when the caller has
      *                          no phone HUD to report.
+     * @param customCommandList the commander's custom commands as the database holds them (see
+     *                          {@link CustomCommandsReport}). Deferred for the same reason as {@code micDiagnostics}:
+     *                          it reads the database. Null when the caller has no commands to report.
      */
     public record Sources(String appVersion, String sessionLog,
                           @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
@@ -156,7 +161,22 @@ public final class SupportBundle {
                           @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
                           @Nullable Supplier<BindForgeSupport.Contents> bindForge,
                           @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
-                          @Nullable Supplier<String> pronunciation, @Nullable Supplier<String> mobileHud) {
+                          @Nullable Supplier<String> pronunciation, @Nullable Supplier<String> mobileHud,
+                          @Nullable Supplier<String> customCommandList) {
+
+        /**
+         * Sources with no custom command list to report.
+         */
+        public Sources(String appVersion, String sessionLog,
+                       @Nullable Path appLog, @Nullable Path journalDir, @Nullable Path bindingsDir,
+                       @Nullable Supplier<String> micDiagnostics, @Nullable Path customCommands,
+                       @Nullable Supplier<String> aiSetup, @Nullable Path bindingsBackupDir,
+                       @Nullable Supplier<BindForgeSupport.Contents> bindForge,
+                       @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
+                       @Nullable Supplier<String> pronunciation, @Nullable Supplier<String> mobileHud) {
+            this(appVersion, sessionLog, appLog, journalDir, bindingsDir, micDiagnostics, customCommands, aiSetup,
+                    bindingsBackupDir, bindForge, lmStudio, vegaMemory, pronunciation, mobileHud, null);
+        }
 
         /**
          * Sources with no phone HUD to report.
@@ -169,7 +189,7 @@ public final class SupportBundle {
                        @Nullable Supplier<String> lmStudio, @Nullable Supplier<String> vegaMemory,
                        @Nullable Supplier<String> pronunciation) {
             this(appVersion, sessionLog, appLog, journalDir, bindingsDir, micDiagnostics, customCommands, aiSetup,
-                    bindingsBackupDir, bindForge, lmStudio, vegaMemory, pronunciation, null);
+                    bindingsBackupDir, bindForge, lmStudio, vegaMemory, pronunciation, null, null);
         }
 
         /**
@@ -312,7 +332,7 @@ public final class SupportBundle {
             copy(zip, "bindings", activeBindings, included, omitted);
             copy(zip, "bindings backup", previousBindings(sources.bindingsBackupDir(), activeBindings),
                     included, omitted);
-            copy(zip, "custom commands", customCommands(sources.customCommands()), included, omitted);
+            copy(zip, "old custom commands file", customCommands(sources.customCommands()), included, omitted);
             writeReport(zip, MIC_DIAGNOSTICS_ENTRY, "microphone diagnostics", sources.micDiagnostics(),
                     included, omitted);
             writeBindForge(zip, sources.bindForge(), included, omitted);
@@ -321,6 +341,8 @@ public final class SupportBundle {
             writeReport(zip, PronunciationReport.REPORT_ENTRY, "pronunciation list", sources.pronunciation(),
                     included, omitted);
             writeReport(zip, MobileHudReport.REPORT_ENTRY, "phone HUD report", sources.mobileHud(), included, omitted);
+            writeReport(zip, CustomCommandsReport.REPORT_ENTRY, "custom command list", sources.customCommandList(),
+                    included, omitted);
 
             writeEntry(zip, INFO_ENTRY, manifest(sources, included, omitted).getBytes(StandardCharsets.UTF_8));
         }
@@ -669,30 +691,23 @@ public final class SupportBundle {
     }
 
     /**
-     * The commander's own custom commands, copied raw.
+     * The commands file an older version kept, copied raw: still in place when the move into the database failed,
+     * renamed {@code custom_commands.v1.json} once it worked.
      * <p>
-     * WHY they belong in a bundle: a custom command is a list of keystrokes the commander wrote, bound to a
-     * phrase or a stick button, and it drives the game through the same input path everything else does. So
-     * "the app pressed the wrong buttons" has two possible authors, and without this file only one of them is
-     * in the zip. A bundle of 2026-09-22 turned on exactly that question - the app's own log accounted for
-     * every keystroke it sent and still did not explain what the commander watched happen.
+     * WHY it belongs in a bundle: a custom command is a list of keystrokes the commander wrote, so "the app pressed
+     * the wrong buttons" has two possible authors. The commands themselves now live in the database and reach the
+     * bundle as {@link CustomCommandsReport}; this file is what a case about the move needs beside it - what the
+     * commander had, against what was stored. It is raw rather than parsed for the same reason the report is not
+     * enough on its own: the entry the move could not store is precisely the one a parsed view would not show.
      * <p>
-     * The file rather than {@code CustomCommandRepository.load()}, even though the load is easy to call:
-     * loading validates, skips the entries that fail and can silently fall back to the {@code .bak} sibling,
-     * so a rendered view is the set the app accepted rather than the set the commander has. When a malformed
-     * command is the fault being reported, the rendered view is precisely the one that would not show it.
-     * <p>
-     * A commander who has written none has no file, and that is worth a line of its own: it is the answer to
-     * "could this have been one of theirs", and is not the same as the bundle having failed to pick one up.
-     * <p>
-     * A caller that named no path at all is silent instead, on the same rule as an absent
-     * {@link Collected#absent()} source - it has no custom command store to point at, and saying so would
-     * make its bundles read as incomplete. Where the path was supposed to resolve and did not, the caller
-     * logs it, and the application log is in the bundle.
+     * A commander with no such file never had commands in an older version, or never had any at all, and a line
+     * says so. A caller that named no path at all is silent instead, on the same rule as an absent
+     * {@link Collected#absent()} source. Where the path was supposed to resolve and did not, the caller logs it, and
+     * the application log is in the bundle.
      */
     private static Collected customCommands(@Nullable Path customCommands) {
         if (customCommands == null) return Collected.absent();
-        if (!Files.isRegularFile(customCommands)) return Collected.missing("none defined");
+        if (!Files.isRegularFile(customCommands)) return Collected.missing("none");
         return Collected.of(customCommands);
     }
 

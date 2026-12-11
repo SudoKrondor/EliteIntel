@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.custom;
 import elite.intel.ai.brain.actions.IntelAction;
 import elite.intel.ai.brain.i18n.AiActionLocalizations;
 import elite.intel.bindforge.io.BindingsMonitor;
+import elite.intel.db.managers.CustomCommandManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.ui.event.CustomCommandsSummaryChangedEvent;
 import org.apache.logging.log4j.LogManager;
@@ -11,25 +12,20 @@ import org.apache.logging.log4j.Logger;
 import java.util.*;
 
 /**
- * A singleton registry for managing custom commands, providing the ability to load, retrieve,
- * replace, and interact with custom command definitions. This class manages runtime custom command
- * state and integrates them with various application components.
- *
- * <h2>Responsibilities</h2>
- * 1. Loading custom command definitions from a predefined source file.
- * 2. Returning immutable snapshots of the loaded custom commands.
- * 3. Maintaining and exposing the status of the most recent load operation, including skipped commands and backup restoration.
- * 4. Allowing integration of custom command data into the related runtime structures such as action maps, parameter rules, and handler maps.
- * 5. Supporting controlled modification of the in-memory custom commands without performing persistence operations.
+ * The running set of custom commands: read from the database ({@link CustomCommandManager}) at startup and again
+ * after every change, and handed to everything that shows or runs them.
+ * <p>
+ * Two views of the set. {@link #all()} is every stored command, for the commands tab, export and backups.
+ * {@link #routable()} leaves out the parked ones (no action key), for everything that runs a command: the handler
+ * map, the action map, the LLM's tools, the reflex, and the controls VEGA needs bound. A parked command never runs.
  */
 public final class CustomCommandRegistry {
 
     private static final Logger log = LogManager.getLogger(CustomCommandRegistry.class);
     private static final CustomCommandRegistry INSTANCE = new CustomCommandRegistry();
 
-    /** Written once during {@link #load()}, read-only after. */
     private volatile List<CustomCommandDefinition> customCommands = Collections.emptyList();
-    private final CustomCommandRepository repository = new CustomCommandRepository();
+    private volatile LegacyCustomCommandMove.Outcome moveOutcome = LegacyCustomCommandMove.Outcome.NONE;
 
     private CustomCommandRegistry() {}
 
@@ -38,43 +34,49 @@ public final class CustomCommandRegistry {
     }
 
     /**
-     * Loads customCommands from {@code custom_commands.json}. Must be called before
-     * {@code ResponseRouter} (and therefore {@code CommandHandlerFactory}) is first used.
+     * The app's start: moves the commands file of an older version into the database if there is one, then
+     * {@linkplain #load() reads the set}. Must be called after the database is open and the built-in command registry
+     * has loaded (the move parks a command whose key is a built-in's id), and before {@code ResponseRouter} (and
+     * therefore {@code CommandHandlerFactory}) is first used.
+     * <p>
+     * WHY apart from {@link #load()}: the move renames a file in the commander's own data folder, which the database
+     * settings of a test run do not redirect. A test that loads the registry must never reach it.
      */
-    public void load() {
-        setCustomCommands(repository.load());
-        log.info("Custom command registry: {} command(s) loaded, {} skipped",
-                customCommands.size(), repository.getLastSkippedCount());
-    }
-
-    /** Returns the loaded custom command list as an immutable snapshot. Empty until {@link #load()} is called. */
-    public List<CustomCommandDefinition> getCustomCommands() {
-        return List.copyOf(customCommands);
-    }
-
-    /** Returns the number of customCommands skipped during the most recent {@link #load()} due to validation failures. */
-    public int getSkippedOnLastLoad() {
-        return repository.getLastSkippedCount();
-    }
-
-    /** Returns human-readable labels for customCommands skipped during the most recent {@link #load()}. */
-    public List<String> getSkippedLabelsOnLastLoad() {
-        return repository.getLastSkippedLabels();
-    }
-
-    /** Returns {@code true} if the most recent {@link #load()} restored customCommands from the backup file. */
-    public boolean wasLastLoadRestoredFromBackup() {
-        return repository.wasRestoredFromBackup();
+    public void moveLegacyFileAndLoad() {
+        moveOutcome = LegacyCustomCommandMove.runIfPresent();
+        load();
     }
 
     /**
-     * Replaces the in-memory customCommand registry with a validated immutable snapshot.
-     * Persistence is owned by {@link CustomCommandRepository}; this method only updates runtime state.
+     * Reads the set from the database, touching no file.
      */
-    public void replaceCustomCommands(List<CustomCommandDefinition> customCommands) {
-        setCustomCommands(customCommands);
-        log.info("Custom command registry: {} command(s) active after replace", this.customCommands.size());
-        UiBus.publish(new CustomCommandsSummaryChangedEvent(this.customCommands.size()));
+    public void load() {
+        setCustomCommands(CustomCommandManager.getInstance().all());
+        log.info("Custom command registry: {} command(s) loaded, {} parked", customCommands.size(),
+                customCommands.stream().filter(CustomCommandDefinition::isParked).count());
+    }
+
+    /**
+     * Reads the set again after a change was stored, and tells the tabs that show it.
+     */
+    public void reload() {
+        load();
+        UiBus.publish(new CustomCommandsSummaryChangedEvent(all().size()));
+    }
+
+    /** Every stored command, parked ones included, in the order they were added. Empty until {@link #load()}. */
+    public List<CustomCommandDefinition> all() {
+        return customCommands;
+    }
+
+    /** The commands that can run: every stored command but the parked ones. */
+    public List<CustomCommandDefinition> routable() {
+        return customCommands.stream().filter(command -> !command.isParked()).toList();
+    }
+
+    /** What this start's {@link #moveLegacyFileAndLoad()} did with the commands file of an older version. */
+    public LegacyCustomCommandMove.Outcome moveOutcome() {
+        return moveOutcome;
     }
 
     /**
@@ -87,11 +89,12 @@ public final class CustomCommandRegistry {
         for (String phrase : map.keySet()) {
             protectedPhrases.add(normalizePhrase(phrase));
         }
-        for (CustomCommandDefinition customCommand : customCommands) {
+        for (CustomCommandDefinition customCommand : routable()) {
             for (String phrase : AiActionLocalizations.splitPhraseGroup(customCommand.getPhrases())) {
                 String normalizedPhrase = normalizePhrase(phrase);
                 if (protectedPhrases.contains(normalizedPhrase)) {
                     // Graceful degradation: skip conflicting phrase rather than blocking the entire customCommand.
+                    // The commands tab flags it (CustomCommandAttention).
                     log.warn("CustomCommand phrase [{}] conflicts with an existing action map entry - phrase skipped", phrase);
                     continue;
                 }
@@ -110,28 +113,26 @@ public final class CustomCommandRegistry {
     }
 
     /**
-     * Package-private test seam - injects a known custom command list without file I/O.
-     * Resets the registry to the provided list; {@link #load()} is not called.
+     * Package-private test seam - injects a known custom command list without the database.
      */
     void setCustomCommands(List<CustomCommandDefinition> customCommands) {
-        this.customCommands = customCommands == null
-                ? Collections.emptyList()
-                : Collections.unmodifiableList(new ArrayList<>(customCommands));
+        this.customCommands = customCommands == null ? List.of() : List.copyOf(customCommands);
         // A control a custom command presses is one VEGA needs bound: it joins the missing-binding check, the
-        // conflict report and auto-assign. Handed over on every change so that list never trails the set.
-        BindingsMonitor.useCustomCommandControls(this.customCommands.stream()
+        // conflict report and auto-assign. Handed over on every change so that list never trails the set. A parked
+        // command presses nothing, so its controls are not needed.
+        BindingsMonitor.useCustomCommandControls(routable().stream()
                 .flatMap(customCommand -> customCommand.distinctBindingIds().stream())
                 .toList());
     }
 
     /**
-     * Registers a {@link CustomCommandHandler} per custom command into the command handler map.
+     * Registers a {@link CustomCommandHandler} per runnable custom command into the command handler map.
      * Called from {@code CommandHandlerFactory.registerCommandHandlers()} so that
      * {@code ResponseRouter} routes user-defined action IDs through the normal command dispatch path.
      */
     public void contributeToHandlerMap(Map<String, IntelAction> map) {
         Set<String> protectedActionIds = new HashSet<>(map.keySet());
-        for (CustomCommandDefinition customCommand : customCommands) {
+        for (CustomCommandDefinition customCommand : routable()) {
             if (protectedActionIds.contains(customCommand.getActionKey())) {
                 log.warn("Custom command actionKey '{}' conflicts with an existing command handler - custom command skipped",
                         customCommand.getActionKey());

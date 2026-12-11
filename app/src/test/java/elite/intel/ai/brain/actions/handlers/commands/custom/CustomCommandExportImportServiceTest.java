@@ -1,5 +1,7 @@
 package elite.intel.ai.brain.actions.handlers.commands.custom;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonParser;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.AlreadyExists;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.DuplicateInFile;
@@ -7,6 +9,7 @@ import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExport
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Invalid;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInFile;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInUse;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.SimilarKey;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -58,32 +61,83 @@ class CustomCommandExportImportServiceTest {
     }
 
     @Test
-    void theSameIdUnderAnotherActionKeyAndPhrasesIsRejectedAsAlreadyExists() {
-        // The user's copy was edited since it was exported: new phrases, a regenerated key, the same storage id.
-        CustomCommandDefinition edited = new CustomCommandDefinition("3c8aa017-c37c-4058-8aa2-0f8515e419f4",
-                "ship_camera_toggle", "Camera", "", "toggle the ship camera", SPEAK_STEP);
-        CustomCommandDefinition oldExport = new CustomCommandDefinition("3C8AA017-C37C-4058-8AA2-0F8515E419F4",
-                "external_camera", "External Camera", "", "external camera", SPEAK_STEP);
+    void theFilesIdIsIgnored() {
+        // V1.1 and V1.2 files may give several commands one id. The database gives every command its own, so two
+        // different commands under one id in a file are two commands.
+        String sharedId = """
+                [{"id": "shared-id", "actionKey": "hail_the_station", "name": "Hail", "phrases": "hail the station",
+                  "steps": [{"type": "SPEAK", "text": "hello"}]},
+                 {"id": "shared-id", "actionKey": "greet_the_tower", "name": "Greet", "phrases": "greet the tower",
+                  "steps": [{"type": "SPEAK", "text": "hello"}]}]
+                """;
 
-        ImportCandidate candidate = single(oldExport, List.of(edited));
+        List<ImportCandidate> candidates = classifyJson(sharedId, List.of());
 
-        AlreadyExists rejection = assertInstanceOf(AlreadyExists.class, candidate.rejection());
-        assertSame(edited, rejection.existing());
+        assertTrue(candidates.stream().allMatch(ImportCandidate::isAccepted),
+                () -> candidates.stream().map(ImportCandidate::rejection).toList().toString());
+        assertTrue(candidates.stream().allMatch(candidate -> candidate.definition().getId() == null));
     }
 
     @Test
-    void theLaterOfTwoEntriesWithTheSameIdInOneFileIsRejected() {
-        CustomCommandDefinition first = new CustomCommandDefinition("shared-id", "hail_the_station", "Hail",
-                "", "hail the station", SPEAK_STEP);
-        CustomCommandDefinition second = new CustomCommandDefinition("shared-id", "greet_the_tower", "Greet",
-                "", "greet the tower", SPEAK_STEP);
+    void anExportGivesEveryCommandAFreshIdSoAnOlderVersionCanImportIt() {
+        // V1.2 requires an id on import. It is made up at each export and means nothing to this version.
+        CustomCommandDefinition first = new CustomCommandDefinition(4L, "hail_the_station", "Hail", "",
+                "hail the station", SPEAK_STEP);
+        CustomCommandDefinition second = new CustomCommandDefinition(5L, "greet_the_tower", "Greet", "",
+                "greet the tower", SPEAK_STEP);
+
+        JsonArray file = JsonParser.parseString(CustomCommandExportImportService.toJson(List.of(first, second)))
+                .getAsJsonArray();
+
+        String firstId = file.get(0).getAsJsonObject().get("id").getAsString();
+        String secondId = file.get(1).getAsJsonObject().get("id").getAsString();
+        assertNotEquals(firstId, secondId);
+        assertNotEquals("4", firstId, "the database id never leaves the database");
+        assertEquals("hail_the_station", file.get(0).getAsJsonObject().get("actionKey").getAsString());
+    }
+
+    @Test
+    void anExportedCommandImportsBackAsTheSameCommandWithNoId() {
+        CustomCommandDefinition stored = new CustomCommandDefinition(4L, "hail_the_station", "Hail", "Says hi",
+                "hail the station", SPEAK_STEP);
+
+        CustomCommandDefinition back =
+                CustomCommandExportImportService.parse(CustomCommandExportImportService.toJson(List.of(stored)))
+                        .getFirst();
+
+        assertNull(back.getId());
+        assertTrue(back.sameContentAs(stored));
+    }
+
+    @Test
+    void aKeyAlmostTheSameAsAnExistingCommandsIsRejectedNamingIt() {
+        CustomCommandDefinition reworded = command("open_the_cargo_hatch_custom", "Hatch", "unrelated hatch phrase");
+
+        ImportCandidate candidate = single(reworded, List.of(EXISTING));
+
+        SimilarKey rejection = assertInstanceOf(SimilarKey.class, candidate.rejection());
+        assertSame(EXISTING, rejection.other());
+    }
+
+    @Test
+    void theLaterOfTwoEntriesWithAlmostTheSameKeyInOneFileIsRejected() {
+        CustomCommandDefinition first = command("hail_the_station", "Hail", "hail the station");
+        CustomCommandDefinition second = command("hail_the_station_2", "Hail Again", "hail again");
 
         List<ImportCandidate> candidates = CustomCommandExportImportService.classify(List.of(first, second), List.of());
 
         assertTrue(candidates.get(0).isAccepted());
-        DuplicateInFile rejection = assertInstanceOf(DuplicateInFile.class, candidates.get(1).rejection());
-        assertEquals(1, rejection.entryNumber());
+        SimilarKey rejection = assertInstanceOf(SimilarKey.class, candidates.get(1).rejection());
         assertSame(first, rejection.other());
+    }
+
+    @Test
+    void anEntryWithNoKeyIsRejectedAsInvalid() {
+        CustomCommandDefinition parked = command(null, "Parked", "parked phrase");
+
+        ImportCandidate candidate = single(parked, List.of());
+
+        assertInstanceOf(Invalid.class, candidate.rejection());
     }
 
     @Test
@@ -201,6 +255,83 @@ class CustomCommandExportImportServiceTest {
         assertEquals("legacy_command_key", candidate.definition().getActionKey());
     }
 
+    // --- what the withdrawn parameter feature left in older files: cleaned on every read, import and move alike ---
+
+    @Test
+    void anOldRunCommandStepIsDroppedAndTheRestOfTheCommandKept() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_legacy","name":"Legacy","phrases":"legacy phrase",
+                  "parameters":[{"name":"speed","type":"number","required":true}],
+                  "steps":[{"type":"BINDING_TAP","bindingId":"LandingGearToggle"},
+                           {"type":"RUN_COMMAND","actionId":"set_speed","stepParams":{"key":"${speed}"}},
+                           {"type":"DELAY","durationMs":100}]}]
+                """).getFirst();
+
+        assertEquals(List.of(CustomCommandStep.Type.BINDING_TAP, CustomCommandStep.Type.DELAY),
+                read.getSteps().stream().map(CustomCommandStep::getType).toList());
+    }
+
+    @Test
+    void aCommandThatWasOnlyARunCommandStepIsLeftWithNoSteps() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_only_delegated","name":"Only Delegated","phrases":"only delegated",
+                  "steps":[{"type":"RUN_COMMAND","actionId":"set_speed"}]}]
+                """).getFirst();
+
+        assertTrue(read.getSteps().isEmpty());
+        assertThrows(IllegalArgumentException.class, read::validate, "so an import or a move leaves it out");
+    }
+
+    @Test
+    void anOldParameterReferenceIsStrippedFromSpokenText() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_speak_param","name":"Speak Param","phrases":"speak param",
+                  "steps":[{"type":"SPEAK","text":"throttle set to ${speed} percent"}]}]
+                """).getFirst();
+
+        assertEquals("throttle set to percent", read.getSteps().getFirst().getText());
+    }
+
+    /** The trailing space after "@VEGA" is what leaves the comms cursor ready for the commander's words. */
+    @Test
+    void typedTextKeepsItsWhitespace() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_talk","name":"Talk at Vega","phrases":"talk at vega",
+                  "steps":[{"type":"RAW_KEY","rawKey":"KEY_ENTER","durationMs":0},
+                           {"type":"TYPE_TEXT","text":"@VEGA  hello "}]}]
+                """).getFirst();
+
+        assertEquals("@VEGA  hello ", read.getSteps().get(1).getText());
+    }
+
+    @Test
+    void anOldPlaceholderIsStrippedFromThePhrases() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_phrase_param","name":"Phrase Param",
+                  "phrases":"navigate to {lat:number, lon:number}, set speed {speed:number} now",
+                  "steps":[{"type":"SPEAK","text":"acknowledged"}]}]
+                """).getFirst();
+
+        assertEquals("navigate to, set speed now", read.getPhrases());
+    }
+
+    @Test
+    void aPhraseThatWasNothingButAPlaceholderIsDropped() {
+        CustomCommandDefinition read = CustomCommandExportImportService.parse("""
+                [{"actionKey":"custom_command_bare_param","name":"Bare Param",
+                  "phrases":"deploy for landing, {speed:number}, landing configuration",
+                  "steps":[{"type":"SPEAK","text":"acknowledged"}]}]
+                """).getFirst();
+
+        assertEquals("deploy for landing, landing configuration", read.getPhrases());
+    }
+
+    @Test
+    void notJsonOrNotAListIsRefused() {
+        assertThrows(IllegalArgumentException.class, () -> CustomCommandExportImportService.parse("[{ not json"));
+        assertThrows(IllegalArgumentException.class, () -> CustomCommandExportImportService.parse("{\"a\": 1}"));
+    }
+
     /** A file's text as the app reads it for an import: parsed, then classified against {@code existing}. */
     private static List<ImportCandidate> classifyJson(String json, List<CustomCommandDefinition> existing) {
         return CustomCommandExportImportService.classify(CustomCommandExportImportService.parse(json), existing);
@@ -211,6 +342,6 @@ class CustomCommandExportImportServiceTest {
     }
 
     private static CustomCommandDefinition command(String actionKey, String name, String phrases) {
-        return new CustomCommandDefinition(actionKey, actionKey, name, "", phrases, SPEAK_STEP);
+        return new CustomCommandDefinition(null, actionKey, name, "", phrases, SPEAK_STEP);
     }
 }

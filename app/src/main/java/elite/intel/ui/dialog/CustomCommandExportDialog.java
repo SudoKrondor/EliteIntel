@@ -6,9 +6,11 @@ import elite.intel.ui.render.HudBooleanCellEditor;
 import elite.intel.ui.render.HudBooleanCellRenderer;
 import elite.intel.ui.render.HudCheckBoxHeaderRenderer;
 import elite.intel.ui.theme.AppTheme;
+import elite.intel.ui.widget.HudBanner;
 import elite.intel.ui.widget.HudModalSpec;
 import elite.intel.ui.widget.HudSection;
 import elite.intel.ui.widget.HudTable;
+import elite.intel.ui.widget.StatusBadge;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -29,12 +31,20 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 /**
  * Modal dialog for selecting and exporting custom command definitions to a JSON file.
  * All commands are pre-selected. The checkbox column header acts as a toggle-all control.
+ * <p>
+ * Parked commands (no action key) are never offered: nobody else could import them. When the commander has some,
+ * a note above the table says how many were left out and why.
  */
 public final class CustomCommandExportDialog extends JDialog {
 
     private final ExportTableModel tableModel;
+    private final int parkedLeftOut;
 
-    public CustomCommandExportDialog(Component parent, List<CustomCommandDefinition> commands) {
+    /**
+     * @param commands      the commands that can be exported
+     * @param parkedLeftOut how many parked commands were left out of {@code commands}
+     */
+    public CustomCommandExportDialog(Component parent, List<CustomCommandDefinition> commands, int parkedLeftOut) {
         super(
             SwingUtilities.getWindowAncestor(parent),
             getText("actions.customCommands.export.title"),
@@ -42,6 +52,7 @@ public final class CustomCommandExportDialog extends JDialog {
         );
         setUndecorated(true);
         this.tableModel = new ExportTableModel(commands);
+        this.parkedLeftOut = parkedLeftOut;
         buildUi();
         pack();
         setMinimumSize(new Dimension(720, 380));
@@ -57,6 +68,11 @@ public final class CustomCommandExportDialog extends JDialog {
         HudSection exportSection = HudSection.flat(
                 getText("actions.customCommands.export.section.selection"), new BorderLayout());
         exportSection.body().add(buildScrollPane(), BorderLayout.CENTER);
+        if (parkedLeftOut > 0) {
+            exportSection.body().add(HudBanner.multiline(
+                    getText("actions.customCommands.export.parkedLeftOut", parkedLeftOut), StatusBadge.State.INFO),
+                    BorderLayout.NORTH);
+        }
 
         JButton export = AppTheme.makeButton(getText("actions.customCommands.export.button"));
         export.addActionListener(e -> doExport());

@@ -1,5 +1,7 @@
 package elite.intel.ai.brain.actions.handlers.commands.custom;
 
+import java.util.Objects;
+
 /**
  * One step in a user-defined customCommand sequence.
  * Gson populates fields directly; call {@link #validate(int)} after deserialization.
@@ -104,4 +106,25 @@ public final class CustomCommandStep {
     public String getText() { return text; }
     public String getRawKey() { return rawKey; }
     public String getRawKeyModifier() { return rawKeyModifier; }
+
+    /**
+     * Steps are values: two with the same fields are the same step. WHY: the move of an old commands file merges an
+     * entry that repeats an earlier one in everything but its id, and that compares the steps.
+     */
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof CustomCommandStep step)) return false;
+        return durationMs == step.durationMs
+                && type == step.type
+                && Objects.equals(bindingId, step.bindingId)
+                && Objects.equals(text, step.text)
+                && Objects.equals(rawKey, step.rawKey)
+                && Objects.equals(rawKeyModifier, step.rawKeyModifier);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(type, bindingId, durationMs, text, rawKey, rawKeyModifier);
+    }
 }

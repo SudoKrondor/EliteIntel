@@ -24,8 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>
  * Composition is checked against a frozen SNAPSHOT of the built-in action id set (language pinned
  * to EN in {@link #bootstrap()} for determinism). Only the built-in ids are compared: the floating
- * additions (mode fallback) and custom-command ids are excluded, since they vary
- * by session mode and by the local custom_commands.json. Comparison is by id SET only - not phrases
+ * additions (mode fallback) and custom-command keys are excluded, since they vary
+ * by session mode and by the custom commands in the database. Comparison is by id SET only - not phrases
  * (language-dependent) and not order (covered by {@link #carrierClusterOrderInvariant()}).
  */
 class AiActionMapGeneratorTest {
@@ -323,9 +323,9 @@ class AiActionMapGeneratorTest {
         Set<String> floating = new HashSet<>(Arrays.asList(
                 GeneralConversationQuery.ID,
                 IgnoreNonsensicalInputCommand.ID));
-        // Custom-command ids come from the local custom_commands.json - excluded for portability.
+        // Custom-command keys come from the commander's own database - excluded for portability.
         Set<String> custom =
-                CustomCommandRegistry.getInstance().getCustomCommands().stream()
+                CustomCommandRegistry.getInstance().routable().stream()
                         .map(CustomCommandDefinition::getActionKey)
                         .collect(Collectors.toSet());
 

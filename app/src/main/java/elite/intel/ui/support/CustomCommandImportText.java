@@ -8,6 +8,7 @@ import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExport
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInFile;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.PhraseInUse;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.Rejection;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.SimilarKey;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
@@ -39,6 +40,7 @@ public final class CustomCommandImportText {
             case AlreadyExists r -> getText("actions.customCommands.import.status.exists");
             case PhraseInUse r -> getText("actions.customCommands.import.status.phraseInUse");
             case Invalid r -> getText("actions.customCommands.import.status.invalid");
+            case SimilarKey r -> getText("actions.customCommands.import.status.similarKey");
             case DuplicateInFile r -> getText("actions.customCommands.import.status.fileClash");
             case PhraseInFile r -> getText("actions.customCommands.import.status.fileClash");
         };
@@ -53,6 +55,8 @@ public final class CustomCommandImportText {
                     r.phrase(), r.owner().getName(), r.owner().getActionKey());
             case Invalid r -> getText("actions.customCommands.import.invalid.description",
                     String.join("; ", r.errors()));
+            case SimilarKey r -> getText("actions.customCommands.import.reason.similarKey",
+                    r.other().getName(), r.other().getActionKey());
             case DuplicateInFile r -> getText("actions.customCommands.import.reason.fileDuplicate",
                     r.entryNumber(), r.other().getName());
             case PhraseInFile r -> getText("actions.customCommands.import.reason.filePhrase",

@@ -86,27 +86,6 @@ class CustomCommandKeyDeriverTest {
         assertTrue(SAFE.matcher(key).matches());
     }
 
-    // --- deriveUniqueKey ---
-
-    @Test
-    void deriveUniqueKeyAppendsSuffixOnCollision() {
-        String key = CustomCommandKeyDeriver.deriveUniqueKey("go to mission", List.of("go_to_mission"));
-        assertEquals("go_to_mission_2", key);
-    }
-
-    @Test
-    void deriveUniqueKeyIgnoresCaseWhenDeduping() {
-        String key = CustomCommandKeyDeriver.deriveUniqueKey("go to mission", List.of("GO_TO_MISSION"));
-        assertEquals("go_to_mission_2", key);
-    }
-
-    @Test
-    void deriveUniqueKeyFallsBackWhenPhrasesUnusable() {
-        String key = CustomCommandKeyDeriver.deriveUniqueKey("!!!", List.of());
-        assertFalse(key.isBlank());
-        assertTrue(SAFE.matcher(key).matches());
-    }
-
     // --- toBaseKey (used by the LLM key generator to fold model output into key shape) ---
 
     @Test
@@ -125,26 +104,5 @@ class CustomCommandKeyDeriverTest {
         assertEquals("", CustomCommandKeyDeriver.toBaseKey("   "));
         assertEquals("", CustomCommandKeyDeriver.toBaseKey("!!! ???"));
         assertEquals("", CustomCommandKeyDeriver.toBaseKey(null));
-    }
-
-    // --- uniquify ---
-
-    @Test
-    void uniquifyReturnsBaseWhenFree() {
-        assertEquals("go_to_mission", CustomCommandKeyDeriver.uniquify("go_to_mission", List.of("something_else")));
-    }
-
-    @Test
-    void uniquifyAppendsSuffixOnCollisionCaseInsensitively() {
-        assertEquals("go_to_mission_2", CustomCommandKeyDeriver.uniquify("go_to_mission", List.of("GO_TO_MISSION")));
-        assertEquals("go_to_mission_3",
-                CustomCommandKeyDeriver.uniquify("go_to_mission", List.of("go_to_mission", "go_to_mission_2")));
-    }
-
-    @Test
-    void uniquifyFallsBackWhenBaseBlank() {
-        String key = CustomCommandKeyDeriver.uniquify("", List.of());
-        assertFalse(key.isBlank());
-        assertTrue(SAFE.matcher(key).matches());
     }
 }

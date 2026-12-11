@@ -1,11 +1,13 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandAttention;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandStep;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandValidator;
 import elite.intel.ai.brain.i18n.AiActionLocalizations;
 import elite.intel.ai.brain.vega.llm.CustomCommandKeyGenerator;
 import elite.intel.ui.support.BindingSlotDisplayFormatter;
+import elite.intel.ui.support.CustomCommandAttentionText;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudForms;
 import elite.intel.ui.theme.HudGlyphs;
@@ -32,7 +34,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
@@ -40,18 +42,21 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
  * Modal CRUD editor for one custom command definition. It returns a validated customCommand but does not persist it.
+ * <p>
+ * A parked command (one with no action key, see {@link CustomCommandDefinition#isParked()}) opens with the key empty,
+ * and cannot be saved until Generate has given it a key of its own. Whatever the command needs attention for is
+ * listed at the top.
  */
 public final class CustomCommandEditorDialog extends JDialog {
 
     private static final Logger log = LogManager.getLogger(CustomCommandEditorDialog.class);
 
-    private final List<CustomCommandDefinition> existingCustomCommands;
-    /** Immutable UUID carried through edits; {@code null} for new customCommands until saved. */
-    private final String originalId;
-    /** Action key before editing; used by the validator for uniqueness self-check. */
-    private final String originalActionKey;
-    /** Read-only diagnostic field showing the internal UUID. */
-    private final JTextField idField = new JTextField(36);
+    /** The commander's other commands: every stored one less the one being edited. */
+    private final List<CustomCommandDefinition> otherCustomCommands;
+    /** The database id of the command being edited; {@code null} for a new command. */
+    private final Long editingId;
+    /** Why the command being edited needs attention; empty for a new command and for one that needs none. */
+    private final List<CustomCommandAttention.Reason> attention;
     private final JTextField nameField = AppTheme.makeTextField();
     private final JTextArea phrasesArea = textArea(7);
     /**
@@ -72,17 +77,34 @@ public final class CustomCommandEditorDialog extends JDialog {
     private JScrollPane errorsScrollPane;
     private CustomCommandDefinition result;
 
-    public CustomCommandEditorDialog(Component parent, CustomCommandDefinition customCommand, List<CustomCommandDefinition> existingCustomCommands) {
-        this(parent, customCommand, customCommand, existingCustomCommands);
+    /**
+     * Opens an empty editor for a new command.
+     *
+     * @param storedCustomCommands every stored command
+     */
+    public static CustomCommandEditorDialog newCommand(Component parent, List<CustomCommandDefinition> storedCustomCommands) {
+        return new CustomCommandEditorDialog(parent, null, null, List.of(), storedCustomCommands);
+    }
+
+    /**
+     * Opens the editor on a stored command.
+     *
+     * @param attention            why it needs attention, listed at the top; empty when it needs none
+     * @param storedCustomCommands every stored command, {@code editing} included
+     */
+    public static CustomCommandEditorDialog edit(Component parent, CustomCommandDefinition editing,
+                                                 List<CustomCommandAttention.Reason> attention,
+                                                 List<CustomCommandDefinition> storedCustomCommands) {
+        return new CustomCommandEditorDialog(parent, editing, editing, attention, storedCustomCommands);
     }
 
     /**
      * Opens a new custom command pre-filled from {@code source} (see {@link #duplicateDraft}). It saves as a
-     * separate command with its own id, once the commander has written its phrases and generated its key.
+     * separate command, once the commander has written its phrases and generated its key.
      */
     public static CustomCommandEditorDialog duplicateOf(Component parent, CustomCommandDefinition source,
-                                                        List<CustomCommandDefinition> existingCustomCommands) {
-        return new CustomCommandEditorDialog(parent, null, duplicateDraft(source), existingCustomCommands);
+                                                        List<CustomCommandDefinition> storedCustomCommands) {
+        return new CustomCommandEditorDialog(parent, null, duplicateDraft(source), List.of(), storedCustomCommands);
     }
 
     /**
@@ -90,31 +112,34 @@ public final class CustomCommandEditorDialog extends JDialog {
      * @param prefill what the form starts with: {@code editing} itself, a duplicate draft, or {@code null}
      */
     private CustomCommandEditorDialog(Component parent, CustomCommandDefinition editing, CustomCommandDefinition prefill,
-                                      List<CustomCommandDefinition> existingCustomCommands) {
+                                      List<CustomCommandAttention.Reason> attention,
+                                      List<CustomCommandDefinition> storedCustomCommands) {
         super(
                 SwingUtilities.getWindowAncestor(parent),
                 editing == null ? getText("actions.customCommands.editor.newTitle") : getText("actions.customCommands.editor.editTitle"),
                 ModalityType.APPLICATION_MODAL
         );
         setUndecorated(true);
-        this.existingCustomCommands = existingCustomCommands == null ? List.of() : List.copyOf(existingCustomCommands);
-        this.originalId = editing == null ? null : editing.getId();
-        this.originalActionKey = editing == null ? null : editing.getActionKey();
+        this.editingId = editing == null ? null : editing.getId();
+        this.attention = List.copyOf(attention);
+        this.otherCustomCommands = storedCustomCommands.stream()
+                .filter(command -> editingId == null || !Objects.equals(command.getId(), editingId))
+                .toList();
         populate(prefill);
         buildUi();
     }
 
     /**
      * The form contents for a copy of {@code source}: its name with a copy suffix and its steps, and no id,
-     * phrases, action key or description. WHY no phrases: the steps are what a copy reuses, the phrases are
+     * phrases, action key or description. WHY no id: the copy is a new command, which the database gives its own. WHY no phrases: the steps are what a copy reuses, the phrases are
      * what tells it apart. Copied phrases invite a one-word edit that leaves two commands the router cannot
      * tell apart, so the commander writes them fresh. WHY no key: it is generated from those phrases. WHY no
      * description: the editor cannot show or edit it, so a copied one would keep describing the original.
      */
     static CustomCommandDefinition duplicateDraft(CustomCommandDefinition source) {
         return new CustomCommandDefinition(
-                "",
-                "",
+                null,
+                null,
                 getText("actions.customCommands.editor.copyName", source.getName()),
                 "",
                 "",
@@ -128,14 +153,12 @@ public final class CustomCommandEditorDialog extends JDialog {
 
     private void populate(CustomCommandDefinition customCommand) {
         if (customCommand == null) {
-            idField.setText("");
             return;
         }
-        idField.setText(customCommand.getId());
         nameField.setText(customCommand.getName());
         description = customCommand.getDescription();
         phrasesArea.setText(customCommand.getPhrases());
-        keyLabel.setText(customCommand.getActionKey());
+        keyLabel.setText(customCommand.isParked() ? "" : customCommand.getActionKey());
         stepsModel.setSteps(customCommand.getSteps());
     }
 
@@ -202,6 +225,7 @@ public final class CustomCommandEditorDialog extends JDialog {
         GridBagConstraints gbc = HudForms.baseGbc();
 
         addExplainer(panel, gbc, getText("actions.customCommands.editor.explainer"));
+        addAttention(panel, gbc);
         addField(panel, gbc, getText("actions.customCommands.editor.name"), nameField);
         addArea(panel, gbc, getText("actions.customCommands.editor.phrases"), phrasesArea);
         addKeyRow(panel, gbc);
@@ -214,6 +238,23 @@ public final class CustomCommandEditorDialog extends JDialog {
      */
     private void addExplainer(JPanel panel, GridBagConstraints gbc, String text) {
         HudForms.addSpanComponent(panel, HudBanner.multiline(text, StatusBadge.State.INFO), gbc);
+        gbc.gridx = 0;
+        gbc.gridy++;
+    }
+
+    /**
+     * Lists, in a warning banner under the explainer, every reason the command needs attention. Nothing when there
+     * is none.
+     */
+    private void addAttention(JPanel panel, GridBagConstraints gbc) {
+        if (attention.isEmpty()) {
+            return;
+        }
+        String reasons = attention.stream()
+                .map(reason -> "- " + CustomCommandAttentionText.reason(reason))
+                .collect(Collectors.joining("\n"));
+        HudForms.addSpanComponent(panel, HudBanner.multiline(
+                getText("actions.customCommands.editor.attention", reasons), StatusBadge.State.STANDBY), gbc);
         gbc.gridx = 0;
         gbc.gridy++;
     }
@@ -294,13 +335,10 @@ public final class CustomCommandEditorDialog extends JDialog {
     }
 
     /**
-     * Action keys already in use by other commands (excludes this command's own key when editing).
+     * Action keys a new key must keep clear of: the other commands' and the built-in commands'.
      */
     private List<String> takenActionKeys() {
-        return existingCustomCommands.stream()
-                .map(CustomCommandDefinition::getActionKey)
-                .filter(key -> originalActionKey == null || !key.equalsIgnoreCase(originalActionKey))
-                .collect(Collectors.toList());
+        return CustomCommandValidator.keysTakenBy(otherCustomCommands);
     }
 
 
@@ -455,7 +493,7 @@ public final class CustomCommandEditorDialog extends JDialog {
 
     private void save() {
         CustomCommandDefinition candidate = buildCandidate();
-        List<String> errors = CustomCommandValidator.validate(candidate, existingCustomCommands, originalActionKey);
+        List<String> errors = CustomCommandValidator.validate(candidate, otherCustomCommands);
         if (!errors.isEmpty()) {
             showErrors(errors);
             return;
@@ -466,16 +504,13 @@ public final class CustomCommandEditorDialog extends JDialog {
 
     private CustomCommandDefinition buildCandidate() {
         String name = nameField.getText().trim();
-        // Preserve the existing UUID on edit; generate a new one for new customCommands.
-        String id = (originalId != null && !originalId.isBlank()) ? originalId : UUID.randomUUID().toString();
-        idField.setText(id);
         // The action key is authored by the "Generate" button (LLM-produced English key), read from the
         // read-only label: the model output is not reproducible from the phrases and must stay stable across
-        // edits. Validation catches a blank/malformed/duplicate key. The immutable UUID carries identity.
+        // edits. Validation catches a blank/malformed/duplicate key. The database id carries identity.
         String phrases = normalizePhrases(phrasesArea.getText());
         String actionKey = keyLabel.getText().trim();
         return new CustomCommandDefinition(
-                id,
+                editingId,
                 actionKey,
                 name,
                 description,

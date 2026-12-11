@@ -28,7 +28,7 @@ public final class CustomCommandValidator {
      * {@code \p{Lo}} keeps caseless scripts (CJK, Arabic, ...), {@code \p{Nd}} keeps decimal digits.
      * Uppercase letters, whitespace, colons, dots and hyphens are all excluded, so a key can never
      * break the {@code "  <key>:\n"} prompt block or carry a script the routing LLM can't echo.
-     * Keys are machine-derived from phrases via {@link CustomCommandKeyDeriver}, never hand-typed.
+     * Keys are generated from the phrases in the editor ({@code CustomCommandKeyGenerator}), never hand-typed.
      */
     static final Pattern SAFE_ID = Pattern.compile("[\\p{Ll}\\p{Lo}\\p{Nd}_]+");
     static final int MIN_ACTION_KEY_LENGTH = 3;
@@ -38,63 +38,63 @@ public final class CustomCommandValidator {
     }
 
     /**
-     * Validates actionKey format rules that require no cross-custom command context:
-     * pattern, length, and built-in command collision.
-     * Returns an empty list when all format rules pass.
-     */
-    public static List<String> validateFormat(CustomCommandDefinition candidate) {
-        if (candidate == null) {
-            return List.of("CustomCommand is missing.");
-        }
-        List<String> errors = new ArrayList<>();
-        String actionKey = candidate.getActionKey();
-        if (actionKey == null || actionKey.isBlank()) {
-            errors.add("Action key is required.");
-        } else {
-            appendActionKeyFormatErrors(actionKey, errors);
-            if (builtInCommandIds().contains(actionKey.toLowerCase(Locale.ROOT))) {
-                errors.add("Action key collides with a built-in command.");
-            }
-        }
-        return List.copyOf(errors);
-    }
-
-    /**
-     * Full customCommand validation including cross-custom command context.
-     * Subsumes all checks from {@link #validateFormat} and additionally checks
-     * actionKey uniqueness, phrase collisions, and step fields.
+     * Everything the editor checks before a command may be saved: its action key (present, well formed, and
+     * neither the same nor {@linkplain ActionKeySimilarity almost the same} as a built-in command's or another custom
+     * command's), its name, its phrases (none repeated, none a built-in alias, none another command's) and its steps.
      *
-     * @param existingCustomCommands    all currently saved customCommands, used for uniqueness and phrase checks
-     * @param originalActionKey the customCommand's {@code actionKey} before editing ({@code null} for
-     *                          new customCommands); allows a customCommand to keep its own key during an edit
-     *                          without triggering a uniqueness error
+     * @param otherCustomCommands the commander's other commands: all of them, less the one being edited
      */
     public static List<String> validate(
             CustomCommandDefinition candidate,
-            List<CustomCommandDefinition> existingCustomCommands,
-            String originalActionKey
+            List<CustomCommandDefinition> otherCustomCommands
     ) {
-        return validate(candidate, existingCustomCommands, originalActionKey, builtIns());
+        return validate(candidate, otherCustomCommands, builtIns());
     }
 
     /**
-     * As {@link #validate(CustomCommandDefinition, List, String)}, against built-ins the caller read once with
+     * As {@link #validate(CustomCommandDefinition, List)}, against built-ins the caller read once with
      * {@link #builtIns()} - for validating many commands in a row, such as every entry of an import.
      */
     static List<String> validate(
             CustomCommandDefinition candidate,
-            List<CustomCommandDefinition> existingCustomCommands,
-            String originalActionKey,
+            List<CustomCommandDefinition> otherCustomCommands,
             BuiltIns builtIns
     ) {
         List<String> errors = new ArrayList<>();
         if (candidate == null) {
             return List.of("CustomCommand is missing.");
         }
-        validateIdentity(candidate, existingCustomCommands, originalActionKey, builtIns, errors);
-        validatePhrases(candidate, existingCustomCommands, originalActionKey, builtIns, errors);
+        validateIdentity(candidate, otherCustomCommands, builtIns, errors);
+        validatePhrases(candidate, otherCustomCommands, builtIns, errors);
         validateSteps(candidate, errors);
         return List.copyOf(errors);
+    }
+
+    /**
+     * The action keys a new key must keep clear of: those of {@code otherCustomCommands} that have one, and every
+     * built-in command's id.
+     */
+    public static List<String> keysTakenBy(List<CustomCommandDefinition> otherCustomCommands) {
+        List<String> taken = new ArrayList<>(builtInCommandIds());
+        safeCustomCommands(otherCustomCommands).stream()
+                .map(CustomCommandDefinition::getActionKey)
+                .filter(Objects::nonNull)
+                .forEach(taken::add);
+        return taken;
+    }
+
+    /**
+     * What is wrong with {@code actionKey} as a key at all, before any other command is looked at: its characters,
+     * its length, and a built-in command with the same id. Empty when it could be a key. A command moved from an old
+     * file with such a key is parked rather than left behind ({@link CustomCommandIntake}).
+     */
+    static List<String> keyErrors(String actionKey, BuiltIns builtIns) {
+        List<String> errors = new ArrayList<>();
+        appendActionKeyFormatErrors(actionKey, errors);
+        if (builtIns.commandIds().contains(normalize(actionKey))) {
+            errors.add("Action key collides with a built-in command.");
+        }
+        return errors;
     }
 
     /**
@@ -117,8 +117,7 @@ public final class CustomCommandValidator {
 
     private static void validateIdentity(
             CustomCommandDefinition candidate,
-            List<CustomCommandDefinition> existingCustomCommands,
-            String originalActionKey,
+            List<CustomCommandDefinition> otherCustomCommands,
             BuiltIns builtIns,
             List<String> errors
     ) {
@@ -126,13 +125,15 @@ public final class CustomCommandValidator {
         if (actionKey == null || actionKey.isBlank()) {
             errors.add("Action key is required.");
         } else {
-            appendActionKeyFormatErrors(actionKey, errors);
-            if (builtIns.commandIds().contains(normalize(actionKey))) {
-                errors.add("Action key collides with a built-in command.");
-            }
-            for (CustomCommandDefinition customCommand : safeCustomCommands(existingCustomCommands)) {
-                if (!sameId(customCommand.getActionKey(), originalActionKey) && sameId(customCommand.getActionKey(), actionKey)) {
-                    errors.add("Action key must be unique among customCommands.");
+            errors.addAll(keyErrors(actionKey, builtIns));
+            ActionKeySimilarity.firstNearlySame(actionKey, builtIns.commandIds())
+                    .filter(builtIn -> !builtIn.equals(normalize(actionKey)))
+                    .ifPresent(builtIn -> errors.add(
+                            "Action key is almost the same as the built-in command " + builtIn + "."));
+            for (CustomCommandDefinition customCommand : safeCustomCommands(otherCustomCommands)) {
+                if (ActionKeySimilarity.nearlySame(customCommand.getActionKey(), actionKey)) {
+                    errors.add("Action key is the same or almost the same as the key of '" + customCommand.getName()
+                            + "' (" + customCommand.getActionKey() + ").");
                     break;
                 }
             }
@@ -159,8 +160,7 @@ public final class CustomCommandValidator {
 
     private static void validatePhrases(
             CustomCommandDefinition candidate,
-            List<CustomCommandDefinition> existingCustomCommands,
-            String originalActionKey,
+            List<CustomCommandDefinition> otherCustomCommands,
             BuiltIns builtIns,
             List<String> errors
     ) {
@@ -182,10 +182,7 @@ public final class CustomCommandValidator {
             }
         }
 
-        for (CustomCommandDefinition customCommand : safeCustomCommands(existingCustomCommands)) {
-            if (sameId(customCommand.getActionKey(), originalActionKey)) {
-                continue;
-            }
+        for (CustomCommandDefinition customCommand : safeCustomCommands(otherCustomCommands)) {
             for (String phrase : phrasesUsedBy(phrases, customCommand)) {
                 errors.add("Phrase collides with another custom command: " + phrase);
             }
@@ -277,7 +274,8 @@ public final class CustomCommandValidator {
         return ids;
     }
 
-    private static Set<String> builtInPhrases() {
+    /** Built-in phrases, normalized, in the session language. */
+    static Set<String> builtInPhrases() {
         Set<String> floating = Set.of(
                 GeneralConversationQuery.ID,
                 IgnoreNonsensicalInputCommand.ID);
@@ -306,12 +304,8 @@ public final class CustomCommandValidator {
         return customCommands == null ? List.of() : customCommands;
     }
 
-    private static boolean sameId(String left, String right) {
-        return normalize(left).equals(normalize(right));
-    }
-
     /**
-     * How action keys, ids and phrases are compared: trimmed and lower-cased with {@link Locale#ROOT}.
+     * How action keys and phrases are compared: trimmed and lower-cased with {@link Locale#ROOT}.
      * Package-private so the import's "same command" check compares exactly as the editor does.
      */
     static String normalize(String value) {

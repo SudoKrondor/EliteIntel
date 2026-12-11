@@ -26,7 +26,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("custom_command_valid", "Valid", "valid phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertTrue(CustomCommandValidator.validate(customCommand, List.of(), null).isEmpty());
+        assertTrue(CustomCommandValidator.validate(customCommand, List.of()).isEmpty());
     }
 
     @Test
@@ -36,8 +36,8 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition builtIn = customCommand("deploy_landing_gear", "Bad", "another unique phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertFalse(CustomCommandValidator.validate(unsafe, List.of(), null).isEmpty());
-        assertFalse(CustomCommandValidator.validate(builtIn, List.of(), null).isEmpty());
+        assertFalse(CustomCommandValidator.validate(unsafe, List.of()).isEmpty());
+        assertFalse(CustomCommandValidator.validate(builtIn, List.of()).isEmpty());
     }
 
     @Test
@@ -47,22 +47,82 @@ class CustomCommandValidatorTest {
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
         var builtIns = new CustomCommandValidator.BuiltIns(Set.of("custom_command_passed_in"), Set.of("passed phrase"));
 
-        List<String> errors = CustomCommandValidator.validate(candidate, List.of(), null, builtIns);
+        List<String> errors = CustomCommandValidator.validate(candidate, List.of(), builtIns);
 
         assertTrue(errors.contains("Action key collides with a built-in command."), () -> errors.toString());
         assertTrue(errors.contains("Phrase collides with a built-in action alias: Passed Phrase"), () -> errors.toString());
-        assertTrue(CustomCommandValidator.validate(candidate, List.of(), null).isEmpty(), "not real built-ins");
+        assertTrue(CustomCommandValidator.validate(candidate, List.of()).isEmpty(), "not real built-ins");
     }
 
     @Test
-    void rejectsDuplicateCustomCommandIdExceptOriginalId() {
+    void rejectsAnotherCommandsKey() {
         CustomCommandDefinition existing = customCommand("custom_command_same", "Existing", "existing phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
         CustomCommandDefinition candidate = customCommand("custom_command_same", "Candidate", "candidate phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertFalse(CustomCommandValidator.validate(candidate, List.of(existing), null).isEmpty());
-        assertTrue(CustomCommandValidator.validate(candidate, List.of(existing), "custom_command_same").isEmpty());
+        assertFalse(CustomCommandValidator.validate(candidate, List.of(existing)).isEmpty());
+        // The editor passes the other commands, less the one being edited, so a command keeps its own key.
+        assertTrue(CustomCommandValidator.validate(candidate, List.of()).isEmpty());
+    }
+
+    @Test
+    void rejectsAKeyAlmostTheSameAsAnotherCommands() {
+        CustomCommandDefinition existing = customCommand("open_cargo_hatch", "Existing", "existing phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        CustomCommandDefinition reordered = customCommand("open_the_hatch_cargo", "Candidate", "candidate phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        CustomCommandDefinition numbered = customCommand("open_cargo_hatch_2", "Candidate", "candidate phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+
+        List<String> errors = CustomCommandValidator.validate(reordered, List.of(existing));
+        assertTrue(errors.stream().anyMatch(e -> e.contains("almost the same as the key of 'Existing'")),
+                errors::toString);
+        assertFalse(CustomCommandValidator.validate(numbered, List.of(existing)).isEmpty());
+    }
+
+    @Test
+    void aParkedCommandHoldsNoKey() {
+        CustomCommandDefinition parked = customCommand(null, "Parked", "parked phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        CustomCommandDefinition candidate = customCommand("custom_command_free", "Candidate", "candidate phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+
+        assertTrue(CustomCommandValidator.validate(candidate, List.of(parked)).isEmpty());
+    }
+
+    @Test
+    void aParkedCommandCannotBeSavedWithoutAKey() {
+        CustomCommandDefinition parked = customCommand(null, "Parked", "parked phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+
+        assertTrue(CustomCommandValidator.validate(parked, List.of()).contains("Action key is required."));
+    }
+
+    @Test
+    void rejectsAKeyAlmostTheSameAsABuiltInCommand() {
+        CustomCommandDefinition candidate = customCommand("custom_command_passed_in_2", "Candidate", "candidate phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        var builtIns = new CustomCommandValidator.BuiltIns(Set.of("custom_command_passed_in"), Set.of());
+
+        List<String> errors = CustomCommandValidator.validate(candidate, List.of(), builtIns);
+
+        assertTrue(errors.contains("Action key is almost the same as the built-in command custom_command_passed_in."),
+                errors::toString);
+    }
+
+    @Test
+    void keysTakenByLeavesOutParkedCommands() {
+        CustomCommandDefinition keyed = customCommand("custom_command_keyed", "Keyed", "keyed phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+        CustomCommandDefinition parked = customCommand(null, "Parked", "parked phrase",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
+
+        List<String> taken = CustomCommandValidator.keysTakenBy(List.of(keyed, parked));
+
+        assertTrue(taken.contains("custom_command_keyed"));
+        assertFalse(taken.contains(null));
+        assertTrue(taken.contains("deploy_landing_gear"), "built-in ids are taken too");
     }
 
     @Test
@@ -72,7 +132,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition candidate = customCommand("custom_command_candidate", "Candidate", "duplicate phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertFalse(CustomCommandValidator.validate(candidate, List.of(existing), null).isEmpty());
+        assertFalse(CustomCommandValidator.validate(candidate, List.of(existing)).isEmpty());
     }
 
     @Test
@@ -82,7 +142,7 @@ class CustomCommandValidatorTest {
                 new CustomCommandStep(CustomCommandStep.Type.BINDING_HOLD, "Binding", 0, null)
         ));
 
-        assertFalse(CustomCommandValidator.validate(candidate, List.of(), null).isEmpty());
+        assertFalse(CustomCommandValidator.validate(candidate, List.of()).isEmpty());
     }
 
     @Test
@@ -91,7 +151,7 @@ class CustomCommandValidatorTest {
                 new CustomCommandStep(CustomCommandStep.Type.TYPE_TEXT, null, 0, "")
         ));
 
-        assertEquals(List.of("Step 1: text is required."), CustomCommandValidator.validate(candidate, List.of(), null));
+        assertEquals(List.of("Step 1: text is required."), CustomCommandValidator.validate(candidate, List.of()));
     }
 
     // --- actionKey format and length validation ---
@@ -101,7 +161,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("Apply_Combat_Preset", "Test", "test phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertFalse(errors.isEmpty());
         assertTrue(errors.stream().anyMatch(e -> e.contains("lowercase")));
     }
@@ -111,7 +171,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("apply-combat-preset", "Test", "test phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertFalse(errors.isEmpty());
         assertTrue(errors.stream().anyMatch(e -> e.contains("lowercase")));
     }
@@ -121,7 +181,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("apply.combat:preset", "Test", "test phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertFalse(errors.isEmpty());
         assertTrue(errors.stream().anyMatch(e -> e.contains("lowercase")));
     }
@@ -131,7 +191,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("go", "Go", "go phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertFalse(errors.isEmpty());
         assertTrue(errors.stream().anyMatch(e -> e.contains("at least")));
     }
@@ -142,7 +202,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand(longKey, "Test", "test phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertFalse(errors.isEmpty());
         assertTrue(errors.stream().anyMatch(e -> e.contains("must not exceed")));
     }
@@ -153,7 +213,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("лететь_к_миссии", "Mission", "лететь к миссии",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertTrue(CustomCommandValidator.validate(customCommand, List.of(), null).isEmpty());
+        assertTrue(CustomCommandValidator.validate(customCommand, List.of()).isEmpty());
     }
 
     @Test
@@ -162,7 +222,7 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("custom_command_test", "Test", "test phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        assertTrue(CustomCommandValidator.validate(customCommand, List.of(), null).isEmpty());
+        assertTrue(CustomCommandValidator.validate(customCommand, List.of()).isEmpty());
     }
 
     @Test
@@ -172,14 +232,15 @@ class CustomCommandValidatorTest {
         CustomCommandDefinition customCommand = customCommand("bad key!", "Bad", "bad phrase",
                 List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "hello")));
 
-        List<String> errors = CustomCommandValidator.validate(customCommand, List.of(), null);
+        List<String> errors = CustomCommandValidator.validate(customCommand, List.of());
         assertTrue(errors.stream().anyMatch(e -> e.contains("lowercase")));
         assertFalse(errors.stream().anyMatch(e -> e.contains("at least")));
     }
 
     // --- helpers ---
 
-    private static CustomCommandDefinition customCommand(String id, String name, String phrases, List<CustomCommandStep> steps) {
-        return new CustomCommandDefinition(id, name, "", phrases, steps);
+    private static CustomCommandDefinition customCommand(String actionKey, String name, String phrases,
+                                                         List<CustomCommandStep> steps) {
+        return new CustomCommandDefinition(null, actionKey, name, "", phrases, steps);
     }
 }

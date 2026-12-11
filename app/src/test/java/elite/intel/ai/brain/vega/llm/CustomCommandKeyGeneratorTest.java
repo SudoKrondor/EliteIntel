@@ -56,7 +56,26 @@ class CustomCommandKeyGeneratorTest {
         CustomCommandKeyGenerator.KeyGenerationException failure = assertThrows(
                 CustomCommandKeyGenerator.KeyGenerationException.class,
                 () -> CustomCommandKeyGenerator.generate(gateway, "go to the mission", List.of("GO_TO_MISSION")));
-        assertTrue(failure.getMessage().contains("'go_to_mission'"));
+        // Named as the commander's own command holds it.
+        assertTrue(failure.getMessage().contains("'GO_TO_MISSION'"), failure.getMessage());
+    }
+
+    @Test
+    void refusesAKeyAlmostTheSameAsOneAnotherCommandOwns() {
+        LlmGateway reordered = gatewayReturning(request -> "mission_go_to_the");
+        LlmGateway numbered = gatewayReturning(request -> "go_to_mission_2");
+
+        assertThrows(CustomCommandKeyGenerator.KeyGenerationException.class,
+                () -> CustomCommandKeyGenerator.generate(reordered, "go to the mission", List.of("go_to_mission")));
+        assertThrows(CustomCommandKeyGenerator.KeyGenerationException.class,
+                () -> CustomCommandKeyGenerator.generate(numbered, "go to the mission", List.of("go_to_mission")));
+    }
+
+    @Test
+    void acceptsAKeyThatDiffersInAMeaningfulWord() {
+        LlmGateway gateway = gatewayReturning(request -> "lights_off");
+
+        assertDoesNotThrow(() -> CustomCommandKeyGenerator.generate(gateway, "lights off", List.of("lights_on")));
     }
 
     @Test

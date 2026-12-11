@@ -228,32 +228,43 @@ class SupportBundleTest {
     }
 
     @Test
-    void carriesTheCustomCommandsFileRawWhenTheCommanderHasOne(@TempDir Path tmp) throws IOException {
+    void carriesTheOldCustomCommandsFileRawWhenTheCommanderHasOne(@TempDir Path tmp) throws IOException {
         Path commands = write(tmp, "custom_commands.json", "[{\"actionKey\":\"engage_autopilot\"}]");
         Path zip = tmp.resolve("bundle.zip");
 
         SupportBundle.Result result = SupportBundle.writeTo(zip,
                 new SupportBundle.Sources("1.1.0", "log", null, null, null, null, commands));
 
-        // Byte for byte, not the loaded-and-validated view: a malformed command is a thing being reported,
-        // and loading would drop it before the bundle ever saw it.
+        // Byte for byte, not the moved view: the entry the move could not store is the one being reported.
         assertEquals("[{\"actionKey\":\"engage_autopilot\"}]", unzip(zip).get("custom_commands.json"));
         assertTrue(result.included().contains("custom_commands.json"));
     }
 
     @Test
-    void sayingTheCommanderHasNoCustomCommandsIsItselfTheAnswer(@TempDir Path tmp) throws IOException {
+    void sayingTheCommanderHasNoOldCustomCommandsFileIsItselfTheAnswer(@TempDir Path tmp) throws IOException {
         Path zip = tmp.resolve("bundle.zip");
 
-        // The path resolves, the file does not exist. Reported rather than silent, because "could this
-        // have been a macro of theirs" is a question the bundle should answer without a follow-up.
+        // The path resolves, the file does not exist. Reported rather than silent, because "did the move from an
+        // older version start from a file" is a question the bundle should answer without a follow-up.
         SupportBundle.Result result = SupportBundle.writeTo(zip,
                 new SupportBundle.Sources("1.1.0", "log", null, null, null, null,
                         tmp.resolve("custom_commands.json")));
 
         assertFalse(result.included().contains("custom_commands.json"));
-        assertTrue(result.omitted().stream().anyMatch(line -> line.equals("custom commands - none defined")),
+        assertTrue(result.omitted().stream().anyMatch(line -> line.equals("old custom commands file - none")),
                 result.omitted().toString());
+    }
+
+    @Test
+    void carriesTheCustomCommandListTheDatabaseHolds(@TempDir Path tmp) throws IOException {
+        Path zip = tmp.resolve("bundle.zip");
+
+        SupportBundle.Result result = SupportBundle.writeTo(zip,
+                new SupportBundle.Sources("1.1.0", "log", null, null, null, null, null, null, null, null, null, null,
+                        null, null, () -> "#1 engage_autopilot - Autopilot"));
+
+        assertEquals("#1 engage_autopilot - Autopilot", unzip(zip).get(CustomCommandsReport.REPORT_ENTRY));
+        assertTrue(result.included().contains(CustomCommandsReport.REPORT_ENTRY), result.toString());
     }
 
     @Test
