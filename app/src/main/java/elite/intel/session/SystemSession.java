@@ -738,6 +738,34 @@ public class SystemSession {
     }
 
     /**
+     * Where the main window was last left: its normal (not maximized) bounds in desktop coordinates, and whether it
+     * was maximized. A width of 0 means it was never placed.
+     */
+    public record MainWindowPlacement(int x, int y, int width, int height, boolean maximized) {
+    }
+
+    public MainWindowPlacement getMainWindowPlacement() {
+        return Database.withDao(GameSessionDao.class, dao -> {
+            GameSessionDao.GameSession session = dao.get();
+            return new MainWindowPlacement(session.getMainWindowX(), session.getMainWindowY(),
+                    session.getMainWindowWidth(), session.getMainWindowHeight(), session.isMainWindowMaximized());
+        });
+    }
+
+    public void setMainWindowPlacement(MainWindowPlacement placement) {
+        Database.withDao(GameSessionDao.class, dao -> {
+            GameSessionDao.GameSession session = dao.get();
+            session.setMainWindowX(placement.x());
+            session.setMainWindowY(placement.y());
+            session.setMainWindowWidth(placement.width());
+            session.setMainWindowHeight(placement.height());
+            session.setMainWindowMaximized(placement.maximized());
+            dao.save(session);
+            return null;
+        });
+    }
+
+    /**
      * The id of the colour theme the app window is drawn with: empty for Default, as {@code ThemeStore} reads it.
      * It is read once at startup, so a change takes effect on the next start.
      */

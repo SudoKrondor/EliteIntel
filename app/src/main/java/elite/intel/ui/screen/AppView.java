@@ -19,6 +19,7 @@ import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudFrameBorder;
 import elite.intel.ui.widget.HudUnfoldingFrame;
 import elite.intel.ui.widget.HudWindowButtons;
+import elite.intel.ui.widget.ScreenChangeRelayout;
 import elite.intel.ui.widget.TopStatusBar;
 import elite.intel.util.AppRelauncher;
 import org.slf4j.Logger;
@@ -28,8 +29,12 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+
+import java.util.Optional;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
@@ -70,6 +75,13 @@ public class AppView extends JFrame implements AppViewInterface {
     private boolean updateAvailable;
     /** The content pane, which carries the shell inset (and the frame, with native decorations); set by buildUi. */
     private HudUnfoldingFrame shellRoot;
+    /** The window's bounds when last seen neither maximized nor minimized: what a maximized window is saved with. EDT only. */
+    private Rectangle normalBounds;
+    /**
+     * Saves where the window is once it has stayed put for a second. WHY then rather than on close: every way out -
+     * close, relaunch, shutdown, a crash - keeps the place, and a drag writes once rather than at every step.
+     */
+    private final Timer placementSaver = new Timer(1000, e -> savePlacement());
 
     /**
      * @param monoFont the app's monospace font, as {@link HudLookAndFeel#install()} loaded it; the look and feel
@@ -91,11 +103,16 @@ public class AppView extends JFrame implements AppViewInterface {
         });
         setMinimumSize(MINIMUM_SIZE);
         placeOnScreen();
+        ScreenChangeRelayout.install(this);
+        watchPlacement();
 
         buildUi();
         initData();
         // WHY after buildUi: applyFrame dresses the content pane buildUi makes.
-        addWindowStateListener(e -> applyFrame());
+        addWindowStateListener(e -> {
+            applyFrame();
+            placementSaver.restart();
+        });
     }
 
     /**
@@ -185,16 +202,60 @@ public class AppView extends JFrame implements AppViewInterface {
     }
 
     /**
-     * Opens at {@link #DEFAULT_SIZE}, centred - or maximized when the screen's usable area (the screen less its
-     * taskbars and panels) is smaller than that, as on a 1920x1080 screen. WHY the size is clamped as well:
-     * un-maximizing returns the window to its own size, which must then fit the screen rather than reach past it.
+     * Opens where the commander last left the window ({@link WindowPlacement}), maximized if it was. Otherwise - never
+     * placed, or that screen is gone - at {@link #DEFAULT_SIZE}, centred, or maximized when the screen's usable area
+     * (the screen less its taskbars and panels) is smaller than that, as on a 1920x1080 screen. WHY the size is
+     * clamped as well: un-maximizing returns the window to its own size, which must then fit the screen rather than
+     * reach past it.
      */
     private void placeOnScreen() {
+        SystemSession.MainWindowPlacement saved = systemSession.getMainWindowPlacement();
+        Optional<Rectangle> restored = WindowPlacement.restore(
+                new Rectangle(saved.x(), saved.y(), saved.width(), saved.height()), WindowPlacement.usableScreens());
+        if (restored.isPresent()) {
+            setBounds(restored.get());
+            normalBounds = getBounds();
+            if (saved.maximized()) setExtendedState(getExtendedState() | MAXIMIZED_BOTH);
+            return;
+        }
         Rectangle usable = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         boolean fits = DEFAULT_SIZE.width <= usable.width && DEFAULT_SIZE.height <= usable.height;
         setSize(Math.min(DEFAULT_SIZE.width, usable.width), Math.min(DEFAULT_SIZE.height, usable.height));
         setLocationRelativeTo(null);
+        normalBounds = getBounds();
         if (!fits) setExtendedState(getExtendedState() | MAXIMIZED_BOTH);
+    }
+
+    /** Saves the window's place a second after it is moved, resized, maximized or restored. */
+    private void watchPlacement() {
+        placementSaver.setRepeats(false);
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentMoved(ComponentEvent e) {
+                placementSaver.restart();
+            }
+
+            @Override
+            public void componentResized(ComponentEvent e) {
+                placementSaver.restart();
+            }
+        });
+    }
+
+    /**
+     * Stores where the window is. WHY the state is read now, a second after the last change, rather than from the
+     * events: a maximize can report its new bounds before its new state, which would save the maximized size as the
+     * window's own. A maximized window keeps the normal bounds it last had, so un-maximizing after a restart returns
+     * it to them. A minimized one is not saved: it comes back where it was.
+     */
+    private void savePlacement() {
+        int state = getExtendedState();
+        if ((state & ICONIFIED) != 0) return;
+        boolean maximized = (state & MAXIMIZED_BOTH) == MAXIMIZED_BOTH;
+        if (!maximized) normalBounds = getBounds();
+        Rectangle b = normalBounds;
+        systemSession.setMainWindowPlacement(
+                new SystemSession.MainWindowPlacement(b.x, b.y, b.width, b.height, maximized));
     }
 
     private void buildUi() {

@@ -32,7 +32,9 @@ public interface GameSessionDao {
                                                              overlayAlpha, overlayFontScale, overlayWidth, overlayX, overlayY,
                                                              overlayDisplayMode, overlayVrPosition, overlayVisible,
                                                              overlayColors, overlaySection, overlaySectionPoints, uiTheme,
-                                                             wakeWord, sleepWord, bypassWord
+                                                             wakeWord, sleepWord, bypassWord,
+                                                             mainWindowX, mainWindowY, mainWindowWidth, mainWindowHeight,
+                                                             mainWindowMaximized
                                                 )
                                   VALUES (1, :googleVoice,
                                                       :rmsThresholdHigh,
@@ -51,7 +53,9 @@ public interface GameSessionDao {
                                                       :overlayAlpha, :overlayFontScale, :overlayWidth, :overlayX, :overlayY,
                                                       :overlayDisplayMode, :overlayVrPosition, :overlayVisible,
                                                       :overlayColors, :overlaySection, :overlaySectionPoints, :uiTheme,
-                                                      :wakeWord, :sleepWord, :bypassWord
+                                                      :wakeWord, :sleepWord, :bypassWord,
+                                                      :mainWindowX, :mainWindowY, :mainWindowWidth, :mainWindowHeight,
+                                                      :mainWindowMaximized
                                           )
             """)
     void save(@BindBean GameSessionDao.GameSession data);
@@ -117,6 +121,11 @@ public interface GameSessionDao {
             session.setWakeWord(rs.getString("wakeWord"));
             session.setSleepWord(rs.getString("sleepWord"));
             session.setBypassWord(rs.getString("bypassWord"));
+            session.setMainWindowX(rs.getInt("mainWindowX"));
+            session.setMainWindowY(rs.getInt("mainWindowY"));
+            session.setMainWindowWidth(rs.getInt("mainWindowWidth"));
+            session.setMainWindowHeight(rs.getInt("mainWindowHeight"));
+            session.setMainWindowMaximized(rs.getBoolean("mainWindowMaximized"));
             return session;
         }
     }
@@ -210,6 +219,12 @@ public interface GameSessionDao {
         private String wakeWord = "";
         private String sleepWord = "";
         private String bypassWord = "";
+        /** The main window's normal bounds where it was last left; a width of 0 means it was never placed. */
+        private int mainWindowX;
+        private int mainWindowY;
+        private int mainWindowWidth;
+        private int mainWindowHeight;
+        private boolean mainWindowMaximized;
 
 
         /**
@@ -590,6 +605,46 @@ public interface GameSessionDao {
 
         public void setBypassWord(String bypassWord) {
             this.bypassWord = bypassWord == null ? "" : bypassWord;
+        }
+
+        public int getMainWindowX() {
+            return mainWindowX;
+        }
+
+        public void setMainWindowX(int mainWindowX) {
+            this.mainWindowX = mainWindowX;
+        }
+
+        public int getMainWindowY() {
+            return mainWindowY;
+        }
+
+        public void setMainWindowY(int mainWindowY) {
+            this.mainWindowY = mainWindowY;
+        }
+
+        public int getMainWindowWidth() {
+            return mainWindowWidth;
+        }
+
+        public void setMainWindowWidth(int mainWindowWidth) {
+            this.mainWindowWidth = mainWindowWidth;
+        }
+
+        public int getMainWindowHeight() {
+            return mainWindowHeight;
+        }
+
+        public void setMainWindowHeight(int mainWindowHeight) {
+            this.mainWindowHeight = mainWindowHeight;
+        }
+
+        public boolean isMainWindowMaximized() {
+            return mainWindowMaximized;
+        }
+
+        public void setMainWindowMaximized(boolean mainWindowMaximized) {
+            this.mainWindowMaximized = mainWindowMaximized;
         }
 
         public void setOverlayVrPosition(String overlayVrPosition) {

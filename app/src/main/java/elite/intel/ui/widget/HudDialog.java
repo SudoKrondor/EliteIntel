@@ -12,10 +12,12 @@ public class HudDialog extends JDialog {
 
     protected HudDialog(Window owner, ModalityType modality) {
         super(owner, modality);
+        ScreenChangeRelayout.install(this);
     }
 
     protected HudDialog(Window owner, String title, ModalityType modality) {
         super(owner, title, modality);
+        ScreenChangeRelayout.install(this);
     }
 
     @Override
