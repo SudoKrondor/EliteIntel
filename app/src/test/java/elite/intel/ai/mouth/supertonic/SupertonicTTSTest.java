@@ -19,4 +19,10 @@ class SupertonicTTSTest {
         assertArrayEquals(new String[]{"Кобра Мк. III готова.", "Старт."},
                 "Кобра Мк. III готова. Старт.".split(SupertonicTTS.SENTENCE_BOUNDARY));
     }
+
+    @Test
+    void neverSplitsADecimal() {
+        assertArrayEquals(new String[]{"Jump range 3.4 light years.", "Fuel at 12.5 tons."},
+                "Jump range 3.4 light years. Fuel at 12.5 tons.".split(SupertonicTTS.SENTENCE_BOUNDARY));
+    }
 }

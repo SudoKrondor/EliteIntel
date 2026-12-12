@@ -78,13 +78,16 @@ final class SupertonicTextNormalizer {
             Map.entry("dimenticalo", "dimentica lo"),
             // WHY the accent: it marks the stress, which Supertonic otherwise puts on the wrong syllable.
             Map.entry("anomalie", "anomalìe"),
+            Map.entry("nostalgia", "nostalgìa"),
             // WHY split: Supertonic stresses these on the wrong syllable. Cut where it falls, the stress lands right.
             Map.entry("bussola", "busso la"),
             Map.entry("trattino", "tra ttino"),
+            Map.entry("transito", "transi to"),
             // WHY respelled: English words, which an Italian voice reads with Italian vowels.
             Map.entry("binding", "bai nding"),
             Map.entry("bindforge", "baindforge"),
             Map.entry("elite", "e lit"),
+            Map.entry("princess", "prin ses"),
             // WHY expanded: an abbreviation the voice would otherwise spell or mumble.
             Map.entry("km", "chilometri"));
     // WHY: a wake word that ends the text gets a full stop, so it does not run into the next utterance. Inside a

@@ -61,6 +61,18 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     protected static final int SAMPLE_RATE = 24000;
 
     /**
+     * The least time between the end of one sentence and the start of the next, whether both are in one reply or
+     * the second is the next reply. WHY: each sentence is its own clip with its silent edges trimmed, and the next
+     * one is usually rendered before this one has played, so they ran together with about 60 ms between them and
+     * two sentences were heard as one (Italian testers, 2026-12-12). WHY measured at playback, not from the full
+     * stop: a reply need not end in one, and the boundary between two replies has none to see. The split itself
+     * stays on {@code [.!?]} plus a space, so a decimal ("3.4") is never cut.
+     */
+    static final int SENTENCE_PAUSE_MILLIS = 400;
+    /** The silence every clip starts with, so the line opens on silence and not on the first consonant. */
+    private static final int LINE_START_MILLIS = 30;
+
+    /**
      * MAIN: the primary voice engine (handles all narration, and radio too when it is also the radio engine,
      * through one queue).
      * RADIO: a radio-only engine that runs alongside a main mouth of another engine (Google, or the other
@@ -117,6 +129,8 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
     private Thread synthesisThread;
     private Thread playbackThread;
     private OfflineTts tts;
+    /** When the last sentence played out, by {@link System#nanoTime()}; 0 before any. Playback thread only. */
+    private long lastSentenceEndNanos;
 
     protected SherpaOnnxTTS() {
     }
@@ -761,7 +775,9 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             int frameSize = fmt.getFrameSize();
 
             if (task.startsStream()) {
-                byte[] silence = new byte[(int) (SAMPLE_RATE * 0.03f) * frameSize];
+                long sincePrevious = lastSentenceEndNanos == 0 ? Long.MAX_VALUE : System.nanoTime() - lastSentenceEndNanos;
+                int leadIn = leadInMillis(TimeUnit.NANOSECONDS.toMillis(sincePrevious));
+                byte[] silence = new byte[SAMPLE_RATE * leadIn / 1000 * frameSize];
                 persistentLine.write(silence, 0, silence.length);
             }
 
@@ -782,8 +798,14 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
             // lands between two pieces finds at most the line's buffer (100 ms) still to play.
             boolean completed = stillWanted(task);
             if (task.endsStream()) {
-                if (completed) persistentLine.drain();
-                else persistentLine.flush();
+                if (completed) {
+                    persistentLine.drain();
+                    lastSentenceEndNanos = System.nanoTime();
+                } else {
+                    // WHY no pause after an interrupt: the commander cut the voice off, and what follows answers them.
+                    persistentLine.flush();
+                    lastSentenceEndNanos = 0;
+                }
             }
             return completed;
         } finally {
@@ -793,6 +815,16 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
                 endMainPlayback(task.handle());
             }
         }
+    }
+
+    /**
+     * The silence a sentence starts with, {@code sincePreviousMillis} after the last one played out: what is left
+     * of {@link #SENTENCE_PAUSE_MILLIS}, never less than the line's own start. A sentence after a longer quiet
+     * starts at once.
+     */
+    static int leadInMillis(long sincePreviousMillis) {
+        long rest = SENTENCE_PAUSE_MILLIS - Math.max(0, sincePreviousMillis);
+        return (int) Math.max(LINE_START_MILLIS, rest);
     }
 
     private void beginMainPlayback(VocalisationHandle handle, long generation) {
