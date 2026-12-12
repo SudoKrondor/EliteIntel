@@ -220,7 +220,9 @@ What differs:
 - **Russian gets its stress
   marked** (`supertonic/stress/RussianStress`, last step of `textForSynthesis`, `RU` only). Supertonic guesses Russian stress from the letters and gets homographs wrong (`голоса`: го́лоса / голоса́). A combining acute (U+0301) after the vowel moves it, because the model decomposes its input and learned that token from é and á. A Java port of RUAccent's tiny pipeline (`Accentuator`) puts one on every word, and ё back where it was dropped (`все` -> `всё`): ё dictionary and model, then homographs judged against the sentence, then the stress dictionary or the character model. Models and dictionaries live in `distribution/tts/ruaccent-tiny2.1` (MIT), load once - at `buildOfflineTts` when the commander or the game client is Russian, else on first use - in about a second, and cost a few ms a sentence. The port only inserts marks and ё: RUAccent's own pipeline deletes characters it does not know and reflows spacing. Missing or failing models fail open to unmarked text, logged.
   `AccentuatorTest` pins the port to the Python original's output.
-- **Ten diffusion steps** (`NUM_STEPS`, raised from 8 on 2026-10-25). The voice's pace times a `SPEED_MULTIPLIER` of
+- **Six diffusion steps** (`NUM_STEPS`, lowered from 10 on 2026-12-12). On the seed benchmark (Lily, 20 seeds, 8 Italian
+  and 6 English sentences) six swallow and add about as many words as ten (Italian 9.4 against 9.0, English 1.35 against 1.3), lose no last word, and render in 0.21 s per
+  second of speech against 0.30, and neither Krondor in English nor Andrea in Italian could hear a difference. The voice's pace times a `SPEED_MULTIPLIER` of
   0.85 is the pace asked for. The model renders it itself up to its own pace, 1.0 (`MAX_MODEL_SPEED`): slower, it
   repeats and swallows more words, faster, it drops the last word. Above 1.0 the rest is added to each streamed
   piece by `TimeStretch`, which keeps the pitch, so nothing is ever slowed down after rendering.

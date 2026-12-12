@@ -34,7 +34,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     // WHY not after "Mk.": the split runs before the normalizer, which must see "Cobra Mk. III" whole to read the mark.
     static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)\\s+(?=\\S)";
-    private static final int NUM_STEPS = 10;
+    private static final int NUM_STEPS = 6;
     private static final float SPEED_MULTIPLIER = 0.85f;
     /**
      * The longest piece, in characters, sherpa hands the model; it splits a longer sentence itself and streams each
