@@ -37,6 +37,7 @@ public final class NumberWords {
     /** A component seam where the word before it ends in a consonant and the next begins with a vowel. */
     private static final Pattern ITALIAN_ELISION =
             Pattern.compile("(?<=[^aeiouàèéìòù\\s])" + SOFT_HYPHEN + "(?=[aeiouàèéìòù])");
+    private static final Pattern ITALIAN_FINAL_SEI = Pattern.compile("(?<=[^\\s])sei$");
 
     /**
      * Enough for the one and two decimal places the credit rounding produces, and no more: the point of the
@@ -95,7 +96,7 @@ public final class NumberWords {
     }
 
     /**
-     * A number in words with Italian ICU component boundaries rendered as spaces for speech synthesis.
+     * A number in words with Italian component boundaries and a final "sei" separated for speech synthesis.
      */
     public static String ofWrittenWithItalianComponentSpaces(BigDecimal value, Language language) {
         return ofWritten(value, language, true);
@@ -144,15 +145,13 @@ public final class NumberWords {
     }
 
     private static String clean(String spelled, boolean italianComponentSpaces) {
-        if (spelled.indexOf(SOFT_HYPHEN) < 0) {
-            return spelled;
-        }
         if (!italianComponentSpaces) {
             return spelled.replace(String.valueOf(SOFT_HYPHEN), "");
         }
         // WHY an elision stays joined: ICU marks the seam in "vent-uno" and "cent-otto" too, and "vent" or
         // "cent" alone is no word. The tens and the hundred drop their vowel only before a vowel.
         String elisionsJoined = ITALIAN_ELISION.matcher(spelled).replaceAll("");
-        return elisionsJoined.replace(String.valueOf(SOFT_HYPHEN), " ");
+        String spacedComponents = elisionsJoined.replace(String.valueOf(SOFT_HYPHEN), " ");
+        return ITALIAN_FINAL_SEI.matcher(spacedComponents).replaceAll(" sei");
     }
 }
