@@ -328,6 +328,7 @@ class SupertonicTextNormalizerTest {
         return Stream.of(
                 Arguments.of("riattivati svegliati ascoltami anomalie binding scegline prenderti fermati attivala",
                         "riattiva ti sveglia ti ascolta mi anomalìe bai nding scegli ne prender ti ferma ti attiva la"),
+                Arguments.of("nostalgia, transito, princess", "nostalgìa, transi to, prin ses"),
                 Arguments.of("fermati,", "ferma ti,"),
                 Arguments.of("riattivati, anomalie.", "riattiva ti, anomalìe."),
                 Arguments.of("fermati!", "ferma ti!"),
@@ -449,4 +450,5 @@ class SupertonicTextNormalizerTest {
     void leavesUnitSymbolsInOtherLanguagesToTheExistingRules() {
         assertEquals("five aitch", SupertonicTextNormalizer.normalize("5 h", Language.EN));
     }
+
 }
