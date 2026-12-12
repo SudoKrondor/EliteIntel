@@ -642,6 +642,11 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
         }
         // The voice's own EQ shapes the clean voice, so any radio processing below sits on top of it.
         VoiceEqualizer.apply(pcm, SAMPLE_RATE, tuning.eq());
+        // WHY after the EQ and before the boost: it judges the sibilants as the commander tuned the voice, and the
+        // boost's soft ceiling would otherwise add its own harmonics on top of a harsh "s".
+        if (tuning.deEsser()) {
+            DeEsser.apply(pcm, SAMPLE_RATE);
+        }
         if (startsStream) {
             AudioDeClicker.sanitize(pcm, 5);
         }

@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SupertonicVoiceTuningManagerTest {
@@ -29,7 +30,7 @@ class SupertonicVoiceTuningManagerTest {
 
     @Test
     void aSavedTuningIsStoredAndReadBack() {
-        VoiceTuning tuning = new VoiceTuning(35, 120, new int[]{-3, 0, 2, 0, 4, -6});
+        VoiceTuning tuning = new VoiceTuning(35, 120, new int[]{-3, 0, 2, 0, 4, -6}, true);
 
         tunings.save(SupertonicVoices.LEWIS, tuning);
 
@@ -40,7 +41,18 @@ class SupertonicVoiceTuningManagerTest {
         assertEquals(120, row.getVolume());
         assertEquals(-3, row.getEq1());
         assertEquals(-6, row.getEq6());
+        assertTrue(row.isDeEsser());
         assertEquals(VoiceTuning.DEFAULT, tunings.tuningOf(SupertonicVoices.NOVA), "one voice's tuning is its own");
+    }
+
+    @Test
+    void turningTheDeEsserOffIsStoredToo() {
+        tunings.save(SupertonicVoices.NOVA, VoiceTuning.DEFAULT.withDeEsser(true));
+
+        tunings.save(SupertonicVoices.NOVA, VoiceTuning.DEFAULT.withDeEsser(true).withDeEsser(false).withVolume(90));
+
+        assertFalse(tunings.tuningOf(SupertonicVoices.NOVA).deEsser());
+        assertFalse(rows().stream().filter(r -> r.getVoice().equals("NOVA")).findFirst().orElseThrow().isDeEsser());
     }
 
     @Test

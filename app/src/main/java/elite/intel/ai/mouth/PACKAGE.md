@@ -227,10 +227,22 @@ What differs:
   `./gradlew app:supertonicSeedBenchmark` measures such settings: it scores renders over many seeds by the words
   Parakeet hears swallowed or added.
 - **Each voice is tuned on its
-  own** (`VoiceTuning`: speed, a 0-150% volume trim on top of the Voice/Radio level, and a six-band `VoiceEqualizer` - low shelf, four peaks, high shelf, ±12 dB). The settings live in the shared
+  own** (`VoiceTuning`: speed, a 0-150% volume trim on top of the Voice/Radio level, a six-band `VoiceEqualizer` - low shelf, four peaks, high shelf, ±12 dB - and the de-esser below). The settings live in the shared
   `supertonic_voice_tuning` table (migration `12016`, one row per tuned voice) and are read through
   `SupertonicVoiceTuningManager`, which holds the table in memory: the synthesis thread asks once per sentence and never touches the database. The commander sets them in `SupertonicVoiceTuningDialog` (Settings / Speech, always available because Supertonic voices the radio for a Google commander too). Its Test button publishes a
   `LocalVoiceAuditionEvent`, which Supertonic claims in either role and plays clean, and Google ignores. There is no global speech speed for Supertonic: `game_session.googleSpeechSpeed` drives Google alone.
+- **A de-esser, switched on voice by voice** (`DeEsser`, `VoiceTuning.deEsser`, column `de_esser` from migration
+  `20007`, off by default). Every voice of the cast puts a narrow resonance somewhere from 7.9 to 8.4 kHz on its "s",
+  6 to 14 dB over the spectrum around it: a buzzing "z" riding on the "s", there in the model's own 44.1 kHz output.
+  The settings are the ones that tamed it by ear in REAPER's stock de-esser (Liteon's, high-pass mode, on Supertonic
+  output at the level `DeEsser` sees): a Linkwitz-Riley split at 8 kHz, a peak detector with instant attack and 70 ms
+  release, a threshold of -37.5 dBFS, and the plugin's gain law at ratio 12, which turns into a limiter as the band
+  rises. Only the band above the split is turned down, so the voice keeps its brightness (the plugin's band-pass mode
+  dulled it like an old cassette). It runs in `prepareStreamChunk` after the voice's EQ and before the volume, the
+  radio effects and `SupertonicBoost`, whose soft ceiling would otherwise add harmonics to the buzz, so the threshold
+  sees the level it was tuned at and the commander's sliders do not move it. Per voice, not global: the voices differ
+  (Vesper's top is held down by up to 18 dB, Lyra's by a few), and on a voice that does not need it it only dulls the
+  "s".
 - **The commander's pronunciation list respells words before the normalizer** (`Pronunciation`, `PronunciationList`,
   spec `docs/PRONUNCIATION.md`): "Gray" said as "Grey", "Achenar" as "ack en ar". `SherpaOnnxTTS.respelledForVoice`,
   called from `onVoiceProcessEvent`, applies it once per request in the request's language, after the AI log has its

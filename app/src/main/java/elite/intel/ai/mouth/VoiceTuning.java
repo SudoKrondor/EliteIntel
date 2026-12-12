@@ -3,15 +3,17 @@ package elite.intel.ai.mouth;
 import java.util.Arrays;
 
 /**
- * One local voice's own settings: its pace, a volume trim and a six-band EQ. The Supertonic voices differ a little
- * in loudness and speed, and this evens them out voice by voice.
+ * One local voice's own settings: its pace, a volume trim, a six-band EQ and whether its sibilants are tamed. The
+ * Supertonic voices differ a little in loudness, speed and brightness, and this evens them out voice by voice.
  *
- * @param speed  pace on the scale the old global slider used: the voice speaks at {@code 1 + speed/100} times its
- *               own pace, so 0 is the model's pace and {@link #DEFAULT_SPEED} is a touch quicker
- * @param volume percent, multiplied onto the Voice or Radio level: 100 leaves the voice as it is
- * @param eq     gain in dB for each of {@link VoiceEqualizer#BAND_COUNT} bands, low to high
+ * @param speed   pace on the scale the old global slider used: the voice speaks at {@code 1 + speed/100} times its
+ *                own pace, so 0 is the model's pace and {@link #DEFAULT_SPEED} is a touch quicker
+ * @param volume  percent, multiplied onto the Voice or Radio level: 100 leaves the voice as it is
+ * @param eq      gain in dB for each of {@link VoiceEqualizer#BAND_COUNT} bands, low to high
+ * @param deEsser whether {@link DeEsser} tames the voice's sibilants: off by default, because only some voices
+ *                have harsh ones, and on a voice that does not it would only dull the "s"
  */
-public record VoiceTuning(int speed, int volume, int[] eq) {
+public record VoiceTuning(int speed, int volume, int[] eq, boolean deEsser) {
 
     public static final int MIN_SPEED = 0;
     public static final int MAX_SPEED = 100;
@@ -23,7 +25,7 @@ public record VoiceTuning(int speed, int volume, int[] eq) {
     public static final int MAX_EQ_DB = 12;
 
     public static final VoiceTuning DEFAULT =
-            new VoiceTuning(DEFAULT_SPEED, DEFAULT_VOLUME, new int[VoiceEqualizer.BAND_COUNT]);
+            new VoiceTuning(DEFAULT_SPEED, DEFAULT_VOLUME, new int[VoiceEqualizer.BAND_COUNT], false);
 
     public VoiceTuning {
         if (speed < MIN_SPEED || speed > MAX_SPEED) {
@@ -61,32 +63,37 @@ public record VoiceTuning(int speed, int volume, int[] eq) {
     }
 
     public VoiceTuning withSpeed(int newSpeed) {
-        return new VoiceTuning(newSpeed, volume, eq);
+        return new VoiceTuning(newSpeed, volume, eq, deEsser);
     }
 
     public VoiceTuning withVolume(int newVolume) {
-        return new VoiceTuning(speed, newVolume, eq);
+        return new VoiceTuning(speed, newVolume, eq, deEsser);
     }
 
     public VoiceTuning withEqBand(int band, int gainDb) {
         int[] bands = eq.clone();
         bands[band] = gainDb;
-        return new VoiceTuning(speed, volume, bands);
+        return new VoiceTuning(speed, volume, bands, deEsser);
+    }
+
+    public VoiceTuning withDeEsser(boolean on) {
+        return new VoiceTuning(speed, volume, eq, on);
     }
 
     @Override
     public boolean equals(Object other) {
         return other instanceof VoiceTuning that
-                && speed == that.speed && volume == that.volume && Arrays.equals(eq, that.eq);
+                && speed == that.speed && volume == that.volume && Arrays.equals(eq, that.eq)
+                && deEsser == that.deEsser;
     }
 
     @Override
     public int hashCode() {
-        return 31 * (31 * speed + volume) + Arrays.hashCode(eq);
+        return 31 * (31 * (31 * speed + volume) + Arrays.hashCode(eq)) + Boolean.hashCode(deEsser);
     }
 
     @Override
     public String toString() {
-        return "VoiceTuning[speed=" + speed + ", volume=" + volume + ", eq=" + Arrays.toString(eq) + "]";
+        return "VoiceTuning[speed=" + speed + ", volume=" + volume + ", eq=" + Arrays.toString(eq) + ", deEsser=" + deEsser + "]";
     }
 }

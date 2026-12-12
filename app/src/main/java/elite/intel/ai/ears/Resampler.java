@@ -28,7 +28,9 @@ public class Resampler {
             inSamples[j] = (short) ((leftover[i + 1] & 0xff) << 8 | (leftover[i] & 0xff));
         }
 
-        for (int i = 0, j = leftoverBytes; i < length; i += 2, j++) {
+        // WHY half: j counts samples, leftoverBytes counts bytes. Starting at leftoverBytes ran the last sample one
+        // past the end whenever a call kept a sample back for the next.
+        for (int i = 0, j = leftoverBytes / 2; i < length; i += 2, j++) {
             inSamples[j] = (short) ((input[i + 1] & 0xff) << 8 | (input[i] & 0xff));
         }
 

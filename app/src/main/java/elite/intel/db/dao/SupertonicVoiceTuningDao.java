@@ -13,8 +13,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Each Supertonic voice's own speed, volume and EQ, one row per voice the commander has tuned (created by
- * {@code 12016__supertonic_voice_tuning.sql}).
+ * Each Supertonic voice's own speed, volume, EQ and de-esser, one row per voice the commander has tuned (created by
+ * {@code 12016__supertonic_voice_tuning.sql}, the de-esser added by {@code 20007__supertonic_de_esser.sql}).
  * <p>
  * Callers go through {@link elite.intel.db.managers.SupertonicVoiceTuningManager}, which holds the table in
  * memory so the synthesis thread never reads it.
@@ -28,8 +28,8 @@ public interface SupertonicVoiceTuningDao {
     // WHY: every column is listed. INSERT OR REPLACE writes a whole row, so a column left out would be reset
     // to its default on the next save.
     @SqlUpdate("""
-            INSERT OR REPLACE INTO supertonic_voice_tuning (voice, speed, volume, eq1, eq2, eq3, eq4, eq5, eq6)
-            VALUES (:voice, :speed, :volume, :eq1, :eq2, :eq3, :eq4, :eq5, :eq6)
+            INSERT OR REPLACE INTO supertonic_voice_tuning (voice, speed, volume, eq1, eq2, eq3, eq4, eq5, eq6, de_esser)
+            VALUES (:voice, :speed, :volume, :eq1, :eq2, :eq3, :eq4, :eq5, :eq6, :deEsser)
             """)
     void save(@BindBean Tuning tuning);
 
@@ -50,6 +50,7 @@ public interface SupertonicVoiceTuningDao {
             entity.setEq4(rs.getInt("eq4"));
             entity.setEq5(rs.getInt("eq5"));
             entity.setEq6(rs.getInt("eq6"));
+            entity.setDeEsser(rs.getInt("de_esser") != 0);
             return entity;
         }
     }
@@ -65,6 +66,7 @@ public interface SupertonicVoiceTuningDao {
         int eq4;
         int eq5;
         int eq6;
+        boolean deEsser;
 
         public String getVoice() {
             return voice;
@@ -136,6 +138,14 @@ public interface SupertonicVoiceTuningDao {
 
         public void setEq6(int eq6) {
             this.eq6 = eq6;
+        }
+
+        public boolean isDeEsser() {
+            return deEsser;
+        }
+
+        public void setDeEsser(boolean deEsser) {
+            this.deEsser = deEsser;
         }
     }
 }

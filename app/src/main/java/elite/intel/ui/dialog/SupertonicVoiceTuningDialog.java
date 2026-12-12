@@ -27,11 +27,12 @@ import java.util.function.Supplier;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * Tunes each Supertonic voice on its own: speed, a volume trim and a six-band EQ, because the voices differ a
- * little in loudness and pace. The voices are listed on the left, grouped by gender, and the selected one's
+ * Tunes each Supertonic voice on its own: speed, a volume trim, a six-band EQ and a de-esser, because the voices
+ * differ a little in loudness, pace and brightness. The voices are listed on the left, grouped by gender, and the selected one's
  * settings on the right.
  * <p>
- * There is no Save: a slider is written when the commander lets go of it, so Test always plays what is set.
+ * There is no Save: a slider is written when the commander lets go of it, the de-esser when it is ticked, so Test
+ * always plays what is set.
  * Opened from Settings / Speech whichever engine speaks for VEGA, because Supertonic voices the radio either way.
  */
 public final class SupertonicVoiceTuningDialog extends HudDialog {
@@ -47,6 +48,7 @@ public final class SupertonicVoiceTuningDialog extends HudDialog {
     private HudSlider speedSlider;
     private HudSlider volumeSlider;
     private final HudSlider[] eqSliders = new HudSlider[VoiceEqualizer.BAND_COUNT];
+    private final JCheckBox deEsserBox = AppTheme.makeCheckBox(getText("voiceTuning.deEsser"), false);
 
     /**
      * Suppresses writes while the sliders are being filled in for a newly selected voice.
@@ -152,6 +154,21 @@ public final class SupertonicVoiceTuningDialog extends HudDialog {
             addSliderRow(panel, gbc, bandLabel(band), eqSliders[band]);
         }
 
+        deEsserBox.addItemListener(e -> {
+            if (loading) return;
+            selectedVoice().ifPresent(voice -> {
+                VoiceTuning next = current();
+                if (!next.equals(tunings.tuningOf(voice))) tunings.save(voice, next);
+            });
+        });
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.insets = new Insets(HudPalette.HUD_GAP, 0, 0, 0);
+        panel.add(deEsserBox, gbc);
+        gbc.gridy++;
+        gbc.gridwidth = 1;
+
         JButton test = AppTheme.makeButton(getText("voiceTuning.test"));
         test.addActionListener(e -> selectedVoice().ifPresent(voice -> GameEventBus.publish(
                 new LocalVoiceAuditionEvent(getText("voiceTuning.test.sentence"), voice.name()))));
@@ -227,6 +244,7 @@ public final class SupertonicVoiceTuningDialog extends HudDialog {
                 for (int band = 0; band < eq.length; band++) {
                     eqSliders[band].setValue(eq[band]);
                 }
+                deEsserBox.setSelected(tuning.deEsser());
             } finally {
                 loading = false;
             }
@@ -234,14 +252,14 @@ public final class SupertonicVoiceTuningDialog extends HudDialog {
     }
 
     /**
-     * What the sliders say now, for the one being moved to edit.
+     * What the controls say now, for the one being changed to edit.
      */
     private VoiceTuning current() {
         int[] eq = new int[VoiceEqualizer.BAND_COUNT];
         for (int band = 0; band < eq.length; band++) {
             eq[band] = eqSliders[band].getValue();
         }
-        return new VoiceTuning(speedSlider.getValue(), volumeSlider.getValue(), eq);
+        return new VoiceTuning(speedSlider.getValue(), volumeSlider.getValue(), eq, deEsserBox.isSelected());
     }
 
     private Optional<SupertonicVoices> selectedVoice() {

@@ -90,7 +90,7 @@ public class SupertonicVoiceTuningManager {
 
     private static VoiceTuning fromRow(SupertonicVoiceTuningDao.Tuning row) {
         return new VoiceTuning(row.getSpeed(), row.getVolume(), new int[]{
-                row.getEq1(), row.getEq2(), row.getEq3(), row.getEq4(), row.getEq5(), row.getEq6()});
+                row.getEq1(), row.getEq2(), row.getEq3(), row.getEq4(), row.getEq5(), row.getEq6()}, row.isDeEsser());
     }
 
     private static SupertonicVoiceTuningDao.Tuning toRow(SupertonicVoices voice, VoiceTuning tuning) {
@@ -105,6 +105,7 @@ public class SupertonicVoiceTuningManager {
         row.setEq4(eq[3]);
         row.setEq5(eq[4]);
         row.setEq6(eq[5]);
+        row.setDeEsser(tuning.deEsser());
         return row;
     }
 }
