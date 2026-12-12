@@ -52,4 +52,11 @@ class SignedAndDecimalNumbersTest {
         assertEquals("build 1.1.0021",
                 SignedAndDecimalNumbers.inWordsIncludingWholeNumbers("build 1.1.0021", Language.EN));
     }
+
+    @Test
+    void separatesFinalItalianSeiButKeepsSixAndSixteenIntact() {
+        assertEquals("sei sedici venti sei cento sei",
+                SignedAndDecimalNumbers.inWordsIncludingWholeNumbersWithItalianComponentSpaces(
+                        "6 16 26 106", Language.IT));
+    }
 }

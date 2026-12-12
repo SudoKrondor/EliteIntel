@@ -39,7 +39,7 @@ public final class SignedAndDecimalNumbers {
     }
 
     /**
-     * Spells signed and decimal numbers while rendering ICU component boundaries as spaces.
+     * Spells signed and decimal numbers while separating Italian components and a final "sei" for speech.
      * The Italian component-spaces option is meaningful only for {@link Language#IT}; it is a no-op
      * for all other languages.
      */
@@ -48,8 +48,8 @@ public final class SignedAndDecimalNumbers {
     }
 
     /**
-     * Spells standalone whole numbers, signed numbers, and decimal numbers while rendering ICU component
-     * boundaries as spaces. The Italian component-spaces option is meaningful only for {@link Language#IT};
+     * Spells standalone whole numbers, signed numbers, and decimal numbers while separating Italian
+     * components and a final "sei" for speech. This option is meaningful only for {@link Language#IT};
      * it is a no-op for all other languages.
      */
     public static String inWordsIncludingWholeNumbersWithItalianComponentSpaces(String text, Language language) {
