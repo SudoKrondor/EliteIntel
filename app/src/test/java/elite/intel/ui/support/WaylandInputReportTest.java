@@ -48,7 +48,7 @@ class WaylandInputReportTest {
                 ? Optional.of("24.1.10") : Optional.empty());
 
         assertEquals("Xwayland: 24.1.10 (/usr/bin/Xwayland, replaced on disk since it started), libei linked"
-                + " - key presses pass through the compositor", line);
+                + " - key presses pass through the compositor", line.replace('\\', '/'));
     }
 
     @Test
