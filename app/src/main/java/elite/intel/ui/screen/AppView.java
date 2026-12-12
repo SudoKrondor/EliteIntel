@@ -16,6 +16,8 @@ import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudGlyphs;
 import elite.intel.ui.theme.HudLookAndFeel;
 import elite.intel.ui.theme.HudPalette;
+import elite.intel.ui.widget.HudFrameBorder;
+import elite.intel.ui.widget.HudUnfoldingFrame;
 import elite.intel.ui.widget.HudWindowButtons;
 import elite.intel.ui.widget.TopStatusBar;
 import elite.intel.util.AppRelauncher;
@@ -67,7 +69,7 @@ public class AppView extends JFrame implements AppViewInterface {
     /** An update is out; touched on the event thread only. */
     private boolean updateAvailable;
     /** The content pane, which carries the shell inset (and the frame, with native decorations); set by buildUi. */
-    private JPanel shellRoot;
+    private HudUnfoldingFrame shellRoot;
 
     /**
      * @param monoFont the app's monospace font, as {@link HudLookAndFeel#install()} loaded it; the look and feel
@@ -102,7 +104,22 @@ public class AppView extends JFrame implements AppViewInterface {
      * rule 9, Storage S7).
      */
     private void requestClose() {
-        bindingsTabPanel.leave(LeavePrompt.Leaving.CLOSE, () -> System.exit(0));
+        bindingsTabPanel.leave(LeavePrompt.Leaving.CLOSE, this::foldAndExit);
+    }
+
+    /** Folds the window away (§14), then exits; at once where the window cannot fold, as on Windows' own frame. */
+    private void foldAndExit() {
+        if (!shellRoot.fold(() -> System.exit(0))) System.exit(0);
+    }
+
+    /**
+     * Unfolds the window as it first shows (§14). WHY here: the window must have the unfold's first shape before it
+     * reaches the screen, or it flashes up whole for a frame first.
+     */
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible && !isVisible()) shellRoot.unfold();
+        super.setVisible(visible);
     }
 
     /**
@@ -151,10 +168,10 @@ public class AppView extends JFrame implements AppViewInterface {
         boolean maximized = (getExtendedState() & MAXIMIZED_BOTH) == MAXIMIZED_BOTH;
         int frame = maximized ? 0 : HudPalette.HUD_BORDER_THICKNESS_ACCENT;
         int inset = HudPalette.SHELL_GAP / 2;
-        Border frameBorder = BorderFactory.createMatteBorder(
-                frame, frame, frame, frame, HudPalette.HUD_COLOR_ROLE_DIALOG_FRAME_BORDER);
         Border shellInset = new EmptyBorder(inset, inset, inset, inset);
         int titleBarHeight = inset + HudPalette.HUD_TOP_BAR_HEIGHT;
+        JComponent frameHolder = usesNativeDecorations() ? shellRoot : getRootPane();
+        Border frameBorder = HudFrameBorder.create(frameHolder, frame, HudPalette.HUD_COLOR_ROLE_DIALOG_FRAME_BORDER);
         if (usesNativeDecorations()) {
             shellRoot.setBorder(BorderFactory.createCompoundBorder(frameBorder, shellInset));
             titleBarHeight += frame;
@@ -186,7 +203,7 @@ public class AppView extends JFrame implements AppViewInterface {
                 ? getText("app.updateAvailable.title")
                 : getText("app.title", systemSession.readVersionFromResources()));
 
-        JPanel root = new JPanel(new BorderLayout());
+        HudUnfoldingFrame root = new HudUnfoldingFrame(new BorderLayout());
         shellRoot = root;
         root.setBackground(HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
         setContentPane(root);

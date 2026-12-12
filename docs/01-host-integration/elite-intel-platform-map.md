@@ -244,7 +244,7 @@ stop-detection is a timeout inference), or poll `ProcessHandle.allProcesses()` f
 ```
 elite-intel/db                       getDatabasePath()
 elite-intel/working-copy             getWorkingCopyDir()
-elite-intel/custom-commands          getCustomCommandsFilePath()
+elite-intel/custom-commands          getLegacyCustomCommandsFilePath() (V1.2's file, moved into the database)
 elite-intel/custom-commands/backups  getCustomCommandsBackupDir()
 elite-intel/playerbackups            getPlayerBackupsDir()
 elite-intel/diagnostics              getDiagnosticsDir()

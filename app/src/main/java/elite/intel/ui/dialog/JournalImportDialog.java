@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.gameapi.journalimport.ImportAlreadyRunningException;
 import elite.intel.gameapi.journalimport.ImportCancelledException;
 import elite.intel.gameapi.journalimport.ImportReport;
@@ -34,7 +35,7 @@ import static elite.intel.ui.theme.HudPalette.HUD_GAP;
  * what was passed over. Closing or cancelling stops the import at the next step and keeps everything learned so far.
  * Use {@link #open} as the entry point.
  */
-public final class JournalImportDialog extends JDialog {
+public final class JournalImportDialog extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(JournalImportDialog.class);
 

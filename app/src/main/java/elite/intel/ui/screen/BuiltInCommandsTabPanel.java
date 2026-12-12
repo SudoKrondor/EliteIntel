@@ -631,7 +631,7 @@ public class BuiltInCommandsTabPanel extends JPanel {
         for (CommandCatalogEntry entry : commandCatalog.builtInEntries()) {
             byId.put(entry.id(), entry.name());
         }
-        for (CustomCommandDefinition macro : CustomCommandRegistry.getInstance().getCustomCommands()) {
+        for (CustomCommandDefinition macro : CustomCommandRegistry.getInstance().routable()) {
             byId.put(macro.getActionKey(), macro.getName());
         }
         return byId;
@@ -642,7 +642,7 @@ public class BuiltInCommandsTabPanel extends JPanel {
         for (CommandCatalogEntry entry : commandCatalog.builtInEntries()) {
             byId.put(entry.id(), entry);
         }
-        for (CommandCatalogEntry entry : commandCatalog.entries(CustomCommandRegistry.getInstance().getCustomCommands())) {
+        for (CommandCatalogEntry entry : commandCatalog.entries(CustomCommandRegistry.getInstance().routable())) {
             byId.put(entry.id(), entry);
         }
         return byId;

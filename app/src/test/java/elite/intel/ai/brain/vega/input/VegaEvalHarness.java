@@ -9,6 +9,7 @@ import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.queries.IntelQuery;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
 import elite.intel.ai.brain.inference.lmstudio.LMStudioClient;
+import elite.intel.ai.brain.inference.lmstudio.install.LiveTestLmStudio;
 import elite.intel.ai.brain.inference.mistral.MistralClient;
 import elite.intel.ai.brain.vega.VegaConfig;
 import elite.intel.ai.brain.vega.VegaRuntime;
@@ -25,6 +26,7 @@ import elite.intel.ai.brain.vega.tools.SystemFunctionRegistry;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.db.util.Database;
+import elite.intel.db.util.LiveTestDatabase;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.UserInputEvent;
 import elite.intel.gameapi.journal.events.BaseEvent;
@@ -125,6 +127,7 @@ public final class VegaEvalHarness {
      * Boots the full VEGA subsystem and starts a fresh trace file.
      */
     public void boot() throws Exception {
+        LiveTestDatabase.useSnapshot(); // the run's writes go to a copy, never the developer's own database
         Cypher.initializeKey();
         Database.init().close(); // init() returns an open pooled handle; close it so the pool isn't starved
         previousLanguage = SystemSession.getInstance().getLanguage();
@@ -153,6 +156,7 @@ public final class VegaEvalHarness {
                 rawSend = body -> MistralClient.getInstance().sendJsonRequest(body);
             }
             default -> {
+                LiveTestLmStudio.ensureServingSavedModel();
                 model = SystemSession.getInstance().getLmStudioCommandModel().trim();
                 adapter = new LmStudioLlmAdapter(model);
                 rawSend = body -> LMStudioClient.getInstance().sendJsonRequest(body);

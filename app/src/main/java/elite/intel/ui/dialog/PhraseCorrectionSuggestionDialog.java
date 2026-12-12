@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.catalog.CommandCatalogEntry;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
@@ -20,7 +21,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 /**
  * Collects phrase correction suggestions and opens a prefilled GitHub issue in the default browser.
  */
-public final class PhraseCorrectionSuggestionDialog extends JDialog {
+public final class PhraseCorrectionSuggestionDialog extends HudDialog {
 
     private final CommandCatalogEntry entry;
     private final JLabel    languageValue        = AppTheme.hudReadoutValue("", HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT);

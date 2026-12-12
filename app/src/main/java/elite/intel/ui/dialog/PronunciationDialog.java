@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.mouth.Pronunciation;
 import elite.intel.ai.mouth.subscribers.events.LocalVoiceAuditionEvent;
 import elite.intel.db.managers.PronunciationManager;
@@ -39,7 +40,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * Save writes its entry at once, like the Voice Tuning sliders. Only what {@link Pronunciation#isTypable} allows
  * can be typed or pasted, so there is never a character to complain about.
  */
-public final class PronunciationDialog extends JDialog {
+public final class PronunciationDialog extends HudDialog {
 
     private static final int BODY_WIDTH = 640;
     private static final int VISIBLE_ROWS = 8;

@@ -1,6 +1,6 @@
 package elite.intel.ai.brain.actions.catalog;
 
-import com.google.gson.Gson;
+import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService;
 import elite.intel.ai.brain.actions.IntelActionContext;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
@@ -179,7 +179,6 @@ class CommandCatalogTest {
 
     // ---- helpers for custom command tests ----
 
-    private static final Gson CUSTOM_COMMAND_GSON = new Gson();
 
     private CustomCommandDefinition buildCustomCommand(String id, String name, String description) {
         return buildCustomCommand(id, name, description,
@@ -191,6 +190,6 @@ class CommandCatalogTest {
                       "\"description\":\"" + description + "\"," +
                       "\"phrases\":\"trigger " + id + "\"," +
                       "\"steps\":" + stepsJson + "}";
-        return CUSTOM_COMMAND_GSON.fromJson(json, CustomCommandDefinition.class);
+        return CustomCommandExportImportService.parse("[" + json + "]").getFirst();
     }
 }

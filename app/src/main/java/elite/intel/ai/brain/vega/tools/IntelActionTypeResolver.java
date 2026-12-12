@@ -74,7 +74,7 @@ public final class IntelActionTypeResolver {
     }
 
     private static boolean isMacro(String actionId) {
-        return CustomCommandRegistry.getInstance().getCustomCommands().stream()
+        return CustomCommandRegistry.getInstance().routable().stream()
                 .anyMatch(macro -> actionId.equals(macro.getActionKey()));
     }
 }

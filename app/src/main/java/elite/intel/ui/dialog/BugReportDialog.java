@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -20,21 +21,20 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * an answer.
  * <p>
  * The description is required: a Support Bundle with no word on what to look for is the hardest report to act
- * on. The email is optional, because sending a report must never need an account or an address. The commander
- * can also save the bundle to a file instead - a readable copy and a locked one ({@code SupportBundleLock}) - for
- * anyone who would rather post it themselves.
+ * on. The email is optional, because sending a report must never need an account or an address.
+ * <p>
+ * WHY there is no "save to file": a saved bundle was readable, and a readable bundle is one a commander can be talked
+ * into editing and posting. The report goes locked, straight to the team, and if sending fails the commander is told
+ * where the locked copy is.
  */
-public final class BugReportDialog extends JDialog {
+public final class BugReportDialog extends HudDialog {
 
     /**
-     * What the commander chose: to send the report, to save the bundle to a file, or to stop.
+     * What the commander chose: to send the report, or to stop.
      */
     public sealed interface Choice {
         /** @param email blank when the commander wants no answer */
         record Send(String description, String email) implements Choice {
-        }
-
-        record SaveToFile() implements Choice {
         }
 
         record Cancelled() implements Choice {
@@ -70,8 +70,6 @@ public final class BugReportDialog extends JDialog {
 
         JButton send = AppTheme.makeButton(getText("support.report.send"));
         send.addActionListener(e -> accept());
-        JButton save = AppTheme.makeButtonSubtle(getText("support.report.saveToFile"));
-        save.addActionListener(e -> finish(new Choice.SaveToFile()));
         JButton cancel = AppTheme.makeButtonSubtle(getText("button.cancel"));
         cancel.addActionListener(e -> finish(new Choice.Cancelled()));
 
@@ -80,7 +78,6 @@ public final class BugReportDialog extends JDialog {
                 .onClose(() -> finish(new Choice.Cancelled()))
                 .body(body())
                 .primary(send)
-                .extra(save)
                 .dismiss(cancel)
                 .build();
         setContentPane(AppTheme.hudModalScaffold(spec));
@@ -103,7 +100,7 @@ public final class BugReportDialog extends JDialog {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(5, 0, 5, HudPalette.HUD_GAP);
 
-        panel.add(explanation(getText("support.report.explanation") + " " + getText("support.report.explanation.saved")), gbc);
+        panel.add(explanation(getText("support.report.explanation")), gbc);
 
         gbc.gridy++;
         panel.add(AppTheme.hudReadoutLabel(getText("support.report.description")), gbc);

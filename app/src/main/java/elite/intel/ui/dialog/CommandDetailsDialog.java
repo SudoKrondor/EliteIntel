@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.catalog.CommandCatalogEntry;
 import elite.intel.ai.brain.actions.catalog.CommandCatalogEntryType;
 import elite.intel.ai.brain.i18n.AiActionLocalizations;
@@ -20,7 +21,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 /**
  * Displays command metadata. Commands run by voice only, so nothing here executes one.
  */
-public final class CommandDetailsDialog extends JDialog {
+public final class CommandDetailsDialog extends HudDialog {
 
     /**
      * What the Edit, Duplicate and Delete buttons do on a custom command's details, owned by the custom command

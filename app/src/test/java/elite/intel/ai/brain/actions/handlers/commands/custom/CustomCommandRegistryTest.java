@@ -1,6 +1,5 @@
 package elite.intel.ai.brain.actions.handlers.commands.custom;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.IntelAction;
 import elite.intel.bindforge.io.BindingsMonitor;
@@ -12,12 +11,12 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class CustomCommandRegistryTest {
 
-    private static final Gson GSON = new Gson();
     private final CustomCommandRegistry registry = CustomCommandRegistry.getInstance();
 
     @BeforeEach
@@ -30,37 +29,46 @@ class CustomCommandRegistryTest {
         registry.setCustomCommands(List.of());
     }
 
-    // --- getCustomCommands() ---
+    // --- all() and routable() ---
 
     @Test
-    void getCustomCommandsReturnsEmptyListAfterReset() {
-        assertTrue(registry.getCustomCommands().isEmpty());
+    void allIsEmptyAfterReset() {
+        assertTrue(registry.all().isEmpty());
+        assertTrue(registry.routable().isEmpty());
     }
 
     @Test
     void setCustomCommandsReplacesExistingList() {
-        CustomCommandDefinition customCommand = buildCustomCommand("custom_command_a", "alpha");
-        registry.setCustomCommands(List.of(customCommand));
-        assertEquals(1, registry.getCustomCommands().size());
-        assertEquals("custom_command_a", registry.getCustomCommands().getFirst().getId());
+        registry.setCustomCommands(List.of(buildCustomCommand("custom_command_a", "alpha")));
+        assertEquals(1, registry.all().size());
+        assertEquals("custom_command_a", registry.all().getFirst().getActionKey());
 
         registry.setCustomCommands(List.of());
-        assertTrue(registry.getCustomCommands().isEmpty());
+        assertTrue(registry.all().isEmpty());
     }
 
     @Test
-    void replaceCustomCommandsUpdatesPublicSnapshot() {
-        registry.replaceCustomCommands(List.of(buildCustomCommand("custom_command_replace", "replace phrase")));
-
-        assertEquals(1, registry.getCustomCommands().size());
-        assertEquals("custom_command_replace", registry.getCustomCommands().getFirst().getId());
-    }
-
-    @Test
-    void getCustomCommandsListIsUnmodifiable() {
+    void allIsUnmodifiable() {
         registry.setCustomCommands(List.of(buildCustomCommand("custom_command_a", "alpha")));
-        assertThrows(UnsupportedOperationException.class,
-                () -> registry.getCustomCommands().add(null));
+        assertThrows(UnsupportedOperationException.class, () -> registry.all().add(null));
+    }
+
+    @Test
+    void aParkedCommandIsListedButNeverRouted() {
+        // A parked command has no key: the tab lists it so the commander can give it one, but nothing may run it.
+        CustomCommandDefinition parked = buildCustomCommand(null, "parked phrase");
+        registry.setCustomCommands(List.of(parked, buildCustomCommand("custom_command_b", "beta")));
+
+        assertEquals(2, registry.all().size());
+        assertEquals(List.of("custom_command_b"),
+                registry.routable().stream().map(CustomCommandDefinition::getActionKey).toList());
+
+        Map<String, String> aliases = new LinkedHashMap<>();
+        registry.contributeToActionMap(aliases);
+        assertFalse(aliases.containsKey("parked phrase"));
+        Map<String, IntelAction> handlers = new HashMap<>();
+        registry.contributeToHandlerMap(handlers);
+        assertEquals(Set.of("custom_command_b"), handlers.keySet());
     }
 
     // --- contributeToActionMap() ---
@@ -169,23 +177,9 @@ class CustomCommandRegistryTest {
     }
 
     @Test
-    void duplicateCustomCommandIdsLastOneWins() {
-        CustomCommandDefinition first = buildCustomCommand("custom_command_dup", "phrase_first");
-        CustomCommandDefinition second = buildCustomCommand("custom_command_dup", "phrase_second");
-        registry.setCustomCommands(List.of(first, second));
-
-        Map<String, IntelAction> handlers = new HashMap<>();
-        registry.contributeToHandlerMap(handlers);
-
-        // Both were put; the map has one entry (last write wins in HashMap)
-        assertEquals(1, handlers.size());
-        assertTrue(handlers.containsKey("custom_command_dup"));
-    }
-
-    @Test
     void setNullCustomCommandsTreatedAsEmpty() {
         registry.setCustomCommands(null);
-        assertTrue(registry.getCustomCommands().isEmpty());
+        assertTrue(registry.all().isEmpty());
     }
 
     // --- helpers ---
@@ -198,10 +192,8 @@ class CustomCommandRegistryTest {
         // conflict report and "Auto-Assign VEGA Required Binds".
         assertFalse(BindingsMonitor.requiredControls().contains("FriendsMenu"), "precondition: not built-in");
 
-        registry.setCustomCommands(List.of(GSON.fromJson(
-                "{\"id\":\"custom_command_friends\",\"name\":\"friends\",\"phrases\":\"friends\","
-                        + "\"steps\":[{\"type\":\"BINDING_TAP\",\"bindingId\":\"FriendsMenu\"}]}",
-                CustomCommandDefinition.class)));
+        registry.setCustomCommands(List.of(new CustomCommandDefinition(1L, "custom_command_friends", "friends", "",
+                "friends", List.of(new CustomCommandStep(CustomCommandStep.Type.BINDING_TAP, "FriendsMenu", 0, null)))));
         assertTrue(BindingsMonitor.requiredControls().contains("FriendsMenu"));
         assertTrue(BindingsMonitor.requiredControls().contains("Hyperspace"), "the built-in half stays");
 
@@ -209,10 +201,8 @@ class CustomCommandRegistryTest {
         assertFalse(BindingsMonitor.requiredControls().contains("FriendsMenu"), "a deleted command's control stays required");
     }
 
-    private CustomCommandDefinition buildCustomCommand(String id, String phrases) {
-        return GSON.fromJson(
-                "{\"id\":\"" + id + "\",\"name\":\"" + id + "\",\"phrases\":\"" + phrases + "\"," +
-                        "\"steps\":[{\"type\":\"SPEAK\",\"text\":\"ok\"}]}",
-                CustomCommandDefinition.class);
+    private CustomCommandDefinition buildCustomCommand(String actionKey, String phrases) {
+        return new CustomCommandDefinition(null, actionKey, actionKey == null ? "parked" : actionKey, "", phrases,
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "ok")));
     }
 }

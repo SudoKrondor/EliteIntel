@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.mouth.VoiceEqualizer;
 import elite.intel.ai.mouth.VoiceTuning;
 import elite.intel.ai.mouth.subscribers.events.LocalVoiceAuditionEvent;
@@ -33,7 +34,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * There is no Save: a slider is written when the commander lets go of it, so Test always plays what is set.
  * Opened from Settings / Speech whichever engine speaks for VEGA, because Supertonic voices the radio either way.
  */
-public final class SupertonicVoiceTuningDialog extends JDialog {
+public final class SupertonicVoiceTuningDialog extends HudDialog {
 
     private static final int LIST_WIDTH = 220;
     private static final int LABEL_WIDTH = 170;

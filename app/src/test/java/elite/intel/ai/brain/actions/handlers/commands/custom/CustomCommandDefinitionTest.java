@@ -1,6 +1,5 @@
 package elite.intel.ai.brain.actions.handlers.commands.custom;
 
-import com.google.gson.Gson;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -8,8 +7,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CustomCommandDefinitionTest {
-
-    private static final Gson GSON = new Gson();
 
     // --- validate() ---
 
@@ -27,11 +24,39 @@ class CustomCommandDefinitionTest {
     }
 
     @Test
-    void blankIdIsRejected() {
+    void aBlankKeyParksTheCommandRatherThanBreakingIt() {
+        // A command with no key is kept and shown, and never runs, until the commander gives it one.
         CustomCommandDefinition customCommand = deserialize("""
                 {"id": "", "name": "T", "phrases": "p", "steps": [{"type":"SPEAK","text":"x"}]}
                 """);
-        assertThrows(IllegalArgumentException.class, customCommand::validate);
+        assertDoesNotThrow(customCommand::validate);
+        assertTrue(customCommand.isParked());
+        assertNull(customCommand.getActionKey());
+    }
+
+    @Test
+    void sameContentIgnoresTheIdOnly() {
+        List<CustomCommandStep> steps = List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "x"));
+        CustomCommandDefinition stored = new CustomCommandDefinition(3L, "hail_the_station", "Hail", "", "hail", steps);
+
+        assertTrue(stored.sameContentAs(new CustomCommandDefinition(null, "hail_the_station", "Hail", "", "hail",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "x")))));
+        assertFalse(stored.sameContentAs(new CustomCommandDefinition(3L, "hail_the_station", "Hail", "", "hail",
+                List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "y")))));
+        assertFalse(stored.sameContentAs(stored.parked()));
+    }
+
+    @Test
+    void parkingKeepsEverythingButTheKey() {
+        List<CustomCommandStep> steps = List.of(new CustomCommandStep(CustomCommandStep.Type.SPEAK, null, 0, "x"));
+        CustomCommandDefinition parked =
+                new CustomCommandDefinition(3L, "hail_the_station", "Hail", "Hi", "hail", steps).parked();
+
+        assertTrue(parked.isParked());
+        assertEquals(3L, parked.getId());
+        assertEquals("Hail", parked.getName());
+        assertEquals("Hi", parked.getDescription());
+        assertEquals(steps, parked.getSteps());
     }
 
     @Test
@@ -160,6 +185,7 @@ class CustomCommandDefinitionTest {
     // --- helpers ---
 
     private CustomCommandDefinition deserialize(String json) {
-        return GSON.fromJson(json, CustomCommandDefinition.class);
+        // The file format's reader: an old file's "id" stands in for a missing "actionKey".
+        return CustomCommandExportImportService.parse("[" + json + "]").getFirst();
     }
 }

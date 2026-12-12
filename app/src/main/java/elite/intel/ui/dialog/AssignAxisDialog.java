@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.bindforge.devices.CaptureControllers;
 import elite.intel.bindforge.devices.ControllerCapture;
@@ -42,7 +43,7 @@ import static elite.intel.ui.theme.HudPalette.*;
  * normally set up: {@code YawAxisRaw}, {@code YawAxisAlternate} and {@code YawAxis_Landing} all sit on the same stick.
  * The dialog names the others and the commander decides.
  */
-public class AssignAxisDialog extends JDialog {
+public class AssignAxisDialog extends HudDialog {
     private static final int MIN_WIDTH = 760;
     private static final int SCREEN_MARGIN = 40;
     private static final int COLUMNS = 4;

@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -19,7 +20,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * because the pane keeps the look-and-feel's near-white default there, which leaves a pale band beside the tabs
  * on an otherwise dark dialog; the selected tab's own white-on-white text is fixed globally, in the UI defaults.
  */
-public final class HudColorChooserDialog extends JDialog {
+public final class HudColorChooserDialog extends HudDialog {
 
     private final JColorChooser chooser;
     private Color chosen;

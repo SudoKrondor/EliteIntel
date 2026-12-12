@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.inference.lmstudio.install.InstallFolder;
 import elite.intel.ai.brain.inference.lmstudio.install.InstallOutcome;
 import elite.intel.ai.brain.inference.lmstudio.install.InstallProgress;
@@ -40,7 +41,7 @@ import static elite.intel.ui.theme.HudPalette.HUD_GAP;
  * them, also after a restart. Closing or
  * cancelling while it runs asks first, then stops it; what was done is kept. Use {@link #open} as the entry point.
  */
-public final class LmStudioInstallDialog extends JDialog {
+public final class LmStudioInstallDialog extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(LmStudioInstallDialog.class);
 

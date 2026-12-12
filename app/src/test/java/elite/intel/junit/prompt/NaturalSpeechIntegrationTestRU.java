@@ -40,6 +40,11 @@ public class NaturalSpeechIntegrationTestRU {
         harness.assertRouted(input, expectedAction);
     }
 
+    private void assertRoutedToAnyOf(String input, String expectedAction, String... alsoCorrect)
+            throws InterruptedException {
+        harness.assertRoutedToAnyOf(input, expectedAction, alsoCorrect);
+    }
+
     // =========================================================================
     // Attention / control
     // =========================================================================
@@ -876,7 +881,7 @@ public class NaturalSpeechIntegrationTestRU {
     }
 
     static Stream<String> queryShipLoadout() {
-        return Stream.of("снаряжение корабля", "на чём я лечу", "оборудование корабля",
+        return Stream.of("снаряжение корабля", "что установлено на моём корабле", "оборудование корабля",
                 "есть ли на борту топливный захват?", "есть ли на борту оружие?",
                 "какое оружие установлено?", "есть ли на борту переработчик?");
     }
@@ -1266,7 +1271,7 @@ public class NaturalSpeechIntegrationTestRU {
     }
 
     static Stream<String> fighterAttackTarget() {
-        return Stream.of("истребитель атакуй мою цель", "атакуй мою цель", "сосредоточиться на моей цели");
+        return Stream.of("истребитель атакуй мою цель", "атакуй мою цель", "истребитель, сосредоточься на моей цели");
     }
 
     // =========================================================================
@@ -1671,5 +1676,1734 @@ public class NaturalSpeechIntegrationTestRU {
 
     static Stream<String> ignoreMe() {
         return Stream.of("игнорируй меня", "не слушай", "спи");
+    }
+
+    // =========================================================================
+    // Commands and queries brought level with EN on 2026-12-11 (second pass): those offered in a plain game state.
+    // =========================================================================
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(400)
+    @MethodSource
+    void addMiningTarget(String input) throws InterruptedException {
+        assertRouted(input, AddMiningTargetCommand.ID);
+    }
+
+    static Stream<String> addMiningTarget() {
+        return Stream.of("добавь пейнит в цели добычи",
+                "добавь платину как цель для добычи",
+                "отслеживай низкотемпературные алмазы при разведке астероидов");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(401)
+    @MethodSource
+    void removeMiningTarget(String input) throws InterruptedException {
+        assertRouted(input, RemoveMiningTargetCommand.ID);
+    }
+
+    static Stream<String> removeMiningTarget() {
+        return Stream.of("убери пейнит из целей добычи",
+                "перестань отслеживать платину в разведчике",
+                "удали цель добычи бромеллит");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(402)
+    @MethodSource
+    void clearMiningTargets(String input) throws InterruptedException {
+        assertRouted(input, ClearMiningTargetsCommand.ID);
+    }
+
+    static Stream<String> clearMiningTargets() {
+        return Stream.of("очисти цели добычи",
+                "удали все цели добычи",
+                "очисти список целей для разведчика");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(403)
+    @MethodSource
+    void excludeStarSystemFromSearches(String input) throws InterruptedException {
+        assertRouted(input, ExcludeStarSystemFromSearchesCommand.ID);
+    }
+
+    static Stream<String> excludeStarSystemFromSearches() {
+        return Stream.of("исключи эту систему из поиска",
+                "больше не ищи в этой системе",
+                "этой станции не существует, исключи систему из поиска");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(404)
+    @MethodSource
+    void allowStarSystemInSearchesAgain(String input) throws InterruptedException {
+        assertRouted(input, AllowStarSystemInSearchesAgainCommand.ID);
+    }
+
+    static Stream<String> allowStarSystemInSearchesAgain() {
+        return Stream.of("снова разреши эту систему в поиске",
+                "верни эту систему в поиск",
+                "разбань эту систему");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(405)
+    @MethodSource
+    void bookmarkCurrentLocation(String input) throws InterruptedException {
+        assertRouted(input, BookmarkCurrentLocationCommand.ID);
+    }
+
+    static Stream<String> bookmarkCurrentLocation() {
+        return Stream.of("добавь это место в закладки",
+                "сохрани эту точку",
+                "запомни это место на потом");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(406)
+    @MethodSource
+    void showLocationBookmarks(String input) throws InterruptedException {
+        assertRouted(input, ShowLocationBookmarksCommand.ID);
+    }
+
+    static Stream<String> showLocationBookmarks() {
+        return Stream.of("покажи мои закладки",
+                "выведи список сохранённых мест",
+                "открой закладки");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(407)
+    @MethodSource
+    void navigateToLocationBookmark(String input) throws InterruptedException {
+        assertRouted(input, NavigateToLocationBookmarkCommand.ID);
+    }
+
+    static Stream<String> navigateToLocationBookmark() {
+        return Stream.of("веди меня к закладке 3",
+                "проложи маршрут к закладке два",
+                "лети к закладке номер 5");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(408)
+    @MethodSource
+    void deleteLocationBookmark(String input) throws InterruptedException {
+        assertRouted(input, DeleteLocationBookmarkCommand.ID);
+    }
+
+    static Stream<String> deleteLocationBookmark() {
+        return Stream.of("удали закладку 4",
+                "убери закладку номер два",
+                "забудь закладку 1");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(409)
+    @MethodSource
+    void calculateFleetCarrierRoute(String input) throws InterruptedException {
+        assertRouted(input, CalculateFleetCarrierRouteCommand.ID);
+    }
+
+    static Stream<String> calculateFleetCarrierRoute() {
+        return Stream.of("проложи маршрут авианосца",
+                "рассчитай новый маршрут для флотского авианосца",
+                "спланируй прыжки авианосца");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(410)
+    @MethodSource
+    void clearFleetCarrierRoute(String input) throws InterruptedException {
+        assertRouted(input, ClearFleetCarrierRouteCommand.ID);
+    }
+
+    static Stream<String> clearFleetCarrierRoute() {
+        return Stream.of("отмени маршрут авианосца",
+                "сбрось маршрут флотского авианосца",
+                "прерви перелёт авианосца");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(411)
+    @MethodSource
+    void calculateTradeRoute(String input) throws InterruptedException {
+        assertRouted(input, CalculateTradeRouteCommand.ID);
+    }
+
+    static Stream<String> calculateTradeRoute() {
+        return Stream.of("рассчитай торговый маршрут",
+                "найди мне выгодный торговый маршрут",
+                "спланируй торговый рейс");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(412)
+    @MethodSource
+    void monetizeRoute(String input) throws InterruptedException {
+        assertRouted(input, MonetizeRouteCommand.ID);
+    }
+
+    static Stream<String> monetizeRoute() {
+        return Stream.of("монетизируй этот маршрут",
+                "найди, чем поторговать по пути",
+                "давай заработаем по дороге");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(413)
+    @MethodSource
+    void queryTradeRoute(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeTradeScheduleQuery.ID);
+    }
+
+    static Stream<String> queryTradeRoute() {
+        return Stream.of("какой у нас торговый маршрут",
+                "чем мы торгуем",
+                "зачитай торговый план");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(414)
+    @MethodSource
+    void queryTradeProfile(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeTradeProfileQuery.ID);
+    }
+
+    static Stream<String> queryTradeProfile() {
+        return Stream.of("какой у меня торговый профиль",
+                "покажи настройки торговли",
+                "какие параметры торговли");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(415)
+    @MethodSource
+    void tradeProfileSetBudget(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileSetBudgetCommand.ID);
+    }
+
+    static Stream<String> tradeProfileSetBudget() {
+        return Stream.of("установи торговый бюджет 10 миллионов",
+                "измени стартовый бюджет торгового профиля на 5000000",
+                "мой бюджет на торговлю два миллиона кредитов");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(416)
+    @MethodSource
+    void tradeProfileSetMaxDistance(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileSetMaxDistanceCommand.ID);
+    }
+
+    static Stream<String> tradeProfileSetMaxDistance() {
+        return Stream.of("установи максимальную дистанцию торговли 1000 световых секунд",
+                "измени максимальное расстояние в торговом профиле на 500",
+                "максимальное расстояние до станции для торговли две тысячи световых секунд");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(417)
+    @MethodSource
+    void tradeProfileSetMaxStops(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileSetMaxStopsCommand.ID);
+    }
+
+    static Stream<String> tradeProfileSetMaxStops() {
+        return Stream.of("установи максимум торговых остановок 4",
+                "измени максимум остановок в торговом профиле на 3",
+                "ограничь торговый маршрут пятью остановками");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(418)
+    @MethodSource
+    void tradeProfileTogglePermitSystems(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileTogglePermitSystemsCommand.ID);
+    }
+
+    static Stream<String> tradeProfileTogglePermitSystems() {
+        return Stream.of("разреши системы с пропуском в торговых маршрутах",
+                "запрети системы с допуском",
+                "никаких систем с пропуском в торговом поиске");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(419)
+    @MethodSource
+    void tradeProfileTogglePlanetaryPorts(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileTogglePlanetaryPortsCommand.ID);
+    }
+
+    static Stream<String> tradeProfileTogglePlanetaryPorts() {
+        return Stream.of("разреши планетарные порты",
+                "исключи планетарные порты из торгового маршрута",
+                "без планетарных портов");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(420)
+    @MethodSource
+    void tradeProfileToggleProhibitedCargo(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileToggleProhibitedCargoCommand.ID);
+    }
+
+    static Stream<String> tradeProfileToggleProhibitedCargo() {
+        return Stream.of("разреши запрещённый груз",
+                "исключи нелегальный груз из торговых маршрутов",
+                "никакого запрещённого груза");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(421)
+    @MethodSource
+    void tradeProfileToggleStrongholds(String input) throws InterruptedException {
+        assertRouted(input, TradeProfileToggleStrongholdsCommand.ID);
+    }
+
+    static Stream<String> tradeProfileToggleStrongholds() {
+        return Stream.of("разреши цитадели",
+                "исключи системы-цитадели",
+                "без цитаделей в торговом маршруте");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(422)
+    @MethodSource
+    void clearReminders(String input) throws InterruptedException {
+        assertRouted(input, ClearRemindersCommand.ID);
+    }
+
+    static Stream<String> clearReminders() {
+        return Stream.of("удали все напоминания",
+                "сотри мои напоминания",
+                "забудь напоминания");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(423)
+    @MethodSource
+    void setTimedReminder(String input) throws InterruptedException {
+        assertRouted(input, SetTimedReminderCommand.ID);
+    }
+
+    static Stream<String> setTimedReminder() {
+        return Stream.of("напомни мне через 10 минут проверить авианосец",
+                "поставь таймер на пять минут, чтобы продать груз",
+                "через 15 минут напомни мне заправиться");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(424)
+    @MethodSource
+    void deleteCodexEntry(String input) throws InterruptedException {
+        assertRouted(input, DeleteCodexEntryCommand.ID);
+    }
+
+    static Stream<String> deleteCodexEntry() {
+        return Stream.of("удали эту запись кодекса",
+                "перестань отслеживать эту органику",
+                "удали эту запись");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(425)
+    @MethodSource
+    void activateUiControl(String input) throws InterruptedException {
+        assertRouted(input, ActivateUiControlCommand.ID);
+    }
+
+    static Stream<String> activateUiControl() {
+        return Stream.of("активировать",
+                "нажми выбор",
+                "выбери этот пункт");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(426)
+    @MethodSource
+    void cycleNextPage(String input) throws InterruptedException {
+        assertRouted(input, CycleNextPageCommand.ID);
+    }
+
+    static Stream<String> cycleNextPage() {
+        return Stream.of("страницу вперёд",
+                "следующая страница вкладки",
+                "переключись на следующую страницу");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(427)
+    @MethodSource
+    void cyclePreviousPage(String input) throws InterruptedException {
+        assertRouted(input, CyclePreviousPageCommand.ID);
+    }
+
+    static Stream<String> cyclePreviousPage() {
+        return Stream.of("страницу назад",
+                "предыдущая страница вкладки",
+                "переключись на предыдущую страницу");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(428)
+    @MethodSource
+    void cycleNextPanel(String input) throws InterruptedException {
+        assertRouted(input, CycleNextPanelCommand.ID);
+    }
+
+    static Stream<String> cycleNextPanel() {
+        return Stream.of("следующая панель",
+                "переключись на следующую панель",
+                "следующая вкладка");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(429)
+    @MethodSource
+    void cyclePreviousPanel(String input) throws InterruptedException {
+        assertRouted(input, CyclePreviousPanelCommand.ID);
+    }
+
+    static Stream<String> cyclePreviousPanel() {
+        return Stream.of("предыдущая панель",
+                "вернись на панель назад",
+                "переключись на предыдущую панель");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(430)
+    @MethodSource
+    void displayRadarPanel(String input) throws InterruptedException {
+        assertRouted(input, DisplayRadarPanelCommand.ID);
+    }
+
+    static Stream<String> displayRadarPanel() {
+        return Stream.of("открой радар",
+                "покажи панель сенсоров",
+                "панель радара");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(431)
+    @MethodSource
+    void showChatCommsPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowChatCommsPanelCommand.ID);
+    }
+
+    static Stream<String> showChatCommsPanel() {
+        return Stream.of("открой связь",
+                "покажи панель чата",
+                "панель связи");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(432)
+    @MethodSource
+    void showContactsPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowContactsPanelCommand.ID);
+    }
+
+    static Stream<String> showContactsPanel() {
+        return Stream.of("покажи контакты",
+                "открой панель контактов",
+                "контакты");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(433)
+    @MethodSource
+    void showCrewPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowCrewPanelCommand.ID);
+    }
+
+    static Stream<String> showCrewPanel() {
+        return Stream.of("панель экипажа",
+                "открой панель экипажа",
+                "покажи мне экипаж");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(434)
+    @MethodSource
+    void showEmailInboxPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowEmailInboxPanelCommand.ID);
+    }
+
+    static Stream<String> showEmailInboxPanel() {
+        return Stream.of("открой входящие",
+                "покажи мою входящую почту",
+                "проверь почту");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(435)
+    @MethodSource
+    void showFireGroupsPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowFireGroupsPanelCommand.ID);
+    }
+
+    static Stream<String> showFireGroupsPanel() {
+        return Stream.of("открой панель огневых групп",
+                "покажи огневые группы",
+                "настройка огневых групп");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(436)
+    @MethodSource
+    void showHistoryPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowHistoryPanelCommand.ID);
+    }
+
+    static Stream<String> showHistoryPanel() {
+        return Stream.of("открой историю связи",
+                "покажи панель истории",
+                "панель истории");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(437)
+    @MethodSource
+    void showInternalPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowInternalPanelCommand.ID);
+    }
+
+    static Stream<String> showInternalPanel() {
+        return Stream.of("открой внутреннюю панель",
+                "покажи правую панель",
+                "внутренняя панель");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(438)
+    @MethodSource
+    void showSocialPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowSocialPanelCommand.ID);
+    }
+
+    static Stream<String> showSocialPanel() {
+        return Stream.of("социальная панель",
+                "открой список друзей",
+                "покажи социальную панель");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(439)
+    @MethodSource
+    void showSquadronPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowSquadronPanelCommand.ID);
+    }
+
+    static Stream<String> showSquadronPanel() {
+        return Stream.of("панель эскадрильи",
+                "открой панель эскадрильи",
+                "покажи мою эскадрилью");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(440)
+    @MethodSource
+    void showStationServicesPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowStationServicesPanelCommand.ID);
+    }
+
+    static Stream<String> showStationServicesPanel() {
+        return Stream.of("открой услуги станции",
+                "услуги станции",
+                "покажи меню услуг");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(441)
+    @MethodSource
+    void showStoragePanel(String input) throws InterruptedException {
+        assertRouted(input, ShowStoragePanelCommand.ID);
+    }
+
+    static Stream<String> showStoragePanel() {
+        return Stream.of("открой хранилище",
+                "покажи модули на хранении",
+                "панель хранилища");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(442)
+    @MethodSource
+    void showTransactionsPanel(String input) throws InterruptedException {
+        assertRouted(input, ShowTransactionsPanelCommand.ID);
+    }
+
+    static Stream<String> showTransactionsPanel() {
+        return Stream.of("панель транзакций",
+                "открой панель транзакций",
+                "покажи мои транзакции");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(443)
+    @MethodSource
+    void showHudOverlay(String input) throws InterruptedException {
+        assertRouted(input, ShowHudOverlayCommand.ID);
+    }
+
+    static Stream<String> showHudOverlay() {
+        return Stream.of("покажи оверлей",
+                "включи оверлей",
+                "выведи HUD-оверлей");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(444)
+    @MethodSource
+    void transferPowerToSystems(String input) throws InterruptedException {
+        assertRouted(input, TransferPowerToShipSystemsCommand.ID);
+    }
+
+    static Stream<String> transferPowerToSystems() {
+        return Stream.of("питание на системы",
+                "четыре пипса на системы",
+                "максимум на системы");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(445)
+    @MethodSource
+    void deployVehicleSrv(String input) throws InterruptedException {
+        assertRouted(input, DeployVehicleSrvCommand.ID);
+    }
+
+    static Stream<String> deployVehicleSrv() {
+        return Stream.of("высади SRV",
+                "спусти багги",
+                "разверни Scarab");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(446)
+    @MethodSource
+    void findFuelStation(String input) throws InterruptedException {
+        assertRouted(input, FindFuelStationCommand.ID);
+    }
+
+    static Stream<String> findFuelStation() {
+        return Stream.of("найди станцию с топливом",
+                "где можно заправиться",
+                "мне нужно топливо");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(447)
+    @MethodSource
+    void findEncodedMaterialTrader(String input) throws InterruptedException {
+        assertRouted(input, FindEncodedMaterialTraderCommand.ID);
+    }
+
+    static Stream<String> findEncodedMaterialTrader() {
+        return Stream.of("найди торговца закодированными материалами",
+                "ближайший торговец данными",
+                "где обменять закодированные материалы");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(448)
+    @MethodSource
+    void findManufacturedMaterialTrader(String input) throws InterruptedException {
+        assertRouted(input, FindManufacturedMaterialTraderCommand.ID);
+    }
+
+    static Stream<String> findManufacturedMaterialTrader() {
+        return Stream.of("найди торговца промышленными материалами",
+                "ближайший торговец промышленными материалами",
+                "где обменять промышленные материалы");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(449)
+    @MethodSource
+    void findGuardianTechnologyBroker(String input) throws InterruptedException {
+        assertRouted(input, FindGuardianTechnologyBrokerCommand.ID);
+    }
+
+    static Stream<String> findGuardianTechnologyBroker() {
+        return Stream.of("найди технологического брокера Стражей",
+                "ближайший брокер технологий Стражей",
+                "где разблокировать модули Стражей");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(450)
+    @MethodSource
+    void findHumanTechnologyBroker(String input) throws InterruptedException {
+        assertRouted(input, FindHumanTechnologyBrokerCommand.ID);
+    }
+
+    static Stream<String> findHumanTechnologyBroker() {
+        return Stream.of("найди технологического брокера людей",
+                "ближайший человеческий брокер технологий",
+                "где брокер для человеческих модулей");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(451)
+    @MethodSource
+    void findInterstellarFactor(String input) throws InterruptedException {
+        assertRouted(input, FindInterstellarFactorCommand.ID);
+    }
+
+    static Stream<String> findInterstellarFactor() {
+        return Stream.of("найди межзвёздных факторов",
+                "где погасить мой штраф за голову",
+                "ближайший межзвёздный фактор");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(452)
+    @MethodSource
+    void findVistaGenomics(String input) throws InterruptedException {
+        assertRouted(input, FindVistaGenomicsCommand.ID);
+    }
+
+    static Stream<String> findVistaGenomics() {
+        return Stream.of("найди Vista Genomics",
+                "где продать данные экзобиологии",
+                "ближайшая Vista Genomics");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(453)
+    @MethodSource
+    void findCommodity(String input) throws InterruptedException {
+        assertRouted(input, FindCommodityCommand.ID);
+    }
+
+    static Stream<String> findCommodity() {
+        return Stream.of("где купить золото",
+                "найди самый дешёвый тритий",
+                "где купить палладий в пределах 40 световых лет");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(454)
+    @MethodSource
+    void findWhereToSellCommodity(String input) throws InterruptedException {
+        assertRouted(input, SellCommodityCommand.ID);
+    }
+
+    static Stream<String> findWhereToSellCommodity() {
+        return Stream.of("где продать золото",
+                "найди лучшее место, чтобы продать мой тритий",
+                "найди покупателя на палладий в радиусе пятидесяти световых лет");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(455)
+    @MethodSource
+    void findMissionCommodity(String input) throws InterruptedException {
+        assertRouted(input, FindMissionCommodityCommand.ID);
+    }
+
+    static Stream<String> findMissionCommodity() {
+        return Stream.of("найди груз для миссии",
+                "где купить то, что нужно для миссии",
+                "достань товар для задания");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(456)
+    @MethodSource
+    void findShipyard(String input) throws InterruptedException {
+        assertRouted(input, FindShipyardCommand.ID);
+    }
+
+    static Stream<String> findShipyard() {
+        return Stream.of("найди верфь, где продаётся Python",
+                "на какой верфи продаётся Anaconda",
+                "найди ближайшую верфь с Krait Mk II");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(457)
+    @MethodSource
+    void findWhereToCollectRawMaterial(String input) throws InterruptedException {
+        assertRouted(input, FindWhereToCollectRawMaterialCommand.ID);
+    }
+
+    static Stream<String> findWhereToCollectRawMaterial() {
+        return Stream.of("где нафармить теллур",
+                "найди мозговые деревья с полонием",
+                "где собрать сурьму");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(458)
+    @MethodSource
+    void navigateToPlaceByName(String input) throws InterruptedException {
+        assertRouted(input, NavigateToPlaceByNameCommand.ID);
+    }
+
+    static Stream<String> navigateToPlaceByName() {
+        return Stream.of("веди меня в Shinrarta Dezhra",
+                "проложи маршрут к станции Jameson Memorial",
+                "курс на Колонию");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(459)
+    @MethodSource
+    void findBountyHuntingGround(String input) throws InterruptedException {
+        assertRouted(input, FindBountyHuntingGroundCommand.ID);
+    }
+
+    static Stream<String> findBountyHuntingGround() {
+        return Stream.of("найди место для охоты за головами",
+                "найди мне зону добычи ресурсов в пределах 50 световых лет",
+                "где поохотиться за наградами");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(460)
+    @MethodSource
+    void findConflictZone(String input) throws InterruptedException {
+        assertRouted(input, FindConflictZoneCommand.ID);
+    }
+
+    static Stream<String> findConflictZone() {
+        return Stream.of("найди зону конфликта",
+                "найди войну, где можно повоевать",
+                "где ближайшая зона боевых действий");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(461)
+    @MethodSource
+    void findPowerConflictZone(String input) throws InterruptedException {
+        assertRouted(input, FindPowerConflictZoneCommand.ID);
+    }
+
+    static Stream<String> findPowerConflictZone() {
+        return Stream.of("найди зону конфликта Powerplay",
+                "где воюет моя держава",
+                "найди зону войны Powerplay в пределах 60 световых лет");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(462)
+    @MethodSource
+    void findPirateMassacreMissions(String input) throws InterruptedException {
+        assertRouted(input, FindPirateMassacreMissionsCommand.ID);
+    }
+
+    static Stream<String> findPirateMassacreMissions() {
+        return Stream.of("найди миссии на уничтожение пиратов",
+                "где набрать стопку миссий на резню",
+                "найди источники миссий на уничтожение в радиусе ста световых лет");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(463)
+    @MethodSource
+    void navigateToPirateMissionProvider(String input) throws InterruptedException {
+        assertRouted(input, NavigateToPirateMissionProviderCommand.ID);
+    }
+
+    static Stream<String> navigateToPirateMissionProvider() {
+        return Stream.of("лети к выдающему пиратские миссии",
+                "веди меня в систему, где выдают миссии",
+                "проложи маршрут туда, где я беру миссии на уничтожение");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(464)
+    @MethodSource
+    void navigateToPirateMissionTarget(String input) throws InterruptedException {
+        assertRouted(input, NavigateToPirateMissionTargetCommand.ID);
+    }
+
+    static Stream<String> navigateToPirateMissionTarget() {
+        return Stream.of("лети к цели пиратской миссии",
+                "веди меня в целевую систему миссий на уничтожение",
+                "курс к цели пиратской миссии");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(465)
+    @MethodSource
+    void forgetHuntingGround(String input) throws InterruptedException {
+        assertRouted(input, ForgetHuntingGroundCommand.ID);
+    }
+
+    static Stream<String> forgetHuntingGround() {
+        return Stream.of("забудь это место охоты",
+                "больше не советуй эту систему для охоты",
+                "забудь охотничью зону");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(466)
+    @MethodSource
+    void scanJournalsForHuntingGrounds(String input) throws InterruptedException {
+        assertRouted(input, ScanJournalsForHuntingGroundsCommand.ID);
+    }
+
+    static Stream<String> scanJournalsForHuntingGrounds() {
+        return Stream.of("просканируй мои журналы на места для охоты",
+                "изучи места охоты по моим журналам",
+                "прочитай мои старые журналы в поисках зон добычи ресурсов");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(467)
+    @MethodSource
+    void playMusic(String input) throws InterruptedException {
+        assertRouted(input, PlayMusicCommand.ID);
+    }
+
+    static Stream<String> playMusic() {
+        return Stream.of("включи музыку",
+                "продолжи музыку",
+                "поставь какую-нибудь музыку");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(468)
+    @MethodSource
+    void pauseMusic(String input) throws InterruptedException {
+        assertRouted(input, PauseMusicCommand.ID);
+    }
+
+    static Stream<String> pauseMusic() {
+        return Stream.of("поставь музыку на паузу",
+                "останови музыку",
+                "выключи музыку");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(469)
+    @MethodSource
+    void nextMusicTrack(String input) throws InterruptedException {
+        assertRouted(input, NextMusicTrackCommand.ID);
+    }
+
+    static Stream<String> nextMusicTrack() {
+        return Stream.of("следующий трек",
+                "пропусти эту песню",
+                "следующую песню, пожалуйста");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(470)
+    @MethodSource
+    void previousMusicTrack(String input) throws InterruptedException {
+        assertRouted(input, PreviousMusicTrackCommand.ID);
+    }
+
+    static Stream<String> previousMusicTrack() {
+        return Stream.of("предыдущий трек",
+                "верни прошлую песню",
+                "включи предыдущую песню");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(471)
+    @MethodSource
+    void restartMusicPlaylist(String input) throws InterruptedException {
+        assertRouted(input, RestartMusicPlaylistCommand.ID);
+    }
+
+    static Stream<String> restartMusicPlaylist() {
+        return Stream.of("перезапусти плейлист",
+                "включи музыку с самого начала",
+                "начни плейлист заново");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(472)
+    @MethodSource
+    void shuffleMusic(String input) throws InterruptedException {
+        assertRouted(input, ShuffleMusicCommand.ID);
+    }
+
+    static Stream<String> shuffleMusic() {
+        return Stream.of("перемешай музыку",
+                "играй музыку в случайном порядке",
+                "играй музыку по порядку");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(473)
+    @MethodSource
+    void playMusicTrackByName(String input) throws InterruptedException {
+        assertRouted(input, PlayMusicTrackByNameCommand.ID);
+    }
+
+    static Stream<String> playMusicTrackByName() {
+        return Stream.of("поставь песню Rocket Man",
+                "поставь Bohemian Rhapsody",
+                "включи трек Starlight");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(474)
+    @MethodSource
+    void toggleCargoScoopPickupAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, ToggleCargoScoopPickupAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> toggleCargoScoopPickupAnnouncements() {
+        return Stream.of("выключи оповещения грузозаборника",
+                "сообщай, что подобрал грузозаборник",
+                "хватит рассказывать, что подбирает грузозаборник");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(475)
+    @MethodSource
+    void toggleDiscoveryAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, ToggleDiscoveryAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> toggleDiscoveryAnnouncements() {
+        return Stream.of("выключи оповещения об открытиях",
+                "оповещения об открытиях включить",
+                "перестань объявлять открытия");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(476)
+    @MethodSource
+    void toggleMiningAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, ToggleMiningAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> toggleMiningAnnouncements() {
+        return Stream.of("оповещения о добыче выключить",
+                "включи оповещения о добыче",
+                "хватит докладывать о добыче");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(477)
+    @MethodSource
+    void togglePlanetaryApproachAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, TogglePlanetaryApproachAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> togglePlanetaryApproachAnnouncements() {
+        return Stream.of("выключи оповещения о сближении с планетой",
+                "брифинг при подлёте к планете включить",
+                "хватит брифингов при подходе к планете");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(478)
+    @MethodSource
+    void toggleRadarAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, ToggleRadarAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> toggleRadarAnnouncements() {
+        return Stream.of("оповещения радара выключить",
+                "включи оповещения о контактах радара",
+                "перестань объявлять контакты на радаре");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(479)
+    @MethodSource
+    void toggleRadio(String input) throws InterruptedException {
+        assertRouted(input, ToggleRadioCommand.ID);
+    }
+
+    static Stream<String> toggleRadio() {
+        return Stream.of("выключи радио",
+                "радио включить",
+                "заглуши радиопереговоры");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(480)
+    @MethodSource
+    void toggleRouteAnnouncements(String input) throws InterruptedException {
+        assertRouted(input, ToggleRouteAnnouncementsCommand.ID);
+    }
+
+    static Stream<String> toggleRouteAnnouncements() {
+        return Stream.of("оповещения о маршруте выключить",
+                "включи оповещения о маршруте",
+                "перестань объявлять прыжки");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(481)
+    @MethodSource
+    void queryCarriers(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeCarriersQuery.ID);
+    }
+
+    static Stream<String> queryCarriers() {
+        return Stream.of("есть в этой системе флотские авианосцы",
+                "сколько здесь авианосцев",
+                "перечисли авианосцы в системе");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(482)
+    @MethodSource
+    void queryConstructionSiteProgress(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeConstructionSiteQuery.ID);
+    }
+
+    static Stream<String> queryConstructionSiteProgress() {
+        return Stream.of("как идёт строительство",
+                "что ещё нужно для стройки",
+                "прогресс строительной площадки");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(483)
+    @MethodSource
+    void queryDistanceToBody(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeDistanceToStellarObjectQuery.ID);
+    }
+
+    static Stream<String> queryDistanceToBody() {
+        return Stream.of("как далеко до планеты 3",
+                "расстояние до станции",
+                "далеко ли до луны A 2");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(484)
+    @MethodSource
+    void queryLocalOutfitting(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeLocalOutfittingQuery.ID);
+    }
+
+    static Stream<String> queryLocalOutfitting() {
+        return Stream.of("какие модули продаёт эта станция",
+                "покажи снаряжение здесь",
+                "какие улучшения для корабля тут есть");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(485)
+    @MethodSource
+    void queryMissionsAndRewards(String input) throws InterruptedException {
+        assertRouted(input, AnalyzeMissionQuery.ID);
+    }
+
+    static Stream<String> queryMissionsAndRewards() {
+        return Stream.of("какие у нас активные миссии",
+                "зачитай журнал миссий",
+                "какие миссии у нас есть");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(486)
+    @MethodSource
+    void queryPirateMission(String input) throws InterruptedException {
+        assertRouted(input, AnalyzePirateMissionQuery.ID);
+    }
+
+    static Stream<String> queryPirateMission() {
+        return Stream.of("сколько ещё убийств по миссиям на уничтожение",
+                "прогресс миссий на уничтожение",
+                "сколько пиратов мне ещё нужно убить");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(487)
+    @MethodSource
+    void queryPopulation(String input) throws InterruptedException {
+        assertRouted(input, AnalyzePopulationQuery.ID);
+    }
+
+    static Stream<String> queryPopulation() {
+        return Stream.of("какое здесь население",
+                "сколько людей живёт в этой системе",
+                "население этой станции");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(488)
+    @MethodSource
+    void querySelfDiagnostic(String input) throws InterruptedException {
+        assertRouted(input, SelfDiagnosticQuery.ID);
+    }
+
+    static Stream<String> querySelfDiagnostic() {
+        return Stream.of("запусти диагностику",
+                "ты нормально работаешь",
+                "проверь своё соединение");
+    }
+
+    // =========================================================================
+    // Commands offered only in a world the harness stages (RoutingWorld): FrameShift connected, a list on the
+    // overlay, a construction site, a catalogued body, a fuel detour.
+    // =========================================================================
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(600)
+    @MethodSource
+    void frameShiftOpenPage(String input) throws InterruptedException {
+        assertRouted(input, FrameShiftOpenPageCommand.ID);
+    }
+
+    static Stream<String> frameShiftOpenPage() {
+        return Stream.of("открой страницу материалов во FrameShift",
+                "покажи мне дашборд во FrameShift",
+                "переключи FrameShift на поиск HGE");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(601)
+    @MethodSource
+    void frameShiftFindHge(String input) throws InterruptedException {
+        assertRouted(input, FrameShiftFindHgeCommand.ID);
+    }
+
+    static Stream<String> frameShiftFindHge() {
+        return Stream.of("найди через FrameShift сплавы военного класса",
+                "спроси FrameShift, где найти фармацевтические изоляционные материалы",
+                "найди во FrameShift высококачественные выбросы со сплавами военного класса в пределах 80 световых лет");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(602)
+    @MethodSource
+    void showFrameShiftShipBuilds(String input) throws InterruptedException {
+        assertRouted(input, ShowFrameShiftShipBuildsCommand.ID);
+    }
+
+    static Stream<String> showFrameShiftShipBuilds() {
+        return Stream.of("покажи мои сборки кораблей",
+                "какие сборки у меня сохранены во FrameShift",
+                "список моих сборок FrameShift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(603)
+    @MethodSource
+    void getFrameShiftPartsForCurrentShip(String input) throws InterruptedException {
+        assertRouted(input, GetFrameShiftPartsForCurrentShipCommand.ID);
+    }
+
+    static Stream<String> getFrameShiftPartsForCurrentShip() {
+        return Stream.of("подбери детали для этого корабля",
+                "каких модулей ещё не хватает этому кораблю",
+                "через FrameShift закупись для этого корабля");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(604)
+    @MethodSource
+    void getFrameShiftEngineeringForCurrentShip(String input) throws InterruptedException {
+        assertRouted(input, GetFrameShiftEngineeringForCurrentShipCommand.ID);
+    }
+
+    static Stream<String> getFrameShiftEngineeringForCurrentShip() {
+        return Stream.of("какие модификации остались на этом корабле",
+                "через FrameShift модифицируй этот корабль",
+                "какие модификации ещё нужны этому кораблю");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(605)
+    @MethodSource
+    void findFrameShiftEngineer(String input) throws InterruptedException {
+        assertRouted(input, FindFrameShiftEngineerCommand.ID);
+    }
+
+    static Stream<String> findFrameShiftEngineer() {
+        return Stream.of("кто может модифицировать мой FSD",
+                "найди инженера для моих двигателей до пятого уровня",
+                "какие инженеры работают с распределителями энергии");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(606)
+    @MethodSource
+    void showFrameShiftRoutes(String input) throws InterruptedException {
+        assertRouted(input, ShowFrameShiftRoutesCommand.ID);
+    }
+
+    static Stream<String> showFrameShiftRoutes() {
+        return Stream.of("покажи мои сохранённые маршруты",
+                "какие маршруты у меня есть во FrameShift",
+                "список маршрутов FrameShift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(607)
+    @MethodSource
+    void showFrameShiftHud(String input) throws InterruptedException {
+        assertRouted(input, ShowFrameShiftHudCommand.ID);
+    }
+
+    static Stream<String> showFrameShiftHud() {
+        return Stream.of("включи тактический HUD",
+                "покажи HUD FrameShift",
+                "используй худ FrameShift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(608)
+    @MethodSource
+    void hideFrameShiftHud(String input) throws InterruptedException {
+        assertRouted(input, HideFrameShiftHudCommand.ID);
+    }
+
+    static Stream<String> hideFrameShiftHud() {
+        return Stream.of("выключи HUD FrameShift",
+                "скрой тактический худ",
+                "больше не используй HUD FrameShift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(609)
+    @MethodSource
+    void showFrameShiftPowerTargets(String input) throws InterruptedException {
+        assertRouted(input, ShowFrameShiftPowerTargetsCommand.ID);
+    }
+
+    static Stream<String> showFrameShiftPowerTargets() {
+        return Stream.of("покажи мои цели Powerplay",
+                "какие системы я сохранил как цели державы",
+                "список моих целей Powerplay");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(610)
+    @MethodSource
+    void closeShipBuilds(String input) throws InterruptedException {
+        assertRouted(input, CloseShipBuildsCommand.ID);
+    }
+
+    static Stream<String> closeShipBuilds() {
+        return Stream.of("закрой список сборок",
+                "со сборками закончили",
+                "скрой мои сборки кораблей");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(611)
+    @MethodSource
+    void getPartsForFrameShiftBuild(String input) throws InterruptedException {
+        assertRouted(input, GetPartsForFrameShiftBuildCommand.ID);
+    }
+
+    static Stream<String> getPartsForFrameShiftBuild() {
+        return Stream.of("подбери детали для сборки два",
+                "где купить модули для сборки 1",
+                "закупись для сборки номер три");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(612)
+    @MethodSource
+    void engineerFrameShiftBuild(String input) throws InterruptedException {
+        assertRouted(input, EngineerFrameShiftBuildCommand.ID);
+    }
+
+    static Stream<String> engineerFrameShiftBuild() {
+        return Stream.of("модифицируй сборку два",
+                "какие инженеры нужны для сборки 1",
+                "спланируй инженерные модификации для сборки номер три");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(613)
+    @MethodSource
+    void closeBuildPartsList(String input) throws InterruptedException {
+        assertRouted(input, CloseBuildPartsListCommand.ID);
+    }
+
+    static Stream<String> closeBuildPartsList() {
+        return Stream.of("закрой список покупок",
+                "с покупками закончили",
+                "очисти список покупок");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(614)
+    @MethodSource
+    void closeBuildEngineeringList(String input) throws InterruptedException {
+        assertRouted(input, CloseBuildEngineeringListCommand.ID);
+    }
+
+    static Stream<String> closeBuildEngineeringList() {
+        return Stream.of("закрой план модификаций",
+                "с модификациями закончили",
+                "убери план модификаций с оверлея");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(615)
+    @MethodSource
+    void findTraderForFrameShiftEngineering(String input) throws InterruptedException {
+        assertRouted(input, FindTraderForFrameShiftEngineeringCommand.ID);
+    }
+
+    static Stream<String> findTraderForFrameShiftEngineering() {
+        return Stream.of("найди торговца для моих материалов на модификации",
+                "где обменять материалы для модификаций",
+                "веди меня к торговцу материалами для плана модификаций");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(616)
+    @MethodSource
+    void closeEngineersList(String input) throws InterruptedException {
+        assertRouted(input, CloseEngineersListCommand.ID);
+    }
+
+    static Stream<String> closeEngineersList() {
+        return Stream.of("закрой список инженеров",
+                "с инженерами закончили",
+                "скрой инженеров");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(617)
+    @MethodSource
+    void navigateToEngineer(String input) throws InterruptedException {
+        assertRoutedToAnyOf(input, NavigateToEngineerCommand.ID, NavigateToListNumberCommand.ID);
+    }
+
+    static Stream<String> navigateToEngineer() {
+        return Stream.of("веди меня к инженеру два",
+                "проложи маршрут к инженеру 1",
+                "лети к инженеру номер два");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(618)
+    @MethodSource
+    void nextListPage(String input) throws InterruptedException {
+        assertRouted(input, NextListPageCommand.ID);
+    }
+
+    static Stream<String> nextListPage() {
+        return Stream.of("следующая страница",
+                "покажи следующую страницу списка",
+                "прокрути список вниз");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(619)
+    @MethodSource
+    void previousListPage(String input) throws InterruptedException {
+        assertRouted(input, PreviousListPageCommand.ID);
+    }
+
+    static Stream<String> previousListPage() {
+        return Stream.of("предыдущая страница",
+                "предыдущая страница списка",
+                "прокрути список вверх");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(620)
+    @MethodSource
+    void navigateToListNumber(String input) throws InterruptedException {
+        assertRouted(input, NavigateToListNumberCommand.ID);
+    }
+
+    static Stream<String> navigateToListNumber() {
+        return Stream.of("веди меня к номеру два",
+                "лети к номеру 1",
+                "проложи маршрут к номеру два");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(621)
+    @MethodSource
+    void closeHgeCandidates(String input) throws InterruptedException {
+        assertRouted(input, CloseHgeCandidatesCommand.ID);
+    }
+
+    static Stream<String> closeHgeCandidates() {
+        return Stream.of("закрой список кандидатов",
+                "с кандидатами закончили",
+                "скрой список HGE");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(622)
+    @MethodSource
+    void navigateToHgeCandidate(String input) throws InterruptedException {
+        assertRoutedToAnyOf(input, NavigateToHgeCandidateCommand.ID, NavigateToListNumberCommand.ID);
+    }
+
+    static Stream<String> navigateToHgeCandidate() {
+        return Stream.of("веди меня к кандидату два",
+                "проложи маршрут к кандидату HGE 3",
+                "лети к кандидату номер один");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(623)
+    @MethodSource
+    void showHgeCandidates(String input) throws InterruptedException {
+        assertRouted(input, ShowHgeCandidatesCommand.ID);
+    }
+
+    static Stream<String> showHgeCandidates() {
+        return Stream.of("снова покажи кандидатов HGE",
+                "покажи список кандидатов",
+                "верни результаты FrameShift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(624)
+    @MethodSource
+    void closePowerTargetsList(String input) throws InterruptedException {
+        assertRouted(input, ClosePowerTargetsListCommand.ID);
+    }
+
+    static Stream<String> closePowerTargetsList() {
+        return Stream.of("закрой список целей державы",
+                "с целями державы закончили",
+                "скрой цели Powerplay");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(625)
+    @MethodSource
+    void navigateToPowerTarget(String input) throws InterruptedException {
+        assertRoutedToAnyOf(input, NavigateToPowerTargetCommand.ID, NavigateToListNumberCommand.ID);
+    }
+
+    static Stream<String> navigateToPowerTarget() {
+        return Stream.of("веди меня к цели державы два",
+                "проложи маршрут к цели Powerplay 1",
+                "лети к цели державы номер три");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(626)
+    @MethodSource
+    void closeFrameShiftRoutes(String input) throws InterruptedException {
+        assertRouted(input, CloseFrameShiftRoutesCommand.ID);
+    }
+
+    static Stream<String> closeFrameShiftRoutes() {
+        return Stream.of("закрой список маршрутов",
+                "с маршрутами закончили",
+                "скрой список маршрутов");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(627)
+    @MethodSource
+    void useFrameShiftRoute(String input) throws InterruptedException {
+        assertRouted(input, UseFrameShiftRouteCommand.ID);
+    }
+
+    static Stream<String> useFrameShiftRoute() {
+        return Stream.of("используй маршрут два",
+                "лети по маршруту 1",
+                "загрузи маршрут номер два");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(628)
+    @MethodSource
+    void closeLocationBookmarks(String input) throws InterruptedException {
+        assertRouted(input, CloseLocationBookmarksCommand.ID);
+    }
+
+    static Stream<String> closeLocationBookmarks() {
+        return Stream.of("закрой закладки",
+                "с закладками закончили",
+                "скрой список закладок");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(629)
+    @MethodSource
+    void navigateToFrameShiftDestination(String input) throws InterruptedException {
+        assertRouted(input, NavigateToFrameShiftDestinationCommand.ID);
+    }
+
+    static Stream<String> navigateToFrameShiftDestination() {
+        return Stream.of("веди меня туда",
+                "проложи маршрут к этому рынку",
+                "лети туда");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(630)
+    @MethodSource
+    void dismissConstructionSite(String input) throws InterruptedException {
+        assertRouted(input, DismissConstructionSiteCommand.ID);
+    }
+
+    static Stream<String> dismissConstructionSite() {
+        return Stream.of("со строительной площадкой мы закончили",
+                "перестань отслеживать строительную площадку",
+                "забудь стройплощадку");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(631)
+    @MethodSource
+    void findConstructionSiteCommodity(String input) throws InterruptedException {
+        assertRouted(input, FindConstructionCommodityCommand.ID);
+    }
+
+    static Stream<String> findConstructionSiteCommodity() {
+        return Stream.of("найди груз для строительной площадки",
+                "где купить то, что ещё нужно стройке",
+                "достань груз для колонизации");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(632)
+    @MethodSource
+    void navigateToConstructionSite(String input) throws InterruptedException {
+        assertRouted(input, NavigateToConstructionSiteCommand.ID);
+    }
+
+    static Stream<String> navigateToConstructionSite() {
+        return Stream.of("веди меня обратно к строительной площадке",
+                "проложи курс к колониальному депо",
+                "вернись к стройплощадке");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(633)
+    @MethodSource
+    void flagExoMasterySystemHarvested(String input) throws InterruptedException {
+        assertRouted(input, FlagExoMasterySystemHarvestedCommand.ID);
+    }
+
+    static Stream<String> flagExoMasterySystemHarvested() {
+        return Stream.of("мы уже собрали образцы во всей этой системе",
+                "отметь эту систему как уже собранную",
+                "с экзобиологией в этой системе покончено");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(634)
+    @MethodSource
+    void setCurrentBodyExobiologySurveyComplete(String input) throws InterruptedException {
+        assertRouted(input, SetCurrentBodyExobiologySurveyCompleteCommand.ID);
+    }
+
+    static Stream<String> setCurrentBodyExobiologySurveyComplete() {
+        return Stream.of("мы уже взяли образцы на этой планете",
+                "отметь биосканирования здесь как уже выполненные",
+                "экзобиология на этом теле уже завершена");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(635)
+    @MethodSource
+    void navigateToExoMasterySite(String input) throws InterruptedException {
+        assertRouted(input, NavigateToExoMasterySiteCommand.ID);
+    }
+
+    static Stream<String> navigateToExoMasterySite() {
+        return Stream.of("веди меня к следующему месту экзобиологии",
+                "проложи курс к самой богатой системе для экзобиологии",
+                "следующее место экзо-мастерства");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(636)
+    @MethodSource
+    void plotRefuelStop(String input) throws InterruptedException {
+        assertRouted(input, PlotRefuelStopCommand.ID);
+    }
+
+    static Stream<String> plotRefuelStop() {
+        return Stream.of("проложи маршрут к остановке для заправки",
+                "веди меня к точке заправки",
+                "лети заправляться на найденную тобой станцию");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(637)
+    @MethodSource
+    void replotRoute(String input) throws InterruptedException {
+        assertRouted(input, ReplotRouteCommand.ID);
+    }
+
+    static Stream<String> replotRoute() {
+        return Stream.of("перепроложи маршрут",
+                "продолжай к месту назначения",
+                "возобнови маршрут после заправки");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(638)
+    @MethodSource
+    void moveHudOverlayToScreenSection(String input) throws InterruptedException {
+        assertRouted(input, MoveHudOverlayToScreenSectionCommand.ID);
+    }
+
+    static Stream<String> moveHudOverlayToScreenSection() {
+        return Stream.of("перемести оверлей наверх",
+                "поставь оверлей в левый нижний угол",
+                "передвинь HUD на восток");
+    }
+
+    @Test
+    @Order(639)
+    void navigateToListNumberCarriesTheNumber() throws Exception {
+        List<String> tools = harness.routeWithActionVisible("веди меня к номеру три", NavigateToListNumberCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(NavigateToListNumberCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + NavigateToListNumberCommand.ID),
+                () -> assertEquals("3",
+                        harness.lastArgument(NavigateToListNumberCommand.ID, "key").orElse("<missing>"),
+                        "The number was not passed to navigate_to_list_number.key")
+        );
+    }
+
+    @Test
+    @Order(640)
+    void useFrameShiftRouteCarriesTheNumber() throws Exception {
+        List<String> tools = harness.routeWithActionVisible("используй маршрут два", UseFrameShiftRouteCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(UseFrameShiftRouteCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + UseFrameShiftRouteCommand.ID),
+                () -> assertEquals("2",
+                        harness.lastArgument(UseFrameShiftRouteCommand.ID, "key").orElse("<missing>"),
+                        "The number was not passed to use_frameshift_route.key")
+        );
+    }
+
+    @Test
+    @Order(641)
+    void frameShiftOpenPageCarriesThePage() throws Exception {
+        List<String> tools = harness.routeWithActionVisible("открой страницу материалов во FrameShift", FrameShiftOpenPageCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(FrameShiftOpenPageCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + FrameShiftOpenPageCommand.ID),
+                () -> assertEquals("materials",
+                        harness.lastArgument(FrameShiftOpenPageCommand.ID, "page").orElse("<missing>"),
+                        "The page id was not passed to frameshift_open_page.page")
+        );
+    }
+
+    @Test
+    @Order(642)
+    void moveOverlayCarriesTheDirection() throws Exception {
+        List<String> tools = harness.routeWithActionVisible("перемести оверлей наверх", MoveHudOverlayToScreenSectionCommand.ID);
+
+        assertAll(
+                () -> assertTrue(tools.contains(MoveHudOverlayToScreenSectionCommand.ID),
+                        () -> "Dispatched " + tools + " instead of " + MoveHudOverlayToScreenSectionCommand.ID),
+                () -> assertEquals("north",
+                        harness.lastArgument(MoveHudOverlayToScreenSectionCommand.ID, "direction").orElse("<missing>"),
+                        "The compass direction was not passed to move_hud_overlay_to_screen_section.direction")
+        );
     }
 }

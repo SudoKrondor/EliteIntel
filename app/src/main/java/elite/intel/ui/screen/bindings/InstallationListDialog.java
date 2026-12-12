@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.install.InstallationRegistry;
 import elite.intel.db.dao.BindForgeInstallationsDao.InstallationRow;
 import elite.intel.ui.dialog.HudConfirmDialog;
@@ -26,7 +27,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * (alias-designer.md, <em>Activation</em>). Add Missing is checked for the game's files before it is listed; the list
  * is the stored one, which Game Install Locations shows too. Writes nothing to a game file.
  */
-final class InstallationListDialog extends JDialog {
+final class InstallationListDialog extends HudDialog {
 
     private final InstallationRegistry registry;
     private DefaultTableModel model;

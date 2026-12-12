@@ -70,6 +70,7 @@ SKIP_BARE_COMMANDER = SKIP_TERMINOLOGY + (
     'docs/MOBILE_HUD.md',                   # Krondor's own feature (2026-12-06)
     'docs/SHIP_DPS.md',                     # Krondor's own feature (2026-12-07)
     'docs/MOBILE_HUD_RELEASE.md',           # Krondor's own feature, its Play release (2026-12-06)
+    'docs/CUSTOM_COMMANDS_STORAGE.md',      # Krondor's own feature (2026-12-11)
     'docs/00-overview/input-environment.md',  # defines the terms
     'CLAUDE.md',                            # defines the terms, and quotes the code vocabulary
 )

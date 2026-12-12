@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
@@ -26,7 +27,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * What differs is a grid, one row per file or installation, with what was found and what happens to it; each long
  * explanation is said once below it (Alan, 2026-11-10, rule 14's <em>One warning for the whole set</em>).
  */
-final class CheckWarningDialog extends JDialog {
+final class CheckWarningDialog extends HudDialog {
 
     /** What the user chose. */
     enum Choice {

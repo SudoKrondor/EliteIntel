@@ -1,15 +1,17 @@
 package elite.intel.ui.screen;
 
-import elite.intel.ai.brain.actions.catalog.CommandCatalog;
 import elite.intel.ai.brain.actions.catalog.CommandCatalogEntry;
+import elite.intel.ai.brain.actions.catalog.CommandCatalogEntryType;
 import elite.intel.ai.brain.actions.handlers.CommandHandlerFactory;
 import elite.intel.ai.brain.actions.handlers.commands.custom.*;
 import elite.intel.ai.brain.i18n.AiActionLocalizations;
 import elite.intel.bindforge.io.BindingsMonitor;
+import elite.intel.db.managers.CustomCommandManager;
 import elite.intel.ui.dialog.*;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.render.HudCommandNameCellRenderer;
 import elite.intel.ui.support.BindingSlotDisplayFormatter;
+import elite.intel.ui.support.CustomCommandAttentionText;
 import elite.intel.ui.support.CustomCommandImportText;
 import elite.intel.ui.support.CustomCommandStepPickerItem;
 import elite.intel.ui.theme.AppTheme;
@@ -36,14 +38,14 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.List;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * Read-only customCommand catalog view backed by the loaded customCommand
- * registry.
+ * The Custom Commands tab: every stored command, the ones that need the commander flagged, and the actions that add,
+ * change, delete, import, export and restore them. Each change goes to the database through
+ * {@link CustomCommandManager}, to one command by its id, and the registry then reads the set back.
  */
 public class CustomCommandsTabPanel extends JPanel {
 
@@ -58,10 +60,15 @@ public class CustomCommandsTabPanel extends JPanel {
      */
     private static final int MAX_REJECTED_LISTED = 10;
 
-    private final CommandCatalog commandCatalog = new CommandCatalog();
-    private final CustomCommandRepository customCommandRepository = new CustomCommandRepository();
+    /**
+     * Every stored command as a row, built by {@link #initData()}. WHY kept: building a row works out why its command
+     * needs attention, which reads every built-in action and its aliases; the search only filters these.
+     */
+    private List<CustomCommandRow> allRows = List.of();
     private List<CustomCommandRow> visibleRows = List.of();
     private JTextField searchField;
+    /** "N custom commands need your attention", above the table; hidden when none do. */
+    private final JLabel attentionLabel = new JLabel();
     private JTable table;
     private DefaultTableModel tableModel;
 
@@ -97,7 +104,12 @@ public class CustomCommandsTabPanel extends JPanel {
 
         JScrollPane scrollPane = HudTable.dataPlaneScrollPane(table);
 
-        add(controlsToolbar(), BorderLayout.NORTH);
+        JPanel top = AppTheme.transparentPanel(new BorderLayout(0, HudPalette.HUD_GAP));
+        top.add(controlsToolbar(), BorderLayout.NORTH);
+        attentionLabel.setForeground(HudPalette.HUD_COLOR_ROLE_WARNING);
+        attentionLabel.setVisible(false);
+        top.add(attentionLabel, BorderLayout.SOUTH);
+        add(top, BorderLayout.NORTH);
         add(scrollPane, BorderLayout.CENTER);
     }
 
@@ -118,13 +130,28 @@ public class CustomCommandsTabPanel extends JPanel {
         return toolbar;
     }
 
+    /**
+     * Reads the commands again and shows them through the current search. Called when the set or the app language
+     * changes; typing in the search field only {@linkplain #applySearch() filters} what this read.
+     */
     public void initData() {
+        allRows = sortedRows();
+        long flagged = allRows.stream().filter(CustomCommandRow::needsAttention).count();
+        attentionLabel.setText(getText("actions.customCommands.attention.count", flagged));
+        attentionLabel.setVisible(flagged > 0);
+        applySearch();
+    }
+
+    /**
+     * Shows the rows {@link #initData()} built that match the search field.
+     */
+    private void applySearch() {
         tableModel.setRowCount(0);
-        visibleRows = filteredRows();
+        visibleRows = filteredRows(allRows);
         for (CustomCommandRow row : visibleRows) {
             tableModel.addRow(new Object[] {
                     new CustomCommandNameCell(row.entry().name(), row.entry().id()),
-                    row.phrasesText()
+                    row.needsAttention() ? new AttentionCell(row.attentionText()) : row.phrasesText()
             });
         }
     }
@@ -157,28 +184,37 @@ public class CustomCommandsTabPanel extends JPanel {
         };
     }
 
+    /**
+     * One row per stored command, parked ones included, sorted by name. WHY built from the commands and not through
+     * {@code CommandCatalog}: the catalog keys commands by action key, which a parked command does not have, and
+     * which once let two commands with one key show as the same command twice.
+     */
     private List<CustomCommandRow> sortedRows() {
-        List<CustomCommandDefinition> customCommands = CustomCommandRegistry.getInstance().getCustomCommands();
-        Map<String, CustomCommandDefinition> customCommandsById = customCommands.stream()
-                .collect(Collectors.toMap(
-                        CustomCommandDefinition::getActionKey,
-                        Function.identity(),
-                        (first, second) -> second,
-                        LinkedHashMap::new));
-
-        return commandCatalog.entries(customCommands).stream()
-                .filter(CommandCatalogEntry::isCustomCommand)
-                .map(entry -> new CustomCommandRow(entry, customCommandsById.get(entry.id())))
-                .filter(row -> row.customCommand() != null)
+        List<CustomCommandDefinition> customCommands = CustomCommandRegistry.getInstance().all();
+        Map<Long, List<CustomCommandAttention.Reason>> attention = CustomCommandAttention.of(customCommands);
+        return customCommands.stream()
+                .map(command -> new CustomCommandRow(catalogEntry(command), command,
+                        attention.getOrDefault(command.getId(), List.of())))
                 .sorted(Comparator
                         .comparing((CustomCommandRow row) -> row.entry().name(), String.CASE_INSENSITIVE_ORDER)
-                        .thenComparing(row -> row.entry().id()))
+                        .thenComparing(row -> row.customCommand().getId()))
                 .toList();
     }
 
-    private List<CustomCommandRow> filteredRows() {
+    /**
+     * The command as the details dialog shows it. A parked command has no key, so its key line says so.
+     */
+    private static CommandCatalogEntry catalogEntry(CustomCommandDefinition command) {
+        String description = command.getDescription().isBlank()
+                ? "User custom command: " + command.getName()
+                : command.getDescription();
+        String key = command.isParked() ? getText("actions.customCommands.noKey") : command.getActionKey();
+        return new CommandCatalogEntry(key, command.getName(), description, CommandCatalogEntryType.CUSTOM_COMMAND);
+    }
+
+    private List<CustomCommandRow> filteredRows(List<CustomCommandRow> rows) {
         String query = normalizedSearchText();
-        return sortedRows().stream()
+        return rows.stream()
                 .filter(row -> query.isBlank() || matchesSearch(row, query))
                 .toList();
     }
@@ -187,7 +223,8 @@ public class CustomCommandsTabPanel extends JPanel {
         return row.entry().name().toLowerCase(Locale.ROOT).contains(query)
                 || row.entry().id().toLowerCase(Locale.ROOT).contains(query)
                 || row.entry().description().toLowerCase(Locale.ROOT).contains(query)
-                || row.phrasesText().toLowerCase(Locale.ROOT).contains(query);
+                || row.phrasesText().toLowerCase(Locale.ROOT).contains(query)
+                || (row.needsAttention() && row.attentionText().toLowerCase(Locale.ROOT).contains(query));
     }
 
     private String normalizedSearchText() {
@@ -199,7 +236,7 @@ public class CustomCommandsTabPanel extends JPanel {
 
     private void resetSearch() {
         searchField.setText("");
-        initData();
+        applySearch();
     }
 
     private void openCustomCommandDetailsAtViewRow(int viewRow) {
@@ -226,14 +263,25 @@ public class CustomCommandsTabPanel extends JPanel {
                                 () -> deleteCustomCommand(row))).showDialog());
     }
 
+    /**
+     * Exports what can be shared. WHY parked commands are left out: a command with no key is not one anybody else
+     * can import. The dialog says how many were left out.
+     */
     private void exportCustomCommands() {
-        List<CustomCommandDefinition> commands = CustomCommandRegistry.getInstance().getCustomCommands();
+        List<CustomCommandDefinition> all = CustomCommandRegistry.getInstance().all();
+        List<CustomCommandDefinition> commands = all.stream().filter(command -> !command.isParked()).toList();
+        int parked = all.size() - commands.size();
         if (commands.isEmpty()) {
-            HudConfirmDialog.info(this, getText("actions.customCommands.export.title"),
-                    getText("actions.customCommands.export.noSelection"), getText("button.close"));
+            // WHY the parked note here too: with every command parked the export dialog never opens, and this is
+            // the one place left to say why there is nothing to export.
+            String message = parked > 0
+                    ? getText("actions.customCommands.export.parkedLeftOut", parked)
+                    : getText("actions.customCommands.export.noSelection");
+            HudConfirmDialog.info(this, getText("actions.customCommands.export.title"), message,
+                    getText("button.close"));
             return;
         }
-        new CustomCommandExportDialog(this, commands).showDialog();
+        new CustomCommandExportDialog(this, commands, parked).showDialog();
     }
 
     /**
@@ -243,23 +291,21 @@ public class CustomCommandsTabPanel extends JPanel {
      */
     private void importCustomCommands() {
         CustomCommandImportDialog.ImportSelection selection = CustomCommandImportDialog.showImportFlow(
-                this, CustomCommandRegistry.getInstance().getCustomCommands());
+                this, CustomCommandRegistry.getInstance().all());
         if (selection == null) {
             return;
         }
-        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().getCustomCommands();
+        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().all();
         List<CustomCommandExportImportService.ImportCandidate> recheck =
                 CustomCommandExportImportService.classify(selection.selected(), current);
         List<CustomCommandDefinition> accepted = acceptedDefinitions(recheck);
-        List<CustomCommandExportImportService.ImportCandidate> rejected = new ArrayList<>(selection.rejected());
-        recheck.stream().filter(candidate -> !candidate.isAccepted()).forEach(rejected::add);
+        List<String> rejected = new ArrayList<>(rejectedLines(selection.rejected()));
+        rejected.addAll(rejectedLines(recheck.stream().filter(candidate -> !candidate.isAccepted()).toList()));
 
         Path backup = null;
         if (!accepted.isEmpty()) {
             backup = backupCurrentSet(current);
-            List<CustomCommandDefinition> merged = new ArrayList<>(current);
-            merged.addAll(accepted);
-            if (!persistAndRefresh(merged)) {
+            if (!store(() -> CustomCommandManager.getInstance().addAll(accepted))) {
                 return;
             }
         }
@@ -269,8 +315,11 @@ public class CustomCommandsTabPanel extends JPanel {
 
     /**
      * Restores a backed-up set in full, <em>replacing</em> the current one after a confirmation. This is a
-     * restore, not an import: the backup is taken as the whole set rather than merged. The current set is
-     * itself backed up first, so a regretted restore can be undone the same way.
+     * restore, not an import: the backup is taken as the whole set rather than merged, and it is held to the rules
+     * of the commander's own commands ({@link CustomCommandIntake}) rather than an import's, so a backup comes back
+     * whole - a command whose key cannot be used comes back parked, and a clash is flagged in the tab. Only an entry
+     * missing its name, phrases or steps is left out. The current set is itself backed up first, so a regretted
+     * restore can be undone the same way.
      */
     private void restoreFromBackup() {
         String title = getText("actions.customCommands.restore.title");
@@ -279,26 +328,25 @@ public class CustomCommandsTabPanel extends JPanel {
         if (fromFile == null) {
             return;
         }
-        // WHY: classified against no existing commands - the backup replaces the set, so only its own
-        // validity and internal clashes can keep an entry out.
-        List<CustomCommandExportImportService.ImportCandidate> candidates =
-                CustomCommandExportImportService.classify(fromFile, List.of());
-        List<CustomCommandDefinition> restored = acceptedDefinitions(candidates);
-        List<CustomCommandExportImportService.ImportCandidate> rejected =
-                candidates.stream().filter(candidate -> !candidate.isAccepted()).toList();
+        // WHY no taken keys: the backup replaces the set, so only its own entries can clash with each other.
+        CustomCommandIntake.Plan plan = CustomCommandIntake.plan(fromFile, List.of());
+        List<CustomCommandDefinition> restored = plan.commands();
+        List<String> leftOut = plan.leftOut().stream()
+                .map(entry -> "- " + entry.label() + ": " + entry.reason())
+                .toList();
         if (restored.isEmpty()) {
             HudConfirmDialog.info(this, title,
-                    joinParagraphs(getText("actions.customCommands.restore.nothing"), rejectedSummary(rejected)),
+                    joinParagraphs(getText("actions.customCommands.restore.nothing"), rejectedSummary(leftOut)),
                     getText("button.close"));
             return;
         }
-        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().getCustomCommands();
-        if (!confirmRestore(title, current.size(), restored.size(), rejected)) {
+        List<CustomCommandDefinition> current = CustomCommandRegistry.getInstance().all();
+        if (!confirmRestore(title, current.size(), restored.size(), leftOut)) {
             return;
         }
         Path backup = backupCurrentSet(current);
-        if (persistAndRefresh(restored)) {
-            showRestoreResult(title, restored.size(), rejected, backup);
+        if (store(() -> CustomCommandManager.getInstance().replaceAll(restored))) {
+            showRestoreResult(title, restored.size(), leftOut, backup);
             warnAboutUnboundControls(restored);
         }
     }
@@ -325,8 +373,7 @@ public class CustomCommandsTabPanel extends JPanel {
      * will be left out, with its reason, so the commander knows before their set is replaced. Skips the prompt
      * when there is nothing to lose (no existing commands); the result message still names what was left out.
      */
-    private boolean confirmRestore(String title, int currentCount, int restoreCount,
-                                   List<CustomCommandExportImportService.ImportCandidate> rejected) {
+    private boolean confirmRestore(String title, int currentCount, int restoreCount, List<String> rejected) {
         if (currentCount == 0) {
             return true;
         }
@@ -390,8 +437,7 @@ public class CustomCommandsTabPanel extends JPanel {
      * Tells the user how many commands were added and how many were rejected, naming each rejected one with
      * its reason, plus the backup note when a backup was written.
      */
-    private void showImportResult(int added, List<CustomCommandExportImportService.ImportCandidate> rejected,
-                                  Path backup) {
+    private void showImportResult(int added, List<String> rejected, Path backup) {
         String message = joinParagraphs(
                 getText("actions.customCommands.import.result", added, rejected.size()),
                 rejectedSummary(rejected),
@@ -399,8 +445,7 @@ public class CustomCommandsTabPanel extends JPanel {
         showWithBackupFolderOption(getText("actions.customCommands.import.title"), message, backup);
     }
 
-    private void showRestoreResult(String title, int restored,
-                                   List<CustomCommandExportImportService.ImportCandidate> rejected, Path backup) {
+    private void showRestoreResult(String title, int restored, List<String> rejected, Path backup) {
         String message = joinParagraphs(
                 getText(backup == null
                         ? "actions.customCommands.restore.success"
@@ -422,18 +467,24 @@ public class CustomCommandsTabPanel extends JPanel {
         }
     }
 
+    /** One line per rejected import entry: "- name: reason". */
+    private static List<String> rejectedLines(List<CustomCommandExportImportService.ImportCandidate> rejected) {
+        return rejected.stream()
+                .map(candidate -> "- " + CustomCommandImportText.displayName(candidate) + ": "
+                        + CustomCommandImportText.reason(candidate.rejection()))
+                .toList();
+    }
+
     /**
-     * One line per rejected entry, "name: reason", capped at {@link #MAX_REJECTED_LISTED} so a large file
-     * cannot push the dialog off screen. Empty when nothing was rejected.
+     * The rejected entries' lines, capped at {@link #MAX_REJECTED_LISTED} so a large file cannot push the dialog off
+     * screen. Empty when nothing was rejected.
      */
-    private static String rejectedSummary(List<CustomCommandExportImportService.ImportCandidate> rejected) {
+    private static String rejectedSummary(List<String> rejected) {
         if (rejected.isEmpty()) {
             return "";
         }
         String lines = rejected.stream()
                 .limit(MAX_REJECTED_LISTED)
-                .map(candidate -> "- " + CustomCommandImportText.displayName(candidate) + ": "
-                        + CustomCommandImportText.reason(candidate.rejection()))
                 .collect(Collectors.joining("\n"));
         if (rejected.size() > MAX_REJECTED_LISTED) {
             lines += "\n" + getText("actions.customCommands.import.result.more", rejected.size() - MAX_REJECTED_LISTED);
@@ -457,41 +508,34 @@ public class CustomCommandsTabPanel extends JPanel {
     }
 
     private void newCustomCommand() {
-        addCustomCommand(new CustomCommandEditorDialog(this, null,
-                CustomCommandRegistry.getInstance().getCustomCommands()).showDialog());
+        addCustomCommand(CustomCommandEditorDialog.newCommand(this,
+                CustomCommandRegistry.getInstance().all()).showDialog());
     }
 
     private void duplicateCustomCommand(CustomCommandRow row) {
         addCustomCommand(CustomCommandEditorDialog.duplicateOf(this, row.customCommand(),
-                CustomCommandRegistry.getInstance().getCustomCommands()).showDialog());
+                CustomCommandRegistry.getInstance().all()).showDialog());
     }
 
     /**
-     * Appends a command the editor returned; {@code null} means the commander backed out of the editor.
+     * Stores a command the editor returned; {@code null} means the commander backed out of the editor.
      */
     private void addCustomCommand(CustomCommandDefinition saved) {
         if (saved == null) {
             return;
         }
-        List<CustomCommandDefinition> customCommands = new java.util.ArrayList<>(
-                CustomCommandRegistry.getInstance().getCustomCommands());
-        customCommands.add(saved);
-        if (persistAndRefresh(customCommands)) {
+        if (store(() -> CustomCommandManager.getInstance().add(saved))) {
             warnAboutUnboundControls(List.of(saved));
         }
     }
 
     private void editCustomCommand(CustomCommandRow row) {
-        CustomCommandDefinition saved = new CustomCommandEditorDialog(this, row.customCommand(),
-                CustomCommandRegistry.getInstance().getCustomCommands()).showDialog();
+        CustomCommandDefinition saved = CustomCommandEditorDialog.edit(this, row.customCommand(), row.attention(),
+                CustomCommandRegistry.getInstance().all()).showDialog();
         if (saved == null) {
             return;
         }
-        List<CustomCommandDefinition> customCommands = CustomCommandRegistry.getInstance().getCustomCommands().stream()
-                .map(customCommand -> customCommand.getId().equalsIgnoreCase(row.customCommand().getId()) ? saved
-                        : customCommand)
-                .toList();
-        if (persistAndRefresh(customCommands)) {
+        if (store(() -> CustomCommandManager.getInstance().update(saved))) {
             warnAboutUnboundControls(List.of(saved));
         }
     }
@@ -502,23 +546,25 @@ public class CustomCommandsTabPanel extends JPanel {
                 getText("actions.customCommands.delete.button"), getText("button.back"))) {
             return;
         }
-
-        List<CustomCommandDefinition> customCommands = CustomCommandRegistry.getInstance().getCustomCommands().stream()
-                .filter(customCommand -> !customCommand.getId().equalsIgnoreCase(row.customCommand().getId()))
-                .toList();
-        persistAndRefresh(customCommands);
+        store(() -> CustomCommandManager.getInstance().delete(row.customCommand().getId()));
     }
 
     /**
-     * Saves the set and makes it live. Returns false (after telling the commander) when the file could not be written.
+     * Stores a change and makes it live. Returns false (after telling the commander) when it could not be stored.
+     * <p>
+     * WHY the registry is read back rather than patched: the database gives a new command its id, and the set every
+     * part of the app runs from must be exactly what is stored.
      */
-    private boolean persistAndRefresh(List<CustomCommandDefinition> customCommands) {
-        if (!customCommandRepository.trySave(customCommands)) {
+    private boolean store(Runnable change) {
+        try {
+            change.run();
+        } catch (RuntimeException e) {
+            log.error("Could not store a custom command change", e);
             HudConfirmDialog.info(this, getText("actions.customCommands.title"),
-                    getText("actions.customCommands.save.error", AppPaths.CUSTOM_COMMANDS_FILE_NAME), getText("button.close"));
+                    getText("actions.customCommands.save.error"), getText("button.close"));
             return false;
         }
-        CustomCommandRegistry.getInstance().replaceCustomCommands(customCommands);
+        CustomCommandRegistry.getInstance().reload();
         CommandHandlerFactory.getInstance().refreshCustomCommandHandlers();
         initData();
         return true;
@@ -561,7 +607,20 @@ public class CustomCommandsTabPanel extends JPanel {
         table.getColumnModel().getColumn(1).setPreferredWidth(520);
     }
 
-    private record CustomCommandRow(CommandCatalogEntry entry, CustomCommandDefinition customCommand) {
+    /**
+     * @param attention why the command needs the commander; empty when it does not
+     */
+    private record CustomCommandRow(CommandCatalogEntry entry, CustomCommandDefinition customCommand,
+                                    List<CustomCommandAttention.Reason> attention) {
+        private boolean needsAttention() {
+            return !attention.isEmpty();
+        }
+
+        /** The first reason, which the row shows in place of its phrases. The editor lists them all. */
+        private String attentionText() {
+            return CustomCommandAttentionText.reason(attention.getFirst());
+        }
+
         private List<String> phrases() {
             return AiActionLocalizations.splitPhraseGroup(customCommand.getPhrases());
         }
@@ -697,7 +756,19 @@ public class CustomCommandsTabPanel extends JPanel {
             String text = String.valueOf(value);
             label.setText(text);
             label.setToolTipText(text);
+            // WHY not on the selected row: it is drawn in the accent fill, which the selected-text colour is made for.
+            if (value instanceof AttentionCell && !isSelected) {
+                label.setForeground(HudPalette.HUD_COLOR_ROLE_WARNING);
+            }
             return label;
+        }
+    }
+
+    /** The phrases cell of a command that needs attention: the reason, drawn in the warning colour. */
+    private record AttentionCell(String text) {
+        @Override
+        public String toString() {
+            return text;
         }
     }
 
@@ -711,17 +782,17 @@ public class CustomCommandsTabPanel extends JPanel {
     private final class SearchDocumentListener implements DocumentListener {
         @Override
         public void insertUpdate(DocumentEvent e) {
-            initData();
+            applySearch();
         }
 
         @Override
         public void removeUpdate(DocumentEvent e) {
-            initData();
+            applySearch();
         }
 
         @Override
         public void changedUpdate(DocumentEvent e) {
-            initData();
+            applySearch();
         }
     }
 

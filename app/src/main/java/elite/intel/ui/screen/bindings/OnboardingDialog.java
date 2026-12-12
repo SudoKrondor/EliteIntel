@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.devices.DeviceNames;
 import elite.intel.bindforge.devices.IdentityQuestions;
 import elite.intel.bindforge.devices.MyDevice;
@@ -33,7 +34,7 @@ import static elite.intel.ui.theme.AppTheme.*;
  * <p>
  * Labels are not asked for: they are generated, and renamed later in the Device Editor.
  */
-final class OnboardingDialog extends JDialog {
+final class OnboardingDialog extends HudDialog {
 
     /**
      * The body's width. Every long line - a controller's full product string, the move notice carrying a name of up to

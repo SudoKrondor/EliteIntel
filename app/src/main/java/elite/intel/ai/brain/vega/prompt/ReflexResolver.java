@@ -164,7 +164,9 @@ public final class ReflexResolver {
      */
     private static Set<String> spokenWords() {
         Set<String> authored = AliasVocabulary.forCurrentLanguage();
-        List<CustomCommandDefinition> macros = CustomCommandRegistry.getInstance().getCustomCommands();
+        // WHY all, parked ones too: a parked command's phrase is still one the commander may say, and repairing it
+        // onto a built-in alias would run a command they never asked for.
+        List<CustomCommandDefinition> macros = CustomCommandRegistry.getInstance().all();
         if (macros.isEmpty()) {
             return authored;
         }

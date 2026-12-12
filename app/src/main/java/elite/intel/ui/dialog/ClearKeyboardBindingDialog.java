@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.io.KeyBindingsParser;
 import elite.intel.bindforge.model.BindingSlotType;
 import elite.intel.ui.support.BindingSlotDisplayFormatter;
@@ -31,7 +32,7 @@ import static elite.intel.ui.theme.HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT;
  * The caller answers later, on the EDT: a clear is a change to the edits not applied, which runs off the EDT
  * (Storage S5). Both buttons stay dimmed until it does.
  */
-public class ClearKeyboardBindingDialog extends JDialog {
+public class ClearKeyboardBindingDialog extends HudDialog {
 
     /**
      * Clears one slot's keyboard binding and reports the row's state after the attempt, by calling {@code done} on

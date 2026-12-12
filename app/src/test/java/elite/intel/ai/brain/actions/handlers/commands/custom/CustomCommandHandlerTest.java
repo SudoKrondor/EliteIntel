@@ -1,7 +1,6 @@
 package elite.intel.ai.brain.actions.handlers.commands.custom;
 
 import com.google.common.eventbus.Subscribe;
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import elite.intel.ai.hands.KeyBindingExecutor;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
@@ -20,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CustomCommandHandlerTest {
 
-    private static final Gson GSON = new Gson();
     /**
      * Stands in for the live UI reset, which reads the game's Status and would send UI_Back presses.
      */
@@ -460,7 +458,8 @@ class CustomCommandHandlerTest {
     }
 
     private CustomCommandDefinition deserialize(String json) {
-        return GSON.fromJson(json, CustomCommandDefinition.class);
+        // The file format's reader: an old file's "id" stands in for a missing "actionKey".
+        return CustomCommandExportImportService.parse("[" + json + "]").getFirst();
     }
 
     // --- test doubles ---

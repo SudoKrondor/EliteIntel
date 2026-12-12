@@ -1,5 +1,6 @@
 package elite.intel.ui.overlay;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.dialog.HudColorChooserDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudForms;
@@ -32,7 +33,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * Being modal costs the live preview nothing: the overlay is another process, so
  * it keeps repainting behind the veil, and the header drags this window off it.
  */
-public class HudOverlaySettingsDialog extends JDialog {
+public class HudOverlaySettingsDialog extends HudDialog {
 
     private static final int ALPHA_MIN = 0;
     private static final int ALPHA_MAX = 100;

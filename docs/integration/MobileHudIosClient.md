@@ -11,7 +11,7 @@ What we do provide:
   should work, and this guide adds nothing to it.
 - **The test fixtures**, [`mobile-hud-fixtures/`](mobile-hud-fixtures/): every message as a JSON file. Our desktop and
   Android tests read the same files, so a parser that passes them parses what the PC sends.
-- **The Android app as a working reference**, in `android/` (Kotlin, MIT licence like the rest of this repository).
+- **The Android app as a working reference**, in `android/` (Kotlin, GPL-3.0 like the rest of this repository).
   How it looks and behaves is in [../MOBILE_HUD.md](../MOBILE_HUD.md). You do not have to copy it; it shows one way
   that works.
 - **A demo server** that needs no game (see [Testing without the game](#testing-without-the-game)).
@@ -143,7 +143,7 @@ their safety.
   and keeps the background true black (see [OLED burn-in](../MOBILE_HUD.md#oled-burn-in)).
 - **The PC's language.** Use `hud.welcome`'s `language` for your own words, not the phone's, so the phone and the PC
   agree. The cards already arrive in it. The Android app's own strings, in all nine languages, are in
-  `android/app/src/main/res/values-*/strings.xml`, MIT licensed. Keep European (`PT`) and Brazilian (`PTBZ`)
+  `android/app/src/main/res/values-*/strings.xml`, GPL-3.0 licensed. Keep European (`PT`) and Brazilian (`PTBZ`)
   Portuguese apart.
 - **Say why the link is down.** The table in [Signal lost, and why](../MOBILE_HUD.md#signal-lost-and-why) and the
   close codes in the protocol's [Refusals](MobileHudProtocol.md#refusals) say what to tell the user for each cause. A

@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.bindforge.devicefiles.FrontierStockButtonMaps;
 import elite.intel.bindforge.devicefiles.FrontierStockDevices;
@@ -68,7 +69,7 @@ import static elite.intel.ui.theme.AppTheme.*;
  * ({@link DeviceEditorLights}). The dialog never changes tab for an input: a box lights only where the user is
  * looking.
  */
-final class DeviceEditorDialog extends JDialog {
+final class DeviceEditorDialog extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(DeviceEditorDialog.class);
 

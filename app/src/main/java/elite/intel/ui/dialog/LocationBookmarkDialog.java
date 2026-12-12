@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.gameapi.bookmarks.LocationBookmark;
 import elite.intel.ui.overlay.LocationBookmarkCard;
 import elite.intel.ui.theme.AppTheme;
@@ -21,7 +22,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * The field opens on what the overlay shows today. Saving it unchanged, or clearing it, leaves the bookmark
  * unrenamed, so it keeps following the app language for its coordinates and VEGA keeps naming the place.
  */
-public final class LocationBookmarkDialog extends JDialog {
+public final class LocationBookmarkDialog extends HudDialog {
 
     private final LocationBookmark bookmark;
     private final JTextField nameField = AppTheme.makeTextField();

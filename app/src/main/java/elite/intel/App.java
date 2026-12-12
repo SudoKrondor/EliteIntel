@@ -86,9 +86,11 @@ public class App {
         StartupBackup.getInstance().startInBackground();
         // Before anything builds an LLM client or the settings tab reads the provider.
         LlmProviderUpgrade.run();
-        CustomCommandRegistry.getInstance().load();
         CommandRegistry.getInstance().load();
         QueryRegistry.getInstance().load();
+        // WHY after the built-in registries: moving an older version's commands file parks a command whose key is a
+        // built-in command's id, and the built-in ids are only known once those registries have loaded.
+        CustomCommandRegistry.getInstance().moveLegacyFileAndLoad();
         MemoryFactSourceRegistry.getInstance().load();
         // Warm the ship-make cache off the EDT so the fleet table never triggers the first DB read while painting.
         ShipMakeManager.getInstance();

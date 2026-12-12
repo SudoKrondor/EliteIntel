@@ -13,6 +13,10 @@ import java.awt.*;
 public class HudButton extends JButton {
 
     private final boolean primary;
+    private final HudClickEffect clickEffect = new HudClickEffect(this);
+    // WHY not the square field pickers: their primary fill is a field affordance, not a choice the screen offers.
+    private final HudPrimaryPulse primaryPulse = HudPrimaryPulse.attach(this, () -> isPrimaryChoice());
+    private boolean wasPressed;
 
     /** When > 0, the button uses a fixed square footprint instead of the default action sizing. */
     private int squareSide = 0;
@@ -39,6 +43,14 @@ public class HudButton extends JButton {
         if (!primary) {
             getModel().addChangeListener(e -> setForeground(getModel().isPressed() ? HudPalette.HUD_COLOR_ROLE_SELECTED_TEXT : HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION));
         }
+        getModel().addChangeListener(e -> playOnPress());
+    }
+
+    /** Plays the click flourish (§14) the moment the button goes down, by mouse or keyboard. */
+    private void playOnPress() {
+        boolean pressed = getModel().isPressed();
+        if (pressed && !wasPressed) clickEffect.start();
+        wasPressed = pressed;
     }
 
     /**
@@ -51,6 +63,10 @@ public class HudButton extends JButton {
         // Drop the wide text-button insets so the glyph/label centres in the square footprint.
         setBorder(side > 0 ? BorderFactory.createEmptyBorder() : BorderFactory.createEmptyBorder(4, 14, 4, 14));
         revalidate();
+    }
+
+    private boolean isPrimaryChoice() {
+        return primary && squareSide == 0;
     }
 
     @Override
@@ -88,8 +104,11 @@ public class HudButton extends JButton {
                 g2.drawRect(0, 0, w - 1, h - 1);
             } else if (primary) {
                 paintPrimary(g2, w, h, model);
+                primaryPulse.paint(g2, w, h);
+                clickEffect.paint(g2, w, h, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT);
             } else {
                 paintSecondary(g2, w, h, model);
+                clickEffect.paint(g2, w, h, HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION);
             }
         } finally {
             g2.dispose();

@@ -1,6 +1,7 @@
 package elite.intel.ai.brain.vega.llm;
 
 import elite.intel.ai.LlmProviderResolver;
+import elite.intel.ai.brain.actions.handlers.commands.custom.ActionKeySimilarity;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandKeyDeriver;
 import elite.intel.ai.brain.vega.model.llm.*;
 import org.apache.logging.log4j.LogManager;
@@ -8,6 +9,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -59,7 +61,8 @@ public final class CustomCommandKeyGenerator {
      * Generates a unique English action key for {@code phrases}.
      *
      * @param phrases   the command's comma-separated trigger phrases (the colloquial meanings), any language
-     * @param takenKeys action keys already used by other commands; the result is never one of them
+     * @param takenKeys action keys already used by other commands and by the built-in ones; the result is never one
+     *                  of them, nor {@linkplain ActionKeySimilarity almost the same} as one
      * @return a routing-safe, unique English snake_case key
      * @throws KeyGenerationException when no cloud provider is selected, the model does not respond in
      *                                time, it returns nothing usable, or it names an intent another command
@@ -125,19 +128,17 @@ public final class CustomCommandKeyGenerator {
             log.warn("Action-key generation produced no usable key from model output: {}", raw);
             throw new KeyGenerationException("The language model did not return a usable key. Please try again.");
         }
-        // WHY refuse rather than suffix: the model named these phrases' intent exactly as it named another
-        // command's, so the router cannot tell them apart either. An "open_comms_2" beside "open_comms" is a
+        // WHY refuse rather than suffix: the model named these phrases' intent as it named another command's, word
+        // for word or in all but filler words and order, so the router cannot tell them apart either. An "open_comms_2" beside "open_comms" is a
         // sibling tool that defeats the reflex and leaves the model to pick one at random - most often a
         // duplicated command whose phrases were only lightly edited.
-        if (isTaken(base, takenKeys)) {
-            throw new KeyGenerationException("These phrases describe the same command as the existing '" + base
+        Optional<String> taken = takenKeys == null ? Optional.empty()
+                : ActionKeySimilarity.firstNearlySame(base, takenKeys);
+        if (taken.isPresent()) {
+            throw new KeyGenerationException("These phrases describe the same command as the existing '" + taken.get()
                     + "'. Reword them to say what this command does differently.");
         }
         return base;
-    }
-
-    private static boolean isTaken(String key, Collection<String> takenKeys) {
-        return takenKeys != null && takenKeys.stream().anyMatch(key::equalsIgnoreCase);
     }
 
     /**

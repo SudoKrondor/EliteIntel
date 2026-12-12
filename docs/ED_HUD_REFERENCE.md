@@ -26,7 +26,7 @@ for the
 
 **The theme layer (`elite.intel.ui.theme`) is the source of truth, split by role:**
 `HudPalette` holds the tokens (colours, metrics, `HUD_FONT_*` font roles); `HudGlyphs` holds the glyph and icon primitives (`paintHud*`, `*Icon`, `scaledIcon`/`tintIcon`/`dimIcon`); `HudForms` holds the GridBag form helpers (`baseGbc`/`addLabel`/`addField`/…); `AppTheme` holds the component and border factories, the stylers,
-`hudModalScaffold` and `applyDarkPalette`. The other `ui` layers: `widget` (HUD components),
+`hudModalScaffold` and `applyDarkPalette`. The other `ui` layers: `motion` (the animation clock, §14), `widget` (HUD components),
 `screen`/`dialog` (screens and modals), `render` (table renderers), `support`, `controller`,
 `telemetry`, `event`, `i18n`.
 
@@ -37,7 +37,7 @@ for the
 ## 0. General principles
 
 1. **Dark background, thin lines, no
-   depth.** A flat style ("Flat 2.0"). No gradients, shadows or rounded "pills". Frames are thin straight lines.
+   depth.** A flat style ("Flat 2.0"). No gradients, shadows or rounded "pills". Frames are thin straight lines. The one exception is motion (§14): the light running along a window frame's top line.
 2. **Colour carries
    meaning.** Cyan is the accent: what is active, selected or can be acted on. The palette follows 60-30-10 (dark blue-grey surfaces, cool grey lines and text, one accent), so a value at rest is neutral text, not accent. State is expressed by a CHANGE of colour (green/blue/red), not by an icon or a pill fill.
 3. **Caps plus letter-spacing.** Labels, titles and values are uppercase; section titles carry light letter-spacing.
@@ -132,7 +132,7 @@ References: Station Services (shortcuts), Ship Functions (toggles).
 
 -
 **Rest:** `HUD_COLOR_ROLE_PRIMARY_ACTION` text on `HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND`, outlined `HUD_COLOR_ROLE_CONTROL_DECORATION`.
-- **Pressed:** inverted `HUD_COLOR_ROLE_ACCENT_FILL`+`HUD_COLOR_ROLE_SELECTED_TEXT`, only while held.
+- **Pressed:** inverted `HUD_COLOR_ROLE_ACCENT_FILL`+`HUD_COLOR_ROLE_SELECTED_TEXT`, only while held. The press also plays the click flourish (§14).
 - **Hover:** `HUD_COLOR_ROLE_TABLE_CELL_HOVER_BACKGROUND`.
   **Disabled:** `HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND` + `HUD_COLOR_ROLE_DISABLED` + a `HUD_COLOR_ROLE_SECONDARY_BORDER` outline.
 
@@ -455,6 +455,8 @@ Anchors:** assembly is ONLY `AppTheme.hudModalScaffold(HudModalSpec)` (§10.1). 
 
 The OS system title bar breaks §0.1/§10 → `setUndecorated(true)` plus a custom HUD header.
 
+**A dialog's window is a `HudDialog`** (never a bare `JDialog`): its `dispose()` plays the fold (§14) before the window goes.
+
 **Assembly goes ONLY through the single
 scaffold.** `AppTheme.hudModalScaffold(HudModalSpec)` returns a wrapper `JPanel` for `setContentPane`. It is composition, NOT a base class. `HudDialogHeader` and
 `HudFooter`/`hudFooterBorder()` are the scaffold's INTERNALS and are not laid out directly in windows.
@@ -484,8 +486,8 @@ and the header rail `HUD_COLOR_ROLE_PRIMARY_ACTION` — three lines of different
 
 **The window
 frame** is `HUD_COLOR_ROLE_DIALOG_FRAME_BORDER` at `HUD_BORDER_THICKNESS_ACCENT`. NOT `HUD_COLOR_ROLE_PRIMARY_ACTION`
-(it competes with the header rail), NOT `HUD_COLOR_ROLE_CONTROL_DECORATION` at 1px (it merges at the corners). A `MatteBorder`
-on the scaffold wrapper. Drag by the header; the close × intercepts its own events.
+(it competes with the header rail), NOT `HUD_COLOR_ROLE_CONTROL_DECORATION` at 1px (it merges at the corners). A `HudFrameBorder`
+on the scaffold wrapper, the same frame the main window wears, with the running light on its top line (§14). Drag by the header; the close × intercepts its own events.
 
 **The
 scrim** is a `HUD_COLOR_ROLE_MODAL_SCRIM` veil on the owner window's `glassPane`. It is set before showing and removed on close. The scaffold does NOT orchestrate the scrim — that happens outside through `runWithModalScrim(owner,
@@ -613,6 +615,19 @@ A component that carries its own background or foreground marks itself with an o
 - A pattern needed on more than one screen belongs in the HUD layer.
 
 ---
+
+## 14. Motion
+
+The app moves only where motion says something, and never while the commander is elsewhere.
+
+- **One clock.** Every animation runs on `HudMotion.shared()`. It ticks (about 60 a second) only while one of Elite Intel's own windows is the active window and something animates. While the game, or any other program, has the focus, nothing is drawn. When the clock stops, each animation paints itself at rest once: a light never freezes half way.
+- **Repaint what moved.** An animation repaints the strip or the control it changes, never the whole window.
+- **The running light** (`HudFrameBorder`). A short `HUD_COLOR_ROLE_PRIMARY_ACTION` light, faded at both ends, crosses the top line of the window frame from left to right, one pass every six seconds whatever the width. It is on the main window and every dialog built with the scaffold (§10.1). At rest the frame is the plain `HUD_COLOR_ROLE_DIALOG_FRAME_BORDER` line.
+- **Windows open and close like a panel** (`HudUnfoldingFrame`: the scaffold's wrapper in every `HudDialog`, and the main window's shell). Opening: a bright `HUD_COLOR_ROLE_PRIMARY_ACTION` line draws outward from the centre, then the panel unfolds up and down from it, its edges fading into the frame as it opens (under half a second). The window is cut to the shape of the open part, so what is behind shows round it; it is never made see-through, which flickered on Linux. A window that cannot be shaped - the main window on Windows, which keeps the system's own frame - opens and closes at once, and the system's own animation plays instead. The main window unfolds at startup and folds when the commander closes it (not on a relaunch or shutdown). Closing runs the same backwards, faster; the window is disposed when the fold ends, and takes no clicks and no default-button Enter until then. It is drawn inside the window, so a window manager's own open/close effect (KWin's, for one) plays on top of it.
+- **Lit buttons breathe** (`HudPrimaryPulse`, on `HudButton`). An enabled primary button - the choice the screen offers: New, Save, Apply once there are edits to apply - has its fill fade to `HUD_COLOR_ROLE_APPLICATION_BACKGROUND` and back once every two seconds; the frame and label stay. Every lit button on screen breathes in step. Not while pressed or disabled, not on subtle buttons, and not on the square field pickers (§4).
+- **The click flourish** (`HudClickEffect`, on `HudButton`). It starts on the press, by mouse or keyboard, so it comes from the button's centre, not the pointer: a ring rippling out to the corners (`HUD_COLOR_ROLE_BUTTON_TEXT` on a primary button, `HUD_COLOR_ROLE_PRIMARY_ACTION` on a subtle one). (A quick double flash was tried beside it, and the ripple chosen.)
+
+**→ Anchors:** `HudMotion.shared()`, `HudMotion.Animation`; `HudFrameBorder.create(holder, thickness, color)`; `HudUnfoldingFrame`, `HudDialog`; `HudPrimaryPulse`; `HudClickEffect`.
 
 ## Appendix: the Commander block
 

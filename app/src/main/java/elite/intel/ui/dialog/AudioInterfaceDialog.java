@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.event.RestartEarsEvent;
@@ -19,7 +20,7 @@ import static elite.intel.ui.theme.AppTheme.*;
 import static elite.intel.ui.theme.HudForms.baseGbc;
 import static elite.intel.ui.theme.HudForms.sizeFieldLabel;
 
-public class AudioInterfaceDialog extends JDialog {
+public class AudioInterfaceDialog extends HudDialog {
 
     public AudioInterfaceDialog(Component parent) {
         super(SwingUtilities.getWindowAncestor(parent), getText("audio.devices.title"), ModalityType.APPLICATION_MODAL);

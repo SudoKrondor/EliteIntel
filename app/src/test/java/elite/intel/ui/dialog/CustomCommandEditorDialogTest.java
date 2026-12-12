@@ -9,6 +9,7 @@ import java.util.List;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Covers {@link CustomCommandEditorDialog#normalizePhrases}, the guarantee that however a commander
@@ -69,12 +70,12 @@ class CustomCommandEditorDialogTest {
                 new CustomCommandStep(CustomCommandStep.Type.RAW_KEY, null, 0, null, "KEY_ENTER", null),
                 new CustomCommandStep(CustomCommandStep.Type.TYPE_TEXT, null, 0, "@VEGA "));
         CustomCommandDefinition source = new CustomCommandDefinition(
-                "3c8aa017-c37c-4058-8aa2-0f8515e419f4", "talk_at_vega", "Talk at Vega", "Opens comms and addresses VEGA", "talk at vega", steps);
+                7L, "talk_at_vega", "Talk at Vega", "Opens comms and addresses VEGA", "talk at vega", steps);
 
         CustomCommandDefinition draft = CustomCommandEditorDialog.duplicateDraft(source);
 
-        assertEquals("", draft.getId());
-        assertEquals("", draft.getActionKey());
+        assertNull(draft.getId());
+        assertNull(draft.getActionKey());
         assertEquals(getText("actions.customCommands.editor.copyName", "Talk at Vega"), draft.getName());
         assertEquals("", draft.getDescription());
         assertEquals("", draft.getPhrases());

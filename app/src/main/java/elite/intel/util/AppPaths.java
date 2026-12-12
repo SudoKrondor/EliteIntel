@@ -11,7 +11,11 @@ import java.util.Locale;
 
 public final class AppPaths {
 
-    public static final String CUSTOM_COMMANDS_FILE_NAME = "custom_commands.json";
+    /**
+     * The commands file V1.1 and V1.2 kept. Custom commands live in the database since V2.0, so nothing writes this
+     * name: it is read once, to move them in ({@code LegacyCustomCommandMove}).
+     */
+    public static final String LEGACY_CUSTOM_COMMANDS_FILE_NAME = "custom_commands.json";
 
     private static Path APP_DIR;
 
@@ -41,16 +45,20 @@ public final class AppPaths {
         return dbDir.resolve("database.db");
     }
 
-    /** Returns the custom command JSON file path, creating the custom command data directory if needed. */
-    public static Path getCustomCommandsFilePath() throws IOException {
+    /**
+     * Returns the path of the commands file older versions kept, creating the custom command data directory if needed.
+     * Custom commands live in the database now; the file is read once, to move them in
+     * ({@code LegacyCustomCommandMove}), and then renamed aside.
+     */
+    public static Path getLegacyCustomCommandsFilePath() throws IOException {
         Path dir = getAppDataBase().resolve("elite-intel/custom-commands");
         Files.createDirectories(dir);
-        return dir.resolve(CUSTOM_COMMANDS_FILE_NAME);
+        return dir.resolve(LEGACY_CUSTOM_COMMANDS_FILE_NAME);
     }
 
     /**
-     * Returns the directory for durable, timestamped custom-command backups written before a
-     * destructive import replaces the current set, creating it if needed.
+     * Returns the directory for durable, timestamped custom-command backups written before an import or a restore
+     * changes the set, creating it if needed.
      */
     public static Path getCustomCommandsBackupDir() throws IOException {
         Path dir = getAppDataBase().resolve("elite-intel/custom-commands/backups");

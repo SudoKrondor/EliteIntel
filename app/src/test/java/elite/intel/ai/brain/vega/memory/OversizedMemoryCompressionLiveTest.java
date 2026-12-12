@@ -5,6 +5,7 @@ import elite.intel.ai.brain.vega.llm.LlmGateway;
 import elite.intel.ai.brain.vega.llm.VegaLlmGatewayFactory;
 import elite.intel.ai.brain.vega.model.memory.MemoryRecord;
 import elite.intel.db.util.Database;
+import elite.intel.db.util.LiveTestDatabase;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import elite.intel.util.Cypher;
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class OversizedMemoryCompressionLiveTest {
 
     @Test
-    void liveModelStoresBoundedTradeRouteGistWithoutReasoningLeak() {
+    void liveModelStoresBoundedTradeRouteGistWithoutReasoningLeak() throws Exception {
+        LiveTestDatabase.useSnapshot(); // the run's writes go to a copy, never the developer's own database
         Cypher.initializeKey();
         Database.init().close();
         SystemSession session = SystemSession.getInstance();
