@@ -36,10 +36,6 @@ réseau, pendant que le jeu tourne sur votre PC de jeu, qui ne supporte alors pl
 
 ---
 
-[[youtube:2HGFmlZGK1g]]
-
----
-
 ### Étape 1 – Installer LM Studio
 
 ```shell

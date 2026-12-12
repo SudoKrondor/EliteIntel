@@ -112,13 +112,6 @@ d&#39;émettre un appel d&#39;outil ne peut pas piloter l&#39;application, aussi
 Voir <a href="installing-local-llms.html">Choisir votre LLM</a>.</p>
 </blockquote>
 <hr>
-<p>Tutoriel vidéo très détaillé par @DawnTreaderToolsoftheElite </p>
-<blockquote>
-<p><strong>Note :</strong> La vidéo montre d&#39;anciennes versions de LM Studio et d&#39;Elite Intel. Là où elle diffère des étapes ci-dessous, suivez les étapes ci-dessous.</p>
-</blockquote>
-<div class="yt-embed"><a class="yt" href="https://www.youtube.com/watch?v=F5RgRRePrTo" data-id="F5RgRRePrTo" style="background-image:url('https://i.ytimg.com/vi/F5RgRRePrTo/hqdefault.jpg')" aria-label="Lire la vidéo"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
-
-<hr>
 <h3 id="étape-1--installer-lm-studio">Étape 1 – Installer LM Studio<a class="anchor" href="#étape-1--installer-lm-studio" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Ouvrez <strong>PowerShell</strong> et exécutez :</p>
 <pre><code class="language-powershell">irm https://lmstudio.ai/install.ps1 | iex
@@ -167,43 +160,43 @@ lms server start --bind 0.0.0.0
 <pre><code class="language-powershell">lms server stop
 </code></pre>
 <blockquote>
-<p>⚠️ <strong>Important :</strong> Le serveur LM Studio ne <strong>survit pas</strong> aux redémarrages. Exécutez à nouveau les trois commandes de l&#39;étape 3 après chaque redémarrage, ou utilisez l&#39;une des options de démarrage automatique ci-dessous.</p>
+<p>⚠️ <strong>Important :</strong> Le serveur LM Studio ne <strong>survit pas</strong> aux redémarrages. Exécutez à nouveau les trois commandes de l&#39;étape 3 après chaque redémarrage, ou configurez le démarrage automatique de l&#39;étape 4.</p>
 </blockquote>
 <hr>
 <h3 id="étape-4--optionnel-démarrage-automatique-au-démarrage">Étape 4 – (Optionnel) Démarrage automatique au démarrage<a class="anchor" href="#étape-4--optionnel-démarrage-automatique-au-démarrage" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>Deux options sont disponibles pour maintenir le serveur en fonctionnement après les redémarrages. Si vous avez suivi l&#39;étape 1, utilisez l&#39;<strong>option A</strong>. L&#39;option B ne concerne que ceux qui ont aussi installé l&#39;application de bureau LM Studio.</p>
-<h4>Option A – Planificateur de tâches (sans application de bureau)</h4>
-<p>Enregistrez d&#39;abord ce script sous <code>start-lmstudio.ps1</code> dans un emplacement permanent (par ex. <code>C:\Scripts\</code>) :</p>
-<pre><code class="language-powershell">$lms = &quot;$env:USERPROFILE\.lmstudio\bin\lms.exe&quot;
+<p>Pour que le serveur reste disponible après un redémarrage, enregistrez une tâche planifiée qui exécute les commandes de l&#39;étape 3 à chaque ouverture de session. Exécutez tout ce qui suit dans <strong>PowerShell</strong>.</p>
+<p>Créez d&#39;abord le script de démarrage :</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force -Path C:\Scripts | Out-Null
+@&#39;
+$lms = &quot;$env:USERPROFILE\.lmstudio\bin\lms.exe&quot;
 &amp; $lms daemon up
 &amp; $lms load google/gemma-4-e4b --yes --context-length 8192 --gpu max
 &amp; $lms server start --bind 0.0.0.0
+&#39;@ | Set-Content -Path C:\Scripts\start-lmstudio.ps1
 </code></pre>
-<p>Il démarre le serveur d&#39;arrière-plan, charge le modèle avec les réglages dont Elite Intel a besoin et démarre le serveur d&#39;inférence : les trois mêmes commandes qu&#39;à l&#39;étape 3.</p>
-<p>Créez ensuite la tâche :</p>
-<ol>
-<li>Appuyez sur <strong>Win + R</strong>, tapez <code>taskschd.msc</code>, appuyez sur Entrée.</li>
-<li>Cliquez sur <strong>Créer une tâche</strong> dans le panneau de droite.</li>
-<li><strong>Onglet Général</strong> : Nommez-la <code>LM Studio Server</code>. Laissez <strong>« Exécuter avec les privilèges les plus élevés »</strong> décoché : LM Studio n&#39;a pas besoin des droits d&#39;administrateur.</li>
-<li><strong>Onglet Déclencheurs</strong> : Cliquez sur Nouveau → <strong>« À la connexion »</strong> → OK.</li>
-<li><strong>Onglet Actions</strong> : Cliquez sur Nouveau → <strong>« Démarrer un programme »</strong>.<ul>
-<li>Programme/script : <code>powershell.exe</code></li>
-<li>Ajouter des arguments : <code>-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;C:\Scripts\start-lmstudio.ps1&quot;</code></li>
-</ul>
-</li>
-</ol>
-<p><code>-WindowStyle Hidden</code> évite qu&#39;une fenêtre de console reste ouverte à chaque connexion. Une fenêtre peut apparaître brièvement au démarrage du script.</p>
-<h4>Option B – Application de bureau</h4>
-<p>Cette option n&#39;est disponible que si l&#39;application de bureau LM Studio est installée. L&#39;étape 1 ne l&#39;installe pas.</p>
-<ol>
-<li>Ouvrez LM Studio et appuyez sur <strong>Ctrl + ,</strong> pour ouvrir les Paramètres.</li>
-<li>Cochez <strong>« Run LLM server on login »</strong>.</li>
-<li>Dans les paramètres du serveur, activez <strong>Serve on Local Network</strong>, pour que le PC de jeu puisse le joindre.</li>
-<li>Fermer l&#39;application la minimise dans la barre système et maintient le serveur en fonctionnement. Elle se restaure automatiquement à la prochaine connexion.</li>
-</ol>
+<p>Cela crée <code>C:\Scripts\start-lmstudio.ps1</code>. Il démarre le serveur d&#39;arrière-plan, charge le modèle avec les réglages dont Elite Intel a besoin et démarre le serveur d&#39;inférence : les trois mêmes commandes qu&#39;à l&#39;étape 3.</p>
+<p>Enregistrez ensuite la tâche :</p>
+<pre><code class="language-powershell">$me        = &quot;$env:USERDOMAIN\$env:USERNAME&quot;
+$action    = New-ScheduledTaskAction -Execute &quot;powershell.exe&quot; -Argument &#39;-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;C:\Scripts\start-lmstudio.ps1&quot;&#39;
+$trigger   = New-ScheduledTaskTrigger -AtLogOn -User $me
+$principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive
+Register-ScheduledTask -TaskName &quot;LM Studio Server&quot; -Action $action -Trigger $trigger -Principal $principal
+</code></pre>
+<p>La tâche s&#39;exécute sous votre compte, à l&#39;ouverture de session, sans droits d&#39;administrateur. <code>-WindowStyle Hidden</code> évite qu&#39;une fenêtre de console reste ouverte à chaque connexion. Une fenêtre peut apparaître brièvement au démarrage du script.</p>
 <blockquote>
-<p>⚠️ <strong>Longueur de contexte :</strong> Avec cette option, LM Studio ne charge le modèle qu&#39;à l&#39;arrivée de la première requête, avec les réglages <strong>par défaut</strong> du modèle au lieu du <code>--context-length 8192</code> de l&#39;étape 3. Ouvrez les réglages par défaut du modèle dans l&#39;application de bureau et réglez la <strong>longueur de contexte</strong> sur <strong>8192</strong>. Sinon, la fenêtre de contexte risque d&#39;être trop petite.</p>
+<p><strong>« Accès refusé » ?</strong> Sur certaines installations de Windows, seul un administrateur peut enregistrer une tâche.
+Ouvrez PowerShell avec <strong>Exécuter en tant qu&#39;administrateur</strong> et relancez les mêmes commandes. La tâche s&#39;exécute
+toujours sous votre compte, sans droits d&#39;administrateur.</p>
 </blockquote>
+<p>Pour la tester sans redémarrer, arrêtez ce que l&#39;étape 3 a lancé, puis exécutez la tâche :</p>
+<pre><code class="language-powershell">lms unload --all
+lms server stop
+Start-ScheduledTask -TaskName &quot;LM Studio Server&quot;
+</code></pre>
+<p>Au bout d&#39;une minute, vérifiez <code>http://LLM_PC_IP:1234/v1/models</code> depuis le PC de jeu, comme à l&#39;étape 3.</p>
+<p>Pour supprimer la tâche :</p>
+<pre><code class="language-powershell">Unregister-ScheduledTask -TaskName &quot;LM Studio Server&quot; -Confirm:$false
+</code></pre>
 <hr>
 <h3 id="étape-5--configurer-elite-intel">Étape 5 – Configurer Elite Intel<a class="anchor" href="#étape-5--configurer-elite-intel" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Sur le PC de jeu :</strong> Dans Elite Intel, ouvrez <strong>Services → Services IA</strong>. Sous <strong>Modèle de langage (LLM)</strong>, sélectionnez <strong>LMStudio</strong> :</p>

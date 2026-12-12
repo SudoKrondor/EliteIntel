@@ -36,14 +36,6 @@ deinem Netzwerk, während das Spiel auf deinem Spiele-PC läuft, der dann keiner
 
 ---
 
-Detailliertes (sehr detailliertes) Video-Tutorial von @DawnTreaderToolsoftheElite
-
-> **Hinweis:** Das Video zeigt ältere Versionen von LM Studio und Elite Intel. Wo es von den Schritten unten abweicht, folge den Schritten unten.
-
-[[youtube:F5RgRRePrTo]]
-
----
-
 ### Schritt 1 – LM Studio installieren
 
 Öffne **PowerShell** und führe aus:
@@ -125,49 +117,59 @@ Den Server stoppen:
 lms server stop
 ```
 
-> ⚠️ **Wichtig:** Der LM Studio-Server **überlebt keine Neustarts**. Führe die drei Befehle aus Schritt 3 nach jedem Neustart erneut aus oder verwende eine der Autostart-Optionen unten.
+> ⚠️ **Wichtig:** Der LM Studio-Server **überlebt keine Neustarts**. Führe die drei Befehle aus Schritt 3 nach jedem Neustart erneut aus oder richte den Autostart aus Schritt 4 ein.
 
 ---
 
 ### Schritt 4 – (Optional) Autostart beim Booten
 
-Zwei Optionen stehen zur Verfügung, um den Server über Neustarts hinweg am Laufen zu halten. Wenn du Schritt 1 gefolgt bist, verwende **Option A**. Option B gilt nur, wenn zusätzlich die LM Studio-Desktop-App installiert ist.
+Damit der Server nach einem Neustart wieder läuft, registriere eine geplante Aufgabe, die bei jeder Anmeldung die Befehle aus Schritt 3 ausführt. Führe alles Folgende in **PowerShell** aus.
 
-#### Option A – Aufgabenplanung (ohne Desktop-App)
-
-Speichere zuerst dieses Skript als `start-lmstudio.ps1` an einem dauerhaften Speicherort (z. B. `C:\Scripts\`):
+Erstelle zuerst das Startskript:
 
 ```powershell
+New-Item -ItemType Directory -Force -Path C:\Scripts | Out-Null
+@'
 $lms = "$env:USERPROFILE\.lmstudio\bin\lms.exe"
 & $lms daemon up
 & $lms load google/gemma-4-e4b --yes --context-length 8192 --gpu max
 & $lms server start --bind 0.0.0.0
+'@ | Set-Content -Path C:\Scripts\start-lmstudio.ps1
 ```
 
-Es startet den Hintergrundserver, lädt das Modell mit den Einstellungen, die Elite Intel braucht, und startet den Inferenzserver: dieselben drei Befehle wie in Schritt 3.
+Das legt `C:\Scripts\start-lmstudio.ps1` an. Es startet den Hintergrundserver, lädt das Modell mit den Einstellungen, die Elite Intel braucht, und startet den Inferenzserver: dieselben drei Befehle wie in Schritt 3.
 
-Dann die Aufgabe erstellen:
+Registriere dann die Aufgabe:
 
-1. **Win + R** drücken, `taskschd.msc` eingeben, Enter drücken.
-2. Im rechten Panel auf **Aufgabe erstellen** klicken.
-3. **Allgemein-Tab**: Als `LM Studio Server` benennen. **„Mit höchsten Privilegien ausführen"** nicht ankreuzen: LM Studio braucht keine Administratorrechte.
-4. **Trigger-Tab**: Neu klicken → **„Bei Anmeldung"** → OK.
-5. **Aktionen-Tab**: Neu klicken → **„Programm starten"**.
-   - Programm/Skript: `powershell.exe`
-   - Argumente hinzufügen: `-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Scripts\start-lmstudio.ps1"`
+```powershell
+$me        = "$env:USERDOMAIN\$env:USERNAME"
+$action    = New-ScheduledTaskAction -Execute "powershell.exe" -Argument '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Scripts\start-lmstudio.ps1"'
+$trigger   = New-ScheduledTaskTrigger -AtLogOn -User $me
+$principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive
+Register-ScheduledTask -TaskName "LM Studio Server" -Action $action -Trigger $trigger -Principal $principal
+```
 
-`-WindowStyle Hidden` verhindert, dass bei jeder Anmeldung ein Konsolenfenster offen bleibt. Beim Start des Skripts kann kurz ein Fenster aufblitzen.
+Die Aufgabe läuft unter deinem Konto, bei der Anmeldung, ohne Administratorrechte. `-WindowStyle Hidden` verhindert, dass bei jeder Anmeldung ein Konsolenfenster offen bleibt. Beim Start des Skripts kann kurz ein Fenster aufblitzen.
 
-#### Option B – Desktop-App
+> **„Zugriff verweigert"?** Bei manchen Windows-Installationen darf nur ein Administrator eine Aufgabe registrieren.
+> Öffne PowerShell mit **Als Administrator ausführen** und führe dieselben Befehle erneut aus. Die Aufgabe läuft
+> trotzdem unter deinem Konto, ohne Administratorrechte.
 
-Diese Option gibt es nur, wenn die LM Studio-Desktop-App installiert ist. Schritt 1 installiert sie nicht.
+Zum Testen ohne Neustart beende, was Schritt 3 gestartet hat, und starte dann die Aufgabe:
 
-1. LM Studio öffnen und **Ctrl + ,** drücken, um die Einstellungen zu öffnen.
-2. „**LLM-Server beim Login starten**" ankreuzen.
-3. Schalte in den Server-Einstellungen **Serve on Local Network** ein, damit der Spiele-PC ihn erreicht.
-4. Das Schließen der App minimiert sie in die Taskleiste und hält den Server am Laufen. Beim nächsten Login wird sie automatisch wiederhergestellt.
+```powershell
+lms unload --all
+lms server stop
+Start-ScheduledTask -TaskName "LM Studio Server"
+```
 
-> ⚠️ **Kontextlänge:** Bei dieser Option lädt LM Studio das Modell erst bei der ersten Anfrage, und zwar mit den **Standardeinstellungen** des Modells statt mit `--context-length 8192` aus Schritt 3. Öffne in der Desktop-App die Standardeinstellungen des Modells und setze die **Kontextlänge** auf **8192**. Sonst ist das Kontextfenster möglicherweise zu klein.
+Prüfe nach einer Minute `http://LLM_PC_IP:1234/v1/models` vom Spiele-PC aus, wie in Schritt 3.
+
+Zum Entfernen der Aufgabe:
+
+```powershell
+Unregister-ScheduledTask -TaskName "LM Studio Server" -Confirm:$false
+```
 
 ---
 

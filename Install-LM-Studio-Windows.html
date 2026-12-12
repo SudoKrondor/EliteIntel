@@ -110,13 +110,6 @@ useful.</li>
 a tool call cannot drive the app, however well it writes. See <a href="installing-local-llms.html">Choose your LLM</a>.</p>
 </blockquote>
 <hr>
-<p>Detailed (very detailed) Video tutorial by @DawnTreaderToolsoftheElite </p>
-<blockquote>
-<p><strong>Note:</strong> The video shows older versions of LM Studio and Elite Intel. Where it differs from the steps below, follow the steps below.</p>
-</blockquote>
-<div class="yt-embed"><a class="yt" href="https://www.youtube.com/watch?v=F5RgRRePrTo" data-id="F5RgRRePrTo" style="background-image:url('https://i.ytimg.com/vi/F5RgRRePrTo/hqdefault.jpg')" aria-label="Play the video"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
-
-<hr>
 <h3 id="step-1---install-lm-studio">Step 1 - Install LM Studio<a class="anchor" href="#step-1---install-lm-studio" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Open <strong>PowerShell</strong> and run:</p>
 <pre><code class="language-powershell">irm https://lmstudio.ai/install.ps1 | iex
@@ -166,43 +159,42 @@ inbound rule for TCP port 1234.</p>
 <pre><code class="language-powershell">lms server stop
 </code></pre>
 <blockquote>
-<p>⚠️ <strong>Important:</strong> The LM Studio server does <strong>not</strong> survive reboots. Run the three Step 3 commands again after each restart, or use one of the auto-start options below.</p>
+<p>⚠️ <strong>Important:</strong> The LM Studio server does <strong>not</strong> survive reboots. Run the three Step 3 commands again after each restart, or set up the auto-start in Step 4.</p>
 </blockquote>
 <hr>
 <h3 id="step-4---optional-auto-start-on-boot">Step 4 - (Optional) Auto-Start on Boot<a class="anchor" href="#step-4---optional-auto-start-on-boot" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>Two options are available to keep the server running across reboots. If you followed Step 1, use <strong>Option A</strong>. Option B is only for people who also have the LM Studio desktop app installed.</p>
-<h4>Option A - Task Scheduler (no desktop app needed)</h4>
-<p>First, save this script as <code>start-lmstudio.ps1</code> in a permanent location (e.g. <code>C:\Scripts\</code>):</p>
-<pre><code class="language-powershell">$lms = &quot;$env:USERPROFILE\.lmstudio\bin\lms.exe&quot;
+<p>To keep the server running across reboots, register a scheduled task that runs the Step 3 commands each time you log on. Run everything below in <strong>PowerShell</strong>.</p>
+<p>First, create the start script:</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force -Path C:\Scripts | Out-Null
+@&#39;
+$lms = &quot;$env:USERPROFILE\.lmstudio\bin\lms.exe&quot;
 &amp; $lms daemon up
 &amp; $lms load google/gemma-4-e4b --yes --context-length 8192 --gpu max
 &amp; $lms server start --bind 0.0.0.0
+&#39;@ | Set-Content -Path C:\Scripts\start-lmstudio.ps1
 </code></pre>
-<p>It starts the background server, loads the model with the settings Elite Intel needs, and starts the inference server: the same three commands as Step 3.</p>
-<p>Then create the task:</p>
-<ol>
-<li>Press <strong>Win + R</strong>, type <code>taskschd.msc</code>, press Enter.</li>
-<li>Click <strong>Create Task</strong> in the right panel.</li>
-<li><strong>General tab</strong>: Name it <code>LM Studio Server</code>. Leave <strong>&quot;Run with highest privileges&quot;</strong> unchecked: LM Studio does not need administrator rights.</li>
-<li><strong>Triggers tab</strong>: Click New → <strong>&quot;At log on&quot;</strong> → OK.</li>
-<li><strong>Actions tab</strong>: Click New → <strong>&quot;Start a program&quot;</strong>.<ul>
-<li>Program/script: <code>powershell.exe</code></li>
-<li>Add arguments: <code>-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;C:\Scripts\start-lmstudio.ps1&quot;</code></li>
-</ul>
-</li>
-</ol>
-<p><code>-WindowStyle Hidden</code> keeps a console window from staying open at every login. A window may flash briefly while the script starts.</p>
-<h4>Option B - Desktop App</h4>
-<p>This option is only available if the LM Studio desktop app is installed. Step 1 does not install it.</p>
-<ol>
-<li>Open LM Studio and press <strong>Ctrl + ,</strong> to open Settings.</li>
-<li>Check <strong>&quot;Run LLM server on login&quot;</strong>.</li>
-<li>In the server settings, turn on <strong>Serve on Local Network</strong>, so the gaming PC can reach it.</li>
-<li>Closing the app minimizes it to the system tray and keeps the server running. It restores automatically on next login.</li>
-</ol>
+<p>This writes <code>C:\Scripts\start-lmstudio.ps1</code>. It starts the background server, loads the model with the settings Elite Intel needs, and starts the inference server: the same three commands as Step 3.</p>
+<p>Then register the task:</p>
+<pre><code class="language-powershell">$me        = &quot;$env:USERDOMAIN\$env:USERNAME&quot;
+$action    = New-ScheduledTaskAction -Execute &quot;powershell.exe&quot; -Argument &#39;-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;C:\Scripts\start-lmstudio.ps1&quot;&#39;
+$trigger   = New-ScheduledTaskTrigger -AtLogOn -User $me
+$principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive
+Register-ScheduledTask -TaskName &quot;LM Studio Server&quot; -Action $action -Trigger $trigger -Principal $principal
+</code></pre>
+<p>The task runs as you, when you log on, without administrator rights. <code>-WindowStyle Hidden</code> keeps a console window from staying open at every login. A window may flash briefly while the script starts.</p>
 <blockquote>
-<p>⚠️ <strong>Context length:</strong> With this option, LM Studio loads the model only when the first request arrives, using the model&#39;s <strong>default</strong> settings instead of the <code>--context-length 8192</code> from Step 3. Open the model&#39;s default settings in the desktop app and set <strong>Context Length</strong> to <strong>8192</strong>. Otherwise the context window may be too small.</p>
+<p><strong>&quot;Access is denied&quot;?</strong> Some Windows setups only let an administrator register a task. Open PowerShell with
+<strong>Run as administrator</strong> and run the same commands again. The task still runs as you, without administrator rights.</p>
 </blockquote>
+<p>To test it without rebooting, stop what Step 3 started, then run the task:</p>
+<pre><code class="language-powershell">lms unload --all
+lms server stop
+Start-ScheduledTask -TaskName &quot;LM Studio Server&quot;
+</code></pre>
+<p>After a minute, check <code>http://LLM_PC_IP:1234/v1/models</code> from the gaming PC, as in Step 3.</p>
+<p>To remove the task:</p>
+<pre><code class="language-powershell">Unregister-ScheduledTask -TaskName &quot;LM Studio Server&quot; -Confirm:$false
+</code></pre>
 <hr>
 <h3 id="step-5---configure-elite-intel">Step 5 - Configure Elite Intel<a class="anchor" href="#step-5---configure-elite-intel" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>On the <strong>gaming PC</strong>, in Elite Intel, open <strong>Services → AI Services</strong>. Under <strong>Language Model (LLM)</strong>, select <strong>LMStudio Setup</strong>:</p>

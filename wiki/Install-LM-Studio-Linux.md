@@ -34,10 +34,6 @@ the game runs on your gaming PC, which then does no inference work at all.
 
 ---
 
-[[youtube:2HGFmlZGK1g]]
-
----
-
 ### Step 1 - Install LM Studio
 
 ```shell
