@@ -5,7 +5,6 @@ import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 
 import javax.swing.AbstractButton;
-import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
@@ -19,7 +18,8 @@ import java.util.List;
  * dialog's setContentPane(). Composition, not a base class.
  *
  * Assembles:
- *  - window frame: MatteBorder HUD_COLOR_ROLE_DIALOG_FRAME_BORDER, thickness HUD_BORDER_THICKNESS_ACCENT;
+ *  - window frame: HudUnfoldingFrame (unfolds on open, folds on HudDialog.dispose) bordered by HudFrameBorder
+ *    (HUD_COLOR_ROLE_DIALOG_FRAME_BORDER, HUD_BORDER_THICKNESS_ACCENT, the running light);
  *  - header HudDialogHeader(title, onClose) when title != null;
  *  - body inside side inset HUD_DIALOG_BODY_INSET (when scrollBody, wrapped in
  *    HudScrollPane with viewport bg overridden to HUD_COLOR_ROLE_DIALOG_BODY_BACKGROUND);
@@ -58,13 +58,11 @@ public final class HudModalScaffold {
         if (hasFooter) content.add(buildFooter(spec), BorderLayout.SOUTH);
 
         // --- wrapper (window frame) ---
-        JPanel wrapper = new JPanel(new BorderLayout());
+        JPanel wrapper = new HudUnfoldingFrame(new BorderLayout());
         wrapper.setOpaque(true);
         wrapper.setBackground(HudPalette.HUD_COLOR_ROLE_APPLICATION_BACKGROUND);
-        wrapper.setBorder(BorderFactory.createMatteBorder(
-                HudPalette.HUD_BORDER_THICKNESS_ACCENT, HudPalette.HUD_BORDER_THICKNESS_ACCENT,
-                HudPalette.HUD_BORDER_THICKNESS_ACCENT, HudPalette.HUD_BORDER_THICKNESS_ACCENT,
-                HudPalette.HUD_COLOR_ROLE_DIALOG_FRAME_BORDER));
+        wrapper.setBorder(HudFrameBorder.create(wrapper,
+                HudPalette.HUD_BORDER_THICKNESS_ACCENT, HudPalette.HUD_COLOR_ROLE_DIALOG_FRAME_BORDER));
 
         if (spec.title() != null) {
             wrapper.add(new HudDialogHeader(spec.title(), spec.onClose()), BorderLayout.NORTH);

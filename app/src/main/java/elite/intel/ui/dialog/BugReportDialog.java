@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -26,7 +27,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * into editing and posting. The report goes locked, straight to the team, and if sending fails the commander is told
  * where the locked copy is.
  */
-public final class BugReportDialog extends JDialog {
+public final class BugReportDialog extends HudDialog {
 
     /**
      * What the commander chose: to send the report, or to stop.

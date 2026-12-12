@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.db.managers.QuietedNoticesManager;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
@@ -25,7 +26,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * accident. {@link #confirmQuietable} and {@link #infoQuietable} carry a <em>"Don't show this again"</em> box in the
  * footer's middle, for a notice the user has read before (Storage S21).
  */
-public final class HudConfirmDialog extends JDialog {
+public final class HudConfirmDialog extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(HudConfirmDialog.class);
 

@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.devicefiles.DeviceEntry.HardwareId;
 import elite.intel.bindforge.devicefiles.LabelMerge;
 import elite.intel.bindforge.devicefiles.LabelMerge.Collision;
@@ -35,7 +36,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * It edits a copy of the answers, returned on Done, so Cancel changes nothing. A partial answer is returned as it is -
  * the caller says how many are left.
  */
-final class LabelMergeDialog extends JDialog {
+final class LabelMergeDialog extends HudDialog {
 
     private final LabelMerge merge;
     private final List<String> sides;

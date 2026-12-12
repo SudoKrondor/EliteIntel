@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.settings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.widget.HudModalSpec;
 
 
@@ -20,7 +21,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static elite.intel.ui.theme.HudPalette.*;
 
-public class SettingsPopup extends JDialog {
+public class SettingsPopup extends HudDialog {
 
     public SettingsPopup(Component parent, String title, List<SettingRow> rows) {
         this(parent, title, rows, null);

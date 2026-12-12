@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandStep;
 import elite.intel.ai.hands.KeyBindingExecutor;
 import elite.intel.bindforge.model.BindingModifier;
@@ -20,7 +21,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 /**
  * Modal editor for one custom command step.
  */
-public final class CustomCommandStepEditorDialog extends JDialog {
+public final class CustomCommandStepEditorDialog extends HudDialog {
 
     private static final int DIALOG_MIN_WIDTH = 760;
 

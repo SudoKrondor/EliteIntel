@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.devices.DeviceNames;
 import elite.intel.bindforge.storage.Create;
 import elite.intel.ui.theme.AppTheme;
@@ -27,7 +28,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * Writes nothing: the answer becomes an edit not applied. It opens by itself while the user has no binds file of their
  * own ({@link ApplyBar#offerCreateIfNeeded}), so its intro says why.
  */
-final class CreateDialog extends JDialog {
+final class CreateDialog extends HudDialog {
 
     /** What the user chose. */
     record Answer(Create.Factory factory, String name) {

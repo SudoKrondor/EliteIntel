@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService.ImportCandidate;
@@ -38,7 +39,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * file is shown greyed out with its reason and cannot be ticked. Only conflict-free entries are selectable,
  * start ticked, and are what the checkbox header toggles. Use {@link #showImportFlow} as the entry point.
  */
-public final class CustomCommandImportDialog extends JDialog {
+public final class CustomCommandImportDialog extends HudDialog {
 
     private final ImportTableModel tableModel;
     private List<CustomCommandDefinition> result;  // null = cancelled

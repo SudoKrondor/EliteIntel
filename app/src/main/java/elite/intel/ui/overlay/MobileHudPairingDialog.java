@@ -1,5 +1,6 @@
 package elite.intel.ui.overlay;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.mobilehud.MobileHudServer;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
@@ -19,7 +20,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * it withdraws the code. After a phone pairs, a new code is shown at once, so a second phone can pair without the
  * dialog being opened again.
  */
-final class MobileHudPairingDialog extends JDialog {
+final class MobileHudPairingDialog extends HudDialog {
 
     private static final int REFRESH_MS = 1000;
     /**

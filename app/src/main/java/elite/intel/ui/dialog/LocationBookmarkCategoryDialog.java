@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -17,7 +18,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * them out of the category they were in. Its text box is the same as the bookmark dialog's
  * ({@link LocationBookmarkCategoryField}).
  */
-public final class LocationBookmarkCategoryDialog extends JDialog {
+public final class LocationBookmarkCategoryDialog extends HudDialog {
 
     private final JTextField categoryField = LocationBookmarkCategoryField.create(null);
     private boolean saved;

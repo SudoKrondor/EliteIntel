@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandExportImportService;
 import elite.intel.ui.render.HudBooleanCellEditor;
@@ -35,7 +36,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * Parked commands (no action key) are never offered: nobody else could import them. When the commander has some,
  * a note above the table says how many were left out and why.
  */
-public final class CustomCommandExportDialog extends JDialog {
+public final class CustomCommandExportDialog extends HudDialog {
 
     private final ExportTableModel tableModel;
     private final int parkedLeftOut;

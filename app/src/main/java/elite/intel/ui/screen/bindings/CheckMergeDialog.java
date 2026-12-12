@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.model.BindingDisplayNames;
 import elite.intel.bindforge.storage.BindingsComparison.LineItem;
 import elite.intel.bindforge.storage.BindingsComparison.Side;
@@ -33,7 +34,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * <p>
  * It edits a copy of the answers, returned on Merge, so cancelling changes nothing.
  */
-final class CheckMergeDialog extends JDialog {
+final class CheckMergeDialog extends HudDialog {
 
     private static final int MAX_COLUMN_WIDTH = 300;
     private static final int MINE = 2;

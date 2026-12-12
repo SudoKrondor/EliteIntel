@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.HudModalSpec;
@@ -18,7 +19,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * The commander can also go on without one: a backup then leaves the API keys out, and a restore leaves them
  * behind. Both say so in the dialog, so nobody is surprised to type their keys again.
  */
-public final class AppDataPasswordDialog extends JDialog {
+public final class AppDataPasswordDialog extends HudDialog {
 
     /**
      * What the commander chose: a password, to go on without one, or to stop.

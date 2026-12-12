@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandAttention;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandDefinition;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandStep;
@@ -47,7 +48,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * and cannot be saved until Generate has given it a key of its own. Whatever the command needs attention for is
  * listed at the top.
  */
-public final class CustomCommandEditorDialog extends JDialog {
+public final class CustomCommandEditorDialog extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(CustomCommandEditorDialog.class);
 

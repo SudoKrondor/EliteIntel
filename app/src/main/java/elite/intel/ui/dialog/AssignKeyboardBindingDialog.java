@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.bindforge.devices.CaptureControllers;
 import elite.intel.bindforge.devices.ControllerCapture;
@@ -69,7 +70,7 @@ import static elite.intel.ui.theme.HudPalette.*;
  * The dialog only returns what changed; all file validation and XML writing remain in {@code BindingsWriter} -
  * the keyboard path for a keyboard edit of a keyboard or empty slot, the user-edit path for anything else.
  */
-public class AssignKeyboardBindingDialog extends JDialog {
+public class AssignKeyboardBindingDialog extends HudDialog {
     private static final Logger log = LogManager.getLogger(AssignKeyboardBindingDialog.class);
     /**
      * Wide enough for both cards to show UNDO and CLEAR with the swap between them, as a swap makes them do.

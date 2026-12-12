@@ -1,5 +1,6 @@
 package elite.intel.ui.dialog;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.gameapi.bookmarks.LocationBookmark;
 import elite.intel.gameapi.bookmarks.LocationBookmarkFile;
 import elite.intel.gameapi.bookmarks.LocationBookmarkFile.Candidate;
@@ -35,7 +36,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * duplicate and cannot be ticked; an entry that does not describe a place is shown as invalid, likewise.
  * Importing adds - it never replaces the list. Use {@link #showImportFlow} as the entry point.
  */
-public final class LocationBookmarkImportDialog extends JDialog {
+public final class LocationBookmarkImportDialog extends HudDialog {
 
     private final ImportTableModel tableModel;
     private List<LocationBookmark> result;  // null = cancelled

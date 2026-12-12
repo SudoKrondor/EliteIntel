@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.io.BindingsLoader.SplitChoice;
 import elite.intel.bindforge.model.BindingSection;
 import elite.intel.ui.dialog.HudConfirmDialog;
@@ -25,7 +26,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * General line's file is shown first, as it is listed first; nothing is chosen until USE is clicked - Enter chooses
  * nothing (storage.md rule 14's click-only rule).
  */
-final class SplitPresetDialog extends JDialog {
+final class SplitPresetDialog extends HudDialog {
 
     private final List<SplitChoice> choices;
     private HudComboBox<SplitChoice> files;

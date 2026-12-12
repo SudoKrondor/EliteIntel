@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.colorthemes;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.widget.HudModalSpec;
 
@@ -16,7 +17,7 @@ import static elite.intel.ui.theme.AppTheme.makeButtonSubtle;
 import static elite.intel.ui.theme.AppTheme.transparentPanel;
 
 /** Asks for a theme's name: for a new theme, a copy, or a rename. OK stays off while the name is blank. */
-final class ThemeNameDialog extends JDialog {
+final class ThemeNameDialog extends HudDialog {
 
     private static final int MIN_WIDTH = 460;
 

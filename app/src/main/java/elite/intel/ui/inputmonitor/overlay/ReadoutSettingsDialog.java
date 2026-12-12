@@ -1,5 +1,6 @@
 package elite.intel.ui.inputmonitor.overlay;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.ui.dialog.HudColorChooserDialog;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudForms;
@@ -19,7 +20,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
  * minimized window goes with it, leaving a modal nobody can see. Always on top for the same reason a readout is,
  * or it would open behind the readout it configures.
  */
-abstract class ReadoutSettingsDialog extends JDialog {
+abstract class ReadoutSettingsDialog extends HudDialog {
 
     private static final int MIN_WIDTH = 440;
     private static final int LABEL_WIDTH = 160;

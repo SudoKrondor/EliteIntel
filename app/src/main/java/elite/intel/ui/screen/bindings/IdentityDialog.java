@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.devices.IdentityQuestions.Answer;
 import elite.intel.bindforge.devices.IdentityQuestions.Question;
 import elite.intel.bindforge.devices.MyDevice;
@@ -27,7 +28,7 @@ import static elite.intel.ui.theme.AppTheme.*;
  * these</strong>. <strong>OK</strong> takes the selected row; <strong>Not now</strong>, the close glyph and Esc
  * defer - the question comes back when the hardware changes, or from CHECK AGAIN. Nothing is written here.
  */
-final class IdentityDialog extends JDialog {
+final class IdentityDialog extends HudDialog {
 
     /** The body's width - the lines above the list wrap to it. */
     private static final int BODY_WIDTH = 560;

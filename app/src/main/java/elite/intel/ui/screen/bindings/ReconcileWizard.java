@@ -1,5 +1,6 @@
 package elite.intel.ui.screen.bindings;
 
+import elite.intel.ui.widget.HudDialog;
 import elite.intel.bindforge.devicefiles.DeviceEntry.HardwareId;
 import elite.intel.bindforge.devicefiles.FirstSetupPlan;
 import elite.intel.bindforge.devicefiles.FirstSetupPlan.Option;
@@ -57,7 +58,7 @@ import static elite.intel.ui.theme.AppTheme.transparentPanel;
  * <strong>Nothing is written here</strong>: the last button makes the working copy off the EDT and hands it back; the
  * caller writes it.
  */
-final class ReconcileWizard extends JDialog {
+final class ReconcileWizard extends HudDialog {
 
     private static final Logger log = LogManager.getLogger(ReconcileWizard.class);
     private static final int WIDTH = 980;
