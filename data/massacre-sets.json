@@ -1,8 +1,49 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 14,
+  "contributors": 15,
   "sets": [
+    {
+      "provider": {
+        "system": "89 Leonis",
+        "systemAddress": 388451289451,
+        "coords": [
+          44.344,
+          76.75,
+          -5.031
+        ],
+        "factions": [
+          "Dark Echo",
+          "League of 89 Leonis"
+        ],
+        "stations": [
+          "Sanger Dock"
+        ]
+      },
+      "target": {
+        "system": "LTT 13232",
+        "systemAddress": 3382454588114,
+        "coords": [
+          46.625,
+          84.656,
+          -1.125
+        ],
+        "factions": [
+          "LTT 13232 Cartel"
+        ]
+      },
+      "distanceLy": 9.11,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-11",
+      "resourceSites": {
+        "standard": 4,
+        "low": 3,
+        "high": 3,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
     {
       "provider": {
         "system": "89 Leonis",
@@ -1258,6 +1299,48 @@
         "low": 3,
         "high": 1,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Lambda-1 Tucanae",
+        "systemAddress": 1900296505715,
+        "coords": [
+          116.656,
+          -153.156,
+          74.469
+        ],
+        "factions": [
+          "Lambda-1 Tucanae Citizen's Party",
+          "Lambda-1 Tucanae Progressive Party",
+          "Twin Stars Industries"
+        ],
+        "stations": [
+          "Riess Hub"
+        ]
+      },
+      "target": {
+        "system": "Ehlanda",
+        "systemAddress": 672564585929,
+        "coords": [
+          115.156,
+          -160.812,
+          75.906
+        ],
+        "factions": [
+          "Ehlanda Blue Posse"
+        ]
+      },
+      "distanceLy": 7.93,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2026-12-12",
+      "resourceSites": {
+        "standard": 0,
+        "low": 0,
+        "high": 0,
+        "hazardous": 1
       },
       "indexed": true
     },
