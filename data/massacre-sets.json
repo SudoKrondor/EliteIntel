@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 15,
+  "contributors": 16,
   "sets": [
     {
       "provider": {
@@ -125,6 +125,44 @@
         "low": 2,
         "high": 2,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Arque",
+        "systemAddress": 113573366131,
+        "coords": [
+          66.5,
+          38.063,
+          61.125
+        ],
+        "factions": [],
+        "stations": [
+          "Austen Town Station"
+        ]
+      },
+      "target": {
+        "system": "Agatavun",
+        "systemAddress": 5130095167859,
+        "coords": [
+          58.375,
+          33.125,
+          62.156
+        ],
+        "factions": [
+          "Agatavun Partnership"
+        ]
+      },
+      "distanceLy": 9.56,
+      "stackDepth": 0,
+      "reporters": 1,
+      "lastSeen": "2026-12-13",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 0,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -2192,6 +2230,47 @@
         "low": 3,
         "high": 3,
         "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Osane",
+        "systemAddress": 9468926043593,
+        "coords": [
+          142.906,
+          -154.25,
+          90.656
+        ],
+        "factions": [
+          "Adamantine Union",
+          "Osane Imperial Society"
+        ],
+        "stations": [
+          "Bell Vision"
+        ]
+      },
+      "target": {
+        "system": "HIP 1914",
+        "systemAddress": 113590110579,
+        "coords": [
+          142.781,
+          -154.969,
+          100.125
+        ],
+        "factions": [
+          "Dragons of HIP 1914"
+        ]
+      },
+      "distanceLy": 9.5,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-13",
+      "resourceSites": {
+        "standard": 6,
+        "low": 4,
+        "high": 4,
+        "hazardous": 2
       },
       "indexed": true
     },
