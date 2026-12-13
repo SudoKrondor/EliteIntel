@@ -1,8 +1,10 @@
 package elite.intel.ai.brain.vega.tools;
 
+import elite.intel.ai.brain.actions.IntelAction;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
 import elite.intel.ai.brain.actions.handlers.commands.custom.CustomCommandRegistry;
 import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
+import elite.intel.crew.CrewStation;
 
 import java.util.function.Function;
 
@@ -42,19 +44,45 @@ public final class IntelActionTypeResolver {
     }
 
     private final Function<String, IntelActionType> resolver;
+    private final Function<String, CrewStation> stations;
 
     /** Production: resolve against the live registries. */
     public IntelActionTypeResolver() {
         this(IntelActionTypeResolver::resolveFromRegistries);
     }
 
-    /** Seam for tests/advanced wiring: supply the id-to-{@link IntelActionType} resolver directly. */
+    /**
+     * Seam for tests/advanced wiring: supply the id-to-{@link IntelActionType} resolver directly. Stations are read
+     * from the live registries, which a test that never loads them sees as VEGA for every id.
+     */
     public IntelActionTypeResolver(Function<String, IntelActionType> resolver) {
+        this(resolver, IntelActionTypeResolver::stationFromRegistries);
+    }
+
+    /** Seam for tests: supply both the type and the crew station of each id. */
+    public IntelActionTypeResolver(Function<String, IntelActionType> resolver, Function<String, CrewStation> stations) {
         this.resolver = resolver;
+        this.stations = stations;
     }
 
     public IntelActionType resolve(String actionId) {
         return resolver.apply(actionId);
+    }
+
+    /**
+     * The crew station that speaks the outcome of the command or query behind {@code actionId}; VEGA for anything
+     * else - a macro, a system function, an unknown id.
+     */
+    public CrewStation stationOf(String actionId) {
+        return stations.apply(actionId);
+    }
+
+    private static CrewStation stationFromRegistries(String actionId) {
+        IntelAction action = CommandRegistry.getInstance().byId().get(actionId);
+        if (action == null) {
+            action = QueryRegistry.getInstance().byId().get(actionId);
+        }
+        return action == null ? CrewStation.VEGA : action.crewStation();
     }
 
     private static IntelActionType resolveFromRegistries(String actionId) {

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.dto.TargetLocation;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
@@ -18,7 +19,7 @@ import java.util.List;
  * Owns its own execution: body migrated 1:1 from the legacy NavigateToCoordinatesHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToCoordinatesCommand implements IntelCommand {
     public static final String ID = "navigate_to_coordinates";
 

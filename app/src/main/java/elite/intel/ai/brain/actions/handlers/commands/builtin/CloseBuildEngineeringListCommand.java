@@ -3,11 +3,12 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.BuildEngineeringCard;
 
 /** "Clear the engineering plan" - takes the FrameShift build's engineering plan off the overlay. */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class CloseBuildEngineeringListCommand implements IntelCommand {
     public static final String ID = "close_build_engineering_list";
 

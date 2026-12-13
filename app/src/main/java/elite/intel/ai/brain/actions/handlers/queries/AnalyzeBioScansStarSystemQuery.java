@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ExoMasteryDao.Body;
 import elite.intel.db.managers.ExoMasteryManager;
 import elite.intel.db.managers.LocationManager;
@@ -21,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeBioScansStarSystemQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_bio_scans_and_samples_in_star_system";
 

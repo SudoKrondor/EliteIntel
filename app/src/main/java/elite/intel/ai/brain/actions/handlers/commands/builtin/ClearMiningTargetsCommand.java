@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -11,7 +12,7 @@ import elite.intel.util.StringUtls;
  * Owns its own execution: body migrated 1:1 from the legacy ClearMiningTargetsHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class ClearMiningTargetsCommand implements IntelCommand {
     public static final String ID = "clear_mining_targets";
 

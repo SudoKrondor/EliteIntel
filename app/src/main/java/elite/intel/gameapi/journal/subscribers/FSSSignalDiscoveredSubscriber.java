@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.ConflictZoneManager;
 import elite.intel.db.managers.HuntingGroundManager;
@@ -169,7 +170,7 @@ public class FSSSignalDiscoveredSubscriber {
     }
 
     private void publishVoice(String message) {
-        VegaRuntime.narrator().announce(message, false);
+        VegaRuntime.narrator(CrewStation.SCIENCE).announce(message, false);
     }
 
 

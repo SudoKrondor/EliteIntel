@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationBookmarkManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.bookmarks.LocationBookmark;
@@ -21,7 +22,7 @@ import java.util.Optional;
  * The card closes afterwards: every bookmark after the deleted one has moved up a number, and a list left on
  * screen would be showing numbers that no longer mean what they did a moment ago.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class DeleteLocationBookmarkCommand implements IntelCommand {
     public static final String ID = "delete_location_bookmark";
 

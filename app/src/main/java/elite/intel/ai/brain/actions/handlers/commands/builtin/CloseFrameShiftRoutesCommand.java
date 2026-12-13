@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.FrameShiftRoutesCard;
 
@@ -10,7 +11,7 @@ import elite.intel.ui.overlay.FrameShiftRoutesCard;
  * "Close the routes list" - takes the FrameShift routes card off the overlay. The list is kept, so its numbers still
  * work.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class CloseFrameShiftRoutesCommand implements IntelCommand {
     public static final String ID = "close_frameshift_routes";
 

@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 import org.apache.logging.log4j.LogManager;
@@ -17,7 +18,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.*;
  * Owns its own execution: body migrated 1:1 from the legacy SetPowerToSystemsHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class TransferPowerToShipSystemsCommand implements IntelCommand {
     public static final String ID = "transfer_power_to_ship_systems";
 

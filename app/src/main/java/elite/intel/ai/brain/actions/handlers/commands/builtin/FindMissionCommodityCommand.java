@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.JournalSymbol;
@@ -35,7 +36,7 @@ import java.util.List;
  * only the English name. The language-free symbol resolves to that English name through the commodities
  * table, so the search works whatever pair of languages the commander has set.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindMissionCommodityCommand implements IntelCommand {
     public static final String ID = "find_mission_commodity";
 

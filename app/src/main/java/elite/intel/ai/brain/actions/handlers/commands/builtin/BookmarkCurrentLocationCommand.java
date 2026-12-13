@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationBookmarkManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.bookmarks.BookmarkSpot;
@@ -17,7 +18,7 @@ import java.util.Optional;
  * "Bookmark this" - remembers where the commander is, as precisely as the situation allows (see
  * {@link BookmarkSpot}). A new bookmark goes to the bottom of the list.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class BookmarkCurrentLocationCommand implements IntelCommand {
     public static final String ID = "bookmark_current_location";
 

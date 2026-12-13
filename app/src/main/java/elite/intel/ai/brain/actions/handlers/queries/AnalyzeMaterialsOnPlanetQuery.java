@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
 import elite.intel.gameapi.journal.events.dto.MaterialDto;
@@ -12,7 +13,7 @@ import elite.intel.util.yaml.YamlFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeMaterialsOnPlanetQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_planet_materials";
 

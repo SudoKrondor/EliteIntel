@@ -132,6 +132,17 @@ public class StringUtls {
     }
 
     /**
+     * A crew officer reporting to the commander, used to audition the voice given to it in the ship settings dialog.
+     *
+     * @param role the officer's role as the commander reads it, in the app's language
+     */
+    public static String crewIntroduction(String role) {
+        Language language = SystemSession.getInstance().getLanguage();
+        return MultiLingualTextProvider.getText(language, "speech.crewIntroduction",
+                spokenNameOrCommander(language), role);
+    }
+
+    /**
      * A carrier's traffic control greeting the commander, used to audition the voice assigned to it. The
      * line the carrier actually says on a docking grant, so what the commander hears in the fleet grid is
      * what they will hear on approach.

@@ -1,11 +1,12 @@
 package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.DestinationReminderDao;
 import elite.intel.db.managers.ReminderManager;
 
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class RemindTargetDestinationQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_reminder";
 

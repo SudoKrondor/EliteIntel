@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
 import elite.intel.db.managers.ReminderManager;
@@ -26,7 +27,7 @@ import elite.intel.util.StringUtls;
  * A route can only ever be plotted to a SYSTEM, and a system can hold several depots - so the spoken answer
  * names the port as well, and the reminder carries it to the far end where it is actually needed.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class NavigateToConstructionSiteCommand implements IntelCommand {
     public static final String ID = "navigate_to_construction_site";
 

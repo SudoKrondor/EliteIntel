@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.HuntingGroundJournalScanner;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
@@ -21,7 +22,7 @@ import org.apache.logging.log4j.Logger;
  * that the live subscribers keep the ledger current, and saying it again reads only the journals
  * written since.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class ScanJournalsForHuntingGroundsCommand implements IntelCommand {
 
     public static final String ID = "scan_journals_for_hunting_grounds";
@@ -57,12 +58,14 @@ public final class ScanJournalsForHuntingGroundsCommand implements IntelCommand 
     /**
      * WHY on its own thread with its own announcement: an archive of years is minutes of reading, and
      * the commander is flying. The command hands back at once and the finding arrives when it arrives.
+     * The finding names this command's crew station itself, because the thread it arrives on is outside the
+     * handler's scope. A failure is the app's to report, so VEGA says it.
      */
     private void scanAndAnnounce() {
         try {
             HuntingGroundJournalScanner.Result result =
                     new HuntingGroundJournalScanner().scan(PlayerSession.getInstance().getJournalPath());
-            VegaRuntime.narrator().announce(describe(result), false);
+            VegaRuntime.narrator(crewStation()).announce(describe(result), false);
         } catch (Exception e) {
             log.error("Hunting ground journal scan failed", e);
             VegaRuntime.narrator().announce(StringUtls.localizedResponse("handler.pirate.scanFailed"), false);

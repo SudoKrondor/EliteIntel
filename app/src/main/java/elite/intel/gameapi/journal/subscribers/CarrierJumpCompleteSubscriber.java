@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.DeferredNotificationManager;
 import elite.intel.db.managers.FleetCarrierRouteManager;
 import elite.intel.db.managers.LocationManager;
@@ -100,7 +101,7 @@ public class CarrierJumpCompleteSubscriber {
                         Say nothing about the fuel depot's level. It is not known until carrier management is opened.
                         Never read a label out as written; say it the way a person would.
                     """;
-            VegaRuntime.narrator().narrate(
+            VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                     "Carrier arrived in " + event.getStarSystem()
                             + ". Fuel in reserve: about " + postJumpCarrierData.getFuelReserve() + " tons."
                             + remainingRoute,

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.MonetizeRouteManager;
 import elite.intel.db.managers.ReminderManager;
@@ -17,7 +18,7 @@ import elite.intel.util.StringUtls;
  * Owns its own execution: body migrated 1:1 from the legacy MonetizeRouteHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class MonetizeRouteCommand implements IntelCommand {
     public static final String ID = "monetize_route";
 

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.gameapi.search.spansh.station.TradersAndBrokersSearch;
 import elite.intel.gameapi.search.spansh.station.traderandbroker.TraderType;
@@ -22,7 +23,7 @@ import java.util.stream.Collectors;
  * <p>
  * Offered while the plan on the overlay has trades.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindTraderForFrameShiftEngineeringCommand implements IntelCommand {
     public static final String ID = "find_trader_for_frameshift_engineering";
 

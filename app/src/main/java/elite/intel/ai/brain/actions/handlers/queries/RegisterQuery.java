@@ -1,5 +1,7 @@
 package elite.intel.ai.brain.actions.handlers.queries;
 
+import elite.intel.crew.CrewStation;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -18,4 +20,11 @@ public @interface RegisterQuery {
      * map generation. Consumed by the action-map generator, NOT here.
      */
     String[] before() default {};
+
+    /**
+     * The crew station that speaks this query's outcome aboard a ship whose crew is on, by the station map in
+     * docs/CREW_STATIONS.md. VEGA when the query belongs to no station, which is also what every station is on a
+     * ship whose crew is off. It decides only who says the result - never whether the query is offered or picked.
+     */
+    CrewStation station() default CrewStation.VEGA;
 }

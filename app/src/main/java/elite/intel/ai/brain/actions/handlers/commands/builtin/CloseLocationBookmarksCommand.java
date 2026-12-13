@@ -3,13 +3,14 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.LocationBookmarkCard;
 
 /**
  * "Close bookmarks" - takes the list down, and the overlay goes back to whatever card the ranking picks.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class CloseLocationBookmarksCommand implements IntelCommand {
     public static final String ID = "close_location_bookmarks";
 

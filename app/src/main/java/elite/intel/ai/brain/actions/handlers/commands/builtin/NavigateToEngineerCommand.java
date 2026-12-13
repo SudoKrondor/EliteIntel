@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink.Engineer;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.EngineersCard;
@@ -21,7 +22,7 @@ import java.util.Optional;
  * Offered while a list is held, unless another numbered list is on screen ({@link NumberedCards}): the list in front
  * of the commander owns "navigate to number 3".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class NavigateToEngineerCommand implements IntelCommand {
     public static final String ID = "navigate_to_engineer";
     static final String PARAM_KEY = "key";

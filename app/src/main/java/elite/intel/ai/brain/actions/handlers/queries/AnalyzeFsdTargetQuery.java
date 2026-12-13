@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.data.FsdTarget;
 import elite.intel.gameapi.search.edsm.dto.data.DeathsData;
 import elite.intel.gameapi.search.edsm.dto.data.StarSystemInformation;
@@ -11,7 +12,7 @@ import elite.intel.util.StringUtls;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeFsdTargetQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_fsd_target";
 

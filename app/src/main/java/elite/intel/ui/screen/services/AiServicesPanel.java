@@ -8,6 +8,7 @@ import elite.intel.ai.brain.inference.lmstudio.install.LmStudioSetupOffer;
 import elite.intel.ai.brain.inference.lmstudio.install.LmStudioUninstaller;
 import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.db.managers.LmStudioInstallManager;
+import elite.intel.db.managers.ShipCrewManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
@@ -677,6 +678,7 @@ public class AiServicesPanel extends JPanel {
                 return false; // abort entire save, stay in editing state
             }
             ShipManager.getInstance().resetAllVoicesToDefault(newTtsProvider.defaultVoiceName());
+            ShipCrewManager.getInstance().clearAllVoices();
         }
 
         // Restart side-effects fire only when the relevant config actually changed.

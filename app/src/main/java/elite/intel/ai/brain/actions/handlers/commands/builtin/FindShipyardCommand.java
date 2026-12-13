@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ReminderManager;
@@ -35,7 +36,7 @@ import java.util.stream.Collectors;
  * <p>Gated on the word "shipyard" ({@code ai_action_cues}): "where can I buy X" stays the commodity and module
  * search's sentence, and this one is offered only when the commander says where he wants to buy it.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindShipyardCommand implements IntelCommand {
     public static final String ID = "find_shipyard_selling_ship";
 

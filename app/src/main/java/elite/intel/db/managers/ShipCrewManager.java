@@ -1,0 +1,94 @@
+package elite.intel.db.managers;
+
+import elite.intel.crew.CrewStation;
+import elite.intel.db.dao.ShipCrewDao;
+import elite.intel.db.dao.ShipSettingsDao;
+import elite.intel.db.util.Database;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * Each ship's crew: whether it is on, and what each officer was given of its own. What an officer was not given
+ * follows the ship's voice and personality, resolved when it speaks ({@code Crew}), never copied in.
+ */
+public final class ShipCrewManager {
+
+    private static ShipCrewManager instance;
+
+    private ShipCrewManager() {
+    }
+
+    public static synchronized ShipCrewManager getInstance() {
+        if (instance == null) {
+            instance = new ShipCrewManager();
+        }
+        return instance;
+    }
+
+    /** What an officer has of its own; either half null where it follows the ship. */
+    public record Assignment(String voice, String personality) {
+        public static final Assignment FOLLOWS_SHIP = new Assignment(null, null);
+
+        public boolean followsShip() {
+            return voice == null && personality == null;
+        }
+    }
+
+    /** Whether the ship's crew is on. A ship whose settings were never saved has it off. */
+    public boolean isCrewEnabled(int shipId) {
+        return Database.withDao(ShipSettingsDao.class, dao -> dao.isCrewEnabled(shipId));
+    }
+
+    /** Every officer of the ship, {@link Assignment#FOLLOWS_SHIP} where it has nothing of its own. */
+    public Map<CrewStation, Assignment> assignments(int shipId) {
+        Map<CrewStation, Assignment> assignments = new EnumMap<>(CrewStation.class);
+        CrewStation.OFFICERS.forEach(station -> assignments.put(station, Assignment.FOLLOWS_SHIP));
+        for (ShipCrewDao.StationRow row : Database.withDao(ShipCrewDao.class, dao -> dao.stations(shipId))) {
+            CrewStation station = CrewStation.fromStored(row.station());
+            // WHY skipped: a station a newer version stored has no officer here to speak for it.
+            if (station == null) continue;
+            assignments.put(station, new Assignment(row.voice(), row.personality()));
+        }
+        return assignments;
+    }
+
+    /** What one officer has of its own. */
+    public Assignment assignment(int shipId, CrewStation station) {
+        return assignments(shipId).getOrDefault(station, Assignment.FOLLOWS_SHIP);
+    }
+
+    /**
+     * Stores what an officer has of its own; an assignment that follows the ship in both halves removes the row.
+     *
+     * @throws IllegalArgumentException for {@link CrewStation#VEGA}, whose voice is the ship's own
+     */
+    public void save(int shipId, CrewStation station, Assignment assignment) {
+        Objects.requireNonNull(assignment, "assignment");
+        if (station.isVega()) {
+            throw new IllegalArgumentException("VEGA speaks in the ship's own voice, not a crew row");
+        }
+        Database.withDao(ShipCrewDao.class, dao -> {
+            if (assignment.followsShip()) {
+                dao.delete(shipId, station.name());
+            } else {
+                dao.save(shipId, station.name(), assignment.voice(), assignment.personality());
+            }
+            return Void.TYPE;
+        });
+    }
+
+    /**
+     * Forgets every officer's own voice on every ship, keeping their personalities: each engine names its voices
+     * differently, so after an engine switch they would name voices the new engine does not have. The officers then
+     * speak in the ship's voice until given another.
+     */
+    public void clearAllVoices() {
+        Database.withDao(ShipCrewDao.class, dao -> {
+            dao.clearAllVoices();
+            dao.deleteEmpty();
+            return Void.TYPE;
+        });
+    }
+}

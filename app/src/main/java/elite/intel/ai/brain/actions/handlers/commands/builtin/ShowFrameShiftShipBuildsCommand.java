@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.BuildsResult;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
@@ -25,7 +26,7 @@ import java.util.function.Supplier;
  * <p>
  * Offered only while FrameShift is connected and declares its ship builds.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class ShowFrameShiftShipBuildsCommand implements IntelCommand {
 
     public static final String ID = "show_frameshift_ship_builds";

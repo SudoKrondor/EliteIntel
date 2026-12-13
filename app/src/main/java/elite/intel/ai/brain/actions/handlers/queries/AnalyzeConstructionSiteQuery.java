@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
@@ -43,7 +44,7 @@ import java.util.stream.Collectors;
  * data. {@code soldHere} does the same job for "here": whether this market can supply a good is a fact the
  * shelves already know, and is not something to leave the model inferring from a name.
  */
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyzeConstructionSiteQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_construction_site_progress";
 

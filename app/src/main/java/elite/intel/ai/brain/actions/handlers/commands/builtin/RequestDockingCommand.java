@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.Bindings;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 import elite.intel.session.ui.UINavigator;
@@ -14,7 +15,7 @@ import elite.intel.util.StringUtls;
 /**
  * Stage-4b self-describing command for "request docking".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class RequestDockingCommand implements IntelCommand {
     public static final String ID = "request_docking";
 

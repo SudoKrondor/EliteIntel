@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.Whereabouts;
 import elite.intel.gameapi.StationName;
@@ -22,7 +23,7 @@ import java.util.*;
  * How many people live where the commander is, for immersion. The star system's figure is the game's own; the
  * game says nothing below that, so a station's and a planet's are shares of it, see {@link PopulationEstimate}.
  */
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzePopulationQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_population";
 

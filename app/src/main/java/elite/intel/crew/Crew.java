@@ -1,0 +1,113 @@
+package elite.intel.crew;
+
+import elite.intel.ai.brain.ShipPersonality;
+import elite.intel.ai.mouth.TtsProvider;
+import elite.intel.ai.mouth.VoiceGender;
+import elite.intel.db.dao.ShipDao;
+import elite.intel.db.managers.ShipCrewManager;
+import elite.intel.db.managers.ShipManager;
+import elite.intel.session.SystemSession;
+
+import javax.annotation.Nullable;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * Who says a station's line aboard the ship being flown: the officer, with its own voice and personality where the
+ * commander gave it one, or VEGA when the station is VEGA, the ship's crew is off, or there is no ship yet.
+ * <p>
+ * An officer that was given nothing of its own speaks in the ship's voice and personality, read here when it speaks
+ * rather than copied in when the crew was set up, so changing the ship's voice later carries every officer left on
+ * it. Asking for {@link CrewStation#VEGA} reads exactly what was read before the crew existed
+ * ({@code SystemSession.getAIPersonality()}, {@code getVoiceGender()}, no voice name), which is what keeps a ship
+ * whose crew is off sounding as it always did.
+ */
+public final class Crew {
+
+    private Crew() {
+    }
+
+    /**
+     * Everything a prompt and the voice need to speak as one station.
+     *
+     * @param station     who is speaking: the station asked for, or VEGA when the crew is not on duty
+     * @param voiceName   the officer's own voice as the active engine names it, or null for the ship's voice
+     * @param personality the personality the line is phrased in
+     * @param gender      the grammatical gender the speaker refers to itself in, the gender of the voice heard
+     */
+    public record Speaker(CrewStation station, @Nullable String voiceName, ShipPersonality personality,
+                         VoiceGender gender) {
+        public Speaker {
+            Objects.requireNonNull(station, "station");
+            Objects.requireNonNull(personality, "personality");
+            Objects.requireNonNull(gender, "gender");
+        }
+    }
+
+    /** The speaker for {@code requested} aboard the ship being flown. */
+    public static Speaker speaker(CrewStation requested) {
+        ShipDao.Ship ship = requested.isVega() ? null : shipWithCrewOn();
+        if (ship == null) {
+            SystemSession session = SystemSession.getInstance();
+            return new Speaker(CrewStation.VEGA, null, session.getAIPersonality(), session.getVoiceGender());
+        }
+        ShipCrewManager.Assignment own = ShipCrewManager.getInstance().assignment(ship.getShipId(), requested);
+        return officer(requested, own);
+    }
+
+    /**
+     * The voice the speech request names for {@code requested}, or null for the ship's own voice - the voice every
+     * line was spoken in before the crew existed. VEGA answers null without reading anything.
+     */
+    @Nullable
+    public static String voiceOf(CrewStation requested) {
+        return requested.isVega() ? null : speaker(requested).voiceName();
+    }
+
+    /**
+     * The officers' own voices aboard the ship being flown, so a stranger on the radio is never drawn in one of them.
+     * Empty when the crew is off: VEGA's voice is reserved already.
+     */
+    public static Set<String> officerVoices() {
+        ShipDao.Ship ship = shipWithCrewOn();
+        if (ship == null) return Set.of();
+        TtsProvider engine = SystemSession.getInstance().getTtsProvider();
+        return ShipCrewManager.getInstance().assignments(ship.getShipId()).values().stream()
+                .map(ShipCrewManager.Assignment::voice)
+                .filter(voice -> isInCast(engine, voice))
+                .collect(Collectors.toUnmodifiableSet());
+    }
+
+    private static Speaker officer(CrewStation station, ShipCrewManager.Assignment own) {
+        SystemSession session = SystemSession.getInstance();
+        TtsProvider engine = session.getTtsProvider();
+        // WHY a voice the engine lacks reads as the ship's: the engine would otherwise collapse it to its default,
+        // a stranger nobody picked. An engine switch clears these, so only a hand-edited row can get here.
+        String voice = isInCast(engine, own.voice()) ? own.voice() : null;
+        VoiceGender gender = voice == null ? session.getVoiceGender() : engine.voiceGender(voice);
+        return new Speaker(station, voice, personality(own.personality(), session), gender);
+    }
+
+    private static ShipPersonality personality(@Nullable String own, SystemSession session) {
+        if (own == null) return session.getAIPersonality();
+        try {
+            return ShipPersonality.valueOf(own);
+        } catch (IllegalArgumentException unknown) {
+            // WHY: a personality this build no longer has phrases the line as the ship's, never as nothing.
+            return session.getAIPersonality();
+        }
+    }
+
+    private static boolean isInCast(TtsProvider engine, @Nullable String voice) {
+        return voice != null && engine.voiceRoster().anyMatch(voice::equals);
+    }
+
+    /** The ship being flown when its crew is on, else null. */
+    @Nullable
+    private static ShipDao.Ship shipWithCrewOn() {
+        ShipDao.Ship ship = ShipManager.getInstance().getShip();
+        if (ship == null || ship.getShipId() == null) return null;
+        return ShipCrewManager.getInstance().isCrewEnabled(ship.getShipId()) ? ship : null;
+    }
+}

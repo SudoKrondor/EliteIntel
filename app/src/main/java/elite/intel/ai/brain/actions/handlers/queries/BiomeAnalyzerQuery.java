@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.commons.BiomeAnalyzer;
 import elite.intel.ai.brain.commons.BiomeAnalyzer.LocationData;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.dto.FssSignalDto;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -15,7 +16,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class BiomeAnalyzerQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_biome_analysis";
 

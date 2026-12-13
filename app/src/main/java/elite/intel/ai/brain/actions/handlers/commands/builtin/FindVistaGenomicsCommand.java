@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ReminderManager;
@@ -28,7 +29,7 @@ import java.util.Optional;
  * Owns its own execution: body migrated 1:1 from the legacy FindVistaGenomicsHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class FindVistaGenomicsCommand implements IntelCommand {
     public static final String ID = "find_vista_genomics";
 

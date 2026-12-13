@@ -1,6 +1,9 @@
 package elite.intel.ai.brain.actions;
 
 import com.google.gson.JsonObject;
+import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.ai.brain.actions.handlers.queries.RegisterQuery;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import java.util.List;
 
@@ -44,6 +47,17 @@ public interface IntelAction {
      */
     default String executionInput(String originalInput, String matchInput) {
         return originalInput;
+    }
+
+    /**
+     * The crew station that speaks this action's outcome, as its {@code @RegisterCommand} or {@code @RegisterQuery}
+     * declares it. VEGA for anything not declared there: a custom command, a VEGA system function.
+     */
+    default CrewStation crewStation() {
+        RegisterCommand command = getClass().getAnnotation(RegisterCommand.class);
+        if (command != null) return command.station();
+        RegisterQuery query = getClass().getAnnotation(RegisterQuery.class);
+        return query != null ? query.station() : CrewStation.VEGA;
     }
 
     default List<ActionParameterSpec> parameters() {

@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.BuildsResult;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
@@ -22,7 +23,7 @@ import java.util.function.Function;
  * The hull is sent as the journal names it and FrameShift matches it to its own catalogue, since the two name some
  * hulls differently ({@code type9} and {@code type_9_heavy}).
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class GetFrameShiftPartsForCurrentShipCommand implements IntelCommand {
 
     public static final String ID = "get_frameshift_parts_for_current_ship";

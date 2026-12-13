@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ReminderManager;
@@ -34,7 +35,7 @@ import java.util.List;
  * possible news - so that case is spoken and the route plot skipped, rather than the answer being discarded
  * and the commander sent to burn fuel reaching a neighbour.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class FindFuelStationCommand implements IntelCommand {
     public static final String ID = "find_fuel_station";
 

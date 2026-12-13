@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.FleetCarrierManager;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
 import elite.intel.session.Status;
@@ -16,7 +17,7 @@ import java.util.List;
  * Owns its own execution: body migrated 1:1 from the legacy SetFleetCarrierFuelReserveHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class SetCarrierFuelReserveCommand implements IntelCommand {
     public static final String ID = "set_carrier_fuel_reserve";
 

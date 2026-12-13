@@ -4,6 +4,7 @@ import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.mouth.subscribers.events.TTSInterruptEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
+import elite.intel.crew.CrewStation;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -50,6 +51,34 @@ class VegaSpeechGatewayTest {
         assertSame(result, event.getCompletionFuture());
         assertFalse(result.isDone());
         event.handle().complete();
+    }
+
+    @Test
+    void anOfficerWithAVoiceOfItsOwnIsSpokenInIt() {
+        List<Object> crewPublished = new ArrayList<>();
+        VegaSpeechGateway crewGateway = new VegaSpeechGateway(event -> {
+            crewPublished.add(event);
+            if (event instanceof VocalisationRequestEvent request) request.handle().claimForPlayback();
+        }, station -> station == CrewStation.SCIENCE ? "GEORGE" : null);
+
+        crewGateway.submit(new SpeechRequest("r1", "three bio signals", Urgency.NORMAL, CrewStation.SCIENCE));
+        crewGateway.submit(new SpeechRequest("r2", "jump complete", Urgency.NORMAL, CrewStation.NAVIGATION));
+
+        List<VocalisationRequestEvent> requests = crewPublished.stream()
+                .filter(VocalisationRequestEvent.class::isInstance).map(VocalisationRequestEvent.class::cast).toList();
+        assertEquals("GEORGE", requests.get(0).getVoiceName(), "the science officer speaks in its own voice");
+        assertNull(requests.get(1).getVoiceName(), "an officer with no voice of its own speaks in the ship's");
+        assertTrue(requests.get(0).isVegaSpeech(), "an officer is aboard the ship, like VEGA");
+        requests.forEach(request -> request.handle().complete());
+    }
+
+    /** VEGA's lines name no voice, so the Mouth speaks the ship's own exactly as it did before the crew. */
+    @Test
+    void vegaSpeechNamesNoVoice() {
+        gateway.submit(new SpeechRequest("r1", "hello", Urgency.NORMAL));
+
+        assertNull(vocalisation().getVoiceName());
+        vocalisation().handle().complete();
     }
 
     @Test

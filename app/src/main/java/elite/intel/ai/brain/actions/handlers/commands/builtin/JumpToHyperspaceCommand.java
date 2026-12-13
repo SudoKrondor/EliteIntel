@@ -7,6 +7,7 @@ import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.hands.FsdControls;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ShipRouteManager;
 import elite.intel.eventbus.GameControllerBus;
@@ -28,7 +29,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.BINDING_TARGET_NEXT_ROUT
  * Owns its own execution: body migrated 1:1 from the legacy JumpToHyperspaceHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class JumpToHyperspaceCommand implements IntelCommand {
     public static final String ID = "jump_to_hyperspace";
 

@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.db.managers.ReminderManager;
 import elite.intel.gameapi.inputs.RoutePlotter;
@@ -29,7 +30,7 @@ import java.util.Objects;
  * {@link MissionSelection#toPlotFor} does the choosing, so this command and the HUD card agree on what
  * "the active mission" is.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToMissionTargetCommand implements IntelCommand {
     public static final String ID = "navigate_to_active_mission";
 

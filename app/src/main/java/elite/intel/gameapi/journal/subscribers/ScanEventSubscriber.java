@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.commons.BiomeAnalyzer;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.ScanBodyClassifier;
 import elite.intel.gameapi.journal.events.ScanEvent;
@@ -137,7 +138,7 @@ public class ScanEventSubscriber {
      */
     private void announceOnce(ScanEvent event, String message) {
         if (isFirstAnnouncementForBody(event.getSystemAddress(), event.getBodyID())) {
-            VegaRuntime.narrator().announce(message, false);
+            VegaRuntime.narrator(CrewStation.SCIENCE).announce(message, false);
         }
     }
 

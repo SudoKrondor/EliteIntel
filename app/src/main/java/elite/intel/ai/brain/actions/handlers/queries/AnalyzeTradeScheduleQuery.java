@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.TradeRouteManager;
 import elite.intel.gameapi.search.spansh.station.marketstation.TradeStopDto;
 import elite.intel.util.StringUtls;
@@ -10,7 +11,7 @@ import elite.intel.util.yaml.YamlFactory;
 
 import java.util.List;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyzeTradeScheduleQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_trade_route";
 

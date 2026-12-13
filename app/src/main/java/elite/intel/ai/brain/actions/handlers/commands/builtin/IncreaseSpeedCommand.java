@@ -8,6 +8,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.Bindings;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.session.Status;
@@ -22,7 +23,7 @@ import java.util.List;
  * Owns its own execution: body migrated 1:1 from the legacy speed-control handler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class IncreaseSpeedCommand implements IntelCommand {
     public static final String ID = "increase_speed";
 

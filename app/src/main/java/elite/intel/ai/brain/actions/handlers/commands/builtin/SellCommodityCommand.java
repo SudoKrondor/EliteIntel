@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -27,7 +28,7 @@ import java.util.List;
  * {@link CommodityTradeSearch#findSaleAndPlot} does the searching, on the same escalation ladder, reminder
  * and route as the buy search.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class SellCommodityCommand implements IntelCommand {
     public static final String ID = "find_where_to_sell_commodity";
 

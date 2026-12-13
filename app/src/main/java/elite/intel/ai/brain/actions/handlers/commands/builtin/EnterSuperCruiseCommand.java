@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.FsdControls;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.gameapi.inputs.PreFtlChecks;
@@ -21,7 +22,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.*;
  * Owns its own execution: body migrated 1:1 from the legacy SuperCruiseHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class EnterSuperCruiseCommand implements IntelCommand {
     public static final String ID = "enter_super_cruise";
 

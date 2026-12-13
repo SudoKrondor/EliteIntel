@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.Bindings;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 
@@ -15,7 +16,7 @@ import java.util.List;
 /**
  * Stage-4b self-describing command for "deploy fighter".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class DeployFighterCommand implements IntelCommand {
     public static final String ID = "deploy_fighter";
 

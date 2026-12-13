@@ -5,6 +5,7 @@ import elite.intel.ai.brain.vega.VegaRuntimeGeneration;
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.brain.vega.speech.SpeechGateway;
+import elite.intel.crew.CrewStation;
 
 import java.util.UUID;
 
@@ -21,15 +22,29 @@ public final class DispatcherVegaNarrator implements VegaNarrator {
     private final ThoughtDispatcher dispatcher;
     private final SpeechGateway speech;
     private final VegaRuntimeGeneration runtimeGeneration;
+    /** Who speaks what this narrator is asked to voice. */
+    private final CrewStation station;
 
+    /** The narrator VEGA speaks through. */
     public DispatcherVegaNarrator(
             ThoughtDispatcher dispatcher,
             SpeechGateway speech,
             VegaRuntimeGeneration runtimeGeneration
     ) {
+        this(dispatcher, speech, runtimeGeneration, CrewStation.VEGA);
+    }
+
+    private DispatcherVegaNarrator(ThoughtDispatcher dispatcher, SpeechGateway speech,
+                                   VegaRuntimeGeneration runtimeGeneration, CrewStation station) {
         this.dispatcher = dispatcher;
         this.speech = speech;
         this.runtimeGeneration = runtimeGeneration;
+        this.station = station;
+    }
+
+    @Override
+    public VegaNarrator as(CrewStation station) {
+        return station == this.station ? this : new DispatcherVegaNarrator(dispatcher, speech, runtimeGeneration, station);
     }
 
     @Override
@@ -39,27 +54,27 @@ public final class DispatcherVegaNarrator implements VegaNarrator {
         }
         // Start-of-processing throwaway line: straight to TTS, no thought and no memory (it carries no
         // information worth remembering).
-        speech.submit(new SpeechRequest(UUID.randomUUID().toString(), text, urgency(urgent)));
+        speech.submit(new SpeechRequest(UUID.randomUUID().toString(), text, urgency(urgent), station));
     }
 
     @Override
     public void narrate(String data, String instructions) {
         if (runtimeGeneration.isActive()) {
-            dispatcher.submitEventReaction(data, instructions, Urgency.NORMAL);
+            dispatcher.submitEventReaction(data, instructions, null, Urgency.NORMAL, station);
         }
     }
 
     @Override
     public void narrateTo(String addressee, String data, String instructions) {
         if (runtimeGeneration.isActive()) {
-            dispatcher.submitEventReaction(data, instructions, addressee, Urgency.NORMAL);
+            dispatcher.submitEventReaction(data, instructions, addressee, Urgency.NORMAL, station);
         }
     }
 
     @Override
     public void announce(String phrase, boolean urgent) {
         if (runtimeGeneration.isActive()) {
-            dispatcher.submitEventVerbatim(phrase, urgency(urgent));
+            dispatcher.submitEventVerbatim(phrase, urgency(urgent), station);
         }
     }
 

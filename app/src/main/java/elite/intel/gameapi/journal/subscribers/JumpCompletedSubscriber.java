@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.DestinationReminderDao;
 import elite.intel.db.dao.RouteMonetisationDao.MonetisationTransaction;
@@ -97,15 +98,15 @@ public class JumpCompletedSubscriber {
 
             if (!event.isReplay()) {
                 if (playerSession.isRouteAnnouncementOn() && !sb.isEmpty()) {
-                    VegaRuntime.narrator().narrate(sb.toString(), "Announce this route information.");
+                    VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), "Announce this route information.");
                 }
                 if (isSellerSystem && station != null) {
-                    VegaRuntime.narrator().narrate(
+                    VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                             "Head to " + station.getSourceStationName() + " buy " + FuzzySearch.localizedCommodityName(station.getSourceCommodity()),
                             "Remind the commander of their active trade route: state the station name and the commodity to buy.");
                 }
                 if (isBuyerSystem && station != null) {
-                    VegaRuntime.narrator().narrate(
+                    VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                             "Head to " + station.getDestinationStationName() + " sell " + FuzzySearch.localizedCommodityName(station.getDestinationCommodity()),
                             "Remind the commander of their active trade route: state the station name and the commodity to sell.");
                 }

@@ -55,7 +55,7 @@ class ShutdownSubscriberTest {
         inSrv.setFlags(1L << 26);
         status.setStatus(inSrv);
         VocalisationRequestEvent vega = VocalisationRequestEvent.trackedVega(
-                "vega", "vega", AiVoxResponseEvent.class, true, new CompletableFuture<>());
+                "vega", "vega", null, AiVoxResponseEvent.class, true, new CompletableFuture<>());
         assertTrue(TransmissionAudio.forRequest(vega).tones());
 
         new ShutdownSubscriber().onShutdown(shutdown());

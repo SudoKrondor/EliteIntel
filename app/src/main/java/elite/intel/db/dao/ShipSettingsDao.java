@@ -22,9 +22,9 @@ public interface ShipSettingsDao {
 
     @SqlUpdate("""
             INSERT INTO ship_settings (shipId, honkTrigger, honkFireGroup, honkOnJump, hgeAlerts,
-                                       vehicleBay1, vehicleBay2, vehicleBay3, vehicleBay4)
+                                       vehicleBay1, vehicleBay2, vehicleBay3, vehicleBay4, crewEnabled)
             values(:shipId, :honkTrigger, :honkFireGroup, :honkOnJump, :hgeAlerts,
-                   :vehicleBay1, :vehicleBay2, :vehicleBay3, :vehicleBay4)
+                   :vehicleBay1, :vehicleBay2, :vehicleBay3, :vehicleBay4, :crewEnabled)
                 on conflict (shipId) do update set
                     honkTrigger   = excluded.honkTrigger,
                     honkFireGroup = excluded.honkFireGroup,
@@ -33,9 +33,17 @@ public interface ShipSettingsDao {
                     vehicleBay1   = excluded.vehicleBay1,
                     vehicleBay2   = excluded.vehicleBay2,
                     vehicleBay3   = excluded.vehicleBay3,
-                    vehicleBay4   = excluded.vehicleBay4
+                    vehicleBay4   = excluded.vehicleBay4,
+                    crewEnabled   = excluded.crewEnabled
             """)
     void save(@BindBean ShipSettingsDao.ShipSettings settings);
+
+    /**
+     * Whether the ship's crew is on, read without creating a settings row: this is asked for every line spoken, and
+     * a ship with no row has never had its crew turned on.
+     */
+    @SqlQuery("SELECT COALESCE((SELECT crewEnabled FROM ship_settings WHERE shipId = :shipId), FALSE)")
+    boolean isCrewEnabled(@Bind("shipId") int shipId);
 
 
     class ShipSettingsMapper implements RowMapper<ShipSettings> {
@@ -51,6 +59,7 @@ public interface ShipSettingsDao {
             entity.setVehicleBay2(rs.getString("vehicleBay2"));
             entity.setVehicleBay3(rs.getString("vehicleBay3"));
             entity.setVehicleBay4(rs.getString("vehicleBay4"));
+            entity.setCrewEnabled(rs.getBoolean("crewEnabled"));
             return entity;
         }
     }
@@ -69,6 +78,16 @@ public interface ShipSettingsDao {
         String vehicleBay2;
         String vehicleBay3;
         String vehicleBay4;
+        /** The Crew checkbox: whether the four officers speak for their stations aboard this ship. */
+        boolean crewEnabled;
+
+        public boolean isCrewEnabled() {
+            return crewEnabled;
+        }
+
+        public void setCrewEnabled(boolean crewEnabled) {
+            this.crewEnabled = crewEnabled;
+        }
 
         public int getShipId() {
             return shipId;

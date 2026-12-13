@@ -21,6 +21,8 @@ import elite.intel.ai.brain.vega.prompt.PromptXml;
 import elite.intel.ai.brain.vega.tools.SpeakFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionResultFields;
 import elite.intel.ai.mouth.SpeechEmotes;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
 import elite.intel.util.json.JsonUtils;
@@ -129,15 +131,15 @@ public abstract class Thought {
      */
     public static Thought eventReaction(Urgency urgency, String stimulus, String instructions,
                                         ThoughtDependencies dependencies) {
-        return eventReaction(urgency, stimulus, instructions, null, dependencies);
+        return eventReaction(urgency, stimulus, instructions, null, CrewStation.VEGA, dependencies);
     }
 
     /**
-     * As above, for a line spoken to {@code addressee} rather than the commander - a reply over comms to an NPC.
-     * A {@code null} addressee is the commander.
+     * As above, spoken by {@code station}, for a line spoken to {@code addressee} rather than the commander - a
+     * reply over comms to an NPC. A {@code null} addressee is the commander.
      */
     public static Thought eventReaction(Urgency urgency, String stimulus, String instructions, String addressee,
-                                        ThoughtDependencies dependencies) {
+                                        CrewStation station, ThoughtDependencies dependencies) {
         String eventData = boundTransientInput(stimulus, VegaMemoryPolicy.eventDataMaxChars());
         StringBuilder promptInput = new StringBuilder(PromptXml.element("event_data", eventData));
         if (instructions != null && !instructions.isBlank()) {
@@ -146,7 +148,7 @@ public abstract class Thought {
                             instructions, VegaMemoryPolicy.eventInstructionsMaxChars())));
         }
         return new EventThought(
-                ThoughtContext.event(urgency, eventData, promptInput.toString(), addressee), dependencies);
+                ThoughtContext.event(urgency, eventData, promptInput.toString(), addressee, station), dependencies);
     }
 
     /**
@@ -154,7 +156,13 @@ public abstract class Thought {
      * voiced as-is (no LLM) and not stored.
      */
     public static Thought eventVerbatim(Urgency urgency, String phrase, ThoughtDependencies dependencies) {
-        return new EventThought(ThoughtContext.event(urgency, phrase, phrase), phrase, dependencies);
+        return eventVerbatim(urgency, phrase, CrewStation.VEGA, dependencies);
+    }
+
+    /** As above, spoken by {@code station}. */
+    public static Thought eventVerbatim(Urgency urgency, String phrase, CrewStation station,
+                                        ThoughtDependencies dependencies) {
+        return new EventThought(ThoughtContext.event(urgency, phrase, phrase, null, station), phrase, dependencies);
     }
 
     /**
@@ -505,11 +513,22 @@ public abstract class Thought {
         return SpeakFunction.textOf(speak.arguments());
     }
 
-    /** Applies the shared memory and speech policy for completed game-tool outcomes. */
+    /**
+     * Applies the shared memory and speech policy for completed game-tool outcomes. The handler's own words are
+     * spoken by the station the tool declares. The shared failure phrase is VEGA's, because it is the app saying
+     * something went wrong, not an officer reporting.
+     */
     protected void settleToolOutcome(LlmToolInvocation inv, JsonObject result) {
         if (!isRuntimeActive()) {
             return;
         }
+        CrewStation station = spokenTextOf(result).isBlank()
+                ? CrewStation.VEGA
+                : dependencies.actionTypeResolver().stationOf(inv.name());
+        SpeakingStation.run(station, () -> settleToolOutcomeAs(inv, result));
+    }
+
+    private void settleToolOutcomeAs(LlmToolInvocation inv, JsonObject result) {
         switch (dependencies.actionTypeResolver().resolve(inv.name())) {
             case QUERY -> settleQueryOutcome(result);
             case COMMAND -> {
@@ -634,13 +653,25 @@ public abstract class Thought {
         return ResponseTextProvider.getText(language, key);
     }
 
-    /** Voices a non-blank phrase through the speech gateway (mission-critical -> urgent/preempting channel). */
+    /**
+     * Voices a non-blank phrase through the speech gateway (mission-critical -> urgent/preempting channel), spoken
+     * by the station this thread speaks for: VEGA on the commander lane, the tool's station while its outcome
+     * settles, the narration's station on the event lane.
+     */
     protected void voice(String text, boolean critical) {
         if (!isRuntimeActive() || text == null || text.isBlank()) {
             return;
         }
-        VegaDiagnostics.debug(trace, "voice", (critical ? "urgent " : "") + "\"" + VegaDiagnostics.truncate(text) + "\"");
-        dependencies.speechGateway().submit(new SpeechRequest(newId(), text, critical ? Urgency.URGENT : Urgency.NORMAL));
+        CrewStation station = SpeakingStation.current();
+        VegaDiagnostics.debug(trace, "voice", (critical ? "urgent " : "") + stationTag(station)
+                + "\"" + VegaDiagnostics.truncate(text) + "\"");
+        dependencies.speechGateway().submit(
+                new SpeechRequest(newId(), text, critical ? Urgency.URGENT : Urgency.NORMAL, station));
+    }
+
+    /** Names the station in a "voice:" diagnostic line, so a support bundle shows who was asked to say it. */
+    private static String stationTag(CrewStation station) {
+        return station.isVega() ? "" : station.name().toLowerCase(Locale.ROOT) + " ";
     }
 
     /**

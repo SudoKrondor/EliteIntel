@@ -7,6 +7,7 @@ import elite.intel.ai.brain.vega.model.ThoughtSource;
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.brain.vega.speech.SpeechGateway;
+import elite.intel.crew.SpeakingStation;
 import elite.intel.util.json.JsonUtils;
 
 import java.util.EnumSet;
@@ -64,13 +65,15 @@ public final class SpeakFunction implements SystemFunction {
     }
 
     /**
-     * Vocalizes the {@code text} through VEGA {@link SpeechGateway}.
+     * Vocalizes the {@code text} through VEGA {@link SpeechGateway}, spoken by the station this thread speaks for:
+     * VEGA in the commander's conversation, the narrating station in an event.
      * Fire-and-return: it does not block on playback (TTS runs async).
      */
     @Override
     public JsonObject handle(String action, JsonObject params, String text) {
         String toSpeak = textOf(params);
-        VegaRuntime.speech().submit(new SpeechRequest(UUID.randomUUID().toString(), toSpeak, Urgency.NORMAL));
+        VegaRuntime.speech().submit(new SpeechRequest(UUID.randomUUID().toString(), toSpeak, Urgency.NORMAL,
+                SpeakingStation.current()));
         JsonObject result = new JsonObject();
         result.addProperty(SystemFunctionResultFields.STATUS, STATUS_SPOKEN);
         return result;

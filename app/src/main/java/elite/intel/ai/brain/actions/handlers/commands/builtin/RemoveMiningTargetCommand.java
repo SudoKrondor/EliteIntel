@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
@@ -18,7 +19,7 @@ import static elite.intel.util.StringUtls.capitalizeWords;
  * Owns its own execution: body migrated 1:1 from the legacy RemoveMiningTargetHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class RemoveMiningTargetCommand implements IntelCommand {
     public static final String ID = "remove_mining_target";
 

@@ -9,6 +9,7 @@ import elite.intel.ai.brain.vega.model.GameStateSnapshot;
 import elite.intel.ai.brain.vega.model.ThoughtSource;
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.prompt.ReflexResolver;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.NormalizedUserInputEvent;
@@ -201,17 +202,19 @@ public final class ThoughtDispatcher implements ManagedService {
      * line is not stored.
      */
     public void submitEventReaction(String stimulus, String instructions, Urgency urgency) {
-        submitEventReaction(stimulus, instructions, null, urgency);
+        submitEventReaction(stimulus, instructions, null, urgency, CrewStation.VEGA);
     }
 
     /**
-     * As above, for a line spoken to {@code addressee} rather than the commander; {@code null} is the commander.
+     * As above, spoken by {@code station}, for a line spoken to {@code addressee} rather than the commander;
+     * {@code null} is the commander.
      */
-    public void submitEventReaction(String stimulus, String instructions, String addressee, Urgency urgency) {
+    public void submitEventReaction(String stimulus, String instructions, String addressee, Urgency urgency,
+                                    CrewStation station) {
         if (stimulus == null || stimulus.isBlank()) {
             return;
         }
-        Thought thought = Thought.eventReaction(urgency, stimulus, instructions, addressee, dependencies);
+        Thought thought = Thought.eventReaction(urgency, stimulus, instructions, addressee, station, dependencies);
         VegaDiagnostics.debug(thought.trace(), "event", "reaction");
         enqueue(ThoughtSource.EVENT, thought, urgency);
     }
@@ -221,10 +224,15 @@ public final class ThoughtDispatcher implements ManagedService {
      * {@link EventThought} on the EVENT lane. The finished phrase is voiced and not stored.
      */
     public void submitEventVerbatim(String phrase, Urgency urgency) {
+        submitEventVerbatim(phrase, urgency, CrewStation.VEGA);
+    }
+
+    /** As above, spoken by {@code station}. */
+    public void submitEventVerbatim(String phrase, Urgency urgency, CrewStation station) {
         if (phrase == null || phrase.isBlank()) {
             return;
         }
-        Thought thought = Thought.eventVerbatim(urgency, phrase, dependencies);
+        Thought thought = Thought.eventVerbatim(urgency, phrase, station, dependencies);
         VegaDiagnostics.debug(thought.trace(), "event", "verbatim");
         enqueue(ThoughtSource.EVENT, thought, urgency);
     }

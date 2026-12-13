@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.bookmarks.PendingSurfaceTarget;
 import elite.intel.gameapi.journal.events.dto.TargetLocation;
 import elite.intel.session.PlayerSession;
@@ -12,7 +13,7 @@ import elite.intel.util.StringUtls;
 /**
  * Stage-4b self-describing command for "cancel navigation".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class CancelNavigationCommand implements IntelCommand {
     public static final String ID = "cancel_navigation";
 

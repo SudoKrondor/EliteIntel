@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 
@@ -14,7 +15,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.BINDING_TOGGLE_CARGO_SCO
 /**
  * Stage-4b self-describing command for "toggle cargo scoop".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class ToggleCargoScoopCommand implements IntelCommand {
     public static final String ID = "toggle_cargo_scoop";
 

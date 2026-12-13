@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.db.managers.LocationManager;
@@ -25,7 +26,7 @@ import java.util.List;
  * best grade of site present over the nearest ring, because within a range the commander named the
  * question is where the good fighting is.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class FindBountyHuntingGroundCommand implements IntelCommand {
 
     public static final String ID = "find_bounty_hunting_ground";

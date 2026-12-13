@@ -6,6 +6,8 @@ import elite.intel.ai.brain.vega.memory.MemoryGateway;
 import elite.intel.ai.brain.vega.mind.VegaState;
 import elite.intel.ai.brain.vega.prompt.VegaActionReducer;
 import elite.intel.ai.brain.vega.speech.SpeechGateway;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 
 import java.util.Objects;
 import java.util.concurrent.Callable;
@@ -82,11 +84,21 @@ public final class VegaRuntime {
      * the subsystem is stopped, so subscribers may call it unconditionally.
      */
     public static VegaNarrator narrator() {
+        return narrator(SpeakingStation.current());
+    }
+
+    /**
+     * As {@link #narrator()}, speaking for {@code station}: the door a gameplay subscriber uses for a line that
+     * belongs to one crew station - a bio signal is the science officer's, a jump the navigator's. A subscriber
+     * that names none speaks as VEGA, since nothing scopes the bus thread it runs on. A handler needs neither: its
+     * station is in scope while it runs.
+     */
+    public static VegaNarrator narrator(CrewStation station) {
         VegaRuntimeGraph runtimeGraph = ACTIVE_GRAPH.get();
         return runtimeGraph != null
                 && runtimeGraph.runtimeGeneration().isActive()
                 && matchesExecutionGeneration(runtimeGraph)
-                ? runtimeGraph.narrator()
+                ? runtimeGraph.narrator().as(station)
                 : VegaNarrator.NO_OP;
     }
 

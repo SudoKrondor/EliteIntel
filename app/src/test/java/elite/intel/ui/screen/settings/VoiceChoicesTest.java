@@ -1,4 +1,4 @@
-package elite.intel.ui.screen;
+package elite.intel.ui.screen.settings;
 
 import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.ai.mouth.google.GoogleVoices;
@@ -10,10 +10,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * The fleet grid stores and shows a ship's voice by its logical enum name, resolved against the engine that is
- * speaking.
+ * The ship and carrier settings dialogs store and show a voice by its logical enum name, resolved against the engine
+ * that is speaking.
  */
-class CommanderTabPanelVoiceLabelTest {
+class VoiceChoicesTest {
 
     @Test
     void googleNormalizationKeepsAVoiceGoogleCarries() {
@@ -22,9 +22,9 @@ class CommanderTabPanelVoiceLabelTest {
         try {
             session.setTtsProvider(TtsProvider.GOOGLE);
             assertEquals(GoogleVoices.EMMA.name(),
-                    CommanderTabPanel.normalizeVoice(GoogleVoices.EMMA.name()));
+                    VoiceChoices.normalizeVoice(GoogleVoices.EMMA.name()));
             assertEquals(GoogleVoices.JAKE.name(),
-                    CommanderTabPanel.normalizeVoice(GoogleVoices.JAKE.name()));
+                    VoiceChoices.normalizeVoice(GoogleVoices.JAKE.name()));
         } finally {
             session.setTtsProvider(previousProvider);
         }
@@ -48,14 +48,14 @@ class CommanderTabPanelVoiceLabelTest {
             session.setLanguage(Language.EN); // with no journal in the test, the radio language falls back to the app language
 
             // The commander's pick is kept whenever the engine still carries it.
-            assertEquals(SupertonicVoices.GEORGE.name(), CommanderTabPanel.carrierVoiceCell(SupertonicVoices.GEORGE.name()));
+            assertEquals(SupertonicVoices.GEORGE.name(), VoiceChoices.carrierVoiceCell(SupertonicVoices.GEORGE.name()));
             // Named as a string on purpose: the point is a name that no longer compiles against the enum,
             // which is what a commander who picked it before it was removed still has in the database.
-            assertEquals(SupertonicVoices.DEFAULT_VOICE.name(), CommanderTabPanel.carrierVoiceCell("ZH_YUNYANG"),
+            assertEquals(SupertonicVoices.DEFAULT_VOICE.name(), VoiceChoices.carrierVoiceCell("ZH_YUNYANG"),
                     "a voice removed from the cast is heard as the default, so it must be shown as the default");
-            assertEquals(CommanderTabPanel.RANDOM_VOICE, CommanderTabPanel.carrierVoiceCell(null),
+            assertEquals(VoiceChoices.RANDOM_VOICE, VoiceChoices.carrierVoiceCell(null),
                     "never picked - still a stranger per transmission");
-            assertEquals(CommanderTabPanel.RANDOM_VOICE, CommanderTabPanel.carrierVoiceCell(""));
+            assertEquals(VoiceChoices.RANDOM_VOICE, VoiceChoices.carrierVoiceCell(""));
             // Not tested against another engine's roster: the engines share enum names by design, so a
             // Google name is often a Supertonic name too.
         } finally {
@@ -70,9 +70,9 @@ class CommanderTabPanelVoiceLabelTest {
         try {
             session.setTtsProvider(TtsProvider.SUPERTONIC);
             assertEquals(SupertonicVoices.NOVA.name(),
-                    CommanderTabPanel.normalizeVoice(SupertonicVoices.NOVA.name()));
+                    VoiceChoices.normalizeVoice(SupertonicVoices.NOVA.name()));
             assertEquals(SupertonicVoices.GEORGE.name(),
-                    CommanderTabPanel.normalizeVoice(SupertonicVoices.GEORGE.name()));
+                    VoiceChoices.normalizeVoice(SupertonicVoices.GEORGE.name()));
         } finally {
             session.setTtsProvider(previousProvider);
         }

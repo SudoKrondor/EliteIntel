@@ -1,29 +1,20 @@
 package elite.intel.ui.screen;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.brain.ShipPersonality;
 import elite.intel.ai.mouth.RadioVoicing;
-import elite.intel.ai.mouth.TtsProvider;
-import elite.intel.ai.mouth.google.GoogleVoiceProvider;
-import elite.intel.ai.mouth.google.GoogleVoices;
-import elite.intel.ai.mouth.subscribers.events.AiVoxDemoEvent;
-import elite.intel.ai.mouth.supertonic.SupertonicVoices;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.ShipLoadoutManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.db.managers.ShipSettingsManager;
-import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.DataDirectoryValidator;
 import elite.intel.gameapi.carrier.OurCarriers;
 import elite.intel.gameapi.journal.events.dto.shiploadout.LoadoutConverter;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
 import elite.intel.gameapi.weapons.Armament;
-import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSession;
-import elite.intel.session.SystemSession;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.dialog.JournalImportDialog;
 import elite.intel.ui.event.AppLogEvent;
@@ -31,6 +22,7 @@ import elite.intel.ui.event.CommanderChangedEvent;
 import elite.intel.ui.event.TTSProviderChangedEvent;
 import elite.intel.ui.i18n.LocalizedNumbers;
 import elite.intel.ui.overlay.NativeHudOverlay;
+import elite.intel.ui.screen.settings.CarrierSettingsPopup;
 import elite.intel.ui.screen.settings.SettingsPopup;
 import elite.intel.ui.screen.settings.ShipSettingsPopup;
 import elite.intel.ui.theme.AppTheme;
@@ -38,7 +30,6 @@ import elite.intel.ui.theme.HudGlyphs;
 import elite.intel.ui.theme.HudPalette;
 import elite.intel.ui.widget.*;
 import elite.intel.util.AppPaths;
-import elite.intel.util.StringUtls;
 import elite.intel.ui.screen.colorthemes.ColorThemesTabPanel;
 import org.apache.logging.log4j.LogManager;
 
@@ -53,10 +44,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.stream.Stream;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static elite.intel.ui.theme.AppTheme.*;
@@ -66,99 +54,11 @@ import static org.apache.commons.lang3.StringUtils.trimToNull;
 
 public class CommanderTabPanel extends JPanel {
 
-    /**
-     * The carrier voice column's "no voice picked" entry: traffic control is a different stranger every time,
-     * which is what every station on the channel sounds like and what carriers sounded like before this.
-     */
-    static final String RANDOM_VOICE = "";
-
     private static final int COL_SHIP = 0;
     private static final int COL_SHIP_MAKE = 1;
     private static final int COL_DPS = 2;
-    private static final int COL_VOICE = 3;
-    private static final int COL_PERSONALITY = 4;
-    private static final int COL_GEAR = 5;
+    private static final int COL_GEAR = 3;
     private static final int COMMANDER_NAME_COLUMNS = 24;
-
-    /**
-     * i18n key prefix for {@link ShipPersonality} labels; single owner for the cell renderer and the dropdown editor.
-     */
-    private static final String PERSONALITY_I18N_PREFIX = "ship.personality.";
-    /**
-     * Maps a {@link ShipPersonality} enum name to its localized, HUD-cased display label.
-     */
-    private static String personalityLabel(String enumName) {
-        return getText(PERSONALITY_I18N_PREFIX + enumName.toLowerCase(Locale.ROOT))
-                .toUpperCase(Locale.ROOT);
-    }
-
-    /**
-     * Maps a stored voice enum name to a readable label, resolved against the active TTS provider's voices.
-     * Google shows "DisplayName - accent · quality": the accent disambiguates voices that share a display
-     * name (e.g. Spanish vs Portuguese "Dora"), and the quality tier (HD vs Standard) shows what the selected
-     * language actually delivers.
-     * Falls back to the raw name when the stored voice is not valid for the active provider (for example after
-     * a TTS provider switch).
-     */
-    private String voiceLabel(String enumName) {
-        if (enumName == null) return "";
-        try {
-            TtsProvider provider = SystemSession.getInstance().getTtsProvider();
-            if (provider.isLocal()) {
-                return localVoiceLabel(enumName);
-            }
-            GoogleVoices v = GoogleVoices.valueOf(enumName);
-            String base = v.getDisplayName() + " - " + googleVoiceDescriptor(v);
-            // Quality is filled off the EDT (resolving a voice may query the provider); until then, no tier.
-            String quality = voiceQualityLabels.get(enumName);
-            return quality == null ? base : base + " · " + quality;
-        } catch (IllegalArgumentException e) {
-            return enumName;
-        }
-    }
-
-    /**
-     * Fleet-label descriptor for a Google voice. In English the accent (American/British/Australian) tells the
-     * voices apart; in any other language every Google voice is synthesized in that language (its Chirp3-HD
-     * character), so only the localized gender is shown instead of a misleading English accent.
-     */
-    private static String googleVoiceDescriptor(GoogleVoices v) {
-        if (SystemSession.getInstance().getLanguage() == Language.EN) {
-            return v.getDescription();
-        }
-        return getText(v.isMale() ? "player.fleet.voice.male" : "player.fleet.voice.female");
-    }
-
-    /**
-     * Recomputes each Google voice's quality tier (HD vs Standard) for the current language off the EDT, since
-     * resolving a voice may query the TTS provider (a listVoices round-trip on first use), then repaints the
-     * fleet grid so the labels show the tier. Shown only for a non-English cloud voice once the TTS engine has
-     * wired its voice lookup: English is uniformly HD (no tier needed), the local engine's labels carry no
-     * tier, and before the lookup is wired resolution is optimistic (so no tier is shown).
-     */
-    private void refreshVoiceQualityLabels() {
-        voiceQualityLabels.clear();
-        if (SystemSession.getInstance().useLocalTTS()
-                || SystemSession.getInstance().getLanguage() == Language.EN
-                || !GoogleVoiceProvider.getInstance().hasVoiceLookup()) {
-            return;
-        }
-        Thread.ofVirtual().start(() -> {
-            GoogleVoiceProvider provider = GoogleVoiceProvider.getInstance();
-            for (GoogleVoices v : GoogleVoices.values()) {
-                voiceQualityLabels.put(v.name(), qualityLabel(provider.getVoiceParams(v.name()).getName()));
-            }
-            SwingUtilities.invokeLater(() -> {
-                if (fleetTable != null) fleetTable.repaint();
-            });
-        });
-    }
-
-    /** HD when the resolved Google voice is a Chirp voice (Chirp3-HD / Chirp-HD); Standard otherwise. */
-    private static String qualityLabel(String googleVoiceName) {
-        boolean hd = googleVoiceName != null && googleVoiceName.contains("Chirp");
-        return getText(hd ? "player.fleet.voice.hd" : "player.fleet.voice.standard");
-    }
 
     private final PlayerSession playerSession = PlayerSession.getInstance();
 
@@ -176,14 +76,6 @@ public class CommanderTabPanel extends JPanel {
     private JTabbedPane sectionTabs;
     private JTable fleetTable;
     private FleetTableModel fleetTableModel;
-    /**
-     * Voice column for carrier rows: the radio engine's roster, rebuilt whenever the fleet grid reloads.
-     */
-    private final ComboColumnRenderer carrierVoiceRenderer = new ComboColumnRenderer(this::radioVoiceLabel);
-    private final TableCellRenderer emptyCellRenderer = new HudTable.ValueCellRenderer();
-    private TableCellEditor carrierVoiceEditor;
-    /** Per-voice quality tier label (enum name -> localized "HD"/"Standard") for the current language, filled off-EDT. */
-    private final Map<String, String> voiceQualityLabels = new ConcurrentHashMap<>();
 
     public CommanderTabPanel() {
         buildUi();
@@ -226,7 +118,7 @@ public class CommanderTabPanel extends JPanel {
     @Subscribe
     public void onTTSProviderChanged(TTSProviderChangedEvent event) {
         SwingUtilities.invokeLater(() -> {
-            // Discard an open fleet combo before replacing its provider-specific editor and model.
+            // The ships' voices were just reset to the new engine's: show the grid as it now is.
             if (fleetTable.isEditing()) {
                 fleetTable.getCellEditor().cancelCellEditing();
             }
@@ -287,44 +179,22 @@ public class CommanderTabPanel extends JPanel {
         gbc.gridx = 6;
         profile.add(importJournalsButton, gbc);
 
-        fleetTableModel = new FleetTableModel(playerSession);
-        // Carrier rows share the grid but not its editors: their voices come from the radio engine's roster,
-        // and they have neither a personality nor per-ship settings to open.
-        fleetTable = new JTable(fleetTableModel) {
-            @Override
-            public TableCellRenderer getCellRenderer(int row, int col) {
-                if (!fleetTableModel.rowAt(row).isCarrier()) return super.getCellRenderer(row, col);
-                return switch (col) {
-                    case COL_VOICE -> carrierVoiceRenderer;
-                    case COL_PERSONALITY, COL_GEAR -> emptyCellRenderer;
-                    default -> super.getCellRenderer(row, col);
-                };
-            }
-
-            @Override
-            public TableCellEditor getCellEditor(int row, int col) {
-                if (col == COL_VOICE && carrierVoiceEditor != null && fleetTableModel.rowAt(row).isCarrier()) {
-                    return carrierVoiceEditor;
-                }
-                return super.getCellEditor(row, col);
-            }
-        };
+        fleetTableModel = new FleetTableModel();
+        // Ships and carriers share the grid. Who speaks aboard a ship - VEGA and its crew - and the voice a
+        // carrier's traffic control answers on are set in each row's settings dialog, behind the gear.
+        fleetTable = new JTable(fleetTableModel);
         HudTable.style(fleetTable);
         fleetTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         fleetTable.getColumnModel().getColumn(COL_SHIP).setCellRenderer(new HudTable.ValueCellRenderer());
         fleetTable.getColumnModel().getColumn(COL_SHIP_MAKE).setCellRenderer(new HudTable.ValueCellRenderer());
         fleetTable.getColumnModel().getColumn(COL_DPS).setCellRenderer(new HudTable.ValueCellRenderer());
-        fleetTable.getColumnModel().getColumn(COL_VOICE).setCellRenderer(new ComboColumnRenderer(this::voiceLabel));
-        fleetTable.getColumnModel().getColumn(COL_PERSONALITY).setCellRenderer(new ComboColumnRenderer(CommanderTabPanel::personalityLabel));
         fleetTable.getColumnModel().getColumn(COL_GEAR).setCellRenderer(new GearButtonRenderer());
         fleetTable.getColumnModel().getColumn(COL_GEAR).setCellEditor(new GearButtonEditor());
 
         fleetTable.getColumnModel().getColumn(COL_SHIP).setPreferredWidth(200);
         fleetTable.getColumnModel().getColumn(COL_SHIP_MAKE).setPreferredWidth(150);
         fleetTable.getColumnModel().getColumn(COL_DPS).setPreferredWidth(110);
-        fleetTable.getColumnModel().getColumn(COL_VOICE).setPreferredWidth(160);
-        fleetTable.getColumnModel().getColumn(COL_PERSONALITY).setPreferredWidth(160);
         TableColumn gearCol = fleetTable.getColumnModel().getColumn(COL_GEAR);
         gearCol.setPreferredWidth(HUD_TABLE_ROW_HEIGHT + 4);
         gearCol.setMaxWidth(HUD_TABLE_ROW_HEIGHT + 10);
@@ -356,8 +226,6 @@ public class CommanderTabPanel extends JPanel {
 
         add(profileSection, BorderLayout.NORTH);
         add(tabsHolder, BorderLayout.CENTER);
-
-        refreshVoiceQualityLabels(); // initial HD/Standard tiers for the fleet voice list
     }
 
     /**
@@ -495,119 +363,6 @@ public class CommanderTabPanel extends JPanel {
 
         fleetTableModel.setRows(rows);
         fleetTableModel.fireTableDataChanged();
-
-        // The radio engine follows the game client's language, so this roster is rebuilt with the rest of the grid.
-        carrierVoiceEditor = new HudComboCellEditor(new HudComboBox<>(
-                radioVoiceOptions(), this::radioVoiceLabel, RANDOM_VOICE::equals));
-
-        // Voice options depend on current TTS provider; rebuild editor on every call. Every voice the active
-        // engine has is offered, male and female alike - the picked voice also decides how VEGA
-        // speaks of itself (see SystemSession.getVoiceGender()).
-        TtsProvider provider = SystemSession.getInstance().getTtsProvider();
-        String[] voiceOptions = byGenderThenName(provider, provider.voiceRoster()).toArray(String[]::new);
-        // labelFn shows "DisplayName - accent"; getCellEditorValue() still returns the raw enum name to store.
-        fleetTable.getColumnModel().getColumn(COL_VOICE)
-                .setCellEditor(new HudComboCellEditor(new HudComboBox<>(voiceOptions, this::voiceLabel)));
-
-        String[] personalityOptions =
-                Arrays.stream(ShipPersonality.values()).map(Enum::name).toArray(String[]::new);
-        // labelFn localizes the dropdown display only; getCellEditorValue() still returns the raw enum name to store.
-        fleetTable.getColumnModel().getColumn(COL_PERSONALITY)
-                .setCellEditor(new HudComboCellEditor(
-                        new HudComboBox<>(personalityOptions, CommanderTabPanel::personalityLabel)));
-
-        refreshVoiceQualityLabels(); // provider/language may have changed; recompute the HD/Standard tiers
-    }
-
-    /**
-     * Normalizes a stored ship voice to a voice of the active TTS provider, keeping its gender: a voice
-     * belonging to another engine (or no voice at all) resolves to this provider's default. That keeps the
-     * fleet grid's displayed/selected voice a valid dropdown option and in step with what the active provider
-     * actually speaks.
-     */
-    static String normalizeVoice(String voiceName) {
-        return SystemSession.getInstance().getTtsProvider().voiceOrDefault(voiceName);
-    }
-
-    /**
-     * A Supertonic voice as a label: "DisplayName - gender", with the gender in the app language. Every voice
-     * speaks every language, so an accent would mislead.
-     */
-    private static String localVoiceLabel(String enumName) {
-        SupertonicVoices v = SupertonicVoices.valueOf(enumName);
-        return v.getDisplayName() + " - " + getText(v.isMale() ? "player.fleet.voice.male" : "player.fleet.voice.female");
-    }
-
-    /**
-     * The voices a carrier's traffic control can be given: the radio engine's roster, not the main mouth's.
-     * A transmission is voiced by the engine {@code RadioVoicing} names - Supertonic - so a Google voice
-     * picked here would name a speaker the engine that has to say the line has never heard of.
-     */
-    private static String[] radioVoiceOptions() {
-        return Stream.concat(Stream.of(RANDOM_VOICE), radioVoiceRoster()).toArray(String[]::new);
-    }
-
-    /**
-     * Every voice the engine that speaks radio may transmit in, by enum name - its ship-only voices left out.
-     */
-    private static Stream<String> radioVoiceRoster() {
-        TtsProvider engine = RadioVoicing.engine();
-        return byGenderThenName(engine, engine.radioVoiceRoster());
-    }
-
-    /**
-     * A roster in the order a voice dropdown lists it: female voices, then male, each alphabetical by the name
-     * the commander reads. The engines declare their voices in no order a person can scan.
-     */
-    private static Stream<String> byGenderThenName(TtsProvider engine, Stream<String> roster) {
-        return roster.sorted(Comparator.comparing(engine::voiceGender)
-                .thenComparing(voice -> voiceDisplayName(engine, voice), String.CASE_INSENSITIVE_ORDER));
-    }
-
-    private static String voiceDisplayName(TtsProvider engine, String voice) {
-        return switch (engine) {
-            case SUPERTONIC -> SupertonicVoices.valueOf(voice).getDisplayName();
-            case GOOGLE -> GoogleVoices.valueOf(voice).getDisplayName();
-        };
-    }
-
-    /**
-     * A carrier's stored voice as the fleet grid must show it - the carrier equivalent of
-     * {@link #normalizeVoice}, which does the same job for a ship, against the radio engine's roster rather
-     * than the active provider's.
-     * <p>
-     * No voice stored means the commander never picked one, which is shown as {@code RANDOM_VOICE} and draws a
-     * stranger per transmission. A voice the radio engine no longer carries is a different thing: a cast is
-     * curated by hand and a voice that breaks immersion is removed from it, so a carrier can hold a name that
-     * is no longer offered. That is shown as the engine's default, because that is what
-     * {@code SherpaOnnxTTS.resolveVoiceName} will actually speak it in - the grid must not promise a voice the
-     * channel will not use.
-     * <p>
-     * Showing the stale name instead would be worse than cosmetic: these combos are not editable, and
-     * {@code JComboBox.setSelectedItem} silently <em>rejects</em> a value its model does not hold, leaving
-     * whatever was selected before - so opening that dropdown and clicking away would reassign the carrier to a
-     * voice the commander never picked.
-     */
-    static String carrierVoiceCell(String stored) {
-        if (stored == null || stored.isBlank()) return RANDOM_VOICE;
-        if (isRadioVoice(stored)) return stored;
-        return RadioVoicing.engine().defaultVoiceName();
-    }
-
-    private static boolean isRadioVoice(String voiceName) {
-        return voiceName != null && radioVoiceRoster().anyMatch(voiceName::equals);
-    }
-
-    /**
-     * A carrier voice as a label, resolved against the radio engine rather than the active TTS provider.
-     */
-    private String radioVoiceLabel(String enumName) {
-        if (enumName == null || enumName.isEmpty()) return getText("player.fleet.voice.random");
-        try {
-            return localVoiceLabel(enumName);
-        } catch (IllegalArgumentException e) {
-            return enumName;
-        }
     }
 
     static String displayShipName(ShipDao.Ship ship) {
@@ -681,9 +436,9 @@ public class CommanderTabPanel extends JPanel {
     }
 
     /**
-     * One line of the fleet grid. Ships and carriers share the voice column and nothing else: a carrier is
-     * not crewed by VEGA, so it has no personality and no per-ship settings, only the voice its traffic control
-     * answers on. See {@link CarrierRow}.
+     * One line of the fleet grid. Ships and carriers share the grid and its gear: a ship's gear opens the ship
+     * settings (who speaks aboard - VEGA and its crew - and how the hull behaves), a carrier's opens the one voice
+     * its traffic control answers on. A carrier has no crew. See {@link CarrierRow}.
      */
     private interface FleetRow {
         String name();
@@ -693,25 +448,13 @@ public class CommanderTabPanel extends JPanel {
          */
         String kind();
 
-        String voice();
-
         /** The DPS column: the ship's raw DPS, or what it is when it carries no weapon. Empty for a carrier. */
         default String armament() {
             return "";
         }
 
-        /**
-         * Stores the picked voice and returns the line to audition it with.
-         */
-        String applyVoice(String voiceName);
-
-        default boolean isCarrier() {
-            return false;
-        }
-
-        default ShipDao.Ship ship() {
-            return null;
-        }
+        /** The dialog the row's gear opens. */
+        SettingsPopup settingsPopup(Component owner);
     }
 
     private record ShipRow(ShipDao.Ship ship, String armament) implements FleetRow {
@@ -726,24 +469,15 @@ public class CommanderTabPanel extends JPanel {
         }
 
         @Override
-        public String voice() {
-            return normalizeVoice(ship.getVoice());
-        }
-
-        @Override
-        public String applyVoice(String voiceName) {
-            ship.setVoice(voiceName);
-            ShipManager.getInstance().saveShip(ship);
-            String speakerName = trimToNull(name());
-            return StringUtls.shipIntroduction(speakerName == null ? voiceName : speakerName);
+        public SettingsPopup settingsPopup(Component owner) {
+            ShipSettingsDao.ShipSettings settings = ShipSettingsManager.getInstance().getSettings(ship.getShipId());
+            return ShipSettingsPopup.create(owner, ship, name(), settings);
         }
     }
 
     /**
-     * A fleet or squadron carrier. Its voice is a radio-engine voice, not a ship voice: traffic control comes
-     * over the comms channel, which the main mouth never speaks on (see {@code RadioVoicing}). The stored
-     * value is null when the commander has not picked one, which is what draws a stranger at random - the
-     * behaviour every transmission had before this column existed.
+     * A fleet or squadron carrier. Its voice is a radio-engine voice, set in its own settings dialog: traffic
+     * control comes over the comms channel, which the main mouth never speaks on (see {@code RadioVoicing}).
      */
     private record CarrierRow(OurCarriers.Ours carrier) implements FleetRow {
         @Override
@@ -762,56 +496,30 @@ public class CommanderTabPanel extends JPanel {
         }
 
         @Override
-        public String voice() {
-            return carrierVoiceCell(carrier.data().getVoice());
-        }
-
-        @Override
-        public String applyVoice(String voiceName) {
-            boolean random = RANDOM_VOICE.equals(voiceName);
-            carrier.update(data -> data.setVoice(random ? null : voiceName));
-            return random
-                    ? null
-                    : StringUtls.carrierTrafficControl(carrier.data().getCarrierName());
-        }
-
-        @Override
-        public boolean isCarrier() {
-            return true;
+        public SettingsPopup settingsPopup(Component owner) {
+            return CarrierSettingsPopup.create(owner, carrier, name());
         }
     }
 
-    /** Table model for the fleet voice configuration grid. */
+    /** Table model for the fleet grid. */
     private static class FleetTableModel extends AbstractTableModel {
-        private final PlayerSession playerSession;
-        private final String[] columnNames;
+        private final String[] columnNames = {
+                getText("player.fleet.ship"),
+                getText("player.fleet.shipMake"),
+                getText("player.fleet.dps"),
+                ""
+        };
         private List<FleetRow> rows = Collections.emptyList();
-
-        FleetTableModel(PlayerSession playerSession) {
-            this.playerSession = playerSession;
-            columnNames = new String[]{
-                    getText("player.fleet.ship"),
-                    getText("player.fleet.shipMake"),
-                    getText("player.fleet.dps"),
-                    getText("player.fleet.voice"),
-                    getText("player.fleet.personality"),
-                    ""
-            };
-        }
 
         void setRows(List<FleetRow> rows) {
             this.rows = rows;
-        }
-
-        FleetRow rowAt(int row) {
-            return rows.get(row);
         }
 
         @Override public int getRowCount()    { return rows.size(); }
 
         @Override
         public int getColumnCount() {
-            return 6;
+            return columnNames.length;
         }
         @Override public String getColumnName(int col) { return columnNames[col]; }
 
@@ -820,11 +528,10 @@ public class CommanderTabPanel extends JPanel {
             return col == COL_GEAR ? Object.class : String.class;
         }
 
+        /** Only the gear: everything a row has to set lives in the dialog behind it. */
         @Override
         public boolean isCellEditable(int row, int col) {
-            if (col < COL_VOICE) return false;
-            // A carrier has a voice and nothing else to configure here.
-            return col == COL_VOICE || !rows.get(row).isCarrier();
+            return col == COL_GEAR;
         }
 
         @Override
@@ -834,95 +541,9 @@ public class CommanderTabPanel extends JPanel {
                 case COL_SHIP -> fleetRow.name();
                 case COL_SHIP_MAKE -> fleetRow.kind();
                 case COL_DPS -> fleetRow.armament();
-                case COL_VOICE -> fleetRow.voice();
-                case COL_PERSONALITY -> fleetRow.isCarrier() ? "" : fleetRow.ship().getPersonality();
-                case COL_GEAR -> fleetRow.ship();
+                case COL_GEAR -> fleetRow;
                 default -> null;
             };
-        }
-
-        @Override
-        public void setValueAt(Object value, int row, int col) {
-            FleetRow fleetRow = rows.get(row);
-            switch (col) {
-                case COL_VOICE -> {
-                    String voiceName = (String) value;
-                    String audition = fleetRow.applyVoice(voiceName);
-                    // A carrier is auditioned over the radio, because that is the only way it is ever heard.
-                    if (audition != null) {
-                        GameEventBus.publish(new AiVoxDemoEvent(audition, voiceName, fleetRow.isCarrier()));
-                    }
-                }
-                case COL_PERSONALITY -> {
-                    if (fleetRow.isCarrier()) return;
-                    fleetRow.ship().setPersonality((String) value);
-                    ShipManager.getInstance().saveShip(fleetRow.ship());
-                }
-            }
-            fireTableCellUpdated(row, col);
-        }
-    }
-
-    /**
-     * Cell renderer for editable combo columns (Voice/Personality).
-     * Optionally localizes enum values and draws a muted down affordance at the right edge.
-     */
-    private static final class ComboColumnRenderer extends HudTable.CellRenderer {
-        /**
-         * Display-text mapper applied to the raw cell value; {@code null} renders the value as-is (Voice).
-         * Personality passes {@link CommanderTabPanel#personalityLabel}, the shared owner used by the dropdown editor too.
-         */
-        private final Function<? super String, String> labelFn;
-        private boolean selectedRow;
-        // Local pixel geometry - not a colour/font/component-height token.
-        private static final int ARROW_AREA = 18;
-
-        ComboColumnRenderer(Function<? super String, String> labelFn) {
-            this.labelFn = labelFn;
-        }
-
-        @Override
-        public Component getTableCellRendererComponent(
-                JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int col) {
-            this.selectedRow = isSelected;
-            Object display = (labelFn != null && value != null) ? labelFn.apply((String) value) : value;
-            super.getTableCellRendererComponent(table, display, isSelected, hasFocus, row, col);
-            // Restore vpad from super, widen right side to reserve space for down.
-            int vpad = getVerticalPadding();
-            setBorder(new EmptyBorder(vpad, 8, vpad, ARROW_AREA));
-            return this;
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            Graphics2D g2 = (Graphics2D) g.create();
-            try {
-                Color arrow = selectedRow ? HudPalette.HUD_COLOR_ROLE_SELECTED_TEXT : HudPalette.HUD_COLOR_ROLE_CONTROL_DECORATION;
-                HudGlyphs.paintHudArrowDown(g2, getWidth() - ARROW_AREA, 0, ARROW_AREA - 4, getHeight(), arrow);
-            } finally {
-                g2.dispose();
-            }
-        }
-    }
-
-    // -------------------------------------------------------------------------
-
-    /**
-     * Combo cell editor that keeps HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND background regardless of row selection.
-     */
-    private static final class HudComboCellEditor extends DefaultCellEditor {
-        HudComboCellEditor(HudComboBox<String> combo) {
-            super(combo);
-        }
-
-        @Override
-        public Component getTableCellEditorComponent(
-                JTable table, Object value, boolean isSelected, int row, int col) {
-            Component c = super.getTableCellEditorComponent(table, value, isSelected, row, col);
-            c.setBackground(HudPalette.HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND); // section 3: input field stays warm on any row state
-            c.setForeground(HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT);
-            return c;
         }
     }
 
@@ -982,19 +603,16 @@ public class CommanderTabPanel extends JPanel {
 
     // -------------------------------------------------------------------------
 
-    /** Cell editor that opens {@link ShipSettingsPopup} on a single click. */
+    /** Cell editor that opens the row's settings dialog on a single click. */
     private static class GearButtonEditor extends AbstractCellEditor implements TableCellEditor {
         private final GearCell cell = new GearCell();
-        private ShipDao.Ship currentShip;
+        private FleetRow currentRow;
         private JTable ownerTable;
 
         GearButtonEditor() {
             cell.gear.addActionListener(e -> {
-                if (currentShip != null) {
-                    String identifier = displayShipName(currentShip);
-                    ShipSettingsDao.ShipSettings settings =
-                            ShipSettingsManager.getInstance().getSettings(currentShip.getShipId());
-                    SettingsPopup popup = ShipSettingsPopup.create(ownerTable, identifier, settings);
+                if (currentRow != null) {
+                    SettingsPopup popup = currentRow.settingsPopup(ownerTable);
                     Window owner = SwingUtilities.getWindowAncestor(ownerTable);
                     AppTheme.runWithModalScrim(owner, () -> popup.setVisible(true));
                 }
@@ -1002,7 +620,7 @@ public class CommanderTabPanel extends JPanel {
             });
         }
 
-        @Override public Object getCellEditorValue() { return currentShip; }
+        @Override public Object getCellEditorValue() { return currentRow; }
 
         @Override public boolean isCellEditable(EventObject e) { return true; }
 
@@ -1010,7 +628,7 @@ public class CommanderTabPanel extends JPanel {
         public Component getTableCellEditorComponent(
                 JTable table, Object value, boolean isSelected, int row, int col) {
             ownerTable = table;
-            currentShip = (ShipDao.Ship) value;
+            currentRow = (FleetRow) value;
             JPanel panel = cell.apply(isSelected);
             // Defer the click so editCellAt completes before the popup opens and editing stops.
             SwingUtilities.invokeLater(cell.gear::doClick);

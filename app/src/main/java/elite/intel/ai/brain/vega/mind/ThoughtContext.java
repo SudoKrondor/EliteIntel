@@ -4,6 +4,7 @@ import elite.intel.ai.brain.vega.clarify.PendingClarification;
 import elite.intel.ai.brain.vega.model.GameStateSnapshot;
 import elite.intel.ai.brain.vega.model.ThoughtSource;
 import elite.intel.ai.brain.vega.model.Urgency;
+import elite.intel.crew.CrewStation;
 
 /**
  * Immutable input-side signals for one thought. Unlike {@link ThoughtDependencies}, which owns shared services,
@@ -21,12 +22,17 @@ final class ThoughtContext {
      * Who an event line is spoken to when it is not the commander, or {@code null} for the commander.
      */
     private final String addressee;
+    /**
+     * The crew station an event line is spoken by; always {@link CrewStation#VEGA} for a commander turn, whose
+     * conversation is VEGA's own.
+     */
+    private final CrewStation station;
     /** Monotonic intake timestamp retained solely to attribute one thought's latency diagnostics. */
     private final long acceptedAtNanos;
 
     private ThoughtContext(ThoughtSource source, Urgency urgency, String currentInput, String matchInput,
                            GameStateSnapshot gameStateSnapshot, PendingClarification pendingClarification,
-                           String addressee, long acceptedAtNanos) {
+                           String addressee, CrewStation station, long acceptedAtNanos) {
         this.source = source;
         this.urgency = urgency;
         this.currentInput = currentInput;
@@ -34,6 +40,7 @@ final class ThoughtContext {
         this.gameStateSnapshot = gameStateSnapshot;
         this.pendingClarification = pendingClarification;
         this.addressee = addressee;
+        this.station = station;
         this.acceptedAtNanos = acceptedAtNanos;
     }
 
@@ -57,21 +64,18 @@ final class ThoughtContext {
     static ThoughtContext commander(Urgency urgency, String currentInput, String matchInput, long acceptedAtNanos,
                                     GameStateSnapshot gameStateSnapshot) {
         return new ThoughtContext(ThoughtSource.COMMANDER, urgency, currentInput, matchInput,
-                gameStateSnapshot, null, null, acceptedAtNanos);
-    }
-
-    /** Builds the turn signals for an event, whose match text is the LLM-visible event prompt. */
-    static ThoughtContext event(Urgency urgency, String currentInput, String matchInput) {
-        return event(urgency, currentInput, matchInput, null);
+                gameStateSnapshot, null, null, CrewStation.VEGA, acceptedAtNanos);
     }
 
     /**
-     * As above, for a line spoken to someone other than the commander ({@code addressee}), or to the commander
-     * when it is {@code null}.
+     * Builds the turn signals for an event, whose match text is the LLM-visible event prompt, spoken by
+     * {@code station} to someone other than the commander ({@code addressee}), or to the commander when it is
+     * {@code null}.
      */
-    static ThoughtContext event(Urgency urgency, String currentInput, String matchInput, String addressee) {
+    static ThoughtContext event(Urgency urgency, String currentInput, String matchInput, String addressee,
+                                CrewStation station) {
         return new ThoughtContext(ThoughtSource.EVENT, urgency, currentInput, matchInput,
-                null, null, addressee, System.nanoTime());
+                null, null, addressee, station, System.nanoTime());
     }
 
     /** Returns a commander-context copy that owns one claimed cross-turn clarification. */
@@ -81,7 +85,7 @@ final class ThoughtContext {
         }
         return this.pendingClarification == pendingClarification ? this
                 : new ThoughtContext(source, urgency, currentInput, matchInput,
-                gameStateSnapshot, pendingClarification, addressee, acceptedAtNanos);
+                gameStateSnapshot, pendingClarification, addressee, station, acceptedAtNanos);
     }
 
     /** The source lane and memory role for this thought. */
@@ -128,6 +132,11 @@ final class ThoughtContext {
      */
     String addressee() {
         return addressee;
+    }
+
+    /** The crew station this thought's lines are spoken by. */
+    CrewStation station() {
+        return station;
     }
 
     /** Monotonic timestamp at which this thought's input was accepted, used only for latency diagnostics. */

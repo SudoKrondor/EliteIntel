@@ -1,12 +1,13 @@
 package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.util.NavigationUtils;
 import elite.intel.util.StringUtls;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeDistanceFromTheBubbleQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_distance_to_bubble_earth_sol_civilization";
 

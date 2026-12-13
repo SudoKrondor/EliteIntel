@@ -2,9 +2,9 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
-import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
-import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.journal.events.FSSBodySignalsEvent;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeGeologyInStarSystemQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_geo_signals";
 
@@ -35,7 +35,8 @@ public class AnalyzeGeologyInStarSystemQuery extends BaseQueryAnalyzer implement
     private final LocationManager locationManager = LocationManager.getInstance();
 
     @Override public JsonObject handle(String action, JsonObject params, String originalUserInput) throws Exception {
-        GameEventBus.publish(new AiVoxResponseEvent(StringUtls.localizedResponse("handler.geology.searching")));
+        // WHY the narrator: the start-of-processing line is spoken by the station that will give the answer.
+        VegaRuntime.narrator().filler(StringUtls.localizedResponse("handler.geology.searching"), false);
         Map<String, Integer> planetsWithGeoSignals = planetsWithGeoSignals();
         String instructions = """
                 Report geological signals detected in this star system.

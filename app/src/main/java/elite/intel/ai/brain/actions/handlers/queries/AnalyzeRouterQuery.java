@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ShipRouteManager;
 import elite.intel.gameapi.gamestate.dtos.NavRouteDto;
@@ -17,7 +18,7 @@ import java.util.List;
 
 import static elite.intel.util.NavigationUtils.calculateGalacticDistance;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeRouterQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_ship_route_remaining_jumps";
 

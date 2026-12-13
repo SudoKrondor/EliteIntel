@@ -5,6 +5,7 @@ import elite.intel.ai.brain.vega.VegaNarrator;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.brain.vega.prompt.VoiceCues;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.BountyEvent;
@@ -85,7 +86,7 @@ public class BountyEventSubscriber {
      * to gloat with, and the confirmation keeps its critical voice.
      */
     private static void announceKill(BountyEvent event, String confirmation) {
-        VegaNarrator narrator = VegaRuntime.narrator();
+        VegaNarrator narrator = VegaRuntime.narrator(CrewStation.TACTICAL);
         if (narrator == VegaNarrator.NO_OP || !GlobalSettingsManager.getInstance().getAiBountyKillGloat()) {
             EventNarrator.critical(confirmation);
             return;
@@ -108,7 +109,7 @@ public class BountyEventSubscriber {
         if (event.getVictimFaction() != null && !event.getVictimFaction().isBlank())
             data.append(". Faction: ").append(event.getVictimFaction());
         data.append('.');
-        narrator.narrate(data.toString(), VoiceCues.withLaughOnCoinFlip(
+        narrator.narrate(data.toString(), VoiceCues.withLaughOnCoinFlip(CrewStation.TACTICAL,
                 "Gloat over the defeated target with one short, sarcastic and vitriolic remark. "
                         + "Mock the dead pilot or their ship, never the commander. One sentence, no profanity. "
                         + "Do not repeat the bounty amount."));

@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 
@@ -13,7 +14,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.BINDING_EXIT_SUPERCRUISE
 /**
  * Stage-4b self-describing command for "drop from super cruise".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class DropFromSuperCruiseCommand implements IntelCommand {
     public static final String ID = "drop_from_super_cruise";
 

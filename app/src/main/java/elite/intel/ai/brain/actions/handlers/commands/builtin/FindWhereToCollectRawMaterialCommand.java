@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.dao.MaterialNameDao;
@@ -29,7 +30,7 @@ import java.util.List;
  * range, since it yields the most at every grade, else the planet surface best for it. The commander need not
  * know that brain trees exist to be sent to one. The choice itself is {@link RawMaterialSource}.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class FindWhereToCollectRawMaterialCommand implements IntelCommand {
     public static final String ID = "find_where_to_collect_raw_material";
 

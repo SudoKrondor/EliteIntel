@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -14,7 +15,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.BINDING_HARDPOINTS_TOGGL
 /**
  * Stage-4b self-describing command for "deploy hardpoints".
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class DeployHardpointsCommand implements IntelCommand {
     public static final String ID = "deploy_hardpoints";
 

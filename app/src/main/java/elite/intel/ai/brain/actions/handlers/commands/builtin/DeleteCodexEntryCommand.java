@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.CodexEntryManager;
 import elite.intel.gameapi.journal.events.dto.TargetLocation;
 import elite.intel.session.PlayerSession;
@@ -13,7 +14,7 @@ import elite.intel.util.StringUtls;
  * Owns its own execution: body migrated 1:1 from the legacy DeleteCodexEntryHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class DeleteCodexEntryCommand implements IntelCommand {
     public static final String ID = "delete_codex_entry";
 

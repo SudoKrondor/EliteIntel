@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.ApproachSettlementEvent;
 import elite.intel.gameapi.journal.events.FileheaderEvent;
@@ -53,7 +54,7 @@ public class ApproachSettlementSubscriber {
 
             if (playerSession.isRouteAnnouncementOn() && firstApproachThisSession(event)) {
                 boolean nameOnly = facts.equals(nameFact(event)) && availableData.isEmpty();
-                VegaRuntime.narrator().narrate(sb.toString(), narrationInstructions(nameOnly));
+                VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), narrationInstructions(nameOnly));
             }
         });
     }

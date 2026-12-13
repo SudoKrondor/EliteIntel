@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.gameapi.search.spansh.station.outfitting.WantedModule;
 import elite.intel.session.Status;
@@ -29,7 +30,7 @@ import java.util.Optional;
  * scoop, and no model - least of all a small local one - can be relied on to know which catalogue holds
  * X. The catalogues can: what was said is matched against both, and the one that recognises it decides.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindCommodityCommand implements IntelCommand {
     public static final String ID = "find_commodity";
 

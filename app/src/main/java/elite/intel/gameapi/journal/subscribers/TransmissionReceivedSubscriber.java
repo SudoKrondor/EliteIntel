@@ -6,6 +6,7 @@ import elite.intel.ai.brain.vega.prompt.VoiceCues;
 import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.ai.mouth.RadioVoicing;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.CargoHoldManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.eventbus.GameEventBus;
@@ -122,9 +123,9 @@ public class TransmissionReceivedSubscriber {
      * and no wording in the instructions alone turned the model away from that.
      */
     private static void retortToPirateScan(String pirate, String hail) {
-        VegaRuntime.narrator().narrateTo(pirate,
+        VegaRuntime.narrator(CrewStation.TACTICAL).narrateTo(pirate,
                 "Pirate " + pirate + " is scanning our cargo hold and radioed us: \"" + hail + "\"",
-                VoiceCues.withLaughInvited("One short, sarcastic and vitriolic retort to " + pirate
+                VoiceCues.withLaughInvited(CrewStation.TACTICAL, "One short, sarcastic and vitriolic retort to " + pirate
                         + " about their scan of our hold. One sentence, no profanity."));
     }
 }

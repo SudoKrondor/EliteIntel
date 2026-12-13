@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ExoMasteryDao.Body;
 import elite.intel.db.dao.ExoMasteryDao.Site;
 import elite.intel.db.managers.ExoMasteryManager;
@@ -32,7 +33,7 @@ import java.util.stream.Collectors;
  * Both are on offer from anywhere: route plotting works in every game state, and on the surface the
  * model picks between "next organism here" and "next system" from the question itself.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class NavigateToExoMasterySiteCommand implements IntelCommand {
     public static final String ID = "navigate_to_exo_mastery_site";
 

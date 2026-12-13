@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationBookmarkManager;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.HudFeed;
@@ -15,7 +16,7 @@ import elite.intel.util.StringUtls;
  * WHY the list is never read aloud when the overlay is off: system names are catalogue strings, and a list of
  * them spoken one after another is noise the commander cannot pick a number out of.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class ShowLocationBookmarksCommand implements IntelCommand {
     public static final String ID = "show_location_bookmarks";
 

@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
@@ -16,7 +17,7 @@ import elite.intel.util.StringUtls;
  * that the spawns are thin, or that the pirates flying there carry nothing worth shooting. Only the
  * commander who just flew it knows that, and this is how they say so.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class ForgetHuntingGroundCommand implements IntelCommand {
 
     public static final String ID = "forget_hunting_ground";

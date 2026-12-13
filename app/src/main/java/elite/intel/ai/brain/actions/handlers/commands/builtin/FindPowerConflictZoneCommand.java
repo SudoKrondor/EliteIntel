@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.PowerConflictZoneManager;
@@ -31,7 +32,7 @@ import java.util.List;
  * Offered only when the commander says "power" (see {@code ai_action_cues}), so a plain "find a
  * conflict zone" is never shadowed by this sibling.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class FindPowerConflictZoneCommand implements IntelCommand {
 
     public static final String ID = "find_powerplay_conflict_zone_for_merits";

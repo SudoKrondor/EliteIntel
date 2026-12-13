@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.NumberedCards;
 import elite.intel.util.StringUtls;
@@ -15,7 +16,7 @@ import java.util.List;
  * candidate, an engineer or a Powerplay target (see {@link NumberedCards#navigableOnScreen()}). The list's own command
  * does the work, so the number means exactly what "navigate to engineer 3" would.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToListNumberCommand implements IntelCommand {
     public static final String ID = "navigate_to_list_number";
     static final String PARAM_KEY = "key";

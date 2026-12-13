@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.hands.KeyProcessor;
 import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.FleetCarrierRouteManager;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.eventbus.GameEventBus;
@@ -24,7 +25,7 @@ import static elite.intel.ai.hands.Bindings.GameCommand.*;
  * Owns its own execution: body migrated 1:1 from the legacy EnterNextCarrierDestinationHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class EnterFleetCarrierDestinationCommand implements IntelCommand {
     public static final String ID = "enter_fleet_carrier_destination";
 

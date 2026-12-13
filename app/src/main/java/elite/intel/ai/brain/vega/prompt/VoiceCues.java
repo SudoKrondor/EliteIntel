@@ -1,15 +1,17 @@
 package elite.intel.ai.brain.vega.prompt;
 
 import elite.intel.ai.ApiFactory;
+import elite.intel.ai.brain.ShipPersonality;
 import elite.intel.ai.mouth.TtsProvider;
-import elite.intel.session.SystemSession;
+import elite.intel.crew.Crew;
+import elite.intel.crew.CrewStation;
 
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Whether VEGA may sigh, breathe and laugh in this reply, and the prompt line that lets her.
  * <p>
- * Offered only when both halves hold: the active personality wants it, and the main voice is Supertonic, the one
+ * Offered only when both halves hold: the speaker's personality wants it, and the main voice is Supertonic, the one
  * engine that voices the tags. Anywhere else the line would cost prompt for tags that get stripped before they are
  * heard. The model is asked for one bare tag; {@code SpeechEmotes} writes the repeat count the engine needs and
  * drops any extra, so the rule says nothing about counting.
@@ -29,34 +31,38 @@ public final class VoiceCues {
     }
 
     /**
-     * Whether the reply being prompted may carry an emote at all.
+     * Whether a reply phrased in {@code personality} may carry an emote at all.
      */
-    public static boolean available() {
-        return SystemSession.getInstance().getAIPersonality().allowsEmotes()
+    public static boolean available(ShipPersonality personality) {
+        return personality.allowsEmotes()
                 && ApiFactory.getInstance().getActiveTtsProvider() == TtsProvider.SUPERTONIC;
     }
 
     /**
-     * The prompt line, or nothing when the reply may not carry an emote.
+     * The prompt line, or nothing when a reply phrased in {@code personality} may not carry an emote.
      */
-    static String rule() {
-        return available() ? "\n" + RULE : "";
+    static String rule(ShipPersonality personality) {
+        return available(personality) ? "\n" + RULE : "";
     }
 
     /**
      * Event instructions for a line made to mock - a retort to a pirate - with the laugh invited, since a mocking
-     * line is where it is most at home. Unchanged when emotes are not available.
+     * line is where it is most at home. Unchanged when emotes are not available to {@code station}, the crew
+     * station the line will be spoken by.
      */
-    public static String withLaughInvited(String instructions) {
-        return available() ? invited(instructions) : instructions;
+    public static String withLaughInvited(CrewStation station, String instructions) {
+        return available(Crew.speaker(station).personality()) ? invited(instructions) : instructions;
     }
 
     /**
      * Event instructions for a line that lands either way: half the time the laugh is invited, half the time the
-     * line is delivered dry. Unchanged when emotes are not available.
+     * line is delivered dry. Unchanged when emotes are not available to {@code station}, the crew station the line
+     * will be spoken by.
      */
-    public static String withLaughOnCoinFlip(String instructions) {
-        return available() ? coinFlipped(instructions, ThreadLocalRandom.current().nextBoolean()) : instructions;
+    public static String withLaughOnCoinFlip(CrewStation station, String instructions) {
+        return available(Crew.speaker(station).personality())
+                ? coinFlipped(instructions, ThreadLocalRandom.current().nextBoolean())
+                : instructions;
     }
 
     /**

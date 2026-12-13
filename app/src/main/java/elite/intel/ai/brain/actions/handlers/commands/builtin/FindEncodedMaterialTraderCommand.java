@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.gameapi.search.spansh.station.TradersAndBrokersSearch;
 import elite.intel.gameapi.search.spansh.station.traderandbroker.TraderType;
@@ -16,7 +17,7 @@ import elite.intel.util.json.GetNumberFromParam;
  * Owns its own execution: body migrated 1:1 from the legacy FindEncodedMaterialTraderHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindEncodedMaterialTraderCommand implements IntelCommand {
     public static final String ID = "find_encoded_material_trader";
 

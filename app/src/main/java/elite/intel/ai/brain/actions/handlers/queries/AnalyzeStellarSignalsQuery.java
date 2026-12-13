@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.journal.events.FSSBodySignalsEvent;
@@ -16,7 +17,7 @@ import elite.intel.util.yaml.YamlFactory;
 
 import java.util.*;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeStellarSignalsQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_signals_in_star_system";
 

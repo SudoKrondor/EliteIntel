@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.SavedRoute;
 import elite.intel.session.Status;
@@ -21,7 +22,7 @@ import java.util.Optional;
  * <p>
  * Offered while a routes list is held and FrameShift still declares its routes.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class UseFrameShiftRouteCommand implements IntelCommand {
     public static final String ID = "use_frameshift_route";
     static final String PARAM_KEY = "key";

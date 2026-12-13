@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
@@ -61,7 +62,7 @@ import java.util.stream.Collectors;
  * The site need not be the commander's own. Any commander can haul to any depot, and the site this was
  * built against belongs to another architect entirely.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindConstructionCommodityCommand implements IntelCommand {
     public static final String ID = "find_construction_site_commodity";
 

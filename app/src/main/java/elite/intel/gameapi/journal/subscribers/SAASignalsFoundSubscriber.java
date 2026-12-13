@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.data.BioForms;
 import elite.intel.gameapi.journal.events.SAASignalsFoundEvent;
@@ -32,7 +33,7 @@ public class SAASignalsFoundSubscriber {
                         expresses about it - never present an uncertain bonus as earnings.
                         If the sensor data says the survey there is already complete, say only that, naming the body.
                     """;
-            VegaRuntime.narrator().narrate(sb, instructions);
+            VegaRuntime.narrator(CrewStation.SCIENCE).narrate(sb, instructions);
         }
     }
 

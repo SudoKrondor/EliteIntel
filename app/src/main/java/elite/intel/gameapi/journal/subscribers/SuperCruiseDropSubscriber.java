@@ -4,6 +4,7 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.actions.handlers.CommandHandlerFactory;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.SupercruiseDestinationDropEvent;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.SpokenName;
@@ -25,7 +26,7 @@ public class SuperCruiseDropSubscriber {
                             - level 3 - 5 threat level medium
                             - level 6 - 8 threat level high
                         """;
-                VegaRuntime.narrator().narrate(" Dropped from supercruise. Threat level: " + event.getThreat() + ". ", instructions);
+                VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(" Dropped from supercruise. Threat level: " + event.getThreat() + ". ", instructions);
             }
 
 

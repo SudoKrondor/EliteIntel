@@ -11,6 +11,8 @@ import elite.intel.ai.brain.vega.model.execution.ExecutionRequest;
 import elite.intel.ai.brain.vega.tools.SystemFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionRegistry;
 import elite.intel.ai.brain.vega.tools.SystemFunctionResultFields;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -179,8 +181,9 @@ public final class VegaExecutionGateway implements ExecutionGateway {
         // Pass the commander's raw utterance as originalUserInput so handlers that match a spoken name
         // (e.g. AnalyzeStellarObjectsQuery resolving "is B 1 landable") receive it instead of "".
         JsonObject result = VegaRuntime.callWithinGeneration(request.runtimeGenerationId(),
-                () -> tool.handle(request.toolName(), request.arguments(),
-                        tool.executionInput(request.commanderInput(), request.matchInput())));
+                () -> SpeakingStation.call(speakingStationOf(tool),
+                        () -> tool.handle(request.toolName(), request.arguments(),
+                                tool.executionInput(request.commanderInput(), request.matchInput()))));
         if (result != null) {
             return result;
         }
@@ -188,6 +191,15 @@ public final class VegaExecutionGateway implements ExecutionGateway {
         status.addProperty(SystemFunctionResultFields.STATUS, STATUS_COMPLETED);
         status.addProperty(TOOL, request.toolName());
         return status;
+    }
+
+    /**
+     * Who the handler's words are spoken by: the station a command or query declares. A system function runs on the
+     * caller's thread and speaks for whoever called it - {@code speak} from a narration is that station's line - so
+     * it keeps the station already in scope.
+     */
+    private static CrewStation speakingStationOf(IntelAction tool) {
+        return tool instanceof SystemFunction ? SpeakingStation.current() : tool.crewStation();
     }
 
     private static Map<String, SystemFunction> loadedSystemFunctions() {

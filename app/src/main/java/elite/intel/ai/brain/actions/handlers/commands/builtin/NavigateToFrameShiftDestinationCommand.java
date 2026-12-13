@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.AlertDestination;
@@ -19,7 +20,7 @@ import java.util.Optional;
  * Offered while FrameShift's last alert, under two minutes old, was for the commander playing and points to a
  * system the ship is not in. Plotting forgets it, so "take me there" is not held after it has been answered.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToFrameShiftDestinationCommand implements IntelCommand {
     public static final String ID = "navigate_to_frameshift_destination";
 

@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.RoutesResult;
 import elite.intel.integration.FrameShiftLink.SavedRoute;
@@ -21,7 +22,7 @@ import java.util.function.BooleanSupplier;
  * <p>
  * Offered only while FrameShift is connected and declares its routes.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class ShowFrameShiftRoutesCommand implements IntelCommand {
 
     public static final String ID = "show_frameshift_routes";

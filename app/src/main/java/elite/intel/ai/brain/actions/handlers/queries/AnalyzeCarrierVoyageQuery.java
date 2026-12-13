@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.carrier.CarrierOwnership;
 import elite.intel.ai.brain.actions.handlers.queries.carrier.CarrierView;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
 import elite.intel.gameapi.search.spansh.carrierroute.CarrierJump;
 import elite.intel.util.StringUtls;
@@ -23,7 +24,7 @@ import java.util.SortedMap;
  * tool. Splitting them produced tools whose trigger phrases ("carrier route" / "carrier destination") the model
  * could not tell apart - and the latter collided outright with the phrase that types a destination into the game.
  */
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeCarrierVoyageQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_carrier_voyage";
 

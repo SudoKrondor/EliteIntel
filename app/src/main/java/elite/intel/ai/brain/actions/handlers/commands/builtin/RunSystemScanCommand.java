@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.ShipSettingsManager;
 import elite.intel.gameapi.DiscoveryScanner;
@@ -13,7 +14,7 @@ import elite.intel.session.Status;
  * Stage-4b self-describing command for "honk the system". Delegates to {@link DiscoveryScanner},
  * which holds the discovery-scanner trigger until the scan registers.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class RunSystemScanCommand implements IntelCommand {
     public static final String ID = "run_discovery_scan";
 

@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.ConflictZoneManager;
 import elite.intel.db.managers.LocationManager;
@@ -29,7 +30,7 @@ import java.util.List;
  * Answered from wars sighted in the last week, by the commander's own FSS or by anyone on the
  * EDDN relay - a war older than that is over.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class FindConflictZoneCommand implements IntelCommand {
 
     public static final String ID = "find_conflict_zone_for_combat_bonds";

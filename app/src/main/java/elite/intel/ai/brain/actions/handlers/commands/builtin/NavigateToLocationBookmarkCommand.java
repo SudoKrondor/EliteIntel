@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationBookmarkManager;
 import elite.intel.gameapi.bookmarks.LocationBookmark;
 import elite.intel.gameapi.bookmarks.PendingSurfaceTarget;
@@ -25,7 +26,7 @@ import java.util.Optional;
  * A bookmarked spot on the ground also gets surface guidance, but not yet: guidance knows no body, so it waits
  * in {@link PendingSurfaceTarget} until the ship approaches the right planet. Already there, it starts at once.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToLocationBookmarkCommand implements IntelCommand {
     public static final String ID = "navigate_to_location_bookmark";
 

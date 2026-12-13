@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.dto.BioSampleDto;
 import elite.intel.gameapi.journal.events.dto.GenusDto;
@@ -17,7 +18,7 @@ import java.util.List;
 import static elite.intel.util.ExoBio.calculateGenusNotYetScanned;
 import static elite.intel.util.ExoBio.completedScansForPlanet;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeBioSamplesPlanetSurfaceQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_exobiology_samples";
 

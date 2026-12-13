@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.fuel.RefuelPlanState;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.session.Status;
@@ -16,7 +17,7 @@ import java.util.Optional;
  * <p>
  * The game picks the jumps from here: the old route is not rejoined, because only the destination matters.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class ReplotRouteCommand implements IntelCommand {
     public static final String ID = "replot_route";
 

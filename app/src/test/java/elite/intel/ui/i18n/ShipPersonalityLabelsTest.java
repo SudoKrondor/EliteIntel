@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Every {@link ShipPersonality} needs a {@code ship.personality.<lowercased enum name>} label in every gui
- * bundle, because that is the key {@code CommanderTabPanel#personalityLabel} builds.
+ * bundle, because that is the key {@code VoiceChoices#personalityLabel} builds.
  * <p>
  * WHY this is a test and not a code review item: nothing fails when the key is missing.
  * {@code MultiLingualTextProvider} returns the key itself for an unknown key, so the fleet grid's dropdown

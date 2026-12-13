@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.ShipRouteManager;
 import elite.intel.gameapi.fuel.RefuelPlan;
 import elite.intel.gameapi.fuel.RefuelPlanState;
@@ -18,7 +19,7 @@ import java.util.Optional;
  * The galaxy map holds one destination, so plotting the stop replaces the route. The route's destination is
  * remembered for {@link ReplotRouteCommand}; nothing plots back to it on its own.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class PlotRefuelStopCommand implements IntelCommand {
     public static final String ID = "plot_refuel_stop";
 

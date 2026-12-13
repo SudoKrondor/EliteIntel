@@ -6,17 +6,24 @@ import elite.intel.ai.mouth.subscribers.VocalisationRouter;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.ai.mouth.subscribers.events.TTSInterruptEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
+import elite.intel.crew.Crew;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameEventBus;
 
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * {@link SpeechGateway} backed by the existing TTS pipeline. A {@link SpeechRequest} is published as a
  * {@link VocalisationRequestEvent} carrying a completion future that the active {@code MouthInterface}
  * (Supertonic or Google) completes when playback finishes (or when speech is interrupted/drained); that
  * future is returned to the caller, so the gateway is provider-agnostic and never touches the audio.
+ * <p>
+ * Voice: a line carries the crew station speaking it, and the gateway names that station's voice on the request
+ * when the ship's crew is on and the officer has a voice of its own. Otherwise - VEGA, or a crew that is off - it
+ * names none, and the Mouth speaks the ship's voice exactly as it did before the crew existed.
  * <p>
  * Interruption: {@code URGENT} speech preempts whatever is currently playing via a {@link TTSInterruptEvent}
  * before enqueueing. Cancelling the returned future targets that exact request. The active Mouth owns the
@@ -30,19 +37,27 @@ public final class VegaSpeechGateway implements SpeechGateway {
     private static final Class<AiVoxResponseEvent> ORIGIN = AiVoxResponseEvent.class;
 
     private final Consumer<Object> publisher;
+    /** The voice a station's line is spoken in, or null for the ship's own (see {@link Crew#voiceOf}). */
+    private final Function<CrewStation, String> voiceResolver;
 
     /**
-     * Production constructor: publishes on the shared {@link GameEventBus}.
+     * Production constructor: publishes on the shared {@link GameEventBus}, in the voice of the station speaking.
      */
     public VegaSpeechGateway() {
-        this(GameEventBus::publish);
+        this(GameEventBus::publish, Crew::voiceOf);
     }
 
     /**
-     * Test seam: inject a capturing publisher to avoid the real event bus.
+     * Test seam: inject a capturing publisher to avoid the real event bus. Every line is in the ship's own voice.
      */
     VegaSpeechGateway(Consumer<Object> publisher) {
+        this(publisher, station -> null);
+    }
+
+    /** Test seam: a capturing publisher and the voice each station speaks in. */
+    VegaSpeechGateway(Consumer<Object> publisher, Function<CrewStation, String> voiceResolver) {
         this.publisher = publisher;
+        this.voiceResolver = voiceResolver;
     }
 
     @Override
@@ -58,7 +73,7 @@ public final class VegaSpeechGateway implements SpeechGateway {
             publisher.accept(new TTSInterruptEvent());
         }
         VocalisationRequestEvent event = VocalisationRequestEvent.trackedVega(
-                request.requestId(), request.text(), ORIGIN, true, done);
+                request.requestId(), request.text(), voiceResolver.apply(request.station()), ORIGIN, true, done);
         try {
             publisher.accept(event);
             VocalisationRouter.rejectIfNoMouthClaims(event);

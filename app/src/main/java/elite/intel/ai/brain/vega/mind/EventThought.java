@@ -7,6 +7,7 @@ import elite.intel.ai.brain.vega.model.llm.LlmToolDefinition;
 import elite.intel.ai.brain.vega.model.llm.LlmToolInvocation;
 import elite.intel.ai.brain.vega.prompt.ComposedPrompt;
 import elite.intel.ai.brain.vega.tools.SpeakFunction;
+import elite.intel.crew.SpeakingStation;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -33,13 +34,14 @@ public final class EventThought extends Thought {
         this.verbatimText = verbatimText;
     }
 
+    /**
+     * Runs as the station the line was asked of, so the narration prompt is phrased in its personality and the line
+     * is voiced in its voice - whether this thought voices it directly or the model calls {@code speak}, which runs
+     * on this thread.
+     */
     @Override
     public void run() {
-        if (verbatimText != null) {
-            runVerbatim();
-        } else {
-            runNarration();
-        }
+        SpeakingStation.run(context.station(), verbatimText != null ? this::runVerbatim : this::runNarration);
     }
 
     /**

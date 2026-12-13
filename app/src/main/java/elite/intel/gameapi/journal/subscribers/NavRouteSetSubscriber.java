@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.NavRouteEvent;
 import elite.intel.session.PlayerSession;
 
@@ -12,7 +13,7 @@ public class NavRouteSetSubscriber {
     @Subscribe
     public void onNavRouteSetEvent(NavRouteEvent event) {
         if (PlayerSession.getInstance().isRouteAnnouncementOn()) {
-            VegaRuntime.narrator().announce(localizedEvent("event.route.set"), false);
+            VegaRuntime.narrator(CrewStation.NAVIGATION).announce(localizedEvent("event.route.set"), false);
         }
     }
 }

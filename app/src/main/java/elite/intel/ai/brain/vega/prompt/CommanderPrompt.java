@@ -1,5 +1,8 @@
 package elite.intel.ai.brain.vega.prompt;
 
+import elite.intel.crew.Crew;
+import elite.intel.crew.CrewStation;
+
 /** Static COMMANDER prompt: identity, communication, grounding, and the ordered one-call policy. */
 final class CommanderPrompt {
 
@@ -90,13 +93,17 @@ final class CommanderPrompt {
 
     /**
      * Renders the static rules with the current VEGA and language settings.
+     * <p>
+     * Always VEGA, crew or not: this prompt picks the tool, and one persona per ship whoever is on duty keeps the
+     * station from ever changing which tool is picked. It also writes the conversational replies, which are VEGA's.
      */
     static String render() {
+        Crew.Speaker vega = Crew.speaker(CrewStation.VEGA);
         return TEXT
-                .replace("{identity}", VegaSystemPrompt.identityClause())
+                .replace("{identity}", VegaSystemPrompt.identityClause(vega))
                 .replace("{inputLanguage}", VegaSystemPrompt.languageName())
                 .replace("{language}", VegaSystemPrompt.languageName())
-                .replace("{personalityClause}", VegaSystemPrompt.personalityClause())
-                .replace("{selfGender}", VegaSystemPrompt.selfGender());
+                .replace("{personalityClause}", VegaSystemPrompt.personalityClause(vega))
+                .replace("{selfGender}", VegaSystemPrompt.selfGender(vega));
     }
 }

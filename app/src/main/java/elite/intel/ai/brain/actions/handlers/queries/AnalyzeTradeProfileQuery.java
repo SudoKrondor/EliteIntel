@@ -4,12 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.TradeProfileManager;
 import elite.intel.gameapi.search.spansh.traderoute.TradeRouteSearchCriteria;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyzeTradeProfileQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_trade_profile";
 

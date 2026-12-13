@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.session.Status;
 
@@ -12,7 +13,7 @@ import elite.intel.session.Status;
  * <p>
  * Offered while FrameShift declares its Powerplay targets tool and the commander is pledged to a power.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class ShowFrameShiftPowerTargetsCommand implements IntelCommand {
     public static final String ID = "show_frameshift_power_targets";
 

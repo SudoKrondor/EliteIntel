@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.journal.ScanBodyClassifier;
@@ -33,9 +34,9 @@ public class FSSBodySignalsSubscriber {
             SignalCounts counts = record(event);
             if (counts == null || !playerSession.isDiscoveryAnnouncementOn()) return;
             if (counts.bio() > 0)
-                VegaRuntime.narrator().announce(localizedEventPlural(counts.bio(), "event.fss.body.bioSignals"), false);
+                VegaRuntime.narrator(CrewStation.SCIENCE).announce(localizedEventPlural(counts.bio(), "event.fss.body.bioSignals"), false);
             if (counts.geo() > 0)
-                VegaRuntime.narrator().announce(localizedEventPlural(counts.geo(), "event.fss.body.geoSignals"), false);
+                VegaRuntime.narrator(CrewStation.SCIENCE).announce(localizedEventPlural(counts.geo(), "event.fss.body.geoSignals"), false);
         });
     }
 

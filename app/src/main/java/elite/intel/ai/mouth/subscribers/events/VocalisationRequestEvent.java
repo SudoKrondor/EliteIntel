@@ -76,12 +76,15 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
                 requestId, textToVoice, null, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null);
     }
 
-    /** Only the VEGA speech gateway sets this marker; other system responses use the ordinary route. */
+    /**
+     * Only the VEGA speech gateway sets this marker; other system responses use the ordinary route. Spoken in
+     * {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null.
+     */
     public static VocalisationRequestEvent trackedVega(
-            String requestId, String textToVoice, Class<? extends BaseVoxEvent> originType,
+            String requestId, String textToVoice, @Nullable String voiceName, Class<? extends BaseVoxEvent> originType,
             boolean canBeInterrupted, CompletableFuture<Void> completionFuture) {
         return new VocalisationRequestEvent(
-                requestId, textToVoice, null, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, true, null);
+                requestId, textToVoice, voiceName, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, true, null);
     }
 
     /**

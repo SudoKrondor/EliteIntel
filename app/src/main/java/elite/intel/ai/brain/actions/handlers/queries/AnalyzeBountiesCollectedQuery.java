@@ -3,11 +3,12 @@ package elite.intel.ai.brain.actions.handlers.queries;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.BountyManager;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.TACTICAL)
 public class AnalyzeBountiesCollectedQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_total_bounties";
 

@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao;
 import elite.intel.db.managers.CodexEntryManager;
 import elite.intel.db.managers.LocationManager;
@@ -16,7 +17,7 @@ import elite.intel.util.yaml.YamlFactory;
 import java.util.Collection;
 import java.util.List;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.SCIENCE)
 public class AnalyzeExplorationProfitsQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_exploration_profits";
 

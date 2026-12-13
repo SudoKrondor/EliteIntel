@@ -3,13 +3,14 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.ShipBuildsCard;
 
 /**
  * "Close the builds list" - takes the ship builds card off the overlay. The list is kept, so its numbers still work.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class CloseShipBuildsCommand implements IntelCommand {
     public static final String ID = "close_ship_builds";
 

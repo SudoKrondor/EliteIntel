@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
 
@@ -11,7 +12,7 @@ import elite.intel.util.StringUtls;
  * tool for it, the LLM fell back to speak and improvised "please specify the system name" - an invitation to
  * repeat a request that can never succeed. This command owns that request so the reply is a fixed, truthful line.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class NavigateToPlaceByNameCommand implements IntelCommand {
     public static final String ID = "navigate_to_star_system_or_place_named_aloud";
 

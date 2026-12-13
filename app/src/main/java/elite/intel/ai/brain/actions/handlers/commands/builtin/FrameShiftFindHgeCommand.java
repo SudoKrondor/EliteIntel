@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.HgeResult;
 import elite.intel.integration.FrameShiftLink.HgeSearch;
@@ -29,7 +30,7 @@ import java.util.function.Consumer;
  * parameter's allowed values. The answer is spoken from the reply, never the list itself (see
  * {@link HgeCandidatesCard}).
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class FrameShiftFindHgeCommand implements IntelCommand {
 
     public static final String ID = "frameshift_find_hge";

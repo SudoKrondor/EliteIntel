@@ -1,5 +1,8 @@
 package elite.intel.ai.brain.vega.prompt;
 
+import elite.intel.crew.Crew;
+import elite.intel.crew.SpeakingStation;
+
 /** Static EVENT prompt for turning transient event data into one spoken line. */
 final class NarrationPrompt {
 
@@ -34,7 +37,10 @@ final class NarrationPrompt {
             </language>
             """;
 
-    /** Renders the EVENT rules with current identity, personality, and language settings. */
+    /**
+     * Renders the EVENT rules with current identity, personality, and language settings, for the station this thread
+     * speaks for: the crew officer the event belongs to when the ship's crew is on, VEGA otherwise.
+     */
     static String render() {
         return render("address the commander directly.", VegaSystemPrompt.addressRule());
     }
@@ -52,12 +58,13 @@ final class NarrationPrompt {
     }
 
     private static String render(String addresseeClause, String addressRule) {
+        Crew.Speaker speaker = Crew.speaker(SpeakingStation.current());
         return TEXT
-                .replace("{identity}", VegaSystemPrompt.identityClause())
+                .replace("{identity}", VegaSystemPrompt.identityClause(speaker))
                 .replace("{addressee}", addresseeClause)
                 .replace("{address}", addressRule)
                 .replace("{language}", VegaSystemPrompt.languageName())
-                .replace("{personalityClause}", VegaSystemPrompt.personalityClause())
-                .replace("{selfGender}", VegaSystemPrompt.selfGender());
+                .replace("{personalityClause}", VegaSystemPrompt.personalityClause(speaker))
+                .replace("{selfGender}", VegaSystemPrompt.selfGender(speaker));
     }
 }

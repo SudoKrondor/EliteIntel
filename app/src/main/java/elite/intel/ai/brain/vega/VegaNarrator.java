@@ -1,5 +1,7 @@
 package elite.intel.ai.brain.vega;
 
+import elite.intel.crew.CrewStation;
+
 /**
  * The single door a gameplay subscriber uses to give VEGA something to voice. It replaces the old
  * per-kind bridges ({@code CompanionSensorDataBridge}, {@code CompanionAnnouncementBridge}) and their intake
@@ -19,6 +21,18 @@ package elite.intel.ai.brain.vega;
  * subscriber can call unconditionally without guarding on VEGA.
  */
 public interface VegaNarrator {
+
+    /**
+     * This narrator, speaking for {@code station}: its lines are phrased in that crew station's personality and
+     * voiced in its voice when the ship's crew is on, and are VEGA's when it is off. {@link VegaRuntime#narrator()}
+     * already speaks for the station of the handler calling it; a gameplay subscriber names its own with
+     * {@link VegaRuntime#narrator(CrewStation)}.
+     * <p>
+     * The default ignores the station, for {@link #NO_OP} and for test doubles that do not care who speaks.
+     */
+    default VegaNarrator as(CrewStation station) {
+        return this;
+    }
 
     /**
      * Voices a start-of-processing throwaway line; never remembered, no LLM. {@code urgent} preempts current speech.

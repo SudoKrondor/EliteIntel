@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.bookmarks.PendingSurfaceTarget;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.gameapi.journal.events.ApproachBodyEvent;
@@ -26,7 +27,7 @@ public class BookmarkSurfaceTargetSubscriber {
         if (event.isReplay()) return;
         pending.takeIfOn(event.getStarSystem(), event.getBody()).ifPresent(bookmark -> {
             PendingSurfaceTarget.startGuidance(bookmark);
-            VegaRuntime.narrator().announce(
+            VegaRuntime.narrator(CrewStation.NAVIGATION).announce(
                     StringUtls.localizedResponse("handler.bookmark.guidanceEngaged", bookmark.planetName()), false);
         });
     }

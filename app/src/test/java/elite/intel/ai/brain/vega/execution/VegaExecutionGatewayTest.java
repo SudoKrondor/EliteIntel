@@ -10,6 +10,8 @@ import elite.intel.ai.brain.vega.VegaRuntimeTestSupport;
 import elite.intel.ai.brain.vega.model.ThoughtSource;
 import elite.intel.ai.brain.vega.model.execution.ExecutionRequest;
 import elite.intel.ai.brain.vega.tools.SystemFunction;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
@@ -122,6 +124,77 @@ class VegaExecutionGatewayTest {
                 Map.of(), Map.of(), Map.of("speak", systemFunction("speak", payload)), SYNC, SYNC);
 
         assertEquals(payload, gateway.submit(new ExecutionRequest("r1", "speak", new JsonObject())).get());
+    }
+
+    /** A science command, the way {@code @RegisterCommand(station = SCIENCE)} marks one. */
+    private static class ScienceCommand implements IntelAction {
+        volatile CrewStation speakingWhileRunning;
+
+        @Override
+        public String id() {
+            return "honk";
+        }
+
+        @Override
+        public CrewStation crewStation() {
+            return CrewStation.SCIENCE;
+        }
+
+        @Override
+        public JsonObject handle(String action, JsonObject params, String text) {
+            speakingWhileRunning = SpeakingStation.current();
+            return null;
+        }
+    }
+
+    /**
+     * Everything a command narrates while it runs - its filler, its follow-up announcement - goes out through
+     * {@code VegaRuntime.narrator()}, which speaks as the station on the thread. So the gateway has to put the
+     * action's station there, and take it away afterwards so the thread's next job does not inherit it.
+     */
+    @Test
+    void anActionRunsAsItsStation() throws Exception {
+        ScienceCommand command = new ScienceCommand();
+        VegaExecutionGateway gateway = new VegaExecutionGateway(
+                Map.of("honk", command), Map.of(), Map.of(), SYNC, SYNC);
+
+        gateway.submit(new ExecutionRequest("r1", "honk", new JsonObject())).get();
+
+        assertEquals(CrewStation.SCIENCE, command.speakingWhileRunning);
+        assertEquals(CrewStation.VEGA, SpeakingStation.current(), "the station does not outlive the action");
+    }
+
+    /**
+     * A system function - speak, ask the commander - belongs to no station: it runs on the caller's thread and
+     * speaks as whoever called it, so VEGA's reply to the commander stays VEGA's.
+     */
+    @Test
+    void aSystemFunctionSpeaksAsItsCaller() throws Exception {
+        AtomicReference<CrewStation> seen = new AtomicReference<>();
+        SystemFunction speak = new SystemFunction() {
+            @Override
+            public String id() {
+                return "speak";
+            }
+
+            @Override
+            public java.util.Set<ThoughtSource> sources() {
+                return EnumSet.of(ThoughtSource.COMMANDER);
+            }
+
+            @Override
+            public JsonObject handle(String action, JsonObject params, String text) {
+                seen.set(SpeakingStation.current());
+                return new JsonObject();
+            }
+        };
+        VegaExecutionGateway gateway = new VegaExecutionGateway(
+                Map.of(), Map.of(), Map.of("speak", speak), SYNC, SYNC);
+
+        SpeakingStation.call(CrewStation.NAVIGATION,
+                () -> gateway.submit(new ExecutionRequest("r1", "speak", new JsonObject())).get());
+
+        assertEquals(CrewStation.NAVIGATION, seen.get());
     }
 
     @Test

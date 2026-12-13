@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.MaterialNameDao;
 import elite.intel.db.util.Database;
@@ -16,7 +17,7 @@ import elite.intel.util.yaml.YamlFactory;
 import java.util.List;
 import java.util.Set;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyseMaterialsQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_material_inventory";
 

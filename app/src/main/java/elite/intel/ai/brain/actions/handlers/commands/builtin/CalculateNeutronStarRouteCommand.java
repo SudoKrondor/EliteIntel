@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.NeutronStarRouteManager;
 import elite.intel.db.managers.ShipLoadoutManager;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
@@ -28,7 +29,7 @@ import static elite.intel.util.StringUtls.getIntSafely;
  * Owns its own execution: body migrated 1:1 from the legacy CalculateNeutronStarRouteHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class CalculateNeutronStarRouteCommand implements IntelCommand {
     public static final String ID = "calculate_neutron_star_route";
 

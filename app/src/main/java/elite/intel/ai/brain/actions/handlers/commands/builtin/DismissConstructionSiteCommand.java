@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
 import elite.intel.gameapi.colonisation.ActiveConstructionSite;
@@ -23,7 +24,7 @@ import elite.intel.util.StringUtls;
  * <p>
  * Nor is an older build promoted in its place: the HUD goes quiet, which is what was asked for.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class DismissConstructionSiteCommand implements IntelCommand {
     public static final String ID = "dismiss_construction_site";
 

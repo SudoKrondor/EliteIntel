@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.HgeCandidatesCard;
 import elite.intel.ui.overlay.HudFeed;
@@ -12,7 +13,7 @@ import elite.intel.util.StringUtls;
  * "Show the HGE candidates" - brings the last FrameShift HGE list back onto the overlay after it was closed or
  * timed out.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class ShowHgeCandidatesCommand implements IntelCommand {
     public static final String ID = "show_hge_candidates";
 

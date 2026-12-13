@@ -2,12 +2,13 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.StringUtls;
 import elite.intel.util.yaml.ToYamlConvertable;
 import elite.intel.util.yaml.YamlFactory;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyzeCargoHoldQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_cargo_hold_contents";
 

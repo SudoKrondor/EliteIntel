@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.ShipMakeManager;
 import elite.intel.gameapi.journal.events.dto.shiploadout.BlueprintNames;
 import elite.intel.gameapi.journal.events.dto.shiploadout.EngineeringDto;
@@ -20,7 +21,7 @@ import java.util.*;
 import static java.util.Map.entry;
 import static java.util.Map.ofEntries;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.LOGISTICS)
 public class AnalyzeShipLoadoutQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_ship_loadout";
 

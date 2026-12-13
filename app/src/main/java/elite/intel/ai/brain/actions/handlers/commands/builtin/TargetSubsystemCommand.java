@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.SubSystemsManager;
 import elite.intel.session.Status;
 import org.apache.logging.log4j.LogManager;
@@ -17,7 +18,7 @@ import java.util.Locale;
  * Owns its own execution: body migrated 1:1 from the legacy TargetSubSystemHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class TargetSubsystemCommand implements IntelCommand {
     public static final String ID = "target_subsystem";
 

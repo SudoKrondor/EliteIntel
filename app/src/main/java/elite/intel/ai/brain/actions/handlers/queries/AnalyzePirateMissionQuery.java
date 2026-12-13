@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.CombatBondManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.dto.BountyDto;
@@ -17,7 +18,7 @@ import elite.intel.util.yaml.YamlFactory;
 import java.time.Instant;
 import java.util.*;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.TACTICAL)
 public class AnalyzePirateMissionQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_pirate_mission";
 

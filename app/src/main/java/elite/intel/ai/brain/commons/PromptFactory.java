@@ -1,8 +1,9 @@
 package elite.intel.ai.brain.commons;
 
 import elite.intel.ai.brain.AiPromptFactory;
-import elite.intel.ai.brain.ShipPersonality;
 import elite.intel.ai.brain.VegaIdentity;
+import elite.intel.crew.Crew;
+import elite.intel.crew.SpeakingStation;
 import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
@@ -38,30 +39,36 @@ public class PromptFactory implements AiPromptFactory {
      * while VEGA prompt answered as an AI named Vega, so a single session spoke with two identities
      * depending on which path produced the line. The ship is now something VEGA flies, not something it is.
      */
-    private void youAre(StringBuilder sb) {
-        sb.append(VegaIdentity.identityClause()).append(' ');
+    private void youAre(StringBuilder sb, Crew.Speaker speaker) {
+        sb.append(VegaIdentity.identityClause(speaker.station())).append(' ');
         String ship = shipName();
         if (ship != null) {
             sb.append("You serve aboard the commander's ship, ").append(ship).append(". ");
         }
-        sb.append("Refer to yourself as 'I', in ").append(selfGender())
+        sb.append("Refer to yourself as 'I', in ").append(selfGender(speaker))
                 .append(" forms where grammatical gender applies, and to the ship's sensor data as 'ours'. ");
     }
 
     /**
-     * How VEGA speaks of itself here: the grammatical gender of the active ship's voice, the same
+     * How the speaker speaks of itself here: the grammatical gender of the voice it is heard in, the same
      * seam VEGA prompts read. This path is spoken too, so a male voice answering a query in feminine
      * forms is the same audible mismatch - and left unsaid, the model simply picks a gender per sentence.
      */
-    private String selfGender() {
-        return systemSession.getVoiceGender().isMale() ? "masculine" : "feminine";
+    private static String selfGender(Crew.Speaker speaker) {
+        return speaker.gender().isMale() ? "masculine" : "feminine";
     }
 
+    /**
+     * The analysis prompt a query's answer is phrased by, spoken by the station the query belongs to: its crew
+     * officer when the ship's crew is on, VEGA otherwise. The query's handler runs inside that station's scope
+     * ({@code SpeakingStation}), which is how this prompt, built deep inside each provider's endpoint, knows it.
+     */
     @Override
     public String generateAnalysisPrompt() {
+        Crew.Speaker speaker = Crew.speaker(SpeakingStation.current());
         StringBuilder sb = new StringBuilder();
         sb.append(responseLanguageRule());
-        youAre(sb);
+        youAre(sb, speaker);
         if (!systemSession.useLocalQueryLlm()) {
             sb.append(getSessionValues());
             sb.append(appendBehavior());
@@ -79,7 +86,7 @@ public class PromptFactory implements AiPromptFactory {
                 - User may utilize NATO alphabet for letters/digits. Example: planet alpha 2 bravo means planet a2b
                 """);
 
-        appendCadenceAndPersonality(sb);
+        appendCadenceAndPersonality(sb, speaker);
         sb.append(closingLanguageReinforcement());
         return sb.toString();
     }
@@ -115,10 +122,9 @@ public class PromptFactory implements AiPromptFactory {
     /**
      * Restates the identity next to the personality clause, so style is never read as a change of speaker.
      */
-    private void appendCadenceAndPersonality(StringBuilder sb) {
-        ShipPersonality aiPersonality = systemSession.getAIPersonality();
+    private static void appendCadenceAndPersonality(StringBuilder sb, Crew.Speaker speaker) {
         sb.append(" Personality: ");
-        sb.append(VegaIdentity.identityAndPersonality(aiPersonality));
+        sb.append(VegaIdentity.identityAndPersonality(speaker.station(), speaker.personality()));
     }
 
     private String getSessionValues() {

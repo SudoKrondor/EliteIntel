@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.FleetCarrierRouteManager;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -20,7 +21,7 @@ import elite.intel.util.StringUtls;
  * abandoned route survived every manual jump and every restart, and even this command only held until the
  * next one.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class ClearFleetCarrierRouteCommand implements IntelCommand {
     public static final String ID = "clear_fleet_carrier_route";
 

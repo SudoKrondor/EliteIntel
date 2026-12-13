@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.ExoMasteryManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -37,7 +38,7 @@ import java.util.Optional;
  * half, self-guarding (offered and executed only at a body with biology on it), and it names the
  * body it acted on out loud, so a misfire is both obvious and one sentence away from undone.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class SetCurrentBodyExobiologySurveyCompleteCommand implements IntelCommand {
     public static final String ID = "set_current_body_exobiology_survey_complete";
 

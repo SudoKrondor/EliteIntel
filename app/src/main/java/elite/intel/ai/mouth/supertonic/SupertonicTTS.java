@@ -6,6 +6,7 @@ import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.ai.mouth.VoiceTuning;
 import elite.intel.ai.mouth.sherpa.SherpaOnnxTTS;
 import elite.intel.ai.mouth.supertonic.stress.RussianStress;
+import elite.intel.crew.Crew;
 import elite.intel.db.managers.PronunciationManager;
 import elite.intel.db.managers.SupertonicVoiceTuningManager;
 import elite.intel.i18n.Language;
@@ -15,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -189,9 +191,22 @@ public class SupertonicTTS extends SherpaOnnxTTS {
                 : systemSession.getSupertonicVoice();
     }
 
+    /**
+     * The ship's own voice is never drawn for a stranger, and neither is any voice the active ship's crew officers
+     * speak in: an NPC must not sound like the XO.
+     */
     @Override
     protected String radioVoiceNameFor(String speakerKey, Set<String> reserved) {
-        return SupertonicVoices.radioVoiceFor(speakerKey, systemSession.getSupertonicVoice().name(), reserved).name();
+        return SupertonicVoices.radioVoiceFor(speakerKey, systemSession.getSupertonicVoice().name(),
+                withOfficerVoices(reserved)).name();
+    }
+
+    private static Set<String> withOfficerVoices(Set<String> reserved) {
+        Set<String> officers = Crew.officerVoices();
+        if (officers.isEmpty()) return reserved;
+        Set<String> all = new HashSet<>(officers);
+        if (reserved != null) all.addAll(reserved);
+        return all;
     }
 
     // -- Engine construction ---------------------------------------------------

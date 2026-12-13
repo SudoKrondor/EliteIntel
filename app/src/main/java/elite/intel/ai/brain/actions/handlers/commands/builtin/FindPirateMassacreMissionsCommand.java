@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.HuntingGroundManager;
@@ -22,7 +23,7 @@ import java.util.List;
  * A pair needs both halves. A provider system whose factions issue against a system the commander
  * has never seen sites in is not an answer - it is a system with nowhere to do the killing.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class FindPirateMassacreMissionsCommand implements IntelCommand {
 
     public static final String ID = "find_pirate_massacre_missions";

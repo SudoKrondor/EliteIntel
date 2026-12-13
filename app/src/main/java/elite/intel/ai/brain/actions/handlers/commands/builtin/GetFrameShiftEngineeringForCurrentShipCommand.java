@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.integration.FrameShiftLink.BuildsResult;
 import elite.intel.session.Status;
@@ -12,7 +13,7 @@ import elite.intel.util.StringUtls;
  * "What engineering is left on this ship?" - the engineering of the build of the ship being flown, without a list
  * first, the build chosen as {@link GetFrameShiftPartsForCurrentShipCommand} chooses it.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class GetFrameShiftEngineeringForCurrentShipCommand implements IntelCommand {
 
     public static final String ID = "get_frameshift_engineering_for_current_ship";

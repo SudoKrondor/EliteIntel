@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.CommodityCatalogue;
 import elite.intel.gameapi.journal.events.ProspectedAsteroidEvent;
@@ -29,7 +30,7 @@ public class ProspectorSubscriber {
 
             // A core is worth cutting in for: it is rare, and the rock drifts out of range while the
             // VEGA finishes whatever it was saying.
-            VegaRuntime.narrator().announce(phrase, event.isCore());
+            VegaRuntime.narrator(CrewStation.LOGISTICS).announce(phrase, event.isCore());
         });
     }
 

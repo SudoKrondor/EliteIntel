@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.TradeProfileManager;
 import elite.intel.db.managers.TradeRouteManager;
 import elite.intel.gameapi.search.spansh.traderoute.TradeRouteResponse;
@@ -19,7 +20,7 @@ import elite.intel.util.TTSFriendlyNumberConverter;
  * Owns its own execution: body migrated 1:1 from the legacy CalculateTradeRouteHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class CalculateTradeRouteCommand implements IntelCommand {
     public static final String ID = "calculate_trade_route";
 

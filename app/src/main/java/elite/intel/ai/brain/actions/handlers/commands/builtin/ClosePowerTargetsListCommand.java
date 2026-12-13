@@ -3,13 +3,14 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.session.Status;
 import elite.intel.ui.overlay.PowerTargetsCard;
 
 /**
  * "Close the Powerplay target list" - takes the card down; the list is kept, so a number still navigates.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class ClosePowerTargetsListCommand implements IntelCommand {
     public static final String ID = "close_power_targets_list";
 

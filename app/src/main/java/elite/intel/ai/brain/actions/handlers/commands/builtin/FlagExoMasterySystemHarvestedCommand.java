@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ExoMasteryDao.Body;
 import elite.intel.db.managers.ExoMasteryManager;
 import elite.intel.session.PlayerSession;
@@ -29,7 +30,7 @@ import java.util.stream.Collectors;
  * body back is a sentence, while putting a system back that was in fact done would be the game
  * refusing every landing.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class FlagExoMasterySystemHarvestedCommand implements IntelCommand {
     public static final String ID = "flag_exo_mastery_system_harvested";
 

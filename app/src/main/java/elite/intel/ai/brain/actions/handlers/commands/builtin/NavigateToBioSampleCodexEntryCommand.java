@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao;
 import elite.intel.db.managers.BioSamplesManager;
 import elite.intel.db.managers.CodexEntryManager;
@@ -24,7 +25,7 @@ import static elite.intel.util.NavigationUtils.calculateSurfaceDistance;
  * Owns its own execution: body migrated 1:1 from the legacy NavigateToNextCodexEntry,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class NavigateToBioSampleCodexEntryCommand implements IntelCommand {
     public static final String ID = "navigate_to_bio_sample_codex_entry";
 

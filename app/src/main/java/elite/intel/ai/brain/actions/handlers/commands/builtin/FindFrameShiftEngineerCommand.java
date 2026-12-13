@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.integration.FrameShiftLink;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -17,7 +18,7 @@ import java.util.List;
  * <p>
  * Offered while FrameShift declares its find-engineer tool.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class FindFrameShiftEngineerCommand implements IntelCommand {
     public static final String ID = "find_frameshift_engineer";
     static final String PARAM_MODULE = "module";

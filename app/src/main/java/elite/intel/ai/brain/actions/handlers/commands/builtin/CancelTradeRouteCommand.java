@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.TradeRouteManager;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -11,7 +12,7 @@ import elite.intel.util.StringUtls;
  * Owns its own execution: body migrated 1:1 from the legacy CancelTradeRouteHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.LOGISTICS)
 public final class CancelTradeRouteCommand implements IntelCommand {
     public static final String ID = "cancel_trade_route";
 

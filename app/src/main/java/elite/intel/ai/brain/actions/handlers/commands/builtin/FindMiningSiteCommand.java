@@ -6,6 +6,7 @@ import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.ReminderManager;
@@ -32,7 +33,7 @@ import static elite.intel.util.StringUtls.capitalizeWords;
  * find_tritium_mining_site command that once existed was a workaround for an STT engine that could not transcribe
  * "tritium"; the current engine can, so the workaround is gone.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.SCIENCE)
 public final class FindMiningSiteCommand implements IntelCommand {
     public static final String ID = "find_mining_site";
 

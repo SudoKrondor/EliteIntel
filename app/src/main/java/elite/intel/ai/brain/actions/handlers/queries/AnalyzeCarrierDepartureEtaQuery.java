@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.GameClock;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.StringUtls;
@@ -26,7 +27,7 @@ import java.time.temporal.ChronoUnit;
  * data actually supports; the previous pair of fleet/squadron ETA tools both read this same field and so only
  * differed in the claim they made about it.
  */
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeCarrierDepartureEtaQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_carrier_departure_eta";
 

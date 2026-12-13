@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao.CodexEntry;
 import elite.intel.db.managers.CodexEntryManager;
 import elite.intel.db.managers.LocationManager;
@@ -66,7 +67,7 @@ public class ScanOrganicSubscriber {
 
     private static void announce(String sb, String instructions) {
         if (PlayerSession.getInstance().isDiscoveryAnnouncementOn()) {
-            VegaRuntime.narrator().narrate(sb, instructions);
+            VegaRuntime.narrator(CrewStation.SCIENCE).narrate(sb, instructions);
         }
     }
 
@@ -76,7 +77,7 @@ public class ScanOrganicSubscriber {
      */
     private static void announceVerbatim(String phrase) {
         if (PlayerSession.getInstance().isDiscoveryAnnouncementOn()) {
-            VegaRuntime.narrator().announce(phrase, false);
+            VegaRuntime.narrator(CrewStation.SCIENCE).announce(phrase, false);
         }
     }
 

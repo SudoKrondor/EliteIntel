@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.Whereabouts;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -16,7 +17,7 @@ import java.util.Optional;
  * Owns its own execution: body migrated 1:1 from the legacy SetCurrentStarAsHomeSystem,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.NAVIGATION)
 public final class SetHomeSystemCommand implements IntelCommand {
     public static final String ID = "set_home_system";
 

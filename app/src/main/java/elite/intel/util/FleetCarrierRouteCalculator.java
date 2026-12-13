@@ -1,6 +1,7 @@
 package elite.intel.util;
 
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.CarrierRouteLegs;
 import elite.intel.db.managers.FleetCarrierRouteManager;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
@@ -39,7 +40,7 @@ public class FleetCarrierRouteCalculator {
             return localizedEvent("event.carrier.route.noDestination");
         }
 
-        VegaRuntime.narrator().filler(localizedEvent("event.carrier.route.accessing"), false);
+        VegaRuntime.narrator(CrewStation.NAVIGATION).filler(localizedEvent("event.carrier.route.accessing"), false);
 
         String origin = resolveOrigin(playerSession, carrierData);
         if (origin == null) {

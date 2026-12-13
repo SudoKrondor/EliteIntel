@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.gamestate.status_events.InGlideEvent;
 import elite.intel.gameapi.gamestate.status_events.PlayerMovedEvent;
 import elite.intel.gameapi.journal.events.DisembarkEvent;
@@ -416,7 +417,7 @@ public class LocationTrackingSubscriber {
             if (bearing > 0) sb.append(localizedEvent("event.nav.bearing", (int) bearing));
             sb.append(" ");
             log.info(sb.toString());
-            VegaRuntime.narrator().announce(sb.toString(), false);
+            VegaRuntime.narrator(CrewStation.NAVIGATION).announce(sb.toString(), false);
             lastAnnounceTime = System.currentTimeMillis();
         } else {
             log.info("Not enough time passed to announce. and not high priority.");
