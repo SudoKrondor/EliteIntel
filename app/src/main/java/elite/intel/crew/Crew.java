@@ -57,12 +57,26 @@ public final class Crew {
     }
 
     /**
-     * The voice the speech request names for {@code requested}, or null for the ship's own voice - the voice every
-     * line was spoken in before the crew existed. VEGA answers null without reading anything.
+     * How a line is heard: who the HUD names as saying it, and the voice the speech request names.
+     *
+     * @param station who is heard: the station asked for, or VEGA when the crew is not on duty
+     * @param name    the officer's own voice as the active engine names it, or null for the ship's voice - the voice
+     *                every line was spoken in before the crew existed
      */
-    @Nullable
-    public static String voiceOf(CrewStation requested) {
-        return requested.isVega() ? null : speaker(requested).voiceName();
+    public record Voice(CrewStation station, @Nullable String name) {
+        /** VEGA in the ship's own voice: every line that is no officer's. */
+        public static final Voice VEGA = new Voice(CrewStation.VEGA, null);
+
+        public Voice {
+            Objects.requireNonNull(station, "station");
+        }
+    }
+
+    /** How {@code requested}'s line is heard aboard the ship being flown. VEGA answers without reading anything. */
+    public static Voice voiceOf(CrewStation requested) {
+        if (requested.isVega()) return Voice.VEGA;
+        Speaker speaker = speaker(requested);
+        return new Voice(speaker.station(), speaker.voiceName());
     }
 
     /**

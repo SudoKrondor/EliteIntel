@@ -12,6 +12,7 @@ import elite.intel.eventbus.UiBus;
 import elite.intel.session.PlayerSession;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.event.AppLogEvent;
+import elite.intel.ui.i18n.CrewStationLabel;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.widget.HudCheckBox;
 import elite.intel.ui.widget.HudComboBox;
@@ -173,7 +174,7 @@ public final class CrewSettingsPanel implements SettingRow {
     /** One officer's row; returns its components, which the Crew checkbox enables and disables. */
     private List<Component> addOfficerRow(JPanel panel, GridBagConstraints gbc, CrewStation station,
                                           ShipCrewManager.Assignment assignment, List<HudComboBox<String>> combos) {
-        String role = officerLabel(station);
+        String role = CrewStationLabel.of(station);
         JLabel label = hudReadoutLabel(role);
         gbc.gridx = 0;
         panel.add(label, gbc);
@@ -238,11 +239,6 @@ public final class CrewSettingsPanel implements SettingRow {
     static String officerPersonalityCell(String stored) {
         if (stored == null) return SAME_AS_VEGA;
         return Stream.of(VoiceChoices.personalityOptions()).anyMatch(stored::equals) ? stored : SAME_AS_VEGA;
-    }
-
-    /** The officer's role as the commander reads it. */
-    static String officerLabel(CrewStation station) {
-        return getText("ship.crew.station." + station.name().toLowerCase(Locale.ROOT));
     }
 
     private static String sameAsVega(String vegasPick) {

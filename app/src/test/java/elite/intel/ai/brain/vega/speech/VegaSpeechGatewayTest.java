@@ -4,6 +4,7 @@ import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.mouth.subscribers.events.TTSInterruptEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
+import elite.intel.crew.Crew;
 import elite.intel.crew.CrewStation;
 import org.junit.jupiter.api.Test;
 
@@ -59,7 +60,7 @@ class VegaSpeechGatewayTest {
         VegaSpeechGateway crewGateway = new VegaSpeechGateway(event -> {
             crewPublished.add(event);
             if (event instanceof VocalisationRequestEvent request) request.handle().claimForPlayback();
-        }, station -> station == CrewStation.SCIENCE ? "GEORGE" : null);
+        }, station -> new Crew.Voice(station, station == CrewStation.SCIENCE ? "GEORGE" : null));
 
         crewGateway.submit(new SpeechRequest("r1", "three bio signals", Urgency.NORMAL, CrewStation.SCIENCE));
         crewGateway.submit(new SpeechRequest("r2", "jump complete", Urgency.NORMAL, CrewStation.NAVIGATION));
@@ -69,6 +70,8 @@ class VegaSpeechGatewayTest {
         assertEquals("GEORGE", requests.get(0).getVoiceName(), "the science officer speaks in its own voice");
         assertNull(requests.get(1).getVoiceName(), "an officer with no voice of its own speaks in the ship's");
         assertTrue(requests.get(0).isVegaSpeech(), "an officer is aboard the ship, like VEGA");
+        assertEquals(CrewStation.SCIENCE, requests.get(0).getStation(), "the HUD is told who is talking");
+        assertEquals(CrewStation.NAVIGATION, requests.get(1).getStation());
         requests.forEach(request -> request.handle().complete());
     }
 
@@ -78,6 +81,7 @@ class VegaSpeechGatewayTest {
         gateway.submit(new SpeechRequest("r1", "hello", Urgency.NORMAL));
 
         assertNull(vocalisation().getVoiceName());
+        assertEquals(CrewStation.VEGA, vocalisation().getStation());
         vocalisation().handle().complete();
     }
 

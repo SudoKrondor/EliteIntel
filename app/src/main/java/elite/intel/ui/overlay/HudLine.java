@@ -10,7 +10,8 @@ package elite.intel.ui.overlay;
  * @param id      rises with every line the feed hands out, so a display that is sent the last few lines again on
  *                connecting can tell the ones it already has
  * @param speaker who said it, which is what the line is coloured by
- * @param name    what to label the line with: the commander's name, or the ship's
+ * @param name    what to label the line with: the commander's name, the ship's for VEGA, or a crew officer's
+ *                role when the ship's crew is on
  * @param text    what was said
  */
 public record HudLine(long id, Speaker speaker, String name, String text) {
@@ -21,7 +22,7 @@ public record HudLine(long id, Speaker speaker, String name, String text) {
          */
         COMMANDER,
         /**
-         * VEGA, the ship's AI.
+         * VEGA, the ship's AI, or one of its crew officers.
          */
         AI
     }

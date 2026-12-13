@@ -148,6 +148,11 @@ analysis. `VocalisationRequestEvent` already carries a `voiceName`, so the Mouth
 gateway names the station's voice when it hands the line over, or none for VEGA, which is what every line did before
 the crew.
 
+**The HUD names who is talking.** The overlay's and the phone HUD's conversation label a VEGA line with the ship's
+name, as before the crew, and an officer's line with its role as the ship settings show it ("Science Officer"). The
+request carries the station heard (`Crew.voiceOf` gives both the voice and the station, VEGA when the crew is off),
+and the Mouth passes it on in the `AiResponseLogEvent` the HUD reads (`HudFeed.aiLine`).
+
 How the station travels: `SpeakingStation` holds it on the thread, as a scope, the way `Database.inCommanderFile`
 holds the commander file. The execution gateway runs each command and query as its station (a system function -
 speak, ask - runs as its caller), `Thought.settleToolOutcome` speaks an LLM-picked tool's result as that tool's
@@ -273,9 +278,3 @@ The spec's other examples were settled while building it. Tactical noting a want
 scan callout, now the XO's. **Station facts were dropped** (2026-12-13): the `<facts>` block reaches only commander
 turns, which stay VEGA's, and a station's query analysis and narration already carry the data they are about, so a
 station fact would have no prompt to land in.
-
----
-
-## Optional
-
-- The overlay's and the phone HUD's conversation show the speaker's station next to each line.

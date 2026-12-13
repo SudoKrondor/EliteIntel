@@ -1,9 +1,12 @@
 package elite.intel.ai.mouth.subscribers.events;
 
 import elite.intel.ai.mouth.VocalisationHandle;
+import elite.intel.crew.Crew;
+import elite.intel.crew.CrewStation;
 import elite.intel.i18n.Language;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -20,13 +23,14 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     private final Set<String> reservedVoices;
     private final Language textLanguage;
     private final VocalisationHandle handle;
+    private final CrewStation station;
 
     public VocalisationRequestEvent(String textToVoice, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted) {
-        this(UUID.randomUUID().toString(), textToVoice, null, originType, canBeInterrupted, false, null, null, Set.of(), null, false, null);
+        this(UUID.randomUUID().toString(), textToVoice, null, originType, canBeInterrupted, false, null, null, Set.of(), null, false, null, CrewStation.VEGA);
     }
 
     public VocalisationRequestEvent(String textToVoice, String voiceName, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted) {
-        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, false, null, null, Set.of(), null, false, null);
+        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, false, null, null, Set.of(), null, false, null, CrewStation.VEGA);
     }
 
     public VocalisationRequestEvent(String textToVoice, String voiceName, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, boolean isRadio, @Nullable String speaker) {
@@ -34,7 +38,7 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     }
 
     public VocalisationRequestEvent(String textToVoice, String voiceName, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, boolean isRadio, @Nullable String speaker, Set<String> reservedVoices) {
-        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, isRadio, speaker, null, reservedVoices, null, false, null);
+        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, isRadio, speaker, null, reservedVoices, null, false, null, CrewStation.VEGA);
     }
 
     /**
@@ -44,7 +48,7 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     public static VocalisationRequestEvent transmission(RadioTransmissionEvent event) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), event.getText(), event.getVoiceName(),
                 RadioTransmissionEvent.class, true, true, event.getSource(), null, event.getReservedVoices(),
-                event.getSpeakerKey(), false, event.getTextLanguage());
+                event.getSpeakerKey(), false, event.getTextLanguage(), CrewStation.VEGA);
     }
 
     /**
@@ -54,19 +58,19 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     public static VocalisationRequestEvent localVoiceAudition(LocalVoiceAuditionEvent event) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), event.getText(), event.getVoiceName(),
                 LocalVoiceAuditionEvent.class, true, false, null, null, Set.of(), null, false,
-                event.getTextLanguage());
+                event.getTextLanguage(), CrewStation.VEGA);
     }
 
     /**
      * Used when a completion signal is required (e.g. when routing a customCommand SPEAK request).
      */
     public VocalisationRequestEvent(String textToVoice, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
-        this(textToVoice, null, originType, canBeInterrupted, completionFuture);
+        this(textToVoice, Crew.Voice.VEGA, originType, canBeInterrupted, completionFuture);
     }
 
-    /** As above, spoken in {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null. */
-    public VocalisationRequestEvent(String textToVoice, @Nullable String voiceName, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
-        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null);
+    /** As above, said by {@code voice}: a crew officer, in its own voice or the ship's, or VEGA. */
+    public VocalisationRequestEvent(String textToVoice, Crew.Voice voice, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
+        this(UUID.randomUUID().toString(), textToVoice, voice.name(), originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null, voice.station());
     }
 
     /** Creates a tracked request while preserving its correlation id through the Mouth pipeline. */
@@ -78,29 +82,29 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
             CompletableFuture<Void> completionFuture
     ) {
         return new VocalisationRequestEvent(
-                requestId, textToVoice, null, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null);
+                requestId, textToVoice, null, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null, CrewStation.VEGA);
     }
 
     /**
-     * Only the VEGA speech gateway sets this marker; other system responses use the ordinary route. Spoken in
-     * {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null.
+     * Only the VEGA speech gateway sets this marker; other system responses use the ordinary route. Said by
+     * {@code voice}: a crew officer, in its own voice or the ship's, or VEGA.
      */
     public static VocalisationRequestEvent trackedVega(
-            String requestId, String textToVoice, @Nullable String voiceName, Class<? extends BaseVoxEvent> originType,
+            String requestId, String textToVoice, Crew.Voice voice, Class<? extends BaseVoxEvent> originType,
             boolean canBeInterrupted, CompletableFuture<Void> completionFuture) {
         return new VocalisationRequestEvent(
-                requestId, textToVoice, voiceName, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, true, null);
+                requestId, textToVoice, voice.name(), originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, true, null, voice.station());
     }
 
     /**
      * A mission-critical callout ({@code EventNarrator.critical}). It is VEGA's voice like the gateway's own
      * speech, so it reaches a commander on foot or in an SRV over the same link and carries the same marker -
-     * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not. It is spoken in
-     * {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null.
+     * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not. It is said by
+     * {@code voice}: a crew officer, in its own voice or the ship's, or VEGA.
      */
-    public static VocalisationRequestEvent missionCriticalIn(String textToVoice, @Nullable String voiceName) {
-        return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, voiceName,
-                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, null);
+    public static VocalisationRequestEvent missionCriticalIn(String textToVoice, Crew.Voice voice) {
+        return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, voice.name(),
+                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, null, voice.station());
     }
 
     /**
@@ -109,7 +113,7 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      */
     public static VocalisationRequestEvent missionCritical(String textToVoice, @Nullable Language textLanguage) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, null,
-                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, textLanguage);
+                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, textLanguage, CrewStation.VEGA);
     }
 
     /**
@@ -119,7 +123,7 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      */
     public static VocalisationRequestEvent systemSpeech(String textToVoice, @Nullable Language textLanguage) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, null,
-                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, false, textLanguage);
+                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, false, textLanguage, CrewStation.VEGA);
     }
 
     private VocalisationRequestEvent(
@@ -134,7 +138,8 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
             Set<String> reservedVoices,
             @Nullable String speakerKey,
             boolean vegaSpeech,
-            @Nullable Language textLanguage
+            @Nullable Language textLanguage,
+            CrewStation station
     ) {
         super(textToVoice, false);
         this.voiceName = voiceName;
@@ -147,6 +152,7 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
         this.speakerKey = speakerKey;
         this.textLanguage = textLanguage;
         this.handle = new VocalisationHandle(requestId, canBeInterrupted, completionFuture);
+        this.station = Objects.requireNonNull(station, "station");
     }
 
     public Class<? extends BaseVoxEvent> getOriginType() {
@@ -203,6 +209,14 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      */
     public @Nullable String getSpeaker() {
         return speaker;
+    }
+
+    /**
+     * The crew station heard saying this, for the HUD to name: an officer aboard a ship whose crew is on, otherwise
+     * VEGA, which the HUD names after the ship. Display only - the voice is {@link #getVoiceName()}.
+     */
+    public CrewStation getStation() {
+        return station;
     }
 
     /**

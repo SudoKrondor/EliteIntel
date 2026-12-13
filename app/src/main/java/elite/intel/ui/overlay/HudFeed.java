@@ -1,6 +1,7 @@
 package elite.intel.ui.overlay;
 
 import com.google.common.eventbus.Subscribe;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
@@ -8,6 +9,7 @@ import elite.intel.gameapi.NormalizedUserInputEvent;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.event.AiResponseLogEvent;
+import elite.intel.ui.i18n.CrewStationLabel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -313,7 +315,7 @@ public final class HudFeed {
 
     @Subscribe
     public void onAiResponse(AiResponseLogEvent event) {
-        aiLine(event.getData(), event.getSpeaker()).ifPresent(this::say);
+        aiLine(event.getData(), event.getSpeaker(), event.getStation()).ifPresent(this::say);
     }
 
     Optional<HudLine> commanderLine(String text) {
@@ -323,12 +325,14 @@ public final class HudFeed {
 
     /**
      * A reply with a named speaker is a radio transmission - the AI is the only voice that speaks unattributed - and
-     * radio is never shown (see {@link HudLine}).
+     * radio is never shown (see {@link HudLine}). VEGA's line is labelled with the ship's name, a crew officer's
+     * with its role, so the commander can tell who is talking.
      */
-    Optional<HudLine> aiLine(String text, String radioSpeaker) {
+    Optional<HudLine> aiLine(String text, String radioSpeaker, CrewStation station) {
         if (text == null || text.isBlank()) return Optional.empty();
         if (radioSpeaker != null && !radioSpeaker.isBlank()) return Optional.empty();
-        return Optional.of(new HudLine(lineIds.incrementAndGet(), HudLine.Speaker.AI, shipName.get(), text));
+        String name = station.isVega() ? shipName.get() : CrewStationLabel.of(station);
+        return Optional.of(new HudLine(lineIds.incrementAndGet(), HudLine.Speaker.AI, name, text));
     }
 
     /**

@@ -150,12 +150,11 @@ The `SourceDataLine` is opened once in
 
 A sentence is played as it renders: `generate` streams each piece sherpa makes through its callback, and every
 piece goes to the playback queue on its own, the first opening the stream and an empty closing entry ending it (the
-end tone, the handle's completion, the radio gate's release). `ChunkSilenceTrimmer` cuts a piece's long quiet edges
-down to a 15 ms pad, so every piece starts and ends in near silence. That is what lets each piece be stretched
-(`TimeStretch`) and filtered on its own: a seam in silence cannot be heard. Only the resampler runs across
-the pieces, one per sentence, so its phase carries. Every piece after a sentence's first is also faded 30 ms into
-its speech: sherpa cuts where `max_len` runs out, often mid-phrase, and the model starts the next piece too high
-without the context before it. Only a stream's last piece drains the line: a drain on every piece let the line run
+end tone, the handle's completion, the radio gate's release). Each piece is played as the model made it, its
+own silence before and after the speech included: the audio is changed only by the voice's EQ, volume and
+de-esser, and its pace by `TimeStretch`. Nothing is trimmed: from 2026-12-09 to 12-13 a trimmer cut each piece's
+silent edges to 15 ms to shorten the pauses, and it was taken out. Only the resampler runs across the pieces, one
+per sentence, so its phase carries. Only a stream's last piece drains the line: a drain on every piece let the line run
 dry and was heard as a pause mid-sentence. The `GeneratedAudio` sherpa returns at the end is not played: its audio has already streamed.
 
 ### Critical Constraint - Never Call `tts.release()`
@@ -201,6 +200,10 @@ What differs:
 - **Sentence split on `.!?` only** - comma clauses stay together so the model's own prosody carries the pause. A
   sentence is handed to sherpa whole with `max_len=120`: sherpa splits a longer one itself and streams the pieces,
   so its start plays while the rest renders.
+- **Every sentence starts with two commas** (`SupertonicTTS.LEAD_IN`, the first thing `textForSynthesis` writes):
+  the model swallows the start of a sentence's first word at random ("Time is 13:05" heard as "is 13:05"), and a
+  pause to start in stops it - Parakeet heard the first word wrong in 18 of 120 short replies without it, 0 of 120
+  with it (EMMA, 20 seeds, 2026-12-13). One comma was not enough, and was once spoken as "a".
 - **Text is normalised before synthesis** (`SupertonicTextNormalizer`, through the base class's overridable
   `textForSynthesis`): two-to-four-letter capitalised words are spelled letter by letter in the voice's language
   (`FSD`, `SRV`), decimals with a unit letter and comma decimals are read as numbers, thousands grouping is read the right way round whatever the separator, procedural sector codes (`XO-R b19-3`) are spelled whole, a ship's mark is said as the word "mark" and a number (`Mk III`, `MkIII`, `Mk. III`, `Mark III`), an Elite rank's Roman numeral is read as a number (`Elite II`), and whole numbers
@@ -223,9 +226,10 @@ What differs:
 - **Six diffusion steps** (`NUM_STEPS`, lowered from 10 on 2026-12-12). On the seed benchmark (Lily, 20 seeds, 8 Italian
   and 6 English sentences) six swallow and add about as many words as ten (Italian 9.4 against 9.0, English 1.35 against 1.3), lose no last word, and render in 0.21 s per
   second of speech against 0.30, and neither Krondor in English nor Andrea in Italian could hear a difference. The voice's pace times a `SPEED_MULTIPLIER` of
-  0.85 is the pace asked for. The model renders it itself up to its own pace, 1.0 (`MAX_MODEL_SPEED`): slower, it
-  repeats and swallows more words, faster, it drops the last word. Above 1.0 the rest is added to each streamed
-  piece by `TimeStretch`, which keeps the pitch, so nothing is ever slowed down after rendering.
+  0.85 is the pace asked for. The model renders it itself up to 0.85 (`MAX_MODEL_SPEED`): faster, it swallows the
+  start of the first word (at 1.0 nearly every short reply, 2026-12-13) and, faster still, drops the last word.
+  Above 0.85 the rest is added to each streamed piece by `TimeStretch`, which keeps the pitch, so nothing is ever
+  slowed down after rendering.
   `./gradlew app:supertonicSeedBenchmark` measures such settings: it scores renders over many seeds by the words
   Parakeet hears swallowed or added.
 - **Each voice is tuned on its

@@ -1,8 +1,10 @@
 package elite.intel.ui.event;
 
+import elite.intel.crew.CrewStation;
 import elite.intel.ui.i18n.DisplayNumerals;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 /**
  * A line the commander has just heard, for the chat log and the HUD overlay to show.
@@ -15,19 +17,27 @@ import javax.annotation.Nullable;
 public class AiResponseLogEvent {
     private final String data;
     private final String speaker;
+    private final CrewStation station;
 
     public AiResponseLogEvent(String data) {
         this(data, null);
+    }
+
+    public AiResponseLogEvent(String data, @Nullable String speaker) {
+        this(data, speaker, CrewStation.VEGA);
     }
 
     /**
      * @param speaker who is talking, when it is not the AI: the localized name of a radio
      *                transmission's source (a station, a carrier, another commander). Null means
      *                the AI itself, which the UI names after the commander's ship.
+     * @param station the crew station heard saying it (see {@code VocalisationRequestEvent.getStation()}): an
+     *                officer, which the HUD names by its role, or VEGA
      */
-    public AiResponseLogEvent(String data, @Nullable String speaker) {
+    public AiResponseLogEvent(String data, @Nullable String speaker, CrewStation station) {
         this.data = DisplayNumerals.digits(data);
         this.speaker = speaker;
+        this.station = Objects.requireNonNull(station, "station");
     }
 
     public String getData() {
@@ -39,5 +49,10 @@ public class AiResponseLogEvent {
      */
     public @Nullable String getSpeaker() {
         return speaker;
+    }
+
+    /** The crew station heard saying it: an officer, or VEGA, which the HUD names after the ship. */
+    public CrewStation getStation() {
+        return station;
     }
 }

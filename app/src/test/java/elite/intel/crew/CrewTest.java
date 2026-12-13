@@ -82,7 +82,7 @@ class CrewTest {
         Crew.Speaker vega = Crew.speaker(CrewStation.VEGA);
         for (CrewStation station : CrewStation.values()) {
             assertEquals(vega, Crew.speaker(station), station + " speaks as VEGA while the crew is off");
-            assertNull(Crew.voiceOf(station), "no voice named: the ship's own voice speaks");
+            assertEquals(Crew.Voice.VEGA, Crew.voiceOf(station), "heard as VEGA, in the ship's own voice");
         }
         assertEquals(CrewStation.VEGA, vega.station());
         assertEquals(ShipPersonality.PROFESSIONAL, vega.personality());
@@ -100,6 +100,8 @@ class CrewTest {
         assertNull(navigator.voiceName(), "the ship's voice, resolved when the line is spoken");
         assertEquals(ShipPersonality.PROFESSIONAL, navigator.personality());
         assertEquals(VoiceGender.FEMALE, navigator.gender());
+        assertEquals(new Crew.Voice(CrewStation.NAVIGATION, null), Crew.voiceOf(CrewStation.NAVIGATION),
+                "heard as the navigator, in the ship's voice");
     }
 
     @Test
@@ -113,9 +115,9 @@ class CrewTest {
         assertEquals(SupertonicVoices.M1.name(), tactical.voiceName());
         assertEquals(ShipPersonality.ROGUE, tactical.personality());
         assertEquals(VoiceGender.MALE, tactical.gender(), "the officer speaks of itself in its own voice's gender");
-        assertEquals(SupertonicVoices.M1.name(), Crew.voiceOf(CrewStation.TACTICAL));
+        assertEquals(new Crew.Voice(CrewStation.TACTICAL, SupertonicVoices.M1.name()), Crew.voiceOf(CrewStation.TACTICAL));
         assertEquals(Set.of(SupertonicVoices.M1.name()), Crew.officerVoices(), "kept off the radio");
-        assertNull(Crew.voiceOf(CrewStation.VEGA), "VEGA keeps the ship's voice");
+        assertEquals(Crew.Voice.VEGA, Crew.voiceOf(CrewStation.VEGA), "VEGA keeps the ship's voice");
     }
 
     /**

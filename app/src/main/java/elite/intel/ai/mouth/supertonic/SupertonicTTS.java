@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
@@ -36,7 +35,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     // WHY not after "Mk.": the split runs before the normalizer, which must see "Cobra Mk. III" whole to read the mark.
     static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)\\s+(?=\\S)";
-    private static final int NUM_STEPS = 6;
+    private static final int NUM_STEPS = 10;
     private static final float SPEED_MULTIPLIER = 0.85f;
     /**
      * The longest piece, in characters, sherpa hands the model; it splits a longer sentence itself and streams each
@@ -50,18 +49,25 @@ public class SupertonicTTS extends SherpaOnnxTTS {
 
     /**
      * The fastest the model is asked to go; the rest of the pace is added afterwards by {@link TimeStretch}, which
-     * keeps the pitch. A slower pace (the speed slider below about 18) is rendered by the model itself, so nothing
-     * is ever slowed down after rendering.
+     * keeps the pitch. A slower pace (the speed slider below the default) is rendered by the model itself, so
+     * nothing is ever slowed down after rendering.
      * <p>
-     * WHY 1.0, the model's own pace: slower, it draws each piece out and repeats or swallows words more often. On
-     * 14 sentences (8 Italian, 6 English) x 20 seeds, transcribed by Parakeet ({@code SupertonicSeedBenchmark},
-     * 2026-12-10), voice F2 repeated 126 Italian words at 0.85 and 44 at 1.0. LILY was the same at both. WHY not
-     * faster: above its own pace the model keeps the clip's length but renders the last word as silence
-     * ("Preparing for FTL" came out "Preparing for F" two times in three at 1.15). At 1.0 that was once one in
-     * ten, before the streamed pieces and the {@code max_len} below 200; the benchmark lost no last word in 1120
-     * renders, both voices and both paces.
+     * WHY 0.85, under the model's own pace: faster, it swallows the start of the first word. At 1.0 (2026-12-10 to
+     * 12-13) it did so on nearly every short reply - "firmative", "tennoon Krondor", "pering for FTL" - and at 0.85
+     * only now and then (voice EMMA at pace 1.2, three takes each, heard 2026-12-13). Faster still, it also drops the
+     * last word ("Preparing for FTL" came out "Preparing for F" two times in three at 1.15). The price: voice F2
+     * repeated more Italian words at 0.85 (126) than at 1.0 (44) in {@code SupertonicSeedBenchmark}, 2026-12-10.
      */
-    private static final float MAX_MODEL_SPEED = 1.0f;
+    private static final float MAX_MODEL_SPEED = SPEED_MULTIPLIER;
+
+    /**
+     * Put before every sentence the model is handed. WHY: the model swallows the start of a sentence's first word at
+     * random - "Time is 13:05" came out "is 13:05", "Preparing" as "Pairing". Two commas give it a pause to start in,
+     * so the first word is no longer the first thing it says. Voice EMMA at pace 1.2, six short English replies x 20
+     * seeds, Parakeet's first word heard wrong (2026-12-13): none 18 of 120, one comma 2 of 120 (and once spoken as
+     * "a"), two commas 0 of 120; and heard clean by ear. Text only: the audio is still played as the model made it.
+     */
+    static final String LEAD_IN = ", , ";
 
     private static volatile SupertonicTTS instance;
 
@@ -99,13 +105,14 @@ public class SupertonicTTS extends SherpaOnnxTTS {
     }
 
     /**
-     * Renders one sentence, handing {@code onChunk} each piece sherpa streams, its silent edges trimmed and its
-     * pace raised to the commander's. Package-private for the listening harness ({@code SupertonicTTSAudioTest}),
-     * which also watches the untrimmed pieces ({@code onRawChunk}) and fixes the noise ({@code seed}); production
+     * Renders one sentence, handing {@code onChunk} each piece sherpa streams with its pace raised to the
+     * commander's. Package-private for the listening harness ({@code SupertonicTTSAudioTest}),
+     * which also watches the pieces before the stretch ({@code onRawChunk}) and fixes the noise ({@code seed}); production
      * passes null for both.
      *
-     * <p>WHY each piece is stretched on its own: after {@link ChunkSilenceTrimmer} every piece starts and ends in
-     * its kept near-silence, so a seam there cannot be heard, and the pieces need no shared state.
+     * <p>WHY nothing is cut from a piece: the model's own silence before and after its speech is part of the
+     * voice, and cutting it to shorten the pauses is not ours to do. The audio is changed only by the voice's EQ,
+     * volume and de-esser, and its pace by {@link TimeStretch}.
      */
     GeneratedAudio synthesize(OfflineTts tts, String text, int sid, float speed, Language language,
                               Consumer<float[]> onChunk, Consumer<float[]> onRawChunk, Integer seed) {
@@ -126,7 +133,6 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         // sherpa running with an exception pending. The first failure is kept, later pieces are dropped, and it
         // is rethrown once sherpa has returned.
         AtomicReference<RuntimeException> failure = new AtomicReference<>();
-        AtomicBoolean firstPiece = new AtomicBoolean(true);
         GeneratedAudio audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
             if (failure.get() != null) {
                 return;
@@ -135,9 +141,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
                 if (onRawChunk != null) {
                     onRawChunk.accept(samples);
                 }
-                float[] trimmed = ChunkSilenceTrimmer.trimEdges(
-                        samples, sampleRate, !firstPiece.getAndSet(false));
-                onChunk.accept(TimeStretch.speedUp(trimmed, sampleRate, rate));
+                onChunk.accept(TimeStretch.speedUp(samples, sampleRate, rate));
             } catch (RuntimeException e) {
                 failure.set(e);
             }
@@ -151,8 +155,9 @@ public class SupertonicTTS extends SherpaOnnxTTS {
     @Override
     protected String textForSynthesis(String text, Language language) {
         String normalized = SupertonicTextNormalizer.normalize(text, language);
-        // WHY last: the number words and spelled letters the normalizer writes need their stress too.
-        return language == Language.RU ? RussianStress.mark(normalized) : normalized;
+        // WHY after the stress: the stress marks words, and the lead-in is none.
+        String stressed = language == Language.RU ? RussianStress.mark(normalized) : normalized;
+        return LEAD_IN + stressed;
     }
 
     /**

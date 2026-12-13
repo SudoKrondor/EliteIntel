@@ -1,6 +1,8 @@
 package elite.intel.ui.overlay;
 
+import elite.intel.crew.CrewStation;
 import elite.intel.ui.event.AiResponseLogEvent;
+import elite.intel.ui.i18n.CrewStationLabel;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Color;
@@ -72,15 +74,27 @@ class HudFeedTest {
 
     @Test
     void theAiSpeaksAsTheShip() {
-        HudLine line = feed(List.of()).aiLine("Docking granted.", null).orElseThrow();
+        HudLine line = feed(List.of()).aiLine("Docking granted.", null, CrewStation.VEGA).orElseThrow();
 
         assertEquals(HudLine.Speaker.AI, line.speaker());
         assertEquals("Nomad", line.name());
     }
 
     @Test
+    void aCrewOfficerIsLabelledWithItsRole() {
+        HudFeed feed = feed(List.of());
+
+        feed.onAiResponse(new AiResponseLogEvent("Three biological signals.", null, CrewStation.SCIENCE));
+
+        HudLine line = feed.recentLines().getLast();
+        assertEquals(HudLine.Speaker.AI, line.speaker(), "an officer is coloured as the ship's AI");
+        assertEquals(CrewStationLabel.of(CrewStation.SCIENCE), line.name());
+        assertNotEquals("Nomad", line.name());
+    }
+
+    @Test
     void radioTrafficIsNeverShown() {
-        assertTrue(feed(List.of()).aiLine("Welcome to Jameson Memorial.", "Jameson Memorial traffic control").isEmpty());
+        assertTrue(feed(List.of()).aiLine("Welcome to Jameson Memorial.", "Jameson Memorial traffic control", CrewStation.VEGA).isEmpty());
     }
 
     @Test
@@ -89,7 +103,7 @@ class HudFeedTest {
 
         assertTrue(feed.commanderLine("  ").isEmpty());
         assertTrue(feed.commanderLine(null).isEmpty());
-        assertTrue(feed.aiLine("", null).isEmpty());
+        assertTrue(feed.aiLine("", null, CrewStation.VEGA).isEmpty());
     }
 
     // -- delivery --------------------------------------------------------------

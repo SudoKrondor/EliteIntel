@@ -1,6 +1,7 @@
 package elite.intel.ai.mouth;
 
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.crew.Crew;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.session.Status;
@@ -30,8 +31,8 @@ class TransmissionAudioOptionsTest {
     private final VocalisationRequestEvent ordinary = new VocalisationRequestEvent(
             "ordinary", AiVoxResponseEvent.class, true);
     private final VocalisationRequestEvent vega = VocalisationRequestEvent.trackedVega(
-            "vega", "vega", null, AiVoxResponseEvent.class, true, new CompletableFuture<>());
-    private final VocalisationRequestEvent critical = VocalisationRequestEvent.missionCriticalIn("touchdown", null);
+            "vega", "vega", Crew.Voice.VEGA, AiVoxResponseEvent.class, true, new CompletableFuture<>());
+    private final VocalisationRequestEvent critical = VocalisationRequestEvent.missionCriticalIn("touchdown", Crew.Voice.VEGA);
 
     @BeforeEach
     void everyEffectOn() {

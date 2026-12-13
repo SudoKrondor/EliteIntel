@@ -1,6 +1,7 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.gson.JsonObject;
+import elite.intel.crew.Crew;
 import elite.intel.ai.mouth.TransmissionAudio;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
@@ -55,7 +56,7 @@ class ShutdownSubscriberTest {
         inSrv.setFlags(1L << 26);
         status.setStatus(inSrv);
         VocalisationRequestEvent vega = VocalisationRequestEvent.trackedVega(
-                "vega", "vega", null, AiVoxResponseEvent.class, true, new CompletableFuture<>());
+                "vega", "vega", Crew.Voice.VEGA, AiVoxResponseEvent.class, true, new CompletableFuture<>());
         assertTrue(TransmissionAudio.forRequest(vega).tones());
 
         new ShutdownSubscriber().onShutdown(shutdown());

@@ -226,7 +226,7 @@ public class GoogleTTSImpl implements MouthInterface {
             }
 
             GameEventBus.publish(new PlayBeepEvent(AudioPlayer.BEEP_2));
-            UiBus.publish(new AiResponseLogEvent(SpeechEmotes.strip(event.getText()), event.getSpeaker()));
+            UiBus.publish(new AiResponseLogEvent(SpeechEmotes.strip(event.getText()), event.getSpeaker(), event.getStation()));
             log.debug("Added VoiceRequest to queue: text='{}', voice='{}'", event.getText(), voiceName);
         } catch (InterruptedException e) {
             handle.complete();
