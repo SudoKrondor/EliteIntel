@@ -167,9 +167,11 @@ class AiActionMapGeneratorTest {
             "show_frameshift_routes",
             "use_frameshift_route",
             "close_frameshift_routes",
-            // FrameShift's Tactical HUD, the whole of it, hidden and shown.
+            // FrameShift's Tactical HUD, the whole of it, hidden and shown, and its layout, saved or for a minute.
             "hide_frameshift_hud",
             "show_frameshift_hud",
+            "set_frameshift_hud_layout",
+            "show_frameshift_hud_layout_for_a_minute",
             "find_powerplay_conflict_zone_for_merits",
             "find_pirate_massacre_missions",
             "find_human_technology_broker",

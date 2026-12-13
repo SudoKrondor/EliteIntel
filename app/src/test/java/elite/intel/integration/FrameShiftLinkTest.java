@@ -1481,6 +1481,123 @@ class FrameShiftLinkTest {
         assertEquals("hud_failed", refused.code());
     }
 
+    // --- Tactical HUD layouts ---
+
+    private static final String REGISTER_HUD_LAYOUTS = REGISTER_HUD.replace(
+            "{\"name\":\"frameshift_tactical_hud\"}",
+            "{\"name\":\"frameshift_tactical_hud\"},{\"name\":\"frameshift_set_hud_mode\"}");
+
+    @Test
+    void hudLayoutsAreOfferedOnlyWhenDeclared() {
+        assertInstanceOf(FrameShiftLink.HudLayoutResult.Offline.class,
+                link.selectHudLayout(FrameShiftLink.HudLayout.MINING, false));
+        link.onMessage(new FakePeer(), REGISTER_HUD);
+        assertTrue(link.offersTacticalHud());
+        assertFalse(link.offersHudLayouts(), "the on/off switch does not declare the layouts");
+        assertInstanceOf(FrameShiftLink.HudLayoutResult.Offline.class,
+                link.selectHudLayout(FrameShiftLink.HudLayout.MINING, false));
+
+        link.onMessage(new FakePeer(), REGISTER_HUD_LAYOUTS);
+        assertTrue(link.offersHudLayouts());
+        assertTrue(link.offersTacticalHud(), "declaring the layouts keeps the on/off switch");
+    }
+
+    @Test
+    void aSavedLayoutSendsOnlyTheModeAndReadsWhatFrameShiftKeeps() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, () -> link.selectHudLayout(FrameShiftLink.HudLayout.MINING, false), """
+                {"enabled":true,"visible":true,"requestedMode":"mining","effectiveMode":"mining","temporaryMode":null}""",
+                sent);
+
+        assertEquals("frameshift_set_hud_mode", sent.get().get("tool").getAsString());
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("mining", arguments.get("mode").getAsString());
+        assertEquals(1, arguments.size(), "temporary defaults to false, so it is not sent");
+        assertEquals(new FrameShiftLink.HudLayoutResult.Selected(true, true, FrameShiftLink.HudLayout.MINING,
+                Optional.of(FrameShiftLink.HudLayout.MINING), Optional.empty()), result);
+    }
+
+    @Test
+    void aLayoutForAMinuteSaysSoAndReadsTheOverride() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, () -> link.selectHudLayout(FrameShiftLink.HudLayout.COMBAT, true), """
+                {"enabled":true,"visible":false,"requestedMode":"automatic","effectiveMode":"combat","temporaryMode":"combat"}""",
+                sent);
+
+        JsonObject arguments = sent.get().getAsJsonObject("arguments");
+        assertEquals("combat", arguments.get("mode").getAsString());
+        assertTrue(arguments.get("temporary").getAsBoolean());
+        var selected = assertInstanceOf(FrameShiftLink.HudLayoutResult.Selected.class, result);
+        assertEquals(FrameShiftLink.HudLayout.AUTOMATIC, selected.saved());
+        assertEquals(Optional.of(FrameShiftLink.HudLayout.COMBAT), selected.temporary());
+        assertEquals(Boolean.FALSE, selected.visible());
+    }
+
+    @Test
+    void automaticIsNeverAskedForAMinute() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+        int before = peer.sent.size();
+
+        var refused = assertInstanceOf(FrameShiftLink.HudLayoutResult.Refused.class,
+                link.selectHudLayout(FrameShiftLink.HudLayout.AUTOMATIC, true));
+
+        assertEquals("invalid_arguments", refused.code());
+        assertEquals(before, peer.sent.size(), "FrameShift is not asked");
+    }
+
+    @Test
+    void anUnreadableRendererLeavesVisibilityUnknown() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+
+        var result = answer(peer, () -> link.selectHudLayout(FrameShiftLink.HudLayout.AUTOMATIC, false), """
+                {"enabled":true,"visible":null,"requestedMode":"automatic","effectiveMode":"something-new","temporaryMode":null}""",
+                new java.util.concurrent.atomic.AtomicReference<>());
+
+        var selected = assertInstanceOf(FrameShiftLink.HudLayoutResult.Selected.class, result);
+        assertNull(selected.visible());
+        assertEquals(Optional.empty(), selected.showing(), "a layout this side does not know is not named");
+    }
+
+    @Test
+    void aLayoutReplyWithoutTheSavedLayoutIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+
+        var result = answer(peer, () -> link.selectHudLayout(FrameShiftLink.HudLayout.MINING, false), """
+                {"enabled":true,"visible":true,"requestedMode":"disabled"}""",
+                new java.util.concurrent.atomic.AtomicReference<>());
+
+        assertEquals("invalid_result",
+                assertInstanceOf(FrameShiftLink.HudLayoutResult.Refused.class, result).code());
+    }
+
+    @Test
+    void aLayoutRefusalCarriesFrameShiftsCodeAndPlainSentence() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD_LAYOUTS);
+
+        CompletableFuture<FrameShiftLink.HudLayoutResult> pending =
+                CompletableFuture.supplyAsync(() -> link.selectHudLayout(FrameShiftLink.HudLayout.COMBAT, true));
+        JsonObject toolCall = peer.awaitToolCall();
+        link.onMessage(peer, """
+                {"version":1,"type":"tool_result","id":"%s","source":"frameshift-command","ok":false,
+                 "error":{"code":"hud_failed","message":"FrameShift could not\\nselect the layout."}}"""
+                .formatted(toolCall.get("id").getAsString()));
+
+        var refused = assertInstanceOf(FrameShiftLink.HudLayoutResult.Refused.class,
+                pending.get(2, TimeUnit.SECONDS));
+        assertEquals("hud_failed", refused.code());
+        assertEquals("FrameShift could not select the layout.", refused.message());
+    }
+
     // --- Powerplay targets ---
 
     private static final String REGISTER_POWER_TARGETS = REGISTER_BUILDS.replace(
