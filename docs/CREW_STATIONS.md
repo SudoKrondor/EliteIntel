@@ -95,6 +95,14 @@ it is picked: VEGA introduces the ship, an officer reports by its role (`speech.
 is one of the ship's settings and is saved with the rest when the dialog closes. Built as `CrewSettingsPanel`; the
 voice and personality lists and labels both dialogs share are `VoiceChoices`.
 
+**Copy settings to other ships** (decided 2026-12-13), a button under the officers: set one ship up and give every
+other ship in the fleet the same VEGA voice and personality, Crew switch, and each officer's voice, personality and
+remarks, after a confirmation. It is a copy, not a shared profile: each ship keeps its own and can be changed on its
+own afterwards, so a commander can run the same crew everywhere and still give one ship something else. An
+exploration ship given the XO's remarks simply never hears them. The rest of a ship's settings (honk, vehicle bay,
+trade profile) is not copied. "Other ships" is the fleet the Commander tab lists (`ShipManager.getFleet`), sold ships
+excluded, and the copy is one transaction (`ShipCrewManager.copyCrew`).
+
 Every label is in all nine `gui*.properties` bundles. The grid's old column keys are removed from every bundle.
 
 ### Storage
@@ -183,6 +191,10 @@ home; the quartermaster a sale and a market bought out. Low oxygen, low hull, gl
 the ship's introduction stay VEGA's: they are about the commander and the ship, not a station.
 
 ### Not affected
+
+**FrameShift Command's announcements** (`announce`, while it is paired) are spoken in VEGA's voice, crew or not
+(decided 2026-12-13). The crew does not know FrameShift for now: `MouthSpeech` names no voice, so its lines are the
+ship's own.
 
 Radio stays as it is, with other pilots, stations and the commander's carriers on their own voices. The radio pool
 reserves the **active ship's** station voices along with VEGA's, so a pirate never speaks in the XO's voice. Only the

@@ -2,10 +2,12 @@ package elite.intel.db.managers;
 
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ShipCrewDao;
+import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.util.Database;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -85,6 +87,35 @@ public final class ShipCrewManager {
             }
             return Void.TYPE;
         });
+    }
+
+    /**
+     * Gives other ships this ship's VEGA and crew: VEGA's voice and personality, the Crew switch, and each officer's
+     * voice, personality and remarks. One transaction, so a failure part way leaves every ship as it was.
+     * <p>
+     * A copy, not a shared profile: each ship keeps its own settings afterwards, and changing one later changes only
+     * that one. Nothing else of the ship's settings (honk, vehicle bay, trade profile) is touched.
+     *
+     * @param from        the ship whose crew is copied, as the dialog holds it
+     * @param crewEnabled its Crew switch as the dialog shows it, which is saved only when the dialog closes
+     * @param to          the ships to give it to; {@code from} among them is skipped
+     * @return how many ships were given it
+     */
+    public int copyCrew(ShipDao.Ship from, boolean crewEnabled, List<ShipDao.Ship> to) {
+        Map<CrewStation, Assignment> officers = assignments(from.getShipId());
+        List<ShipDao.Ship> others = to.stream().filter(ship -> !ship.getShipId().equals(from.getShipId())).toList();
+        Database.inScopedTransaction(() -> {
+            for (ShipDao.Ship ship : others) {
+                ship.setVoice(from.getVoice());
+                ship.setPersonality(from.getPersonality());
+                ShipManager.getInstance().saveShip(ship);
+                ShipSettingsDao.ShipSettings settings = ShipSettingsManager.getInstance().getSettings(ship.getShipId());
+                settings.setCrewEnabled(crewEnabled);
+                ShipSettingsManager.getInstance().saveShipSettings(settings);
+                officers.forEach((station, assignment) -> save(ship.getShipId(), station, assignment));
+            }
+        });
+        return others.size();
     }
 
     /**

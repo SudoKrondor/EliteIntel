@@ -8,6 +8,11 @@ import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.ShipCrewManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.eventbus.GameEventBus;
+import elite.intel.eventbus.UiBus;
+import elite.intel.session.PlayerSession;
+import elite.intel.ui.dialog.HudConfirmDialog;
+import elite.intel.ui.event.AppLogEvent;
+import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.widget.HudCheckBox;
 import elite.intel.ui.widget.HudComboBox;
 import elite.intel.util.StringUtls;
@@ -38,6 +43,9 @@ import static org.apache.commons.lang3.StringUtils.trimToNull;
  * An officer left on {@link #SAME_AS_VEGA} stores nothing and follows VEGA when it speaks, so changing VEGA's voice
  * here later carries every officer left on it. Unchecking Crew switches the officers off and keeps what they were
  * set to.
+ * <p>
+ * The fleet can be given this ship's VEGA and crew in one go (Copy settings to other ships), as a copy each ship
+ * keeps and can change on its own.
  * <p>
  * Voices and personalities are written as they are picked, the way the fleet grid wrote them, and a voice is
  * auditioned as it is picked. The Crew checkbox belongs to the ship's settings and is saved with them when the
@@ -89,6 +97,12 @@ public final class CrewSettingsPanel implements SettingRow {
             applyEnabled.run();
         });
 
+        gbc.gridy++;
+        gbc.gridx = 0;
+        gbc.gridwidth = 4;
+        panel.add(copyToOtherShipsButton(crew), gbc);
+        gbc.gridwidth = 1;
+
         choices.refreshQualityLabels(() -> combos.forEach(Component::repaint));
         return panel;
     }
@@ -124,6 +138,36 @@ public final class CrewSettingsPanel implements SettingRow {
         gbc.gridx = 2;
         panel.add(personality, gbc);
         combos.add(personality);
+    }
+
+    /**
+     * "Copy settings to other ships": set one ship up and give every other ship in the fleet the same VEGA and crew.
+     * A copy, not a shared profile, so each ship can still be changed on its own afterwards. Asked first, because it
+     * replaces what the other ships had. Usable with the crew off too: VEGA's voice alone is worth copying.
+     */
+    private JButton copyToOtherShipsButton(HudCheckBox crew) {
+        JButton copy = AppTheme.makeButton(getText("ship.crew.copyToOtherShips"));
+        copy.setToolTipText(getText("ship.crew.copyToOtherShips.tooltip"));
+        copy.setEnabled(!otherShips().isEmpty());
+        copy.addActionListener(e -> {
+            List<ShipDao.Ship> others = otherShips();
+            if (others.isEmpty()) return;
+            if (!HudConfirmDialog.confirm(copy, getText("ship.crew.copyToOtherShips.title"),
+                    getText("ship.crew.copyToOtherShips.message"),
+                    getText("ship.crew.copyToOtherShips.confirm"), getText("button.cancel"))) {
+                return;
+            }
+            int copied = ShipCrewManager.getInstance().copyCrew(ship, crew.isSelected(), others);
+            UiBus.publish(new AppLogEvent("Voice and crew settings copied to " + copied + " other ships"));
+        });
+        return copy;
+    }
+
+    /** The fleet as the Commander tab lists it, less this ship. */
+    private List<ShipDao.Ship> otherShips() {
+        return ShipManager.getInstance().getFleet(PlayerSession.getInstance().getInGameName()).stream()
+                .filter(other -> !other.getShipId().equals(ship.getShipId()))
+                .toList();
     }
 
     /** One officer's row; returns its components, which the Crew checkbox enables and disables. */

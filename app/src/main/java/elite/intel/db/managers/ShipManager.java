@@ -142,6 +142,16 @@ public class ShipManager {
         return Database.withDao(ShipDao.class, dao -> dao.allShipsForCommander(commanderName));
     }
 
+    /**
+     * The fleet as the Commander tab lists it: the named commander's ships not sold, or every ship not sold before
+     * the game has named a commander. The one rule for the fleet grid and for copying a crew to "the other ships".
+     */
+    public List<ShipDao.Ship> getFleet(String commanderName) {
+        return commanderName != null && !commanderName.isBlank()
+                ? getShipsForCommander(commanderName)
+                : getAllShips();
+    }
+
     /** Sold ships too: one brought back must not carry a voice the new engine lacks. */
     public void resetAllVoicesToDefault(String defaultVoice) {
         List<ShipDao.Ship> ships = Database.withDao(ShipDao.class, ShipDao::allRows);

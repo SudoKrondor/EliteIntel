@@ -234,6 +234,54 @@ class CrewTest {
         assertEquals(remarksOnly, crew.assignment(SHIP, CrewStation.LOGISTICS));
     }
 
+    /**
+     * Copy settings to other ships: every other ship gets this ship's VEGA and crew, replacing what it had, and keeps
+     * the rest of its settings. A copy, so changing a ship afterwards changes that ship alone.
+     */
+    @Test
+    void copyingGivesTheOtherShipsThisShipsVegaAndCrew() {
+        ShipCrewManager crew = ShipCrewManager.getInstance();
+        ShipDao.Ship source = ShipManager.getInstance().getShipById(SHIP);
+        crew.save(SHIP, CrewStation.SCIENCE,
+                new ShipCrewManager.Assignment(SupertonicVoices.M1.name(), ShipPersonality.ROGUE.name(), true));
+        ShipDao.Ship explorer = otherShip(SHIP + 1, SupertonicVoices.F3.name(), ShipPersonality.CASUAL.name());
+        ShipDao.Ship trader = otherShip(SHIP + 2, SupertonicVoices.M5.name(), ShipPersonality.FRIENDLY.name());
+        crew.save(trader.getShipId(), CrewStation.LOGISTICS,
+                new ShipCrewManager.Assignment(SupertonicVoices.M2.name(), null, true));
+        ShipSettingsDao.ShipSettings traderSettings = ShipSettingsManager.getInstance().getSettings(trader.getShipId());
+        traderSettings.setHonkOnJump(true);
+        ShipSettingsManager.getInstance().saveShipSettings(traderSettings);
+
+        int copied = crew.copyCrew(source, true, List.of(source, explorer, trader));
+
+        assertEquals(2, copied, "the ship it was copied from is not one of the others");
+        for (ShipDao.Ship ship : List.of(explorer, trader)) {
+            ShipDao.Ship stored = ShipManager.getInstance().getShipById(ship.getShipId());
+            assertEquals(SupertonicVoices.F1.name(), stored.getVoice(), "VEGA's voice");
+            assertEquals(ShipPersonality.PROFESSIONAL.name(), stored.getPersonality(), "VEGA's personality");
+            assertTrue(crew.isCrewEnabled(ship.getShipId()));
+            assertEquals(crew.assignments(SHIP), crew.assignments(ship.getShipId()), "every officer, remarks too");
+        }
+        assertTrue(ShipSettingsManager.getInstance().getSettings(trader.getShipId()).isHonkOnJump(),
+                "the rest of a ship's settings are its own");
+
+        crew.save(explorer.getShipId(), CrewStation.SCIENCE, ShipCrewManager.Assignment.FOLLOWS_SHIP);
+        assertFalse(crew.assignment(SHIP, CrewStation.SCIENCE).followsShip(), "a copy, not a shared profile");
+    }
+
+    private static ShipDao.Ship otherShip(int shipId, String voice, String personality) {
+        ShipDao.Ship ship = new ShipDao.Ship();
+        ship.setShipId(shipId);
+        ship.setShipName("Crew Test " + shipId);
+        ship.setShipIdentifier("asp");
+        ship.setCargoCapacity(0);
+        ship.setCommanderName("CMDR Test");
+        ship.setVoice(voice);
+        ship.setPersonality(personality);
+        ShipManager.getInstance().saveShip(ship);
+        return ship;
+    }
+
     @Test
     void vegaHasNoAssignmentToSave() {
         assertThrows(IllegalArgumentException.class, () -> ShipCrewManager.getInstance()

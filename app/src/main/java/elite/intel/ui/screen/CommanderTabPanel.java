@@ -348,9 +348,7 @@ public class CommanderTabPanel extends JPanel {
         massacreSetsPanel.initData();
 
         String commanderName = playerSession.getInGameName();
-        List<ShipDao.Ship> ships = (commanderName != null && !commanderName.isBlank())
-                ? ShipManager.getInstance().getShipsForCommander(commanderName)
-                : ShipManager.getInstance().getAllShips();
+        List<ShipDao.Ship> ships = new ArrayList<>(ShipManager.getInstance().getFleet(commanderName));
         ships.sort((a, b) -> displayShipName(a).compareToIgnoreCase(displayShipName(b)));
 
         // Each ship's latest build, kept since builds were first stored: a ship not boarded since has none.
