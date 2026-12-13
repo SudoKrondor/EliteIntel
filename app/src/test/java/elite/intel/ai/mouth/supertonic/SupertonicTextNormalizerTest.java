@@ -341,28 +341,24 @@ class SupertonicTextNormalizerTest {
                 SupertonicTextNormalizer.normalize("classe x", Language.IT));
     }
 
-    @ParameterizedTest
-    @MethodSource("italianSpokenFixes")
-    void normalizesSelectedItalianWordsForSpeech(String written, String spoken) {
-        assertEquals(spoken, SupertonicTextNormalizer.normalize(written, Language.IT));
-    }
+    @Test
+    void splitsItalianWordsAtEspeakStressBoundary() {
+        String normalized = SupertonicTextNormalizer.normalize(
+                "Svegliati ascoltami bussola", Language.IT);
+        String imperative = SupertonicTextNormalizer.normalize(
+                "Ricordati che", Language.IT);
+        String sentenceInitialImperative = SupertonicTextNormalizer.normalize(
+                "Disegnati un trattino", Language.IT);
+        String contextualPast = SupertonicTextNormalizer.normalize(
+                "Ci siamo ricordati di fare carburante", Language.IT);
+        String finalVowelGroup = SupertonicTextNormalizer.normalize(
+                "che nostalgia. Disegnati un trattino e via", Language.IT);
 
-    static Stream<Arguments> italianSpokenFixes() {
-        return Stream.of(
-                Arguments.of("riattivati svegliati ascoltami anomalie binding scegline prenderti fermati attivala",
-                        "riattiva ti sveglia ti ascolta mi anomalìe bai nding scegli ne prender ti ferma ti attiva la"),
-                Arguments.of("nostalgia, transito, princess", "nostalgìa, transi to, prin ses"),
-                Arguments.of("fermati,", "ferma ti,"),
-                Arguments.of("riattivati, anomalie.", "riattiva ti, anomalìe."),
-                Arguments.of("fermati!", "ferma ti!"),
-                Arguments.of("svegliati?", "sveglia ti?"),
-                Arguments.of("ascoltami;", "ascolta mi;"),
-                Arguments.of("riattivati:", "riattiva ti:"),
-                Arguments.of("Svegliati e vola.", "Sveglia ti e vola."),
-                Arguments.of("Apri BindForge.", "Apri Baindforge."),
-                Arguments.of("Di' \"svegliati\" quando vuoi", "Di' \"sveglia ti\" quando vuoi"),
-                Arguments.of("Di' svegliati", "Di' sveglia ti."),
-                Arguments.of("riattivatiX anomaliee", "riattivatiX anomaliee"));
+        assertEquals("Sveglia ti ascolta mi busso la", normalized);
+        assertEquals("Ricorda ti che", imperative);
+        assertEquals("Disegna ti un trattìno", sentenceInitialImperative);
+        assertEquals("Ci siamo ricordàti di fare carburànte", contextualPast);
+        assertEquals("che nostalgìa. Disegna ti un trattìno e via", finalVowelGroup);
     }
 
     @Test

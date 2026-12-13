@@ -64,41 +64,6 @@ final class SupertonicTextNormalizer {
             "h", new String[]{"un'ora", "ore"},
             "min", new String[]{"un minuto", "minuti"},
             "s", new String[]{"un secondo", "secondi"});
-    private static final Map<String, String> ITALIAN_SPOKEN_REPLACEMENTS = Map.ofEntries(
-            // WHY split: Supertonic misreads a verb with its pronoun attached. Apart, each keeps its own sound.
-            Map.entry("riattivati", "riattiva ti"),
-            Map.entry("svegliati", "sveglia ti"),
-            Map.entry("ascoltami", "ascolta mi"),
-            Map.entry("scegline", "scegli ne"),
-            Map.entry("prenderti", "prender ti"),
-            Map.entry("fermati", "ferma ti"),
-            Map.entry("attivala", "attiva la"),
-            Map.entry("lasciami", "lascia mi"),
-            Map.entry("preparati", "prepara ti"),
-            Map.entry("dimenticalo", "dimentica lo"),
-            // WHY the accent: it marks the stress, which Supertonic otherwise puts on the wrong syllable.
-            Map.entry("anomalie", "anomalìe"),
-            Map.entry("nostalgia", "nostalgìa"),
-            // WHY split: Supertonic stresses these on the wrong syllable. Cut where it falls, the stress lands right.
-            Map.entry("bussola", "busso la"),
-            Map.entry("trattino", "tra ttino"),
-            Map.entry("transito", "transi to"),
-            // WHY respelled: English words, which an Italian voice reads with Italian vowels.
-            Map.entry("binding", "bai nding"),
-            Map.entry("bindforge", "baindforge"),
-            Map.entry("elite", "e lit"),
-            Map.entry("princess", "prin ses"),
-            // WHY expanded: an abbreviation the voice would otherwise spell or mumble.
-            Map.entry("km", "chilometri"));
-    // WHY: a wake word that ends the text gets a full stop, so it does not run into the next utterance. Inside a
-    // sentence one would cut it in two, since SupertonicTTS splits on sentence-ending punctuation.
-    private static final Set<String> ITALIAN_WAKE_WORDS = Set.of("riattivati", "svegliati", "ascoltami");
-    private static final Pattern ITALIAN_SPOKEN_FIXES = Pattern.compile(
-            "(?iu)(?<![\\p{L}\\p{M}])("
-                    + ITALIAN_SPOKEN_REPLACEMENTS.keySet().stream()
-                            .map(Pattern::quote)
-                            .collect(Collectors.joining("|"))
-                    + ")([,.!?;:]?)(?![\\p{L}\\p{M}])");
     private static final Pattern DECIMAL_WITH_UNIT = Pattern.compile(
             "(?<![\\p{L}\\p{N}])([-−]?\\d+[.,]\\d+)([A-Z])([,.;:!?])?(?![\\p{L}])");
     private static final Pattern COMMA_DECIMAL =
@@ -172,10 +137,10 @@ final class SupertonicTextNormalizer {
                 commaDecimalsInWords(withDecimalUnits, language),
                 language, true);
         String withAcronyms = acronymsInWords(spoken, language);
-        String withItalianFixes = language == Language.IT
-                ? italianSpokenFixes(withAcronyms)
+        String withItalianStress = language == Language.IT
+                ? ItalianStressNormalizer.normalize(withAcronyms)
                 : withAcronyms;
-        String withBodyLetters = bodyLettersAfterNumbers(withItalianFixes, language);
+        String withBodyLetters = bodyLettersAfterNumbers(withItalianStress, language);
         String withItalianSingleLetters = italianSingleLettersInWords(withBodyLetters, language);
         return singleUppercaseLettersBeforePunctuation(withItalianSingleLetters, language);
     }
@@ -268,27 +233,6 @@ final class SupertonicTextNormalizer {
             String[] words = ITALIAN_UNIT_WORDS.get(matcher.group(2));
             String spoken = count.equals("1") ? words[0] : count + " " + words[1];
             matcher.appendReplacement(result, Matcher.quoteReplacement(spoken));
-        }
-        matcher.appendTail(result);
-        return result.toString();
-    }
-
-    private static String italianSpokenFixes(String text) {
-        Matcher matcher = ITALIAN_SPOKEN_FIXES.matcher(text);
-        StringBuffer result = new StringBuffer();
-        while (matcher.find()) {
-            String written = matcher.group(1);
-            String word = written.toLowerCase(Locale.ROOT);
-            String spelling = ITALIAN_SPOKEN_REPLACEMENTS.get(word);
-            if (Character.isUpperCase(written.charAt(0))) {
-                spelling = Character.toUpperCase(spelling.charAt(0)) + spelling.substring(1);
-            }
-            String punctuation = matcher.group(2);
-            boolean endsText = text.substring(matcher.end()).isBlank();
-            if (punctuation.isEmpty() && endsText && ITALIAN_WAKE_WORDS.contains(word)) {
-                punctuation = ".";
-            }
-            matcher.appendReplacement(result, Matcher.quoteReplacement(spelling + punctuation));
         }
         matcher.appendTail(result);
         return result.toString();

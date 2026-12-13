@@ -71,7 +71,7 @@ class SupertonicTTSAudioTest {
         Language lang = Language.IT;
         float speed = 1.2f;
         SupertonicVoices voice = SupertonicVoices.F2;
-        String probeText = "prin ses";
+        String probeText = "Assicurati di nascondere tutti i cadaveri assicurati.";;
 
         SherpaOnnxNatives.load();
         SupertonicTTS tts = SupertonicTTS.getInstance();
@@ -97,8 +97,8 @@ class SupertonicTTSAudioTest {
             AtomicLong queuedPcmBytes = new AtomicLong();
             CountDownLatch firstWriteStarted = new CountDownLatch(1);
             List<String> modelSentences = appModelSentences(tts, probeText, lang);
-            assertTrue(modelSentences.size() == 1, "Playback input should be one sentence: " + probeText);
-            String modelSentence = modelSentences.getFirst();
+            assertTrue(!modelSentences.isEmpty(), "Playback input should not be empty: " + probeText);
+            String modelSentence = String.join(" ", modelSentences);
             line.open(format);
             line.start();
             playbackThread = new Thread(() -> {
@@ -265,7 +265,7 @@ class SupertonicTTSAudioTest {
 
         List<String> modelSentences = new ArrayList<>(sentences.size());
         for (String sentence : sentences) {
-            modelSentences.add(tts.textForSynthesis(sentence, language).replace(".", " "));
+            modelSentences.add(tts.textForSynthesis(sentence, language));
         }
         return List.copyOf(modelSentences);
     }

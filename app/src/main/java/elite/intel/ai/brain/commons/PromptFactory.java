@@ -84,6 +84,7 @@ public class PromptFactory implements AiPromptFactory {
                 - If data is missing, state that clearly.
                 - Do not mention the data format or where it came from.
                 - User may utilize NATO alphabet for letters/digits. Example: planet alpha 2 bravo means planet a2b
+                - In Italian, add grave accents to stressed vowels when they are needed to guide pronunciation. For example, write ricordàto for the past participle "remembered" and ricòrdati for the pronominal imperative "remember!". Do not write ricordato when the accent is needed for speech disambiguation.
                 """);
 
         appendCadenceAndPersonality(sb, speaker);
