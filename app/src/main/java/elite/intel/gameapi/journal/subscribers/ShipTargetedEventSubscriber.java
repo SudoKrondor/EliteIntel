@@ -54,8 +54,9 @@ public class ShipTargetedEventSubscriber {
             // Assembled as a joined list rather than by appending separators, so a detail that is
             // absent (undamaged shields, intact hull) leaves no dangling comma for TTS to read out.
             List<String> details = new ArrayList<>();
+            // No legal status among them: only a wanted ship is announced, and "Legal Target" (or "Mission
+            // Target") already tells the commander it can be shot. A word less in a combat callout.
             details.add(pilotRankLocalized == null ? localizedEvent("event.target.rankUnknown") : pilotRankLocalized);
-            details.add(legalStatus == null ? localizedEvent("event.target.legalStatusUnknown") : Ranks.getLocalizedLegalStatus(event.getLegalStatus()));
             details.add(bounty == 0 ? localizedEvent("event.target.noBounty") : localizedEvent("event.target.bounty", TTSFriendlyNumberConverter.formatBountyForSpeech(bounty)));
 
             StringBuilder info = new StringBuilder(localizedEvent("event.target.contact", contactType))
@@ -119,7 +120,7 @@ public class ShipTargetedEventSubscriber {
             return " Mission Target ";
         }
 
-        if (legalStatus.equalsIgnoreCase("wanted")) {
+        if (event.isWanted()) {
             return " Legal Target ";
         } else return null;
     }
@@ -133,6 +134,6 @@ public class ShipTargetedEventSubscriber {
         // Bounty is only populated at the final scan stage (3); announcing earlier reports a real
         // bounty as "no bounty" and the dedup then suppresses the corrected stage-3 announcement.
         if (event.getScanStage() < 3) return false;
-        return "wanted".equalsIgnoreCase(legalStatus);
+        return event.isWanted();
     }
 }

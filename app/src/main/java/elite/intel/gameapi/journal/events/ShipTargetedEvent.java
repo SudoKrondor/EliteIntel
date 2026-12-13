@@ -51,8 +51,13 @@ public class ShipTargetedEvent extends BaseEvent {
     @SerializedName("Subsystem_Localised")
     private String subsystemLocalised;
 
+    /** The bounty as the journal wrote it before Elite 4.5.0.0 (Law & Disorder, 2026-12-09); absent since. */
     @SerializedName("Bounty")
     private int bounty;
+
+    /** The bounty since Elite 4.5.0.0, written at scan stage 3 in place of {@code Bounty}. */
+    @SerializedName("GlobalBounty")
+    private int globalBounty;
 
     public ShipTargetedEvent(JsonObject json) {
         super(json.get("timestamp").getAsString(), Duration.ofSeconds(30), "ShipTargeted");
@@ -70,6 +75,7 @@ public class ShipTargetedEvent extends BaseEvent {
         this.faction = event.faction;
         this.shipLocalised = event.shipLocalised;
         this.bounty = event.bounty;
+        this.globalBounty = event.globalBounty;
         this.subsystem = event.subsystem;
         this.subsystemLocalised = event.subsystemLocalised;
     }
@@ -81,7 +87,7 @@ public class ShipTargetedEvent extends BaseEvent {
 
     /**
      * Payload-dependent. Mirrors ShipTargetedEventSubscriber.announceScan: a target only matters once
-     * the scan is complete and the ship is Wanted - and that case is already voiced by the subscriber
+     * the scan is complete and the ship is wanted ({@link #isWanted()}) - and that case is already voiced by the subscriber
      * via EventNarrator (now narrating in every mode), so it is NORMAL (memory only, not re-spoken by
      * the consciousness). Whether the Wanted ship also belongs to a pirate-mission target faction only
      * changes the subscriber's wording, not the significance. Every other lock is constant targeting
@@ -90,7 +96,7 @@ public class ShipTargetedEvent extends BaseEvent {
     @Override
     public Importance importance() {
         if (scanStage < 3) return Importance.LOW; // scan not finished: legal status/bounty not yet reliable
-        if (legalStatus == null || !"wanted".equalsIgnoreCase(legalStatus)) return Importance.LOW;
+        if (!isWanted()) return Importance.LOW;
         return Importance.NORMAL;
     }
 
@@ -157,8 +163,23 @@ public class ShipTargetedEvent extends BaseEvent {
         return shipLocalised;
     }
 
+    /**
+     * The bounty on the target, from whichever field this game version writes: {@code GlobalBounty}
+     * since 4.5.0.0, {@code Bounty} before it. Zero before the scan reaches stage 3.
+     */
     public int getBounty() {
-        return bounty;
+        return globalBounty > 0 ? globalBounty : bounty;
+    }
+
+    /**
+     * Whether the target is a legal kill. Before 4.5.0.0 the journal said so in {@code LegalStatus} as
+     * {@code Wanted}. Since then a wanted ship is written as {@code Hunter} (the HUD shows "Warrant") and a
+     * clean one as {@code Unknown}. Frontier has not documented that vocabulary, so both words count, and so
+     * does a bounty whatever the status says: a ship with a price on it is a legal kill. In 4.5 journals every
+     * stage-3 {@code Hunter} carried a {@code GlobalBounty} and every {@code Unknown} none.
+     */
+    public boolean isWanted() {
+        return "wanted".equalsIgnoreCase(legalStatus) || "hunter".equalsIgnoreCase(legalStatus) || getBounty() > 0;
     }
 
 

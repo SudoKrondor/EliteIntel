@@ -128,6 +128,32 @@ class ShipScanLifecycleTest {
     }
 
     @Test
+    void wantedScanSinceLawAndDisorderAnnouncesALegalTargetWithItsGlobalBounty() {
+        // Elite 4.5.0.0 writes a wanted ship as "Hunter" and its bounty as GlobalBounty, with no Bounty field.
+        ShipTargetedEvent scan = lawAndDisorderScan("Hunter", 235_350);
+
+        targetSubscriber.onShipTargetedEvent(scan);
+
+        assertEquals(1, announcements.size(), "a 4.5 wanted scan must announce: " + announcements);
+        String said = announcements.getFirst();
+        assertTrue(said.contains(elite.intel.util.StringUtls.localizedEvent("event.target.legalTarget")),
+                "the target must be called a legal target: " + said);
+        assertFalse(said.contains("Hunter"), "the journal's word must not be spoken: " + said);
+        assertFalse(said.contains(elite.intel.util.Ranks.getLocalizedLegalStatus("Wanted")),
+                "a legal target needs no legal status after it: " + said);
+        assertFalse(said.contains(elite.intel.util.StringUtls.localizedEvent("event.target.noBounty")),
+                "the GlobalBounty must be read, not reported as no bounty: " + said);
+    }
+
+    @Test
+    void cleanScanSinceLawAndDisorderStaysSilent() {
+        // Elite 4.5.0.0 writes a clean ship as "Unknown" with no bounty on it.
+        targetSubscriber.onShipTargetedEvent(lawAndDisorderScan("Unknown", 0));
+
+        assertTrue(announcements.isEmpty(), "a clean 4.5 scan must not announce: " + announcements);
+    }
+
+    @Test
     void loadGameClearsPreExistingShipScanState() throws InterruptedException {
         String legacyKey = "legacy-localised-identity-key";
         session.putShipScan(legacyKey, "Pilot Localised|Ship Localised|Faction Localised");
@@ -194,6 +220,27 @@ class ShipScanLifecycleTest {
         json.addProperty("LegalStatus", "Wanted");
         json.addProperty("Faction", faction);
         json.addProperty("Bounty", 12_000);
+        return new ShipTargetedEvent(json);
+    }
+
+    /** A stage-3 ShipTargeted as Elite 4.5.0.0 writes it, after a real journal line of 2026-12-13. */
+    private static ShipTargetedEvent lawAndDisorderScan(String legalStatus, int globalBounty) {
+        JsonObject json = baseEvent("ShipTargeted");
+        json.addProperty("TargetLocked", true);
+        json.addProperty("Ship", "diamondbackxl");
+        json.addProperty("Ship_Localised", "Diamondback Explorer");
+        json.addProperty("ScanStage", 3);
+        json.addProperty("PilotName", "$npc_name_decorate:#name=Mark Murphy;");
+        json.addProperty("PilotName_Localised", "Mark Murphy");
+        json.addProperty("PilotRank", "Master");
+        json.addProperty("ShieldHealth", 100);
+        json.addProperty("HullHealth", 100);
+        json.addProperty("Faction", "Ganebucae Gold Dragons");
+        json.addProperty("LegalStatus", legalStatus);
+        json.addProperty("GlobalFine", 0);
+        json.addProperty("GlobalBounty", globalBounty);
+        json.addProperty("LocalUnconfirmedFactionFine", 0);
+        json.addProperty("LocalUnconfirmedFactionBounty", 0);
         return new ShipTargetedEvent(json);
     }
 
