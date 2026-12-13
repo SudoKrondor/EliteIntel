@@ -186,6 +186,10 @@ ones who turned the overlay off.
   are connected now, and any problem it can see: the port taken by another program, no network address, or the last
   phone it turned away and why (see [Signal lost](#signal-lost-and-why)).
 - **A Pair a phone button**, while the switch is on, which opens the pairing dialog with the QR code.
+- **A Get the phone app button**, always, which opens the site's Mobile-HUD page in the app's language (English
+  for a language the site lacks). It points at the site, never at Google Play: while the app is in Play's closed
+  test, getting it means joining the tester group first, and the page can say whichever is true without a desktop
+  update (decided 2026-12-12, so V2.0 could ship before Play's approval).
 - **The paired devices**, by the name each phone gave, with when each last connected and a **Forget** button.
 
 The QR code lives in a dialog of its own (`MobileHudPairingDialog`) rather than in the section, so the pairing code

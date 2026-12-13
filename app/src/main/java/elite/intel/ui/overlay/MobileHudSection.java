@@ -5,6 +5,7 @@ import elite.intel.mobilehud.MobileHudServer;
 import elite.intel.ui.theme.AppTheme;
 import elite.intel.ui.theme.HudForms;
 import elite.intel.ui.theme.HudPalette;
+import elite.intel.util.BrowserUtil;
 import elite.intel.util.OsDetector;
 
 import javax.swing.*;
@@ -21,7 +22,7 @@ import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
  * The Mobile App rows of the overlay settings dialog: the switch, what the phone link can see, a way to pair a phone,
- * and the paired phones with a way to forget each one. See {@code docs/MOBILE_HUD.md}.
+ * where to get the phone app, and the paired phones with a way to forget each one. See {@code docs/MOBILE_HUD.md}.
  * <p>
  * It reads the server's state once a second while the dialog is open, so a phone that pairs or connects shows up
  * without the commander doing anything.
@@ -40,6 +41,8 @@ final class MobileHudSection {
     private JTextArea firewallNote;
     private JTextArea statusNote;
     private JButton pairButton;
+    private Component pairGap;
+    private JPanel buttons;
     private JPanel devicesPanel;
     private final Timer refresh = new Timer(REFRESH_MS, e -> showState(true));
 
@@ -78,8 +81,16 @@ final class MobileHudSection {
         pairButton = AppTheme.makeButtonSubtle(getText("overlay.settings.mobile.pair"));
         pairButton.setToolTipText(getText("overlay.settings.mobile.pair.tooltip"));
         pairButton.addActionListener(e -> MobileHudPairingDialog.open(owner, server));
-        JPanel buttons = AppTheme.transparentPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        // WHY the website and not the store: until Google Play lets the app out of its closed test, getting it
+        // means joining the tester group first. The page says whichever is true today, with no update here.
+        JButton getApp = AppTheme.makeButtonSubtle(getText("overlay.settings.mobile.getApp"));
+        getApp.setToolTipText(getText("overlay.settings.mobile.getApp.tooltip"));
+        getApp.addActionListener(e -> BrowserUtil.openUrl(getText("overlay.settings.mobile.getApp.url")));
+        pairGap = Box.createHorizontalStrut(HudPalette.HUD_GAP);
+        buttons = AppTheme.transparentPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         buttons.add(pairButton);
+        buttons.add(pairGap);
+        buttons.add(getApp);
         gbc.gridy++;
         HudForms.addSpanComponent(root, buttons, gbc);
 
@@ -127,6 +138,7 @@ final class MobileHudSection {
         setNote(statusNote, on ? statusText(state) : "");
         statusNote.setVisible(on);
         pairButton.setVisible(on);
+        pairGap.setVisible(on);
         pairButton.setEnabled(state.listening());
 
         if (state.devicesRevision() != shownRevision) {
@@ -236,7 +248,7 @@ final class MobileHudSection {
     private int sectionHeight() {
         return (statusNote.isVisible() ? statusNote.getPreferredSize().height : 0)
                 + (firewallNote.isVisible() ? firewallNote.getPreferredSize().height : 0)
-                + (pairButton.isVisible() ? pairButton.getPreferredSize().height : 0)
+                + buttons.getPreferredSize().height
                 + devicesPanel.getPreferredSize().height;
     }
 }
