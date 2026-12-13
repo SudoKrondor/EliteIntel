@@ -8,6 +8,7 @@ import elite.intel.ai.brain.actions.handlers.queries.carrier.CarrierOwnership;
 import elite.intel.ai.brain.actions.handlers.queries.carrier.CarrierView;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
 import elite.intel.util.StringUtls;
 import elite.intel.util.yaml.ToYamlConvertable;
@@ -17,7 +18,7 @@ import elite.intel.util.yaml.YamlFactory;
  * A carrier's standing state: what it holds and what it can afford. Serves the commander's own fleet carrier and
  * their squadron's alike - {@link CarrierOwnership} reads which one from the utterance.
  */
-@RegisterQuery(before = {
+@RegisterQuery(station = CrewStation.NAVIGATION, before = {
         AnalyzeCarrierVoyageQuery.ID,
         AnalyzeCarrierDepartureEtaQuery.ID,
         AnalyzeDistanceFromFleetCarrierQuery.ID,

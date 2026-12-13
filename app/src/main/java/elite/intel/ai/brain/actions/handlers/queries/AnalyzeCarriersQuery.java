@@ -2,6 +2,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.search.edsm.EdsmApiClient;
 import elite.intel.gameapi.search.edsm.dto.StationsDto;
 import elite.intel.gameapi.search.edsm.dto.data.Station;
@@ -13,7 +14,7 @@ import elite.intel.util.yaml.YamlFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.NAVIGATION)
 public class AnalyzeCarriersQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_carriers";
 

@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.CommitCrimeEvent;
 import elite.intel.gameapi.journal.events.SupercruiseEntryEvent;
 
@@ -24,7 +25,7 @@ public class CommitCrimeEventSubscriber {
         boolean announced = gate.admit(event);
         tally.record(event, announced);
         if (announced) {
-            Thread.ofVirtual().start(() -> EventNarrator.critical(CrimeReportPhrase.of(event)));
+            Thread.ofVirtual().start(() -> EventNarrator.critical(CrewStation.TACTICAL, CrimeReportPhrase.of(event)));
         }
     }
 

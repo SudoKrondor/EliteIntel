@@ -64,7 +64,7 @@ does not touch it.
 | Field | Type | Meaning |
 |---|---|---|
 | `originType` | `Class<?>` | The original event class; used by Google to publish `VocalisationSuccessfulEvent` via reflection |
-| `voiceName` | `String` (nullable) | Override voice; null draws a cast voice for radio or uses the ship's voice for ordinary speech. VEGA speech names a crew officer's own voice here (`Crew.voiceOf`, docs/CREW_STATIONS.md) |
+| `voiceName` | `String` (nullable) | Override voice; null draws a cast voice for radio or uses the ship's voice for ordinary speech. VEGA speech, and a callout `EventNarrator` makes for a station, name a crew officer's own voice here (`Crew.voiceOf`, docs/CREW_STATIONS.md) |
 | `canBeInterrupted` | `boolean` | Whether `TTSInterruptEvent` mid-playback should abort this utterance |
 | `isRadio` | `boolean` | Route through the local radio engine; use its enhanced or baseline radio processor |
 | `textLanguage` | `Language` (nullable) | The language the text is written in, when its publisher said (a radio transmission, a FrameShift Command announcement); null reads it in the commander's. Supertonic honours it per request (`SherpaOnnxTTS.languageOf`); Google ignores it |

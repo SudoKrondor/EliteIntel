@@ -3,6 +3,7 @@ package elite.intel.ai.mouth.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.RadioVoicing;
 import elite.intel.ai.mouth.subscribers.events.*;
+import elite.intel.crew.Crew;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.session.PlayerSession;
 
@@ -14,13 +15,14 @@ public class VocalisationRouter {
     @Subscribe
     public void onAiVoxResponseEvent(AiVoxResponseEvent event) {
         boolean canBeInterrupted = event.getCompletionFuture() == null;
-        publishToMouth(new VocalisationRequestEvent(
-                event.getText(), AiVoxResponseEvent.class, canBeInterrupted, event.getCompletionFuture()));
+        publishToMouth(new VocalisationRequestEvent(event.getText(), Crew.voiceOf(event.station()),
+                AiVoxResponseEvent.class, canBeInterrupted, event.getCompletionFuture()));
     }
 
+    /** VEGA's callouts name no voice, so they are spoken in the ship's own, exactly as before the crew. */
     @Subscribe
     public void onMissionCriticalAnnouncementEvent(MissionCriticalAnnouncementEvent event) {
-        publishToMouth(VocalisationRequestEvent.missionCritical(event.getText()));
+        publishToMouth(VocalisationRequestEvent.missionCriticalIn(event.getText(), Crew.voiceOf(event.station())));
     }
 
     /**

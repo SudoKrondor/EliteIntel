@@ -32,7 +32,7 @@ public class SuperCruiseDropSubscriber {
 
             String carrierName = playerSession.getFleetCarrierData().getCarrierName();
             if (carrierName != null && event.getType().toUpperCase().startsWith(carrierName.toUpperCase())) {
-                EventNarrator.say(StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", SpokenName.of(carrierName)));
+                EventNarrator.say(CrewStation.NAVIGATION, StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", SpokenName.of(carrierName)));
             }
         });
     }

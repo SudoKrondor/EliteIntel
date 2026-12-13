@@ -2,6 +2,7 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.gameapi.gamestate.status_events.BeingInterdictedEvent;
@@ -46,7 +47,7 @@ public class StatusEventSubscriber {
                 && !"Clean".equalsIgnoreCase(legalState)
                 && !legalState.equalsIgnoreCase(lastAnnouncedLegalState)) {
             // The template is localized; the state itself is a raw English journal value and needs translating too.
-            EventNarrator.critical(localizedEvent("event.status.legalStatus",
+            EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.status.legalStatus",
                     Ranks.getLocalizedLegalStatus(legalState)));
             lastAnnouncedLegalState = legalState;
         }
@@ -66,7 +67,7 @@ public class StatusEventSubscriber {
         // --------------------------------------------------------------------------------------
         // Mission-critical alerts
         if (status.isLowFuel() && !lowFuelAnnounced) {
-            EventNarrator.critical(localizedEvent("event.status.lowFuel"));
+            EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.status.lowFuel"));
             lowFuelAnnounced = true;
         }
 

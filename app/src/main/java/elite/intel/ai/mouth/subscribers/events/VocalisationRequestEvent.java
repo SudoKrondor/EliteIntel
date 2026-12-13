@@ -61,7 +61,12 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      * Used when a completion signal is required (e.g. when routing a customCommand SPEAK request).
      */
     public VocalisationRequestEvent(String textToVoice, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
-        this(UUID.randomUUID().toString(), textToVoice, null, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null);
+        this(textToVoice, null, originType, canBeInterrupted, completionFuture);
+    }
+
+    /** As above, spoken in {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null. */
+    public VocalisationRequestEvent(String textToVoice, @Nullable String voiceName, Class<? extends BaseVoxEvent> originType, boolean canBeInterrupted, @Nullable CompletableFuture<Void> completionFuture) {
+        this(UUID.randomUUID().toString(), textToVoice, voiceName, originType, canBeInterrupted, false, null, completionFuture, Set.of(), null, false, null);
     }
 
     /** Creates a tracked request while preserving its correlation id through the Mouth pipeline. */
@@ -93,7 +98,16 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not.
      */
     public static VocalisationRequestEvent missionCritical(String textToVoice) {
-        return missionCritical(textToVoice, null);
+        return missionCritical(textToVoice, (Language) null);
+    }
+
+    /**
+     * A mission-critical callout spoken in {@code voiceName} - a crew officer's own voice - or in the ship's voice
+     * when it is null.
+     */
+    public static VocalisationRequestEvent missionCriticalIn(String textToVoice, @Nullable String voiceName) {
+        return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, voiceName,
+                MissionCriticalAnnouncementEvent.class, false, false, null, null, Set.of(), null, true, null);
     }
 
     /**

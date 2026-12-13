@@ -2,6 +2,7 @@ package elite.intel.ui.screen.settings;
 
 import elite.intel.ai.mouth.subscribers.events.AiVoxDemoEvent;
 import elite.intel.crew.CrewStation;
+import elite.intel.crew.remarks.CrewRemarks;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.ShipCrewManager;
@@ -27,7 +28,8 @@ import static elite.intel.ui.theme.HudPalette.HUD_COLOR_ROLE_PRIMARY_TEXT;
 import static org.apache.commons.lang3.StringUtils.trimToNull;
 
 /**
- * Who speaks aboard one ship: VEGA's voice and personality, the Crew checkbox, and the four officers.
+ * Who speaks aboard one ship: VEGA's voice and personality, the Crew checkbox, and the four officers, each with
+ * the Remarks switch when it has a remark to make ({@link CrewRemarks}).
  * <p>
  * VEGA's voice and personality are the ship's own ({@code ship.voice}, {@code ship.personality}) and are the whole
  * ship's voice while its crew is off. They lived in the fleet grid until the crew came; they moved here because
@@ -68,7 +70,7 @@ public final class CrewSettingsPanel implements SettingRow {
 
         gbc.gridy++;
         gbc.gridx = 0;
-        gbc.gridwidth = 3;
+        gbc.gridwidth = 4;
         HudCheckBox crew = new HudCheckBox(getText("ship.crew.enabled"), settings.isCrewEnabled());
         crew.setToolTipText(getText("ship.crew.enabled.tooltip"));
         panel.add(crew, gbc);
@@ -154,15 +156,28 @@ public final class CrewSettingsPanel implements SettingRow {
         panel.add(personality, gbc);
         combos.add(personality);
 
+        // WHY only some rows: an officer with no remark to make would offer a switch that does nothing.
+        HudCheckBox remarks = CrewRemarks.STATIONS.contains(station)
+                ? new HudCheckBox(getText("ship.crew.remarks"), assignment.remarks())
+                : null;
+        if (remarks != null) {
+            remarks.setToolTipText(getText("ship.crew.remarks.tooltip." + station.name().toLowerCase(Locale.ROOT)));
+            gbc.gridx = 3;
+            panel.add(remarks, gbc);
+        }
+
         Runnable store = () -> ShipCrewManager.getInstance().save(ship.getShipId(), station,
-                new ShipCrewManager.Assignment(stored(voice), stored(personality)));
+                new ShipCrewManager.Assignment(stored(voice), stored(personality),
+                        remarks != null && remarks.isSelected()));
         voice.addActionListener(e -> {
             store.run();
             String picked = stored(voice);
             if (picked != null) audition(StringUtls.crewIntroduction(role), picked);
         });
         personality.addActionListener(e -> store.run());
-        return List.of(label, voice, personality);
+        if (remarks == null) return List.of(label, voice, personality);
+        remarks.addActionListener(e -> store.run());
+        return List.of(label, voice, personality, remarks);
     }
 
     /**

@@ -117,6 +117,17 @@ public final class CartographicDataManager {
     }
 
     /**
+     * The bodies the ship holds data on in one system, as Universal Cartographics will price them.
+     */
+    public List<CartographicBody> bodiesIn(long systemAddress) {
+        long ship = shipId;
+        return Database.withDao(CartographicDataDao.class, dao -> dao.bodies(ship)).stream()
+                .filter(stored -> stored.systemAddress() == systemAddress)
+                .map(StoredBody::body)
+                .toList();
+    }
+
+    /**
      * Each system's value, by system address.
      */
     private Map<Long, Long> values() {

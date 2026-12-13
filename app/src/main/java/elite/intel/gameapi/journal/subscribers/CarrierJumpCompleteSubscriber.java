@@ -48,7 +48,7 @@ public class CarrierJumpCompleteSubscriber {
 
             if (coordsArePlaceholder) {
                 UiBus.publish(new AppLogEvent(localizedEvent("event.carrier.jumpCompleteStarWarning")));
-                EventNarrator.critical(localizedEvent("event.carrier.jumpCompleteNoStar"));
+                EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.carrier.jumpCompleteNoStar"));
             }
 
             FleetCarrierRouteManager fleetCarrierRouteManager = FleetCarrierRouteManager.getInstance();

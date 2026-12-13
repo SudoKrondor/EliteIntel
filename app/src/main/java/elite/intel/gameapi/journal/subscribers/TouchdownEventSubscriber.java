@@ -63,7 +63,7 @@ public class TouchdownEventSubscriber {
             if (atPointOfInterest && playerSession.markPointOfInterestAnnounced(event.getBodyId(), pointOfInterest)) {
                 VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), "Confirm touchdown. State the point of interest we have landed at.");
             } else {
-                EventNarrator.critical(localizedEvent("event.touchdown"));
+                EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.touchdown"));
             }
             playerSession.setShipAutoDeparted(false);
         });

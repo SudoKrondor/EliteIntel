@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.queries;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.MissionType;
 import elite.intel.gameapi.journal.events.dto.MissionDto;
@@ -16,7 +17,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@RegisterQuery
+@RegisterQuery(station = CrewStation.TACTICAL)
 public class AnalyzeMissionQuery extends BaseQueryAnalyzer implements IntelQuery {
     public static final String ID = "query_missions_and_rewards";
 

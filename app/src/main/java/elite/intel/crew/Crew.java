@@ -79,6 +79,16 @@ public final class Crew {
                 .collect(Collectors.toUnmodifiableSet());
     }
 
+    /**
+     * Whether {@code station} makes its remarks aboard the ship being flown: the crew is on and the commander ticked
+     * the officer's Remarks. Never VEGA, whose unasked speech is the announcements the commander already has.
+     */
+    public static boolean remarksOn(CrewStation station) {
+        if (station.isVega()) return false;
+        ShipDao.Ship ship = shipWithCrewOn();
+        return ship != null && ShipCrewManager.getInstance().assignment(ship.getShipId(), station).remarks();
+    }
+
     private static Speaker officer(CrewStation station, ShipCrewManager.Assignment own) {
         SystemSession session = SystemSession.getInstance();
         TtsProvider engine = session.getTtsProvider();

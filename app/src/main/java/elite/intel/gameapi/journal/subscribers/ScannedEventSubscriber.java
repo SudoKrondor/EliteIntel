@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.journal.events.ScannedEvent;
 
 import java.time.Instant;
@@ -21,8 +22,8 @@ public class ScannedEventSubscriber {
         }
         // Parsing is safe here: the parser already read this timestamp to decide the event was not a replay.
         switch (cargoScans.admit(Instant.parse(event.getTimestamp()))) {
-            case SINGLE -> EventNarrator.critical(localizedEvent("event.cargo.scanDetected"));
-            case MULTIPLE -> EventNarrator.critical(localizedEvent("event.cargo.multipleScansDetected"));
+            case SINGLE -> EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.cargo.scanDetected"));
+            case MULTIPLE -> EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.cargo.multipleScansDetected"));
             case SILENT -> {
             }
         }

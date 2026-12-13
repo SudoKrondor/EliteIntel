@@ -5,7 +5,6 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.crew.CrewStation;
-import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
 import elite.intel.gameapi.StationName;
@@ -158,7 +157,7 @@ public class AnalyzeConstructionSiteQuery extends BaseQueryAnalyzer implements I
                 .map(line -> new LineDto(
                         // Localized here, in Java: the payload is what the model reads out, and the symbol
                         // behind it is an identifier that must never reach the voice.
-                        displayName(line.good()),
+                        ConstructionCargo.displayName(line.good()),
                         line.needed(),
                         line.owned(),
                         Math.max(0, line.needed() - line.owned()),
@@ -203,16 +202,6 @@ public class AnalyzeConstructionSiteQuery extends BaseQueryAnalyzer implements I
      */
     private static final int MAX_LINES_REPORTED = 16;
 
-    /**
-     * The commodity in the commander's language, falling back to the game's own name for a good the
-     * commodities table has no symbol for, and to the bare symbol only when there is nothing else at all.
-     */
-    private static String displayName(ConstructionCargo.Outstanding line) {
-        String english = FuzzySearch.commodityNameForSymbol(line.symbol());
-        if (english != null) return FuzzySearch.localizedCommodityName(english);
-        if (line.gameName() != null && !line.gameName().isBlank()) return line.gameName();
-        return line.symbol();
-    }
 
     /**
      * @param outstandingTonnes what the site still wants in total, ignoring anything we hold

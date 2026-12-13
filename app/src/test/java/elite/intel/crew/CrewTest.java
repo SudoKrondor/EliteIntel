@@ -1,8 +1,13 @@
 package elite.intel.crew;
 
+import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.ShipPersonality;
 import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.ai.mouth.VoiceGender;
+import elite.intel.ai.mouth.subscribers.VocalisationRouter;
+import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
+import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
 import elite.intel.ai.mouth.supertonic.SupertonicVoices;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
@@ -10,12 +15,15 @@ import elite.intel.db.managers.ShipCrewManager;
 import elite.intel.db.managers.ShipLoadoutManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.db.managers.ShipSettingsManager;
+import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
 import elite.intel.session.SystemSession;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -165,6 +173,65 @@ class CrewTest {
         assertTrue(crew.assignment(SHIP, CrewStation.SCIENCE).followsShip());
         assertEquals(new ShipCrewManager.Assignment(null, ShipPersonality.FRIENDLY.name()),
                 crew.assignment(SHIP, CrewStation.NAVIGATION));
+    }
+
+    /**
+     * A subscriber's deterministic callout ({@code EventNarrator}) bypasses the VEGA speech gateway, so the router
+     * names the station's voice itself: the XO's target scan in the XO's voice, VEGA's line in the ship's.
+     */
+    @Test
+    void aStationsCalloutReachesTheMouthInTheOfficersVoice() {
+        setCrew(true);
+        ShipCrewManager.getInstance().save(SHIP, CrewStation.TACTICAL,
+                new ShipCrewManager.Assignment(SupertonicVoices.M4.name(), null));
+        List<VocalisationRequestEvent> heard = new ArrayList<>();
+        Object mouth = new Object() {
+            @Subscribe
+            public void onRequest(VocalisationRequestEvent request) {
+                heard.add(request);
+                request.handle().claimForPlayback();
+            }
+        };
+        GameEventBus.register(mouth);
+        try {
+            VocalisationRouter router = new VocalisationRouter();
+            router.onMissionCriticalAnnouncementEvent(
+                    new MissionCriticalAnnouncementEvent("wanted contact", CrewStation.TACTICAL));
+            router.onAiVoxResponseEvent(new AiVoxResponseEvent("market sold", CrewStation.LOGISTICS));
+            router.onMissionCriticalAnnouncementEvent(new MissionCriticalAnnouncementEvent("low oxygen"));
+        } finally {
+            GameEventBus.unregister(mouth);
+        }
+
+        assertEquals(SupertonicVoices.M4.name(), heard.get(0).getVoiceName());
+        assertFalse(heard.get(0).canBeInterrupted(), "still mission-critical");
+        assertNull(heard.get(1).getVoiceName(), "an officer with no voice of its own speaks in the ship's");
+        assertNull(heard.get(2).getVoiceName(), "VEGA's callout names no voice");
+        heard.forEach(request -> request.handle().complete());
+    }
+
+    /** Remarks are the crew's: ticked on an officer, they speak only while the ship's crew is on, and never VEGA. */
+    @Test
+    void remarksSpeakOnlyWhileTheCrewIsOn() {
+        ShipCrewManager.getInstance().save(SHIP, CrewStation.SCIENCE, new ShipCrewManager.Assignment(null, null, true));
+
+        assertFalse(Crew.remarksOn(CrewStation.SCIENCE), "crew off");
+        setCrew(true);
+        assertTrue(Crew.remarksOn(CrewStation.SCIENCE));
+        assertFalse(Crew.remarksOn(CrewStation.TACTICAL), "not ticked");
+        assertFalse(Crew.remarksOn(CrewStation.VEGA));
+    }
+
+    /** An officer that only has its remarks on still has something of its own, and an engine switch keeps it. */
+    @Test
+    void anOfficerWithOnlyItsRemarksOnIsKept() {
+        ShipCrewManager crew = ShipCrewManager.getInstance();
+        ShipCrewManager.Assignment remarksOnly = new ShipCrewManager.Assignment(null, null, true);
+        crew.save(SHIP, CrewStation.LOGISTICS, remarksOnly);
+
+        crew.clearAllVoices();
+
+        assertEquals(remarksOnly, crew.assignment(SHIP, CrewStation.LOGISTICS));
     }
 
     @Test

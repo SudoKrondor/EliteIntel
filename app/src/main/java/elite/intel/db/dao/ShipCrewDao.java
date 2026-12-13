@@ -22,14 +22,16 @@ public interface ShipCrewDao {
     List<StationRow> stations(@Bind("shipId") int shipId);
 
     @SqlUpdate("""
-            INSERT INTO ship_crew_station (shipId, station, voice, personality)
-            VALUES (:shipId, :station, :voice, :personality)
+            INSERT INTO ship_crew_station (shipId, station, voice, personality, remarks)
+            VALUES (:shipId, :station, :voice, :personality, :remarks)
             ON CONFLICT (shipId, station) DO UPDATE SET
                 voice       = excluded.voice,
-                personality = excluded.personality
+                personality = excluded.personality,
+                remarks     = excluded.remarks
             """)
     void save(@Bind("shipId") int shipId, @Bind("station") String station,
-              @Bind("voice") String voice, @Bind("personality") String personality);
+              @Bind("voice") String voice, @Bind("personality") String personality,
+              @Bind("remarks") boolean remarks);
 
     @SqlUpdate("DELETE FROM ship_crew_station WHERE shipId = :shipId AND station = :station")
     void delete(@Bind("shipId") int shipId, @Bind("station") String station);
@@ -38,19 +40,22 @@ public interface ShipCrewDao {
     @SqlUpdate("UPDATE ship_crew_station SET voice = NULL")
     void clearAllVoices();
 
-    /** A row with neither half of its own says nothing a missing row does not. */
-    @SqlUpdate("DELETE FROM ship_crew_station WHERE voice IS NULL AND personality IS NULL")
+    /** A row with nothing of its own says nothing a missing row does not. */
+    @SqlUpdate("DELETE FROM ship_crew_station WHERE voice IS NULL AND personality IS NULL AND NOT remarks")
     void deleteEmpty();
 
-    /** One stored row; {@code station} is a {@code CrewStation} name, either half null when it follows the ship. */
-    record StationRow(int shipId, String station, String voice, String personality) {
+    /**
+     * One stored row; {@code station} is a {@code CrewStation} name, voice or personality null when it follows the
+     * ship, {@code remarks} whether the officer speaks up unasked (migration {@code 20003__ship_crew_remarks.sql}).
+     */
+    record StationRow(int shipId, String station, String voice, String personality, boolean remarks) {
     }
 
     class StationRowMapper implements RowMapper<StationRow> {
         @Override
         public StationRow map(ResultSet rs, StatementContext ctx) throws SQLException {
             return new StationRow(rs.getInt("shipId"), rs.getString("station"),
-                    rs.getString("voice"), rs.getString("personality"));
+                    rs.getString("voice"), rs.getString("personality"), rs.getBoolean("remarks"));
         }
     }
 }

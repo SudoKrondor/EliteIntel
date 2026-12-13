@@ -3,6 +3,7 @@ package elite.intel.ai.brain.actions.handlers.commands.builtin;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.session.Status;
 
@@ -10,7 +11,7 @@ import elite.intel.session.Status;
  * Owns its own execution: body migrated 1:1 from the legacy ClearActiveMissionHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand
+@RegisterCommand(station = CrewStation.TACTICAL)
 public final class ClearActiveMissionsCommand implements IntelCommand {
     public static final String ID = "clear_active_missions";
 

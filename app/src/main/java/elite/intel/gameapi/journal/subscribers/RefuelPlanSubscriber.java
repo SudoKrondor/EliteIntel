@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.LocationManager;
@@ -159,7 +160,7 @@ public class RefuelPlanSubscriber {
         Optional<String> detour = state.detourSystem();
         if (destination.isPresent() && detour.isPresent() && here != null
                 && detour.get().equalsIgnoreCase(here.systemName())) {
-            EventNarrator.say(localizedEvent("event.refuel.replotReminder", destination.get()));
+            EventNarrator.say(CrewStation.NAVIGATION, localizedEvent("event.refuel.replotReminder", destination.get()));
         }
         lastSpoken = null;
         replan(fuelT, false);
@@ -179,9 +180,9 @@ public class RefuelPlanSubscriber {
         if (line == null) return;
         if (plan instanceof RefuelPlan.Unreachable) {
             // Spoken whatever the fuel setting says: this is about not being stranded.
-            EventNarrator.critical(line);
+            EventNarrator.critical(CrewStation.NAVIGATION, line);
         } else if (globalSettings.getAnnounceFuelAvailable()) {
-            EventNarrator.say(line);
+            EventNarrator.say(CrewStation.NAVIGATION, line);
         }
     }
 
@@ -262,7 +263,7 @@ public class RefuelPlanSubscriber {
         Optional<RefuelStation> station = state.plan().flatMap(RefuelPlanSubscriber::stopStation)
                 .filter(stop -> stop.starSystem().equalsIgnoreCase(system));
         if (station.isEmpty()) return;
-        EventNarrator.say(localizedEvent("event.refuel.arrivedAtStop",
+        EventNarrator.say(CrewStation.NAVIGATION, localizedEvent("event.refuel.arrivedAtStop",
                 station.get().stationName(), Math.round(station.get().arrivalLs())));
     }
 

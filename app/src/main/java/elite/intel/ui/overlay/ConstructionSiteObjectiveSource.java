@@ -1,6 +1,5 @@
 package elite.intel.ui.overlay;
 
-import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ConstructionSiteDao.Requirement;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.dao.ShipDao;
@@ -296,7 +295,7 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
         return outstanding.stream()
                 .filter(line -> line.held() > 0)
                 .limit(Math.min(budget, MAX_GOODS_LISTED))
-                .map(line -> HudRow.of(displayName(line).toUpperCase(),
+                .map(line -> HudRow.of(ConstructionCargo.displayName(line).toUpperCase(),
                         HudText.amount(line.held(), "overlay.card.unit.tonnes"), HudRow.State.GOOD))
                 .toList();
     }
@@ -391,7 +390,7 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
     private static List<HudRow> rows(List<ConstructionShopping.Line> goods, int budget) {
         return goods.stream()
                 .limit(budget)
-                .map(good -> HudRow.of(displayName(good.good()).toUpperCase(), stockingValue(good),
+                .map(good -> HudRow.of(ConstructionCargo.displayName(good.good()).toUpperCase(), stockingValue(good),
                         good.owned() > 0 ? HudRow.State.GOOD : HudRow.State.NORMAL))
                 .toList();
     }
@@ -477,7 +476,7 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
                                            Set<String> stockedHere, int budget) {
         if (capacity <= 0) {
             ConstructionCargo.Outstanding first = stillToBuy.getFirst();
-            return List.of(new Load(displayName(first), first.shortfall(), first.held(), true));
+            return List.of(new Load(ConstructionCargo.displayName(first), first.shortfall(), first.held(), true));
         }
         List<Load> order = new ArrayList<>();
         Set<String> allocated = new HashSet<>();
@@ -486,7 +485,7 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
             if (remaining <= 0 || order.size() == budget) break;
             int tonnes = Math.min(line.shortfall(), remaining);
             if (tonnes <= 0) continue;
-            order.add(new Load(displayName(line), tonnes, line.held(), true));
+            order.add(new Load(ConstructionCargo.displayName(line), tonnes, line.held(), true));
             allocated.add(line.symbol());
             remaining -= tonnes;
         }
@@ -520,7 +519,7 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
         for (ConstructionCargo.Outstanding line : stillToBuy) {
             if (also.size() == budget) break;
             if (!stockedHere.contains(line.symbol()) || allocated.contains(line.symbol())) continue;
-            also.add(new Load(displayName(line), line.shortfall(), line.held(), false));
+            also.add(new Load(ConstructionCargo.displayName(line), line.shortfall(), line.held(), false));
         }
         return also;
     }
@@ -597,14 +596,4 @@ public class ConstructionSiteObjectiveSource implements HudObjectiveSource {
         return onTheShelves;
     }
 
-    /**
-     * The commodity in the commander's language, falling back to the game's own name, and to the bare
-     * symbol only when nothing else is available.
-     */
-    private static String displayName(ConstructionCargo.Outstanding line) {
-        String english = FuzzySearch.commodityNameForSymbol(line.symbol());
-        if (english != null) return FuzzySearch.localizedCommodityName(english);
-        if (line.gameName() != null && !line.gameName().isBlank()) return line.gameName();
-        return line.symbol();
-    }
 }

@@ -27,12 +27,20 @@ public final class ShipCrewManager {
         return instance;
     }
 
-    /** What an officer has of its own; either half null where it follows the ship. */
-    public record Assignment(String voice, String personality) {
-        public static final Assignment FOLLOWS_SHIP = new Assignment(null, null);
+    /**
+     * What an officer has of its own: a voice or personality, null where it follows the ship, and whether it makes
+     * its remarks - speaks up unasked about its station (off unless the commander ticked it).
+     */
+    public record Assignment(String voice, String personality, boolean remarks) {
+        public static final Assignment FOLLOWS_SHIP = new Assignment(null, null, false);
+
+        /** A voice and personality with the officer's remarks off. */
+        public Assignment(String voice, String personality) {
+            this(voice, personality, false);
+        }
 
         public boolean followsShip() {
-            return voice == null && personality == null;
+            return voice == null && personality == null && !remarks;
         }
     }
 
@@ -49,7 +57,7 @@ public final class ShipCrewManager {
             CrewStation station = CrewStation.fromStored(row.station());
             // WHY skipped: a station a newer version stored has no officer here to speak for it.
             if (station == null) continue;
-            assignments.put(station, new Assignment(row.voice(), row.personality()));
+            assignments.put(station, new Assignment(row.voice(), row.personality(), row.remarks()));
         }
         return assignments;
     }
@@ -60,7 +68,7 @@ public final class ShipCrewManager {
     }
 
     /**
-     * Stores what an officer has of its own; an assignment that follows the ship in both halves removes the row.
+     * Stores what an officer has of its own; an assignment with nothing of its own removes the row.
      *
      * @throws IllegalArgumentException for {@link CrewStation#VEGA}, whose voice is the ship's own
      */
@@ -73,7 +81,7 @@ public final class ShipCrewManager {
             if (assignment.followsShip()) {
                 dao.delete(shipId, station.name());
             } else {
-                dao.save(shipId, station.name(), assignment.voice(), assignment.personality());
+                dao.save(shipId, station.name(), assignment.voice(), assignment.personality(), assignment.remarks());
             }
             return Void.TYPE;
         });

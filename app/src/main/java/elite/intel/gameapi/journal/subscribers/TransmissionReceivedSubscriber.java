@@ -53,7 +53,7 @@ public class TransmissionReceivedSubscriber {
             boolean haveCargo = cargoHoldManager.get() != null && cargoHoldManager.get().getCount() > 0;
 
             if (event.isPirateMessage() && haveCargo && !isRadioOn) {
-                EventNarrator.critical(localizedEvent("event.pirate.alert"));
+                EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.pirate.alert"));
                 return;
             }
 

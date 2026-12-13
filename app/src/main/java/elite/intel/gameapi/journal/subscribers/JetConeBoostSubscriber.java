@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.NeutronStarRouteDao;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.NeutronStarRouteManager;
@@ -89,7 +90,7 @@ public class JetConeBoostSubscriber {
 
         executor.execute(() -> {
             try {
-                EventNarrator.say(localizedEvent("event.neutron.autoPlot", waypoint));
+                EventNarrator.say(CrewStation.NAVIGATION, localizedEvent("event.neutron.autoPlot", waypoint));
                 Thread.sleep(warningLeadMs);
                 plotWhatIsStillTrue();
             } catch (InterruptedException e) {
@@ -117,7 +118,7 @@ public class JetConeBoostSubscriber {
         // plotRoute answers only when it did NOT plot - already on course, or nowhere to go. Dropping that
         // leaves a commander who heard the warning watching for a galaxy map that never opens.
         if (note != null && !note.isBlank()) {
-            EventNarrator.say(note);
+            EventNarrator.say(CrewStation.NAVIGATION, note);
         }
     }
 

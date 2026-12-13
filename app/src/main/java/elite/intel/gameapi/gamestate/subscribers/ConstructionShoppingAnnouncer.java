@@ -2,6 +2,7 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.ConstructionSiteManager;
 import elite.intel.gameapi.colonisation.*;
@@ -94,7 +95,7 @@ public class ConstructionShoppingAnnouncer {
         }
         if (announcedFor.getAndSet(marketId) == marketId) return;
 
-        EventNarrator.say(localizedEvent("event.construction.marketBoughtOut", shopName(shop.get())));
+        EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.construction.marketBoughtOut", shopName(shop.get())));
     }
 
     private static Set<String> symbols(List<Outstanding> manifest) {

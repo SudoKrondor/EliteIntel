@@ -2,6 +2,7 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.fuel.RefuelPlan;
 import elite.intel.gameapi.fuel.RefuelPlanState;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
@@ -50,7 +51,7 @@ public class FuelStateSubscriber {
                 double remainingFuelInPercent = Math.round((fuelAmount / fuelCapacityMain * 100) * 100.0) / 100.0;
                 if (remainingFuelInPercent != 0 && remainingFuelInPercent < QUARTER_TANK_REMAINING && event.getFuel().getFuelMain() < fuelAmount) {
                     if (!hasAnnounced && System.currentTimeMillis() - lastAnnouncedAt > ANNOUNCE_COOLDOWN_MS) {
-                        EventNarrator.critical(warning(remainingFuelInPercent, RefuelPlanState.getInstance().plan()));
+                        EventNarrator.critical(CrewStation.NAVIGATION, warning(remainingFuelInPercent, RefuelPlanState.getInstance().plan()));
                         hasAnnounced = true;
                         lastAnnouncedAt = System.currentTimeMillis();
                     }

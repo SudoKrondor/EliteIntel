@@ -88,7 +88,7 @@ public class BountyEventSubscriber {
     private static void announceKill(BountyEvent event, String confirmation) {
         VegaNarrator narrator = VegaRuntime.narrator(CrewStation.TACTICAL);
         if (narrator == VegaNarrator.NO_OP || !GlobalSettingsManager.getInstance().getAiBountyKillGloat()) {
-            EventNarrator.critical(confirmation);
+            EventNarrator.critical(CrewStation.TACTICAL, confirmation);
             return;
         }
         gloat(narrator, event);

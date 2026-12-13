@@ -1,6 +1,6 @@
 # Crew Stations
 
-**Status:** phase 1 built 2026-12-13 on `V2.0-crew`; phase 2 next. Once both are done, GioVAX tests a one-off build
+**Status:** phases 1 and 2 built 2026-12-13 on `V2.0-crew`. GioVAX tests a one-off build
 off that branch on a backed-up database, and whether it ships in V2.0 is decided on his report. Raised by GioVAX in
 the Matrix chat: the personalities are styling on one brain, and the ask is a crew that behaves differently, the way
 a starship's officers each bring their own remarks to the captain.
@@ -112,6 +112,9 @@ The crew lives in the commander tree, migration `db-migration/commander/20002__s
 
 `ShipCrewManager` reads and writes it; `Crew.speaker(station)` resolves who speaks, against the ship being flown.
 
+`ship_crew_station.remarks` (migration `20003__ship_crew_remarks.sql`, default off) is the officer's Remarks
+checkbox; a row that has only its remarks on is kept like one with a voice of its own.
+
 ### Changing the speech engine
 
 Switching provider resets every ship's voice to the new engine's default, because each engine names its voices
@@ -158,14 +161,26 @@ carefully rather than quickly.
 - wake, sleep, interrupt, "switch to the game first", setup warnings and errors;
 - custom commands. A station for them could come later, as a field the commander sets.
 
-### Left on VEGA for now
+### Between stations
 
-The table above places most of the catalogue. These sit between stations, or outside all of them, and stay VEGA's
-until decided: the carrier status and carriers queries, find the nearest fleet carrier, the stations and station data
-queries, the mission and player-profile queries, clear active missions, SRV and Nomad deployment and recovery,
-disembark, dismiss the ship and return to the surface, drive assist, exclude and allow a star system, reminders, the
-app's own panels, the HUD and the music, toggles, the time, general conversation and the self-diagnostic. Promotions,
-finance, missions, friends, wing invites and a new ship purchased stay VEGA's on the journal side.
+The table above places most of the catalogue. Decided 2026-12-13 for what sat between stations: the carrier status
+and carriers queries and finding the nearest fleet carrier are the navigator's; the stations and station data
+queries are the quartermaster's; the mission query, clearing active missions and the mission journal announcements
+(accepted, completed, failed, abandoned, redirected) are the XO's.
+
+These stay VEGA's: SRV and Nomad deployment and recovery, disembark, dismiss the ship and return to the surface, drive
+assist, exclude and allow a star system, the player-profile query, reminders, the app's own panels, the HUD and the
+music, toggles, the time, general conversation and the self-diagnostic. Promotions, finance, friends, wing invites
+and a new ship purchased stay VEGA's on the journal side.
+
+### Fixed callouts
+
+The callouts subscribers say word for word (`EventNarrator`, never the LLM) name their station too:
+`EventNarrator.say(CrewStation.TACTICAL, ...)`. They bypass the speech gateway, so the router names the officer's
+voice itself. The XO calls out a target scan, a bounty, a crime, a cargo scan, a pirate's hail and a change of legal
+status; the navigator low fuel, the refuel plan, the jet-cone boost, touchdown, the carrier's arrival and welcome
+home; the quartermaster a sale and a market bought out. Low oxygen, low hull, glide, the SRV's lines, a reminder and
+the ship's introduction stay VEGA's: they are about the commander and the ship, not a station.
 
 ### Not affected
 
@@ -222,18 +237,30 @@ because that is conversation.
 
 ---
 
-## Phase 2: behaviour, not only voice
+## Phase 2: remarks
 
 Phase 1 gives four voices and four styles. GioVAX's actual ask is different suggestions from each officer. That is
-phase 2, built on what exists, never as free banter from the LLM:
+phase 2, built on what exists, never as free banter from the LLM: each remark is a fixed line from the events
+bundle, filled from journal and ledger data (`elite.intel.crew.remarks`).
 
-- **Station remarks**: deterministic triggers per station, spoken in its voice. Science notes an unscanned
-  high-value body on arrival, Tactical notes a wanted ship, Logistics notes that the station you docked at sells what
-  the colonisation cart still needs.
-- **Station facts**: `MemoryFactSource`s tagged by station, so a station's knowledge grounds its answers. The block
-  cap (6 facts, 2 per source) still holds, and a new source is paid for by cutting an old one.
-- Each kind of remark is off unless the commander turns it on. Unrequested speech is the fastest way to make
-  people turn a crew off.
+Each is **off until the commander ticks Remarks** on that officer's row in the ship settings dialog, and is said
+only while the ship's crew is on (`Crew.remarksOn`). Unrequested speech is the fastest way to make people turn a crew
+off, so each remark is said once per thing it is about, and only when it has something worth hearing.
+
+| Officer | When | What it says |
+|---|---|---|
+| Science | the FSS has found every body in the system | the unmapped planets worth at least 500,000 credits once mapped (efficiently), the richest two by name and the rest in the total |
+| XO | arriving with cargo aboard (limpets aside) | that EDSM counts more than ten ships lost in the system in the last day |
+| Quartermaster | a market's commodities open while a construction build is live | which of the build's goods this market has and which still have to be bought elsewhere, two named in each, once per market |
+
+The quartermaster reads the build exactly as the "nothing left to buy here" announcement does (the manifest less the
+hold, against the carrier's stockpile), so the two never disagree about a good. The navigator has no remark: fuel,
+refuel stops, arrivals and the road ahead are announcements of its own already, so its row has no Remarks checkbox.
+
+The spec's other examples were settled while building it. Tactical noting a wanted ship already existed as the target
+scan callout, now the XO's. **Station facts were dropped** (2026-12-13): the `<facts>` block reaches only commander
+turns, which stay VEGA's, and a station's query analysis and narration already carry the data they are about, so a
+station fact would have no prompt to land in.
 
 ---
 

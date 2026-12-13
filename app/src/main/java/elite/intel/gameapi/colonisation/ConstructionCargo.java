@@ -1,5 +1,6 @@
 package elite.intel.gameapi.colonisation;
 
+import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ConstructionSiteDao.Requirement;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 
@@ -109,6 +110,18 @@ public final class ConstructionCargo {
      * The hold as a symbol-to-tonnes map. The journal writes inventory names bare and lower-cased, which
      * is what {@code JournalSymbol} normalises a manifest line to.
      */
+    /**
+     * A good as the commander says it: in their language, falling back to the game's own name for a good the
+     * commodities table has no symbol for, and to the bare symbol only when there is nothing else at all. The one
+     * owner for the card, the spoken answer and the quartermaster's remark, so all three name a good alike.
+     */
+    public static String displayName(Outstanding line) {
+        String english = FuzzySearch.commodityNameForSymbol(line.symbol());
+        if (english != null) return FuzzySearch.localizedCommodityName(english);
+        if (line.gameName() != null && !line.gameName().isBlank()) return line.gameName();
+        return line.symbol();
+    }
+
     public static Map<String, Integer> heldBySymbol(GameEvents.CargoEvent cargo) {
         Map<String, Integer> held = new HashMap<>();
         if (cargo == null || cargo.getInventory() == null) return held;

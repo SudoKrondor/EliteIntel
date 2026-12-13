@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.inputs.RoutePlotter;
 import elite.intel.gameapi.journal.events.dto.CarrierDataDto;
@@ -22,7 +23,7 @@ import elite.intel.util.json.GetNumberFromParam;
  * Owns its own execution: body migrated 1:1 from the legacy FindNearestFleetCarrierHandler,
  * routed through CommandRegistry via the self-describing model.
  */
-@RegisterCommand(before = { NavigateToFleetCarrierCommand.ID })
+@RegisterCommand(station = CrewStation.NAVIGATION, before = { NavigateToFleetCarrierCommand.ID })
 public final class FindNearestFleetCarrierCommand implements IntelCommand {
     public static final String ID = "find_nearest_fleet_carrier";
 

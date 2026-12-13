@@ -24,7 +24,8 @@ public class SubscriberRegistration {
             "elite.intel.gameapi.journal.subscribers",
             "elite.intel.gameapi.gamestate.subscribers",
             "elite.intel.ai.mouth.subscribers",
-            "elite.intel.gameapi.edsm"
+            "elite.intel.gameapi.edsm",
+            "elite.intel.crew.remarks"
     };
 
     /**

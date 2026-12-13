@@ -2,6 +2,7 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.ShipTargetedEvent;
 import elite.intel.gameapi.missions.MassacreStacks;
@@ -87,7 +88,7 @@ public class ShipTargetedEventSubscriber {
                 if (existingScan != null && !existingScan.isEmpty()) return;
                 playerSession.putShipScan(identity.key(), identity.preimage());
             }
-            EventNarrator.critical(info.toString());
+            EventNarrator.critical(CrewStation.TACTICAL, info.toString());
         }
     }
 

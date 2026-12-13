@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.db.managers.LocationManager;
@@ -68,7 +69,7 @@ public class MissionAcceptedSubscriber {
                         - IF relevant to the mission type kill count and or the target name.
                         - Ignore unimportant fields such as timestamps, timeToLive, missionID etc.
                 """ + SpokenAmounts.RULE;
-        VegaRuntime.narrator().narrate("Mission Accepted: " + withSpokenReward(event), instructions);
+        VegaRuntime.narrator(CrewStation.TACTICAL).narrate("Mission Accepted: " + withSpokenReward(event), instructions);
     }
 
     private static void genericMission(MissionAcceptedEvent event, MissionManager missionManager) {
@@ -78,7 +79,7 @@ public class MissionAcceptedSubscriber {
                         Provide key mission parameters as a summary.
                         Ignore unimportant fields such as timestamps, timeToLive, missionID etc.
                     """ + SpokenAmounts.RULE;
-            VegaRuntime.narrator().narrate(
+            VegaRuntime.narrator(CrewStation.TACTICAL).narrate(
                     "Mission Accepted: " + withSpokenReward(event),
                     instructions
             );

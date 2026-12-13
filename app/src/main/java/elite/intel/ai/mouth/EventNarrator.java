@@ -2,6 +2,7 @@ package elite.intel.ai.mouth;
 
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameEventBus;
 
 /**
@@ -26,13 +27,26 @@ public final class EventNarrator {
     private EventNarrator() {
     }
 
-    /** Narrate a game event with the interruptible voice, in every mode. */
+    /** Narrate a game event with the interruptible voice, in every mode, as VEGA. */
     public static void say(String text) {
-        GameEventBus.publish(new AiVoxResponseEvent(text));
+        say(CrewStation.VEGA, text);
     }
 
-    /** Narrate a mission-critical game event with the non-interruptible voice, in every mode. */
+    /**
+     * Narrate a game event with the interruptible voice, in every mode, as {@code station}: in that officer's
+     * voice while the ship's crew is on, in VEGA's otherwise (see docs/CREW_STATIONS.md).
+     */
+    public static void say(CrewStation station, String text) {
+        GameEventBus.publish(new AiVoxResponseEvent(text, station));
+    }
+
+    /** Narrate a mission-critical game event with the non-interruptible voice, in every mode, as VEGA. */
     public static void critical(String text) {
-        GameEventBus.publish(new MissionCriticalAnnouncementEvent(text));
+        critical(CrewStation.VEGA, text);
+    }
+
+    /** Narrate a mission-critical game event with the non-interruptible voice, in every mode, as {@code station}. */
+    public static void critical(CrewStation station, String text) {
+        GameEventBus.publish(new MissionCriticalAnnouncementEvent(text, station));
     }
 }
