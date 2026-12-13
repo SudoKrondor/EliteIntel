@@ -107,10 +107,6 @@ public final class ConstructionCargo {
     }
 
     /**
-     * The hold as a symbol-to-tonnes map. The journal writes inventory names bare and lower-cased, which
-     * is what {@code JournalSymbol} normalises a manifest line to.
-     */
-    /**
      * A good as the commander says it: in their language, falling back to the game's own name for a good the
      * commodities table has no symbol for, and to the bare symbol only when there is nothing else at all. The one
      * owner for the card, the spoken answer and the quartermaster's remark, so all three name a good alike.
@@ -122,6 +118,10 @@ public final class ConstructionCargo {
         return line.symbol();
     }
 
+    /**
+     * The hold as a symbol-to-tonnes map. The journal writes inventory names bare and lower-cased, which
+     * is what {@code JournalSymbol} normalises a manifest line to.
+     */
     public static Map<String, Integer> heldBySymbol(GameEvents.CargoEvent cargo) {
         Map<String, Integer> held = new HashMap<>();
         if (cargo == null || cargo.getInventory() == null) return held;

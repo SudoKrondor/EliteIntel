@@ -36,6 +36,9 @@ import elite.intel.ai.brain.vega.tools.IntelActionTypeResolver.IntelActionType;
 import elite.intel.ai.brain.vega.tools.RequestInputFunction;
 import elite.intel.ai.brain.vega.tools.SpeakFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionProvider;
+import elite.intel.ai.brain.vega.tools.SystemFunctionResultFields;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
@@ -409,12 +412,105 @@ class ThoughtTest {
 
     @Test
     void verbatimEventVoicesWithoutAnLlmRoundAndStoresNothing() {
-        Thought.eventVerbatim(Urgency.NORMAL, "Surface scan complete.", dependencies()).run();
+        Thought.eventVerbatim(Urgency.NORMAL, "Surface scan complete.", CrewStation.VEGA, dependencies()).run();
 
         assertTrue(llm.requests.isEmpty());
         assertTrue(memory.writes.isEmpty());
         assertEquals(List.of("Surface scan complete."),
                 speech.requests.stream().map(SpeechRequest::text).toList());
+    }
+
+    // -- Crew stations: who says what a thought voices (docs/CREW_STATIONS.md) ---------------------------------
+
+    /**
+     * An LLM-picked command's own words are its station's: the XO reports the heat sink. The acknowledgement that
+     * the order was accepted belongs to no station, so it stays VEGA's.
+     */
+    @Test
+    void aCommandsOutcomeIsSpokenByTheStationTheToolDeclares() {
+        reducer.tools = List.of(new LlmToolDefinition("deploy_heat_sink", "Heat sink", "deploy heat sink", List.of()));
+        llm.results.add(ok(call("deploy_heat_sink", new JsonObject())));
+        execution.results.put("deploy_heat_sink", outcome("Heat sink deployed."));
+
+        Thought.commander(Urgency.NORMAL, "drop a heat sink",
+                dependencies(stations("deploy_heat_sink", IntelActionType.COMMAND, CrewStation.TACTICAL))).run();
+
+        assertEquals(2, speech.requests.size(), "the acknowledgement, then the command's outcome");
+        assertEquals(CrewStation.VEGA, speech.requests.get(0).station(), "accepting the order is VEGA's");
+        assertEquals("Heat sink deployed.", speech.requests.get(1).text());
+        assertEquals(CrewStation.TACTICAL, speech.requests.get(1).station());
+    }
+
+    @Test
+    void aQueryAnswerIsSpokenByTheQuerysStation() {
+        reducer.tools = List.of(new LlmToolDefinition("query_cargo", "Cargo", "what is in the hold", List.of()));
+        llm.results.add(ok(call("query_cargo", new JsonObject())));
+        execution.results.put("query_cargo", outcome("Twelve tonnes of gold."));
+
+        Thought.commander(Urgency.NORMAL, "what's in the hold",
+                dependencies(stations("query_cargo", IntelActionType.QUERY, CrewStation.LOGISTICS))).run();
+
+        assertEquals(1, speech.requests.size());
+        assertEquals("Twelve tonnes of gold.", speech.requests.get(0).text());
+        assertEquals(CrewStation.LOGISTICS, speech.requests.get(0).station());
+        assertEquals(1, memory.writes.size(), "the officer's answer is still the turn's record");
+    }
+
+    /** A tool that failed without words of its own gets the shared failure phrase: the app speaking, not an officer. */
+    @Test
+    void aFailedToolWithNoWordsOfItsOwnFailsInVegasVoice() {
+        reducer.tools = List.of(new LlmToolDefinition("query_cargo", "Cargo", "what is in the hold", List.of()));
+        llm.results.add(ok(call("query_cargo", new JsonObject())));
+        JsonObject failed = new JsonObject();
+        failed.addProperty(SystemFunctionResultFields.ERROR, "market data unavailable");
+        execution.results.put("query_cargo", failed);
+
+        Thought.commander(Urgency.NORMAL, "what's in the hold",
+                dependencies(stations("query_cargo", IntelActionType.QUERY, CrewStation.LOGISTICS))).run();
+
+        assertEquals(1, speech.requests.size());
+        assertFalse(speech.requests.get(0).text().isBlank());
+        assertEquals(CrewStation.VEGA, speech.requests.get(0).station());
+    }
+
+    @Test
+    void aVerbatimEventIsSpokenByTheStationThatRaisedIt() {
+        Thought.eventVerbatim(Urgency.NORMAL, "Fuel low.", CrewStation.NAVIGATION, dependencies()).run();
+
+        assertEquals(List.of(CrewStation.NAVIGATION),
+                speech.requests.stream().map(SpeechRequest::station).toList());
+    }
+
+    /**
+     * A narration runs as its station, so the model's {@code speak} - which runs on this thread - is that station's
+     * line, and the scope is gone once the thought ends.
+     */
+    @Test
+    void anEventNarrationRunsAsItsStationAndUnwindsAfterwards() {
+        llm.results.add(ok(call(SpeakFunction.ID, text("Three biological signals."))));
+
+        Thought.eventReaction(Urgency.NORMAL, "three biological signals", "Report briefly", null,
+                CrewStation.SCIENCE, dependencies()).run();
+
+        assertEquals(List.of(CrewStation.SCIENCE), execution.stations);
+        assertEquals(CrewStation.VEGA, SpeakingStation.current());
+    }
+
+    /** The commander's own conversation is never scoped: a reply the model speaks is VEGA's. */
+    @Test
+    void theCommandersConversationIsVegas() {
+        llm.results.add(ok(call(SpeakFunction.ID, text("All quiet, Commander."))));
+
+        Thought.commander(Urgency.NORMAL, "how are you", dependencies()).run();
+
+        assertEquals(List.of(CrewStation.VEGA), execution.stations);
+    }
+
+    /** One tool of the given type, spoken by {@code station}; every other id is a VEGA system function. */
+    private static IntelActionTypeResolver stations(String toolId, IntelActionType type, CrewStation station) {
+        return new IntelActionTypeResolver(
+                id -> toolId.equals(id) ? type : IntelActionType.SYSTEM,
+                id -> toolId.equals(id) ? station : CrewStation.VEGA);
     }
 
     @Test
@@ -857,6 +953,8 @@ class ThoughtTest {
 
     private static final class FakeExecution implements ExecutionGateway {
         private final List<ExecutionRequest> requests = new CopyOnWriteArrayList<>();
+        /** The station each request was submitted in, as the real gateway would hand it to a system function. */
+        private final List<CrewStation> stations = new CopyOnWriteArrayList<>();
         private final Map<String, JsonObject> results = new java.util.concurrent.ConcurrentHashMap<>();
         private final Map<String, CompletableFuture<JsonObject>> futures =
                 new java.util.concurrent.ConcurrentHashMap<>();
@@ -864,6 +962,7 @@ class ThoughtTest {
         @Override
         public CompletableFuture<JsonObject> submit(ExecutionRequest request) {
             requests.add(request);
+            stations.add(SpeakingStation.current());
             return futures.getOrDefault(request.toolName(),
                     CompletableFuture.completedFuture(results.getOrDefault(request.toolName(), new JsonObject())));
         }

@@ -153,13 +153,8 @@ public abstract class Thought {
 
     /**
      * Creates a verbatim reactive thought from a gameplay subscriber that already has a finished phrase: it is
-     * voiced as-is (no LLM) and not stored.
+     * voiced as-is (no LLM) by {@code station} and not stored.
      */
-    public static Thought eventVerbatim(Urgency urgency, String phrase, ThoughtDependencies dependencies) {
-        return eventVerbatim(urgency, phrase, CrewStation.VEGA, dependencies);
-    }
-
-    /** As above, spoken by {@code station}. */
     public static Thought eventVerbatim(Urgency urgency, String phrase, CrewStation station,
                                         ThoughtDependencies dependencies) {
         return new EventThought(ThoughtContext.event(urgency, phrase, phrase, null, station), phrase, dependencies);

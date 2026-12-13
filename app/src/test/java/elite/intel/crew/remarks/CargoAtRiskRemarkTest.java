@@ -20,6 +20,13 @@ class CargoAtRiskRemarkTest {
     }
 
     @Test
+    void anAnswerThatArrivesAfterTheNextJumpIsNotSaid() {
+        assertTrue(CargoAtRiskRemark.stillIn("Shinrarta Dezhra", "shinrarta dezhra"));
+        assertFalse(CargoAtRiskRemark.stillIn("Shinrarta Dezhra", "Sol"), "already jumped on");
+        assertFalse(CargoAtRiskRemark.stillIn("Shinrarta Dezhra", null), "no longer placed anywhere");
+    }
+
+    @Test
     void noFigureFromEdsmIsNoReasonToWarn() {
         assertEquals(0, CargoAtRiskRemark.lostToday(null));
         assertEquals(0, CargoAtRiskRemark.lostToday(new DeathsDto()));

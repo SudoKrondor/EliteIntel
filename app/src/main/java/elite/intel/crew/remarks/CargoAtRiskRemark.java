@@ -35,12 +35,21 @@ public class CargoAtRiskRemark {
         Thread.ofVirtual().start(() -> {
             int lostToday = lostToday(EdsmApiClient.searchDeaths(system));
             if (!warns(lostToday, tradeableCargo())) return;
+            if (!stillIn(system, PlayerSession.getInstance().currentStarSystem())) return;
             EventNarrator.say(CrewStation.TACTICAL, localizedEvent("event.crew.cargoAtRisk", formatCountForSpeech(lostToday)));
         });
     }
 
     static boolean warns(int lostToday, int tradeableCargo) {
         return tradeableCargo > 0 && lostToday > DEADLY_DAY;
+    }
+
+    /**
+     * Whether the commander is still in the system the answer is about. EDSM can be slow, and a commander jumping
+     * on at once would otherwise be warned about a system they have already left, as if it were "this system".
+     */
+    static boolean stillIn(String arrivedIn, String currentSystem) {
+        return arrivedIn != null && arrivedIn.equalsIgnoreCase(currentSystem);
     }
 
     /** Ships EDSM reports lost in the last day, or 0 when it has no figure: no figure is no reason to warn. */

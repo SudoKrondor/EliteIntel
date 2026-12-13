@@ -453,6 +453,12 @@ public class CommanderTabPanel extends JPanel {
 
         /** The dialog the row's gear opens. */
         SettingsPopup settingsPopup(Component owner);
+
+        /**
+         * What the gear opens, as its tooltip. WHY: the voice used to be a column of this grid, and a commander
+         * looking for it there must be told where it went.
+         */
+        String settingsTooltip();
     }
 
     private record ShipRow(ShipDao.Ship ship, String armament) implements FleetRow {
@@ -470,6 +476,11 @@ public class CommanderTabPanel extends JPanel {
         public SettingsPopup settingsPopup(Component owner) {
             ShipSettingsDao.ShipSettings settings = ShipSettingsManager.getInstance().getSettings(ship.getShipId());
             return ShipSettingsPopup.create(owner, ship, name(), settings);
+        }
+
+        @Override
+        public String settingsTooltip() {
+            return getText("player.fleet.settings.ship.tooltip");
         }
     }
 
@@ -496,6 +507,11 @@ public class CommanderTabPanel extends JPanel {
         @Override
         public SettingsPopup settingsPopup(Component owner) {
             return CarrierSettingsPopup.create(owner, carrier, name());
+        }
+
+        @Override
+        public String settingsTooltip() {
+            return getText("player.fleet.settings.carrier.tooltip");
         }
     }
 
@@ -577,11 +593,17 @@ public class CommanderTabPanel extends JPanel {
             return gearOrange;
         }
 
-        /** Applies the cell appearance for the current selection state and returns the ready panel. */
-        JPanel apply(boolean isSelected) {
+        /**
+         * Applies the cell appearance for the current selection state and the row's tooltip, and returns the ready
+         * panel. The tooltip goes on the panel: that is the component the table asks when the pointer rests on it.
+         */
+        JPanel apply(boolean isSelected, Object row) {
             panel.setBackground(isSelected ? HUD_COLOR_ROLE_ACCENT_FILL : HUD_COLOR_ROLE_TABLE_CELL_BACKGROUND);
             panel.setOpaque(true);
             gear.setIcon(gearIcon(isSelected));
+            String tooltip = row instanceof FleetRow fleetRow ? fleetRow.settingsTooltip() : null;
+            panel.setToolTipText(tooltip);
+            gear.setToolTipText(tooltip);
             return panel;
         }
     }
@@ -595,7 +617,7 @@ public class CommanderTabPanel extends JPanel {
         @Override
         public Component getTableCellRendererComponent(
                 JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int col) {
-            return cell.apply(isSelected);
+            return cell.apply(isSelected, value);
         }
     }
 
@@ -627,7 +649,7 @@ public class CommanderTabPanel extends JPanel {
                 JTable table, Object value, boolean isSelected, int row, int col) {
             ownerTable = table;
             currentRow = (FleetRow) value;
-            JPanel panel = cell.apply(isSelected);
+            JPanel panel = cell.apply(isSelected, value);
             // Defer the click so editCellAt completes before the popup opens and editing stops.
             SwingUtilities.invokeLater(cell.gear::doClick);
             return panel;

@@ -81,6 +81,15 @@ class CartographicDataManagerTest {
     }
 
     @Test
+    void bodiesInListsOnlyThatSystemsBodies() {
+        ledger.recordBody(SYSTEM, SYSTEM_NAME, icyBody("Ledger Test 1"));
+        ledger.recordBody(OTHER_SYSTEM, OTHER_SYSTEM_NAME, starNamed("Ledger Other"));
+
+        assertEquals(List.of("Ledger Test 1"),
+                ledger.bodiesIn(SYSTEM).stream().map(CartographicBody::bodyName).toList());
+    }
+
+    @Test
     void aSaleTakesOnlyTheSystemsItNames() {
         ledger.recordBody(SYSTEM, SYSTEM_NAME, star());
         ledger.recordHonk(SYSTEM, SYSTEM_NAME, 4);

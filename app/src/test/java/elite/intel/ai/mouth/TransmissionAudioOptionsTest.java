@@ -31,7 +31,7 @@ class TransmissionAudioOptionsTest {
             "ordinary", AiVoxResponseEvent.class, true);
     private final VocalisationRequestEvent vega = VocalisationRequestEvent.trackedVega(
             "vega", "vega", null, AiVoxResponseEvent.class, true, new CompletableFuture<>());
-    private final VocalisationRequestEvent critical = VocalisationRequestEvent.missionCritical("touchdown");
+    private final VocalisationRequestEvent critical = VocalisationRequestEvent.missionCriticalIn("touchdown", null);
 
     @BeforeEach
     void everyEffectOn() {

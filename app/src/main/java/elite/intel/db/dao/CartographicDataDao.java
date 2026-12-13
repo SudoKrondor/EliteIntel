@@ -74,6 +74,9 @@ public interface CartographicDataDao {
     @SqlQuery("SELECT * FROM cartographic_body WHERE shipId = :shipId")
     List<StoredBody> bodies(@Bind("shipId") long shipId);
 
+    @SqlQuery("SELECT * FROM cartographic_body WHERE shipId = :shipId AND systemAddress = :systemAddress")
+    List<StoredBody> bodiesIn(@Bind("shipId") long shipId, @Bind("systemAddress") long systemAddress);
+
     @SqlQuery("SELECT * FROM cartographic_system WHERE shipId = :shipId")
     List<StoredSystem> systems(@Bind("shipId") long shipId);
 

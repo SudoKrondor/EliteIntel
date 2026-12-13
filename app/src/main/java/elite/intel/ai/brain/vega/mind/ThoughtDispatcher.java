@@ -199,14 +199,7 @@ public final class ThoughtDispatcher implements ManagedService {
      * Accepts a gameplay subscriber's request to <b>react out loud</b> (made through
      * {@link elite.intel.ai.brain.vega.VegaNarrator}) and queues a reactive {@link EventThought}
      * on the EVENT lane. Event data and instructions exist only in the bounded narration request, and the spoken
-     * line is not stored.
-     */
-    public void submitEventReaction(String stimulus, String instructions, Urgency urgency) {
-        submitEventReaction(stimulus, instructions, null, urgency, CrewStation.VEGA);
-    }
-
-    /**
-     * As above, spoken by {@code station}, for a line spoken to {@code addressee} rather than the commander;
+     * line is not stored. It is spoken by {@code station}, and to {@code addressee} rather than the commander;
      * {@code null} is the commander.
      */
     public void submitEventReaction(String stimulus, String instructions, String addressee, Urgency urgency,
@@ -221,13 +214,8 @@ public final class ThoughtDispatcher implements ManagedService {
 
     /**
      * Accepts a gameplay subscriber's <b>finished phrase</b> to voice verbatim (no LLM) and queues a verbatim
-     * {@link EventThought} on the EVENT lane. The finished phrase is voiced and not stored.
+     * {@link EventThought} on the EVENT lane. The finished phrase is voiced by {@code station} and not stored.
      */
-    public void submitEventVerbatim(String phrase, Urgency urgency) {
-        submitEventVerbatim(phrase, urgency, CrewStation.VEGA);
-    }
-
-    /** As above, spoken by {@code station}. */
     public void submitEventVerbatim(String phrase, Urgency urgency, CrewStation station) {
         if (phrase == null || phrase.isBlank()) {
             return;

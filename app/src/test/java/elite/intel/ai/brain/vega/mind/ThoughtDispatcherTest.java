@@ -7,6 +7,8 @@ import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.AIConstants;
 import elite.intel.ai.brain.vega.VegaConfig;
+import elite.intel.ai.brain.vega.VegaNarrator;
+import elite.intel.ai.brain.vega.VegaRuntimeGeneration;
 import elite.intel.ai.brain.vega.clarify.ClarificationCoordinator;
 import elite.intel.ai.brain.vega.clarify.PendingClarification;
 import elite.intel.ai.brain.vega.confirm.ConfirmationCoordinator;
@@ -30,6 +32,8 @@ import elite.intel.ai.brain.vega.speech.SpeechGateway;
 import elite.intel.ai.brain.vega.tools.IntelActionTypeResolver;
 import elite.intel.ai.brain.vega.tools.SpeakFunction;
 import elite.intel.ai.brain.vega.tools.SystemFunctionProvider;
+import elite.intel.crew.CrewStation;
+import elite.intel.crew.SpeakingStation;
 import elite.intel.gameapi.journal.events.BaseEvent;
 import elite.intel.i18n.Language;
 import elite.intel.eventbus.UiBus;
@@ -76,6 +80,8 @@ class ThoughtDispatcherTest {
     }
 
     private final FakeMemory memory = new FakeMemory();
+    private final FakeSpeech speech = new FakeSpeech();
+    private final FakeExecution execution = new FakeExecution();
 
     private ThoughtDispatcher dispatcher() {
         return new ThoughtDispatcher(dependenciesWith(new TerminatingLlm()));
@@ -83,7 +89,7 @@ class ThoughtDispatcherTest {
 
     private ThoughtDependencies dependenciesWith(LlmGateway llm) {
         return new ThoughtDependencies(
-                llm, new FakeSpeech(), new FakeExecution(), memory,
+                llm, speech, execution, memory,
                 new PromptComposer(), new IntelActionAccessPolicy(), new SystemFunctionProvider(),
                 (categories, currentInput) -> List.of(), new VegaState(),
                 invocation -> false, new ConfirmationCoordinator());
@@ -542,7 +548,8 @@ class ThoughtDispatcherTest {
         };
         ThoughtDispatcher dispatcher = new ThoughtDispatcher(dependenciesWith(llm));
         dispatcher.start();
-        dispatcher.submitEventReaction("surface scan: alexandrite", "Report it briefly.", Urgency.NORMAL);
+        dispatcher.submitEventReaction("surface scan: alexandrite", "Report it briefly.", null, Urgency.NORMAL,
+                CrewStation.VEGA);
         dispatcher.stop();
 
         assertEquals(1, requests.size(), "an event reaction is a single short round");
@@ -588,13 +595,41 @@ class ThoughtDispatcherTest {
         assertTrue(memory.writes.isEmpty(), "interruption before commit leaves no input or boundary marker");
     }
 
+    /**
+     * A subscriber's narrator, named for a station, hands that station to every line it raises: a filler goes
+     * straight to speech, an announcement through a verbatim thought, a narration through the model's speak.
+     */
+    @Test
+    void aNarratorForAStationSpeaksEveryLineAsThatStation() {
+        ThoughtDispatcher dispatcher = dispatcher();
+        dispatcher.start();
+        VegaNarrator xo = new DispatcherVegaNarrator(dispatcher, speech, new VegaRuntimeGeneration())
+                .as(CrewStation.TACTICAL);
+
+        xo.filler("Scanning.", false);
+        xo.announce("Target is wanted.", false);
+        xo.narrate("bounty voucher: 40,000 credits", "Report it briefly.");
+        dispatcher.stop();
+
+        assertEquals(List.of(CrewStation.TACTICAL, CrewStation.TACTICAL),
+                speech.requests.stream().map(SpeechRequest::station).toList(), "the filler and the announcement");
+        assertEquals(List.of(CrewStation.TACTICAL), execution.stations, "the narration's speak");
+    }
+
+    @Test
+    void aNarratorAsVegaIsTheSameNarrator() {
+        VegaNarrator vega = new DispatcherVegaNarrator(dispatcher(), speech, new VegaRuntimeGeneration());
+
+        assertSame(vega, vega.as(CrewStation.VEGA));
+    }
+
     @Test
     void blankOrNullInputIsIgnored() {
         ThoughtDispatcher dispatcher = dispatcher();
         dispatcher.start();
         dispatcher.submitCommanderInput("   ");
         dispatcher.submitCommanderInput(null);
-        dispatcher.submitEventReaction(null, null, Urgency.NORMAL);
+        dispatcher.submitEventReaction(null, null, null, Urgency.NORMAL, CrewStation.VEGA);
         dispatcher.stop();
 
         assertTrue(memory.writes.isEmpty());
@@ -966,8 +1001,12 @@ class ThoughtDispatcherTest {
     }
 
     private static final class FakeExecution implements ExecutionGateway {
+        /** The station each tool call was submitted in. */
+        final List<CrewStation> stations = new CopyOnWriteArrayList<>();
+
         @Override
         public CompletableFuture<JsonObject> submit(ExecutionRequest request) {
+            stations.add(SpeakingStation.current());
             return CompletableFuture.completedFuture(new JsonObject());
         }
     }

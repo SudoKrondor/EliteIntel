@@ -2,6 +2,8 @@ package elite.intel.gameapi;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.eventbus.GameEventBus;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.reflections.Reflections;
 import org.reflections.scanners.MethodAnnotationsScanner;
 
@@ -20,6 +22,8 @@ import java.util.Set;
  * with the event bus.
  */
 public class SubscriberRegistration {
+    private static final Logger log = LogManager.getLogger(SubscriberRegistration.class);
+
     private static final String[] SCANNED_PACKAGES = {
             "elite.intel.gameapi.journal.subscribers",
             "elite.intel.gameapi.gamestate.subscribers",
@@ -33,7 +37,7 @@ public class SubscriberRegistration {
      * to the event bus managed by the {@code GameEventBus}.
      *
      * If a class cannot be instantiated (e.g., due to a lack of a default constructor,
-     * security restrictions, or other exceptions), an error message is logged to the standard error stream.
+     * security restrictions, or other exceptions), it is logged with its cause and the rest are still registered.
      */
     public static void registerSubscribers() {
         for (Class<?> subscriberClass : liveSubscriberClasses()) {
@@ -41,7 +45,9 @@ public class SubscriberRegistration {
                 Object subscriberInstance = subscriberClass.getDeclaredConstructor().newInstance();
                 GameEventBus.register(subscriberInstance);
             } catch (Exception e) {
-                System.err.println("Failed to instantiate subscriber: " + subscriberClass.getName());
+                // WHY broad and kept going: one subscriber that cannot be built must not leave every other one off
+                // the bus. It goes to the log, not the console, so a support bundle shows which feature is silent.
+                log.error("Failed to instantiate subscriber {}", subscriberClass.getName(), e);
             }
         }
     }

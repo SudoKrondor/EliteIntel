@@ -158,7 +158,7 @@ public final class CrewSettingsPanel implements SettingRow {
                 return;
             }
             int copied = ShipCrewManager.getInstance().copyCrew(ship, crew.isSelected(), others);
-            UiBus.publish(new AppLogEvent("Voice and crew settings copied to " + copied + " other ships"));
+            UiBus.publish(new AppLogEvent(getText("log.crewSettingsCopied", copied)));
         });
         return copy;
     }

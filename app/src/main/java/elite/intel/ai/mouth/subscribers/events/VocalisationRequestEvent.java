@@ -95,15 +95,8 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     /**
      * A mission-critical callout ({@code EventNarrator.critical}). It is VEGA's voice like the gateway's own
      * speech, so it reaches a commander on foot or in an SRV over the same link and carries the same marker -
-     * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not.
-     */
-    public static VocalisationRequestEvent missionCritical(String textToVoice) {
-        return missionCritical(textToVoice, (Language) null);
-    }
-
-    /**
-     * A mission-critical callout spoken in {@code voiceName} - a crew officer's own voice - or in the ship's voice
-     * when it is null.
+     * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not. It is spoken in
+     * {@code voiceName} - a crew officer's own voice - or in the ship's voice when it is null.
      */
     public static VocalisationRequestEvent missionCriticalIn(String textToVoice, @Nullable String voiceName) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, voiceName,

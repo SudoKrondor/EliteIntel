@@ -121,8 +121,7 @@ public final class CartographicDataManager {
      */
     public List<CartographicBody> bodiesIn(long systemAddress) {
         long ship = shipId;
-        return Database.withDao(CartographicDataDao.class, dao -> dao.bodies(ship)).stream()
-                .filter(stored -> stored.systemAddress() == systemAddress)
+        return Database.withDao(CartographicDataDao.class, dao -> dao.bodiesIn(ship, systemAddress)).stream()
                 .map(StoredBody::body)
                 .toList();
     }
