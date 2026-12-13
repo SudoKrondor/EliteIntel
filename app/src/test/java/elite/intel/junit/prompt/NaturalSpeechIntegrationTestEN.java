@@ -3082,6 +3082,32 @@ public class NaturalSpeechIntegrationTestEN {
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(643)
+    @MethodSource
+    void setFrameShiftHudLayout(String input) throws InterruptedException {
+        assertRouted(input, SetFrameShiftHudLayoutCommand.ID);
+    }
+
+    static Stream<String> setFrameShiftHudLayout() {
+        return Stream.of("switch to the mining hud",
+                "put the frameshift hud back on automatic",
+                "set the frameshift hud to exobiology");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(644)
+    @MethodSource
+    void showFrameShiftHudLayoutForAMinute(String input) throws InterruptedException {
+        assertRouted(input, ShowFrameShiftHudLayoutForAMinuteCommand.ID);
+    }
+
+    static Stream<String> showFrameShiftHudLayoutForAMinute() {
+        return Stream.of("show the combat hud for a minute",
+                "give me the frameshift mining layout for a minute",
+                "quickly show the notifications hud for a minute");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(609)
     @MethodSource
     void showFrameShiftPowerTargets(String input) throws InterruptedException {

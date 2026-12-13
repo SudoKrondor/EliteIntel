@@ -22,6 +22,9 @@ It works in three ways:
   [Saved routes](#saved-routes).
 - **Tactical HUD (V2.0).** The user says "turn off the FrameShift HUD" or "turn on the FrameShift HUD", and
   FrameShift turns its whole Tactical HUD off or on. See [Tactical HUD](#tactical-hud).
+- **Tactical HUD layouts (V2.0).** The user says "switch to the mining HUD", "show the combat HUD for a minute" or
+  "put the FrameShift HUD back on automatic", and FrameShift draws that layout, saved or for a minute. See
+  [Tactical HUD layouts](#tactical-hud-layouts).
 - **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
   engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
   [Build engineering](#build-engineering).
@@ -693,6 +696,72 @@ another app.
 | FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
 
 The commands are `HideFrameShiftHudCommand` and `ShowFrameShiftHudCommand`; `FrameShiftTacticalHud` picks the line.
+
+### Tactical HUD layouts
+
+**Status:** built for V2.0 (EI `V2.0-frameshift-hud-modes`, FSC `2.0.0-frameshift-hud-modes`), 2026-12-13. Not yet
+tested live with both apps running. Requested by FrameShift's maintainer; FrameShift's side is in its
+`docs/ELITE-INTEL.md` ("Select a Tactical HUD layout by voice") and `src/lib/hud-voice.ts`.
+
+FrameShift declares `{"name": "frameshift_set_hud_mode"}` in `tools`, beside the on/off switch. Elite Intel offers the
+two layout commands only while it is declared; the on/off commands above still need `frameshift_tactical_hud` and are
+unchanged.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_set_hud_mode", "arguments": {"mode": "combat", "temporary": true}}
+```
+
+`mode` is `automatic`, `mining`, `exobiology`, `combat`, `notifications` or `minimal`. `temporary` is optional and
+false by default, so Elite Intel sends it only when it is true, and never with `automatic` (FrameShift refuses that
+pair as `invalid_arguments`, so Elite Intel does not ask). A saved choice turns the HUD on, saves the layout and ends
+any temporary one; `automatic` hands the choice back to FrameShift's activity detection. A temporary one is
+FrameShift's 60-second override, after which the saved layout returns; it needs the HUD on and a live game session.
+The answer:
+
+```json
+{"enabled": true, "visible": false, "requestedMode": "automatic", "effectiveMode": "combat", "temporaryMode": "combat"}
+```
+
+`requestedMode` is the saved layout, `effectiveMode` the one drawn now and `temporaryMode` the override or `null`.
+`visible` is whether the HUD draws right now (false with the galaxy map open, a menu, Emergency hide or another rule
+hiding it) or `null` when FrameShift could not read its renderer. A reply without `enabled` or a `requestedMode`
+Elite Intel knows is refused as `invalid_result`. The call uses the 5-second page timeout, and the user hears
+nothing until FrameShift answers.
+
+Two commands rather than one with a boolean, for the reason the on/off pair is two: a phrase that pins the layout as
+a literal reflexes without the model, and "for a minute" never has to be read out as `temporary: true`. Phrases that
+do not name FrameShift say "mining HUD", "exobiology HUD" and the like; combat always names FrameShift or the tactical
+HUD, or says "for a minute", because "combat mode" and "analysis HUD" are the game's own cockpit modes
+(`switch_to_combat_mode`, `switch_to_analysis_mode`).
+
+| user says | command | arguments |
+|---|---|---|
+| "switch to the mining HUD", "FrameShift combat HUD", "minimal HUD" | `set_frameshift_hud_layout` | `{"mode": "<layout>"}` |
+| "put the FrameShift HUD back on automatic" | `set_frameshift_hud_layout` | `{"mode": "automatic"}` |
+| "show the combat HUD for a minute" | `show_frameshift_hud_layout_for_a_minute` | `{"mode": "<layout>", "temporary": true}` |
+
+The model's parameter is `layout`; `automatic` is not among the one-minute command's values.
+
+What the user hears comes from the answer, never the request: the override when there is one
+(`handler.frameshift.hudLayout.forAMinute`), automatic when that is what FrameShift keeps
+(`handler.frameshift.hudLayout.automatic`), the saved layout otherwise (`handler.frameshift.hudLayout.saved`). Layout
+names are `handler.frameshift.hudLayout.name.<mode>`, in FrameShift's own words for each language where it has them.
+Then, unless `visible` is true, `handler.frameshift.hudLayout.hidden` (false: the layout is chosen, the HUD is hidden
+right now) or `handler.frameshift.hudLayout.visibilityUnknown` (`null`).
+
+| refusal | the user hears |
+|---|---|
+| `hud_disabled` | `handler.frameshift.hudLayout.hudOff`: turn the HUD on first |
+| `not_ready`, for a minute | `handler.frameshift.hudLayout.notLive`: only during a live game |
+| `not_ready`, saved | `handler.frameshift.hud.notReady` |
+| any other, with a message | `handler.frameshift.hudLayout.refusedBecause` with FrameShift's sentence, made plain and capped as for a route it would not track |
+| any other, no message | `handler.frameshift.hudLayout.refused` |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The two codes the user can act on get Elite Intel's own sentence in their language, because FrameShift's
+messages cross the socket in English. The commands are `SetFrameShiftHudLayoutCommand` and
+`ShowFrameShiftHudLayoutForAMinuteCommand`; `FrameShiftHudLayouts` reads the parameter and picks the line.
 
 ---
 

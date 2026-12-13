@@ -74,6 +74,9 @@ import java.util.stream.Collectors;
  * Waypoint names are typed into the galaxy map, so a route with any name that is not a plain system name is refused
  * whole rather than flown with a gap.
  * <p>
+ * FrameShift may also declare its Tactical HUD switch ({@link #switchTacticalHud}) and its layout choice
+ * ({@link #selectHudLayout}): the whole HUD on or off, and which layout it draws, saved or for a minute.
+ * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
  */
@@ -93,6 +96,7 @@ public final class FrameShiftLink {
     static final String ROUTE_WAYPOINTS_TOOL = "frameshift_route_waypoints";
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
     static final String TACTICAL_HUD_TOOL = "frameshift_tactical_hud";
+    static final String HUD_LAYOUT_TOOL = "frameshift_set_hud_mode";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -588,9 +592,64 @@ public final class FrameShiftLink {
         }
     }
 
+    /**
+     * A layout of FrameShift's Tactical HUD, by the mode name FrameShift uses on the wire. {@link #AUTOMATIC} lets
+     * FrameShift pick the layout from what the commander is doing; only it cannot be shown for a minute.
+     */
+    public enum HudLayout {
+        AUTOMATIC("automatic"),
+        MINING("mining"),
+        EXOBIOLOGY("exobiology"),
+        COMBAT("combat"),
+        NOTIFICATIONS("notifications"),
+        MINIMAL("minimal");
+
+        private final String wire;
+
+        HudLayout(String wire) {
+            this.wire = wire;
+        }
+
+        /** The mode name FrameShift sends and takes. */
+        public String wire() {
+            return wire;
+        }
+
+        /** The layout this mode name is, ignoring case; empty for anything else, FrameShift's "disabled" included. */
+        public static Optional<HudLayout> fromWire(@Nullable String name) {
+            if (name == null) return Optional.empty();
+            return Arrays.stream(values()).filter(l -> l.wire.equalsIgnoreCase(name.strip())).findFirst();
+        }
+    }
+
+    /** How choosing a layout for FrameShift's Tactical HUD ended. */
+    public sealed interface HudLayoutResult {
+        /**
+         * @param enabled   FrameShift's Enable Tactical HUD setting after the call; choosing a saved layout turns it on
+         * @param visible   whether the HUD draws right now: false with the galaxy map open or another rule hiding it,
+         *                  null when FrameShift could not read its renderer
+         * @param saved     the layout FrameShift keeps, {@link HudLayout#AUTOMATIC} included
+         * @param showing   the layout FrameShift draws now, empty when it named none this side knows
+         * @param temporary the layout shown for a minute before the saved one returns, empty when there is none
+         */
+        record Selected(boolean enabled, @Nullable Boolean visible, HudLayout saved, Optional<HudLayout> showing,
+                        Optional<HudLayout> temporary) implements HudLayoutResult {
+        }
+
+        /** @param message FrameShift's own sentence, made fit to speak; empty when it gave none */
+        record Refused(String code, String message) implements HudLayoutResult {
+        }
+
+        record Offline() implements HudLayoutResult {
+        }
+
+        record TimedOut() implements HudLayoutResult {
+        }
+    }
+
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
                                 boolean buildEngineering, boolean findEngineer, boolean powerTargets,
-                                boolean routes, boolean tacticalHud) {
+                                boolean routes, boolean tacticalHud, boolean hudLayouts) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -749,6 +808,12 @@ public final class FrameShiftLink {
     public boolean offersTacticalHud() {
         Registration reg = registration;
         return reg != null && reg.tacticalHud();
+    }
+
+    /** Whether the registered FrameShift declared the Tactical HUD layout choice. */
+    public boolean offersHudLayouts() {
+        Registration reg = registration;
+        return reg != null && reg.hudLayouts();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -1025,6 +1090,44 @@ public final class FrameShiftLink {
             case Reply.Offline ignored -> new HudResult.Offline();
             case Reply.TimedOut ignored -> new HudResult.TimedOut();
         };
+    }
+
+    /**
+     * Chooses the layout FrameShift's Tactical HUD draws. A saved choice turns the HUD on and ends any layout shown
+     * for a minute, {@link HudLayout#AUTOMATIC} handing the choice back to FrameShift; a temporary one shows the
+     * layout for FrameShift's one minute and then the saved layout returns. Automatic cannot be temporary, so that
+     * is refused here without asking FrameShift. A reply that does not say whether the HUD is on and which layout it
+     * keeps is refused, since the sentence the commander would hear could be wrong.
+     */
+    public HudLayoutResult selectHudLayout(HudLayout layout, boolean temporary) {
+        Registration reg = registration;
+        if (reg == null || !reg.hudLayouts()) return new HudLayoutResult.Offline();
+        if (temporary && layout == HudLayout.AUTOMATIC) return new HudLayoutResult.Refused("invalid_arguments", "");
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("mode", layout.wire());
+        if (temporary) arguments.addProperty("temporary", true);
+        return switch (call(reg.peer(), HUD_LAYOUT_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> selected(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not choose its Tactical HUD layout: {} {}", string(error, "code"),
+                        string(error, "message"));
+                yield new HudLayoutResult.Refused(string(error, "code"), plainSentence(string(error, "message")));
+            }
+            case Reply.Offline ignored -> new HudLayoutResult.Offline();
+            case Reply.TimedOut ignored -> new HudLayoutResult.TimedOut();
+        };
+    }
+
+    private static HudLayoutResult selected(JsonObject data) {
+        Boolean enabled = bool(data, "enabled");
+        Optional<HudLayout> saved = HudLayout.fromWire(string(data, "requestedMode"));
+        if (enabled == null || saved.isEmpty()) {
+            log.warn("FrameShift answered a Tactical HUD layout choice without its state");
+            return new HudLayoutResult.Refused("invalid_result", "");
+        }
+        return new HudLayoutResult.Selected(enabled, bool(data, "visible"), saved.get(),
+                HudLayout.fromWire(string(data, "effectiveMode")), HudLayout.fromWire(string(data, "temporaryMode")));
     }
 
     /** The routes that pass the id and name rules, at most {@link #MAX_ROUTES}. */
@@ -1560,12 +1663,14 @@ public final class FrameShiftLink {
         boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
                 && declares(message, TRACK_ROUTE_TOOL);
         boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
+        boolean hudLayouts = declares(message, HUD_LAYOUT_TOOL);
         registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, findEngineer, powerTargets, routes, tacticalHud);
+                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts);
         log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
-                        + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}",
+                        + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}, "
+                        + "HUD layouts {}",
                 pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
-                powerTargets, routes, tacticalHud);
+                powerTargets, routes, tacticalHud, hudLayouts);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }
