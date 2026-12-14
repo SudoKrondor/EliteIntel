@@ -41,6 +41,12 @@ public record HudObjective(String id, String title, String subtitle, List<HudRow
      * accepted, because only one card fits.
      */
     public static final int PRIORITY_AMBIENT = 25;
+    /**
+     * Priority for work the commander asked to keep but is not doing right now - a ship build's engineering plan
+     * between engineers, say. Below even the ambient cards: it is shown when nothing else has anything to say, and
+     * never hides what the commander is doing in front of them.
+     */
+    public static final int PRIORITY_BACKGROUND = 10;
 
     public HudObjective {
         rows = rows == null ? List.of() : List.copyOf(rows);

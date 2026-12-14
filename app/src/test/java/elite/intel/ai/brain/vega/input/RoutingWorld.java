@@ -102,6 +102,7 @@ final class RoutingWorld {
             Map.entry("engineer_frameshift_build", Scene.SHIP_BUILDS_LISTED),
             Map.entry("close_build_parts_list", Scene.BUILD_PARTS_LISTED),
             Map.entry("close_build_engineering_list", Scene.BUILD_ENGINEERING_PLANNED),
+            Map.entry("navigate_to_next_build_engineer", Scene.BUILD_ENGINEERING_PLANNED),
             Map.entry("find_trader_for_frameshift_engineering", Scene.BUILD_ENGINEERING_PLANNED),
             Map.entry("close_engineers_list", Scene.ENGINEERS_LISTED),
             Map.entry("navigate_to_engineer", Scene.ENGINEERS_LISTED),

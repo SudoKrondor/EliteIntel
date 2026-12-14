@@ -156,6 +156,7 @@ class AiActionMapGeneratorTest {
             "get_frameshift_engineering_for_current_ship",
             "find_trader_for_frameshift_engineering",
             "close_build_engineering_list",
+            "navigate_to_next_build_engineer",
             "find_frameshift_engineer",
             "navigate_to_engineer",
             "close_engineers_list",

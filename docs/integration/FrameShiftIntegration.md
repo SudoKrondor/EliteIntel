@@ -506,10 +506,12 @@ It sets an outfitting reminder for the first stop and plots the route there, unl
 system.
 
 The shopping list goes on `BuildPartsCard`: a heading row per stop that still has parts, the parts under it, then
-the parts no stop stocks, at most 8 rows. It ranks with the commodity-search card (`STANDING`, registered after it).
-It is shown only while the plotted route ends at a stop with parts left, or the ship is in such a stop's system.
-Shown everywhere, it would hide the mining, exobiology and combat cards for as long as a part stayed unbought.
-`ModuleBuy` and `ModuleBuyAndStore` tick a part off by its symbol, without a word, even while the card is hidden.
+the parts no stop stocks, at most 8 rows. It stays until the last part is bought or the user closes it. On the
+trip to a stop with parts left (the plotted route ends at one, or the ship is in a stop's system) it ranks with the
+commodity-search card (`STANDING`, registered after it). Between stops it ranks `BACKGROUND`, below every other card,
+so it never hides the mining, exobiology or combat card of what the user is doing meanwhile (changed
+2026-12-13: it used to disappear between stops). `ModuleBuy` and `ModuleBuyAndStore` tick a part off by its symbol,
+without a word.
 `ModuleBuyAndStore` is a journal event registered for this, and the finance ledger now counts its cost too. Part
 names on the card are FrameShift's English catalog names.
 
@@ -801,7 +803,8 @@ reads and changes nothing: no goal is created and no blueprint pinned.
       "experimental": "special_fsd_heavy", "experimentalName": "Mass manager",
       "fittedBlueprint": "FSD_LongRange", "fittedGrade": 3,
       "engineer": {"name": "Felicity Farseer", "system": "Deciat", "address": "6681123623626",
-                   "station": "Farseer Inc", "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4}}],
+                   "station": "Farseer Inc", "access": "unlocked", "rank": 5, "maxGrade": 5, "distance": 92.4},
+      "materials": [{"symbol": "dataminedwake", "required": 9}]}],
    "materials": [
      {"symbol": "dataminedwake", "name": "Datamined Wake Exceptions", "category": "encoded", "grade": 5,
       "required": 9, "owned": 4, "missing": 5}],
@@ -813,7 +816,9 @@ reads and changes nothing: no goal is created and no blueprint pinned.
 - **`modules`** are the build's engineered modules that are not yet engineered as it asks, compared with the ship
   `shipId` names: a fitted module in that slot with the same base module, the same blueprint, at least the grade, and
   the experimental effect when one is asked, is left out. With no ship, every engineered module of the build is
-  listed. `slot` is FrameShift's slot id, `journalSlot` the slot as the journal names it, lower case (`frameshiftdrive`,
+  listed. What is fitted is the ship's recorded `Loadout`, except in a slot where an `EngineerCraft` on that ship is
+  newer: the game writes no `Loadout` after crafting, so until the next one the last craft is what is fitted (fixed
+  2026-12-13, report 946YTE: finished modules came back as still to do). `slot` is FrameShift's slot id, `journalSlot` the slot as the journal names it, lower case (`frameshiftdrive`,
   `slot03_size5`, `largehardpoint1`), which Elite Intel matches `EngineerCraft` on. `blueprint` and `experimental`
   are the game's symbols, as `EngineerCraft` writes them; `experimental` is there only while the effect is still to
   apply. `fittedBlueprint` and `fittedGrade` are the engineering on the same base module in that slot now, absent
@@ -826,6 +831,10 @@ reads and changes nothing: no goal is created and no blueprint pinned.
   from the journal, absent when unknown. `maxGrade` is the highest grade that engineer offers for the module.
   `distance` is in light years from the user's current system, absent when either position is unknown. `address` is
   the system's address, a string of digits.
+- **A module's `materials`** is what its own engineering still costs, for the grades and effect counted below: every
+  material by its journal symbol with its `required` count, short or not. Elite Intel sums one engineer's modules and
+  checks them against the materials it tracks from the journal (added 2026-12-13; additive, and a FrameShift that
+  sends none leaves Elite Intel saying nothing about the next engineer's materials).
 - **`materials`** is the shortfall across every listed module: the blueprint's grades above the fitted one on the
   same blueprint (all of them otherwise), at the rolls the build plans, plus the experimental effect. Only materials
   that are short, or whose count FrameShift does not know, are listed. `owned` and `missing` are absent when the count
@@ -837,7 +846,8 @@ reads and changes nothing: no goal is created and no blueprint pinned.
 Refusals are the build-parts codes: `simulated`, `not_ready`, `no_commander`, `unknown_build`,
 `build_needs_review`, `unknown_ship`, `hull_mismatch`, `loadout_unknown`, `lookup_failed` and `invalid_arguments`.
 
-What Elite Intel keeps of a reply (`FrameShiftLink`): at most 64 modules, 64 materials and 16 trades; symbols,
+What Elite Intel keeps of a reply (`FrameShiftLink`): at most 64 modules, 64 materials and 16 trades, and 32
+materials per module (symbols lower-cased, counts of at least 1); symbols,
 blueprints and experimental effects of letters, digits and `_`; journal slots of lower-case letters, digits and `_`;
 grades 1 to 5; names held to plain labels; an engineer only with a plain name, a system that looks like a system
 name and an address of digits, and a known `access` (anything else counts as `unknown`). A reply without `fid` or
@@ -850,6 +860,7 @@ its build is refused as `invalid_result`. The call uses the 5-second page timeou
 | "engineer build 2" | `engineer_frameshift_build` | `frameshift_build_engineering` for that build. Offered while a builds list is held. |
 | "what engineering is left on this ship?", "use FrameShift to engineer this ship" | `get_frameshift_engineering_for_current_ship` | The build of the ship being flown, chosen as the parts command chooses it. |
 | "find a trader for my engineering materials" | `find_trader_for_frameshift_engineering` | The nearest material trader of the first suggested trade's kind (the existing trader search), with that kind's trades in the arrival reminder. Offered while the plan has trades. |
+| "take me to the next engineer" | `navigate_to_next_build_engineer` | The next unlocked engineer on the plan with modules left, other than the one in the ship's system, in the plan's order. Says whether the materials for that engineer's modules are held, sets the reminder and plots the route. From the plan held: FrameShift is not asked. Offered while there is such an engineer. |
 | "clear the engineering plan" | `close_build_engineering_list` | While the plan has modules on it. |
 
 ### What the user hears and sees
@@ -869,10 +880,19 @@ ship is already in that system.
 
 The plan goes on `BuildEngineeringCard`: a heading row per engineer stop with modules left (the engineer, the
 system), its modules under it as blueprint and grade, then the modules no engineer can do, then the short materials
-with what is held, then the trades, at most 8 rows. Like `BuildPartsCard`, it is shown only while the plotted route
-ends at a stop's system, or the ship is in one, and it ranks `STANDING`. An `EngineerCraft` on the compared ship
-(by ShipID, or any ship when the build has none) whose slot, blueprint and level meet a module, with its
-experimental effect when one is asked, ticks that module off, without a word.
+with what is held, then the trades, at most 8 rows. Like `BuildPartsCard`, it stays until the last module is done or
+the user closes it, ranking `STANDING` on the trip to an engineer with work left (the plotted route ends at one,
+or the ship is in one's system) and `BACKGROUND` between engineers. Nothing moves on by itself when an engineer is
+finished: the user may have materials to gather first, and says "take me to the next engineer" when ready
+(decided 2026-12-13, report 946YTE, where the card went blank after the first engineer). An `EngineerCraft` on the
+compared ship (by ShipID, or any ship when the build has none) whose slot, blueprint and level meet a module, with
+its experimental effect when one is asked, ticks that module off, without a word. Each craft is logged
+(`elite.intel.ui.overlay` logs at info): what it ticked off, or that it matched nothing, or that no plan was held.
+
+"Take me to the next engineer" speaks the stop (`nextStop`), then either that every material its modules need is
+held (`materialsReady`) or how many are short, the first three named with what is held and needed
+(`materialsShortFor`, `materialHeld`, `materialsShortMore`). It still plots the route: going to trade or gather first
+is the user's choice. With no such engineer it says `noNextEngineer`.
 
 | outcome | the user hears |
 |---|---|

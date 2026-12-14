@@ -13,10 +13,11 @@ import java.util.function.Supplier;
  * The shopping list for a FrameShift ship build: each stop, and the parts to buy there. Each part comes off as the
  * journal reports it bought - silently, as the other ledgers fill.
  * <p>
- * <b>Why it is tied to the trip.</b> It is shown only while the plotted route ends at one of its stops, or the ship
- * is in a stop's system - the rule {@link CommoditySearchObjectiveSource} follows for the same reason. Ranked
- * {@link HudObjective#PRIORITY_STANDING}, a list shown everywhere would hide the mining, exobiology and combat cards
- * for as long as a part stayed unbought. Purchases still tick it off while it is hidden.
+ * <b>It stays until the commander closes it.</b> As {@link BuildEngineeringCard}: it ranks
+ * {@link HudObjective#PRIORITY_STANDING} on the trip to a stop with parts left (the plotted route ends at one, or the
+ * ship is in a stop's system - the rule {@link CommoditySearchObjectiveSource} follows), and
+ * {@link HudObjective#PRIORITY_BACKGROUND} between stops, so it never hides the mining, exobiology or combat card of
+ * what the commander is doing meanwhile.
  * <p>
  * Held in memory only, until the next list replaces it or the commander closes it: what a build still needs is
  * FrameShift's to say, and asking again gives a fresh list.
@@ -121,8 +122,8 @@ public final class BuildPartsCard implements HudObjectiveSource {
     @Override
     public Optional<HudObjective> currentObjective() {
         ShoppingList held = list;
-        if (held == null || !onTheTrip(held)) return Optional.empty();
-        return card(held);
+        if (held == null) return Optional.empty();
+        return card(held, onTheTrip(held) ? HudObjective.PRIORITY_STANDING : HudObjective.PRIORITY_BACKGROUND);
     }
 
     /** Whether the route ends at a stop with parts left, or the ship is in such a stop's system. */
@@ -139,7 +140,7 @@ public final class BuildPartsCard implements HudObjectiveSource {
      * The card: a heading row per stop that still has parts, its parts under it, then the parts sold elsewhere.
      * The last row says how many more there are when they do not fit. Pure, so it can be tested.
      */
-    static Optional<HudObjective> card(ShoppingList shopping) {
+    static Optional<HudObjective> card(ShoppingList shopping, int priority) {
         if (shopping.isEmpty()) return Optional.empty();
         List<HudRow> all = new ArrayList<>();
         int number = 0;
@@ -161,6 +162,6 @@ public final class BuildPartsCard implements HudObjectiveSource {
             rows.add(HudRow.of("", HudText.get("overlay.card.row.partsMore", String.valueOf(hidden))));
         }
         return Optional.of(new HudObjective("buildParts", HudText.get("overlay.card.title.buildParts"),
-                shopping.buildName().toUpperCase(Locale.ROOT), rows, HudObjective.PRIORITY_STANDING));
+                shopping.buildName().toUpperCase(Locale.ROOT), rows, priority));
     }
 }

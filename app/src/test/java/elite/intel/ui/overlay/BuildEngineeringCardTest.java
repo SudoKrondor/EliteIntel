@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -28,9 +29,11 @@ class BuildEngineeringCardTest {
     }
 
     private static final Module FSD = new Module("frameshiftdrive", "Int_Hyperdrive_Size5_Class5", "FSD_LongRange",
-            5, "special_fsd_heavy", "Frame Shift Drive: Increased range G5 + Mass Manager");
+            5, "special_fsd_heavy", "Frame Shift Drive: Increased range G5 + Mass Manager",
+            Map.of("dataminedwake", 9, "chemicalmanipulators", 3));
     private static final Module THRUSTERS = new Module("mainengines", "Int_Engine_Size5_Class5",
-            "Engine_Dirty", 5, null, "Thrusters: Dirty drive tuning G5");
+            "Engine_Dirty", 5, null, "Thrusters: Dirty drive tuning G5",
+            Map.of("chemicalmanipulators", 2, "pharmaceuticalisolators", 1));
     private static final Module SHIELDS = new Module(null, "Int_ShieldGenerator_Size5_Class5",
             "ShieldGenerator_Reinforced", 5, null, "Shield Generator: Reinforced G5");
 
@@ -44,7 +47,7 @@ class BuildEngineeringCardTest {
 
     @Test
     void eachEngineerHeadsItsModulesAndALockedOneIsMarked() {
-        HudObjective objective = BuildEngineeringCard.card(plan(7)).orElseThrow();
+        HudObjective objective = BuildEngineeringCard.card(plan(7), HudObjective.PRIORITY_STANDING).orElseThrow();
 
         assertEquals("BUILD ENGINEERING", objective.title());
         assertEquals("EXPLORER", objective.subtitle());
@@ -66,7 +69,8 @@ class BuildEngineeringCardTest {
                 "a craft on another ship is not this build's");
         assertTrue(card.crafted(7, "FrameShiftDrive", FSD.symbol(), "fsd_longrange", 5, "special_fsd_heavy"));
         assertTrue(card.crafted(7, "MainEngines", THRUSTERS.symbol(), "Engine_Dirty", 5, null));
-        assertTrue(card.currentObjective().isEmpty(), "the first engineer is done, so the trip there is over");
+        assertEquals(HudObjective.PRIORITY_BACKGROUND, card.currentObjective().orElseThrow().priority(),
+                "the first engineer is done: the plan stays, behind whatever the commander does next");
 
         assertTrue(card.isShowing(), "the locked engineer's module is still to do");
         assertTrue(card.crafted(7, "Slot02_Size5", "int_shieldgenerator_size5_class5", "ShieldGenerator_Reinforced",
@@ -82,15 +86,44 @@ class BuildEngineeringCardTest {
     }
 
     @Test
-    void itShowsOnlyOnTheTripToAnEngineerWithWorkLeft() {
+    void itStaysUntilClosedAndRanksStandingOnlyOnTheTripToAnEngineerWithWorkLeft() {
         card.show(plan(7));
-        assertTrue(card.currentObjective().isPresent(), "the route ends at Felicity's system");
+        assertEquals(HudObjective.PRIORITY_STANDING, card.currentObjective().orElseThrow().priority(),
+                "the route ends at Felicity's system");
         destination = "Sirius";
-        assertTrue(card.currentObjective().isEmpty());
+        assertEquals(HudObjective.PRIORITY_BACKGROUND, card.currentObjective().orElseThrow().priority(),
+                "between engineers the plan stays, behind every other card");
         here = "laksak";
-        assertTrue(card.currentObjective().isPresent(), "in a stop's system, whatever the case");
+        assertEquals(HudObjective.PRIORITY_STANDING, card.currentObjective().orElseThrow().priority(),
+                "in a stop's system, whatever the case");
         card.close();
         assertTrue(card.currentObjective().isEmpty());
+    }
+
+    @Test
+    void theNextEngineerIsTheFirstUnlockedOneWithWorkLeftThatTheShipIsNotAt() {
+        card.show(plan(7));
+        assertEquals("Felicity Farseer", card.nextStop("Sol").orElseThrow().engineer());
+        assertTrue(card.nextStop("deciat").isEmpty(),
+                "at Felicity's, the only other engineer is locked, so there is no next one");
+
+        Stop tod = new Stop("Tod McQuinn", "Wolf 397", "Trophy Camp", true, List.of(SHIELDS));
+        card.show(new Plan("Explorer", 7, List.of(tod, plan(7).stops().getFirst()), List.of(), List.of(), List.of()));
+        assertEquals("Felicity Farseer", card.nextStop("Wolf 397").orElseThrow().engineer());
+        assertTrue(card.crafted(7, "Slot02_Size5", SHIELDS.symbol(), "ShieldGenerator_Reinforced", 5, null));
+        assertEquals("Felicity Farseer", card.nextStop("Sol").orElseThrow().engineer(),
+                "Tod is finished, so he is skipped wherever the ship is");
+        card.close();
+        assertTrue(card.nextStop("Sol").isEmpty());
+    }
+
+    @Test
+    void anEngineersMaterialsAreItsModulesCostsAddedUp() {
+        Stop felicity = plan(7).stops().getFirst();
+        assertEquals(Map.of("dataminedwake", 9, "chemicalmanipulators", 5, "pharmaceuticalisolators", 1),
+                BuildEngineeringCard.materialsFor(felicity));
+        assertTrue(BuildEngineeringCard.materialsFor(plan(7).stops().get(1)).isEmpty(),
+                "a module whose cost FrameShift did not say adds nothing");
     }
 
     @Test
@@ -100,7 +133,7 @@ class BuildEngineeringCardTest {
                 .toList();
         Plan plan = new Plan("Big", 7, List.of(new Stop("Felicity Farseer", "Deciat", "Farseer Inc", true, many)),
                 List.of(), List.of(), List.of());
-        List<HudRow> rows = BuildEngineeringCard.card(plan).orElseThrow().rows();
+        List<HudRow> rows = BuildEngineeringCard.card(plan, HudObjective.PRIORITY_STANDING).orElseThrow().rows();
         assertEquals(BuildEngineeringCard.MAX_ROWS, rows.size());
         assertEquals("+6 MORE", rows.getLast().value());
     }

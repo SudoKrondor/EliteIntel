@@ -1136,7 +1136,9 @@ class FrameShiftLinkTest {
                    "experimental":"special_fsd_heavy","experimentalName":"Mass Manager",
                    "fittedBlueprint":"FSD_LongRange","fittedGrade":3,
                    "engineer":{"name":"Felicity Farseer","system":"Deciat","address":"6681123623626",
-                     "station":"Farseer Inc","access":"unlocked","rank":5,"maxGrade":5,"distance":92.4}},
+                     "station":"Farseer Inc","access":"unlocked","rank":5,"maxGrade":5,"distance":92.4},
+                   "materials":[{"symbol":"DataminedWake","required":9},{"symbol":"bad symbol","required":3},
+                     {"symbol":"arsenic","required":0},{"symbol":"dataminedwake","required":1}]},
                   {"journalSlot":"Bad Slot!","symbol":"Int_ShieldGenerator_Size5_Class5","blueprint":"ShieldGenerator_Reinforced",
                    "grade":3,"engineer":{"name":"Lei Cheung","system":"<script>","access":"unlocked"}},
                   {"symbol":"Int_Sensors","blueprint":"drop me","grade":5},
@@ -1169,7 +1171,10 @@ class FrameShiftLinkTest {
         assertEquals(new FrameShiftLink.EngineeringModule("frameshiftdrive", "Int_Hyperdrive_Size5_Class5",
                 "Frame Shift Drive", "FSD_LongRange", "Increased range", 5, "special_fsd_heavy", "Mass Manager",
                 "FSD_LongRange", 3, new FrameShiftLink.Engineer("Felicity Farseer", "Deciat", 6681123623626L,
-                "Farseer Inc", FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4)), fsd);
+                "Farseer Inc", FrameShiftLink.EngineerAccess.UNLOCKED, 5, 5, 92.4),
+                java.util.Map.of("dataminedwake", 10)), fsd,
+                "a module's cost: symbols lower-cased and added up, bad symbols and zero counts dropped");
+        assertTrue(engineering.modules().get(1).materials().isEmpty(), "a module sent with no cost has none");
 
         FrameShiftLink.EngineeringModule shield = engineering.modules().get(1);
         assertNull(shield.journalSlot());

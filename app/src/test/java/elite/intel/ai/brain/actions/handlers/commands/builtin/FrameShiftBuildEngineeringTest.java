@@ -16,6 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -139,6 +140,61 @@ class FrameShiftBuildEngineeringTest {
         }
         assertEquals(elite.intel.gameapi.search.spansh.station.traderandbroker.TraderType.ENCODED,
                 FindTraderForFrameShiftEngineeringCommand.traderType(MaterialKind.ENCODED));
+    }
+
+    @Test
+    void eachModuleKeepsItsOwnMaterialCostOnThePlan() {
+        EngineeringModule fsd = new EngineeringModule("frameshiftdrive", "Int_Hyperdrive_Size5_Class5",
+                "Frame Shift Drive", "FSD_LongRange", "Increased range", 5, null, null, null, null, FARSEER,
+                Map.of("dataminedwake", 9));
+        BuildEngineeringCard.Plan plan = FrameShiftBuildEngineering.cardPlan(engineering(List.of(fsd)), 7);
+        assertEquals(Map.of("dataminedwake", 9), plan.stops().getFirst().modules().getFirst().materials());
+    }
+
+    private static BuildEngineeringCard.Stop tod(Map<String, Integer> costs) {
+        return new BuildEngineeringCard.Stop("Tod McQuinn", "Wolf 397", "Trophy Camp", true, List.of(
+                new BuildEngineeringCard.Module("largehardpoint1", "hpt_multicannon_gimbal_large",
+                        "Weapon_HighCapacity", 5, null, "Multi-cannon: High capacity G5", costs)));
+    }
+
+    @Test
+    void theNextEngineerSaysWhetherItsMaterialsAreHeldAndNamesWhatIsShort() {
+        Map<String, Integer> held = Map.of("chemicalprocessors", 5, "conductivecomponents", 1);
+        java.util.function.Function<String, String> name = symbol -> "Name of " + symbol;
+
+        assertEquals("You have every material Tod McQuinn needs.",
+                FrameShiftBuildEngineering.materialsLine(tod(Map.of("chemicalprocessors", 5)),
+                        s -> held.getOrDefault(s, 0), name));
+        assertEquals("Materials short for Tod McQuinn: 1. 1 of 3 Name of conductivecomponents.",
+                FrameShiftBuildEngineering.materialsLine(
+                        tod(Map.of("chemicalprocessors", 5, "conductivecomponents", 3)),
+                        s -> held.getOrDefault(s, 0), name));
+        assertEquals("", FrameShiftBuildEngineering.materialsLine(tod(Map.of()), s -> 0, name),
+                "an older FrameShift sends no costs, so nothing is said about materials");
+    }
+
+    @Test
+    void pastThreeShortMaterialsTheRestAreCounted() {
+        String line = FrameShiftBuildEngineering.materialsLine(
+                tod(Map.of("a", 1, "b", 1, "c", 1, "d", 1, "e", 1)), s -> 0, symbol -> symbol);
+        assertTrue(line.startsWith("Materials short for Tod McQuinn: 5. "), line);
+        assertTrue(line.endsWith(" and 2 more."), line);
+    }
+
+    @Test
+    void theNextEngineerIsOfferedOnlyWhileThePlanHasOneToGoTo() {
+        NavigateToNextBuildEngineerCommand next = new NavigateToNextBuildEngineerCommand();
+        BuildEngineeringCard card = BuildEngineeringCard.getInstance();
+        card.close();
+        assertFalse(next.isVisibleForLLM(null));
+        card.show(new BuildEngineeringCard.Plan("Explorer", 7, List.of(tod(Map.of())), List.of(), List.of(),
+                List.of()));
+        try {
+            assertTrue(next.isVisibleForLLM(null));
+        } finally {
+            card.close();
+        }
+        assertFalse(next.isVisibleForLLM(null));
     }
 
     @Test

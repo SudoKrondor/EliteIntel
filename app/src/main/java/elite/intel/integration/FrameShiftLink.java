@@ -19,6 +19,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -118,6 +119,8 @@ public final class FrameShiftLink {
     /** At most this many modules and short materials, and this many trades, of a build's engineering. */
     static final int MAX_ENGINEERING_MODULES = 64;
     static final int MAX_SHORT_MATERIALS = 64;
+    /** Materials one module's engineering can cost: the most a blueprint's five grades and an effect use. */
+    static final int MAX_MODULE_MATERIALS = 32;
     static final int MAX_TRADES = 16;
     /** At most this many engineers for one module. */
     static final int MAX_FOUND_ENGINEERS = 12;
@@ -378,10 +381,24 @@ public final class FrameShiftLink {
      * @param experimental the experimental effect still to apply, or null
      * @param fittedGrade  the grade of the same blueprint fitted now, or null
      * @param engineer     who can do it, or null when no engineer FrameShift knows of can
+     * @param materials    what its engineering still costs, material symbol (lower case) to count; empty from a
+     *                     FrameShift that does not send it
      */
     public record EngineeringModule(String journalSlot, String symbol, String name, String blueprint,
                                     String blueprintName, int grade, String experimental, String experimentalName,
-                                    String fittedBlueprint, Integer fittedGrade, Engineer engineer) {
+                                    String fittedBlueprint, Integer fittedGrade, Engineer engineer,
+                                    Map<String, Integer> materials) {
+        public EngineeringModule {
+            materials = Map.copyOf(materials);
+        }
+
+        /** A module whose cost FrameShift did not send. */
+        public EngineeringModule(String journalSlot, String symbol, String name, String blueprint,
+                                 String blueprintName, int grade, String experimental, String experimentalName,
+                                 String fittedBlueprint, Integer fittedGrade, Engineer engineer) {
+            this(journalSlot, symbol, name, blueprint, blueprintName, grade, experimental, experimentalName,
+                    fittedBlueprint, fittedGrade, engineer, Map.of());
+        }
     }
 
     /** The kind of material trader that deals in a material; {@code OTHER} has none. */
@@ -1334,7 +1351,7 @@ public final class FrameShiftLink {
                     experimental,
                     experimental == null ? null : cleanLabel(string(module, "experimentalName"), experimental),
                     gameSymbol(module, "fittedBlueprint"), grade(module, "fittedGrade"),
-                    engineer(object(module, "engineer"))));
+                    engineer(object(module, "engineer")), moduleMaterials(module)));
         }
         List<ShortMaterial> materials = new ArrayList<>();
         for (JsonElement element : array(engineering, "materials")) {
@@ -1483,6 +1500,23 @@ public final class FrameShiftLink {
     private static String gameSymbol(JsonObject object, String field) {
         String value = string(object, field);
         return value != null && GAME_SYMBOL.matcher(value).matches() ? value : null;
+    }
+
+    /**
+     * A module's own material cost, symbol (lower case) to count, at most {@link #MAX_MODULE_MATERIALS}; entries
+     * without a game symbol or a count of at least one are skipped, and a symbol sent twice is added up.
+     */
+    private static Map<String, Integer> moduleMaterials(JsonObject module) {
+        Map<String, Integer> materials = new LinkedHashMap<>();
+        for (JsonElement element : array(module, "materials")) {
+            if (materials.size() == MAX_MODULE_MATERIALS) break;
+            if (!element.isJsonObject()) continue;
+            String symbol = gameSymbol(element.getAsJsonObject(), "symbol");
+            Integer required = count(element.getAsJsonObject(), "required");
+            if (symbol == null || required == null || required == 0) continue;
+            materials.merge(symbol.toLowerCase(Locale.ROOT), required, Integer::sum);
+        }
+        return materials;
     }
 
     /** An engineering grade, 1 to 5, or null. */

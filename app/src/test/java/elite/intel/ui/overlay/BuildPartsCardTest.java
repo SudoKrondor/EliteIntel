@@ -36,7 +36,7 @@ class BuildPartsCardTest {
 
     @Test
     void eachStopHeadsItsPartsAndTheRestAreElsewhere() {
-        HudObjective objective = BuildPartsCard.card(list()).orElseThrow();
+        HudObjective objective = BuildPartsCard.card(list(), HudObjective.PRIORITY_STANDING).orElseThrow();
 
         assertEquals("BUILD PARTS", objective.title());
         assertEquals("CORE MINING", objective.subtitle());
@@ -54,7 +54,8 @@ class BuildPartsCardTest {
         assertTrue(card.bought("int_hyperdrive_size5_class5"), "the journal's lower-case symbol matches");
         assertFalse(card.bought("Int_Hyperdrive_Size5_Class5"), "one purchase ticks off one part");
         assertTrue(card.bought(SCOOP.symbol()));
-        assertTrue(card.currentObjective().isEmpty(), "every stop done: the trip is over, whatever is left elsewhere");
+        assertEquals(HudObjective.PRIORITY_BACKGROUND, card.currentObjective().orElseThrow().priority(),
+                "every stop done: the list stays for what is left elsewhere, behind every other card");
         assertTrue(card.isShowing());
         assertTrue(card.bought(GUARDIAN.symbol()));
 
@@ -68,33 +69,38 @@ class BuildPartsCardTest {
                 new Stop("Stronghold Carrier", "Sirius", List.of(FSD))), List.of());
 
         assertEquals(List.of("STOP 2", ""),
-                BuildPartsCard.card(list).orElseThrow().rows().stream().map(HudRow::label).toList());
+                BuildPartsCard.card(list, HudObjective.PRIORITY_STANDING).orElseThrow().rows().stream().map(HudRow::label).toList());
     }
 
     @Test
     void aLongListEndsInHowManyMoreThereAre() {
         List<Item> items = IntStream.range(0, 12).mapToObj(i -> new Item("Sym" + i, "Part " + i)).toList();
         HudObjective objective = BuildPartsCard.card(
-                new ShoppingList("Big", List.of(new Stop("Port", "Sol", items)), List.of())).orElseThrow();
+                new ShoppingList("Big", List.of(new Stop("Port", "Sol", items)), List.of()),
+                HudObjective.PRIORITY_STANDING).orElseThrow();
 
         assertEquals(BuildPartsCard.MAX_ROWS, objective.rows().size());
         assertEquals("+6 MORE", objective.rows().getLast().value());
     }
 
     @Test
-    void theListShowsOnlyOnTheTripToAStopOrAtOne() {
+    void theListStaysUntilClosedAndRanksStandingOnlyOnTheTripToAStopOrAtOne() {
         card.show(list());
-        assertTrue(card.currentObjective().isPresent());
+        assertEquals(HudObjective.PRIORITY_STANDING, card.currentObjective().orElseThrow().priority());
 
         destination = "Colonia";
-        assertTrue(card.currentObjective().isEmpty(), "off the trip, the cards below have the overlay");
+        assertEquals(HudObjective.PRIORITY_BACKGROUND, card.currentObjective().orElseThrow().priority(),
+                "off the trip, every other card has the overlay first");
         here = "sirius";
-        assertTrue(card.currentObjective().isPresent(), "docked at a stop, the list is what the commander reads");
+        assertEquals(HudObjective.PRIORITY_STANDING, card.currentObjective().orElseThrow().priority(),
+                "docked at a stop, the list is what the commander reads");
 
         destination = null;
         here = null;
+        assertEquals(HudObjective.PRIORITY_BACKGROUND, card.currentObjective().orElseThrow().priority());
+        assertTrue(card.bought(FSD.symbol()));
+        card.close();
         assertTrue(card.currentObjective().isEmpty());
-        assertTrue(card.bought(FSD.symbol()), "a purchase still ticks the hidden list");
     }
 
     @Test
