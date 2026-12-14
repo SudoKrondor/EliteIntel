@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 16,
+  "contributors": 17,
   "sets": [
     {
       "provider": {
@@ -1260,6 +1260,44 @@
     },
     {
       "provider": {
+        "system": "Kigana",
+        "systemAddress": 5031654855402,
+        "coords": [
+          -13.094,
+          -8.625,
+          118.563
+        ],
+        "factions": [],
+        "stations": [
+          "Bennett Orbital"
+        ]
+      },
+      "target": {
+        "system": "Jormbuti",
+        "systemAddress": 16063848785361,
+        "coords": [
+          -10.187,
+          -14.062,
+          112.688
+        ],
+        "factions": [
+          "Raiders of Jormbuti"
+        ]
+      },
+      "distanceLy": 8.52,
+      "stackDepth": 0,
+      "reporters": 1,
+      "lastSeen": "2026-12-14",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 3,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Kwekwaxawe",
         "systemAddress": 5070343382441,
         "coords": [
@@ -1373,7 +1411,7 @@
       "distanceLy": 7.93,
       "stackDepth": 3,
       "reporters": 1,
-      "lastSeen": "2026-12-12",
+      "lastSeen": "2026-12-14",
       "resourceSites": {
         "standard": 0,
         "low": 0,
@@ -1719,7 +1757,7 @@
       "distanceLy": 5.69,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-11-27",
+      "lastSeen": "2026-12-14",
       "resourceSites": {
         "standard": 0,
         "low": 5,
@@ -2395,6 +2433,46 @@
         "low": 3,
         "high": 3,
         "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Tian Di",
+        "systemAddress": 3107710866138,
+        "coords": [
+          98.844,
+          37.875,
+          43.438
+        ],
+        "factions": [
+          "Allied Tian Di First"
+        ],
+        "stations": [
+          "Hornblower Gateway"
+        ]
+      },
+      "target": {
+        "system": "Gurughna",
+        "systemAddress": 3382588773082,
+        "coords": [
+          97.313,
+          42.375,
+          39.594
+        ],
+        "factions": [
+          "Gurughna Gold Pirates"
+        ]
+      },
+      "distanceLy": 6.11,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-07",
+      "resourceSites": {
+        "standard": 0,
+        "low": 2,
+        "high": 1,
+        "hazardous": 5
       },
       "indexed": true
     },
