@@ -104,6 +104,19 @@ class FrameShiftBuildEngineeringTest {
     }
 
     @Test
+    void theReminderCountsTheSameBlueprintOnSeveralModulesRatherThanRepeatingIt() {
+        BuildEngineeringCard.Module beam = new BuildEngineeringCard.Module(null, "Hpt_BeamLaser", "Weapon_Efficient",
+                5, "special_thermal_vent", "Beam Laser: Efficient G5 + Thermal Vent");
+        BuildEngineeringCard.Module booster = new BuildEngineeringCard.Module(null, "Hpt_ShieldBooster",
+                "ShieldBooster_HeavyDuty", 5, null, "Shield Booster: Heavy duty G5");
+        BuildEngineeringCard.Stop stop = new BuildEngineeringCard.Stop("Broo Tarquin", "Muang", "Broo's Legacy", true,
+                List.of(beam, booster, beam, beam, beam));
+
+        assertEquals("4 Beam Laser modules: Efficient G5 + Thermal Vent, Shield Booster: Heavy duty G5",
+                FrameShiftBuildEngineering.blueprints(stop));
+    }
+
+    @Test
     void theCommandsAreOfferedOnlyWhileFrameShiftDeclaresTheTool() {
         FrameShiftLink link = FrameShiftLinkAccess.newLink();
         link.onMessage(text -> { }, """

@@ -99,11 +99,9 @@ final class FrameShiftBuildEngineering {
 
     /** Sets the reminder at {@code stop}'s base naming its blueprints, and plots the route unless the ship is there. */
     private static String remindAndRoute(String buildName, BuildEngineeringCard.Stop stop, String spoken) {
-        String blueprints = stop.modules().stream().map(BuildEngineeringCard.Module::label)
-                .collect(Collectors.joining(", "));
         ReminderManager.getInstance().setReminder(
                 StringUtls.localizedResponse("handler.frameshift.engineering.reminder", buildName,
-                        stop.engineer(), blueprints),
+                        stop.engineer(), blueprints(stop)),
                 stop.starSystem(), stop.station().isEmpty() ? null : stop.station(), null);
         if (stop.starSystem().equalsIgnoreCase(PlayerSession.getInstance().currentStarSystem())) return spoken;
         return new RoutePlotter().plotRouteAnd(spoken, stop.starSystem());
@@ -223,9 +221,33 @@ final class FrameShiftBuildEngineering {
         return String.join(" ", lines);
     }
 
+    /**
+     * What the reminder at {@code stop} names, in the plan's order: each blueprint once, and the same blueprint on
+     * several modules counted - "4 Beam Laser modules: Efficient G5 + Thermal Vent" - rather than said four times.
+     * Package-private and pure so it can be tested.
+     */
+    static String blueprints(BuildEngineeringCard.Stop stop) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        stop.modules().forEach(module -> counts.merge(module.label(), 1, Integer::sum));
+        return counts.entrySet().stream()
+                .map(entry -> entry.getValue() == 1 ? entry.getKey() : counted(entry.getKey(), entry.getValue()))
+                .collect(Collectors.joining(", "));
+    }
+
+    /** {@code count} modules sharing {@code label}, the module's name and its work apart as {@link #label} joins them. */
+    private static String counted(String label, int count) {
+        int split = label.indexOf(LABEL_SEPARATOR);
+        if (split < 0) return label;
+        return StringUtls.localizedResponse("handler.frameshift.engineering.sameBlueprint", String.valueOf(count),
+                label.substring(0, split), label.substring(split + LABEL_SEPARATOR.length()));
+    }
+
+    /** Between a module's name and its work in {@link #label}; {@link #counted} splits on it. */
+    private static final String LABEL_SEPARATOR = ": ";
+
     /** "Frame Shift Drive: Increased range G5 + Mass Manager". */
     static String label(EngineeringModule module) {
-        StringBuilder label = new StringBuilder(module.name()).append(": ").append(module.blueprintName())
+        StringBuilder label = new StringBuilder(module.name()).append(LABEL_SEPARATOR).append(module.blueprintName())
                 .append(" G").append(module.grade());
         if (module.experimentalName() != null) label.append(" + ").append(module.experimentalName());
         return label.toString();
