@@ -190,7 +190,7 @@ and a new ship purchased stay VEGA's on the journal side.
 
 The callouts subscribers say word for word (`EventNarrator`, never the LLM) name their station too:
 `EventNarrator.say(CrewStation.TACTICAL, ...)`. They bypass the speech gateway, so the router names the officer's
-voice itself. The XO calls out a target scan, a bounty, a crime, a cargo scan, a pirate's hail and a change of legal
+voice itself. The XO calls out a target scan, a bounty, a crime, a pirate's hail and a change of legal
 status; the navigator low fuel, the refuel plan, the jet-cone boost, touchdown, the carrier's arrival and welcome
 home; the quartermaster a sale and a market bought out. Low oxygen, low hull, glide, the SRV's lines, a reminder and
 the ship's introduction stay VEGA's: they are about the commander and the ship, not a station.
