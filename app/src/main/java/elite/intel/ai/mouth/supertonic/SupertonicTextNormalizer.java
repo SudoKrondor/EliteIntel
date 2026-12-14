@@ -375,9 +375,11 @@ final class SupertonicTextNormalizer {
 
     /**
      * Thousands groups, read as one whole number. A separator is grouping when nothing else can explain it:
-     * two or more groups ("1.234.567"), a fraction after the other separator ("1,234.5", "1.234,56"), or a
-     * comma in English, which never writes a decimal comma. A lone group elsewhere ("135,234", "0.001") is
-     * as likely a decimal and is left to the decimal passes.
+     * two or more groups ("1.234.567"), a fraction after the other separator ("1,234.5", "1.234,56"), or the
+     * separator the language never writes a decimal with: a comma in English, a dot in every other language
+     * ("1.000 crediti" is a thousand, not "uno"; Italian tester, 2026-12-14). Every other language here writes a
+     * decimal comma. A lone group after a zero ("0.001") cannot be thousands and is left to the decimal passes,
+     * and so is a lone comma group outside English ("135,234").
      */
     private static String groupedNumbersInWords(String text, Language language) {
         Matcher matcher = GROUPED_NUMBER.matcher(text);
@@ -388,7 +390,8 @@ final class SupertonicTextNormalizer {
             String fraction = matcher.group(4);
             int groupCount = groups.length() / ",234".length();
             boolean grouping = groupCount > 1 || fraction != null
-                    || (language == Language.EN && separator.equals(","));
+                    || (language == Language.EN && separator.equals(","))
+                    || (language != Language.EN && separator.equals(".") && !matcher.group(1).matches("[-−]?0"));
             if (!grouping) {
                 matcher.appendReplacement(result, Matcher.quoteReplacement(matcher.group()));
                 continue;

@@ -150,10 +150,14 @@ The `SourceDataLine` is opened once in
 
 A sentence is played as it renders: `generate` streams each piece sherpa makes through its callback, and every
 piece goes to the playback queue on its own, the first opening the stream and an empty closing entry ending it (the
-end tone, the handle's completion, the radio gate's release). Each piece is played as the model made it, its
-own silence before and after the speech included: the audio is changed only by the voice's EQ, volume and
-de-esser, and its pace by `TimeStretch`. Nothing is trimmed: from 2026-12-09 to 12-13 a trimmer cut each piece's
-silent edges to 15 ms to shorten the pauses, and it was taken out. Only the resampler runs across the pieces, one
+end tone, the handle's completion, the radio gate's release). A sentence's own silence before and after its speech
+is played as the model made it. Only the seams inside a sentence sherpa split (`max_len`) are shortened, by
+`PieceSeams`: sherpa cuts at the last space before the limit, mid-phrase, and each piece comes with a whole
+utterance's silence, so two pieces back to back made a 0.8-1.2 s gap (Italian testers, 2026-12-14). A seam is cut to
+120 ms; every chunk ends and starts in silence, faded over 5 ms, so the EQ and the stretch can run on each alone.
+Otherwise the audio is changed only by the voice's EQ, volume and de-esser, and its pace by `TimeStretch`. (From
+2026-12-09 to 12-13 a trimmer cut every piece's edges, the sentence's start and end included; it was taken out.)
+Only the resampler runs across the pieces, one
 per sentence, so its phase carries. Only a stream's last piece drains the line: a drain on every piece let the line run
 dry and was heard as a pause mid-sentence. The `GeneratedAudio` sherpa returns at the end is not played: its audio has already streamed.
 

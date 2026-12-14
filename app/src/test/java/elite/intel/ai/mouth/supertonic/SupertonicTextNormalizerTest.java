@@ -216,6 +216,29 @@ class SupertonicTextNormalizerTest {
     }
 
     @Test
+    void readsALoneDotGroupAsThousandsWhereTheDecimalIsAComma() {
+        assertEquals("Hai mille crediti.", SupertonicTextNormalizer.normalize("Hai 1.000 crediti.", Language.IT));
+        assertEquals("venti cinque mila", SupertonicTextNormalizer.normalize("25.000", Language.IT));
+        for (Language language : Language.values()) {
+            if (language == Language.EN || language == Language.IT) continue;
+            assertEquals(SupertonicTextNormalizer.normalize("1000", language),
+                    SupertonicTextNormalizer.normalize("1.000", language), language.name());
+        }
+    }
+
+    @Test
+    void aLoneGroupAfterZeroOrAfterACommaStaysADecimalWhereTheDecimalIsAComma() {
+        assertEquals("zero virgola zero zero uno", SupertonicTextNormalizer.normalize("0.001", Language.IT));
+        assertEquals("cento trenta cinque virgola due tre quattro",
+                SupertonicTextNormalizer.normalize("135,234", Language.IT));
+    }
+
+    @Test
+    void aLoneDotGroupStaysADecimalInEnglish() {
+        assertEquals("one point two three four", SupertonicTextNormalizer.normalize("1.234", Language.EN));
+    }
+
+    @Test
     void readsAFractionAfterTheOtherSeparatorAsGrouping() {
         assertEquals("one thousand two hundred thirty-four point five",
                 SupertonicTextNormalizer.normalize("1,234.5", Language.EN));

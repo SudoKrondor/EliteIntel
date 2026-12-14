@@ -110,9 +110,11 @@ public class SupertonicTTS extends SherpaOnnxTTS {
      * which also watches the pieces before the stretch ({@code onRawChunk}) and fixes the noise ({@code seed}); production
      * passes null for both.
      *
-     * <p>WHY nothing is cut from a piece: the model's own silence before and after its speech is part of the
-     * voice, and cutting it to shorten the pauses is not ours to do. The audio is changed only by the voice's EQ,
-     * volume and de-esser, and its pace by {@link TimeStretch}.
+     * <p>WHY only the seams are cut: the model's own silence at the start and end of a sentence is part of the
+     * voice, and cutting it is not ours to do. A sentence sherpa splits ({@link #MAX_CHUNK_LENGTH}) is another
+     * matter: each piece comes with a whole utterance's silence, and {@link PieceSeams} shortens the gap between two
+     * pieces to a word gap. Otherwise the audio is changed only by the voice's EQ, volume and de-esser, and its pace
+     * by {@link TimeStretch}.
      */
     GeneratedAudio synthesize(OfflineTts tts, String text, int sid, float speed, Language language,
                               Consumer<float[]> onChunk, Consumer<float[]> onRawChunk, Integer seed) {
@@ -133,6 +135,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         // sherpa running with an exception pending. The first failure is kept, later pieces are dropped, and it
         // is rethrown once sherpa has returned.
         AtomicReference<RuntimeException> failure = new AtomicReference<>();
+        PieceSeams seams = new PieceSeams(sampleRate);
         GeneratedAudio audio = tts.generateWithConfigAndCallback(text, genConfig, samples -> {
             if (failure.get() != null) {
                 return;
@@ -141,7 +144,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
                 if (onRawChunk != null) {
                     onRawChunk.accept(samples);
                 }
-                onChunk.accept(TimeStretch.speedUp(samples, sampleRate, rate));
+                play(seams.next(samples), sampleRate, rate, onChunk);
             } catch (RuntimeException e) {
                 failure.set(e);
             }
@@ -149,7 +152,14 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         if (failure.get() != null) {
             throw failure.get();
         }
+        play(seams.finish(), sampleRate, rate, onChunk);
         return audio;
+    }
+
+    private static void play(float[] samples, int sampleRate, double rate, Consumer<float[]> onChunk) {
+        if (samples.length > 0) {
+            onChunk.accept(TimeStretch.speedUp(samples, sampleRate, rate));
+        }
     }
 
     @Override

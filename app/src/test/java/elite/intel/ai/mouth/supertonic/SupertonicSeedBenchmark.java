@@ -49,7 +49,7 @@ import java.util.stream.IntStream;
  * <p>
  * Run with {@code ./gradlew app:supertonicSeedBenchmark}, options as {@code -P} properties (see that task in
  * {@code app/build.gradle}). Needs the Supertonic and Parakeet models in {@code distribution/}, no audio device.
- * Renders through the production path ({@link SupertonicTTS#synthesize}): normalizer, sentence split, trimmer,
+ * Renders through the production path ({@link SupertonicTTS#synthesize}): normalizer, sentence split, seams,
  * pace and {@code max_len} exactly as the app uses them.
  */
 final class SupertonicSeedBenchmark {
