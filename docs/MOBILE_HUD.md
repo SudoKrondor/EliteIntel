@@ -138,8 +138,12 @@ A strip along the bottom that stays in place across swipes:
   wrong, seeing what VEGA was actually sent is the quickest way to know why it answered as it did.
 - **No radio or NPC lines.** The overlay drops them too, in V2.0 (see [Related change](#related-change-no-radio-lines-on-the-overlay)).
 
-The newest line stays until another replaces it rather than fading, because the commander comes back to it. A few
-older lines show above it, dimmed.
+The newest line stays until another replaces it rather than fading, because the commander comes back to it. It is
+shown whole, taking as much of the strip as it needs (cut only if even the whole strip cannot hold it); older lines,
+dimmed and two lines each at most, fill what is left above it.
+
+A card's value never loses its end to "…" either: a long one ("Frame Shift Drive (SCO): Increased range G5 + Mass
+Manager") wraps onto up to three lines and its row grows to hold them.
 
 ### Standby
 

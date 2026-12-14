@@ -9,6 +9,7 @@ import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,12 +50,17 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import elite.intel.hud.R
 import elite.intel.hud.hud.HudPalette
@@ -81,6 +87,15 @@ import kotlin.math.roundToInt
 private val HEADER_HEIGHT = 74.dp
 private val ROW_HEIGHT = 46.dp
 private val SIDE = 18.dp
+
+/** A value wraps rather than lose its end: up to this many lines, its row growing to hold them. */
+private const val VALUE_MAX_LINES = 3
+
+/** Where a row's text starts: one line of [HudType.row], centred in a one-line row. */
+private val ROW_TEXT_TOP = (ROW_HEIGHT - 24.dp) / 2
+
+/** Older lines of the conversation keep this many lines each; the newest takes what it needs. */
+private const val OLDER_LINE_MAX_LINES = 2
 
 /** The frame and the separators: dimmer than the data, so the static lines are not what burns into an OLED. */
 private const val CHROME_ALPHA = 0.32f
@@ -234,15 +249,7 @@ private fun CardView(card: HudCard, live: Boolean, palette: HudPalette, arrival:
         reveal.snapTo(0f)
         reveal.animateTo(1f, tween(560, easing = LinearOutSlowInEasing))
     }
-    // The commander turned the overlay's page by voice: bring the same rows into view.
-    LaunchedEffect(card.page?.first) {
-        val first = card.page?.first ?: return@LaunchedEffect
-        // The first page keeps the card's title in view; later pages bring their first row to the top.
-        val target = if (first == 0) 0 else with(density) { (HEADER_HEIGHT + ROW_HEIGHT * first).roundToPx() }
-        scroll.animateScrollTo(target)
-    }
-
-    Box(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
             .drawWithContent {
@@ -260,6 +267,17 @@ private fun CardView(card: HudCard, live: Boolean, palette: HudPalette, arrival:
             }
             .verticalScroll(scroll)
     ) {
+        val width = constraints.maxWidth.toFloat()
+        val heights = remember(card.rows, width, density) {
+            card.rows.map { with(density) { rowHeight(measurer, it, width) } }
+        }
+        // The commander turned the overlay's page by voice: bring the same rows into view.
+        LaunchedEffect(card.page?.first) {
+            val first = card.page?.first ?: return@LaunchedEffect
+            // The first page keeps the card's title in view; later pages bring their first row to the top.
+            val target = if (first == 0) 0f else with(density) { HEADER_HEIGHT.toPx() } + heights.take(first).sum()
+            scroll.animateScrollTo(target.roundToInt())
+        }
         Column(Modifier.fillMaxWidth()) {
             Canvas(Modifier.fillMaxWidth().height(HEADER_HEIGHT)) {
                 drawHeader(measurer, card, live, liveLabel, palette, time.floatValue)
@@ -267,7 +285,8 @@ private fun CardView(card: HudCard, live: Boolean, palette: HudPalette, arrival:
             card.rows.forEachIndexed { index, row ->
                 // Keyed by place and label, so a row's animation stays with that row when the list changes.
                 key(index, row.label) {
-                    RowView(row, palette, appearDelayMs = 120 + index * 60, arrival = arrival)
+                    val height = with(density) { heights.getOrElse(index) { ROW_HEIGHT.toPx() }.toDp() }
+                    RowView(row, palette, height, appearDelayMs = 120 + index * 60, arrival = arrival)
                 }
             }
             Spacer(Modifier.height(24.dp))
@@ -309,11 +328,32 @@ private fun DrawScope.drawHeader(
 }
 
 /**
+ * A value row's value, laid out in the width its label leaves: right-aligned, wrapping onto up to
+ * [VALUE_MAX_LINES] lines, so a long one ("Frame Shift Drive (SCO): Increased range G5 + Mass Manager") is read whole.
+ */
+private fun Density.valueLayout(measurer: TextMeasurer, row: HudRow.Value, rowWidth: Float, color: Color): TextLayoutResult {
+    val width = rowWidth - 2 * SIDE.toPx()
+    // The value takes whatever the label leaves: a short label ("10.") leaves it nearly the whole row.
+    val labelWidth = if (row.label.isEmpty()) 0f
+    else measurer.layout(row.label, HudType.rowLabel, color, width * 0.45f).size.width.toFloat()
+    val valueWidth = width - labelWidth - if (labelWidth > 0f) 16.dp.toPx() else 0f
+    return measurer.layout(row.value, HudType.row.copy(textAlign = TextAlign.End), color, valueWidth, VALUE_MAX_LINES)
+}
+
+/** How tall a row is, in pixels: one line's row, and a line more for each line a value wraps onto. */
+private fun Density.rowHeight(measurer: TextMeasurer, row: HudRow, rowWidth: Float): Float {
+    val oneLine = ROW_HEIGHT.toPx()
+    if (row !is HudRow.Value || row.value.isEmpty()) return oneLine
+    val layout = valueLayout(measurer, row, rowWidth, Color.White)
+    return oneLine + (layout.size.height - layout.getLineBottom(0))
+}
+
+/**
  * One row, with its own animation: values roll to their new text, bars fill with a spark at the leading edge, a
  * track's stops light one after another, a row that turns WARN pulses once and a CRITICAL one keeps a slow pulse.
  */
 @Composable
-private fun RowView(row: HudRow, palette: HudPalette, appearDelayMs: Int, arrival: Int) {
+private fun RowView(row: HudRow, palette: HudPalette, height: Dp, appearDelayMs: Int, arrival: Int) {
     val measurer = rememberTextMeasurer()
     val time = LocalHudTime.current
 
@@ -366,13 +406,14 @@ private fun RowView(row: HudRow, palette: HudPalette, appearDelayMs: Int, arriva
         lit.animateTo(stops.size.toFloat(), tween(110 * stops.size, easing = LinearEasing))
     }
 
-    Canvas(Modifier.fillMaxWidth().height(ROW_HEIGHT)) {
+    Canvas(Modifier.fillMaxWidth().height(height)) {
         val left = SIDE.toPx()
         val right = size.width - left
         val width = right - left
         val labelColor = palette[PaletteRole.DISABLED].asColor()
         var valueColor = palette.of(row.state).asColor()
-        val textTop = (size.height - 24.dp.toPx()) / 2
+        // The label sits by the first line; a value that wraps carries on below it.
+        val textTop = ROW_TEXT_TOP.toPx()
 
         // A row in trouble: one pulse for WARN, a slow steady one for CRITICAL.
         val glow = when (row.state) {
@@ -390,20 +431,17 @@ private fun RowView(row: HudRow, palette: HudPalette, appearDelayMs: Int, arriva
         when (row) {
             is HudRow.Value -> {
                 text(measurer, row.label, HudType.rowLabel, labelColor, left, textTop + 2.dp.toPx(), maxWidth = width * 0.45f)
-                // The value takes whatever the label leaves: a short label ("10.") leaves it nearly the whole row.
-                val labelWidth = if (row.label.isEmpty()) 0f
-                else measurer.layout(row.label, HudType.rowLabel, labelColor, width * 0.45f).size.width.toFloat()
-                val valueWidth = width - labelWidth - if (labelWidth > 0f) 16.dp.toPx() else 0f
-                val travel = size.height * 0.45f
+                val travel = ROW_HEIGHT.toPx() * 0.45f
                 val r = roll.value
                 val old = oldValue
                 if (r < 1f && old != null) {
-                    text(measurer, old, HudType.row, valueColor.copy(alpha = valueColor.alpha * (1f - r)), right,
-                        textTop - travel * r, Anchor.END, maxWidth = valueWidth)
+                    val gone = valueLayout(measurer, row.copy(value = old), size.width,
+                        valueColor.copy(alpha = valueColor.alpha * (1f - r)))
+                    drawText(gone, topLeft = Offset(right - gone.size.width, textTop - travel * r))
                 }
                 clipRect(top = 0f, bottom = size.height) {
-                    text(measurer, row.value, HudType.row, valueColor.copy(alpha = valueColor.alpha * r), right,
-                        textTop + travel * (1f - r), Anchor.END, maxWidth = valueWidth)
+                    val shown = valueLayout(measurer, row, size.width, valueColor.copy(alpha = valueColor.alpha * r))
+                    drawText(shown, topLeft = Offset(right - shown.size.width, textTop + travel * (1f - r)))
                 }
             }
 
@@ -507,8 +545,8 @@ private fun PageDots(cards: List<HudCard>, live: String?, current: Int, palette:
 
 /**
  * The conversation, newest at the bottom. The newest line stays until another replaces it, because the commander comes
- * back to it; the older ones above it are dimmer, and their own words dimmer still than the ship's. A new line from
- * VEGA types in.
+ * back to it, and it is shown whole: it takes the room it needs, up to all of it, and the older lines above it - dimmer,
+ * and their own words dimmer still than the ship's - fill what is left. A new line from VEGA types in.
  */
 @Composable
 private fun Transcript(lines: List<HudLine>, palette: HudPalette, modifier: Modifier) {
@@ -526,17 +564,20 @@ private fun Transcript(lines: List<HudLine>, palette: HudPalette, modifier: Modi
     Canvas(modifier.padding(horizontal = SIDE, vertical = 8.dp)) {
         drawLine(palette[PaletteRole.DISABLED].asColor().copy(alpha = CHROME_ALPHA), Offset(0f, 0f),
             Offset(size.width, 0f), 1f)
+        val ceiling = 8.dp.toPx()
         var bottom = size.height
         for ((age, line) in lines.reversed().withIndex()) {
             val base = palette[if (line.speaker == Speaker.AI) PaletteRole.AI else PaletteRole.USER].asColor()
             val alpha = (if (age == 0) 1f else 0.5f) * (if (line.speaker == Speaker.USER) 0.75f else 1f)
             val color = base.copy(alpha = alpha)
             val style = HudType.transcript.glowing(color)
-            val maxLines = if (age == 0) 4 else 2
+            // The newest is cut only when even the whole panel cannot hold it.
+            val maxLines = if (age == 0) linesThatFit(measurer, annotated(line, color, line.text.length), style,
+                size.width, bottom - ceiling) else OLDER_LINE_MAX_LINES
             // The whole line sets the height, so the text does not jump as it types.
             val full = measurer.layout(annotated(line, color, line.text.length), style, size.width, maxLines)
             val top = bottom - full.size.height
-            if (top < 8.dp.toPx()) break
+            if (top < ceiling) break
             val shown = if (age == 0) typed.value.toInt().coerceIn(0, line.text.length) else line.text.length
             val layout = if (shown == line.text.length) full
             else measurer.layout(annotated(line, color, shown), style, size.width, maxLines)
@@ -544,6 +585,14 @@ private fun Transcript(lines: List<HudLine>, palette: HudPalette, modifier: Modi
             bottom = top - 6.dp.toPx()
         }
     }
+}
+
+/** How many lines of [text] fit in [height]: all of them when it fits, at least one. */
+private fun linesThatFit(measurer: TextMeasurer, text: AnnotatedString, style: TextStyle, width: Float, height: Float): Int {
+    val whole = measurer.layout(text, style, width, Int.MAX_VALUE)
+    var lines = whole.lineCount
+    while (lines > 1 && whole.getLineBottom(lines - 1) > height) lines--
+    return lines
 }
 
 private fun annotated(line: HudLine, color: Color, shown: Int): AnnotatedString = buildAnnotatedString {
