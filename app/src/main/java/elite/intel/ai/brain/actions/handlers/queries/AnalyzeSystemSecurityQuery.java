@@ -37,7 +37,7 @@ public class AnalyzeSystemSecurityQuery extends BaseQueryAnalyzer implements Int
                 
                 Data fields:
                 - starSystem: name of the star system
-                - security: security level (High, Medium, Low, Anarchy)
+                - security: security level (High, Medium, Low, or Anarchy - written Un-policed since game 4.5: no police)
                 - controllingFaction: the faction that controls the STAR SYSTEM. Null when we have not been told.
                 - stationFaction: the faction running the station we are docked at, which is often a different
                   one, and is null at a fleet carrier because a carrier has no faction

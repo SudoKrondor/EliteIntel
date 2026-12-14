@@ -173,8 +173,8 @@ public class ShipTargetedEvent extends BaseEvent {
 
     /**
      * Whether the target is a legal kill. Before 4.5.0.0 the journal said so in {@code LegalStatus} as
-     * {@code Wanted}. Since then a wanted ship is written as {@code Hunter} (the HUD shows "Warrant") and a
-     * clean one as {@code Unknown}. Frontier has not documented that vocabulary, so both words count, and so
+     * {@code Wanted}. Since then a wanted ship is written as {@code Hunter} and a clean one as {@code Unknown};
+     * the HUD labels a {@code Hunter} target either "Wanted" or "Warrant", and the journal does not say which. Frontier has not documented that vocabulary, so both words count, and so
      * does a bounty whatever the status says: a ship with a price on it is a legal kill. In 4.5 journals every
      * stage-3 {@code Hunter} carried a {@code GlobalBounty} and every {@code Unknown} none.
      */
