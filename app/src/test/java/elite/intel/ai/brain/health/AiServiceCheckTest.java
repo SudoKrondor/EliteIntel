@@ -127,6 +127,38 @@ class AiServiceCheckTest {
     }
 
     @Test
+    void somethingAnsweringTheLocalAddressWithoutAModelReplyIsNotConnected() {
+        // Support report C2ZKU4: the Address was LM Studio's bare server address. The test request got a 2xx, the
+        // check said "Connection successful", and every VEGA turn failed. The Address is never corrected - it may
+        // lead to a gateway - so the check judges what came back.
+        AiServiceVerdict verdict = check(local(GEMMA), ModelListing.Unknown::new,
+                new ScriptedGateway(wire -> wire.recordAnswered(Duration.ofMillis(20)), null)).run();
+
+        assertInstanceOf(AiServiceVerdict.LocalNoChatReply.class, verdict);
+        assertFalse(verdict.connected(), "the retry must keep running until a real reply comes");
+        assertFalse(verdict.isSetupGap(), "the commander does not know yet, so the check must speak");
+    }
+
+    @Test
+    void aLocalProbeThatTimesOutIsNotTakenForAnEmptyReply() {
+        // A commander turn answering in the same seconds fills the wire record, but the probe's own request never
+        // finished: that says nothing about what the Address answers.
+        ScriptedGateway silent = new ScriptedGateway(null);
+        health.recordAnswered(Duration.ofMillis(900));
+        AiServiceVerdict verdict = check(local(GEMMA), () -> new ModelListing.Listed(Set.of(GEMMA)), silent).run();
+
+        assertInstanceOf(AiServiceVerdict.Connected.class, verdict);
+    }
+
+    @Test
+    void aCloudAnswerWithoutTextStaysConnected() {
+        AiServiceVerdict verdict = check(cloud(ProviderEnum.OPENAI), () -> fail("cloud has no model list"),
+                new ScriptedGateway(wire -> wire.recordAnswered(Duration.ofSeconds(1)), null)).run();
+
+        assertInstanceOf(AiServiceVerdict.Connected.class, verdict);
+    }
+
+    @Test
     void anUnreachableCloudProviderIsNamed() {
         AiServiceVerdict verdict = check(cloud(ProviderEnum.MISTRAL), () -> fail("cloud has no model list"),
                 new ScriptedGateway(AiServiceHealth::recordUnreachable)).run();
@@ -215,12 +247,21 @@ class AiServiceCheckTest {
     private final class ScriptedGateway implements LlmGateway {
 
         private final Consumer<AiServiceHealth> onSend;
+        private final String reply;
         private final CompletableFuture<String> pending = new CompletableFuture<>();
         private int requests;
         private boolean closed;
 
         private ScriptedGateway(Consumer<AiServiceHealth> onSend) {
+            this(onSend, "OK");
+        }
+
+        /**
+         * @param reply the text the gateway hands back, {@code null} for an answer with no model text in it
+         */
+        private ScriptedGateway(Consumer<AiServiceHealth> onSend, String reply) {
             this.onSend = onSend;
+            this.reply = reply;
         }
 
         @Override
@@ -230,7 +271,7 @@ class AiServiceCheckTest {
                 return pending;
             }
             onSend.accept(health);
-            return CompletableFuture.completedFuture("OK");
+            return CompletableFuture.completedFuture(reply);
         }
 
         @Override

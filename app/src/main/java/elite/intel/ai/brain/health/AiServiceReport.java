@@ -24,6 +24,7 @@ public final class AiServiceReport {
             case AiServiceVerdict.LocalSetupUnfinished ignored -> say("localSetupUnfinished");
             case AiServiceVerdict.LocalHostNotRunning ignored -> say("localNotRunning");
             case AiServiceVerdict.LocalModelMissing ignored -> say("localModelMissing");
+            case AiServiceVerdict.LocalNoChatReply ignored -> say("localNoChatReply");
             case AiServiceVerdict.Unreachable unreachable -> say("unreachable", unreachable.service());
             case AiServiceVerdict.Refused refused -> refused(refused);
             case AiServiceVerdict.MistralNeedsFunding ignored -> MistralFundingRefusal.phrase();

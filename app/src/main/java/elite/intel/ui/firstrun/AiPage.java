@@ -84,6 +84,7 @@ final class AiPage extends JPanel implements FirstRunPage {
         size(keyField);
         size(providerCombo);
         size(addressField);
+        addressField.setToolTipText(getText("settings.ai.address.tooltip"));
         size(modelField);
         providerCombo.setSelectedItem(ProviderEnum.ANTHROPIC);
         providerCombo.addActionListener(e -> providerChanged());
@@ -449,6 +450,7 @@ final class AiPage extends JPanel implements FirstRunPage {
             case AiServiceVerdict.LocalSetupUnfinished ignored -> KeyTest.FAILED;
             case AiServiceVerdict.LocalHostNotRunning ignored -> KeyTest.FAILED;
             case AiServiceVerdict.LocalModelMissing ignored -> KeyTest.FAILED;
+            case AiServiceVerdict.LocalNoChatReply ignored -> KeyTest.FAILED;
         };
     }
 

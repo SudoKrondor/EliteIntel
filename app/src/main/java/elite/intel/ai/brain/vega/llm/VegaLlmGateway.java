@@ -342,11 +342,18 @@ public final class VegaLlmGateway implements LlmGateway {
             throw new CancellationException("LLM transport request was cancelled");
         }
         String trace = request.trace() != null ? request.trace() : VegaDiagnostics.SYSTEM;
+        // WHY the diagnostic: with no HTTP status it is the only record of what failed - refused, reset, timed out -
+        // and a support bundle cannot tell "the server is down" from "something else answers there" without it.
         VegaDiagnostics.debug(trace, "llm-http", "transport " + failure.kind()
-                + transportStatus(failure) + " -> SERVICE_UNAVAILABLE without protocol repair");
-        log.warn("LLM transport failed with {}{}; returning SERVICE_UNAVAILABLE without protocol repair",
-                failure.kind(), transportStatus(failure));
+                + transportStatus(failure) + transportDiagnostic(failure)
+                + " -> SERVICE_UNAVAILABLE without protocol repair");
+        log.warn("LLM transport failed with {}{}{}; returning SERVICE_UNAVAILABLE without protocol repair",
+                failure.kind(), transportStatus(failure), transportDiagnostic(failure));
         return UNAVAILABLE;
+    }
+
+    private static String transportDiagnostic(AiTransportResult.Failure failure) {
+        return failure.diagnostic().isBlank() ? "" : " (" + failure.diagnostic() + ")";
     }
 
     private static Defect transportDefect(AiTransportResult.Failure failure) {

@@ -1,9 +1,13 @@
 package elite.intel.ai.brain.vega.llm;
 
+import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonObject;
 import elite.intel.ai.brain.AiTransportResult;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.vega.model.llm.*;
+import elite.intel.eventbus.UiBus;
+import elite.intel.ui.event.AppLogDebugEvent;
+import elite.intel.ui.event.AppLogEvent;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -423,6 +427,48 @@ class VegaLlmGatewayTest {
         assertEquals(LlmResult.Status.SERVICE_UNAVAILABLE, result.status());
         assertFalse(result.isValid());
         assertEquals(4, sends.get()); // the initial send plus the whole ladder, and no protocol repair
+    }
+
+    /**
+     * Support report C2ZKU4: every turn ended "transport TRANSIENT -> SERVICE_UNAVAILABLE" with no HTTP status, and
+     * nothing said whether the connection was refused, reset or timed out. The transport's own diagnostic is that
+     * answer, so the diagnostics line that ends the turn must carry it.
+     */
+    @Test
+    void anUnavailableServiceLogsWhatTheTransportSawFail() throws Exception {
+        AiTransportResult refused = AiTransportResult.failure(
+                AiTransportResult.FailureKind.TRANSIENT, null, "Request failed: Connection refused");
+        LlmTransport transport = outcomeTransport(new AtomicInteger(), refused, refused, refused, refused);
+        VegaLlmGateway gateway = new VegaLlmGateway(
+                new ScriptedAdapter(calls("speak")), transport, Runnable::run);
+        LogLines log = new LogLines();
+        UiBus.register(log);
+        try {
+            gateway.submit(request(tool("speak"))).get();
+        } finally {
+            UiBus.unregister(log);
+        }
+
+        assertTrue(log.lines.stream().anyMatch(line -> line.contains("SERVICE_UNAVAILABLE")
+                        && line.contains("Request failed: Connection refused")),
+                "no line ending the turn names the cause: " + log.lines);
+    }
+
+    /**
+     * The SYSTEM LOG lines published while a test runs, from either channel.
+     */
+    public static final class LogLines {
+        private final List<String> lines = new CopyOnWriteArrayList<>();
+
+        @Subscribe
+        public void onLog(AppLogEvent event) {
+            lines.add(event.getData());
+        }
+
+        @Subscribe
+        public void onDebugLog(AppLogDebugEvent event) {
+            lines.add(event.getData());
+        }
     }
 
     @Test

@@ -138,13 +138,19 @@ public final class AiServiceCheck {
     private AiServiceVerdict probe(String service, Optional<ProviderEnum> cloudProvider) {
         boolean local = cloudProvider.isEmpty();
         Instant started = clock.instant();
-        sendTestRequest();
+        TestReply reply = sendTestRequest();
         AiServiceHealth.Snapshot wire = health.snapshot();
         if (!wire.exchangedSince(started)) {
             return new AiServiceVerdict.NoAnswer(service, probeTimeout);
         }
         return switch (wire.lastOutcome()) {
-            case ANSWERED -> new AiServiceVerdict.Connected(service, wire.typicalReplyTime(), false);
+            // WHY: a 2xx says only that something answered. A server can answer a path it does not serve with a
+            // 2xx and an error body, and support report C2ZKU4 heard "Connection successful" from a bare server
+            // address while every VEGA turn failed. Local only: a cloud provider's address is ours, not the
+            // commander's to get wrong.
+            case ANSWERED -> local && reply == TestReply.EMPTY
+                    ? new AiServiceVerdict.LocalNoChatReply()
+                    : new AiServiceVerdict.Connected(service, wire.typicalReplyTime(), false);
             case UNREACHABLE -> local
                     ? new AiServiceVerdict.LocalHostNotRunning()
                     : new AiServiceVerdict.Unreachable(service);
@@ -155,11 +161,30 @@ public final class AiServiceCheck {
         };
     }
 
-    private void sendTestRequest() {
+    /**
+     * What the test request itself got back, apart from what the wire recorded.
+     */
+    private enum TestReply {
+        /**
+         * The model's text.
+         */
+        TEXT,
+        /**
+         * The request finished, but its answer held no text a model wrote.
+         */
+        EMPTY,
+        /**
+         * The request did not finish: it timed out, failed or was interrupted.
+         */
+        NONE
+    }
+
+    private TestReply sendTestRequest() {
         try (LlmGateway gateway = gateways.get()) {
             CompletableFuture<String> reply = gateway.completePlainText(testRequest());
             try {
-                reply.get(probeTimeout.toMillis(), TimeUnit.MILLISECONDS);
+                String text = reply.get(probeTimeout.toMillis(), TimeUnit.MILLISECONDS);
+                return text == null || text.isBlank() ? TestReply.EMPTY : TestReply.TEXT;
             } catch (TimeoutException slow) {
                 reply.cancel(true);
             } catch (ExecutionException failed) {
@@ -168,6 +193,7 @@ public final class AiServiceCheck {
                 reply.cancel(true);
                 Thread.currentThread().interrupt();
             }
+            return TestReply.NONE;
         }
     }
 

@@ -58,6 +58,14 @@ public sealed interface AiServiceVerdict {
     }
 
     /**
+     * Something answered at the LM Studio Address, but its answer held no reply from the model: a server that is
+     * not a chat service, or one reached at the wrong path. The Address is used as the commander saved it - it may
+     * lead to a gateway or another server, so it is never corrected - and only what came back is judged.
+     */
+    record LocalNoChatReply() implements AiServiceVerdict {
+    }
+
+    /**
      * A cloud provider could not be reached at all.
      */
     record Unreachable(String service) implements AiServiceVerdict {

@@ -165,6 +165,8 @@ public class AiServicesPanel extends JPanel {
         localCol = transparentPanel(new GridBagLayout());
         GridBagConstraints gc = baseGbc();
         addressField = makeTextField();
+        // WHY a hint and no check: the Address may lead to a gateway or another server, so it is used as saved.
+        addressField.setToolTipText(getText("settings.ai.address.tooltip"));
         addLabel(localCol, getText("settings.ai.address"), gc, 0);
         addField(localCol, addressField, gc, 1, 1.0);
 
