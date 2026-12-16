@@ -70,6 +70,13 @@ Subscribed to `GameControllerBus` via `@Subscribe`. Serializes all sequences thr
 Nested sequences (a step's handler publishing another `GameInputSequenceEvent`) are detected via
 `workerThread` comparison and executed inline to avoid self-deadlock.
 
+**The hardpoints interlock.** Before each step the executor asks `HardpointsInterlock` whether it would run the
+hardpoints out inside a station's no-fire zone (`session.NoFireZone`, fed from the journal by
+`NoFireZoneSubscriber`: Status.json has no flag for it). Such a step - a tap, forced tap, hold or press of
+`DeployHardpointToggle` while the hardpoints are stowed - is skipped and VEGA says why
+(`speech.hardpointsBlockedInNoFireZone`); station security destroys a ship that deploys there. It sits here, under
+every caller, so a custom command or a misrouted one is stopped too. Retracting and releasing always pass.
+
 ### `KeyProcessor` (singleton)
 
 The low-level key dispatcher. Routes each key code to `NativeKeyInput` or `Robot`:
@@ -216,6 +223,7 @@ The authoritative registry of Elite Dangerous action names that EliteIntel comma
 | `GameInputSequenceEvent` | Public game input API; list of `GameInputStep`s |
 | `GameInputStep` | One semantic input step (BINDING_TAP, BINDING_FORCED_TAP, BINDING_HOLD, BINDING_DOWN, BINDING_UP, RAW_KEY, TEXT, DELAY, WAIT_UNTIL) |
 | `InputSequenceExecutor` | Serializes `GameInputSequenceEvent`s through one worker thread |
+| `HardpointsInterlock` | Refuses the hardpoints toggle with the hardpoints stowed inside a station's no-fire zone |
 | `KeyProcessor` | Low-level key dispatcher; routes to native or Robot |
 | `NativeKeyInput` | Platform key injection interface |
 | `WindowsNativeKeyInput` | `SendInput` (scan codes) via JNA |

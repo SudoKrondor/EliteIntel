@@ -8,6 +8,8 @@ import elite.intel.bindforge.io.BindingsMonitor;
 import elite.intel.bindforge.io.KeyBindingsParser;
 import elite.intel.eventbus.GameControllerBus;
 import elite.intel.eventbus.GameEventBus;
+import elite.intel.session.NoFireZone;
+import elite.intel.session.Status;
 import elite.intel.session.SystemSession;
 import elite.intel.util.StringUtls;
 import org.apache.logging.log4j.LogManager;
@@ -98,6 +100,13 @@ public class InputSequenceExecutor {
         for (GameInputStep step : event.getSteps()) {
             if (Thread.currentThread().isInterrupted()) {
                 return;
+            }
+            if (HardpointsInterlock.blocks(step, Status.getInstance().isHardpointsDeployed(),
+                    NoFireZone.getInstance().isInside())) {
+                log.warn("Refused to deploy hardpoints inside a station's no-fire zone");
+                GameEventBus.publish(new MissionCriticalAnnouncementEvent(
+                        StringUtls.localizedSpeech("speech.hardpointsBlockedInNoFireZone")));
+                continue;
             }
             boolean executed = executeStep(step);
             if (step.isInputProducing() && executed) {

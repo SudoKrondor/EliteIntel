@@ -7,6 +7,7 @@ import elite.intel.ai.hands.events.GameInputSequenceEvent;
 import elite.intel.ai.hands.events.GameInputStep;
 import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameControllerBus;
+import elite.intel.session.NoFireZone;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
 
@@ -33,10 +34,14 @@ public final class DeployHardpointsCommand implements IntelCommand {
         return ID;
     }
 
-    /** Hardpoints stay locked in a station's no-fire zone: not while docked. */
+    /**
+     * Not while docked, and not inside a station's no-fire zone, where security destroys a ship that runs its
+     * weapons out. Not offered there, so a misheard "landing gear" cannot land on it; the executor refuses
+     * the key there too ({@code HardpointsInterlock}) for every other way of pressing it.
+     */
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return status.isInMainShip() && !status.isDocked();
+        return status.isInMainShip() && !status.isDocked() && !NoFireZone.getInstance().isInside();
     }
 
     @Override
