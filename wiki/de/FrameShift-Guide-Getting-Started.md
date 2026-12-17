@@ -3,6 +3,8 @@
 Diese Seite führt dich vom Download zu einem einsatzbereiten [FrameShift Command](FrameShift-Command): installieren,
 mit deinem Spieljournal verbinden, im Menü zurechtfinden, aktuell halten und deine Daten sichern.
 
+[[youtube:36dxfPQ5I5Y]]
+
 ---
 
 ## Installieren

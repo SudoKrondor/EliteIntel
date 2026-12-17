@@ -3,6 +3,8 @@
 Esta página te lleva de la descarga a un [FrameShift Command](FrameShift-Command) que funciona: instalarlo,
 conectarlo al diario del juego, orientarte por el menú, mantenerlo al día y guardar tus datos a salvo.
 
+[[youtube:36dxfPQ5I5Y]]
+
 ---
 
 ## Instalación

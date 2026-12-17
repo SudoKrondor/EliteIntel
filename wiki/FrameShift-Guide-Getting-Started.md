@@ -3,6 +3,8 @@
 This page takes you from download to a working [FrameShift Command](FrameShift-Command): install it, connect it to
 your game journal, find your way around the menu, keep it up to date and keep your data safe.
 
+[[youtube:36dxfPQ5I5Y]]
+
 ---
 
 ## Install
