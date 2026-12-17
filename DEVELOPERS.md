@@ -25,15 +25,15 @@ These rules are not negotiable. A pull request that breaks any of them will be c
 
 ### 1. Branch and pull request target
 
-- **The target branch depends on the size of the change.** Base your branch on the target and open the PR against
-  it:
-  - **`V1.2`** (the shipped release's maintenance branch): **bug fixes and small features** - a new command, a new
-    search, a checkbox, a small UI fix.
-  - **`V2.0`** (the next release): **large features** - anything that needs a big refactor, a new screen, a new
-    engine or service, something the app downloads or installs, or an integration with another program.
-- Not sure which one? Ask on [Matrix](https://matrix.to/#/#krondor:matrix.org) before you start. A large feature
-  opened against `V1.2` will be closed.
-- Do **not** open pull requests against `master`. `master` holds the released build and only receives release merges.
+- **Open every pull request against `V2.1`.** Base your branch on `V2.1` and name it `V2.1-<topic>`.
+  - **`V2.0`** is the production release. It receives maintenance releases only: **bug fixes and very small
+    features**. Which changes also ship in a V2.0 maintenance release is the maintainer's decision.
+  - **`V2.1`** is the next release. **Major features** go there: anything that needs integration with
+    FrameShift Command 2.1.0, a big refactor, or a major UI change.
+- Not sure whether your change is a fix or a major feature? Ask on [Matrix](https://matrix.to/#/#krondor:matrix.org)
+  before you start.
+- Do **not** open pull requests against `master` or `V2.0`. `master` holds the released build and only receives
+  release merges.
 - Keep each pull request to one concern. Rebase onto the latest target branch before you request a review.
 
 ### 2. New features need agreement first
@@ -42,7 +42,8 @@ These rules are not negotiable. A pull request that breaks any of them will be c
   before you start
   work.** Explain the proposal on [Matrix](https://matrix.to/#/#krondor:matrix.org), or open a GitHub issue and link it from the PR.
 - Feature PRs that were not agreed in advance will be closed, however good the code is.
-- Bug fixes do not need prior agreement. They target `V1.2`, and the PR must say how to reproduce the bug.
+- Bug fixes do not need prior agreement. They target `V2.1` like every other PR, and the PR must say how to
+  reproduce the bug.
 
 ### 3. Cross-platform parity (Windows and Linux)
 
@@ -111,7 +112,7 @@ These rules are not negotiable. A pull request that breaks any of them will be c
 
 ### 11. Pull request checklist
 
-- [ ] Branched from and targeting `V1.2` (bug fix or small feature) or `V2.0` (large feature)
+- [ ] Branched from and targeting `V2.1`
 - [ ] Feature agreed with the maintainer (link the Matrix discussion or issue), or it is a bug fix with repro steps
 - [ ] Builds and runs on Windows **and** Linux
 - [ ] No extra installation steps for users
@@ -142,7 +143,7 @@ These rules are not negotiable. A pull request that breaks any of them will be c
 ```bash
 git clone https://github.com/<your-fork>/EliteIntel.git
 cd EliteIntel
-git checkout V1.2    # or V2.0 for a large feature
+git checkout V2.1
 ```
 
 ### Build
@@ -293,8 +294,8 @@ SQLite via JDBI 3 + HikariCP, with versioned migrations in `app/src/main/resourc
   `db-migration/commander/`. A table lives in exactly one of them.
 - Migrations run automatically at startup in filename order (`DatabaseMigrator`), which is how an update reaches each installed database.
 - **Never edit an existing migration
-  file.** Add a new one. Name it with the next free number in the current release's band: the first two digits are the release (`11XXX` = V1.1, `12XXX` = V1.2, `20XXX` = V2.0), so a migration on `V1.2` takes the next free `12XXX` number and one on `V2.0` the next free `20XXX` number. The file name is `<number>__<short_description>.sql` (two underscores), for example
-  `12003__hud_card_order.sql`. Shared-database migrations go in `db-migration/`, and commander-database migrations go in
+  file.** Add a new one. Name it with the next free number in the current release's band: the first two digits are the release (`11XXX` = V1.1, `12XXX` = V1.2, `20XXX` = V2.0, `21XXX` = V2.1), so a migration on `V2.1` takes the next free `21XXX` number. The file name is `<number>__<short_description>.sql` (two underscores), for example
+  `21000__hud_card_order.sql`. Shared-database migrations go in `db-migration/`, and commander-database migrations go in
   `db-migration/commander/`. Older files numbered before this rule (`000XX`, `010XX`) keep their names.
 - **No semicolon inside a migration's comments.** The migrator splits statements before it strips comments.
 - Callers go through a **manager** (`MaterialManager`, `ReminderManager`, ...), never a DAO directly.
@@ -303,7 +304,7 @@ SQLite via JDBI 3 + HikariCP, with versioned migrations in `app/src/main/resourc
 
 ## Licensing
 
-The project is released under CC0 1.0 Universal; see `LICENSE`. Third-party components keep their own licenses and must be listed in `distribution/THIRD_PARTY_NOTICES.md` when distribution requires it. Any dependency you add must have a license that allows redistribution in the installer.
+The project is released under the GNU General Public License, version 3 or later; see `LICENSE`. Versions up to and including V1.2 were released under the MIT License. Third-party components keep their own licenses and must be listed in `distribution/THIRD_PARTY_NOTICES.md` when distribution requires it. Any dependency you add must have a license that allows redistribution in the installer.
 
 ## IDE Note: unused-declaration false positives
 

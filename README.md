@@ -44,6 +44,10 @@ Elite Intel is open source, and bug reports, feature requests and pull requests 
 event-driven, modular codebase. Read [DEVELOPERS.md](DEVELOPERS.md) for the architecture and
 [CODING_STANDARD.md](CODING_STANDARD.md) for the conventions. Every PR is reviewed.
 
+**Open pull requests against the `V2.1` branch.** V2.0 is the production release and receives maintenance
+releases only (bug fixes and very small features). Major features, such as integration with FrameShift Command
+2.1.0, big refactoring or major UI changes, go into V2.1.
+
 ## Community and Support
 
 Report bugs on [GitHub Issues](https://github.com/stone-alex/EliteIntel/issues), or join us on
