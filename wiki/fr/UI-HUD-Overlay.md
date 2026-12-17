@@ -59,7 +59,7 @@ ordre :
 
 La carte **itinéraire tracé** prend un titre plus précis quand Vega a déterminé la destination pour
 vous et que la route y mène toujours : **MARCHAND DE MATÉRIAUX**, **COURTIER EN TECHNOLOGIE**,
-**AGENTS INTERSTELLAIRES**, **VISTA GENOMICS**, **RAVITAILLEMENT**, **ÉQUIPEMENT** ou **CHANTIER NAVAL**, avec la
+**RECORD CLEANER**, **VISTA GENOMICS**, **RAVITAILLEMENT**, **ÉQUIPEMENT** ou **CHANTIER NAVAL**, avec la
 station et le type. Un tracé ailleurs efface ce détail, donc une vieille course ne peut jamais
 s'accaparer la carte.
 

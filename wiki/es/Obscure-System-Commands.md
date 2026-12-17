@@ -68,7 +68,7 @@ superficie. No traza rutas a un sistema que nombras en voz alta — ver
   cono* en la [pestaña Comandante](UI-Commander-Tab).
 - **Comerciantes e intermediarios**: *«Buscar comerciante de materiales sin procesar /
   codificados / fabricados»*, *«buscar intermediario tecnológico humano / guardian»*, *«buscar
-  Vista Genomics más cercano»*, *«buscar factores interestelares más cercanos.»* Vega traza la ruta
+  Vista Genomics más cercano»*, *«buscar el Record Cleaner más cercano.»* Vega traza la ruta
   y deja un recordatorio con la estación; al llegar, pregunta *«¿cuál era el recordatorio?»*
 - **Materiales en bruto**: *«¿Dónde encuentro telurio?»* Vega te envía al brain tree guardián más
   cercano que lo dé en un radio de 500 años luz, porque los brain trees son los que más rinden. Si no hay

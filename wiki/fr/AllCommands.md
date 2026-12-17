@@ -228,7 +228,8 @@ l'[overlay HUD](UI-HUD-Overlay).
 - *« Trouve un marchand de matériaux bruts / de données codées / de matériaux manufacturés »*
 - *« Trouve un courtier de technologies humaines / gardiennes »*
 - *« Trouve Vista Genomics le plus proche »*
-- *« Trouve l'Interstellar Factor le plus proche »* / *« où payer mes amendes »*
+- *« Trouve le Record Cleaner le plus proche »* / *« où payer ma prime »* — un Record Cleaner, dans un port
+  anarchique, pour les primes élevées et la notoriété. Les amendes et les petites primes se paient au contact administratif de n'importe quelle station.
 - *« Trouve une station de ravitaillement »*
 - *« Trouve le porte-vaisseau le plus proche »*
 - *« Où trouver du tellure ? »* / *« où farmer du fer dans un rayon de 50 années-lumière ? »* — le

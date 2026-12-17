@@ -59,7 +59,7 @@ Reihenfolge:
 
 Die Karte **geplante Route** bekommt einen genaueren Titel, wenn Vega das Ziel für dich ermittelt
 hat und die Route noch dorthin führt: **MATERIALHÄNDLER**, **TECHNOLOGIEHÄNDLER**,
-**INTERSTELLARE FAKTOREN**, **VISTA GENOMICS**, **AUFTANKEN**, **AUSRÜSTUNG** oder **WERFT**, ergänzt um
+**RECORD CLEANER**, **VISTA GENOMICS**, **AUFTANKEN**, **AUSRÜSTUNG** oder **WERFT**, ergänzt um
 Station und Typ. Ein Plot woandershin löscht dieses Detail, sodass ein alter Auftrag die Karte nie
 an sich reißen kann.
 

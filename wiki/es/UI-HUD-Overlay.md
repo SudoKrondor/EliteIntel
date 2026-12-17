@@ -56,8 +56,8 @@ El trabajo que aceptaste siempre gana al que la app propone, en este orden:
 | 3 | **RUTA TRAZADA** | Hay una ruta fijada — destino, siguiente sistema, saltos restantes |
 
 La tarjeta de **ruta trazada** toma un título más concreto cuando Vega calculó el destino por ti y
-la ruta sigue yendo allí: **COMERCIANTE DE MATERIALES**, **CORREDOR TECNOLÓGICO**, **FACTORES
-INTERESTELARES**, **VISTA GENOMICS**, **REPOSTAJE**, **EQUIPAMIENTO** o **ASTILLERO**, con la estación y el tipo
+la ruta sigue yendo allí: **COMERCIANTE DE MATERIALES**, **CORREDOR TECNOLÓGICO**, **RECORD
+CLEANER**, **VISTA GENOMICS**, **REPOSTAJE**, **EQUIPAMIENTO** o **ASTILLERO**, con la estación y el tipo
 añadidos. Trazar a otro sitio borra ese detalle, así que un encargo viejo nunca puede adueñarse de
 la tarjeta.
 

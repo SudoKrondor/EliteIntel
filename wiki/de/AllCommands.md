@@ -228,7 +228,8 @@ Jeder *Finde*-Befehl plottet eine Route zum Gefundenen und zeigt es im
   finden“*
 - *„Human Tech Broker finden“* / *„Guardian Tech Broker finden“*
 - *„Nächste Vista Genomics finden“*
-- *„Nächsten Interstellar Factor finden“* / *„wo kann ich mein Kopfgeld abbezahlen“*
+- *„Nächsten Record Cleaner finden“* / *„wo kann ich mein Kopfgeld abbezahlen“* — ein Record Cleaner in einem
+  Anarchie-Hafen, für hohe Kopfgelder und Notorietät. Bußgelder und kleine Kopfgelder zahlst du an jeder Station beim Admin-Kontakt.
 - *„Tankstelle finden“* / *„ich brauche Treibstoff“*
 - *„Nächsten Fleet Carrier finden“*
 - *„Wo finde ich Tellur?“* / *„wo kann ich Eisen innerhalb von 50 Lichtjahren farmen?“* — der nächste

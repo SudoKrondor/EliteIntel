@@ -221,7 +221,8 @@ Every *find* command plots a route to what it finds, and puts it on the
 - *"Find raw / encoded / manufactured material trader"*
 - *"Find human / guardian tech broker"*
 - *"Find nearest Vista Genomics"*
-- *"Find nearest interstellar factor"* / *"where can I pay off my bounty?"*
+- *"Find nearest record cleaner"* / *"where can I clear my notoriety?"* — a Record Cleaner, in an anarchy
+  port, for high bounties and notoriety. Fines and small bounties are paid at any station's Admin Contact.
 - *"Find a fuel station"* / *"I need fuel"*
 - *"Find nearest fleet carrier"*
 - *"Where can I find tellurium?"* / *"where can I farm iron within 50 light years?"* — the nearest

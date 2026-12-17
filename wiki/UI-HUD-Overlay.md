@@ -57,8 +57,8 @@ Work you committed to always beats work the app volunteered, in this order:
 | 3 | **PLOTTED ROUTE** | A route is set — destination, next system, jumps remaining |
 
 The **plotted route** card takes a more specific title when Vega worked out the destination for
-you and the route still goes there: **MATERIAL TRADER**, **TECHNOLOGY BROKER**, **INTERSTELLAR
-FACTORS**, **VISTA GENOMICS**, **REFUEL**, **OUTFITTING** or **SHIPYARD**, with the station and type added. A
+you and the route still goes there: **MATERIAL TRADER**, **TECHNOLOGY BROKER**, **RECORD
+CLEANER**, **VISTA GENOMICS**, **REFUEL**, **OUTFITTING** or **SHIPYARD**, with the station and type added. A
 plot somewhere else clears that detail, so an old errand can never claim the card.
 
 The **mission** card features the mission whose destination is the end of your plotted route;

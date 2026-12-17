@@ -226,7 +226,8 @@ Cada orden de *buscar* traza una ruta a lo que encuentra y lo pone en el
 - *«Buscar comerciante de materiales sin procesar / codificados / fabricados»*
 - *«Buscar intermediario tecnológico humano / guardian»*
 - *«Buscar Vista Genomics más cercano»*
-- *«Buscar factores interestelares más cercanos»* — para pagar tus multas y recompensas.
+- *«Buscar el Record Cleaner más cercano»* — en un puerto anárquico, para borrar recompensas altas y notoriedad.
+  Las multas y las recompensas pequeñas se pagan en el contacto administrativo de cualquier estación.
 - *«Buscar estación de combustible»* / *«necesito combustible»*
 - *«Buscar fleet carrier más cercano»*
 - *«¿Dónde encuentro telurio?»* / *«¿dónde farmear hierro en un radio de 50 años luz?»* — el brain tree
