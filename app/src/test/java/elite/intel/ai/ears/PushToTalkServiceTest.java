@@ -18,6 +18,7 @@ import org.junit.jupiter.api.*;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
 
@@ -259,7 +260,8 @@ class PushToTalkServiceTest {
         ui.clear();
 
         DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 0, true));
-        // The settings are read per event, so a mapping made now catches only the marker press behind it.
+        // The settings are read per event, so the mapping is made only once the unmapped press was handled.
+        drainDeviceBus();
         SystemSession.getInstance().setPushToTalkMouseButton(3);
         DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 3, true));
         assertTrue(eventually(() -> ui.sawGate(true)));
@@ -316,6 +318,8 @@ class PushToTalkServiceTest {
         ui.clear();
 
         DeviceBus.publish(new RemotePushToTalkEvent(true));
+        // The setting is read per event, so push-to-talk comes back on only once the phone's press was handled.
+        drainDeviceBus();
         // The marker: push-to-talk on again, and a mouse press that must arrive behind the phone's.
         configure(true);
         DeviceBus.publish(new DeviceButtonEvent(DeviceService.MOUSE_DEVICE_ID, 3, true));
@@ -335,6 +339,44 @@ class PushToTalkServiceTest {
             Thread.onSpinWait();
         }
         return condition.getAsBoolean();
+    }
+
+    /**
+     * Returns once everything published on the device bus before the call has been dispatched. The bus runs on
+     * one thread, in order, so a marker reaching its subscriber means every earlier event reached the service.
+     * A test that changes a setting the service reads per event must drain first, or the change can overtake an
+     * event still queued.
+     */
+    private static void drainDeviceBus() {
+        DrainBarrier barrier = new DrainBarrier();
+        DeviceBus.register(barrier);
+        try {
+            DeviceBus.publish(new DrainMarker());
+            assertTrue(barrier.awaitDrained(), "the device bus drained");
+        } finally {
+            DeviceBus.unregister(barrier);
+        }
+    }
+
+    private record DrainMarker() {
+    }
+
+    private static final class DrainBarrier {
+        private final CountDownLatch drained = new CountDownLatch(1);
+
+        @Subscribe
+        public void onDrain(DrainMarker marker) {
+            drained.countDown();
+        }
+
+        boolean awaitDrained() {
+            try {
+                return drained.await(2, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
     }
 
     private static void configure(boolean enabled) {
