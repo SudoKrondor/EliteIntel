@@ -3,6 +3,7 @@ package elite.intel.db.managers;
 import elite.intel.db.dao.LocationDao;
 import elite.intel.db.util.Database;
 import elite.intel.eventbus.GameEventBus;
+import elite.intel.gameapi.StationName;
 import elite.intel.gameapi.gamestate.status_events.BioSurveyCompletedEvent;
 import elite.intel.gameapi.journal.ScanBodyClassifier;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -90,7 +91,7 @@ public class LocationManager {
         lock.lock();
         try {
             LocationDto stored = findByLocationName(locationName);
-            boolean sameSystem = stored != null && (stored.getSystemAddress() == 0 || stored.getSystemAddress() == systemAddress);
+            boolean sameSystem = stored != null && isOfSystem(stored, systemAddress);
             location = sameSystem ? stored : new LocationDto(bodyId, systemAddress);
             surveyWasComplete = location.isBioScansCompleted();
             mutator.accept(location);
@@ -104,6 +105,87 @@ public class LocationManager {
             GameEventBus.publish(new BioSurveyCompletedEvent(systemAddress, location.getBodyId(), location.isBioScansCompleted()));
         }
         return location;
+    }
+
+    /**
+     * {@link #updateNamedBody} for a station or carrier, after folding in its records under names it no longer
+     * has.
+     * <p>
+     * WHY: a record is keyed on its name, and a station's name changes while its MarketID does not - a
+     * commander buys a new name for a station they built, a construction site becomes the station it was
+     * building, a carrier changed callsign when the game still let one. Each name used to get a record of its
+     * own, and every reader that finds the station by MarketID got whichever SQLite returned first, usually the
+     * old name: a commander docked at "Phil Uranus" was told they were at "Bliss Prospect".
+     * <p>
+     * The name the journal gives now always wins, whichever is older to the rest of the galaxy. A renamed
+     * station keeps its old name for other commanders until the weekly server update, and their journal says
+     * so while it does; it is the name on the pad, so it is the right one for them too. The journal is read in
+     * order, so the last docking written is the newest.
+     * <p>
+     * What is folded: a record filed under the station's own name, with this MarketID, of a place - not a
+     * body. Older databases hold bodies stamped with the market of a station docked at there; those are left
+     * alone. A station's MarketID is unique, but a station's old record must be in its own system; a carrier
+     * moves, so its old record may be anywhere.
+     * <p>
+     * With no record under the new name in this system, the newest old one is refiled under it, in this system,
+     * the commander's fields included. With one, that record is kept as it is and the old ones are dropped. A
+     * record under the new name in another system is a namesake, not this station (the rule
+     * {@link #updateNamedBody} applies), so it does not count.
+     */
+    public LocationDto updateStation(long systemAddress, long marketId, String locationName, boolean fleetCarrier,
+                                     Consumer<LocationDto> mutator) {
+        // WHY one lock around the fold and the write: the fold may refile the very record the write then reads,
+        // and an approach is filed on a virtual thread of its own, so a docking can be filing the same station
+        // at the same moment. updateNamedBody takes the same (reentrant) lock again, and the only event it
+        // publishes is a body's survey flip, which a station never has.
+        ReentrantLock lock = lockFor(locationName);
+        lock.lock();
+        try {
+            foldFormerNames(systemAddress, marketId, locationName, fleetCarrier);
+            return updateNamedBody(systemAddress, marketId, locationName, mutator);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void foldFormerNames(long systemAddress, long marketId, String locationName, boolean fleetCarrier) {
+        Database.withDao(LocationDao.class, dao -> {
+            List<StationRow> former = dao.findAllByMarketId(marketId).stream()
+                    .filter(row -> !locationName.equals(row.getLocationName()))
+                    .map(StationRow::of)
+                    .filter(StationRow::isStationsOwnRecord)
+                    .filter(row -> fleetCarrier || isOfSystem(row.record(), systemAddress))
+                    .toList();
+            if (former.isEmpty()) return null;
+
+            int dropFrom = 0;
+            LocationDao.Location current = dao.findByLocationName(locationName);
+            if (current == null || !isOfSystem(StationRow.of(current).record(), systemAddress)) {
+                StationRow newest = former.getFirst();
+                LocationDto record = newest.record();
+                if (newest.name().equals(record.getPlanetName())) record.setPlanetName(locationName);
+                // WHY the docking's system: a carrier's old record is wherever it last was, and updateNamedBody
+                // would start afresh rather than adopt a record of another system.
+                record.setSystemAddress(systemAddress);
+                dao.refile(newest.name(), newest.row().getInGameId(), locationName,
+                        record.getStarName(), systemAddress, record.toJson());
+                dropFrom = 1;
+            }
+            for (StationRow row : former.subList(dropFrom, former.size())) {
+                dao.forget(row.name());
+            }
+            log.debug("Station {} filed under {}, its records as {} folded in", marketId, locationName,
+                    former.stream().map(StationRow::name).toList());
+            return null;
+        });
+    }
+
+    /**
+     * Whether a stored record is one of this system's. A record with no system yet belongs to whichever adopts
+     * it.
+     */
+    private static boolean isOfSystem(LocationDto stored, long systemAddress) {
+        return stored.getSystemAddress() == 0 || stored.getSystemAddress() == systemAddress;
     }
 
     /**
@@ -269,11 +351,20 @@ public class LocationManager {
     }
 
 
+    /**
+     * The station's own record, when more than one row carries its MarketID (see {@link StationRow#BEST_LAST}),
+     * or an empty record when none does.
+     * <p>
+     * WHY more than one: a database written before stations had records of their own still holds bodies
+     * stamped with the market of a station or carrier docked at there, and one written before renames were
+     * folded holds the station under a name it no longer has (see {@link #updateStation}).
+     */
     public LocationDto findByMarketId(long marketID) {
-        return Database.withDao(LocationDao.class, dao -> {
-            LocationDao.Location location = dao.findByMarketId(marketID);
-            return location == null ? new LocationDto(-1L, -1L) : GsonFactory.getGson().fromJson(location.getJson(), LocationDto.class);
-        });
+        return Database.withDao(LocationDao.class, dao -> dao.findAllByMarketId(marketID).stream()
+                .map(StationRow::of)
+                .max(StationRow.BEST_LAST)
+                .map(StationRow::record)
+                .orElseGet(() -> new LocationDto(-1L, -1L)));
     }
 
     public Collection<LocationDto> findAllBySystemAddress(long systemAddress) {
@@ -322,6 +413,97 @@ public class LocationManager {
                 .map(entity -> GsonFactory.getGson().fromJson(entity.getJson(), LocationDto.class))
                 .sorted(Comparator.comparingLong(LocationDto::getBodyId))
                 .collect(Collectors.toList()));
+    }
+
+    /**
+     * The stations on record in one system, one record each, fleet carriers left out: the list a commander means
+     * by "the stations here".
+     * <p>
+     * WHY not every row carrying a station name: a database written before stations had records of their own
+     * still holds bodies stamped with the station docked at there - Colonia's star carries Jaques Station - and
+     * one written before renames were folded holds a station under each name it had. A reader that listed them
+     * named one station twice. So the rows are taken one per MarketID, then one per name (a finished station and
+     * the construction site it was, included - see {@link StationName#matchKey}), the station's own record
+     * winning (see {@link StationRow#BEST_LAST}). Carriers are left out because the FSS counts them, and a
+     * carrier is in a system only until it jumps.
+     */
+    public List<LocationDto> findStationsInSystem(long systemAddress) {
+        return Database.withDao(LocationDao.class, dao -> {
+            Map<String, StationRow> byMarket = new LinkedHashMap<>();
+            for (LocationDao.Location row : dao.findAllBySystemAddress(systemAddress)) {
+                StationRow station = StationRow.of(row);
+                String name = station.record().getStationName();
+                if (name == null || name.isBlank() || isFleetCarrier(station.record())) continue;
+                long marketId = station.record().getMarketID();
+                String key = marketId != 0 ? "market " + marketId : "name " + StationName.matchKey(name);
+                byMarket.merge(key, station, StationRow::better);
+            }
+            Map<String, StationRow> byName = new LinkedHashMap<>();
+            for (StationRow station : byMarket.values()) {
+                byName.merge(StationName.matchKey(station.record().getStationName()), station, StationRow::better);
+            }
+            return byName.values().stream().map(StationRow::record).collect(Collectors.toList());
+        });
+    }
+
+    /**
+     * WHY the recorded type, not {@link LocationDto#getStationType}: that getter says "FleetCarrier" when the type
+     * is unknown, and a settlement known only from an approach has none yet - the approach never says what kind
+     * of port it is. Read through it, every such settlement was taken for a carrier and left out.
+     */
+    private static boolean isFleetCarrier(LocationDto record) {
+        return record.getLocationType() == LocationDto.LocationType.FLEET_CARRIER
+                || "FleetCarrier".equalsIgnoreCase(record.getRecordedStationType());
+    }
+
+    /**
+     * A row that may be a station's record, read, with its claim to be the station's own. Every reader that must
+     * pick that record out of several rows ranks them here, so they cannot disagree on which it is.
+     */
+    private record StationRow(LocationDao.Location row, LocationDto record) {
+
+        /**
+         * A place before a body, then the record filed under the station's own name, then the newer row.
+         * <p>
+         * WHY the id is the age: the table has no date, but the id is AUTOINCREMENT, which SQLite never reuses or
+         * lowers, and an update keeps it. So a higher id is a name first filed later - and a station's new name is
+         * always filed after its old one, a refile filing it afresh.
+         */
+        static final Comparator<StationRow> BEST_LAST = Comparator.comparing(StationRow::isPlace)
+                .thenComparing(StationRow::isUnderItsOwnName)
+                .thenComparingLong(station -> station.row().getId());
+
+        static StationRow of(LocationDao.Location row) {
+            return new StationRow(row, GsonFactory.getGson().fromJson(row.getJson(), LocationDto.class));
+        }
+
+        static StationRow better(StationRow one, StationRow other) {
+            return BEST_LAST.compare(one, other) >= 0 ? one : other;
+        }
+
+        String name() {
+            return row.getLocationName();
+        }
+
+        boolean isPlace() {
+            return record.getLocationType() == LocationDto.LocationType.STATION
+                    || record.getLocationType() == LocationDto.LocationType.FLEET_CARRIER;
+        }
+
+        /**
+         * Compared with the name as shown, which is the name a station is filed under: a colonisation ship's
+         * record holds "$EXT_PANEL_ColonisationShip; ..." and is filed under what follows the semicolon.
+         */
+        boolean isUnderItsOwnName() {
+            return name().equals(record.getStationName());
+        }
+
+        /**
+         * A station's or carrier's own record, not a body stamped with its market.
+         */
+        boolean isStationsOwnRecord() {
+            return isPlace() && isUnderItsOwnName();
+        }
     }
 
     public List<LocationDto> findStationsInCurrentStarSystem(long systemAddress) {

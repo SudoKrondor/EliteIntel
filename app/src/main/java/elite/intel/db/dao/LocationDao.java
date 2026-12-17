@@ -54,6 +54,35 @@ public interface LocationDao {
     @SqlUpdate("DELETE FROM location_visit WHERE locationName = :locationName")
     void deleteVisit(@Bind("locationName") String locationName);
 
+    @SqlUpdate("DELETE FROM main.location WHERE locationName = :locationName")
+    void deleteLocation(@Bind("locationName") String locationName);
+
+    /**
+     * Files a record under a new name and drops the old one, both halves at once, so a reader never sees the
+     * place twice or not at all. {@code json} is the record as read, the commander's fields laid over it.
+     * <p>
+     * WHY only the open commander's fields move: theirs is the only commander file attached. Another commander's
+     * visit row stays under the old name, so their flags for the place (home, our discovery, mapped) read as
+     * unset under the new one. Losing those is the price of one record per place; leaving the old name filed
+     * listed the station twice for every commander.
+     */
+    @Transaction
+    default void refile(String formerName, long inGameId, String locationName, String primaryStar, Long systemAddress, String json) {
+        save(inGameId, locationName, primaryStar, systemAddress, json);
+        forget(formerName);
+    }
+
+    /**
+     * Drops a record from the shared file and the open commander's. Another commander's file may keep a visit
+     * row under the name. Nothing reads it while no record has that name; should a place be filed under the
+     * name again, that commander's flags join it.
+     */
+    @Transaction
+    default void forget(String locationName) {
+        deleteLocation(locationName);
+        deleteVisit(locationName);
+    }
+
     // WHY primaryStar is updated on conflict: a row is keyed on its name and keeps that name for life, but a
     // carrier's row moves system with the carrier. Left out of the update, the column kept the system the row
     // was first saved in through every jump, so a lookup by system name found the carrier where it no longer was.
@@ -139,8 +168,12 @@ public interface LocationDao {
     List<Location> findAllBySystemAddress(@Bind("systemAddress") long systemAddress);
 
 
-    @SqlQuery(WITH_VISITS + "select * from location where json ->> '$.marketID' = :marketID")
-    Location findByMarketId(@Bind("marketID") long marketID);
+    /**
+     * Every row carrying this MarketID, newest first. Which of them is the station's own record is decided in
+     * {@code LocationManager}, the one place that ranks them.
+     */
+    @SqlQuery(WITH_VISITS + "select * from location where json ->> '$.marketID' = :marketID order by id desc")
+    List<Location> findAllByMarketId(@Bind("marketID") long marketID);
 
     @SqlQuery(WITH_VISITS + "select * from location where locationName = :locationName")
     Location findByLocationName(@Bind("locationName") String locationName);

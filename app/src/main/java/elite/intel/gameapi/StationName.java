@@ -1,5 +1,6 @@
 package elite.intel.gameapi;
 
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -26,7 +27,33 @@ public final class StationName {
      */
     private static final String PANEL_PREFIX = "EXT_PANEL_";
 
+    /**
+     * What the game puts before the name of a station still being built. Only the whole prefix, colon included,
+     * marks one: "Apara Construction" is a station's name, not a site.
+     */
+    private static final List<String> CONSTRUCTION_SITE_PREFIXES = List.of(
+            "planetary construction site:", "orbital construction site:");
+
     private StationName() {
+    }
+
+    /**
+     * The key two names of one station share: its {@link #display} name, case ignored, and without the
+     * construction-site prefix, so "Planetary Construction Site: Fra Industrial Foundry" matches Fra Industrial
+     * Foundry. For matching only, never to show.
+     * <p>
+     * WHY: a finished station drops the prefix, and its approach and docking say so at once, but the FSS goes
+     * on reporting the construction name. In one commander's journals it still did eleven days and a weekly
+     * server update after the station was built. Without this, a scan and a docking listed the station twice.
+     */
+    public static String matchKey(String raw) {
+        String name = display(raw);
+        if (name == null) return null;
+        String key = name.trim().toLowerCase(Locale.ROOT);
+        for (String prefix : CONSTRUCTION_SITE_PREFIXES) {
+            if (key.startsWith(prefix)) return key.substring(prefix.length()).trim();
+        }
+        return key;
     }
 
     /**

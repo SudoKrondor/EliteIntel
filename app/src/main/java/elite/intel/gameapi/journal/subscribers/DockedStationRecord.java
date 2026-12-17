@@ -115,12 +115,13 @@ public record DockedStationRecord(
     /**
      * Files the station under its own name. Only what this event actually carried is written: two thirds of
      * these events name no allegiance, and half the fields of a station are optional, so a blank is left as a
-     * blank rather than erasing what an earlier visit established.
+     * blank rather than erasing what an earlier visit established. A record of the station under a name it no
+     * longer has is folded into this one (see {@link LocationManager#updateStation}).
      */
     public void store() {
         if (marketId == 0 || !hasText(name) || !hasText(starSystem)) return;
 
-        LocationManager.getInstance().updateNamedBody(systemAddress, marketId, recordKey(), station -> {
+        LocationManager.getInstance().updateStation(systemAddress, marketId, recordKey(), isFleetCarrier(), station -> {
             station.setSystemAddress(systemAddress);
             station.setStarName(starSystem);
             station.setStationName(name);

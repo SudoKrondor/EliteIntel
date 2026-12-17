@@ -119,7 +119,8 @@ public class AnalyzePopulationQuery extends BaseQueryAnalyzer implements IntelQu
     }
 
     /**
-     * Every port the system is known to have: the ones on record from a docking or an approach, matched by name
+     * Every port the system is known to have, each once: the ones on record from a docking or an approach (one
+     * record per station, so a renamed one is not counted under both names), matched by name
      * to what the FSS reported, and the FSS's own that we never visited.
      */
     private List<SystemPort> portsOf(long systemAddress, LocationDto system) {
@@ -130,7 +131,7 @@ public class AnalyzePopulationQuery extends BaseQueryAnalyzer implements IntelQu
         }
 
         List<SystemPort> ports = new ArrayList<>();
-        for (LocationDto station : locationManager.findStationsInCurrentStarSystem(systemAddress)) {
+        for (LocationDto station : locationManager.findStationsInSystem(systemAddress)) {
             String name = station.getStationName();
             if (name == null || name.isBlank()) continue;
             FssSignalDto signal = signals.remove(key(name));
@@ -185,8 +186,12 @@ public class AnalyzePopulationQuery extends BaseQueryAnalyzer implements IntelQu
                 .mapToInt(SAASignalsFoundEvent.Signal::getCount).max().orElse(0);
     }
 
+    /**
+     * One station's names to the same key, a finished station and the construction site the FSS still calls it
+     * included (see {@link StationName#matchKey}).
+     */
     private static String key(String name) {
-        return name.trim().toLowerCase(Locale.ROOT);
+        return StationName.matchKey(name);
     }
 
     record DataDto(

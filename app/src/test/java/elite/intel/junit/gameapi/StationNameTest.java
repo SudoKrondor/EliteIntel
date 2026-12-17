@@ -89,4 +89,23 @@ class StationNameTest {
         assertEquals("Schroter's Progress", location.getStationName());
         assertTrue(location.isAtStation("Schroter's Progress"));
     }
+
+    @Test
+    void aConstructionSiteMatchesTheStationItBecomes() {
+        assertEquals(StationName.matchKey("Fra Industrial Foundry"),
+                StationName.matchKey("Planetary Construction Site: Fra Industrial Foundry"));
+        assertEquals(StationName.matchKey("Nakano's Folly"),
+                StationName.matchKey("Orbital Construction Site: Nakano's Folly"));
+    }
+
+    @Test
+    void aStationNamedConstructionIsNotASite() {
+        assertEquals("apara construction", StationName.matchKey("Apara Construction"));
+    }
+
+    @Test
+    void matchingIgnoresCaseAndTheColonisationShipSymbol() {
+        assertEquals("schroter's progress", StationName.matchKey("$EXT_PANEL_ColonisationShip; Schroter's Progress"));
+        assertEquals(StationName.matchKey("Bridges Depot"), StationName.matchKey("bridges depot"));
+    }
 }

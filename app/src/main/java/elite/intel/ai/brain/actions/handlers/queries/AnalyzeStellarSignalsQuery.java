@@ -5,6 +5,7 @@ import elite.intel.ai.brain.actions.handlers.queries.struct.AiDataStruct;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.SignalName;
+import elite.intel.gameapi.StationName;
 import elite.intel.gameapi.journal.events.FSSBodySignalsEvent;
 import elite.intel.gameapi.journal.events.SAASignalsFoundEvent;
 import elite.intel.gameapi.journal.events.dto.FssSignalDto;
@@ -87,17 +88,18 @@ public class AnalyzeStellarSignalsQuery extends BaseQueryAnalyzer implements Int
                 EXAMPLE IF COMMANDER ASKS FOR MINING SITES COMMANDER DOES NOT CARE ABOUT STATIONS OR POLITICAL ALLEGIANCE
                 """;
 
-        Collection<LocationDto> locations = locationManager.findAllBySystemAddress(
-                playerSession.currentSystemAddress());
+        long systemAddress = playerSession.currentSystemAddress();
+        Collection<LocationDto> locations = locationManager.findAllBySystemAddress(systemAddress);
+        List<LocationDto> stations = locationManager.findStationsInSystem(systemAddress);
 
         return process(
                 new AiDataStruct(
                         instructions,
                         new DataDto(
                                 extractSystemInfo(locations),
-                                extractStations(locations),
+                                extractStations(stations),
                                 aggregateSignals(locations),
-                                toDiscoveredSignals(locations)
+                                toDiscoveredSignals(locations, stationNames(stations))
                         )
                 ),
                 originalUserInput
@@ -132,10 +134,15 @@ public class AnalyzeStellarSignalsQuery extends BaseQueryAnalyzer implements Int
         );
     }
 
-    private List<ToYamlConvertable> extractStations(Collection<LocationDto> locations) {
+    /**
+     * WHY from {@link LocationManager#findStationsInSystem} rather than from the system's rows: the rows hold
+     * a station under every name it had, and older ones hold bodies stamped with the station docked at there,
+     * so reading every row with a station name listed one station twice.
+     */
+    static List<ToYamlConvertable> extractStations(List<LocationDto> stations) {
         List<ToYamlConvertable> result = new ArrayList<>();
-        for (LocationDto loc : locations) {
-            String name = loc.getStationName();
+        for (LocationDto loc : stations) {
+            String name = StationName.display(loc.getStationName());
             if (name == null || name.isBlank()) continue;
             result.add(new StationEntry(
                     name,
@@ -189,7 +196,22 @@ public class AnalyzeStellarSignalsQuery extends BaseQueryAnalyzer implements Int
         return result;
     }
 
-    private List<ToYamlConvertable> toDiscoveredSignals(Collection<LocationDto> locations) {
+    static Set<String> stationNames(List<LocationDto> stations) {
+        Set<String> names = new HashSet<>();
+        for (LocationDto station : stations) {
+            String key = StationName.matchKey(station.getStationName());
+            if (key != null && !key.isBlank()) names.add(key);
+        }
+        return names;
+    }
+
+    /**
+     * The FSS's signals, a station already listed under stations left out: the FSS reports every port by name,
+     * and the model given both lists named the station twice ("Bridges Depot" in each). A finished station the
+     * FSS still calls a construction site is the same station (see {@link StationName#matchKey}). A port the
+     * commander has never docked at is only here, so it stays.
+     */
+    static List<ToYamlConvertable> toDiscoveredSignals(Collection<LocationDto> locations, Set<String> listedStations) {
         List<ToYamlConvertable> named = new ArrayList<>();
         Map<String, Integer> typeCounts = new LinkedHashMap<>();
         Set<String> gameCodeSeen = new LinkedHashSet<>();
@@ -207,8 +229,13 @@ public class AnalyzeStellarSignalsQuery extends BaseQueryAnalyzer implements Int
             boolean isCarrier = "FleetCarrier".equalsIgnoreCase(type) || "SquadronCarrier".equalsIgnoreCase(type);
             boolean isGameCode = rawName != null && rawName.startsWith("$");
 
+            boolean listedAsStation = displayName != null
+                    && listedStations.contains(StationName.matchKey(displayName));
+
             if (isCarrier) {
                 typeCounts.merge(type, 1, Integer::sum);
+            } else if (listedAsStation) {
+                // already under stations
             } else if (isGameCode) {
                 if (displayName != null && !displayName.isBlank()) gameCodeSeen.add(displayName);
             } else if (displayName != null && !displayName.isBlank()) {
