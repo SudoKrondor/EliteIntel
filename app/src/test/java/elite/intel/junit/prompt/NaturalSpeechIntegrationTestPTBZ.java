@@ -1428,13 +1428,13 @@ public class NaturalSpeechIntegrationTestPTBZ {
     @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(265)
     @MethodSource
-    void findInterstellarFactor(String input) throws InterruptedException {
-        assertRouted(input, FindInterstellarFactorCommand.ID);
+    void findRecordCleaner(String input) throws InterruptedException {
+        assertRouted(input, FindRecordCleanerCommand.ID);
     }
 
-    static Stream<String> findInterstellarFactor() {
-        return Stream.of("encontrar o agente interestelar mais próximo", "encontrar onde pagar minha recompensa",
-                // how commanders actually refer to using a factor. Issue #91
+    static Stream<String> findRecordCleaner() {
+        return Stream.of("encontrar o record cleaner mais próximo", "onde posso apagar minha ficha criminal",
+                // how commanders actually refer to clearing their record. Issue #91
                 "onde posso limpar meu nome");
     }
 

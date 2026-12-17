@@ -42,11 +42,11 @@ class ObjectiveFactSourceTest {
         String longErrand = "x".repeat(FactLine.MAX_CHARS);
 
         String fact = ObjectiveFactSource.format("Deciat", "Farseer Inc",
-                ReminderContact.INTERSTELLAR_FACTORS, longErrand);
+                ReminderContact.RECORD_CLEANER, longErrand);
 
         assertTrue(fact.contains("Deciat"));
         assertTrue(fact.contains("Farseer Inc"));
-        assertTrue(fact.contains("see interstellar factors"));
+        assertTrue(fact.contains("see the record cleaner"));
         assertTrue(fact.length() <= FactLine.MAX_CHARS);
     }
 

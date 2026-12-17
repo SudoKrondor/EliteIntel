@@ -2268,14 +2268,14 @@ public class NaturalSpeechIntegrationTestUK {
     @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(451)
     @MethodSource
-    void findInterstellarFactor(String input) throws InterruptedException {
-        assertRouted(input, FindInterstellarFactorCommand.ID);
+    void findRecordCleaner(String input) throws InterruptedException {
+        assertRouted(input, FindRecordCleanerCommand.ID);
     }
 
-    static Stream<String> findInterstellarFactor() {
-        return Stream.of("знайди Interstellar Factors",
-                "де можна сплатити нагороду за мою голову",
-                "найближчі міжзоряні фактори");
+    static Stream<String> findRecordCleaner() {
+        return Stream.of("знайди record cleaner",
+                "де можна стерти мою кримінальну історію",
+                "найближчий record cleaner");
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")

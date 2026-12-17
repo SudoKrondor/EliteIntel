@@ -21,8 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * the possessive and the noun, all three.
  *
  * <p>WHY: this is the one fighter order that cannot be taken back. The fighter opens fire on whatever is
- * selected, and if that is a clean or allied ship the commander carries the bounty until they fly to an
- * Interstellar Factors contact and buy it off. Every other fighter order (recall, defend, hold fire, deploy)
+ * selected, and if that is a clean or allied ship the commander carries the bounty until they pay it off. Every other fighter order (recall, defend, hold fire, deploy)
  * is free to be guessed at; this one is not.
  *
  * <p>The failure this locks out was real. The group used to carry bare "attack", "fighter attack", "focus

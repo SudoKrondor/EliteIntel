@@ -1,8 +1,8 @@
 package elite.intel.gameapi.search.spansh.station;
 
 import elite.intel.gameapi.search.spansh.client.SpanshClient;
-import elite.intel.gameapi.search.spansh.station.interstellarfactors.InterstellarFactorsResultDto;
-import elite.intel.gameapi.search.spansh.station.interstellarfactors.InterstellarFactorsSearchCriteria;
+import elite.intel.gameapi.search.spansh.station.recordcleaner.RecordCleanerResultDto;
+import elite.intel.gameapi.search.spansh.station.recordcleaner.RecordCleanerSearchCriteria;
 import elite.intel.gameapi.search.spansh.station.marketstation.TradeStationSearchCriteria;
 import elite.intel.gameapi.search.spansh.station.marketstation.TradeStationSearchResultDto;
 import elite.intel.gameapi.search.spansh.station.traderandbroker.TraderAndBrokerSearchDto;
@@ -43,7 +43,7 @@ public class StationSearchClient extends SpanshClient {
         return GsonFactory.getGson().fromJson(performSearch(criteria), TradeStationSearchResultDto.class);
     }
 
-    public InterstellarFactorsResultDto searchInterstellarFactors(InterstellarFactorsSearchCriteria criteria) {
-        return GsonFactory.getGson().fromJson(performSearch(criteria.toJson()), InterstellarFactorsResultDto.class);
+    public RecordCleanerResultDto searchRecordCleaners(RecordCleanerSearchCriteria criteria) {
+        return GsonFactory.getGson().fromJson(performSearch(criteria.toJson()), RecordCleanerResultDto.class);
     }
 }

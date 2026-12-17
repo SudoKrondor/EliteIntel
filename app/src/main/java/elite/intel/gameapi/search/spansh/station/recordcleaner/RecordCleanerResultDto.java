@@ -1,4 +1,4 @@
-package elite.intel.gameapi.search.spansh.station.interstellarfactors;
+package elite.intel.gameapi.search.spansh.station.recordcleaner;
 
 import com.google.gson.annotations.SerializedName;
 import elite.intel.gameapi.gamestate.dtos.BaseJsonDto;
@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public class InterstellarFactorsResultDto extends BaseJsonDto implements ToJsonConvertible {
+public class RecordCleanerResultDto extends BaseJsonDto implements ToJsonConvertible {
 
     @SerializedName("count")
     private int count;

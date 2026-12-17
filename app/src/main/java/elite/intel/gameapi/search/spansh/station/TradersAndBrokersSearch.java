@@ -109,7 +109,7 @@ public class TradersAndBrokersSearch {
             return null;
         }
 
-        // WHY: same pad rule the trade route and Interstellar Factors searches apply - a large ship is
+        // WHY: same pad rule the trade route and Record Cleaner searches apply - a large ship is
         // only shown ports it can dock at, otherwise the route ends at an outpost it has to turn around
         // and leave, materials untraded.
         boolean requiresLargePad = ShipManager.getInstance().requireLargePad();

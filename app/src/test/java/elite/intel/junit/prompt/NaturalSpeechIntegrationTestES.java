@@ -2229,14 +2229,14 @@ public class NaturalSpeechIntegrationTestES {
     @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(451)
     @MethodSource
-    void findInterstellarFactor(String input) throws InterruptedException {
-        assertRouted(input, FindInterstellarFactorCommand.ID);
+    void findRecordCleaner(String input) throws InterruptedException {
+        assertRouted(input, FindRecordCleanerCommand.ID);
     }
 
-    static Stream<String> findInterstellarFactor() {
-        return Stream.of("busca factores interestelares",
-                "dónde puedo pagar mi recompensa",
-                "los factores interestelares más cercanos");
+    static Stream<String> findRecordCleaner() {
+        return Stream.of("busca un record cleaner",
+                "dónde puedo borrar mis antecedentes",
+                "el record cleaner más cercano");
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")

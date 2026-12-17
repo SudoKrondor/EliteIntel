@@ -34,7 +34,7 @@ final class SettlementServices {
             "outfitting", "outfitting",
             "materialtrader", "materialTrader",
             "techbroker", "techBroker",
-            "facilitator", "interstellarFactors",
+            "underworldcontact", "recordCleaner",
             "blackmarket", "blackMarket",
             "exploration", "cartographics",
             "vistagenomics", "vistaGenomics",

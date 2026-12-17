@@ -51,6 +51,19 @@ class SettlementServicesTest {
                 SettlementServices.describe(List.of("dock", "refuel", "materialtrader", "shipyard")));
     }
 
+    /**
+     * The Law &amp; Disorder update (4.5.0.0) replaced Interstellar Factors ({@code facilitator}) with the Record
+     * Cleaner, which the journal writes as {@code UnderworldContact} - mixed case, unlike its neighbours. The
+     * list is Owen Industrial Forge's, verbatim from an EDDN Docked event on 2026-12-16.
+     */
+    @Test
+    void theRecordCleanerIsNamedDespiteItsMixedCaseSymbol() {
+        assertEquals("Services include Record Cleaner.",
+                SettlementServices.describe(List.of("UnderworldContact", "autodock", "commodities", "contacts",
+                        "dock", "engineer", "flightcontroller", "missions", "missionsgenerated", "refuel", "repair",
+                        "shop", "stationMenu", "stationoperations")));
+    }
+
     @Test
     void aDockAndARefuelPadAreNotNews() {
         assertEquals("", SettlementServices.describe(List.of("dock", "refuel", "repair", "contacts")));

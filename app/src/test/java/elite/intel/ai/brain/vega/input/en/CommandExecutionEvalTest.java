@@ -68,7 +68,7 @@ class CommandExecutionEvalTest {
             new Case("where can I find tellurium", "find_where_to_collect_raw_material", "tellurium", false),
             new Case("find brain trees with polonium", "find_where_to_collect_raw_material", "polonium", false),
             new Case("where can I mine painite", "find_mining_site", "painite", false),
-            new Case("find nearest interstellar factor", "find_interstellar_factor", null, true),
+            new Case("find nearest record cleaner", "find_record_cleaner", null, true),
             new Case("find hunting grounds within 50 light years", "find_bounty_hunting_ground", "50", false),
             new Case("find pirate massacre missions within 80 light years", "find_pirate_massacre_missions", "80", false),
             new Case("navigate to active mission", "navigate_to_active_mission", null, false),

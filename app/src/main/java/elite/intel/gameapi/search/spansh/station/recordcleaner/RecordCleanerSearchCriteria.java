@@ -1,4 +1,4 @@
-package elite.intel.gameapi.search.spansh.station.interstellarfactors;
+package elite.intel.gameapi.search.spansh.station.recordcleaner;
 
 import com.google.gson.annotations.SerializedName;
 import elite.intel.gameapi.gamestate.dtos.BaseJsonDto;
@@ -8,7 +8,7 @@ import elite.intel.util.json.ToJsonConvertible;
 import java.util.Collections;
 import java.util.List;
 
-public class InterstellarFactorsSearchCriteria extends BaseJsonDto implements ToJsonConvertible {
+public class RecordCleanerSearchCriteria extends BaseJsonDto implements ToJsonConvertible {
 
     @SerializedName("filters")
     private Filters filters;
@@ -81,6 +81,21 @@ public class InterstellarFactorsSearchCriteria extends BaseJsonDto implements To
          */
         public void setLargePads(LargePads largePads) {
             this.largePads = largePads;
+        }
+    }
+
+    /**
+     * Sorts the search nearest-first, before Spansh cuts the page.
+     */
+    public static class DistanceSort {
+
+        @SerializedName("distance")
+        private final Ascending distance = new Ascending();
+
+        private static class Ascending {
+
+            @SerializedName("direction")
+            private final String direction = "asc";
         }
     }
 

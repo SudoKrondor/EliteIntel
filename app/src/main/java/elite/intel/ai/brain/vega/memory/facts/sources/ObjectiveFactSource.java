@@ -127,7 +127,7 @@ public final class ObjectiveFactSource implements MemoryFactSource {
             case MATERIAL_TRADER_ENCODED -> "see the encoded data trader";
             case TECHNOLOGY_BROKER_HUMAN -> "see the human technology broker";
             case TECHNOLOGY_BROKER_GUARDIAN -> "see the guardian technology broker";
-            case INTERSTELLAR_FACTORS -> "see interstellar factors";
+            case RECORD_CLEANER -> "see the record cleaner";
             case VISTA_GENOMICS -> "sell exobiology data at Vista Genomics";
             case REFUEL -> "refuel there";
             case OUTFITTING -> "buy a ship module at outfitting";

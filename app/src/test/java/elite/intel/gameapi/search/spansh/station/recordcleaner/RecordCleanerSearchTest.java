@@ -1,4 +1,4 @@
-package elite.intel.gameapi.search.spansh.station.interstellarfactors;
+package elite.intel.gameapi.search.spansh.station.recordcleaner;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -15,11 +15,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * emits under a different key, or with the wrong comparison, is silently ignored by the API and the commander
  * gets sent to an outpost their Cutter cannot dock at.
  */
-class InterstellarFactorsSearchTest {
+class RecordCleanerSearchTest {
 
     @Test
     void aLargeShipAsksForStationsWithALargePad() {
-        JsonObject filters = filtersOf(InterstellarFactorsSearch.buildCriteria(1, 2, 3, 100, 6000, true));
+        JsonObject filters = filtersOf(RecordCleanerSearch.buildCriteria(1, 2, 3, 100, 6000, true));
 
         assertTrue(filters.has("large_pads"), () -> "pad filter missing from " + filters);
         JsonObject largePads = filters.getAsJsonObject("large_pads");
@@ -32,7 +32,7 @@ class InterstellarFactorsSearchTest {
 
     @Test
     void aSmallShipLeavesThePadSizeUnconstrained() {
-        JsonObject filters = filtersOf(InterstellarFactorsSearch.buildCriteria(1, 2, 3, 100, 6000, false));
+        JsonObject filters = filtersOf(RecordCleanerSearch.buildCriteria(1, 2, 3, 100, 6000, false));
 
         assertFalse(filters.has("large_pads"),
                 () -> "a medium or small ship must still see outposts: " + filters);
@@ -40,16 +40,29 @@ class InterstellarFactorsSearchTest {
 
     @Test
     void thePadFilterDoesNotDisplaceTheServiceFilter() {
-        JsonObject filters = filtersOf(InterstellarFactorsSearch.buildCriteria(1, 2, 3, 100, 6000, true));
+        JsonObject filters = filtersOf(RecordCleanerSearch.buildCriteria(1, 2, 3, 100, 6000, true));
 
-        assertEquals(InterstellarFactorsSearch.INTERSTELLAR_FACTORS_CONTACT,
+        assertEquals(RecordCleanerSearch.RECORD_CLEANER,
                 filters.getAsJsonArray("services").get(0).getAsJsonObject()
                         .getAsJsonArray("name").get(0).getAsString());
         assertTrue(filters.has("distance"));
         assertTrue(filters.has("distance_to_arrival"));
     }
 
-    private static JsonObject filtersOf(InterstellarFactorsSearchCriteria criteria) {
+    /**
+     * The page is five results. Unsorted, Spansh fills it with any five matches in the radius, so "nearest" was
+     * really "somewhere within 100 ly" - measured live from Sol, 76/96/72 ly while the nearest was 48.
+     */
+    @Test
+    void theSearchAsksForTheNearestFirst() {
+        JsonObject body = JsonParser.parseString(
+                RecordCleanerSearch.buildCriteria(1, 2, 3, 100, 6000, false).toJson()).getAsJsonObject();
+
+        JsonObject sort = body.getAsJsonArray("sort").get(0).getAsJsonObject();
+        assertEquals("asc", sort.getAsJsonObject("distance").get("direction").getAsString());
+    }
+
+    private static JsonObject filtersOf(RecordCleanerSearchCriteria criteria) {
         return JsonParser.parseString(criteria.toJson()).getAsJsonObject().getAsJsonObject("filters");
     }
 }

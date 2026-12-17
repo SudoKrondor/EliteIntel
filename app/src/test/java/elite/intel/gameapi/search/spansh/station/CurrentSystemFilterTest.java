@@ -1,6 +1,6 @@
 package elite.intel.gameapi.search.spansh.station;
 
-import elite.intel.gameapi.search.spansh.station.interstellarfactors.InterstellarFactorsResultDto;
+import elite.intel.gameapi.search.spansh.station.recordcleaner.RecordCleanerResultDto;
 import elite.intel.gameapi.search.spansh.station.traderandbroker.TraderAndBrokerSearchDto;
 import elite.intel.gameapi.search.spansh.station.vista.VistaGenomicsLocationDto;
 import elite.intel.util.json.GsonFactory;
@@ -22,8 +22,8 @@ class CurrentSystemFilterTest {
         return GsonFactory.getGson().fromJson(json(station, system, distance), TraderAndBrokerSearchDto.Result.class);
     }
 
-    private static InterstellarFactorsResultDto.Result factors(String station, String system, double distance) {
-        return GsonFactory.getGson().fromJson(json(station, system, distance), InterstellarFactorsResultDto.Result.class);
+    private static RecordCleanerResultDto.Result cleaner(String station, String system, double distance) {
+        return GsonFactory.getGson().fromJson(json(station, system, distance), RecordCleanerResultDto.Result.class);
     }
 
     private static VistaGenomicsLocationDto.Result vista(String station, String system, double distance) {
@@ -62,11 +62,11 @@ class CurrentSystemFilterTest {
     }
 
     @Test
-    @DisplayName("interstellar factors hits are filtered the same way")
-    void filtersInterstellarFactors() {
-        List<InterstellarFactorsResultDto.Result> kept = CurrentSystemFilter.exclude(
-                List.of(factors("Ray Gateway", "Diaguandri", 0.0),
-                        factors("Ehrlich Terminal", "LHS 3447", 12.4)),
+    @DisplayName("record cleaner hits are filtered the same way")
+    void filtersRecordCleaners() {
+        List<RecordCleanerResultDto.Result> kept = CurrentSystemFilter.exclude(
+                List.of(cleaner("Ray Gateway", "Diaguandri", 0.0),
+                        cleaner("Ehrlich Terminal", "LHS 3447", 12.4)),
                 "Diaguandri");
 
         assertEquals(1, kept.size());

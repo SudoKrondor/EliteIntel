@@ -17,15 +17,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class BuiltInCommandsSearchTest {
 
     private static final List<ActionRow> ROWS = List.of(
-            ActionRow.of("find_interstellar_factors", "Find Interstellar Factors", "find interstellar factors"),
+            ActionRow.of("find_record_cleaner", "Find Record Cleaner", "find a record cleaner"),
             ActionRow.of("close_all_panels", "Close Panels", "close panels, close all panels"),
             ActionRow.of("deploy_hardpoints", "Deploy Hardpoints", "hardpoints, weapons out"),
             ActionRow.of("query_biome_analysis", "Biome Analysis", "analyse the biome"));
 
     @Test
     void aSearchMatchesTheDisplayName() {
-        assertEquals(List.of("Find Interstellar Factors"),
-                names(BuiltInCommandsTabPanel.matching(ROWS, "interstellar")));
+        assertEquals(List.of("Find Record Cleaner"),
+                names(BuiltInCommandsTabPanel.matching(ROWS, "cleaner")));
     }
 
     @Test
@@ -51,7 +51,7 @@ class BuiltInCommandsSearchTest {
     void aSearchNeverMatchesSomethingWithoutTheTypedText() {
         List<String> hits = names(BuiltInCommandsTabPanel.matching(ROWS, "find"));
 
-        assertEquals(List.of("Find Interstellar Factors"), hits);
+        assertEquals(List.of("Find Record Cleaner"), hits);
         assertFalse(hits.contains("Close Panels"));
     }
 

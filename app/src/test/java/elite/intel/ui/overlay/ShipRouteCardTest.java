@@ -199,12 +199,12 @@ class ShipRouteCardTest {
     }
 
     @Test
-    void interstellarFactorsHasNoTypeToReport() {
+    void aRecordCleanerHasNoTypeToReport() {
         HudObjective card = sourceWithErrand("Sol", "Sol", "Abraham Lincoln",
-                ReminderContact.INTERSTELLAR_FACTORS, "Sol").currentObjective().orElseThrow();
+                ReminderContact.RECORD_CLEANER, "Sol").currentObjective().orElseThrow();
 
-        assertEquals("INTERSTELLAR FACTORS", card.title());
-        assertFalse(labels(card).contains("TYPE"), "no flavour of interstellar factors to name");
+        assertEquals("RECORD CLEANER", card.title());
+        assertFalse(labels(card).contains("TYPE"), "no flavour of record cleaner to name");
         assertEquals("ABRAHAM LINCOLN", valueOf(card, "STATION"));
     }
 

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <ol>
  *   <li>a mission,</li>
  *   <li>a trade route,</li>
- *   <li>a calculated destination — a route plotted to a material trader, broker or interstellar factors,</li>
+ *   <li>a calculated destination — a route plotted to a material trader, broker or record cleaner,</li>
  *   <li>otherwise the plotted route.</li>
  * </ol>
  * With mining as a corner case above the last two: a mining target on a ship with a refinery, while not in

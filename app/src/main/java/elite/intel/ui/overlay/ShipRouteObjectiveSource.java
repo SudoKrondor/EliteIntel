@@ -19,7 +19,7 @@ import java.util.function.Supplier;
  * many jumps are left.
  * <p>
  * <b>The route is the card.</b> When the app worked the destination out itself (a material trader, a technology
- * broker, interstellar factors, Vista Genomics) it also left a standing reminder naming the port and the
+ * broker, a record cleaner, Vista Genomics) it also left a standing reminder naming the port and the
  * contact, and that detail is added here, but <em>only</em> when the route is actually plotted to that same
  * system. A reminder is cleared only on request, so an old one lingers in the database indefinitely; letting it
  * describe the card on its own meant a route set to Groombridge 34 was announced as a Sterope II trade errand
@@ -128,7 +128,7 @@ public class ShipRouteObjectiveSource implements HudObjectiveSource {
                     HudText.get("overlay.card.title.materialTrader");
             case TECHNOLOGY_BROKER_HUMAN, TECHNOLOGY_BROKER_GUARDIAN ->
                     HudText.get("overlay.card.title.technologyBroker");
-            case INTERSTELLAR_FACTORS -> HudText.get("overlay.card.title.interstellarFactors");
+            case RECORD_CLEANER -> HudText.get("overlay.card.title.recordCleaner");
             case VISTA_GENOMICS -> HudText.get("overlay.card.title.vistaGenomics");
             case REFUEL -> HudText.get("overlay.card.title.refuel");
             case OUTFITTING -> HudText.get("overlay.card.title.outfitting");
@@ -148,7 +148,7 @@ public class ShipRouteObjectiveSource implements HudObjectiveSource {
             case MATERIAL_TRADER_ENCODED -> Optional.of(HudText.get("overlay.card.value.materialEncoded"));
             case TECHNOLOGY_BROKER_HUMAN -> Optional.of(HudText.get("overlay.card.value.brokerHuman"));
             case TECHNOLOGY_BROKER_GUARDIAN -> Optional.of(HudText.get("overlay.card.value.brokerGuardian"));
-            case INTERSTELLAR_FACTORS, VISTA_GENOMICS, REFUEL, OUTFITTING, SHIPYARD -> Optional.empty();
+            case RECORD_CLEANER, VISTA_GENOMICS, REFUEL, OUTFITTING, SHIPYARD -> Optional.empty();
         };
     }
 
