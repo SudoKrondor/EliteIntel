@@ -4,7 +4,7 @@
 leave open while you fly. It starts and stops the AI stack, shows what Vega heard and said,
 reports the health of every subsystem, and opens the in-game overlay.
 
-![Vega tab](images/ui-tab-vega.png)
+![Vega tab](images/V2.0.png)
 
 The tab is laid out in four zones: the **Conversation** and **Diagnostics** logs down the left,
 **Quick Status** and **Shortcuts** in the right sidebar, and the **System Summary** telemetry

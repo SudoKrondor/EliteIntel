@@ -66,7 +66,7 @@ Oberflächenkoordinaten. Zu einem laut genannten System plottet sie nicht — si
   Neutronenstern“* — oder *Nächsten Neutronensprung beim Kegel-Boost automatisch plotten* im
   [Reiter Kommandant](UI-Commander-Tab) einschalten.
 - **Händler und Broker**: *„Rohmaterialhändler finden“*, *„Datenhändler finden“*, *„Human Tech
-  Broker finden“*, *„nächste Vista Genomics finden“*, *„nächsten Interstellar Factor finden.“* Vega
+  Broker finden“*, *„nächste Vista Genomics finden“*, *„nächsten Record Cleaner finden.“* Vega
   plottet die Route und hinterlässt eine Erinnerung mit der Station; frag bei Ankunft *„was war die
   Erinnerung?“*
 - **Rohmaterialien**: *„Wo finde ich Tellur?“* Vega schickt dich zum nächsten Guardian-Brain-Tree, der es

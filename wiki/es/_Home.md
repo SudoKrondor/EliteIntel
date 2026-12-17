@@ -2,13 +2,13 @@
 # Una línea "clave: valor". Traduce solo el texto a la derecha de los primeros dos puntos.
 # Marcado: **negrita**, *acento luminoso*, y | para un salto de línea.
 
-meta_title: Elite Intel 1.2: copiloto de IA por voz para Elite Dangerous, en Linux y Windows
+meta_title: Elite Intel 2.0: copiloto de IA por voz para Elite Dangerous, en Linux y Windows
 meta_description: Habla con tu nave. Elite Intel es un copiloto de IA controlado por voz para Elite Dangerous que funciona en tu propio hardware, en Linux y Windows. Gratis y de código abierto.
 
-hero_eyebrow: Versión 1.2 · para Elite Dangerous
+hero_eyebrow: Versión 2.0 · para Elite Dangerous
 hero_title: Habla con | tu *nave.*
 hero_lede: Elite Intel es un copiloto de IA que escucha, entiende y vuela el plan contigo. Di lo que quieres, con tus propias palabras. **Funciona en tu propio hardware, en Linux y Windows,** y nada tiene que salir de tu PC.
-hero_download: Descargar la 1.2
+hero_download: Descargar la 2.0
 hero_watch: Verlo volar
 hero_note: Gratis y de código abierto · Linux y Windows
 hero_install_link: Guía de instalación →
@@ -30,17 +30,15 @@ comms_brain: Cerebro
 comms_voice: Voz
 comms_local: Local
 
-fleet_eyebrow: La flota
+fleet_eyebrow: La flota 2.0
 fleet_title: Tres apps. *Una cabina.*
-fleet_lede: Elite Intel V1.2 ya está listo para volar. Elite Intel V2.0 llega muy pronto y trae dos compañeros: una pantalla de cabina en tu móvil y FrameShift Command para planificar en una pantalla mientras vuelas con la voz.
-soon_badge: Próximamente
-soon_more: Llega con la 2.0
+fleet_lede: Cada una funciona por sí sola. Úsalas juntas y planificas en una pantalla, vuelas con la voz y tienes tu misión en el móvil junto al monitor.
 chip_linux_short: Linux
 chip_open_source: Código abierto
 chip_android_version: Android 9+
 chip_display_only: Solo pantalla
-app_ei_alt: Elite Intel 1.2, la pestaña Vega
-app_ei_ver: Escritorio · v1.2
+app_ei_alt: Elite Intel 2.0, la pestaña Vega
+app_ei_ver: Escritorio · v2.0
 app_ei_text: La voz y las manos. Tu voz entra, una IA que conoce el juego, una voz que responde y una mano en tus controles.
 app_ei_more: Empezar →
 app_hud_alt: Elite Intel HUD en un móvil
@@ -79,8 +77,8 @@ cap4_title: Conoce la galaxia
 cap4_text: Mercados, rutas, exobiología, colonización y misiones de masacre de piratas, desde tus diarios más Spansh y EDSM.
 cap4_stat: Datos en vivo · Spansh · EDSM
 cap5_title: Overlay HUD
-cap5_text: Tarjetas de misión, ruta y lista de compra sobre el juego, en el naranja del propio juego. En tu monitor o en VR.
-cap5_stat: Monitor + VR
+cap5_text: Tarjetas de misión, ruta y lista de compra sobre el juego, en el naranja del propio juego. O en tu móvil.
+cap5_stat: Escritorio + móvil
 cap6_title: Tus reglas
 cap6_text: Todo sin conexión, todo en la nube o una mezcla. Sin cuenta con nosotros. Colores pensados para daltónicos por defecto, y temas para compartir.
 cap6_stat: Funciona sin conexión

@@ -43,6 +43,7 @@ Obscure-System-Commands: Comandos del sistema
 # Sitio V2.0
 section_lab: Laboratorio LLM
 link_youtube: YouTube ↗
+link_fsc_youtube: Guías en vídeo ↗
 link_github: GitHub ↗
 link_patreon: Patreon
 link_donate: Donar

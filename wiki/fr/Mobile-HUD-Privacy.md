@@ -3,7 +3,7 @@
 Cette politique concerne **Elite Intel HUD**, l'appli Android qui affiche le HUD d'Elite Intel sur un téléphone ou
 une tablette. L'application de bureau a [sa propre politique](Privacy).
 
-*Dernière mise à jour : 6 décembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 ## En bref
 
@@ -46,14 +46,11 @@ mobiles, VPN), s'il a l'autorisation réseau local, quelle adresse du PC a répo
 combien de tentatives de connexion ont échoué depuis la dernière réussie, et pourquoi. Elite Intel garde les plus
 récentes de ces informations pour chaque téléphone, sur votre PC, et les met dans son rapport d'assistance, le
 téléphone y étant numéroté et non nommé. Le rapport ne quitte votre PC que si vous nous l'envoyez (**Send Report**
-dans Elite Intel) ; nous ne l'utilisons que pour corriger le problème, puis nous le supprimons. **Oublier** les efface aussi.
+dans Elite Intel) ; nous ne l'utilisons que pour corriger le problème. **Oublier** les efface aussi.
 
-<a id="delete"></a>
-## Supprimer vos données
-
-- **Sur le téléphone :** **Oublier ce PC** dans le menu de l'appli efface l'appairage, la langue et les couleurs. Désinstaller l'appli efface tout ce qu'elle gardait.
-- **Sur votre PC :** **Oublier**, à côté du téléphone dans la section Appli mobile d'Elite Intel, efface tout ce que le PC gardait sur lui : son nom, l'empreinte (hash) de son jeton, les dates de son appairage et de sa dernière connexion, et ses informations de diagnostic.
-- **Un rapport d'assistance que vous nous avez envoyé :** nous ne le gardons que jusqu'à ce que le problème signalé soit résolu, puis nous le supprimons, avec les messages qui s'y rapportent. Pour le faire supprimer plus tôt, demandez sur le [chat Matrix](https://app.element.io/#/room/#krondor:matrix.org) ou ouvrez un ticket sur [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), en indiquant le jour de l'envoi. Nous ne gardons rien d'autre sur vous.
+Quand vous utilisez le bouton vocal, le téléphone dit à votre PC qu'il a été pressé : dormir ou se réveiller, ou que
+le push-to-talk est maintenu (redit chaque seconde tant que vous le maintenez) ou relâché. Elite Intel agit comme
+pour ses propres boutons, et n'en garde aucune trace.
 
 ## Autorisations
 
@@ -61,6 +58,7 @@ dans Elite Intel) ; nous ne l'utilisons que pour corriger le problème, puis nou
   enregistrée ni envoyée.
 - **Réseau local** (Android 17 et plus récent), **accès au réseau** et **état du réseau** : pour joindre votre PC
   sur votre propre réseau, et vous dire quand le téléphone n'est pas en Wi-Fi.
+- L'appli ne demande **pas** le micro. Vous parlez dans le micro de votre PC ; le téléphone n'enregistre jamais de son.
 
 ## Enfants
 

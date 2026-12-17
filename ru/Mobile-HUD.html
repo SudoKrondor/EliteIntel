@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUD-приложение для телефона · Elite Intel</title>
+<meta name="description" content="Elite Intel HUD показывает карточки HUD-оверлея на вашем телефоне или планшете, чтобы экран игры оставался">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/Mobile-HUD.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/Mobile-HUD.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/Mobile-HUD.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/Mobile-HUD.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/Mobile-HUD.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/Mobile-HUD.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/Mobile-HUD.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/Mobile-HUD.html">
+<meta property="og:title" content="HUD-приложение для телефона · Elite Intel">
+<meta property="og:description" content="Elite Intel HUD показывает карточки HUD-оверлея на вашем телефоне или планшете, чтобы экран игры оставался">
+<meta property="og:url" content="https://www.elite-intel.org/ru/Mobile-HUD.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-ei" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html" class="active">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../Mobile-HUD.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/Mobile-HUD.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/Mobile-HUD.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/Mobile-HUD.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/Mobile-HUD.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei" open><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub active" aria-current="page">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Видеоуроки ↗</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="Installation.html">Elite Intel</a><span>/</span><span class="here">HUD-приложение для телефона</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">Elite Intel</span>
+      <h1>HUD-приложение для телефона</h1>
+    </header>
+    <article class="md">
+
+<p><strong>Elite Intel HUD</strong> показывает карточки HUD-оверлея на вашем телефоне или планшете, чтобы экран игры оставался
+чистым. Поставьте его рядом с монитором, и он станет дисплеем кабины: ваша миссия, маршрут и закладки, а также
+то, что вы и Вега только что сказали, — вживую.</p>
+<p><img src="../images/mobile-hud-cockpit.png" alt="HUD на телефоне с карточкой миссии на уничтожение"></p>
+<p>Это <strong>дисплей с одной кнопкой</strong>: голосовой кнопкой, которая усыпляет и будит Вегу или работает «по кнопке». Он
+никогда не отправляет команд и не управляет ни ПК, ни игрой. Он общается только с Elite Intel на вашем ПК, по
+домашней сети, с шифрованием.</p>
+<h2 id="что-нужно">Что нужно<a class="anchor" href="#что-нужно" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Elite Intel 2.0 или новее на ПК с Windows или Linux.</li>
+<li>Телефон или планшет на Android 9 или новее в той же сети, что и ПК.</li>
+<li>Приложение <strong>Elite Intel HUD</strong> из Google Play. Сейчас оно на тестировании: смотрите <strong>Как получить приложение</strong> ниже.</li>
+</ul>
+<h2 id="как-получить-приложение">Как получить приложение<a class="anchor" href="#как-получить-приложение" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Elite Intel HUD пока нельзя просто скачать из магазина. Google Play требует, чтобы каждое новое приложение нового
+разработчика сначала прошло закрытое тестирование: не меньше 12 тестировщиков должны держать его установленным
+14 дней подряд, и только тогда Google согласится рассмотреть его для публичного магазина. До тех пор приложение
+видят только тестировщики, а попасть к ним можно через группу тестировщиков
+<a href="https://groups.google.com/g/elite-intel-mobile-testers">elite-intel-mobile-testers</a>. Присоединиться может любой, и каждый тестировщик приближает публичный выпуск.</p>
+<ol>
+<li>С телефона или ПК вступите в группу Google <a href="https://groups.google.com/g/elite-intel-mobile-testers">Elite Intel mobile testers</a> с тем аккаунтом Google,
+который ваш телефон использует для Google Play.</li>
+<li>В группе откройте сообщение о тестировании и перейдите по его ссылке, чтобы стать тестировщиком.</li>
+<li>Установите <strong>Elite Intel HUD</strong> из Google Play на телефон. После вступления в группу оно может появиться не
+сразу, а через несколько минут.</li>
+</ol>
+<p>Если Google Play пишет, что приложение <strong>недоступно</strong>, то либо вы ещё не вступили в группу, либо телефон
+использует другой аккаунт Google, чем тот, с которого вы вступили. Не получается? Напишите в
+<a href="https://app.element.io/#/room/#krondor:matrix.org">чат Matrix</a>.</p>
+<h2 id="подключение">Подключение<a class="anchor" href="#подключение" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>На ПК откройте <a href="UI-Vega-Tab.html">вкладку «Вега»</a>, затем <strong>НАСТРОЙКИ ОВЕРЛЕЯ</strong>. Сам оверлей может оставаться
+выключенным.</li>
+<li>В разделе <strong>МОБИЛЬНОЕ ПРИЛОЖЕНИЕ</strong> включите <strong>«Показывать HUD на телефоне»</strong>. В Windows брандмауэр спросит,
+может ли Elite Intel принимать подключения из вашей сети: выберите <strong>«Разрешить»</strong>, иначе телефон не сможет
+подключиться.</li>
+<li>Нажмите <strong>«Подключить телефон»</strong>. Появится QR-код.</li>
+<li>Откройте приложение на телефоне и наведите его на код. Обычная камера телефона тоже подойдёт.</li>
+</ol>
+<p>Дальше телефон подключается сам, когда Elite Intel запущен с включённым переключателем. Можно подключить несколько
+телефонов и планшетов, и каждый можно убрать отдельно кнопкой <strong>«Забыть»</strong> в том же разделе.</p>
+<h2 id="как-пользоваться">Как пользоваться<a class="anchor" href="#как-пользоваться" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Листайте</strong> между карточками. У текущей карточки, той, что показал бы оверлей, пульсирует метка <strong>СЕЙЧАС</strong>, а
+на любой другой пульсирует край экрана, который указывает на неё.</li>
+<li><strong>Нажмите дважды</strong> в любом месте, чтобы вернуться к текущей карточке. Если не трогать телефон 20 секунд, он
+вернётся сам.</li>
+<li><strong>Долгое нажатие</strong> в любом месте открывает меню: подключить заново, забыть этот ПК, яркость и о приложении.</li>
+<li>Когда игра не запущена, телефон показывает <strong>ОЖИДАНИЕ</strong>.</li>
+<li>Поверните телефон горизонтально, чтобы видеть карточки и разговор рядом.</li>
+</ul>
+<p><img src="../images/mobile-hud-landscape.png" alt="HUD на телефоне в горизонтальной ориентации"></p>
+<p>Приложение говорит на языке Elite Intel, а не телефона, и берёт цвета оверлея. Измените одно или другое на ПК,
+и телефон последует.</p>
+<h2 id="голосовая-кнопка">Голосовая кнопка<a class="anchor" href="#голосовая-кнопка" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Между карточками и разговором (над разговором, когда телефон повёрнут горизонтально) есть одна кнопка для Веги.
+Что она делает, зависит от настройки на ПК:</p>
+<ul>
+<li><strong>Без рук:</strong> нажмите <strong>УСНУТЬ</strong>, чтобы усыпить Вегу, и <strong>ПРОСНУТЬСЯ</strong>, чтобы разбудить, как кнопкой на
+<a href="UI-Vega-Tab.html">вкладке «Вега»</a> или словами «спи». Вега отвечает вслух, а кнопка показывает <strong>СЛУШАЮ</strong> или <strong>СПЛЮ</strong>.</li>
+<li><strong>«По кнопке»:</strong> удерживайте <strong>ГОВОРИТЬ</strong>, пока говорите, и отпустите, когда закончите, как свою кнопку
+push-to-talk. Говорите, как всегда, в микрофон ПК: телефон никогда не слушает.</li>
+</ul>
+<p>Если телефон теряет Wi-Fi, пока вы держите <strong>ГОВОРИТЬ</strong>, Elite Intel сам закрывает микрофон через несколько секунд.
+Кнопке нужна сборка Elite Intel 2.0 от 9 декабря 2026 г. или новее; со старой она не появится.</p>
+<h2 id="если-не-удаётся-подключиться">Если не удаётся подключиться<a class="anchor" href="#если-не-удаётся-подключиться" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Экран «Нет сигнала» простыми словами скажет почему: телефон не в Wi-Fi, он в другой сети, чем ПК, Elite Intel не
+запущен или переключатель выключен, или что-то на ПК блокирует подключение. Он сам продолжает пытаться; нажмите,
+чтобы попробовать сразу.</p>
+<p><img src="../images/mobile-hud-signal-lost.png" alt="Экран «Нет сигнала» с причиной"></p>
+<ul>
+<li>При коротком обрыве карточки остаются на экране, затемнённые под надписью <strong>ПЕРЕПОДКЛЮЧЕНИЕ</strong>, пока связь не
+вернётся.</li>
+<li>Если адрес ПК изменился, например после перезагрузки роутера, телефон сам найдёт его снова.</li>
+<li><strong>Windows:</strong> если сеть помечена как <strong>общедоступная</strong>, раздел «Мобильное приложение» об этом скажет. Брандмауэр
+Windows в такой сети обычно блокирует телефоны. В Параметрах Windows, «Сеть и Интернет», откройте эту сеть и
+выберите <strong>«Частная сеть»</strong>.</li>
+<li>Если ПК переустановлен или заменён, подключитесь заново через меню.</li>
+</ul>
+<h2 id="конфиденциальность">Конфиденциальность<a class="anchor" href="#конфиденциальность" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Приложение ничего не отправляет нам; оно сообщает ПК немного сведений для отчёта поддержки Elite Intel. Подробности — в его <a href="Mobile-HUD-Privacy.html">политике конфиденциальности</a>.</p>
+<p>Elite Intel HUD не связано с Frontier Developments plc и не одобрено ею. Elite Dangerous — товарный знак Frontier
+Developments plc.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="UI-HUD-Overlay.html"><div class="panel-in"><small>← Назад</small><b>HUD-оверлей</b></div></a>
+      <a class="panel next" href="FrameShift-Command.html"><div class="panel-in"><small>Далее →</small><b>О FrameShift Command</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#что-нужно" class="h2">Что нужно</a></li><li><a href="#как-получить-приложение" class="h2">Как получить приложение</a></li><li><a href="#подключение" class="h2">Подключение</a></li><li><a href="#как-пользоваться" class="h2">Как пользоваться</a></li><li><a href="#голосовая-кнопка" class="h2">Голосовая кнопка</a></li><li><a href="#если-не-удаётся-подключиться" class="h2">Если не удаётся подключиться</a></li><li><a href="#конфиденциальность" class="h2">Конфиденциальность</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

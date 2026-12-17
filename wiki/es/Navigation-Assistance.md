@@ -20,6 +20,12 @@ Una vez calculada la ruta:
 2. **Obtener el siguiente destino**: Di "Introduce el siguiente destino del Portaflota." EliteIntel pega el nombre del siguiente sistema en el campo.
 3. **Programar el salto**: Confirma el salto en el juego. Repite para cada tramo de la ruta.
 
+### Rutas guardadas en FrameShift Command
+
+Una ruta de Portaflota o de neutrones que importaste de Spansh en [FrameShift Command](FrameShift-Command) se puede
+volar del mismo modo. Di "Lista las rutas de FrameShift" y luego "Usa la ruta de FrameShift 3". Consulta
+[Rutas guardadas](FrameShift-Saved-Routes).
+
 ## Navegación por coordenadas de superficie
 
 EliteIntel proporciona navegación guiada por voz hacia coordenadas específicas en un planeta o luna. No se requiere ningún marcador de navegación.

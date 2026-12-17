@@ -43,6 +43,7 @@ Obscure-System-Commands: Systembefehle
 # Website V2.0
 section_lab: LLM-Labor
 link_youtube: YouTube ↗
+link_fsc_youtube: Video-Anleitungen ↗
 link_github: GitHub ↗
 link_patreon: Patreon
 link_donate: Spenden

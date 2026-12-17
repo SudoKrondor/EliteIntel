@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Intel 1.2 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows</title>
+<title>Elite Intel 2.0 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows</title>
 <meta name="description" content="Parlez à votre vaisseau. Elite Intel est un copilote IA à commande vocale pour Elite Dangerous qui tourne sur votre propre matériel, sous Linux et Windows. Gratuit et open source.">
 <meta name="theme-color" content="#020509">
 <link rel="canonical" href="https://www.elite-intel.org/fr/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/">
 <link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/">
 <link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/">
-<meta property="og:title" content="Elite Intel 1.2 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows">
+<meta property="og:title" content="Elite Intel 2.0 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows">
 <meta property="og:description" content="Parlez à votre vaisseau. Elite Intel est un copilote IA à commande vocale pour Elite Dangerous qui tourne sur votre propre matériel, sous Linux et Windows. Gratuit et open source.">
 <meta property="og:url" content="https://www.elite-intel.org/fr/">
 <meta property="og:type" content="website">
@@ -40,6 +40,7 @@
     <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
     <nav class="main-nav" aria-label="Main">
       <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
       <a href="installing-local-llms.html">Labo LLM</a>
       <a href="General-Operation.html">Comment faire ?</a>
       <a href="index.html#community">Communauté</a>
@@ -57,18 +58,18 @@
   <canvas id="backdrop" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Version 1.2 · pour Elite Dangerous</span>
+      <span class="eyebrow">Version 2.0 · pour Elite Dangerous</span>
       <h1>Parlez à<br>votre <span class="glow">vaisseau.</span></h1>
       <p class="lede">Elite Intel est un copilote IA qui écoute, comprend et exécute le plan avec vous. Dites ce que vous voulez, avec vos propres mots. <strong>Il tourne sur votre propre matériel, sous Linux et Windows,</strong> et rien n&#39;a besoin de quitter votre PC.</p>
       <div class="cta-row">
-        <a class="btn" href="https://github.com/SudoKrondor/EliteIntel/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span data-os-label>Télécharger la 1.2</span></a>
+        <a class="btn" href="https://github.com/SudoKrondor/EliteIntel/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span data-os-label>Télécharger la 2.0</span></a>
         <a class="btn ghost" href="#see-it"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Le voir en vol</a>
       </div>
       <p class="cta-note">Gratuit et open source · Linux et Windows · <a href="Installation.html">Guide d&#39;installation →</a></p>
       <div class="platforms">
         <span class="chip green"><span class="dot"></span>Linux natif</span>
         <span class="chip"><span class="dot"></span>Windows</span>
-        
+        <span class="chip"><span class="dot"></span>HUD Android</span>
         <span class="chip"><span class="dot"></span>9 langues</span>
       </div>
     </div>
@@ -98,44 +99,44 @@
   <div class="wrap">
     <div class="head-split">
       <div class="section-head reveal">
-        <span class="eyebrow">La flotte</span>
+        <span class="eyebrow">La flotte 2.0</span>
         <h2>Trois applis. <span class="glow">Un cockpit.</span></h2>
-        <p>Elite Intel V1.2 est prêt à voler dès aujourd&#39;hui. Elite Intel V2.0 arrive très bientôt et apporte deux compagnons : un écran de cockpit sur votre téléphone, et FrameShift Command pour planifier sur un écran pendant que vous pilotez à la voix.</p>
+        <p>Chacune fonctionne seule. Utilisez-les ensemble : vous planifiez sur un écran, vous pilotez à la voix, et votre mission reste affichée sur le téléphone à côté de l&#39;écran.</p>
       </div>
       <img class="art reveal" src="../images/v2/fleet-desk.webp" alt="" aria-hidden="true" loading="lazy">
     </div>
     <div class="fleet">
       <a class="panel app-card reveal" href="Installation.html"><div class="panel-in">
-        <div class="shot"><img src="../images/V1.2.png" alt="Elite Intel 1.2, l&#39;onglet Vega" loading="lazy"></div>
+        <div class="shot"><img src="../images/V2.0.png" alt="Elite Intel 2.0, l&#39;onglet Vega" loading="lazy"></div>
         <div class="body">
-          <span class="ver">Bureau · v1.2</span>
+          <span class="ver">Bureau · v2.0</span>
           <h3>Elite <em>Intel</em></h3>
           <p>La voix et les mains. Votre parole en entrée, une IA qui connaît le jeu, une voix en sortie, et une main sur vos commandes.</p>
           <div class="chips"><span class="chip green">Linux</span><span class="chip">Windows</span><span class="chip">Open source</span></div>
           <span class="more">Commencer →</span>
         </div>
       </div></a>
-      <div class="panel app-card soon reveal"><div class="panel-in">
-        <div class="shot phone"><img src="../images/mobile-hud-landscape.png" alt="Elite Intel HUD sur un téléphone" loading="lazy"><span class="soon-tag">Bientôt</span></div>
+      <a class="panel app-card reveal" href="Mobile-HUD.html"><div class="panel-in">
+        <div class="shot phone"><img src="../images/mobile-hud-landscape.png" alt="Elite Intel HUD sur un téléphone" loading="lazy"></div>
         <div class="body">
           <span class="ver">Android · v1.0</span>
           <h3>Elite Intel <em>HUD</em></h3>
           <p>Votre téléphone devient un écran de cockpit : mission, itinéraire, signets, et ce que VEGA et vous venez de dire.</p>
           <div class="chips"><span class="chip green">Android 9+</span><span class="chip">Affichage seul</span></div>
-          <span class="more soon">Arrive avec la 2.0</span>
+          <span class="more">HUD mobile →</span>
         </div>
-      </div></div>
-      <div class="panel orange app-card orange soon reveal"><div class="panel-in">
-        <div class="shot"><img src="../images/fsc-dashboard.png" alt="Tableau de bord de FrameShift Command" loading="lazy"><span class="soon-tag">Bientôt</span></div>
+      </div></a>
+      <a class="panel orange app-card orange reveal" href="FrameShift-Command.html"><div class="panel-in">
+        <div class="shot"><img src="../images/fsc-dashboard.png" alt="Tableau de bord de FrameShift Command" loading="lazy"></div>
         <div class="body">
           <span class="ver">Bureau · v2.0.0 · appli partenaire</span>
           <h3>FrameShift <em>Command</em></h3>
           <p>Le planificateur. Matériaux, ingénierie, configurations, itinéraires, porte-vaisseaux et Powerplay, à partir de vos journaux.</p>
           <span class="by">par Dominik Hajdek</span>
           <div class="chips"><span class="chip orange">Linux</span><span class="chip orange">Windows</span></div>
-          <span class="more soon">Arrive avec la 2.0</span>
+          <span class="more">Planifier + voler →</span>
         </div>
-      </div></div>
+      </div></a>
     </div>
 
     <div class="together reveal">
@@ -148,9 +149,9 @@
           <li><strong>Itinéraires et cibles :</strong> suivez les itinéraires de porte-vaisseaux et à neutrons que vous avez importés, rejoignez vos cibles Powerplay, ou le système qu&#39;une alerte de marché FrameShift vient de trouver.</li>
           <li><strong>Commande vocale :</strong> ouvrez n&#39;importe quelle page de FrameShift Command à la voix, et entendez ses alertes avec la voix de votre vaisseau.</li>
         </ul>
-        <p class="together-note">Rien à configurer dans Elite Intel : activez la connexion dans FrameShift Command, et VEGA vous prévient quand c&#39;est connecté. <span class="soon-note">Arrive avec la 2.0</span></p>
+        <p class="together-note">Rien à configurer dans Elite Intel : activez la connexion dans FrameShift Command, et VEGA vous prévient quand c&#39;est connecté. <a href="FrameShift-Command.html">Découvrir FrameShift Command →</a></p>
       </div>
-      <div class="panel orange together-shot"><div class="panel-in"><img src="../images/fsc-and-ei-side-by-side.png" alt="FrameShift Command et Elite Intel côte à côte" loading="lazy"><span class="soon-tag">Bientôt</span></div></div>
+      <div class="panel orange together-shot"><div class="panel-in"><img src="../images/fsc-and-ei-side-by-side.png" alt="FrameShift Command et Elite Intel côte à côte" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -192,8 +193,8 @@
       <div class="cap">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/><path d="M7 9h6M7 12h4"/></svg></div>
         <h3>Overlay HUD</h3>
-        <p>Cartes de mission, d&#39;itinéraire et de liste de courses par-dessus le jeu, dans l&#39;orange du jeu. Sur votre écran ou en VR.</p>
-        <span class="stat">Écran + VR</span>
+        <p>Cartes de mission, d&#39;itinéraire et de liste de courses par-dessus le jeu, dans l&#39;orange du jeu. Ou sur votre téléphone.</p>
+        <span class="stat">Bureau + téléphone</span>
       </div>
       <div class="cap">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -331,7 +332,7 @@ VEGA: Bonsoir, Commandant.<span class="caret"></span></pre>
         <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
         <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
       </div>
-      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li></ul></div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
       <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
       <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
       <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>

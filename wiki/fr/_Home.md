@@ -2,13 +2,13 @@
 # Une ligne "clé: valeur". Traduisez uniquement le texte à droite des premiers deux-points.
 # Balisage : **gras**, *accent lumineux*, et | pour un retour à la ligne.
 
-meta_title: Elite Intel 1.2 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows
+meta_title: Elite Intel 2.0 : copilote IA vocal pour Elite Dangerous, sous Linux et Windows
 meta_description: Parlez à votre vaisseau. Elite Intel est un copilote IA à commande vocale pour Elite Dangerous qui tourne sur votre propre matériel, sous Linux et Windows. Gratuit et open source.
 
-hero_eyebrow: Version 1.2 · pour Elite Dangerous
+hero_eyebrow: Version 2.0 · pour Elite Dangerous
 hero_title: Parlez à | votre *vaisseau.*
 hero_lede: Elite Intel est un copilote IA qui écoute, comprend et exécute le plan avec vous. Dites ce que vous voulez, avec vos propres mots. **Il tourne sur votre propre matériel, sous Linux et Windows,** et rien n'a besoin de quitter votre PC.
-hero_download: Télécharger la 1.2
+hero_download: Télécharger la 2.0
 hero_watch: Le voir en vol
 hero_note: Gratuit et open source · Linux et Windows
 hero_install_link: Guide d'installation →
@@ -30,17 +30,15 @@ comms_brain: Cerveau
 comms_voice: Voix
 comms_local: Local
 
-fleet_eyebrow: La flotte
+fleet_eyebrow: La flotte 2.0
 fleet_title: Trois applis. *Un cockpit.*
-fleet_lede: Elite Intel V1.2 est prêt à voler dès aujourd'hui. Elite Intel V2.0 arrive très bientôt et apporte deux compagnons : un écran de cockpit sur votre téléphone, et FrameShift Command pour planifier sur un écran pendant que vous pilotez à la voix.
-soon_badge: Bientôt
-soon_more: Arrive avec la 2.0
+fleet_lede: Chacune fonctionne seule. Utilisez-les ensemble : vous planifiez sur un écran, vous pilotez à la voix, et votre mission reste affichée sur le téléphone à côté de l'écran.
 chip_linux_short: Linux
 chip_open_source: Open source
 chip_android_version: Android 9+
 chip_display_only: Affichage seul
-app_ei_alt: Elite Intel 1.2, l'onglet Vega
-app_ei_ver: Bureau · v1.2
+app_ei_alt: Elite Intel 2.0, l'onglet Vega
+app_ei_ver: Bureau · v2.0
 app_ei_text: La voix et les mains. Votre parole en entrée, une IA qui connaît le jeu, une voix en sortie, et une main sur vos commandes.
 app_ei_more: Commencer →
 app_hud_alt: Elite Intel HUD sur un téléphone
@@ -79,8 +77,8 @@ cap4_title: Il connaît la galaxie
 cap4_text: Marchés, itinéraires, exobiologie, colonisation et missions de massacre de pirates, depuis vos journaux plus Spansh et EDSM.
 cap4_stat: Données en direct · Spansh · EDSM
 cap5_title: Overlay HUD
-cap5_text: Cartes de mission, d'itinéraire et de liste de courses par-dessus le jeu, dans l'orange du jeu. Sur votre écran ou en VR.
-cap5_stat: Écran + VR
+cap5_text: Cartes de mission, d'itinéraire et de liste de courses par-dessus le jeu, dans l'orange du jeu. Ou sur votre téléphone.
+cap5_stat: Bureau + téléphone
 cap6_title: Vos règles
 cap6_text: Tout hors ligne, tout dans le cloud, ou un mélange. Aucun compte chez nous. Couleurs adaptées aux daltoniens par défaut, et des thèmes à partager.
 cap6_stat: Fonctionne hors ligne

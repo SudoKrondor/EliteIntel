@@ -97,8 +97,6 @@ and no action key** — write fresh phrases for it, so the two commands stay eas
 
 ### The command editor
 
-![Custom command editor](images/ui-custom-command-editor.png)
-
 **Command Identity**
 
 | Field | Notes |

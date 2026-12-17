@@ -23,6 +23,7 @@ The [HUD overlay](UI-HUD-Overlay) is not part of a theme. It has colors of its o
 - **Hackers Green**: green on black, like an old terminal.
 - **Purple Rain**: violet on near-black.
 - **Red Alert**: red on black.
+- **FrameShift**: orange and cyan on near-black blue, to sit beside [FrameShift Command](FrameShift-Command).
 
 Default and High contrast are made to be easy to read. The others are made for looks: they are not tuned
 for color blindness.
@@ -52,6 +53,10 @@ Built-in themes can't be changed: your first change to one goes into a copy.
 ### Red Alert
 
 ![Red Alert theme](images/theme-red-alert.png)
+
+### FrameShift
+
+![FrameShift theme](images/theme-frameshift.png)
 
 ---
 

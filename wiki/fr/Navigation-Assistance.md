@@ -20,6 +20,12 @@ Une fois l'itinéraire calculé :
 2. **Récupérer la prochaine destination** : Dites « Entrer la prochaine destination du Porteur de flotte. » EliteIntel colle le nom du prochain système dans le champ.
 3. **Planifier le saut** : Confirmez le saut en jeu. Répétez pour chaque étape de l'itinéraire.
 
+### Itinéraires enregistrés dans FrameShift Command
+
+Un itinéraire de porte-vaisseaux ou à neutrons importé de Spansh dans [FrameShift Command](FrameShift-Command) peut se
+suivre de la même façon. Dites « Liste les itinéraires FrameShift », puis « Utilise l'itinéraire FrameShift 3 ». Voir
+[Itinéraires enregistrés](FrameShift-Saved-Routes).
+
 ## Navigation par coordonnées de surface
 
 EliteIntel fournit une navigation guidée par la voix vers des coordonnées spécifiques sur une planète ou une lune. Aucun marqueur de navigation n'est nécessaire.

@@ -36,10 +36,6 @@ juego corre en tu PC de juego, que así no lleva ninguna carga de inferencia.
 
 ---
 
-[[youtube:2HGFmlZGK1g]]
-
----
-
 ### Paso 1 – Instalar LM Studio
 
 ```shell

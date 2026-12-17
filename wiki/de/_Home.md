@@ -2,13 +2,13 @@
 # Eine Zeile "Schlüssel: Wert". Übersetze nur den Text rechts vom ersten Doppelpunkt.
 # Auszeichnung: **fett**, *leuchtender Akzent*, und | für einen Zeilenumbruch.
 
-meta_title: Elite Intel 1.2: KI-Copilot mit Sprachsteuerung für Elite Dangerous, auf Linux und Windows
+meta_title: Elite Intel 2.0: KI-Copilot mit Sprachsteuerung für Elite Dangerous, auf Linux und Windows
 meta_description: Sprich mit deinem Schiff. Elite Intel ist ein sprachgesteuerter KI-Copilot für Elite Dangerous, der auf deiner eigenen Hardware läuft, auf Linux und Windows. Kostenlos und Open Source.
 
-hero_eyebrow: Version 1.2 · für Elite Dangerous
+hero_eyebrow: Version 2.0 · für Elite Dangerous
 hero_title: Sprich mit | deinem *Schiff.*
 hero_lede: Elite Intel ist ein KI-Copilot, der zuhört, versteht und den Plan mit dir fliegt. Sag, was du meinst, in deinen eigenen Worten. **Er läuft auf deiner eigenen Hardware, auf Linux und Windows,** und nichts muss deinen PC verlassen.
-hero_download: 1.2 herunterladen
+hero_download: 2.0 herunterladen
 hero_watch: Im Flug ansehen
 hero_note: Kostenlos und Open Source · Linux & Windows
 hero_install_link: Installationsanleitung →
@@ -30,17 +30,15 @@ comms_brain: Gehirn
 comms_voice: Stimme
 comms_local: Lokal
 
-fleet_eyebrow: Die Flotte
+fleet_eyebrow: Die 2.0-Flotte
 fleet_title: Drei Apps. *Ein Cockpit.*
-fleet_lede: Elite Intel V1.2 fliegt schon heute. Elite Intel V2.0 erscheint schon sehr bald und bringt zwei Begleiter mit: ein Cockpit-Display auf deinem Handy und FrameShift Command, mit dem du auf einem Bildschirm planst, während du per Stimme fliegst.
-soon_badge: Demnächst
-soon_more: Kommt mit 2.0
+fleet_lede: Jede funktioniert für sich. Zusammen planst du auf einem Bildschirm, fliegst per Stimme und hast deine Mission auf dem Handy neben dem Monitor.
 chip_linux_short: Linux
 chip_open_source: Open Source
 chip_android_version: Android 9+
 chip_display_only: Nur Anzeige
-app_ei_alt: Elite Intel 1.2, der Vega-Tab
-app_ei_ver: Desktop · v1.2
+app_ei_alt: Elite Intel 2.0, der Vega-Tab
+app_ei_ver: Desktop · v2.0
 app_ei_text: Die Stimme und die Hände. Sprache rein, eine KI, die das Spiel kennt, eine Stimme raus und eine Hand an deinen Steuerungen.
 app_ei_more: Loslegen →
 app_hud_alt: Elite Intel HUD auf einem Handy
@@ -79,8 +77,8 @@ cap4_title: Kennt die Galaxis
 cap4_text: Märkte, Routen, Exobiologie, Kolonisierung und Piraten-Massaker-Missionen, aus deinen Journalen plus Spansh und EDSM.
 cap4_stat: Live-Daten · Spansh · EDSM
 cap5_title: HUD-Overlay
-cap5_text: Karten für Mission, Route und Einkaufsliste über dem Spiel, im Orange des Spiels. Auf dem Monitor oder in VR.
-cap5_stat: Monitor + VR
+cap5_text: Karten für Mission, Route und Einkaufsliste über dem Spiel, im Orange des Spiels. Oder stattdessen auf deinem Handy.
+cap5_stat: Desktop + Handy
 cap6_title: Deine Regeln
 cap6_text: Komplett offline, komplett in der Cloud oder gemischt. Kein Konto bei uns. Farben standardmäßig für Farbenblinde abgestimmt, und Themes zum Teilen.
 cap6_stat: Offline-fähig

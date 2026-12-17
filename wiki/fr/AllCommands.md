@@ -228,7 +228,8 @@ l'[overlay HUD](UI-HUD-Overlay).
 - *« Trouve un marchand de matériaux bruts / de données codées / de matériaux manufacturés »*
 - *« Trouve un courtier de technologies humaines / gardiennes »*
 - *« Trouve Vista Genomics le plus proche »*
-- *« Trouve l'Interstellar Factor le plus proche »* / *« où payer mes amendes »*
+- *« Trouve le Record Cleaner le plus proche »* / *« où payer ma prime »* — un Record Cleaner, dans un port
+  anarchique, pour les primes élevées et la notoriété. Les amendes et les petites primes se paient au contact administratif de n'importe quelle station.
 - *« Trouve une station de ravitaillement »*
 - *« Trouve le porte-vaisseau le plus proche »*
 - *« Où trouver du tellure ? »* / *« où farmer du fer dans un rayon de 50 années-lumière ? »* — le
@@ -373,6 +374,30 @@ Dites le nom du panneau, avec *montre* si vous voulez :
 *« Jouer la musique »*, *« mettre la musique en pause »*, *« piste suivante »*, *« piste
 précédente »*, *« redémarrer la playlist »*, *« mélanger la musique »*, *« mets le morceau
 [titre] »*. Voir l'[onglet Jukebox](UI-Jukebox-Tab).
+
+---
+
+## 🔗 FrameShift Command
+
+Ces commandes ne fonctionnent que quand [FrameShift Command](FrameShift-Elite-Intel) est connecté. Sans lui, Vega ne
+les propose pas du tout. La liste complète, avec ce que fait chacune, se trouve sur
+[FrameShift Command avec Elite Intel](FrameShift-Elite-Intel#toutes-les-commandes).
+
+- *« Ouvre matériaux dans FrameShift »* / *« affiche l'onglet manufacturés dans FrameShift »* : n'importe quelle page
+  ou onglet de FrameShift.
+- *« Désactive / active le HUD FrameShift »* : son HUD tactique. Voir [Commande vocale](FrameShift-Voice-Control).
+- *« Utilise FrameShift pour trouver des alliages militaires dans un rayon de 200 années-lumière »* : les systèmes HGE
+  sur l'overlay ; *« navigue vers le candidat 3 »*. Voir [Recherche HGE](FrameShift-HGE-Search).
+- *« Affiche mes configurations de vaisseau »* · *« pièces pour la configuration 2 »* · *« pièces pour ce
+  vaisseau »* · *« vide la liste d'achats »*. Voir [Configurations de vaisseau](FrameShift-Ship-Builds).
+- *« Modifie la configuration 2 »* · *« quelle ingénierie reste sur ce vaisseau ? »* · *« trouve un négociant pour
+  mes matériaux d'ingénierie »* · *« qui peut modifier mon réacteur FSD au grade 5 ? »* · *« naviguer vers
+  l'ingénieur 2 »*. Voir [Ingénierie](FrameShift-Engineering).
+- *« Liste les itinéraires FrameShift »* · *« utilise l'itinéraire FrameShift 3 »*. Voir
+  [Itinéraires enregistrés](FrameShift-Saved-Routes).
+- *« Emmène-moi là-bas »* : après une alerte de marché FrameShift. *« Montre mes cibles Powerplay »* · *« naviguer
+  vers la cible Powerplay 4 »*. Voir [Alertes de marché et Powerplay](FrameShift-Saved-Places).
+- Sur n'importe quelle liste numérotée : *« page suivante »* / *« page précédente »* · *« navigue vers le numéro 3 »*.
 
 ---
 

@@ -1,0 +1,13 @@
+<!-- Favicon source. Render at 512x512 with a transparent background: body class "big" = 48px+ and apple-touch, "small" = 32px. favicon.ico = 16 (small, letters 300px, ring 40px) + 32 (small) + 48 (big). -->
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:512px;height:512px;background:transparent;overflow:hidden}
+.b{position:absolute;inset:0;display:grid;place-items:center}
+.disc{width:452px;height:452px;border-radius:50%;background:radial-gradient(circle,#06233F 0%,#020509 72%);
+ border:22px solid #00E5FF;box-sizing:border-box;box-shadow:0 0 30px rgba(0,229,255,.75),inset 0 0 50px rgba(0,229,255,.45);
+ display:grid;place-items:center;font:900 190px/1 Orbitron,sans-serif;color:#00E5FF;letter-spacing:-.02em;
+ text-shadow:0 0 22px rgba(0,229,255,.8)}
+.dash{position:absolute;width:500px;height:500px;border-radius:50%;border:6px dashed rgba(0,229,255,.55);box-sizing:border-box}
+.small .dash{display:none}
+.small .disc{width:512px;height:512px;border-width:46px;font-size:250px;box-shadow:none;text-shadow:none;background:#020509}
+</style></head><body class="big"><div class="b"><div class="dash"></div><div class="disc">EI</div></div></body></html>

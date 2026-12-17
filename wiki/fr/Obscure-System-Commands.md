@@ -73,7 +73,7 @@ coordonnées de surface. Elle ne trace pas de route vers un système nommé à v
   neutronique lors du boost dans le cône* dans l'[onglet Commandant](UI-Commander-Tab).
 - **Marchands et courtiers** : *« Trouve un marchand de matériaux bruts / de données codées / de
   matériaux manufacturés »*, *« trouve un courtier de technologies humaines / gardiennes »*,
-  *« trouve Vista Genomics le plus proche »*, *« trouve l'Interstellar Factor le plus proche. »* Vega
+  *« trouve Vista Genomics le plus proche »*, *« trouve le Record Cleaner le plus proche. »* Vega
   trace la route et laisse un rappel avec la station ; à l'arrivée, demandez *« quel est le rappel
   actif ? »*
 - **Matières premières** : *« Où trouver du tellure ? »* Vega vous envoie vers le céphalobore (brain tree)

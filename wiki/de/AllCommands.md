@@ -228,7 +228,8 @@ Jeder *Finde*-Befehl plottet eine Route zum Gefundenen und zeigt es im
   finden“*
 - *„Human Tech Broker finden“* / *„Guardian Tech Broker finden“*
 - *„Nächste Vista Genomics finden“*
-- *„Nächsten Interstellar Factor finden“* / *„wo kann ich mein Kopfgeld abbezahlen“*
+- *„Nächsten Record Cleaner finden“* / *„wo kann ich mein Kopfgeld abbezahlen“* — ein Record Cleaner in einem
+  Anarchie-Hafen, für hohe Kopfgelder und Notorietät. Bußgelder und kleine Kopfgelder zahlst du an jeder Station beim Admin-Kontakt.
 - *„Tankstelle finden“* / *„ich brauche Treibstoff“*
 - *„Nächsten Fleet Carrier finden“*
 - *„Wo finde ich Tellur?“* / *„wo kann ich Eisen innerhalb von 50 Lichtjahren farmen?“* — der nächste
@@ -370,6 +371,29 @@ Sag den Panelnamen, gern mit *anzeigen*:
 *„Musik abspielen“*, *„Musik pausieren“*, *„nächster Titel“*, *„vorheriger Titel“*, *„Playlist
 neu starten“*, *„Musik zufällig abspielen“*, *„spiele das Lied [Titel]“*. Siehe
 [Reiter Jukebox](UI-Jukebox-Tab).
+
+---
+
+## 🔗 FrameShift Command
+
+Diese Befehle funktionieren nur, solange [FrameShift Command](FrameShift-Elite-Intel) verbunden ist. Ohne es bietet
+Vega sie gar nicht an. Die vollständige Liste, mit dem, was jeder Befehl tut, steht unter
+[FrameShift Command mit Elite Intel](FrameShift-Elite-Intel#alle-befehle).
+
+- *„Öffne Materialien in FrameShift“* / *„zeige den Tab Hergestellt in FrameShift“*: jede Seite und jeder Tab von
+  FrameShift.
+- *„Schalte das FrameShift-HUD aus / ein“*: sein Taktisches HUD. Siehe [Sprachsteuerung](FrameShift-Voice-Control).
+- *„Finde mit FrameShift Militärqualitätslegierungen im Umkreis von 200 Lichtjahren“*: HGE-Systeme im Overlay;
+  *„navigiere zu Kandidat 3“*. Siehe [HGE-Suche](FrameShift-HGE-Search).
+- *„Zeige meine Schiffs-Builds“* · *„besorge Teile für Build 2“* · *„Teile für dieses Schiff“* · *„leere die
+  Einkaufsliste“*. Siehe [Schiffs-Builds](FrameShift-Ship-Builds).
+- *„Modifiziere Build 2“* · *„welche Modifikationen fehlen diesem Schiff?“* · *„finde einen Materialhändler für die
+  Modifikationen“* · *„wer kann mein FSD auf Grad 5 modifizieren?“* · *„navigiere zu Ingenieur 2“*. Siehe
+  [Engineering](FrameShift-Engineering).
+- *„Liste FrameShift-Routen“* · *„nutze FrameShift-Route 3“*. Siehe [Gespeicherte Routen](FrameShift-Saved-Routes).
+- *„Bring mich dorthin“*: nach einer Marktmeldung von FrameShift. *„Zeig meine Powerplay-Ziele“* · *„navigiere zu
+  Powerplay-Ziel 4“*. Siehe [Marktmeldungen und Powerplay](FrameShift-Saved-Places).
+- In jeder nummerierten Liste: *„nächste Seite“* / *„vorherige Seite“* · *„navigiere zu Nummer 3“*.
 
 ---
 

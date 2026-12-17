@@ -3,7 +3,7 @@
 Esta política cubre **Elite Intel HUD**, la app de Android que muestra el HUD de Elite Intel en un teléfono o una
 tableta. La aplicación de escritorio tiene [su propia política](Privacy).
 
-*Última actualización: 6 de diciembre de 2026*
+*Última actualización: 9 de diciembre de 2026*
 
 ## En resumen
 
@@ -43,14 +43,11 @@ tamaño de su pantalla, cómo dibuja el HUD, en qué tipo de red está (Wi-Fi, d
 de red local, qué dirección del PC respondió y cómo la encontró, y cuántos intentos de conexión fallaron desde el
 último que funcionó, y por qué. Elite Intel guarda los más recientes de cada teléfono, en tu PC, y los incluye en su
 informe de soporte, con el teléfono numerado en lugar de nombrado. El informe solo sale de tu PC cuando nos lo
-envías (**Send Report** en Elite Intel); solo lo usamos para arreglar lo que falló, y después lo borramos. **Olvidar** también los borra.
+envías (**Send Report** en Elite Intel); solo lo usamos para arreglar lo que falló. **Olvidar** también los borra.
 
-<a id="delete"></a>
-## Borrar tus datos
-
-- **En el teléfono:** **Olvidar este PC** en el menú de la app borra la vinculación, el idioma y los colores. Desinstalar la app borra todo lo que guardaba.
-- **En tu PC:** **Olvidar**, junto al teléfono en la sección App móvil de Elite Intel, borra todo lo que el PC guardaba sobre él: su nombre, el hash de su token, cuándo se vinculó y se conectó por última vez, y sus datos de diagnóstico.
-- **Un informe de soporte que nos enviaste:** lo guardamos solo hasta que se resuelve el problema que informa, y luego lo borramos junto con los mensajes sobre él. Para que se borre antes, pídelo en el [chat de Matrix](https://app.element.io/#/room/#krondor:matrix.org) o abre una incidencia en [GitHub](https://github.com/SudoKrondor/EliteIntel/issues), con el día en que lo enviaste. No guardamos nada más sobre ti.
+Cuando usas el botón de voz, el teléfono le dice a tu PC que se pulsó: dormir o despertar, o que pulsar para hablar
+está mantenido (repetido cada segundo mientras lo mantienes) o soltado. Elite Intel actúa como con sus propios
+botones y no guarda registro de ello.
 
 ## Permisos
 
@@ -58,6 +55,7 @@ envías (**Send Report** en Elite Intel); solo lo usamos para arreglar lo que fa
   envía.
 - **Red local** (Android 17 y posterior), **acceso a la red** y **estado de la red**: para llegar a tu PC en tu
   propia red y avisarte cuando el teléfono no está en Wi-Fi.
+- La app **no** pide el micrófono. Hablas al micrófono de tu PC; el teléfono nunca graba sonido.
 
 ## Menores
 

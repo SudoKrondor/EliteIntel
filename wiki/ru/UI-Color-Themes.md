@@ -24,6 +24,7 @@
 - **Hackers Green** — зелёный на чёрном, как старый терминал.
 - **Purple Rain** — фиолетовый на почти чёрном.
 - **Red Alert** — красный на чёрном.
+- **FrameShift** — оранжевый и бирюзовый на почти чёрном синем, в пару к [FrameShift Command](FrameShift-Command).
 
 Стандартная и «Высокий контраст» сделаны так, чтобы их было легко читать. Остальные сделаны ради внешнего вида:
 они не подобраны для нарушений цветового зрения.
@@ -53,6 +54,10 @@
 ### Red Alert
 
 ![Тема Red Alert](images/theme-red-alert.png)
+
+### FrameShift
+
+![Тема FrameShift](images/theme-frameshift.png)
 
 ---
 

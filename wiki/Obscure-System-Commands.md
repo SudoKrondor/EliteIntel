@@ -65,7 +65,7 @@ coordinates. She does not plot to a system you name aloud — see
   each boost — or turn on *Auto plot next neutron jump on cone boost* on the
   [Commander tab](UI-Commander-Tab).
 - **Traders and brokers**: *"Find raw / encoded / manufactured material trader."* *"Find human /
-  guardian tech broker."* *"Find nearest Vista Genomics."* *"Find nearest interstellar factor."*
+  guardian tech broker."* *"Find nearest Vista Genomics."* *"Find nearest record cleaner."*
   Vega plots the route and leaves a reminder naming the station; ask *"what was the reminder?"*
   when you arrive.
 - **Raw materials**: *"Where can I find tellurium?"* Vega sends you to the nearest Guardian brain-tree

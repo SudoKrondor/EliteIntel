@@ -36,10 +36,6 @@ deinem Netzwerk, während das Spiel auf deinem Spiele-PC läuft, der dann keiner
 
 ---
 
-[[youtube:2HGFmlZGK1g]]
-
----
-
 ### Schritt 1 – LM Studio installieren
 
 ```shell

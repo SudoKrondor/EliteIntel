@@ -20,6 +20,12 @@ After the route is calculated:
 2. **Retrieve the Next Destination**: Say "Enter next Fleet Carrier destination." EliteIntel pastes the next system name into the field.
 3. **Schedule the Jump**: Confirm the jump in-game. Repeat for each leg of the route.
 
+### Routes saved in FrameShift Command
+
+A carrier or neutron route you imported from Spansh into [FrameShift Command](FrameShift-Command) can be flown the
+same way. Say "List FrameShift routes", then "Use FrameShift route 3". See
+[Saved Routes](FrameShift-Saved-Routes).
+
 ## Surface Coordinate Navigation
 
 EliteIntel provides voice-guided navigation to specific coordinates on a planet or moon. No navigation marker is required.
