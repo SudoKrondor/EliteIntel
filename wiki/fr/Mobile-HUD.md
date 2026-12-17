@@ -14,8 +14,25 @@ par votre réseau domestique, chiffré.
 
 - Elite Intel 2.0 ou plus récent sur votre PC Windows ou Linux.
 - Un téléphone ou une tablette Android, Android 9 ou plus récent, sur le même réseau que le PC.
-- L'appli **Elite Intel HUD** sur Google Play. Elle est en test : demandez sur le
-  [chat Matrix](https://app.element.io/#/room/#krondor:matrix.org) pour rejoindre le test.
+- L'appli **Elite Intel HUD** sur Google Play. Elle est en test : voir **Obtenir l'appli** ci-dessous.
+
+## Obtenir l'appli
+
+Elite Intel HUD n'est pas encore un simple téléchargement sur le store. Google Play impose à chaque nouvelle appli
+d'un nouveau développeur un test fermé d'abord : au moins 12 testeurs doivent la garder installée 14 jours de suite
+avant que Google accepte même de l'examiner pour le store public. D'ici là, l'appli n'est visible que pour les
+testeurs, et on y entre par le groupe des testeurs, [elite-intel-mobile-testers](https://groups.google.com/g/elite-intel-mobile-testers). Tout le monde peut
+le rejoindre, et chaque testeur rapproche la sortie publique.
+
+1. Sur votre téléphone ou votre PC, rejoignez le groupe Google [Elite Intel mobile testers](https://groups.google.com/g/elite-intel-mobile-testers) avec le
+   compte Google que votre téléphone utilise pour Google Play.
+2. Dans le groupe, ouvrez le message sur le test et suivez son lien pour devenir testeur.
+3. Installez **Elite Intel HUD** depuis Google Play sur le téléphone. Il peut falloir quelques minutes après
+   votre inscription pour qu'elle apparaisse.
+
+Si Google Play dit que l'appli **n'est pas disponible**, soit vous n'avez pas encore rejoint le groupe, soit le
+téléphone utilise un autre compte Google que celui qui l'a rejoint. Bloqué ? Demandez sur le
+[chat Matrix](https://app.element.io/#/room/#krondor:matrix.org).
 
 ## Appairage
 
