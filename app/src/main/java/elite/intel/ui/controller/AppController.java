@@ -126,9 +126,11 @@ public class AppController {
             // ERROR so the reason reaches the support bundle: "VEGA never starts" begins there.
             log.error("Services held back until VEGA's controls are set: readable={}, missing={}, blocking={}",
                     readiness.readable(), readiness.missing(), readiness.blocking().size());
-            UiBus.publish(new AppLogEvent("VEGA waits for its controls: "
-                    + (readiness.readable() ? readiness.missing().size() + " missing, "
-                    + readiness.blocking().size() + " sharing a key VEGA needs" : "no binds file could be read")));
+            // WHY the way out too: starting by hand is the commander's choice, as long as they know what will fail.
+            appendToLog(readiness.readable()
+                    ? StringUtls.localizedSpeech("log.vegaControlsWait.controls",
+                    readiness.missing().size() + readiness.blocking().size())
+                    : StringUtls.localizedSpeech("log.vegaControlsWait.noFile"));
             UiBus.publish(new VegaControlsWaitEvent(true));
         });
     }

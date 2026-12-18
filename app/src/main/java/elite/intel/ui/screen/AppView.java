@@ -317,7 +317,7 @@ public class AppView extends JFrame implements AppViewInterface {
 
         aiTabController = new AiTabController(aiTabPanel);
         // WHY: a language change rebuilds the tabs on the first one - while VEGA waits for its controls, BindForge.
-        if (VegaControlsHold.shared().holding()) tabs.setSelectedComponent(bindingsTabPanel);
+        if (VegaControlsHold.shared().holding()) showVegaControls();
     }
 
     /**
@@ -428,14 +428,20 @@ public class AppView extends JFrame implements AppViewInterface {
 
     /**
      * VEGA's controls are not set, so the services are held back: BindForge is where they are set, so the window opens
-     * there (Krondor, 2026-12-03). The commander may leave it; nothing pulls them back.
+     * there, on the Anomalies tab that lists them (Krondor, 2026-12-03, 2026-12-18). The commander may leave it; nothing
+     * pulls them back.
      */
     @Subscribe
     public void onVegaControlsWait(VegaControlsWaitEvent event) {
         if (!event.waiting()) return;
-        SwingUtilities.invokeLater(() -> {
-            if (bindingsTabPanel != null && mainTabs != null) mainTabs.setSelectedComponent(bindingsTabPanel);
-        });
+        SwingUtilities.invokeLater(this::showVegaControls);
+    }
+
+    /** Selects BindForge, on its Anomalies tab. On the EDT. */
+    private void showVegaControls() {
+        if (bindingsTabPanel == null || mainTabs == null) return;
+        mainTabs.setSelectedComponent(bindingsTabPanel);
+        bindingsTabPanel.showVegaControls();
     }
 
     @Subscribe

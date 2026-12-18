@@ -51,6 +51,8 @@ public class BindingsTabPanel extends JPanel {
     // other questions at the click, never over them (Krondor, 2026-11-10, Storage S13f).
     private final FirstTimeStartupFlow firstTimeStartup = new FirstTimeStartupFlow(this, splitPreset::askIfNeeded);
     private final LeavePrompt leavePrompt = applyBar.leavePrompt(this);
+    /** Alias Designer, Bind Editor, Preset Editor and File Manager. */
+    private JTabbedPane subTabs;
     /** Whether read only was on when last heard. On the EDT. */
     private boolean readOnly;
     /** The editor tabs are usable - the user has a binds file. On the EDT. */
@@ -119,6 +121,7 @@ public class BindingsTabPanel extends JPanel {
         setBorder(AppTheme.hudScreenBorder());
 
         JTabbedPane tabs = AppTheme.makeSectionTabs();
+        subTabs = tabs;
         tabs.setTabPlacement(JTabbedPane.TOP);
         // WHY this order - Alias Designer, Bind Editor, Preset Editor, Bind File Management (Alan, 2026-11-12).
         tabs.addTab(getText("bindings.tab.aliasDesigner"), aliasDesignerPanel);
@@ -194,6 +197,17 @@ public class BindingsTabPanel extends JPanel {
             showEditorWhenUsable = false;
             tabs.setSelectedComponent(bindingProfilePanel);
         }
+    }
+
+    /**
+     * VEGA waits for its controls: shows the Bind Editor's Anomalies tab, which lists the controls it waits for, each
+     * with its auto-fix. Opened on whichever sub-tab was showing, a commander held back did not know where to look
+     * (Krondor, 2026-12-18). With no binds file of the user's the editors are greyed and File Manager stays. On the EDT.
+     */
+    public void showVegaControls() {
+        if (!editorsUsable) return;
+        subTabs.setSelectedComponent(bindingProfilePanel);
+        bindingProfilePanel.showAnomalies();
     }
 
     /**
