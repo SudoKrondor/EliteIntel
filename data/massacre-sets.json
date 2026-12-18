@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 17,
+  "contributors": 19,
   "sets": [
     {
       "provider": {
@@ -467,6 +467,48 @@
     },
     {
       "provider": {
+        "system": "Choerini",
+        "systemAddress": 16063311652305,
+        "coords": [
+          -45.375,
+          -101.625,
+          114.875
+        ],
+        "factions": [
+          "Choerini Dynamic Exchange",
+          "Conservatives of Choerini",
+          "Friends of Choerini"
+        ],
+        "stations": [
+          "Beshore Survey"
+        ]
+      },
+      "target": {
+        "system": "Albardhas",
+        "systemAddress": 2869440554449,
+        "coords": [
+          -39.875,
+          -103.469,
+          112.125
+        ],
+        "factions": [
+          "Syndicate of Albardhas"
+        ]
+      },
+      "distanceLy": 6.42,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2025-03-20",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Col 285 Sector BG-T b18-4",
         "systemAddress": 9468658066873,
         "coords": [
@@ -580,6 +622,50 @@
       "resourceSites": {
         "standard": 1,
         "low": 3,
+        "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Cuberara",
+        "systemAddress": 2869440554457,
+        "coords": [
+          -41.219,
+          -99.687,
+          120.75
+        ],
+        "factions": [
+          "Albardhas for Equality",
+          "Cuberara Crimson Central Dev",
+          "Dukes of Cuberara",
+          "Imperial Corsairs",
+          "New Cuberara Union Party"
+        ],
+        "stations": [
+          "Sabine Camp"
+        ]
+      },
+      "target": {
+        "system": "Albardhas",
+        "systemAddress": 2869440554449,
+        "coords": [
+          -39.875,
+          -103.469,
+          112.125
+        ],
+        "factions": [
+          "Syndicate of Albardhas"
+        ]
+      },
+      "distanceLy": 9.51,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-03-20",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
         "high": 3,
         "hazardous": 2
       },
@@ -1040,6 +1126,97 @@
     },
     {
       "provider": {
+        "system": "Gliese 868",
+        "systemAddress": 2557753660122,
+        "coords": [
+          -7.375,
+          -38.969,
+          19.5
+        ],
+        "factions": [
+          "Bureau of Gliese 868 Law Party",
+          "Gliese 868 Industries",
+          "Gliese 868 Services",
+          "LP 932-12 Dynamic Inc",
+          "Union of Gliese 868 Green Party"
+        ],
+        "stations": [
+          "Bacon Port",
+          "MacLean Terminal",
+          "Reilly Enterprise",
+          "Wrangell Terminal"
+        ]
+      },
+      "target": {
+        "system": "LP 932-12",
+        "systemAddress": 2869709186481,
+        "coords": [
+          -7.937,
+          -40.094,
+          21.0
+        ],
+        "factions": [
+          "LP 932-12 Society"
+        ]
+      },
+      "distanceLy": 1.96,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-03-10",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 0,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HIP 104504",
+        "systemAddress": 79196817779,
+        "coords": [
+          -47.687,
+          -107.094,
+          112.656
+        ],
+        "factions": [
+          "Galactic Academic Training Group",
+          "Green Party of HIP 104504",
+          "HIP 104504 Bridge Corp.",
+          "HIP 104504 Imperial Society",
+          "League of HIP 104504 Autocracy"
+        ],
+        "stations": [
+          "Stein City"
+        ]
+      },
+      "target": {
+        "system": "Albardhas",
+        "systemAddress": 2869440554449,
+        "coords": [
+          -39.875,
+          -103.469,
+          112.125
+        ],
+        "factions": [
+          "Syndicate of Albardhas"
+        ]
+      },
+      "distanceLy": 8.63,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-07-28",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "HIP 8830",
         "systemAddress": 1458241966794,
         "coords": [
@@ -1159,6 +1336,47 @@
         "low": 3,
         "high": 1,
         "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Huan Guang",
+        "systemAddress": 5068463810009,
+        "coords": [
+          -43.437,
+          -99.281,
+          115.0
+        ],
+        "factions": [
+          "Huan Guang Corporation",
+          "Huan Guang Stakeholders"
+        ],
+        "stations": [
+          "Anthony Landing"
+        ]
+      },
+      "target": {
+        "system": "Albardhas",
+        "systemAddress": 2869440554449,
+        "coords": [
+          -39.875,
+          -103.469,
+          112.125
+        ],
+        "factions": [
+          "Syndicate of Albardhas"
+        ]
+      },
+      "distanceLy": 6.2,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2025-03-20",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 3,
+        "hazardous": 2
       },
       "indexed": true
     },
@@ -1348,6 +1566,46 @@
           116.031
         ],
         "factions": [
+          "Union of Kigana Coalition"
+        ],
+        "stations": [
+          "Stjepan Seljan Hub"
+        ]
+      },
+      "target": {
+        "system": "Kaia Bajaja",
+        "systemAddress": 16063848785369,
+        "coords": [
+          -16.719,
+          -6.187,
+          120.844
+        ],
+        "factions": [
+          "Kaia Bajaja Purple Mafia"
+        ]
+      },
+      "distanceLy": 6.81,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2024-09-16",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Laksak",
+        "systemAddress": 4305444669811,
+        "coords": [
+          -21.531,
+          -6.312,
+          116.031
+        ],
+        "factions": [
           "Intergalactic Nova Republic"
         ],
         "stations": [
@@ -1373,6 +1631,86 @@
       "resourceSites": {
         "standard": 3,
         "low": 3,
+        "high": 1,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Laksak",
+        "systemAddress": 4305444669811,
+        "coords": [
+          -21.531,
+          -6.312,
+          116.031
+        ],
+        "factions": [
+          "Intergalactic Nova Republic"
+        ],
+        "stations": [
+          "Stjepan Seljan Hub"
+        ]
+      },
+      "target": {
+        "system": "Kusauts",
+        "systemAddress": 8605067645674,
+        "coords": [
+          -18.312,
+          -9.719,
+          121.844
+        ],
+        "factions": [
+          "Kusauts Silver Cartel"
+        ]
+      },
+      "distanceLy": 7.47,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2024-09-16",
+      "resourceSites": {
+        "standard": 0,
+        "low": 2,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Laksak",
+        "systemAddress": 4305444669811,
+        "coords": [
+          -21.531,
+          -6.312,
+          116.031
+        ],
+        "factions": [
+          "Union of Kigana Coalition"
+        ],
+        "stations": [
+          "Stjepan Seljan Hub"
+        ]
+      },
+      "target": {
+        "system": "LTT 7251",
+        "systemAddress": 1458242065130,
+        "coords": [
+          -16.687,
+          -8.094,
+          116.344
+        ],
+        "factions": [
+          "LTT 7251 Crimson Mafia"
+        ]
+      },
+      "distanceLy": 5.17,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2024-09-16",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
         "high": 1,
         "hazardous": 2
       },
@@ -2193,6 +2531,47 @@
     },
     {
       "provider": {
+        "system": "Ngalinn",
+        "systemAddress": 2557753529034,
+        "coords": [
+          8.625,
+          -219.844,
+          -60.844
+        ],
+        "factions": [
+          "Aitvas Corp.",
+          "Mainani Empire Party"
+        ],
+        "stations": [
+          "Hickam Survey"
+        ]
+      },
+      "target": {
+        "system": "Mainani",
+        "systemAddress": 3107509342922,
+        "coords": [
+          10.406,
+          -219.812,
+          -64.219
+        ],
+        "factions": [
+          "Brothers of Mainani"
+        ]
+      },
+      "distanceLy": 3.82,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2022-04-18",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 0,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Nuenets",
         "systemAddress": 3240309557611,
         "coords": [
@@ -2346,8 +2725,8 @@
       },
       "distanceLy": 8.18,
       "stackDepth": 5,
-      "reporters": 1,
-      "lastSeen": "2026-11-02",
+      "reporters": 2,
+      "lastSeen": "2026-12-10",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -2393,6 +2772,92 @@
         "low": 1,
         "high": 1,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Sol",
+        "systemAddress": 10477373803,
+        "coords": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "factions": [
+          "Federal Congress",
+          "Mother Gaia",
+          "Sol Constitution Party",
+          "Sol Nationalists",
+          "Sol Workers' Party"
+        ],
+        "stations": [
+          "Galileo"
+        ]
+      },
+      "target": {
+        "system": "Barnard's Star",
+        "systemAddress": 18263140541865,
+        "coords": [
+          -3.031,
+          1.375,
+          4.938
+        ],
+        "factions": [
+          "Barnard's Star Crimson Society"
+        ]
+      },
+      "distanceLy": 5.95,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-02-05",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 3,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Sol",
+        "systemAddress": 10477373803,
+        "coords": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "factions": [
+          "Aegis Core",
+          "Federal Congress",
+          "Sol Constitution Party"
+        ],
+        "stations": [
+          "Galileo"
+        ]
+      },
+      "target": {
+        "system": "WISE 0855-0714",
+        "systemAddress": 58144730663760,
+        "coords": [
+          6.531,
+          -2.156,
+          2.031
+        ],
+        "factions": [
+          "WISE 0855-0714 Gold Gang"
+        ]
+      },
+      "distanceLy": 7.17,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2025-02-01",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -2473,6 +2938,47 @@
         "low": 2,
         "high": 1,
         "hazardous": 5
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Tohil",
+        "systemAddress": 3657265287882,
+        "coords": [
+          -10.094,
+          -43.0,
+          -34.344
+        ],
+        "factions": [
+          "Inti Universal Holdings",
+          "The Fatherhood"
+        ],
+        "stations": [
+          "Presley Sanctuary"
+        ]
+      },
+      "target": {
+        "system": "LHS 1358",
+        "systemAddress": 5068732376473,
+        "coords": [
+          -9.25,
+          -45.375,
+          -28.531
+        ],
+        "factions": [
+          "LHS 1358 Jet Gang"
+        ]
+      },
+      "distanceLy": 6.34,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-09",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 0,
+        "hazardous": 2
       },
       "indexed": true
     },
