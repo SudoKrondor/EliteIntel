@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,7 +55,8 @@ import java.util.stream.Collectors;
  * {@code announce_finished} once it has left the speech queue. FrameShift may withdraw an ordinary line with
  * {@code announce_cancel}, and its unfinished ordinary lines are withdrawn when its connection closes. Length is
  * capped, and ordinary and critical lines each have their own rate cap, so a misbehaving client cannot hold the
- * speaker and ordinary lines cannot use up the critical ones' room.
+ * speaker and ordinary lines cannot use up the critical ones' room. A line whose {@code category} Elite Intel
+ * narrates itself ({@link #NARRATED_HERE}) is accepted and finished at once without being spoken.
  * <p>
  * A page may list tabs. The model picks one {@link Destination} - a page, or a tab of a page, named
  * {@code page/tab} - so a small local model chooses one value rather than pairing two; FrameShift is sent the page
@@ -141,6 +143,11 @@ public final class FrameShiftLink {
      */
     static final int MAX_CRITICAL_ANNOUNCEMENTS = 3;
     static final Duration ANNOUNCEMENT_WINDOW = Duration.ofSeconds(10);
+    /**
+     * The announcement categories Elite Intel narrates itself, so FrameShift's line would say the same thing twice:
+     * exobiology, which the science officer calls out sample by sample.
+     */
+    static final Set<String> NARRATED_HERE = Set.of("exobiology");
     /** The language each announcement code names: every {@link Language}, by {@link #announcementCode}. */
     private static final Map<String, Language> ANNOUNCEMENT_LANGUAGES = Arrays.stream(Language.values())
             .collect(Collectors.toUnmodifiableMap(FrameShiftLink::announcementCode, language -> language));
@@ -1740,6 +1747,15 @@ public final class FrameShiftLink {
             return;
         }
         boolean critical = isTrue(message, "critical");
+        String category = string(message, "category");
+        if (category != null && NARRATED_HERE.contains(category)) {
+            // WHY accepted and finished, not refused: a refused line is an error on FrameShift's side, and a line
+            // that never reached us it speaks in its own voice. Skipped before the rate cap, so it uses no room.
+            log.info("FrameShift announcement {} not spoken, Elite Intel narrates {}: {}", id, category, text);
+            peer.send(announceResult(id, null, null).toString());
+            if (id != null) sendFinished(peer, id, true);
+            return;
+        }
         // WHY critical lines have a cap of their own: they are FrameShift's Tactical HUD Critical alerts, and one
         // held back by a burst of ordinary lines would be the one that mattered.
         int cap = critical ? MAX_CRITICAL_ANNOUNCEMENTS : MAX_ANNOUNCEMENTS;
@@ -1748,6 +1764,8 @@ public final class FrameShiftLink {
                     + " announcements every " + ANNOUNCEMENT_WINDOW.toSeconds() + " seconds.").toString());
             return;
         }
+        log.info("FrameShift announcement {} ({}{}): {}", id, category == null ? "no category" : category,
+                critical ? ", critical" : "", text);
         VocalisationHandle line = speech.speak(text, language, critical);
         peer.send(announceResult(id, null, null).toString());
         if (id != null) trackUntilFinished(peer, id, new SpokenLine(peer, line, critical));

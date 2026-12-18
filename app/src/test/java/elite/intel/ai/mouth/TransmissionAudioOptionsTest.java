@@ -33,6 +33,9 @@ class TransmissionAudioOptionsTest {
     private final VocalisationRequestEvent vega = VocalisationRequestEvent.trackedVega(
             "vega", "vega", Crew.Voice.VEGA, AiVoxResponseEvent.class, true, new CompletableFuture<>());
     private final VocalisationRequestEvent critical = VocalisationRequestEvent.missionCriticalIn("touchdown", Crew.Voice.VEGA);
+    private final VocalisationRequestEvent callout = VocalisationRequestEvent.narration("welcome back", Crew.Voice.VEGA);
+    private final VocalisationRequestEvent frameShift = VocalisationRequestEvent.systemSpeech("Materials restocked.", null);
+    private final VocalisationRequestEvent frameShiftCritical = VocalisationRequestEvent.missionCritical("Hull critical.", null);
 
     @BeforeEach
     void everyEffectOn() {
@@ -90,6 +93,45 @@ class TransmissionAudioOptionsTest {
 
         settings.setEffectsOnVegaAway(false);
         assertEquals(TransmissionAudio.Options.NONE, TransmissionAudio.forRequest(critical));
+    }
+
+    /** An ordinary game-event callout ({@code EventNarrator.say}) is VEGA's voice like a critical one. */
+    @Test
+    void gameEventCalloutsAreVegaSpeechAwayFromTheShip() {
+        status.setStatus(new GameEvents.StatusEvent());
+        assertEquals(TransmissionAudio.Options.NONE, TransmissionAudio.forRequest(callout));
+
+        GameEvents.StatusEvent onFoot = new GameEvents.StatusEvent();
+        onFoot.setFlags2(1L);
+        status.setStatus(onFoot);
+        assertEquals(ALL, TransmissionAudio.forRequest(callout));
+
+        GameEvents.StatusEvent inSrv = new GameEvents.StatusEvent();
+        inSrv.setFlags(1L << 26);
+        status.setStatus(inSrv);
+        assertEquals(ALL, TransmissionAudio.forRequest(callout));
+    }
+
+    /** A FrameShift Command announcement is said in the ship's voice, so it is heard the way VEGA is. */
+    @Test
+    void frameShiftAnnouncementsAreTreatedLikeVegaAwayFromTheShip() {
+        status.setStatus(new GameEvents.StatusEvent());
+        assertEquals(TransmissionAudio.Options.NONE, TransmissionAudio.forRequest(frameShift));
+        assertEquals(TransmissionAudio.Options.NONE, TransmissionAudio.forRequest(frameShiftCritical));
+
+        GameEvents.StatusEvent onFoot = new GameEvents.StatusEvent();
+        onFoot.setFlags2(1L);
+        status.setStatus(onFoot);
+        assertEquals(ALL, TransmissionAudio.forRequest(frameShift));
+        assertEquals(ALL, TransmissionAudio.forRequest(frameShiftCritical));
+
+        GameEvents.StatusEvent inSrv = new GameEvents.StatusEvent();
+        inSrv.setFlags(1L << 26);
+        status.setStatus(inSrv);
+        assertEquals(ALL, TransmissionAudio.forRequest(frameShift));
+
+        settings.setEffectsOnVegaAway(false);
+        assertEquals(TransmissionAudio.Options.NONE, TransmissionAudio.forRequest(frameShift));
     }
 
     @Test

@@ -97,6 +97,17 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     }
 
     /**
+     * An interruptible game-event callout ({@code EventNarrator.say}). Like a mission-critical one it is VEGA's or an
+     * officer's voice, so it carries the same marker and reaches a commander on foot or in an SRV over the same link
+     * - otherwise "welcome back" or a refuel reminder plays dry between lines that do not. It is said by
+     * {@code voice}: a crew officer, in its own voice or the ship's, or VEGA.
+     */
+    public static VocalisationRequestEvent narration(String textToVoice, Crew.Voice voice) {
+        return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, voice.name(),
+                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, true, null, voice.station());
+    }
+
+    /**
      * A mission-critical callout ({@code EventNarrator.critical}). It is VEGA's voice like the gateway's own
      * speech, so it reaches a commander on foot or in an SRV over the same link and carries the same marker -
      * otherwise a bare "touchdown" from the Nomad plays dry between transmissions that do not. It is said by
@@ -120,10 +131,12 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
      * Interruptible system speech, as an {@link AiVoxResponseEvent} without a completion future is routed, written
      * in {@code textLanguage}, or in the commander's when null: another program's line (a FrameShift Command
      * announcement) that says which language it wrote. The caller observes completion through {@link #handle()}.
+     * WHY it carries VEGA's marker: the line is said in the ship's voice, so on foot or in an SRV it reaches the
+     * commander over the same link as VEGA's own speech - otherwise it plays dry between lines that do not.
      */
     public static VocalisationRequestEvent systemSpeech(String textToVoice, @Nullable Language textLanguage) {
         return new VocalisationRequestEvent(UUID.randomUUID().toString(), textToVoice, null,
-                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, false, textLanguage, CrewStation.VEGA);
+                AiVoxResponseEvent.class, true, false, null, null, Set.of(), null, true, textLanguage, CrewStation.VEGA);
     }
 
     private VocalisationRequestEvent(
@@ -185,8 +198,8 @@ public class VocalisationRequestEvent extends BaseVoxEvent {
     }
 
     /**
-     * True for speech in VEGA's voice - the speech gateway's requests and mission-critical callouts - never for
-     * system responses (errors, greetings, voice auditions).
+     * True for speech in VEGA's voice - the speech gateway's requests, game-event callouts, mission-critical ones
+     * and FrameShift Command's announcements - never for system responses (errors, greetings, voice auditions).
      */
     public boolean isVegaSpeech() {
         return vegaSpeech;

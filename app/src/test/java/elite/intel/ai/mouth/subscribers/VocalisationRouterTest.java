@@ -8,6 +8,7 @@ import elite.intel.ai.mouth.subscribers.events.LocalVoiceAuditionEvent;
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
+import elite.intel.crew.CrewStation;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.i18n.Language;
 import org.junit.jupiter.api.AfterEach;
@@ -127,6 +128,23 @@ class VocalisationRouterTest {
         mouth.request.handle().complete();
     }
 
+    /** A game-event callout is VEGA's speech, heard over the away effect; a system response is not. */
+    @Test
+    void aGameEventCalloutIsVegaSpeechAndASystemResponseIsNot() {
+        FakeMouth mouth = register(new FakeMouth());
+
+        router.onAiVoxResponseEvent(new AiVoxResponseEvent("Welcome back, commander.", CrewStation.VEGA));
+        assertTrue(mouth.request.isVegaSpeech());
+        assertTrue(mouth.request.canBeInterrupted());
+        assertEquals(AiVoxResponseEvent.class, mouth.request.getOriginType());
+        assertEquals(CrewStation.VEGA, mouth.request.getStation());
+        mouth.request.handle().complete();
+
+        router.onAiVoxResponseEvent(new AiVoxResponseEvent("Bindings file not found."));
+        assertFalse(mouth.request.isVegaSpeech(), "a system response stays dry wherever the commander is");
+        mouth.request.handle().complete();
+    }
+
     @Test
     void speechWeWroteStatesNoLanguageAndSoReadsInTheCommanders() {
         assertNull(new VocalisationRequestEvent("course plotted", AiVoxResponseEvent.class, true).getTextLanguage());
@@ -139,6 +157,7 @@ class VocalisationRouterTest {
         assertTrue(ordinary.canBeInterrupted());
         assertTrue(ordinary.handle().interruptible());
         assertEquals(AiVoxResponseEvent.class, ordinary.getOriginType());
+        assertTrue(ordinary.isVegaSpeech(), "said in the ship's voice, like VEGA's own speech");
 
         VocalisationRequestEvent critical = VocalisationRequestEvent.missionCritical("Corps critique.", Language.FR);
         assertEquals(Language.FR, critical.getTextLanguage());

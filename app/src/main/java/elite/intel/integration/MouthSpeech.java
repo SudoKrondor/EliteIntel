@@ -11,7 +11,8 @@ import javax.annotation.Nullable;
 
 /**
  * FrameShift Command's announcements spoken by the active Mouth, in the ship's voice: an ordinary line as
- * interruptible system speech, a critical one as a mission-critical announcement.
+ * interruptible system speech, a critical one as a mission-critical announcement. Both are heard the way VEGA is,
+ * over the transmission effect on foot or in an SRV.
  */
 final class MouthSpeech implements FrameShiftLink.Speech {
 

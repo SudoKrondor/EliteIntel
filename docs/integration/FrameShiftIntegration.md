@@ -152,11 +152,13 @@ Replies are matched to calls by `id`. A reply counts only if it arrives on the c
 
 ```json
 {"version": 1, "type": "announce", "id": "a-17", "source": "frameshift-command",
- "text": "Materials restocked. You can craft the module now.", "lang": "en", "critical": false}
+ "text": "Materials restocked. You can craft the module now.", "lang": "en", "critical": false,
+ "category": "other"}
 ```
 
 Elite Intel speaks `text` word for word, in the active ship's voice, through its own speech queue. No LLM sees it,
-and nothing rewords or translates it.
+and nothing rewords or translates it. On foot or in an SRV it is heard the way VEGA's own speech is: through the
+transmission effect when the user has turned it on for VEGA away from the ship.
 
 - `lang` is the language `text` is written in: `en`, `ru`, `uk`, `de`, `fr`, `es`, `pt`, `pt-BR` or `it`, exactly as
   written. Elite Intel reads the line in that language whatever the user's own is. Without `lang` it reads it
@@ -166,6 +168,10 @@ and nothing rewords or translates it.
   cannot interrupt it. It stops interruptible speech in progress and drops queued interruptible speech (VEGA's
   answers among them), exactly as the user's voice does, unless a mission-critical line is playing; then it
   waits behind that line. Only a JSON `true` counts.
+- `category` is optional: what the line is about, as FrameShift files it (`hge`, `exobiology`, `mining`, `other`).
+  Elite Intel narrates exobiology itself, the science officer calling out each sample, so an `exobiology` line is
+  accepted and at once reported finished (`ok: true`) without being spoken. It uses none of the rate cap. Any other
+  category, or none, is spoken.
 
 The reply means the line was accepted and queued for speech, not that it has been heard:
 
