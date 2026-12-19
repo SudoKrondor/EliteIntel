@@ -4,6 +4,7 @@ import elite.intel.bindforge.io.KeyBindingsParser;
 import elite.intel.bindforge.io.StartPresetSections;
 import elite.intel.bindforge.preseteditor.BindNameCatalog;
 import elite.intel.bindforge.preseteditor.BindNameList;
+import elite.intel.bindforge.rules.VegaControls;
 import elite.intel.bindforge.storage.VegaControlsSetUp.Situation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -27,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class VegaControlsSetUpTest {
 
     private static final Set<String> VEGA = Set.of("ToggleCargoScoop", "LandingGearToggle");
+    private static final VegaControls VEGA_CONTROLS = allEssential(VEGA);
     private static final String ALL_FOUR = "%1$s\r\n%1$s\r\n%1$s\r\n%1$s";
 
     @TempDir
@@ -37,7 +39,7 @@ class VegaControlsSetUpTest {
         stock("KeyboardMouseOnly");
         ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("KeyboardMouseOnly")));
 
-        assertEquals(Situation.STOCK, VegaControlsSetUp.assess(files, names(files), VEGA));
+        assertEquals(Situation.STOCK, VegaControlsSetUp.assess(files, names(files), VEGA_CONTROLS));
     }
 
     @Test
@@ -77,7 +79,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
                 "Mine.4.2.binds", binds("Mine", "Key_K")));
 
-        assertEquals(Situation.READY, VegaControlsSetUp.assess(files, names(files), VEGA));
+        assertEquals(Situation.READY, VegaControlsSetUp.assess(files, names(files), VEGA_CONTROLS));
     }
 
     /**
@@ -92,7 +94,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
                 "Mine.4.2.binds", hotas.getBytes(StandardCharsets.UTF_8)));
 
-        assertEquals(Situation.UNFIXABLE_IN_OWN, VegaControlsSetUp.assess(files, names(files), VEGA));
+        assertEquals(Situation.UNFIXABLE_IN_OWN, VegaControlsSetUp.assess(files, names(files), VEGA_CONTROLS));
     }
 
     @Test
@@ -100,7 +102,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("myvkb"),
                 "myvkb.4.2.binds", binds("myvkb", "")));
 
-        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), VEGA));
+        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), VEGA_CONTROLS));
         VegaControlsSetUp.Prepared prepared = prepare(files);
 
         assertEquals(List.of(), prepared.copies());
@@ -147,7 +149,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("StartPreset.4.start",
                 "Mine\r\nKeyboardMouseOnly\r\nKeyboardMouseOnly\r\nMine", "Mine.4.2.binds", binds("Mine", "Key_K")));
 
-        assertEquals(Situation.STOCK, VegaControlsSetUp.assess(files, names(files), VEGA));
+        assertEquals(Situation.STOCK, VegaControlsSetUp.assess(files, names(files), VEGA_CONTROLS));
         VegaControlsSetUp.Prepared prepared = prepare(files);
 
         assertEquals(new StartPresetSections("Mine", "Elite-Intel", "Elite-Intel", "Mine", false),
@@ -159,8 +161,8 @@ class VegaControlsSetUpTest {
         ConfigurationFiles none = set(Map.of("Mine.4.2.binds", binds("Mine", "Key_K")));
         ConfigurationFiles unknown = set(Map.of("StartPreset.4.start", lines("Gone")));
 
-        assertEquals(Situation.UNKNOWN, VegaControlsSetUp.assess(none, names(none), VEGA));
-        assertEquals(Situation.UNKNOWN, VegaControlsSetUp.assess(unknown, names(unknown), VEGA));
+        assertEquals(Situation.UNKNOWN, VegaControlsSetUp.assess(none, names(none), VEGA_CONTROLS));
+        assertEquals(Situation.UNKNOWN, VegaControlsSetUp.assess(unknown, names(unknown), VEGA_CONTROLS));
     }
 
     /**
@@ -174,7 +176,36 @@ class VegaControlsSetUpTest {
                 "Mine.4.2.binds", binds("Mine", "Key_U")));
         Set<String> required = Set.of("ToggleCargoScoop", "LandingGearToggle", "NightVisionToggle");
 
-        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), required));
+        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), allEssential(required)));
+    }
+
+    /**
+     * A fire trigger with no key costs only the honk: a file whose only gap is one is ready, not a question for the
+     * first-run screen (Krondor, 2026-12-19).
+     */
+    @Test
+    void aFireTriggerAloneIsNotAskedAbout() throws IOException {
+        ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
+                "Mine.4.2.binds", binds("Mine", "Key_K")));
+        VegaControls controls = new VegaControls(
+                Set.of("ToggleCargoScoop", "LandingGearToggle", "PrimaryFire", "SecondaryFire"),
+                Set.of("PrimaryFire", "SecondaryFire"));
+
+        assertEquals(Situation.READY, VegaControlsSetUp.assess(files, names(files), controls));
+    }
+
+    /**
+     * A fire trigger that is not optional - one a custom command presses ({@code BindingsMonitor.vegaControls}) - is
+     * essential, so its gap is asked about like any other.
+     */
+    @Test
+    void aFireTriggerThatIsNotOptionalIsAskedAbout() throws IOException {
+        ConfigurationFiles files = set(Map.of("StartPreset.4.start", lines("Mine"),
+                "Mine.4.2.binds", binds("Mine", "Key_K")));
+        VegaControls controls = new VegaControls(
+                Set.of("ToggleCargoScoop", "LandingGearToggle", "PrimaryFire", "SecondaryFire"), Set.of("SecondaryFire"));
+
+        assertEquals(Situation.MISSING_IN_OWN, VegaControlsSetUp.assess(files, names(files), controls));
     }
 
     /** Each control still unbound or blocked after the fill is counted once, however many reasons it has. */
@@ -191,7 +222,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("Custom.4.2.binds", text.getBytes(StandardCharsets.UTF_8)));
 
         VegaControlsSetUp.Filled filled = VegaControlsSetUp.fill(files, "Custom.4.2.binds",
-                Set.of("ToggleCargoScoop", "LandingGearToggle", "UI_Up"));
+                allEssential(Set.of("ToggleCargoScoop", "LandingGearToggle", "UI_Up")));
 
         assertEquals(0, filled.assigned());
         assertEquals(2, filled.notAssigned(), "the scoop with no slot, and UI_Up blocked with no slot");
@@ -199,8 +230,13 @@ class VegaControlsSetUpTest {
 
     // ------------------------------------------------------------------ fixtures
 
+    /** {@code required} with nothing optional among them. */
+    private static VegaControls allEssential(Set<String> required) {
+        return new VegaControls(required, Set.of());
+    }
+
     private VegaControlsSetUp.Prepared prepare(ConfigurationFiles files) throws IOException {
-        return VegaControlsSetUp.prepare(files, names(files), VEGA, Files::readAllBytes);
+        return VegaControlsSetUp.prepare(files, names(files), VEGA_CONTROLS, Files::readAllBytes);
     }
 
     private BindNameList names(ConfigurationFiles files) {
@@ -249,7 +285,7 @@ class VegaControlsSetUpTest {
         ConfigurationFiles files = set(Map.of("Custom.4.2.binds", binds("Custom", "Key_U")));
 
         VegaControlsSetUp.Filled filled = VegaControlsSetUp.fill(files, "Custom.4.2.binds",
-                Set.of("ToggleCargoScoop", "NightVisionToggle"));
+                allEssential(Set.of("ToggleCargoScoop", "NightVisionToggle")));
 
         assertEquals(1, filled.assigned());
         assertEquals(0, filled.notAssigned());

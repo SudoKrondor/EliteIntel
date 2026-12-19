@@ -22,6 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class VegaPressedSlotTest {
 
     private static final Set<String> VEGA = Set.of("UI_Up", "UI_Select");
+    private static final VegaControls VEGA_CONTROLS = new VegaControls(VEGA, Set.of());
+    private static final Set<String> FIRE_TRIGGERS = Set.of("PrimaryFire", "SecondaryFire");
 
     /** The stock keyboard preset's shape: UI_Up on W, Up Arrow second; the galaxy map pans forward on W. */
     private static Map<String, BindingSlots> stockLike() {
@@ -44,7 +46,7 @@ class VegaPressedSlotTest {
     @Test
     void aClashOnASlotVegaDoesNotPressIsNotBlocking() {
         assertTrue(BindingConflictScanner.blockingOnPressed(stockLike(), VEGA).isEmpty());
-        assertTrue(VegaControlsReadiness.of(stockLike(), VEGA).ready());
+        assertTrue(VegaControlsReadiness.of(stockLike(), VEGA_CONTROLS).ready());
     }
 
     @Test
@@ -54,7 +56,7 @@ class VegaPressedSlotTest {
 
         assertEquals("Key_W", BindingConflictScanner.pressedBindings(slots).get("UI_Up").key);
         assertEquals(Set.of("UI_Up"), BindingConflictScanner.blockedRequired(slots, VEGA));
-        assertFalse(VegaControlsReadiness.of(slots, VEGA).ready());
+        assertFalse(VegaControlsReadiness.of(slots, VEGA_CONTROLS).ready());
     }
 
     @Test
@@ -62,7 +64,7 @@ class VegaPressedSlotTest {
         Map<String, BindingSlots> slots = stockLike();
         slots.put("UI_Up", new BindingSlots(key("Key_W"), null));
 
-        VegaControlsReadiness readiness = VegaControlsReadiness.of(slots, VEGA);
+        VegaControlsReadiness readiness = VegaControlsReadiness.of(slots, VEGA_CONTROLS);
 
         assertFalse(readiness.ready());
         assertEquals(1, readiness.blocking().size());
@@ -74,9 +76,53 @@ class VegaPressedSlotTest {
         Map<String, BindingSlots> slots = stockLike();
         slots.remove("UI_Select");
 
-        VegaControlsReadiness readiness = VegaControlsReadiness.of(slots, VEGA);
+        VegaControlsReadiness readiness = VegaControlsReadiness.of(slots, VEGA_CONTROLS);
 
         assertEquals(List.of("UI_Select"), readiness.missing());
+        assertFalse(readiness.ready());
+    }
+
+    /**
+     * The fire triggers only honk: with neither on a key VEGA still starts, and the honk says it has no key (Krondor,
+     * 2026-12-19). Auto-assign still fills them - {@link VegaControls#essential()} leaves them only out of the
+     * judgement.
+     */
+    @Test
+    void unboundFireTriggersDoNotHoldVegaBack() {
+        VegaControls withFire = new VegaControls(Set.of("UI_Up", "UI_Select", "PrimaryFire", "SecondaryFire"),
+                FIRE_TRIGGERS);
+
+        VegaControlsReadiness readiness = VegaControlsReadiness.of(stockLike(), withFire);
+
+        assertTrue(readiness.ready());
+        assertTrue(readiness.missing().isEmpty());
+        assertEquals(Set.of("UI_Up", "UI_Select"), withFire.essential());
+    }
+
+    @Test
+    void anEssentialControlStillHoldsWhenTheFireTriggersAreUnbound() {
+        Map<String, BindingSlots> slots = stockLike();
+        slots.remove("UI_Select");
+
+        VegaControlsReadiness readiness = VegaControlsReadiness.of(slots,
+                new VegaControls(Set.of("UI_Select", "PrimaryFire"), Set.of("PrimaryFire")));
+
+        assertEquals(List.of("UI_Select"), readiness.missing());
+    }
+
+    /**
+     * A fire trigger that is not optional - one a custom command presses ({@code BindingsMonitor.vegaControls}) - holds
+     * VEGA back without a key like any other control, rather than being let off as "only for the honk" (Krondor,
+     * 2026-12-19).
+     */
+    @Test
+    void aFireTriggerThatIsNotOptionalIsMissing() {
+        VegaControls withFire = new VegaControls(Set.of("UI_Up", "UI_Select", "PrimaryFire", "SecondaryFire"),
+                Set.of("PrimaryFire"));
+
+        VegaControlsReadiness readiness = VegaControlsReadiness.of(stockLike(), withFire);
+
+        assertEquals(List.of("SecondaryFire"), readiness.missing());
         assertFalse(readiness.ready());
     }
 

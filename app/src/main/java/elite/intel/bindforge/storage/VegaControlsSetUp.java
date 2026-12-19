@@ -11,6 +11,7 @@ import elite.intel.bindforge.preseteditor.BindNameList;
 import elite.intel.bindforge.preseteditor.BindsFileOrigin;
 import elite.intel.bindforge.rules.BindingConflictScanner;
 import elite.intel.bindforge.rules.MissingBindingAutoAssigner;
+import elite.intel.bindforge.rules.VegaControls;
 import elite.intel.bindforge.rules.VegaControlsReadiness;
 
 import java.io.IOException;
@@ -69,7 +70,7 @@ public final class VegaControlsSetUp {
      *
      * @param copies      the files made from stock presets, by file name
      * @param assigned    how many controls were given a key
-     * @param notAssigned how many controls VEGA presses are still unbound or blocked - no free key, or no slot
+     * @param notAssigned how many essential controls VEGA presses are still unbound or blocked - no free key, or no slot
      */
     public record Prepared(ConfigurationFiles files, List<String> copies, int assigned, int notAssigned) {
         public Prepared {
@@ -93,10 +94,10 @@ public final class VegaControlsSetUp {
      * What the screen asks for {@code files}.
      *
      * @param names    the BindNames the lines can hold - {@code Apply.offered(files)}
-     * @param required the controls VEGA presses
+     * @param controls the controls VEGA presses
      * @throws IOException if a binds file a line names cannot be read
      */
-    public static Situation assess(ConfigurationFiles files, BindNameList names, Set<String> required)
+    public static Situation assess(ConfigurationFiles files, BindNameList names, VegaControls controls)
             throws IOException {
         Optional<StartPresetSections> sections = PresetEdits.sections(files);
         if (sections.isEmpty()) return Situation.UNKNOWN;
@@ -111,9 +112,12 @@ public final class VegaControlsSetUp {
         for (String target : targets) {
             // WHY completed first: a control the file does not hold at all is added by Add them, then given a key - a
             // plan on the file as it is would not see it, and call a file Add them can fix unfixable.
-            byte[] completed = withVegaControls(files, target, required).bindings().get(target);
-            if (!plan(completed, required).edits().isEmpty()) return Situation.MISSING_IN_OWN;
-            unfixable |= !readiness(completed, required).ready();
+            byte[] completed = withVegaControls(files, target, controls.required()).bindings().get(target);
+            // WHY essential: a fire trigger with no key leaves only the honk off, so a file whose only gap is one is
+            // ready, not a question. Add them, asked for another control, still fills the triggers too (Krondor,
+            // 2026-12-19).
+            if (!plan(completed, controls.essential()).edits().isEmpty()) return Situation.MISSING_IN_OWN;
+            unfixable |= !readiness(completed, controls).ready();
         }
         return unfixable ? Situation.UNFIXABLE_IN_OWN : Situation.READY;
     }
@@ -125,7 +129,7 @@ public final class VegaControlsSetUp {
      * @throws IllegalArgumentException if {@link #assess} would say {@link Situation#UNKNOWN}
      * @throws IOException              if a stock file cannot be read, or a binds file has no {@code <Root>}
      */
-    public static Prepared prepare(ConfigurationFiles files, BindNameList names, Set<String> required,
+    public static Prepared prepare(ConfigurationFiles files, BindNameList names, VegaControls controls,
                                    FactoryReader reader) throws IOException {
         StartPresetSections sections = PresetEdits.sections(files)
                 .orElseThrow(() -> new IllegalArgumentException("the set holds no preset file"));
@@ -164,7 +168,7 @@ public final class VegaControlsSetUp {
         int assigned = 0;
         int notAssigned = 0;
         for (String target : targets) {
-            Filled filled = fill(edited, target, required);
+            Filled filled = fill(edited, target, controls);
             edited = filled.files();
             assigned += filled.assigned();
             notAssigned += filled.notAssigned();
@@ -178,8 +182,8 @@ public final class VegaControlsSetUp {
      * @param plan        the keys planned for it - what was skipped, and why, is in it
      * @param assigned    how many planned keys went in
      * @param failed      how many planned keys the writer refused
-     * @param notAssigned how many controls VEGA presses are still unbound or blocked - no free key, no slot, or a key
-     *                    the writer refused - each counted once
+     * @param notAssigned how many essential controls VEGA presses are still unbound or blocked - no free key, no slot,
+     *                    or a key the writer refused - each counted once
      */
     public record Filled(ConfigurationFiles files, MissingBindingAutoAssigner.Plan plan, int assigned, int failed,
                          int notAssigned) {
@@ -192,20 +196,22 @@ public final class VegaControlsSetUp {
      *
      * @throws IOException if {@code target} cannot be parsed
      */
-    public static Filled fill(ConfigurationFiles files, String target, Set<String> required) throws IOException {
+    public static Filled fill(ConfigurationFiles files, String target, VegaControls controls) throws IOException {
+        Set<String> required = controls.required();
         ConfigurationFiles completed = withVegaControls(files, target, required);
         MissingBindingAutoAssigner.Plan plan = plan(completed.bindings().get(target), required);
         Applied applied = apply(completed, target, plan);
         // WHY a set: a control skipped for want of a slot is still blocked after the fill, and must be said once.
         Set<String> left = new TreeSet<>(applied.refused());
         plan.skipped().forEach(skip -> left.add(skip.bindingId()));
-        VegaControlsReadiness after = readiness(applied.files().bindings().get(target), required);
+        VegaControlsReadiness after = readiness(applied.files().bindings().get(target), controls);
         left.addAll(after.missing());
         after.blocking().forEach(conflict -> {
             if (required.contains(conflict.actionA())) left.add(conflict.actionA());
             if (required.contains(conflict.actionB())) left.add(conflict.actionB());
         });
-        left.retainAll(required);
+        // WHY essential: a fire trigger with no slot free for a key leaves only the honk off, which is not "not assigned".
+        left.retainAll(controls.essential());
         return new Filled(applied.files(), plan, applied.saved(), applied.refused().size(), left.size());
     }
 
@@ -289,9 +295,9 @@ public final class VegaControlsSetUp {
     }
 
     /** Whether VEGA can drive the game with {@code binds} as it is. */
-    private static VegaControlsReadiness readiness(byte[] binds, Set<String> required) throws IOException {
+    private static VegaControlsReadiness readiness(byte[] binds, VegaControls controls) throws IOException {
         KeyBindingsParser parser = KeyBindingsParser.getInstance();
-        return VegaControlsReadiness.of(parser.toExecutableSlots(parser.parseReadOnlyBindingSlots(binds)), required);
+        return VegaControlsReadiness.of(parser.toExecutableSlots(parser.parseReadOnlyBindingSlots(binds)), controls);
     }
 
     private static List<String> lines(StartPresetSections sections) {

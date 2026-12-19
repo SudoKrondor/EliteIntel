@@ -6,7 +6,9 @@ import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.bindforge.model.BindingSection;
 import elite.intel.bindforge.rules.BindingConflictRules;
 import elite.intel.bindforge.rules.BindingConflictScanner;
+import elite.intel.bindforge.rules.VegaControls;
 import elite.intel.bindforge.rules.VegaControlsReadiness;
+import elite.intel.bindforge.rules.KeyAccess;
 import elite.intel.bindforge.rules.KeyBindCheck;
 import elite.intel.bindforge.rules.ReservedKeyChords;
 import elite.intel.db.dao.BindingConflictDao;
@@ -27,6 +29,7 @@ import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 import static elite.intel.util.StringUtls.humanizeBindingName;
 import static elite.intel.util.StringUtls.localizedSpeech;
@@ -122,6 +125,12 @@ public class BindingsMonitor {
      */
     private static final Set<String> APP_DRIVEN_ACTIONS = appDrivenActions();
 
+    /** The built-in controls VEGA presses only for a feature it can run without - see {@link #vegaControls()}. */
+    private static final Set<String> OPTIONAL_ACTIONS = Arrays.stream(Bindings.GameCommand.values())
+            .filter(Bindings.GameCommand::isOptional)
+            .map(Bindings.GameCommand::getGameBinding)
+            .collect(Collectors.toUnmodifiableSet());
+
     /**
      * The controls the commander's custom commands tap or hold, handed over by the custom command registry
      * whenever its set loads or changes. Pushed in rather than read from here so {@code bindforge} does not
@@ -139,10 +148,26 @@ public class BindingsMonitor {
      * built-in commands press, and the other is left out unless a custom command presses it.
      */
     public static Set<String> requiredControls() {
+        return vegaControls().required();
+    }
+
+    /**
+     * {@link #requiredControls()} with the ones VEGA can run without: the {@linkplain Bindings.GameCommand#isOptional()
+     * optional} built-in ones - the fire triggers, which only the honk presses - that no custom command presses. Both
+     * halves from one read of the custom commands' controls, so they always agree.
+     * <p>
+     * WHY a custom command makes one essential again: the commander chose that control for a command of their own, so
+     * it is held to the same promise as every other custom command's control - named missing, listed in Anomalies, held
+     * for - rather than shown as "only for the honk" while the command presses nothing (Krondor, 2026-12-19).
+     */
+    public static VegaControls vegaControls() {
+        Set<String> custom = customCommandControls;
         Set<String> required = new LinkedHashSet<>(APP_DRIVEN_ACTIONS);
         required.remove(FsdControls.unusedControl());
-        required.addAll(customCommandControls);
-        return Collections.unmodifiableSet(required);
+        required.addAll(custom);
+        Set<String> optional = new HashSet<>(OPTIONAL_ACTIONS);
+        optional.removeAll(custom);
+        return new VegaControls(required, optional);
     }
 
     /**
@@ -480,7 +505,56 @@ public class BindingsMonitor {
         Map<String, KeyBindingsParser.BindingSlots> slots = getBindingSlots();
         // WHY only the pressed chords: a blocking clash on a slot EliteIntel does not press - W on UI_Up while it
         // presses the Up Arrow in UI_Up's Secondary - does not stop it plotting a route (Krondor, 2026-12-03).
-        return slots == null ? List.of() : BindingConflictScanner.blockingOnPressed(slots, requiredControls());
+        // WHY essential: the one set the hold judges. No blocking pair holds a fire trigger today, and the honk refuses
+        // any clash on its trigger itself (KeyAccess).
+        return slots == null ? List.of()
+                : BindingConflictScanner.blockingOnPressed(slots, vegaControls().essential());
+    }
+
+    /**
+     * Whether VEGA can press {@code control} in the binds file the game uses now - for a feature that works only with an
+     * {@linkplain Bindings.GameCommand#isOptional() optional} control, such as the honk. See {@link #keyAccess(Collection)}.
+     * May touch the disk - not for the EDT.
+     */
+    public KeyAccess keyAccess(String control) {
+        return keyAccess(List.of(control)).get(control);
+    }
+
+    /**
+     * Each of {@code controls} as {@link KeyAccess#of} judges it, from one read of the binds file, so a caller asking
+     * about several parses it once: this monitor's snapshot while the services run, else the disk. Every one
+     * {@link KeyAccess#NO_KEY} when no file can be read. May touch the disk - not for the EDT.
+     */
+    public Map<String, KeyAccess> keyAccess(Collection<String> controls) {
+        return keyAccess(getBindingSlots(), () -> parser.parseBindingSlots(bindingsLoader.bindsFileToRead()), controls);
+    }
+
+    /**
+     * {@link #keyAccess(Collection)} with its two sources handed in, so a test can pick between them without the
+     * services or a binds folder: {@code snapshot} when there is one, else what {@code disk} reads.
+     *
+     * @param snapshot the slots of the services' read, or null while they are stopped
+     * @param disk     reads the binds file the game uses now; called only with no snapshot
+     */
+    static Map<String, KeyAccess> keyAccess(Map<String, KeyBindingsParser.BindingSlots> snapshot, SlotsReader disk,
+                                            Collection<String> controls) {
+        Map<String, KeyBindingsParser.BindingSlots> slots = snapshot;
+        if (slots == null) {
+            try {
+                slots = disk.read();
+            } catch (Exception e) {
+                // WHY broad and no key: the parser throws Exception, and with no file read there is no key to press.
+                log.warn("Could not read the binds file to look up {}: {}", controls, e.getMessage());
+                return KeyAccess.unreadable(controls);
+            }
+        }
+        return KeyAccess.of(slots, controls);
+    }
+
+    /** Reads the slots of a binds file, as {@link KeyBindingsParser#parseBindingSlots} does - which throws Exception. */
+    @FunctionalInterface
+    interface SlotsReader {
+        Map<String, KeyBindingsParser.BindingSlots> read() throws Exception;
     }
 
     /**
@@ -491,7 +565,7 @@ public class BindingsMonitor {
     public VegaControlsReadiness readinessOnDisk() {
         try {
             File file = bindingsLoader.bindsFileToRead();
-            return VegaControlsReadiness.of(parser.parseBindingSlots(file), requiredControls());
+            return VegaControlsReadiness.of(parser.parseBindingSlots(file), vegaControls());
         } catch (Exception e) {
             // WHY broad: the parser throws Exception; whatever stops the read, VEGA has no controls to press. ERROR so
             // the cause reaches the support bundle: it holds every service back (AppController).
@@ -640,10 +714,10 @@ public class BindingsMonitor {
     }
 
     /**
-     * The controls the startup missing-binding check measures the binds file against - see
-     * {@link #requiredControls()}.
+     * The controls the startup missing-binding check measures the binds file against - {@link #requiredControls()}
+     * without the optional ones ({@link VegaControls#essential()}), which the feature using them reports itself.
      */
     private List<String> requiredGameBindings() {
-        return new ArrayList<>(requiredControls());
+        return new ArrayList<>(vegaControls().essential());
     }
 }

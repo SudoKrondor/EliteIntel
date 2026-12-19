@@ -495,7 +495,7 @@ public final class ApplyBar extends JPanel {
                 // step left before VEGA can drive the game (Krondor, 2026-12-03).
                 Edits.stored().change((current, applied) -> {
                     VegaControlsSetUp.Filled filled = Create.createFilled(current, applied, answer.name(), factory,
-                            BindingsMonitor.requiredControls());
+                            BindingsMonitor.vegaControls());
                     notAssigned[0] = filled.notAssigned();
                     return filled.files();
                 });

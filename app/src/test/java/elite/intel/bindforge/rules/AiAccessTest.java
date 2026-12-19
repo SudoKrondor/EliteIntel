@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AiAccessTest {
 
     private static final String LANDING_GEAR = "LandingGearToggle";
-    private final AiAccess access = new AiAccess(Set.of(LANDING_GEAR));
+    private final AiAccess access = new AiAccess(new VegaControls(Set.of(LANDING_GEAR), Set.of()));
 
     @Test
     void aControlVegaNeverPressesIsNotJudgedWhateverItIsBoundTo() {
@@ -35,6 +35,34 @@ class AiAccessTest {
     void aControlWithNothingBoundNeedsAKey() {
         assertEquals(AiAccess.State.NOT_BOUND, access.stateOf(LANDING_GEAR, slots(empty(), empty())));
         assertEquals(AiAccess.State.NOT_BOUND, access.stateOf(LANDING_GEAR, null));
+    }
+
+    /**
+     * The fire triggers only honk, and many commanders keep them on a stick and a mouse: shown as the honk being off,
+     * not as something VEGA needs (Krondor, 2026-12-19).
+     */
+    @Test
+    void aFireTriggerWithNoKeyIsOnlyTheHonkOff() {
+        AiAccess withFire = new AiAccess(new VegaControls(Set.of(LANDING_GEAR, "PrimaryFire"), Set.of("PrimaryFire")));
+
+        assertEquals(AiAccess.State.OPTIONAL_NO_KEY, withFire.stateOf("PrimaryFire", slots(stick("Mouse_1"), stick("Joy_1"))));
+        assertEquals(AiAccess.State.OPTIONAL_NO_KEY, withFire.stateOf("PrimaryFire", slots(empty(), empty())));
+        assertEquals(AiAccess.State.READY, withFire.stateOf("PrimaryFire", slots(stick("Mouse_1"), keyboard("Key_Space"))));
+    }
+
+    /**
+     * A fire trigger that is not optional - one a custom command presses ({@code BindingsMonitor.vegaControls}) - is
+     * judged like that command's other controls: on a stick only, VEGA cannot press it, and the column says so rather
+     * than "only for the honk" (Krondor, 2026-12-19).
+     */
+    @Test
+    void aFireTriggerThatIsNotOptionalNeedsAKey() {
+        AiAccess withFire = new AiAccess(new VegaControls(Set.of(LANDING_GEAR, "PrimaryFire", "SecondaryFire"),
+                Set.of("SecondaryFire")));
+
+        assertEquals(AiAccess.State.CANT_PRESS, withFire.stateOf("PrimaryFire", slots(stick("Mouse_1"), empty())));
+        assertEquals(AiAccess.State.NOT_BOUND, withFire.stateOf("PrimaryFire", slots(empty(), empty())));
+        assertEquals(AiAccess.State.OPTIONAL_NO_KEY, withFire.stateOf("SecondaryFire", slots(empty(), empty())));
     }
 
     @Test

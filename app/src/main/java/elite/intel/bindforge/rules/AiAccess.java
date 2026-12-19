@@ -4,8 +4,6 @@ import elite.intel.bindforge.io.KeyBindingsParser;
 import elite.intel.bindforge.io.KeyBindingsParser.ReadOnlyBindingSlot;
 import elite.intel.bindforge.io.KeyBindingsParser.ReadOnlyBindingSlots;
 
-import java.util.Set;
-
 /**
  * Whether VEGA can operate a control, as the bindings grid's AI ACCESS column shows it.
  * <p>
@@ -34,27 +32,41 @@ public final class AiAccess {
         /**
          * VEGA uses it and nothing is bound at all.
          */
-        NOT_BOUND
+        NOT_BOUND,
+        /**
+         * VEGA uses it only for a feature it can run without - a fire trigger, for the honk - and has no keyboard key to
+         * press, bound to a controller or not at all. Not an anomaly: VEGA runs, and the honk says it has no key. Never a
+         * fire trigger a custom command presses - that one is {@link #CANT_PRESS} or {@link #NOT_BOUND} like any other.
+         */
+        OPTIONAL_NO_KEY
     }
 
-    private final Set<String> vegaControls;
+    private final VegaControls controls;
 
     /**
-     * @param vegaControls the binding ids VEGA presses: its built-in commands' controls and every binding a
-     *                     custom command taps
+     * @param controls the binding ids VEGA presses: its built-in commands' controls and every binding a custom command
+     *                 taps, with the ones it can run without
      */
-    public AiAccess(Set<String> vegaControls) {
-        this.vegaControls = Set.copyOf(vegaControls);
+    public AiAccess(VegaControls controls) {
+        this.controls = controls;
+    }
+
+    /** The controls this judges by, so a caller showing more than the column reads the same set. */
+    public VegaControls controls() {
+        return controls;
     }
 
     public State stateOf(String bindingId, ReadOnlyBindingSlots slots) {
-        if (!vegaControls.contains(bindingId)) {
+        if (!controls.required().contains(bindingId)) {
             return State.NOT_USED;
         }
         ReadOnlyBindingSlot primary = slots == null ? null : slots.primary();
         ReadOnlyBindingSlot secondary = slots == null ? null : slots.secondary();
         if (isKeyboardUsable(primary) || isKeyboardUsable(secondary)) {
             return State.READY;
+        }
+        if (controls.isOptional(bindingId)) {
+            return State.OPTIONAL_NO_KEY;
         }
         return KeyBindingsParser.isBoundToNonKeyboardDeviceOnly(primary, secondary)
                 ? State.CANT_PRESS

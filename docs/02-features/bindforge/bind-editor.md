@@ -4,7 +4,7 @@ The Bind Editor is where the player views and edits their actual key/button/axis
 
 **On screen in V1.2 (final, Krondor, 2026-11-10): one tab row - All, General, Ship, SRV, On-Foot, then Anomalies
 and Dead Zones & Sensitivity - over one grid.** The five section tabs are what this document calls
-[Game Mode](#game-mode), which has no tab of its own since 2026-11-06; [Anomalies](#anomalies) is the rows drawn red and the controls Vega has no keyboard key for;
+[Game Mode](#game-mode), which has no tab of its own since 2026-11-06; [Anomalies](#anomalies) is the rows drawn red and the controls Vega has no keyboard key for, except the fire triggers, which only the honk presses ([FIRST_RUN_WIZARD.md](../../FIRST_RUN_WIZARD.md#6-controls), 2026-12-19);
 Dead Zones & Sensitivity is [Settings](#settings--settled-2026-09-19). The sub-tab is labelled **Bind Editor** since
 2026-11-10 (it was Binding Profile). **Rejected for V1.2 (2026-11-10):** settings rows, booleans and dropdowns in the
 grid (E6), and the grid shell of GM1 - collapsing groups, the section filter bar, Esc to clear the search and conflict
@@ -1173,6 +1173,7 @@ blank**, so the column explains itself before anything goes wrong. The controls 
 | *(blank)* | **The common case.** Either Elite-Intel can drive the control, or it never needs to. |
 | **NOT BOUND** | Elite-Intel drives this control and nothing is assigned — [Missing, first shape](#missing-has-two-shapes--added-2026-09-12). |
 | **CAN'T PRESS** | Assigned, but only to a device Elite-Intel cannot send input to — [Missing, second shape](#missing-has-two-shapes--added-2026-09-12). |
+| **ONLY FOR THE HONK** | Primary or Secondary Fire with no keyboard key. Only the honk presses them, so VEGA runs without them and the row is not an Anomaly; it reads *Only for the honk*, in the information colour, not the warning one (Krondor, 2026-12-19). A fire trigger one of the user's custom commands presses is judged like any other control instead. |
 | **ON PURPOSE** | The user has said stop reporting this. |
 
 **Why a column rather than a menu item.** A context menu hides the state as well as the action: nothing in

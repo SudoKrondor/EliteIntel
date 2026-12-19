@@ -7,6 +7,7 @@ import elite.intel.bindforge.rules.AiAccess;
 import elite.intel.bindforge.rules.BindingConflictScanner;
 import elite.intel.bindforge.rules.KeyboardKeyAvailabilityService;
 import elite.intel.bindforge.rules.MissingBindingAutoAssigner;
+import elite.intel.bindforge.rules.VegaControls;
 import elite.intel.bindforge.storage.BindsEdits;
 import elite.intel.bindforge.storage.ConfigurationFiles;
 import elite.intel.bindforge.storage.EditedDeviceLabels;
@@ -347,7 +348,8 @@ class GameModePanel extends JPanel {
         }
 
         String file = loadedFile;
-        Set<String> required = BindingsMonitor.requiredControls();
+        VegaControls controls = BindingsMonitor.vegaControls();
+        Set<String> required = controls.required();
         // WHY checked here first: with every control VEGA presses in the file and nothing planned, there is nothing to
         // change - said at once, without an edit that would only reload the screen.
         MissingBindingAutoAssigner.Plan preview = VegaControlsSetUp.plan(currentSlots, currentKeyboardLayout, required);
@@ -361,7 +363,7 @@ class GameModePanel extends JPanel {
         // 2026-12-03).
         AtomicReference<VegaControlsSetUp.Filled> filled = new AtomicReference<>();
         editRunner.run(getText("bindings.autofix.result.title"), () -> Edits.stored().change(current -> {
-                    filled.set(VegaControlsSetUp.fill(current, file, required));
+                    filled.set(VegaControlsSetUp.fill(current, file, controls));
                     return filled.get().files();
                 }),
                 () -> showBatchSummary(new ApplyOutcome(filled.get().assigned(), filled.get().failed()),
@@ -561,6 +563,18 @@ class GameModePanel extends JPanel {
                 new SlotCell(slotFormatter.formatSlotInput(slot), raw));
     }
 
+    /**
+     * Whether a control VEGA presses with no keyboard key is one Auto fix could do something for. An essential one always
+     * counts: it holds VEGA back, and the button's summary says what it could not fill. An optional one - a fire trigger,
+     * which only the honk uses - counts only with a slot free for a key: a commander who keeps both triggers on a stick
+     * and a mouse chose that, and a button lit for it forever could only report that nothing was assigned (Krondor,
+     * 2026-12-19).
+     */
+    private boolean fixAllCanFill(VegaControls controls, String bindingId,
+                                  KeyBindingsParser.ReadOnlyBindingSlots slots) {
+        return !controls.isOptional(bindingId) || autoAssigner.canAssign(bindingId, slots);
+    }
+
     private boolean isAxis(String bindingId) {
         return currentValues.axes().containsKey(bindingId);
     }
@@ -630,16 +644,18 @@ class GameModePanel extends JPanel {
                             : "bindings.aiAccess.cantPress.tooltip"));
             case NOT_BOUND -> new AiAccessCell(state,
                     getText("bindings.aiAccess.notBound"), getText("bindings.aiAccess.notBound.tooltip"));
+            case OPTIONAL_NO_KEY -> new AiAccessCell(state,
+                    getText("bindings.aiAccess.honkOnly"), getText("bindings.aiAccess.honkOnly.tooltip"));
         };
     }
 
     /**
      * The controls VEGA presses: its built-in commands' controls, and every binding a custom command taps -
      * a custom command on a stick-only control fails just the same, so the commander is warned about it too.
-     * The same list auto-assign fills and the startup check measures - {@link BindingsMonitor#requiredControls()}.
+     * The same list auto-assign fills and the startup check measures - {@link BindingsMonitor#vegaControls()}.
      */
     private static AiAccess currentAiAccess() {
-        return new AiAccess(BindingsMonitor.requiredControls());
+        return new AiAccess(BindingsMonitor.vegaControls());
     }
 
     /**
@@ -732,7 +748,8 @@ class GameModePanel extends JPanel {
 
         // Tables show every control (custom commands can target any of them).
         AiAccess aiAccess = currentAiAccess();
-        Set<String> required = BindingsMonitor.requiredControls();
+        VegaControls controls = aiAccess.controls();
+        Set<String> required = controls.required();
         List<String> shown = filterRows(allBindings(), aiAccess);
         showSectionCounts(shown);
 
@@ -745,7 +762,8 @@ class GameModePanel extends JPanel {
         // only emotes and the like left without one a click could do nothing.
         boolean readOnly = readOnly();
         fixAllButton.setEnabled(!readOnly && currentSlots.entrySet().stream().anyMatch(entry -> !isAxis(entry.getKey())
-                && required.contains(entry.getKey()) && !autoAssigner.isKeyboardBound(entry.getValue())));
+                && required.contains(entry.getKey()) && !autoAssigner.isKeyboardBound(entry.getValue())
+                && fixAllCanFill(controls, entry.getKey(), entry.getValue())));
         fixAllButton.setToolTipText(getText(readOnly ? "bindings.readOnly.tooltip" : "bindings.button.fixAll.tooltip"));
         renderAnomalies(aiAccess);
     }
@@ -794,7 +812,7 @@ class GameModePanel extends JPanel {
      * its Clear; a missing one offers what Game Mode's row does, Auto fix where a key can go on it.
      */
     private void renderAnomalies(AiAccess aiAccess) {
-        Set<String> required = BindingsMonitor.requiredControls();
+        Set<String> required = aiAccess.controls().required();
         List<String> anomalies = currentSlots.keySet().stream()
                 .filter(id -> conflicts.contains(id) || isMissingForVega(id, aiAccess))
                 .toList();

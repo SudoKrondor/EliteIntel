@@ -2,6 +2,7 @@ package elite.intel.ui.screen;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.RadioVoicing;
+import elite.intel.bindforge.rules.KeyAccess;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
 import elite.intel.db.managers.GlobalSettingsManager;
@@ -44,7 +45,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static elite.intel.ui.theme.AppTheme.*;
@@ -438,7 +441,7 @@ public class CommanderTabPanel extends JPanel {
      * settings (who speaks aboard - VEGA and its crew - and how the hull behaves), a carrier's opens the one voice
      * its traffic control answers on. A carrier has no crew. See {@link CarrierRow}.
      */
-    private interface FleetRow {
+    interface FleetRow {
         String name();
 
         /**
@@ -451,8 +454,11 @@ public class CommanderTabPanel extends JPanel {
             return "";
         }
 
-        /** The dialog the row's gear opens. */
-        SettingsPopup settingsPopup(Component owner);
+        /**
+         * Reads what the row's gear opens and hands back how to build that dialog on the EDT. Off the EDT: a ship's honk
+         * row looks its triggers up in the binds file, which is read from the disk while the services are stopped.
+         */
+        Function<Component, SettingsPopup> readSettings();
 
         /**
          * What the gear opens, as its tooltip. WHY: the voice used to be a column of this grid, and a commander
@@ -473,9 +479,10 @@ public class CommanderTabPanel extends JPanel {
         }
 
         @Override
-        public SettingsPopup settingsPopup(Component owner) {
+        public Function<Component, SettingsPopup> readSettings() {
             ShipSettingsDao.ShipSettings settings = ShipSettingsManager.getInstance().getSettings(ship.getShipId());
-            return ShipSettingsPopup.create(owner, ship, name(), settings);
+            Map<Integer, KeyAccess> triggerAccess = ShipSettingsPopup.triggerAccess();
+            return owner -> ShipSettingsPopup.create(owner, ship, name(), settings, triggerAccess);
         }
 
         @Override
@@ -505,8 +512,8 @@ public class CommanderTabPanel extends JPanel {
         }
 
         @Override
-        public SettingsPopup settingsPopup(Component owner) {
-            return CarrierSettingsPopup.create(owner, carrier, name());
+        public Function<Component, SettingsPopup> readSettings() {
+            return owner -> CarrierSettingsPopup.create(owner, carrier, name());
         }
 
         @Override
@@ -623,21 +630,57 @@ public class CommanderTabPanel extends JPanel {
 
     // -------------------------------------------------------------------------
 
-    /** Cell editor that opens the row's settings dialog on a single click. */
-    private static class GearButtonEditor extends AbstractCellEditor implements TableCellEditor {
+    /**
+     * Cell editor that opens the row's settings dialog on a single click. The row's settings are read on a worker first
+     * and the dialog built on the EDT once they are in, as BindForge's screens read off the EDT; a second click while
+     * one is being read opens nothing more.
+     */
+    static class GearButtonEditor extends AbstractCellEditor implements TableCellEditor {
         private final GearCell cell = new GearCell();
         private FleetRow currentRow;
         private JTable ownerTable;
+        private boolean opening;
 
         GearButtonEditor() {
             cell.gear.addActionListener(e -> {
-                if (currentRow != null) {
-                    SettingsPopup popup = currentRow.settingsPopup(ownerTable);
-                    Window owner = SwingUtilities.getWindowAncestor(ownerTable);
+                FleetRow row = currentRow;
+                JTable table = ownerTable;
+                fireEditingStopped();
+                if (row != null && !opening) open(row, table);
+            });
+        }
+
+        private void open(FleetRow row, JTable table) {
+            opening = true;
+            table.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            new SwingWorker<Function<Component, SettingsPopup>, Void>() {
+                @Override
+                protected Function<Component, SettingsPopup> doInBackground() {
+                    return row.readSettings();
+                }
+
+                @Override
+                protected void done() {
+                    opening = false;
+                    table.setCursor(Cursor.getDefaultCursor());
+                    Function<Component, SettingsPopup> build;
+                    try {
+                        build = get();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return;
+                    } catch (ExecutionException e) {
+                        // WHY only logged: a binds file that cannot be read already reads as no key, so what lands
+                        // here is a bug - as before, when it was thrown on the EDT, the dialog does not open.
+                        LogManager.getLogger(CommanderTabPanel.class)
+                                .error("Could not read the settings of {}", row.name(), e.getCause());
+                        return;
+                    }
+                    SettingsPopup popup = build.apply(table);
+                    Window owner = SwingUtilities.getWindowAncestor(table);
                     AppTheme.runWithModalScrim(owner, () -> popup.setVisible(true));
                 }
-                fireEditingStopped();
-            });
+            }.execute();
         }
 
         @Override public Object getCellEditorValue() { return currentRow; }
