@@ -6,14 +6,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The non-verbal sounds Supertonic voices from inline tags - a sigh, a breath, a laugh - and the rules that keep
- * them sounding like a person rather than a glitch.
+ * The non-verbal sound Supertonic voices from an inline tag - a laugh - and the rules that keep it sounding like a
+ * person rather than a glitch.
  * <p>
- * The engine is fussy about repetition, found by ear: a sigh works only alone (a second or third is read out as the
- * word), a breath works as a pair, and a laugh only lands as a triplet. A local model cannot be trusted to count, so
- * the LLM is asked for one bare tag and {@link #voice} writes the multiplicity the engine needs. It also keeps only
- * the first emote of a reply: the prompt asks for restraint, this enforces it, because a reply littered with them is
- * exactly what makes the voice sound broken.
+ * The engine is fussy about repetition, found by ear: a laugh only lands as a triplet. A local model cannot be
+ * trusted to count, so the LLM is asked for one bare tag and {@link #voice} writes the multiplicity the engine
+ * needs. It also keeps only the first emote of a reply: the prompt asks for restraint, this enforces it, because a
+ * reply littered with them is exactly what makes the voice sound broken.
  * <p>
  * Everywhere else a tag is noise - Google reads it as a word, the AI log shows it, and a reply remembered with its
  * emote teaches the model to repeat it next turn - so {@link #strip} removes it there.
@@ -22,9 +21,16 @@ public final class SpeechEmotes {
 
     /**
      * One sound the engine can make, and how many tags in a row it takes to make it.
+     * <p>
+     * WHY no sigh or breath, though the model card lists both: the engine reads them out as words too often to
+     * offer. Rendered with four voices, eight seeds each, and transcribed by Parakeet (2026-12-18): a breath was
+     * heard as "breath" or "brit" in 14 of 32 renders as a pair, and in 4 to 25 of 32 in every other count and
+     * place; a sigh was clean only in a long sentence - before a short one ("Fine") it came out as "Sai fine" on
+     * nearly every seed. A laugh was read out in none, in any place, even with no words around it. A sigh or
+     * breath the model still writes is an unknown tag now, dropped like any other.
      */
     enum Emote {
-        SIGH(1), BREATH(2), LAUGH(3);
+        LAUGH(3);
 
         private final String tag;
         private final int repeat;

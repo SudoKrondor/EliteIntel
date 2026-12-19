@@ -9,7 +9,7 @@ import elite.intel.crew.CrewStation;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Whether VEGA may sigh, breathe and laugh in this reply, and the prompt line that lets her.
+ * Whether VEGA may laugh in this reply, and the prompt line that lets her.
  * <p>
  * Offered only when both halves hold: the speaker's personality wants it, and the main voice is Supertonic, the one
  * engine that voices the tags. Anywhere else the line would cost prompt for tags that get stripped before they are
@@ -23,9 +23,8 @@ public final class VoiceCues {
      * laugh out as the word "ha". The tag is the laugh the engine can actually make.
      */
     static final String RULE = """
-            Voice cues: you may add one <sigh>, <breath> or <laugh> where the feeling is real: a sigh at tedium or \
-            bad news, a breath before effort or relief, a laugh when a joke lands. Most replies need none. Write it \
-            once, between sentences, untranslated.""";
+            Voice cue: you may add one <laugh> when a joke lands. Most replies need none. Write it once, after a \
+            sentence, untranslated.""";
 
     private VoiceCues() {
     }
