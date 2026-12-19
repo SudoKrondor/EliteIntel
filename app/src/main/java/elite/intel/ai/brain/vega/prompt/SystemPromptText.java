@@ -21,4 +21,12 @@ public interface SystemPromptText {
     default String narrationRulesTo(String addressee) {
         return staticRules(ThoughtSource.EVENT);
     }
+
+    /**
+     * The line that closes a commander turn's system message, after the facts: the spoken-output language once
+     * more. The default is empty, for test doubles that do not care which language is spoken.
+     */
+    default String closingLanguageRule() {
+        return "";
+    }
 }

@@ -136,6 +136,34 @@ class PromptComposerTest {
     }
 
     @Test
+    void closingLanguageRuleEndsTheCommanderSystemMessageAfterTheFacts() {
+        PromptComposer withClosing = new PromptComposer(new SystemPromptText() {
+            @Override
+            public String staticRules(ThoughtSource source) {
+                return STATIC_MARKER + source.name();
+            }
+
+            @Override
+            public String closingLanguageRule() {
+                return "<<CLOSING>>\n";
+            }
+        });
+
+        String withFacts = withClosing.compose(ThoughtSource.COMMANDER, "status",
+                List.of(), List.of(), List.of(), List.of(new Fact("in supercruise", "situation")))
+                .messages().getFirst().content();
+        assertTrue(withFacts.endsWith("</facts>\n<<CLOSING>>\n"));
+
+        String withoutFacts = withClosing.compose(ThoughtSource.COMMANDER, "status",
+                List.of(), List.of(), List.of(), List.of()).messages().getFirst().content();
+        assertEquals(STATIC_MARKER + "COMMANDER\n<<CLOSING>>\n", withoutFacts);
+
+        String narration = withClosing.compose(ThoughtSource.EVENT, "fuel low",
+                List.of(), List.of(), List.of(), List.of()).messages().getFirst().content();
+        assertFalse(narration.contains("<<CLOSING>>"), "narration carries its own language block and no facts");
+    }
+
+    @Test
     void factsDoNotWrapTheCommanderInput() {
         ComposedPrompt prompt = composer.compose(
                 ThoughtSource.COMMANDER, "set speed to fifty percent",
