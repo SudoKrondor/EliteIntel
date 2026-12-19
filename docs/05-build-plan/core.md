@@ -52,7 +52,7 @@ whole.
   [file-manager.md](../02-features/bindforge/file-manager.md#edit-history)
 - **The game parses `DeviceMappings.xml` as XML and leaves the layout alone.** Formatting is ours to choose;
   content is not — preserve every child element. [Domain doc §1.2c and §1.3](../02-features/bindforge/domain-knowledge/EliteDangerous-DeviceMappings-ButtonMap.md#12c-the-game-parses-it-as-xml-and-does-not-reformat-it--measured-2026-10-03)
-- **Shared code is changed on `V1.2-BindForge`** (Krondor, 2026-10-20). [CLAUDE.md](../../CLAUDE.md#branching-model).
+- **Shared code is changed on `V1.2-BindForge`** (Krondor, 2026-10-20). [AGENTS.md](../../AGENTS.md#branching-model).
 - **A read never claims an entry is the user's.** [device-provenance.md](../03-data-models/device-provenance.md)
   (`ProvenanceRule`, whose javadoc said so too, removed in Storage S4b)
 - **Never push a master over a game file of a higher version.** [overview.md](../02-features/bindforge/overview.md#when-a-game-update-brings-a-newer-version--2026-10-23)

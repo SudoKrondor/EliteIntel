@@ -179,7 +179,7 @@ DO NOT:
 - An additive field on an event is not a breaking change, but it does alter every payload that event is serialized into (the WebSocket broadcast, any LLM prompt built from it). Call it out, and check whether the consumers that read the event need the new field too.
 - DB schema changes go through a new versioned migration in
   `app/src/main/resources/db-migration/`; never edit an applied migration.
-- Feature work branches off and merges into the current integration branch, not `master`. See the branching model in `CLAUDE.md` before opening a PR or picking a diff base.
+- Feature work branches off and merges into the current integration branch, not `master`. See the branching model in `AGENTS.md` before opening a PR or picking a diff base.
 
 ## Security
 

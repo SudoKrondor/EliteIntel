@@ -500,7 +500,7 @@ first, the other has to land with it.
 [proposal §4](../../multi-install-proposal.md#4-migrations-one-tree-per-file), accepted 2026-09-24, in the
 shared top-level `db-migration/` tree and never `db-migration/commander/`, which is Krondor's alone. <!-- terminology-ok: names the real db-migration/commander/ tree and Krondor's per-commander work -->
 The range held one file when this was written; it now holds `12000` to `12011` — look in `db-migration/` for the
-current list rather than trusting a count here. [An applied migration is never edited](../../../CLAUDE.md).
+current list rather than trusting a count here. [An applied migration is never edited](../../../AGENTS.md).
 
 **Since 2026-10-31 the band does not hold** (Alan): `V1.2` itself took `12013`–`12018`, so BindForge's
 `12013__bindforge_old_device_tables_removed` and `12014__bindforge_settings_edit_history_retention_removed`, not yet

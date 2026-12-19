@@ -6,18 +6,18 @@ argument-hint: "[PR number/URL | branch/ref | nothing for local changes] [--inli
 Change set to review: $ARGUMENTS
 
 Review the code for integrity and compliance with `@CODING_STANDARD.md`. The hard architectural constraints in
-`@CLAUDE.md` take precedence where they overlap.
+`@AGENTS.md` take precedence where they overlap.
 
-For PR checks also see `@DEVELOPERS.md`
+For PR checks also see `@CONTRIBUTING.md`
 
 # 1. Determine the change set and scope
 
 **Base branch (read this first).** This project does NOT use `master` as trunk.
-`master` is the current production release (e.g. V1.1-Release); the **integration branch** (see "Branching model" in
-`CLAUDE.md`, currently
-`V1.1-Release` is a V1.1 maintenance branch. There will be some small changes or bug fixes against that branch. Maybe even small features (like some searches)
-`V1.2` is what new feature branches merge into. Diff feature work against the integration branch, not `master`.
-`master` is a release-promotion review (integration branch -> master).
+`master` is the current production release (V2.0). Read "Branching Model" in `AGENTS.md` for the current names:
+`V2.0` is the maintenance branch (bug fixes and small features), and `V2.1` is the **integration branch**, which
+large features and every outside contributor's PR merge into. V1.1 and V1.2 are end of life.
+Diff a change against the branch it merges into (`V2.0` or `V2.1`), not `master`. A diff against `master` is
+a release-promotion review only (integration branch -> master).
 
 Pick the mode from the argument:
 
