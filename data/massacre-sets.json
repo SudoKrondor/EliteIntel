@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 19,
+  "contributors": 22,
   "sets": [
     {
       "provider": {
@@ -13,10 +13,12 @@
           -5.031
         ],
         "factions": [
+          "89 Leonis Republic Party",
           "Dark Echo",
           "League of 89 Leonis"
         ],
         "stations": [
+          "Binet Port",
           "Sanger Dock"
         ]
       },
@@ -33,9 +35,9 @@
         ]
       },
       "distanceLy": 9.11,
-      "stackDepth": 2,
+      "stackDepth": 3,
       "reporters": 1,
-      "lastSeen": "2026-12-11",
+      "lastSeen": "2026-12-18",
       "resourceSites": {
         "standard": 4,
         "low": 3,
@@ -130,6 +132,129 @@
     },
     {
       "provider": {
+        "system": "Arietis Sector IG-X b1-4",
+        "systemAddress": 9467047257441,
+        "coords": [
+          -3.312,
+          -77.062,
+          -169.656
+        ],
+        "factions": [
+          "Close Encounters Corps",
+          "League of Kagutsuchi"
+        ],
+        "stations": [
+          "Jackon Enterprise"
+        ]
+      },
+      "target": {
+        "system": "HIP 19157",
+        "systemAddress": 3171573287259,
+        "coords": [
+          -5.406,
+          -84.25,
+          -169.094
+        ],
+        "factions": [
+          "HIP 19157 Purple Posse"
+        ]
+      },
+      "distanceLy": 7.51,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-02-10",
+      "resourceSites": {
+        "standard": 2,
+        "low": 1,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Arietis Sector IG-X b1-4",
+        "systemAddress": 9467047257441,
+        "coords": [
+          -3.312,
+          -77.062,
+          -169.656
+        ],
+        "factions": [
+          "Close Encounters Corps"
+        ],
+        "stations": [
+          "Jackon Enterprise"
+        ]
+      },
+      "target": {
+        "system": "Hyades Sector PI-S b4-3",
+        "systemAddress": 7268024001889,
+        "coords": [
+          2.656,
+          -78.719,
+          -173.781
+        ],
+        "factions": [
+          "HIP 19157 Purple Posse"
+        ]
+      },
+      "distanceLy": 7.44,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2025-12-21",
+      "resourceSites": {
+        "standard": 2,
+        "low": 1,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Arietis Sector KM-V b2-3",
+        "systemAddress": 7267487130985,
+        "coords": [
+          -29.219,
+          -79.312,
+          -155.906
+        ],
+        "factions": [
+          "Co-operative of Peregrina",
+          "Revolutionary Party of HIP 16538",
+          "The Argus Initiative"
+        ],
+        "stations": [
+          "Argus City"
+        ]
+      },
+      "target": {
+        "system": "HIP 17305",
+        "systemAddress": 388434479451,
+        "coords": [
+          -35.25,
+          -72.531,
+          -153.937
+        ],
+        "factions": [
+          "Posse of HIP 17305"
+        ]
+      },
+      "distanceLy": 9.29,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2025-08-31",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Arque",
         "systemAddress": 113573366131,
         "coords": [
@@ -161,6 +286,90 @@
       "resourceSites": {
         "standard": 0,
         "low": 1,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ausrintini",
+        "systemAddress": 3107710767818,
+        "coords": [
+          104.594,
+          -86.594,
+          -29.812
+        ],
+        "factions": [
+          "Imperial Concilium",
+          "Sibilja Citizens of Tradition"
+        ],
+        "stations": [
+          "Maanen Outpost"
+        ]
+      },
+      "target": {
+        "system": "HIP 22006",
+        "systemAddress": 10510911843,
+        "coords": [
+          100.563,
+          -89.344,
+          -27.75
+        ],
+        "factions": [
+          "HIP 22006 Purple Cartel"
+        ]
+      },
+      "distanceLy": 5.3,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2024-12-28",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "BD+52 3410",
+        "systemAddress": 2931055135083,
+        "coords": [
+          -62.656,
+          -8.062,
+          -22.0
+        ],
+        "factions": [
+          "Arinna Crimson Legal Inc",
+          "BD+52 3410 Natural Corp.",
+          "BD+52 3410 Partners",
+          "Blood Brothers from Alrai"
+        ],
+        "stations": [
+          "Oleskiw Holdings"
+        ]
+      },
+      "target": {
+        "system": "TT 58343",
+        "systemAddress": 5067927201177,
+        "coords": [
+          -65.187,
+          -12.844,
+          -29.0
+        ],
+        "factions": [
+          "TT 58343 Rats"
+        ]
+      },
+      "distanceLy": 8.85,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2025-07-18",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
         "high": 0,
         "hazardous": 0
       },
@@ -462,6 +671,91 @@
         "low": 3,
         "high": 0,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ceti Sector WJ-Z b0",
+        "systemAddress": 670954235273,
+        "coords": [
+          -1.969,
+          -84.156,
+          -83.719
+        ],
+        "factions": [
+          "Dukes of Jotun"
+        ],
+        "stations": [
+          "Bradbury Vista"
+        ]
+      },
+      "target": {
+        "system": "Nangura",
+        "systemAddress": 11666070513033,
+        "coords": [
+          0.781,
+          -77.844,
+          -81.0
+        ],
+        "factions": [
+          "Nangura Blue Family"
+        ]
+      },
+      "distanceLy": 7.4,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2025-06-02",
+      "resourceSites": {
+        "standard": 2,
+        "low": 2,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Chac Cimih",
+        "systemAddress": 6131300733666,
+        "coords": [
+          68.719,
+          52.438,
+          94.094
+        ],
+        "factions": [
+          "Chac Cimih Comms PLC",
+          "Chac Cimih Dynamic Corp.",
+          "Chac Cimih Regulatory State",
+          "Defence Force of Chac Cimih",
+          "Progressive Party of Chac Cimih",
+          "The Silverbacks"
+        ],
+        "stations": [
+          "Oxley Terminal"
+        ]
+      },
+      "target": {
+        "system": "Ejagalki",
+        "systemAddress": 6406178640610,
+        "coords": [
+          65.938,
+          47.531,
+          90.656
+        ],
+        "factions": [
+          "Ejagalki Jet Camorra"
+        ]
+      },
+      "distanceLy": 6.61,
+      "stackDepth": 6,
+      "reporters": 1,
+      "lastSeen": "2025-12-16",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 2
       },
       "indexed": true
     },
@@ -1173,6 +1467,54 @@
     },
     {
       "provider": {
+        "system": "He Pora",
+        "systemAddress": 5856422826722,
+        "coords": [
+          73.094,
+          53.094,
+          89.156
+        ],
+        "factions": [
+          "Forsaken Hunters",
+          "He Pora Fortune Co",
+          "He Pora Network",
+          "Official He Pora Defence Party",
+          "Official He Pora Flag",
+          "People's He Pora Free"
+        ],
+        "stations": [
+          "Bisson Enterprise",
+          "Kennan Station",
+          "Petaja Station",
+          "Wul Orbital"
+        ]
+      },
+      "target": {
+        "system": "Ejagalki",
+        "systemAddress": 6406178640610,
+        "coords": [
+          65.938,
+          47.531,
+          90.656
+        ],
+        "factions": [
+          "Ejagalki Jet Camorra"
+        ]
+      },
+      "distanceLy": 9.19,
+      "stackDepth": 6,
+      "reporters": 1,
+      "lastSeen": "2025-12-16",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "HIP 104504",
         "systemAddress": 79196817779,
         "coords": [
@@ -1211,6 +1553,137 @@
         "standard": 1,
         "low": 1,
         "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HIP 18843",
+        "systemAddress": 358730371762,
+        "coords": [
+          -9.562,
+          -87.406,
+          -173.5
+        ],
+        "factions": [
+          "Co-operative of Peregrina",
+          "HIP 18609 Co-op",
+          "HIP 18843 Interstellar",
+          "Independents of HIP 18843",
+          "Party of HIP 18843",
+          "Worker's Party of HIP 18843"
+        ],
+        "stations": [
+          "Bentham Platform",
+          "Cummings Survey"
+        ]
+      },
+      "target": {
+        "system": "HIP 19157",
+        "systemAddress": 3171573287259,
+        "coords": [
+          -5.406,
+          -84.25,
+          -169.094
+        ],
+        "factions": [
+          "HIP 19157 Purple Posse"
+        ]
+      },
+      "distanceLy": 6.83,
+      "stackDepth": 6,
+      "reporters": 1,
+      "lastSeen": "2026-02-10",
+      "resourceSites": {
+        "standard": 2,
+        "low": 1,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HIP 20277",
+        "systemAddress": 84053791442,
+        "coords": [
+          106.438,
+          -95.687,
+          -0.187
+        ],
+        "factions": [
+          "HIP 20277 Constitution Party",
+          "HIP 20277 Party"
+        ],
+        "stations": [
+          "Fabian City"
+        ]
+      },
+      "target": {
+        "system": "Calennero",
+        "systemAddress": 5581611930322,
+        "coords": [
+          104.156,
+          -99.562,
+          -6.156
+        ],
+        "factions": [
+          "Calennero Crew"
+        ]
+      },
+      "distanceLy": 7.47,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-17",
+      "resourceSites": {
+        "standard": 2,
+        "low": 0,
+        "high": 3,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HIP 22496",
+        "systemAddress": 2518738258267,
+        "coords": [
+          8.031,
+          -46.125,
+          -155.812
+        ],
+        "factions": [
+          "Candy Crew Guild",
+          "HIP 22496 Gold Transport Prtnrs",
+          "HIP 22496 People's Co-operative",
+          "HIP 22496 Universal & Co",
+          "HIP 22496 aristocrats"
+        ],
+        "stations": [
+          "Gagarin Terminal"
+        ]
+      },
+      "target": {
+        "system": "97 i Tauri",
+        "systemAddress": 246123848876,
+        "coords": [
+          4.875,
+          -44.156,
+          -161.187
+        ],
+        "factions": [
+          "Raiders of 97 i Tauri"
+        ]
+      },
+      "distanceLy": 6.54,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-03-08",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 0,
         "hazardous": 2
       },
       "indexed": true
@@ -1423,6 +1896,48 @@
     },
     {
       "provider": {
+        "system": "Hydrae Sector JM-W c1-20",
+        "systemAddress": 5581544919778,
+        "coords": [
+          74.5,
+          50.469,
+          91.406
+        ],
+        "factions": [
+          "Alliance Rapid-reaction Corps",
+          "Alliance of Neganhot",
+          "People's He Pora Free"
+        ],
+        "stations": [
+          "Ebadi Vista"
+        ]
+      },
+      "target": {
+        "system": "Ejagalki",
+        "systemAddress": 6406178640610,
+        "coords": [
+          65.938,
+          47.531,
+          90.656
+        ],
+        "factions": [
+          "Ejagalki Jet Camorra"
+        ]
+      },
+      "distanceLy": 9.08,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2025-12-16",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "ICZ KC-V b2-1",
         "factions": [
           "Giabal Autocracy",
@@ -1475,6 +1990,93 @@
         "hazardous": 3
       },
       "indexed": false
+    },
+    {
+      "provider": {
+        "system": "Jataya",
+        "systemAddress": 3932076053170,
+        "coords": [
+          -36.406,
+          -67.969,
+          -152.719
+        ],
+        "factions": [
+          "Jataya Democrats",
+          "Jataya Purple Federal Solutions",
+          "Revolutionary Party of HIP 16538",
+          "Traditional Jataya Liberty Party"
+        ],
+        "stations": [
+          "England Hub"
+        ]
+      },
+      "target": {
+        "system": "HIP 17305",
+        "systemAddress": 388434479451,
+        "coords": [
+          -35.25,
+          -72.531,
+          -153.937
+        ],
+        "factions": [
+          "Posse of HIP 17305"
+        ]
+      },
+      "distanceLy": 4.86,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2025-06-08",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Kagutsuchi",
+        "systemAddress": 2869709055337,
+        "coords": [
+          -11.5,
+          -84.562,
+          -162.656
+        ],
+        "factions": [
+          "Close Encounters Corps",
+          "Kagutsuchi Solutions",
+          "League of Kagutsuchi",
+          "Party of Kagutsuchi",
+          "Revolutionary Party of HIP 16538"
+        ],
+        "stations": [
+          "Walker Survey"
+        ]
+      },
+      "target": {
+        "system": "HIP 19157",
+        "systemAddress": 3171573287259,
+        "coords": [
+          -5.406,
+          -84.25,
+          -169.094
+        ],
+        "factions": [
+          "HIP 19157 Purple Posse"
+        ]
+      },
+      "distanceLy": 8.87,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2026-02-10",
+      "resourceSites": {
+        "standard": 2,
+        "low": 1,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
     },
     {
       "provider": {
@@ -1760,6 +2362,49 @@
     },
     {
       "provider": {
+        "system": "Lei Hsini",
+        "systemAddress": 5367098264272,
+        "coords": [
+          -2.969,
+          -42.812,
+          -164.562
+        ],
+        "factions": [
+          "HIP 22566 Purple Life Co",
+          "Hellraiser Inc.",
+          "Lei Hsini Independents",
+          "SI Terraforming"
+        ],
+        "stations": [
+          "Ivanov Mine"
+        ]
+      },
+      "target": {
+        "system": "97 i Tauri",
+        "systemAddress": 246123848876,
+        "coords": [
+          4.875,
+          -44.156,
+          -161.187
+        ],
+        "factions": [
+          "Raiders of 97 i Tauri"
+        ]
+      },
+      "distanceLy": 8.64,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2025-02-22",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 0,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "LHS 1163",
         "systemAddress": 633608311506,
         "coords": [
@@ -2006,7 +2651,7 @@
       "distanceLy": 9.41,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-19",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -2140,7 +2785,7 @@
       "distanceLy": 8.6,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-18",
       "resourceSites": {
         "standard": 3,
         "low": 21,
@@ -2275,6 +2920,47 @@
     },
     {
       "provider": {
+        "system": "LHS 2314",
+        "systemAddress": 2870514820513,
+        "coords": [
+          42.906,
+          64.031,
+          -20.375
+        ],
+        "factions": [
+          "Brodal Blue Creative Partners",
+          "Wolf 324 Exchange"
+        ],
+        "stations": [
+          "Viete Beacon"
+        ]
+      },
+      "target": {
+        "system": "Ross 98",
+        "systemAddress": 2282942960330,
+        "coords": [
+          44.188,
+          63.656,
+          -27.437
+        ],
+        "factions": [
+          "Ross 98 Crimson Posse"
+        ]
+      },
+      "distanceLy": 7.19,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-05-08",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 0,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "LHS 3447",
         "systemAddress": 5306465653474,
         "coords": [
@@ -2361,6 +3047,46 @@
     },
     {
       "provider": {
+        "system": "LTT 12870",
+        "systemAddress": 671491564961,
+        "coords": [
+          36.031,
+          62.656,
+          -23.0
+        ],
+        "factions": [
+          "Brodal Blue Creative Partners"
+        ],
+        "stations": [
+          "Person Survey"
+        ]
+      },
+      "target": {
+        "system": "Ross 98",
+        "systemAddress": 2282942960330,
+        "coords": [
+          44.188,
+          63.656,
+          -27.437
+        ],
+        "factions": [
+          "Ross 98 Crimson Posse"
+        ]
+      },
+      "distanceLy": 9.34,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-05-08",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 0,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "LTT 3981",
         "systemAddress": 560266758507,
         "coords": [
@@ -2398,6 +3124,49 @@
         "low": 4,
         "high": 5,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "LTT 8181",
+        "systemAddress": 2869709252017,
+        "coords": [
+          -5.594,
+          -20.969,
+          27.313
+        ],
+        "factions": [
+          "Confederation of LTT 8181",
+          "Izumo Heavy Industries Ltd",
+          "LTT 8181 Jet Allied Ltd",
+          "LTT 8181 aristocrats"
+        ],
+        "stations": [
+          "Wiberg Mines"
+        ]
+      },
+      "target": {
+        "system": "5 G. Capricorni",
+        "systemAddress": 1733119972058,
+        "coords": [
+          -6.969,
+          -14.531,
+          24.188
+        ],
+        "factions": [
+          "5 G. Capricorni Purple Prtnrship"
+        ]
+      },
+      "distanceLy": 7.29,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2026-05-09",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 4,
+        "hazardous": 1
       },
       "indexed": true
     },
@@ -2526,6 +3295,93 @@
         "low": 1,
         "high": 2,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Narenses",
+        "systemAddress": 8055311831770,
+        "coords": [
+          -1.156,
+          -11.031,
+          21.875
+        ],
+        "factions": [
+          "Hutton Orbital Truckers Co-Operative",
+          "Luyten 347-14 Prison Colony",
+          "Narenses Organisation",
+          "Narenses for Equality",
+          "Official Narenses Order"
+        ],
+        "stations": [
+          "Yang Orbital"
+        ]
+      },
+      "target": {
+        "system": "5 G. Capricorni",
+        "systemAddress": 1733119972058,
+        "coords": [
+          -6.969,
+          -14.531,
+          24.188
+        ],
+        "factions": [
+          "5 G. Capricorni Purple Prtnrship"
+        ]
+      },
+      "distanceLy": 7.17,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2026-05-09",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 4,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Nauni",
+        "systemAddress": 9466510386537,
+        "coords": [
+          -33.5,
+          -70.187,
+          -162.187
+        ],
+        "factions": [
+          "Movement for Nauni Labour",
+          "Nauni Dominion",
+          "Nauni Exchange",
+          "Pilot Syndicate 4"
+        ],
+        "stations": [
+          "Beaufoy Vision"
+        ]
+      },
+      "target": {
+        "system": "HIP 17305",
+        "systemAddress": 388434479451,
+        "coords": [
+          -35.25,
+          -72.531,
+          -153.937
+        ],
+        "factions": [
+          "Posse of HIP 17305"
+        ]
+      },
+      "distanceLy": 8.75,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2025-02-24",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 1,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -2688,6 +3544,178 @@
         "low": 4,
         "high": 4,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ross 104",
+        "systemAddress": 5069001074081,
+        "coords": [
+          5.563,
+          19.688,
+          -7.312
+        ],
+        "factions": [
+          "A Different Kind",
+          "Ross 104 Progressive Party"
+        ],
+        "stations": [
+          "Penn Ring",
+          "Shiner Port"
+        ]
+      },
+      "target": {
+        "system": "Ross 446",
+        "systemAddress": 670954562977,
+        "coords": [
+          14.219,
+          16.906,
+          -6.531
+        ],
+        "factions": [
+          "Ross 446 Gang"
+        ]
+      },
+      "distanceLy": 9.13,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-05-07",
+      "resourceSites": {
+        "standard": 2,
+        "low": 2,
+        "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ross 104",
+        "systemAddress": 5069001074081,
+        "coords": [
+          5.563,
+          19.688,
+          -7.312
+        ],
+        "factions": [
+          "Earth Defense Fleet",
+          "New Ross 104 Autocracy",
+          "Ross 104 Blue Public Solutions",
+          "Ross 104 Co",
+          "Ross 104 Progressive Party",
+          "Traditional Ross 104 Front"
+        ],
+        "stations": [
+          "Shiner Port"
+        ]
+      },
+      "target": {
+        "system": "Saktsak",
+        "systemAddress": 4271084931435,
+        "coords": [
+          1.406,
+          16.688,
+          -12.031
+        ],
+        "factions": [
+          "Brothers of Saktsak"
+        ]
+      },
+      "distanceLy": 6.97,
+      "stackDepth": 6,
+      "reporters": 1,
+      "lastSeen": "2026-05-07",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 1,
+        "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Scorpii Sector IH-V b2-2",
+        "systemAddress": 5069269444057,
+        "coords": [
+          34.094,
+          -3.125,
+          125.406
+        ],
+        "factions": [
+          "ACE Exploration"
+        ],
+        "stations": [
+          "Godwin Landing"
+        ]
+      },
+      "target": {
+        "system": "Rikba Atius",
+        "systemAddress": 3755705633139,
+        "coords": [
+          40.688,
+          -2.75,
+          120.875
+        ],
+        "factions": [
+          "Rikba Atius Blue Hand Gang"
+        ]
+      },
+      "distanceLy": 8.01,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-06-14",
+      "resourceSites": {
+        "standard": 2,
+        "low": 3,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Sekhenses",
+        "systemAddress": 16063848785329,
+        "coords": [
+          -12.906,
+          -19.094,
+          27.625
+        ],
+        "factions": [
+          "Diplomacy of the Sword",
+          "Independents of Sekhenses",
+          "Izumo Heavy Industries Ltd",
+          "Sekhenses Commodities",
+          "Sekhenses Defence Party",
+          "Sekhenses First"
+        ],
+        "stations": [
+          "Herzfeld Hub"
+        ]
+      },
+      "target": {
+        "system": "5 G. Capricorni",
+        "systemAddress": 1733119972058,
+        "coords": [
+          -6.969,
+          -14.531,
+          24.188
+        ],
+        "factions": [
+          "5 G. Capricorni Purple Prtnrship"
+        ]
+      },
+      "distanceLy": 8.24,
+      "stackDepth": 6,
+      "reporters": 1,
+      "lastSeen": "2026-05-09",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 4,
+        "hazardous": 1
       },
       "indexed": true
     },
@@ -2903,6 +3931,46 @@
     },
     {
       "provider": {
+        "system": "Tamit",
+        "systemAddress": 5068732310897,
+        "coords": [
+          -12.0,
+          -76.562,
+          -132.312
+        ],
+        "factions": [
+          "Pilot Syndicate 4"
+        ],
+        "stations": [
+          "Irens Dock"
+        ]
+      },
+      "target": {
+        "system": "Valtam",
+        "systemAddress": 2832631534266,
+        "coords": [
+          -16.625,
+          -70.656,
+          -126.937
+        ],
+        "factions": [
+          "Valtam Jet Pirates"
+        ]
+      },
+      "distanceLy": 9.23,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2025-03-12",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Tian Di",
         "systemAddress": 3107710866138,
         "coords": [
@@ -2979,6 +4047,51 @@
         "low": 1,
         "high": 0,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "V640 Cassiopeia",
+        "systemAddress": 1213068216675,
+        "coords": [
+          -62.062,
+          -4.531,
+          -32.219
+        ],
+        "factions": [
+          "Independents of V640 Cassiopeia",
+          "Official V640 Cassiopeia Front",
+          "United V640 Cassiopeia Justice Party",
+          "V640 Cassiopeia Major Group",
+          "V640 Cassiopeia Purple Comms Dev"
+        ],
+        "stations": [
+          "Akers Orbital",
+          "Fernandes de Queiros Orbital"
+        ]
+      },
+      "target": {
+        "system": "TT 58343",
+        "systemAddress": 5067927201177,
+        "coords": [
+          -65.187,
+          -12.844,
+          -29.0
+        ],
+        "factions": [
+          "TT 58343 Rats"
+        ]
+      },
+      "distanceLy": 9.45,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2025-07-18",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 0,
+        "hazardous": 0
       },
       "indexed": true
     },
