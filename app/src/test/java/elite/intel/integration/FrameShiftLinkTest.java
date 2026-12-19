@@ -619,6 +619,47 @@ class FrameShiftLinkTest {
         assertTrue(peer.last().get("ok").getAsBoolean(), "the critical window slides too");
     }
 
+    private static String announceIn(String id, String text, String category) {
+        JsonObject o = JsonParser.parseString(announce(id, text)).getAsJsonObject();
+        o.addProperty("category", category);
+        return o.toString();
+    }
+
+    /** Elite Intel's science officer calls out every sample; FrameShift's own line would say it a second time. */
+    @Test
+    void anExobiologyLineIsAcceptedAndFinishedButNotSpoken() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        link.onMessage(peer, announceIn("bio", "First genetic sample collected.", "exobiology"));
+
+        assertTrue(speech.lines.isEmpty());
+        List<JsonObject> replies = peer.sent.stream().map(t -> JsonParser.parseString(t).getAsJsonObject())
+                .filter(o -> "bio".equals(o.has("id") ? o.get("id").getAsString() : null)).toList();
+        assertEquals(List.of("announce_result", "announce_finished"),
+                replies.stream().map(o -> o.get("type").getAsString()).toList(), "accepted, then finished at once");
+        assertTrue(replies.get(0).get("ok").getAsBoolean());
+        assertTrue(replies.get(1).get("ok").getAsBoolean(), "not a failure, or FrameShift reports an error");
+
+        link.onMessage(peer, announceIn("bio", "Genetic sample collected.", "exobiology"));
+        assertTrue(peer.last().get("ok").getAsBoolean(), "the id is free again at once");
+    }
+
+    @Test
+    void skippedLinesUseNoRoomAndOtherCategoriesAreSpoken() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER);
+        for (int i = 0; i < FrameShiftLink.MAX_ANNOUNCEMENTS + 2; i++) {
+            link.onMessage(peer, announceIn("bio" + i, "Genetic sample collected.", "exobiology"));
+        }
+        link.onMessage(peer, announceIn("ore", "Reported asteroid core: Painite.", "mining"));
+        link.onMessage(peer, announceIn("hge", "High Grade Emissions detected.", "hge"));
+        link.onMessage(peer, announce("plain", "Route complete."));
+
+        assertEquals(List.of("Reported asteroid core: Painite.", "High Grade Emissions detected.", "Route complete."),
+                speech.texts());
+        assertTrue(peer.last().get("ok").getAsBoolean());
+    }
+
     @Test
     void anIdStillInUseIsRefusedAndTheFirstLineStillFinishes() {
         FakePeer peer = new FakePeer();

@@ -69,6 +69,8 @@ public final class ApplyBar extends JPanel {
 
     private final JButton apply = makeButton(getText("bindings.applyBar.apply"));
     private final JButton discard = makeButtonSubtle(getText("bindings.applyBar.discard"));
+    /** Where the wait's tooltip wraps. */
+    private static final int TOOLTIP_WRAP_PX = 420;
     private final JLabel status = AppTheme.hudReadoutValue(" ", HudPalette.HUD_COLOR_ROLE_WARNING);
     private final JButton override = makeButton(getText("bindings.readOnly.override"));
     private final RefreshCoalescer createRefresh = new RefreshCoalescer();
@@ -223,7 +225,6 @@ public final class ApplyBar extends JPanel {
             status.setToolTipText(message);
             return;
         }
-        status.setToolTipText(null);
         Edits edits = Edits.stored();
         boolean writing = edits.writing();
         boolean lit = edits.hasEdits() && !writing;
@@ -232,9 +233,18 @@ public final class ApplyBar extends JPanel {
         // WHY: a dimmed button that answers nothing says why, rather than leaving the user pressing it again.
         apply.setToolTipText(lit ? null : getText("bindings.applyBar.nothing"));
         // WHY the wait last: edits and a write say what to do next; with neither, the bar says why VEGA is silent.
+        boolean waits = !writing && !lit && VegaControlsHold.shared().holding();
         status.setText(writing ? getText("bindings.applyBar.writing")
                 : lit ? getText("bindings.applyBar.pending")
-                : VegaControlsHold.shared().holding() ? getText("bindings.applyBar.vegaWaits") : " ");
+                : waits ? getText("bindings.applyBar.vegaWaits") : " ");
+        // WHY: the line may be cut short on a narrow window, and the way out of the wait - starting by hand, knowing
+        // what will fail - is too long for the bar (Krondor, 2026-12-18).
+        status.setToolTipText(waits ? wrapped(getText("bindings.applyBar.vegaWaits.tooltip")) : null);
+    }
+
+    /** A tooltip too long for one line, wrapped. The text is the bundle's, with no markup in it. */
+    private static String wrapped(String text) {
+        return "<html><div style='width:" + TOOLTIP_WRAP_PX + "px'>" + text + "</div></html>";
     }
 
     /** The bar's read-only line, naming every missing installation and the ways out. */

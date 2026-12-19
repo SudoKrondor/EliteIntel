@@ -23,7 +23,7 @@ conversation history a long session would have carried — so follow them rather
      the README, read the section's spec end to end to do it, and stop when the brief is written.
 3. Take the slice marked **next**. If it is **blocked**, say why and which slice could be done instead, and ask.
 4. **Read the spec sections that slice depends on, end to end** — not a search result, not the line you think
-   you need. The rule is in `CLAUDE.md`, and it exists because skipping it built the wrong screen once.
+   you need. The rule is in `AGENTS.md`, and it exists because skipping it built the wrong screen once.
 
 # 3. Plan, then wait
 

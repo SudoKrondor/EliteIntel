@@ -41,8 +41,12 @@ Everything else, including setup guides, every command and query, and a tour of 
 ## Contributing
 
 Elite Intel is open source, and bug reports, feature requests and pull requests are welcome. The app is a Java 21,
-event-driven, modular codebase. Read [DEVELOPERS.md](DEVELOPERS.md) for the architecture and
-[CODING_STANDARD.md](CODING_STANDARD.md) for the conventions. Every PR is reviewed.
+event-driven, modular codebase. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution rules and the
+architecture, and [CODING_STANDARD.md](CODING_STANDARD.md) for the conventions. Every PR is reviewed.
+
+**Open feature pull requests against the `V2.1` branch**: major features, such as integration with FrameShift
+Command 2.1.0, big refactoring or major UI changes. V2.0 is the production release and receives maintenance
+releases only: a small bug you found yourself can be fixed in a pull request against `V2.0`.
 
 **Open pull requests against the `V2.1` branch.** V2.0 is the production release and receives maintenance
 releases only (bug fixes and very small features). Major features, such as integration with FrameShift Command

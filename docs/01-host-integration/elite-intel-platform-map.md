@@ -408,6 +408,12 @@ were removed — the startup backup cannot be switched off, and Edit History was
 > settings. Follow the same pattern as SystemSession singleton. Call it BindForgeSettings or something that
 > describes what it is at a glance."*
 
+**The Custom Commands exception is repealed (Krondor, 2026-12-18).** Since V2.0, custom commands live in the
+shared database like every other setting ([Custom Commands in the Database](../CUSTOM_COMMANDS_STORAGE.md)). Kept as a
+JSON file, they gave swallowed entries, duplicates and overrides on import. Sharing never needed the file anyway:
+commands are shared through export and import. **The rule now has no exceptions: settings and user data go to the
+database, never to an `.ini` or `.json` file.**
+
 **So the shape is settled:** a `BindForgeSettings` singleton in front of its own DAO and its own table,
 following `SystemSession`'s pattern — not columns bolted onto `game_session`. He also confirmed the general
 rule this sits under: **editing existing classes is fine** *"as long as it does not break existing
@@ -504,7 +510,7 @@ a theme takes effect on restart.
 
 ## Host UI
 
-Elite-Intel is a **Swing** application (`elite.intel.ui`, MVC per `DEVELOPERS.md`) using a **tabbed** layout —
+Elite-Intel is a **Swing** application (`elite.intel.ui`, MVC per `CONTRIBUTING.md`) using a **tabbed** layout —
 not StellarCore's left-nav shell. Every ported reference to left-nav buttons, nav badges, the gear icon at the
 bottom of the nav, or a plugin content area has been reworded or flagged.
 
@@ -654,7 +660,7 @@ versions of four lines came about. Deliberately not named `filemanager`, which w
 
 **Changes to it are made on `V1.2-BindForge` like any V1.2 code (Krondor, 2026-10-20).** His 2026-10-03 rule
 that it was changed only on `V1.1-Release` and merged up, and the 2026-10-12 foundation branch for V1.2's changes
-to it and to `bindforge.io` and `.rules`, are both repealed - [CLAUDE.md](../../CLAUDE.md#branching-model).
+to it and to `bindforge.io` and `.rules`, are both repealed - [AGENTS.md](../../AGENTS.md#branching-model).
 
 **Watching: `io.FilePoller` — built 2026-10-11 (C5), removed 2026-10-26 (Storage S4a)** with `DeviceFilesMonitor`, its
 only caller, since BindForge no longer watches the files. Kept as history: it said which of a set of files changed since the last look,

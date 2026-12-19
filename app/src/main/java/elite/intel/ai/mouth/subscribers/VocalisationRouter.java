@@ -14,6 +14,10 @@ public class VocalisationRouter {
     /// --- system speech (errors, warnings, greetings, EventNarrator safety callouts): voiced in every mode.
     @Subscribe
     public void onAiVoxResponseEvent(AiVoxResponseEvent event) {
+        if (event.isNarration()) {
+            publishToMouth(VocalisationRequestEvent.narration(event.getText(), Crew.voiceOf(event.station())));
+            return;
+        }
         boolean canBeInterrupted = event.getCompletionFuture() == null;
         publishToMouth(new VocalisationRequestEvent(event.getText(), Crew.voiceOf(event.station()),
                 AiVoxResponseEvent.class, canBeInterrupted, event.getCompletionFuture()));

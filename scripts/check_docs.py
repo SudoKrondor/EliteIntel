@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Documentation checks for the BindForge / StarVizion docs.
 
-Two checks, both over docs/ and CLAUDE.md:
+Two checks, both over docs/ and AGENTS.md:
 
   1. TERMINOLOGY - phrases that describe something that cannot exist, given how Elite
      Dangerous actually stores input configuration. See docs/00-overview/input-environment.md.
@@ -73,7 +73,7 @@ SKIP_BARE_COMMANDER = SKIP_TERMINOLOGY + (
     'docs/CUSTOM_COMMANDS_STORAGE.md',      # Krondor's own feature (2026-12-11)
     'docs/CREW_STATIONS.md',                # Krondor's own feature (2026-12-13)
     'docs/00-overview/input-environment.md',  # defines the terms
-    'CLAUDE.md',                            # defines the terms, and quotes the code vocabulary
+    'AGENTS.md',                            # defines the terms, and quotes the code vocabulary
 )
 
 # ---------------------------------------------------------------------------
@@ -117,9 +117,9 @@ def markdown_files():
         for name in sorted(files):
             if name.endswith('.md'):
                 yield os.path.normpath(os.path.join(base, name))
-    claude = os.path.normpath(os.path.join(ROOT, 'CLAUDE.md'))
-    if os.path.exists(claude):
-        yield claude
+    agents = os.path.normpath(os.path.join(ROOT, 'AGENTS.md'))
+    if os.path.exists(agents):
+        yield agents
 
 
 def rel(path):

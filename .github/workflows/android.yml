@@ -4,7 +4,7 @@ name: Android HUD app
 # request - but only when something it is built from changed: its own folder, the protocol's example messages its
 # tests share with the desktop (docs/integration/mobile-hud-fixtures), the desktop labels its strings quote
 # (app/src/main/resources/i18n/gui*.properties), or this file. Everything else is tests.yml.
-# When the train rolls, update the branch list below along with tests.yml and CLAUDE.md.
+# When the train rolls, update the branch list below along with tests.yml and AGENTS.md.
 # Nothing leaves the runner: no artifact, no signing, no Play upload. Releases to Google Play are made by hand.
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 
 on:
   push:
-    branches: [ 'master', 'V1.2', 'V2.0' ]
+    branches: [ 'master', 'V2.0', 'V2.1' ]
     paths:
       - 'android/**'
       - 'docs/integration/mobile-hud-fixtures/**'

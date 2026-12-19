@@ -222,6 +222,11 @@ public class BindingProfilePanel extends JPanel {
         return modeTabs.getSelectedIndex() < anomaliesTab;
     }
 
+    /** Shows the Anomalies tab: what VEGA presses that is unbound or in conflict, each with its auto-fix. On the EDT. */
+    public void showAnomalies() {
+        modeTabs.setSelectedIndex(anomaliesTab);
+    }
+
     /**
      * The search, then what the mode on screen adds to it.
      * <p>
