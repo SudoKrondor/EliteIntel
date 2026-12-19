@@ -146,18 +146,26 @@ public final class PromptComposer {
         sb.append("</facts>\n");
     }
 
-    /** Keeps the static prefix stable and places host-provided live facts at the end of the single system message. */
+    /**
+     * Keeps the static prefix stable, then places host-provided live facts and the closing language rule at the
+     * end of the single system message - last, so the English facts are never the final word before the turn.
+     */
     private String buildSystemPrompt(ThoughtSource source, List<Fact> factCandidates) {
         String rules = systemPrompt.staticRules(source);
-        if (factCandidates == null || factCandidates.isEmpty()) {
+        String closing = systemPrompt.closingLanguageRule();
+        boolean hasFacts = factCandidates != null && !factCandidates.isEmpty();
+        if (!hasFacts && closing.isEmpty()) {
             return rules;
         }
         StringBuilder sb = new StringBuilder(rules);
         if (!rules.endsWith("\n")) {
             sb.append('\n');
         }
-        sb.append('\n');
-        appendFactsBlock(sb, factCandidates);
+        if (hasFacts) {
+            sb.append('\n');
+            appendFactsBlock(sb, factCandidates);
+        }
+        sb.append(closing);
         return sb.toString();
     }
 
