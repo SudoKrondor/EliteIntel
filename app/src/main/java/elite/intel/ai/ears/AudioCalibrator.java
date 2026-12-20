@@ -83,8 +83,8 @@ public class AudioCalibrator {
      */
     public static RmsTupple<Double, Double> calibrateRMS(AudioFormatDetector.Format format, Mixer.Info mixerInfo,
                                                          CalibrationPrompts prompts) {
-        log.info("Starting RMS calibration: noise for {}ms, speech for {}ms",
-                NOISE_CALIBRATION_DURATION_MS, SPEECH_CALIBRATION_DURATION_MS);
+        log.info("Starting RMS calibration on {}: noise for {}ms, speech for {}ms",
+                AudioDeviceEnumerator.logName(mixerInfo), NOISE_CALIBRATION_DURATION_MS, SPEECH_CALIBRATION_DURATION_MS);
 
         AudioFormat captureFormat = format.getCaptureFormat();
         int bufferSize = format.getBufferSize();

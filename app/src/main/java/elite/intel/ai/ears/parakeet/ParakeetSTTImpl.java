@@ -152,6 +152,8 @@ public class ParakeetSTTImpl implements EarsInterface {
 
         recognizer = buildRecognizer();
         log.info("Parakeet recognizer loaded from {}", AppPaths.getParakeetModelDir());
+        log.info("Parakeet capturing from {} ({} calibration)", AudioDeviceEnumerator.logName(inputMixerInfo),
+                calibrationWasStored ? "stored" : "new");
 
         transcriptionExecutor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "Parakeet-Transcription");
