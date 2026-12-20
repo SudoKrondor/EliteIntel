@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 22,
+  "contributors": 23,
   "sets": [
     {
       "provider": {
@@ -84,6 +84,47 @@
         "low": 3,
         "high": 3,
         "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ageno",
+        "systemAddress": 18262335038849,
+        "coords": [
+          -50.937,
+          -48.094,
+          -99.875
+        ],
+        "factions": [
+          "Ageno Transport Organisation",
+          "Lords of Ageno"
+        ],
+        "stations": [
+          "Pook Dock"
+        ]
+      },
+      "target": {
+        "system": "HIP 13644",
+        "systemAddress": 1458174923458,
+        "coords": [
+          -47.844,
+          -55.344,
+          -99.062
+        ],
+        "factions": [
+          "HIP 13644 Clan"
+        ]
+      },
+      "distanceLy": 7.92,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-19",
+      "resourceSites": {
+        "standard": 1,
+        "low": 4,
+        "high": 2,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -255,6 +296,87 @@
     },
     {
       "provider": {
+        "system": "Arietis Sector TJ-Q b5-3",
+        "systemAddress": 7267218761089,
+        "coords": [
+          -45.406,
+          -60.75,
+          -98.437
+        ],
+        "factions": [
+          "Ukrainian Pilots Federation"
+        ],
+        "stations": [
+          "Churchill Horizons"
+        ]
+      },
+      "target": {
+        "system": "HIP 13644",
+        "systemAddress": 1458174923458,
+        "coords": [
+          -47.844,
+          -55.344,
+          -99.062
+        ],
+        "factions": [
+          "HIP 13644 Clan"
+        ]
+      },
+      "distanceLy": 5.96,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-19",
+      "resourceSites": {
+        "standard": 1,
+        "low": 4,
+        "high": 2,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Arietis Sector TJ-Q b5-4",
+        "systemAddress": 9466242016641,
+        "coords": [
+          -48.25,
+          -58.031,
+          -95.531
+        ],
+        "factions": [
+          "EXO",
+          "People's MET 20 Liberals"
+        ],
+        "stations": [
+          "Clinton Enterprise"
+        ]
+      },
+      "target": {
+        "system": "HIP 13644",
+        "systemAddress": 1458174923458,
+        "coords": [
+          -47.844,
+          -55.344,
+          -99.062
+        ],
+        "factions": [
+          "HIP 13644 Clan"
+        ]
+      },
+      "distanceLy": 4.46,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-19",
+      "resourceSites": {
+        "standard": 1,
+        "low": 4,
+        "high": 2,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Arque",
         "systemAddress": 113573366131,
         "coords": [
@@ -328,6 +450,46 @@
         "standard": 0,
         "low": 1,
         "high": 1,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Batari",
+        "systemAddress": 7266145543601,
+        "coords": [
+          -139.719,
+          109.281,
+          15.313
+        ],
+        "factions": [
+          "Cyro Sunrise"
+        ],
+        "stations": [
+          "Niven Ring"
+        ]
+      },
+      "target": {
+        "system": "Aobriguites",
+        "systemAddress": 9465168799153,
+        "coords": [
+          -139.906,
+          114.625,
+          18.406
+        ],
+        "factions": [
+          "Aobriguites Brothers"
+        ]
+      },
+      "distanceLy": 6.18,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-20",
+      "resourceSites": {
+        "standard": 0,
+        "low": 0,
+        "high": 0,
         "hazardous": 1
       },
       "indexed": true
@@ -1559,6 +1721,44 @@
     },
     {
       "provider": {
+        "system": "HIP 13806",
+        "systemAddress": 1733052830402,
+        "coords": [
+          -51.125,
+          -54.312,
+          -103.687
+        ],
+        "factions": [],
+        "stations": [
+          "Veroiu Prospect"
+        ]
+      },
+      "target": {
+        "system": "HIP 13644",
+        "systemAddress": 1458174923458,
+        "coords": [
+          -47.844,
+          -55.344,
+          -99.062
+        ],
+        "factions": [
+          "HIP 13644 Clan"
+        ]
+      },
+      "distanceLy": 5.76,
+      "stackDepth": 0,
+      "reporters": 1,
+      "lastSeen": "2026-12-19",
+      "resourceSites": {
+        "standard": 1,
+        "low": 4,
+        "high": 2,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "HIP 18843",
         "systemAddress": 358730371762,
         "coords": [
@@ -1614,7 +1814,8 @@
         ],
         "factions": [
           "HIP 20277 Constitution Party",
-          "HIP 20277 Party"
+          "HIP 20277 Party",
+          "Workers of HIP 20277 Resistance"
         ],
         "stations": [
           "Fabian City"
@@ -1633,9 +1834,9 @@
         ]
       },
       "distanceLy": 7.47,
-      "stackDepth": 2,
+      "stackDepth": 3,
       "reporters": 1,
-      "lastSeen": "2026-12-17",
+      "lastSeen": "2026-12-18",
       "resourceSites": {
         "standard": 2,
         "low": 0,
@@ -2605,7 +2806,7 @@
       "distanceLy": 9.49,
       "stackDepth": 7,
       "reporters": 1,
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-20",
       "resourceSites": {
         "standard": 2,
         "low": 0,
@@ -2740,7 +2941,7 @@
       "distanceLy": 5.69,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-19",
       "resourceSites": {
         "standard": 0,
         "low": 5,
@@ -2785,7 +2986,7 @@
       "distanceLy": 8.6,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-18",
+      "lastSeen": "2026-12-19",
       "resourceSites": {
         "standard": 3,
         "low": 21,
@@ -3544,6 +3745,47 @@
         "low": 4,
         "high": 4,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Peneng Wa",
+        "systemAddress": 16063580153241,
+        "coords": [
+          -33.812,
+          -70.75,
+          -31.594
+        ],
+        "factions": [
+          "Peneng Wa Empire Party",
+          "Values Party of Peneng Wa"
+        ],
+        "stations": [
+          "Szameit Ring"
+        ]
+      },
+      "target": {
+        "system": "LHS 1230",
+        "systemAddress": 2282808611530,
+        "coords": [
+          -26.031,
+          -76.687,
+          -30.219
+        ],
+        "factions": [
+          "Partnership of LHS 1230"
+        ]
+      },
+      "distanceLy": 9.88,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-01",
+      "resourceSites": {
+        "standard": 2,
+        "low": 0,
+        "high": 1,
+        "hazardous": 1
       },
       "indexed": true
     },
