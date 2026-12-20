@@ -209,6 +209,13 @@ warns at startup when a local model other than that is configured, and `SetupChe
 configured at all. `gemma-4-26b-a4b` is also accepted, silently (commanders with the hardware report it works;
 it is untested here, so the warning does not name it).
 
+**A model named `eibridge/...` is a bridge** (prefix agreed with its developer, 2026-12-20): a third-party program
+posing as LM Studio that relays VEGA's requests to some other model, such as a prepaid subscription to a big cloud
+one. In place of the Gemma warning it gets one notice (`speech.llmBridgeNotice`: behaviour cannot be predicted, and
+the bridge is the commander's to sort out), said the first time a bridge is seen and stored in `quieted_notices`, so
+only Reset warnings brings it back. The support bundle names it a bridge, and the app's own LM Studio is not
+started for it (`LmStudioHost.brainIsLocal`). Never change the prefix: bridges in the field send it.
+
 `qwen3.5-4b` was tried as a smaller alternative and rejected (2026-12-11): on the NaturalSpeech suites it routes
 nearly as well, but it invents a required amount ("increase speed" ran with 10) instead of asking for it.
 

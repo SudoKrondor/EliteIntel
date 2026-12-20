@@ -2,6 +2,7 @@ package elite.intel.ai.brain;
 
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
 import elite.intel.ai.mouth.subscribers.events.VocalisationRequestEvent;
+import elite.intel.db.managers.QuietedNoticesManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.SystemSession;
@@ -10,6 +11,7 @@ import elite.intel.ui.event.AppLogEvent;
 import elite.intel.util.StringUtls;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Startup guard that warns (via TTS, in the user's language) when the app is configured to run against a
@@ -23,6 +25,12 @@ import java.util.List;
  * {@code gemma-4-26b-a4b} is accepted too, silently: commanders with the hardware for it report that it runs
  * the pipeline fine, so it gets no nag - but it is not tested here, so the warning still names only
  * {@code gemma-4-e4b} as the model to pick.
+ * <p>
+ * A model named {@link #BRIDGE_PREFIX}{@code ...} is a bridge: a program posing as LM Studio that relays VEGA's
+ * requests to some other model, prefix agreed with its developer (2026-12-20). What VEGA does on it cannot be
+ * predicted, so it gets its own notice instead of the Gemma one - said once, the first time it is seen, and never
+ * again until the commander presses Reset warnings. A commander who sets up a bridge has chosen it knowingly, and one
+ * who runs happily on it is not nagged at every start.
  */
 public class LocalLlmModelCheck {
 
@@ -36,6 +44,30 @@ public class LocalLlmModelCheck {
      */
     private static final List<String> ALSO_ACCEPTED_ROOTS = List.of("gemma-4-26b-a4b");
 
+    /**
+     * The model-name prefix a bridge always serves under, agreed with its developer. Never change it: bridges in the
+     * field send it.
+     */
+    public static final String BRIDGE_PREFIX = "eibridge/";
+
+    /**
+     * The bridge notice's row in {@code quieted_notices} once it has been said, so Reset warnings brings it back with
+     * the dialogs' notices. Never change it: an install that heard the notice is stored under it.
+     */
+    static final String BRIDGE_NOTICE = "llm.bridge.notice";
+
+    /**
+     * What the check says at startup.
+     */
+    enum Warning {
+        /** A model this version is built around, a bridge whose notice was said already, or nothing to judge. */
+        NONE,
+        /** A local model other than Gemma 4 E4B: said at every start. */
+        UNSUPPORTED_MODEL,
+        /** A bridge seen for the first time: said once. */
+        BRIDGE_FIRST_SEEN
+    }
+
     private static volatile LocalLlmModelCheck instance;
 
     private LocalLlmModelCheck() {
@@ -47,7 +79,8 @@ public class LocalLlmModelCheck {
     }
 
     /**
-     * Warns if a local LLM is configured with an unsupported model. No-op when a cloud LLM is in use.
+     * Warns if a local LLM is configured with an unsupported model, or names a bridge not seen before. No-op when a
+     * cloud LLM is in use.
      * <p>
      * The warning is published as a {@link VocalisationRequestEvent} straight to the TTS engine rather than
      * routed through {@code VocalisationRouter}/VEGA: this warning is <em>about</em> a broken model,
@@ -63,18 +96,57 @@ public class LocalLlmModelCheck {
         if (SetupCheck.isLlmUnconfigured()) return;
 
         String model = session.getLmStudioCommandModel();
-        if (isSupported(model)) return;
+        QuietedNoticesManager notices = QuietedNoticesManager.getInstance();
+        switch (warningFor(model, notices.isQuieted(BRIDGE_NOTICE))) {
+            case NONE -> {
+            }
+            case UNSUPPORTED_MODEL -> {
+                say("speech.unsupportedLocalModel");
+                UiBus.publish(new AppLogEvent("Unsupported local LLM model configured: '" + model + "'. Supported: *"
+                        + SUPPORTED_LOCAL_MODEL_ROOT + "*"));
+            }
+            case BRIDGE_FIRST_SEEN -> {
+                say("speech.llmBridgeNotice");
+                // WHY stored as soon as it is said: the notice is one sentence the commander cannot answer, so having
+                // heard it is the only acknowledgement there is.
+                notices.setQuieted(BRIDGE_NOTICE, true);
+                UiBus.publish(new AppLogEvent("Local LLM is a bridge: '" + model.strip() + "'. VEGA's behaviour"
+                        + " depends on the model behind it. Said once; Reset warnings says it again."));
+            }
+        }
+    }
 
+    /**
+     * The decision {@link #check()} acts on, for a configured local model.
+     *
+     * @param model         the configured LM Studio model name
+     * @param bridgeNoticed the bridge notice was said already and not reset since
+     */
+    static Warning warningFor(String model, boolean bridgeNoticed) {
+        if (isBridge(model)) {
+            return bridgeNoticed ? Warning.NONE : Warning.BRIDGE_FIRST_SEEN;
+        }
+        return isSupported(model) ? Warning.NONE : Warning.UNSUPPORTED_MODEL;
+    }
+
+    private static void say(String key) {
         GameEventBus.publish(new VocalisationRequestEvent(
-                StringUtls.localizedSpeech("speech.unsupportedLocalModel"),
-                MissionCriticalAnnouncementEvent.class, false));
-        UiBus.publish(new AppLogEvent(
-                "Unsupported local LLM model configured: '" + model + "'. Supported: *" + SUPPORTED_LOCAL_MODEL_ROOT + "*"));
+                StringUtls.localizedSpeech(key), MissionCriticalAnnouncementEvent.class, false));
     }
 
     public static boolean isSupported(String model) {
         if (model == null) return false;
-        String served = model.trim().toLowerCase();
+        String served = model.trim().toLowerCase(Locale.ROOT);
         return served.contains(SUPPORTED_LOCAL_MODEL_ROOT) || ALSO_ACCEPTED_ROOTS.stream().anyMatch(served::contains);
+    }
+
+    /**
+     * Whether the model name is a bridge's: it starts with {@link #BRIDGE_PREFIX}, case ignored, and names something
+     * after it. Whatever follows is the bridge's own name for the model it relays to.
+     */
+    public static boolean isBridge(String model) {
+        if (model == null) return false;
+        String served = model.strip().toLowerCase(Locale.ROOT);
+        return served.startsWith(BRIDGE_PREFIX) && served.length() > BRIDGE_PREFIX.length();
     }
 }

@@ -189,6 +189,17 @@ class LmStudioHostTest {
                 "the brain is on another machine");
     }
 
+    /**
+     * A bridge answers at a local address, but its model is elsewhere: the app's own LM Studio would only hold the
+     * graphics card.
+     */
+    @Test
+    void aBridgeIsNotALocalBrain() {
+        assertTrue(LmStudioHost.brainIsLocal(true, LmStudioDefaults.MODEL));
+        assertFalse(LmStudioHost.brainIsLocal(true, "eibridge/claude-sonnet"), "a bridge relays elsewhere");
+        assertFalse(LmStudioHost.brainIsLocal(false, LmStudioDefaults.MODEL), "the brain is in the cloud");
+    }
+
     @Test
     void lmStudioLeftUpByAnInstallStopsWhenTheBrainMovesToTheCloud() throws IOException {
         List<String> stopped = armedByAnInstallRun();
