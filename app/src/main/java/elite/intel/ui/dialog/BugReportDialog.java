@@ -17,11 +17,11 @@ import java.util.regex.Pattern;
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 
 /**
- * Asks the commander what went wrong before a bug report goes to the team, and how to answer them if they want
- * an answer.
+ * Asks the commander what went wrong before a bug report goes to the team, and where to answer them.
  * <p>
- * The description is required: a Support Bundle with no word on what to look for is the hardest report to act
- * on. The email is optional, because sending a report must never need an account or an address.
+ * Both fields are required. A Support Bundle with no word on what to look for is the hardest report to act on, and
+ * a report the team cannot answer is wasted when the fault turns out to be the commander's setup: the fix is
+ * usually one reply away. A commander who would rather not give an address has the Matrix rooms instead.
  * <p>
  * WHY there is no "save to file": a saved bundle was readable, and a readable bundle is one a commander can be talked
  * into editing and posting. The report goes locked, straight to the team, and if sending fails the commander is told
@@ -33,7 +33,7 @@ public final class BugReportDialog extends HudDialog {
      * What the commander chose: to send the report, or to stop.
      */
     public sealed interface Choice {
-        /** @param email blank when the commander wants no answer */
+        /** @param email where the team answers, never blank */
         record Send(String description, String email) implements Choice {
         }
 
@@ -160,7 +160,12 @@ public final class BugReportDialog extends HudDialog {
             description.requestFocusInWindow();
             return;
         }
-        if (!address.isEmpty() && !EMAIL.matcher(address).matches()) {
+        if (address.isEmpty()) {
+            error.setText(getText("support.report.emailRequired"));
+            email.requestFocusInWindow();
+            return;
+        }
+        if (!EMAIL.matcher(address).matches()) {
             error.setText(getText("support.report.emailInvalid"));
             email.requestFocusInWindow();
             return;
