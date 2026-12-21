@@ -14,7 +14,7 @@ echo
 echo "Pushing this tag builds and PUBLISHES the release installers."
 read -r -p "Type the version to confirm: " answer
 
-if [[ "$answer" != "$version" ]]; then
+if [ "$answer" != "$version" ]; then
   echo "Not confirmed. Nothing tagged, nothing pushed."
   exit 1
 fi
