@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 23,
+  "contributors": 24,
   "sets": [
     {
       "provider": {
@@ -182,6 +182,7 @@
         ],
         "factions": [
           "Close Encounters Corps",
+          "HIP 18609 Co-op",
           "League of Kagutsuchi"
         ],
         "stations": [
@@ -201,9 +202,9 @@
         ]
       },
       "distanceLy": 7.51,
-      "stackDepth": 2,
+      "stackDepth": 3,
       "reporters": 1,
-      "lastSeen": "2026-02-10",
+      "lastSeen": "2026-12-20",
       "resourceSites": {
         "standard": 2,
         "low": 1,
@@ -790,6 +791,48 @@
         "standard": 3,
         "low": 1,
         "high": 2,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Cao Yankir",
+        "systemAddress": 5581343494866,
+        "coords": [
+          -57.906,
+          -101.906,
+          -9.75
+        ],
+        "factions": [
+          "Cao Yankir Company",
+          "Official Cao Yankir Front",
+          "Traditional Cao Yankir League"
+        ],
+        "stations": [
+          "Good Gateway"
+        ]
+      },
+      "target": {
+        "system": "Ngati",
+        "systemAddress": 5856221401810,
+        "coords": [
+          -55.312,
+          -99.125,
+          -15.031
+        ],
+        "factions": [
+          "Ngati Crimson Ring"
+        ]
+      },
+      "distanceLy": 6.51,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2026-11-14",
+      "resourceSites": {
+        "standard": 1,
+        "low": 3,
+        "high": 1,
         "hazardous": 2
       },
       "indexed": true
@@ -1794,7 +1837,7 @@
       "distanceLy": 6.83,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-02-10",
+      "lastSeen": "2026-12-20",
       "resourceSites": {
         "standard": 2,
         "low": 1,
@@ -2270,7 +2313,7 @@
       "distanceLy": 8.87,
       "stackDepth": 5,
       "reporters": 1,
-      "lastSeen": "2026-02-10",
+      "lastSeen": "2026-12-20",
       "resourceSites": {
         "standard": 2,
         "low": 1,
@@ -2986,7 +3029,7 @@
       "distanceLy": 8.6,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-19",
+      "lastSeen": "2026-12-20",
       "resourceSites": {
         "standard": 3,
         "low": 21,
@@ -3495,6 +3538,46 @@
         "standard": 0,
         "low": 1,
         "high": 2,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Namnetes",
+        "systemAddress": 9466241885593,
+        "coords": [
+          -64.094,
+          -85.937,
+          -35.437
+        ],
+        "factions": [
+          "Evangeline's Elite Expeditionary Force"
+        ],
+        "stations": [
+          "Jolliet Enterprise"
+        ]
+      },
+      "target": {
+        "system": "Kuwan Slavs",
+        "systemAddress": 6955665920714,
+        "coords": [
+          -70.375,
+          -84.25,
+          -32.219
+        ],
+        "factions": [
+          "Kuwan Slavs Blue Camorra"
+        ]
+      },
+      "distanceLy": 7.26,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-11-09",
+      "resourceSites": {
+        "standard": 0,
+        "low": 2,
+        "high": 1,
         "hazardous": 1
       },
       "indexed": true
