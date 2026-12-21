@@ -62,3 +62,7 @@ updater/bin/
 # Bytecode the docs checker writes on every run. Regenerable cache, never data.
 __pycache__/
 *.pyc
+
+#-- EDITORS
+# Kate's swap files, written next to every open document. One was committed by accident (f5ec9b7e7).
+*.kate-swp

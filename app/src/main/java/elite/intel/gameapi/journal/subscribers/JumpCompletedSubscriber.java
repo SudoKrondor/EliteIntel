@@ -121,6 +121,9 @@ public class JumpCompletedSubscriber {
 
             ShipSettingsDao.ShipSettings shipSettings = shipSettingsManager.getSettings(playerSession.getShipLoadout().getShipId());
             if (!event.isReplay() && shipSettings.isHonkOnJump()) {
+                // WHY nothing said when it cannot: the ship settings show the honk off without a usable key - none, or
+                // one that clashes - and a line on every jump would nag a commander who chose to keep the triggers on a
+                // stick. A clash is also red in BindForge's Anomalies.
                 DiscoveryScanner.honk(shipSettings);
             }
 

@@ -2,6 +2,8 @@ package elite.intel.ai.hands;
 
 import elite.intel.bindforge.io.BindingsMonitor;
 
+import java.util.List;
+
 /**
  * Represents the available actions and their associated game commands for
  * the in-game control system. The class helps in mapping specific actions
@@ -16,6 +18,35 @@ public class Bindings {
      * handed a compile-time constant, not a field of its own enum.
      */
     static final boolean DRIVEN = true;
+
+    /**
+     * Reads at the declaration site as {@code BINDING_PRIMARY_FIRE("PrimaryFire", DRIVEN, OPTIONAL)}: EliteIntel
+     * presses this control, but only for one feature it can do without. Left without a keyboard key it never holds
+     * VEGA's services back; the feature says it cannot run instead.
+     */
+    static final boolean OPTIONAL = true;
+
+    /**
+     * The honk trigger settings a ship can hold ({@code ship_settings.honkTrigger}), in the order the ship settings offer
+     * them: 1 for Primary Fire, 2 for Secondary Fire - see {@link #honkFireBinding(int)}.
+     */
+    public static final List<Integer> HONK_TRIGGERS = List.of(1, 2);
+
+    /**
+     * The fire control a ship's honk trigger setting names.
+     *
+     * @param honkTrigger one of {@link #HONK_TRIGGERS}
+     * @throws IllegalArgumentException for any other value: the column is {@code NOT NULL DEFAULT 1}, and only the ship
+     *                                  settings write it, offering just these two
+     */
+    public static String honkFireBinding(int honkTrigger) {
+        return switch (honkTrigger) {
+            case 1 -> GameCommand.BINDING_PRIMARY_FIRE.getGameBinding();
+            case 2 -> GameCommand.BINDING_SECONDARY_FIRE.getGameBinding();
+            default -> throw new IllegalArgumentException(
+                    "No honk trigger " + honkTrigger + " - the ship settings offer " + HONK_TRIGGERS);
+        };
+    }
 
     /**
      * Enumeration representing various game commands and their associated attributes.
@@ -154,8 +185,10 @@ public class Bindings {
         BINDING_WING_NAV_LOCK("WingNavLock", DRIVEN),
 
         /// These two trigger must operate only in analysis mode for safety - hands off the trigger!
-        BINDING_PRIMARY_FIRE("PrimaryFire", DRIVEN),
-        BINDING_SECONDARY_FIRE("SecondaryFire", DRIVEN),
+        /// OPTIONAL: only the honk presses them, and many commanders keep both on a stick and a mouse with no room
+        /// for a key. Their services start anyway; the honk says it has no key (Krondor, 2026-12-19).
+        BINDING_PRIMARY_FIRE("PrimaryFire", DRIVEN, OPTIONAL),
+        BINDING_SECONDARY_FIRE("SecondaryFire", DRIVEN, OPTIONAL),
         BINDING_CYCLE_NEXT_FIRE_GROUP("CycleFireGroupNext", DRIVEN),
         BINDING_AUTO_BREAK_BUGGY_BUTTON("AutoBreakBuggyButton"),
         BINDING_BACKWARD_KEY("BackwardKey", DRIVEN),
@@ -445,14 +478,25 @@ public class Bindings {
         ///
         private final String gameBinding;
         private final boolean drivenByApp;
+        private final boolean optional;
 
         GameCommand(String gameBinding) {
             this(gameBinding, false);
         }
 
         GameCommand(String gameBinding, boolean drivenByApp) {
+            this(gameBinding, drivenByApp, false);
+        }
+
+        GameCommand(String gameBinding, boolean drivenByApp, boolean optional) {
+            // WHY: optional means "EliteIntel presses it, but can do without it" - meaningless for a control it never
+            // presses, which would then be optional without being required.
+            if (optional && !drivenByApp) {
+                throw new IllegalArgumentException(gameBinding + " is optional but not driven by the app");
+            }
             this.gameBinding = gameBinding;
             this.drivenByApp = drivenByApp;
+            this.optional = optional;
         }
 
 
@@ -472,6 +516,17 @@ public class Bindings {
          */
         public boolean isDrivenByApp() {
             return drivenByApp;
+        }
+
+        /**
+         * True for a control EliteIntel presses only for a feature it can run without - the fire triggers, which
+         * only the honk uses. Such a control is still filled by auto-assign and shown in the AI ACCESS column, but a
+         * missing key on it never holds the services back, is not spoken as missing at startup and is not an
+         * anomaly - see {@code bindforge.rules.VegaControls#essential}. A custom command that presses one makes it
+         * essential again ({@code BindingsMonitor#vegaControls}).
+         */
+        public boolean isOptional() {
+            return optional;
         }
     }
 }

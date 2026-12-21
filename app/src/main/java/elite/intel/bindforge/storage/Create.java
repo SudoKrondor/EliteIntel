@@ -5,6 +5,7 @@ import elite.intel.bindforge.io.StartPresetSections;
 import elite.intel.bindforge.preseteditor.BindNameEntry;
 import elite.intel.bindforge.preseteditor.BindNameList;
 import elite.intel.bindforge.preseteditor.BindsFileOrigin;
+import elite.intel.bindforge.rules.VegaControls;
 import elite.intel.db.dao.BindForgeInstallationsDao.InstallationRow;
 import elite.intel.db.managers.BindForgeInstallationsManager;
 
@@ -15,7 +16,6 @@ import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -144,13 +144,13 @@ public final class Create {
      * new player's first file is one VEGA can drive the game with, so APPLY is the only step left (Krondor,
      * 2026-12-03). The fill only adds keys to unbound slots of a copy of Frontier's file.
      *
-     * @param required the controls VEGA presses
+     * @param controls the controls VEGA presses
      */
     public static VegaControlsSetUp.Filled createFilled(ConfigurationFiles current, ConfigurationFiles applied,
-                                                        String name, byte[] factoryContent, Set<String> required)
+                                                        String name, byte[] factoryContent, VegaControls controls)
             throws IOException {
         ConfigurationFiles created = create(current, applied, name, factoryContent);
-        return VegaControlsSetUp.fill(created, fileName(name, factoryContent), required);
+        return VegaControlsSetUp.fill(created, fileName(name, factoryContent), controls);
     }
 
     /**

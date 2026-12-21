@@ -101,6 +101,8 @@ public class BindingSlotCellRenderer extends HudTable.CellRenderer {
     private static Color aiAccessColor(AiAccessCell cell) {
         return switch (cell.state()) {
             case CANT_PRESS, NOT_BOUND -> HUD_COLOR_ROLE_WARNING;
+            // WHY not a warning: VEGA runs without it, and only the honk is off - a choice many commanders make.
+            case OPTIONAL_NO_KEY -> HUD_COLOR_ROLE_INFORMATION;
             case READY, NOT_USED -> HUD_COLOR_ROLE_SECONDARY_TEXT;
         };
     }

@@ -23,6 +23,7 @@ import java.util.stream.Collectors;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -125,6 +126,53 @@ class GameModePanelTest {
         assertEquals(RowAction.NONE, actions.get("Pause"));
         assertEquals(RowAction.NONE, actions.get("EjectAllCargo"));
         assertEquals(RowAction.NONE, actions.get("BothSlotsOnSticks"));
+    }
+
+    /**
+     * A fire trigger only the honk uses, with both slots on a stick and a mouse, is the commander's choice: Auto fix has
+     * nothing to do for it, so it does not light the button. One with a slot free does (Krondor, 2026-12-19).
+     */
+    @Test
+    void autoFixIsNotLitForFireTriggersWithNoSlotFree() throws IOException {
+        show("""
+                <Root>
+                    <PrimaryFire>
+                        <Primary Device="Mouse" Key="Mouse_1" />
+                        <Secondary Device="T16000M" DeviceIndex="0" Key="Joy_1" />
+                    </PrimaryFire>
+                    <SecondaryFire>
+                        <Primary Device="Mouse" Key="Mouse_2" />
+                        <Secondary Device="T16000M" DeviceIndex="0" Key="Joy_2" />
+                    </SecondaryFire>
+                </Root>
+                """);
+        assertFalse(fixAllButton().isEnabled());
+
+        show("""
+                <Root>
+                    <PrimaryFire>
+                        <Primary Device="Mouse" Key="Mouse_1" />
+                        <Secondary Device="{NoDevice}" Key="" />
+                    </PrimaryFire>
+                </Root>
+                """);
+        assertTrue(fixAllButton().isEnabled());
+    }
+
+    /** A custom command's fire trigger is essential: with no slot free it still lights the button, as any other. */
+    @Test
+    void autoFixIsLitForAFireTriggerACustomCommandPresses() throws IOException {
+        BindingsMonitor.useCustomCommandControls(Set.of("PrimaryFire"));
+        show("""
+                <Root>
+                    <PrimaryFire>
+                        <Primary Device="Mouse" Key="Mouse_1" />
+                        <Secondary Device="T16000M" DeviceIndex="0" Key="Joy_1" />
+                    </PrimaryFire>
+                </Root>
+                """);
+
+        assertTrue(fixAllButton().isEnabled());
     }
 
     @Test
@@ -270,6 +318,14 @@ class GameModePanelTest {
                     <%s><Primary Device="T16000M" DeviceIndex="0" Key="Joy_3" /><Secondary Device="{NoDevice}" Key="" /></%s>
                 </Root>
                 """.formatted(tag, tag, stickOnly, stickOnly);
+    }
+
+    private JButton fixAllButton() {
+        // By its tooltip, as the check boxes are found: the HUD widgets paint their own labels.
+        String tooltip = getText("bindings.button.fixAll.tooltip");
+        return descendants(panel.footerControls(), JButton.class).stream()
+                .filter(button -> tooltip.equals(button.getToolTipText()))
+                .findFirst().orElseThrow();
     }
 
     private JCheckBox unassignedCheckBox() {

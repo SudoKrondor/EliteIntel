@@ -25,6 +25,20 @@ public final class VegaSystemPrompt implements SystemPromptText {
         return NarrationPrompt.renderTo(addressee);
     }
 
+    /**
+     * Restates the spoken-output language at the very end of the commander's system message.
+     * <p>
+     * WHY: the {@code <language>} block sits mid-prompt, and everything after it is English - the facts block by
+     * design, and the replayed history once a single reply slips. Commanders on other languages heard VEGA drift
+     * into English over a long session (reported 2026-12-19), while query answers, whose analysis
+     * prompt closes with the same reminder ({@code PromptFactory}), held their language.
+     */
+    @Override
+    public String closingLanguageRule() {
+        return "FINAL RULE: write speak.text and request_input.question in " + languageName()
+                + ", whatever language the facts or earlier replies use.\n";
+    }
+
     static String vegaName() {
         return VegaConfig.vegaName();
     }

@@ -477,6 +477,34 @@ themselves. Starting them by hand in the AI tab ends the hold too, for the rest 
 the launch check is still reading the file (`session.VegaControlsHold`). Anything else in the file - a clash between
 two controls VEGA does not press - does not hold VEGA back.
 
+**The fire triggers are the exception (2026-12-19, Krondor).** Primary Fire and Secondary Fire are pressed only by the
+honk, the voice command and the ship setting that honks on arrival, and many commanders keep both on a stick and a
+mouse with no slot left for a key. They are *optional* (`Bindings.GameCommand#isOptional`,
+`bindforge.rules.VegaControls`): auto-assign still fills them where a slot is free, but they never hold the services
+back, and without a key they are not spoken as missing at startup or asked about on this screen - a file whose only gap
+is a fire trigger is ready (`VegaControlsSetUp.assess`), while *Add them*, asked for another control, still fills them. A
+clash on one is announced once, like any other conflict on a control VEGA presses.
+
+The two cases differ in Anomalies, because they differ in what they cost:
+
+- **No key** is a choice many commanders make, and costs only the honk. It is not an Anomaly - a count that never clears
+  teaches the commander to ignore the tab - and the AI ACCESS column says *"Only for the honk"*.
+- **A key that clashes** is a real fault: the honk *holds* its trigger until the scan registers, so a key it shares with
+  Boost or Deploy Hardpoints would do that too, with an outcome no one can foresee. Its row is red in Anomalies like any
+  other clash on a control VEGA presses, with Clear to fix it. Any clash counts, not only a *blocking* one - no blocking
+  pair holds a fire trigger.
+
+The honk judges its trigger when it runs (`DiscoveryScanner.honk`, `bindforge.rules.KeyAccess`) and presses nothing
+unless the key is there and the chord it would press clashes with nothing (`BindingConflictScanner.clashingOnPressed`) -
+`pressedBindings` steps around a blocking clash only, so with Fire and Boost on one key it would press that key even with a
+clean Secondary. Asked by voice, it says which of the two
+stops it; on arrival it stays silent; the ship settings grey out *Honk system on entry* and say why - a missing key in
+the information colour, a clash in the warning colour - so the commander can pick a trigger VEGA can press. The fire
+group and trigger stay open whether the box is ticked or not, since the voice command honks on them too. A fire trigger one of the commander's custom commands presses is not
+optional (`BindingsMonitor.vegaControls`, which reads the custom commands' controls once and hands everything that
+judges a file the same `VegaControls`): the commander chose it for a command of their own, so it is judged like
+every other custom command's control.
+
 The hold judges the one binds file `BindingsMonitor` reads, while this screen judges every file the preset file's
 lines name. With the lines split across files the two can disagree; BindForge's split preset question offers to put
 all four lines on one file, which settles it.

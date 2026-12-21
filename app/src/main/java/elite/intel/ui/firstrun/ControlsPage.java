@@ -89,7 +89,7 @@ final class ControlsPage extends JPanel implements FirstRunPage {
             reading = startup.read();
             ConfigurationFiles bindsFolder = new ConfigurationFiles(reading.bindings(), null, Map.of());
             situation = VegaControlsSetUp.assess(bindsFolder, Apply.offered(bindsFolder).list(),
-                    BindingsMonitor.requiredControls());
+                    BindingsMonitor.vegaControls());
             return switch (situation) {
                 case READY -> State.READY;
                 case MISSING_IN_OWN, STOCK -> State.QUESTION;
@@ -206,7 +206,7 @@ final class ControlsPage extends JPanel implements FirstRunPage {
     /** Off the EDT: the edit, then first-time startup's write - the backup first. */
     private State write(ConfigurationFiles files) {
         try {
-            prepared = VegaControlsSetUp.prepare(files, Apply.offered(files).list(), BindingsMonitor.requiredControls(),
+            prepared = VegaControlsSetUp.prepare(files, Apply.offered(files).list(), BindingsMonitor.vegaControls(),
                     Files::readAllBytes);
             written = startup.write(prepared.files());
             return State.DONE;

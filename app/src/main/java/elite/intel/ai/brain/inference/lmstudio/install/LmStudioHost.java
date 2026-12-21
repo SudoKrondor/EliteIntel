@@ -1,5 +1,6 @@
 package elite.intel.ai.brain.inference.lmstudio.install;
 
+import elite.intel.ai.brain.LocalLlmModelCheck;
 import elite.intel.ai.brain.inference.lmstudio.LmStudioDefaults;
 import elite.intel.db.managers.LmStudioInstallManager.Install;
 import elite.intel.eventbus.UiBus;
@@ -100,7 +101,7 @@ public final class LmStudioHost implements ManagedService {
      */
     public static void stopIfBrainMovedAway() {
         SystemSession session = SystemSession.getInstance();
-        if (stopIfBrainMovedAway(LmStudioSetupState.isRunning(), session.useLocalCommandLlm(),
+        if (stopIfBrainMovedAway(LmStudioSetupState.isRunning(), brainIsLocal(session),
                 session.getLmStudioAddress(), LmStudioExitStop.INSTANCE)) {
             appLog(STOPPED_OFF_THIS_PC);
         }
@@ -132,7 +133,20 @@ public final class LmStudioHost implements ManagedService {
 
     private static boolean brainMovedAway() {
         SystemSession session = SystemSession.getInstance();
-        return !brainStaysOnThisPc(session.useLocalCommandLlm(), session.getLmStudioAddress());
+        return !brainStaysOnThisPc(brainIsLocal(session), session.getLmStudioAddress());
+    }
+
+    /**
+     * Whether VEGA's turns go to an LM Studio model, from the saved settings. A bridge ({@link
+     * LocalLlmModelCheck#isBridge}) answers at a local address too, but relays to a model somewhere else: the app's own
+     * LM Studio would only hold the graphics card while nothing asks it anything.
+     */
+    static boolean brainIsLocal(SystemSession session) {
+        return brainIsLocal(session.useLocalCommandLlm(), session.getLmStudioCommandModel());
+    }
+
+    static boolean brainIsLocal(boolean localLlm, String model) {
+        return localLlm && !LocalLlmModelCheck.isBridge(model);
     }
 
     static boolean brainStaysOnThisPc(boolean localLlm, String address) {
@@ -141,7 +155,7 @@ public final class LmStudioHost implements ManagedService {
 
     private static boolean shouldRun(Optional<Install> owned) {
         SystemSession session = SystemSession.getInstance();
-        return shouldRun(owned, session.useLocalCommandLlm(), session.getLmStudioAddress());
+        return shouldRun(owned, brainIsLocal(session), session.getLmStudioAddress());
     }
 
     static boolean shouldRun(Optional<Install> owned, boolean localLlm, String address) {

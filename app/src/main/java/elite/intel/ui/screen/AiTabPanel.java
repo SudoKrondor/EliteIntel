@@ -786,11 +786,9 @@ public class AiTabPanel extends JPanel {
     }
 
     @Subscribe
-    public void onClearConsoleEvent(ClearConsoleEvent event) {
-        SwingUtilities.invokeLater(() -> {
-            chatPanel.clear();
-            systemPanel.clear();
-        });
+    public void onClearChatEvent(ClearChatEvent event) {
+        // WHY not the system log: a bundle sent after a restart must still hold the session before it.
+        SwingUtilities.invokeLater(chatPanel::clear);
     }
 
     @Subscribe

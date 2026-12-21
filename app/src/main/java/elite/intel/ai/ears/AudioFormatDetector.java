@@ -67,8 +67,8 @@ public class AudioFormatDetector {
                             log.warn("Invalid buffer size for {} Hz {}-bit {} ch: {}", rate, bits, channels, bufferSize);
                             continue;
                         }
-                        log.info("Detected supported capture format: {} Hz, {}-bit, {} ch, buffer {} bytes",
-                                rate, bits, channels, bufferSize);
+                        log.info("Detected supported capture format on {}: {} Hz, {}-bit, {} ch, buffer {} bytes",
+                                AudioDeviceEnumerator.logName(mixerInfo), rate, bits, channels, bufferSize);
                         return Optional.of(new Format(rate, bufferSize, audioFormat));
                     }
                 } catch (Exception e) {

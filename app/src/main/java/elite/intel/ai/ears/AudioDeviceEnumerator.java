@@ -12,6 +12,14 @@ public class AudioDeviceEnumerator {
     private static final Logger log = LogManager.getLogger(AudioDeviceEnumerator.class);
 
     /**
+     * @return the device's name for a log line, or {@code system default} when {@code mixerInfo} is {@code null}. WHY:
+     * a support bundle can only tell which microphone a calibration or a capture ran on if the log line says so.
+     */
+    public static String logName(Mixer.Info mixerInfo) {
+        return mixerInfo == null ? "system default" : "'" + mixerInfo.getName() + "'";
+    }
+
+    /**
      * Retrieves a list of input audio devices available on the system.
      * The method scans the system for audio devices that support
      * {@code TargetDataLine}, which are typically used for capturing audio input.

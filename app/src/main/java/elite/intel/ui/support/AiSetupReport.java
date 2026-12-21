@@ -2,6 +2,7 @@ package elite.intel.ui.support;
 
 import elite.intel.ai.LlmProviderResolver;
 import elite.intel.ai.ProviderEnum;
+import elite.intel.ai.brain.LocalLlmModelCheck;
 import elite.intel.ai.brain.vega.llm.VegaLlmGatewayFactory;
 import elite.intel.ai.mouth.TtsProvider;
 import elite.intel.session.SystemSession;
@@ -61,7 +62,9 @@ public final class AiSetupReport {
         if (local) {
             String address = isBlank(lmStudioAddress) ? "no address configured" : lmStudioAddress.trim();
             String model = isBlank(lmStudioModel) ? "no model configured" : "model " + lmStudioModel.trim();
-            return "local - LM Studio at " + address + ", " + model;
+            // WHY named apart: a bridge relays to a model we never tested, so a report from one is triaged as such.
+            String host = LocalLlmModelCheck.isBridge(lmStudioModel) ? "bridge" : "LM Studio";
+            return "local - " + host + " at " + address + ", " + model;
         }
         if (cloudProvider == null) {
             return "cloud - no provider selected";

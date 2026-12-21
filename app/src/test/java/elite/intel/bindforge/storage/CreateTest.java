@@ -5,6 +5,7 @@ import elite.intel.bindforge.preseteditor.BindNameCatalog;
 import elite.intel.bindforge.preseteditor.BindNameEntry;
 import elite.intel.bindforge.preseteditor.BindNameList;
 import elite.intel.bindforge.preseteditor.BindsFileOrigin;
+import elite.intel.bindforge.rules.VegaControls;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -67,7 +68,7 @@ class CreateTest {
         ConfigurationFiles newPlayer = set(Map.of("StartPreset.4.start", NEW_PLAYER_PRESET));
 
         VegaControlsSetUp.Filled filled = Create.createFilled(newPlayer, newPlayer, "Custom", bytes(withScoop),
-                java.util.Set.of("ToggleCargoScoop", "YawLeftButton"));
+                new VegaControls(java.util.Set.of("ToggleCargoScoop", "YawLeftButton"), java.util.Set.of()));
 
         assertEquals(1, filled.assigned());
         assertEquals(0, filled.notAssigned());

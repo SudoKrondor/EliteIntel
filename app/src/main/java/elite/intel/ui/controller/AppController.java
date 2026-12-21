@@ -485,7 +485,9 @@ public class AppController {
 
             try {
                 checkForUpdates();
-                UiBus.publish(new ClearConsoleEvent());
+                UiBus.publish(new ClearChatEvent());
+                // Marks the restart in the kept system log, so a bundle shows where one session ends.
+                appendToLog(StringUtls.localizedSpeech("log.servicesStarting"));
                 AiServiceHealth.getInstance().reset();
                 initServices();
 

@@ -40,6 +40,19 @@ class AiSetupReportTest {
     }
 
     /**
+     * A bridge answers at a local address like LM Studio, but relays to a model nobody tested here.
+     */
+    @Test
+    void namesABridgeApartFromLmStudio() {
+        String report = AiSetupReport.describe(true, true, null,
+                "http://127.0.0.1:1235/v1/chat/completions", "eibridge/claude-sonnet", TtsProvider.SUPERTONIC);
+
+        assertTrue(report.contains("LLM: local - bridge at http://127.0.0.1:1235/v1/chat/completions,"
+                + " model eibridge/claude-sonnet"), report);
+        assertFalse(report.contains("LM Studio"), report);
+    }
+
+    /**
      * A fresh install ships with the model empty, and that is the setup that most needs a bundle.
      */
     @Test

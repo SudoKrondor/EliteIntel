@@ -243,6 +243,22 @@ public final class BindingConflictScanner {
         return blocked;
     }
 
+    /**
+     * The ones of {@code controls} whose pressed chord ({@link #pressedBindings}) is in <em>any</em> conflict, blocking or
+     * not - a same-context duplicate such as Primary Fire and Boost on one key, or a modifier shadow. For a control held
+     * down rather than tapped: holding it does whatever else that chord does too. {@link #pressedBindings} steps around
+     * only a blocking clash, so an ordinary one stays on the chord pressed even when the other slot is clean.
+     */
+    public static Set<String> clashingOnPressed(Map<String, KeyBindingsParser.BindingSlots> slots, Set<String> controls) {
+        Map<String, KeyBindingsParser.KeyBinding> pressed = pressedBindings(slots);
+        Set<String> clashing = new TreeSet<>();
+        for (Conflict c : scanSlots(slots)) {
+            if (presses(controls, pressed, c.actionA(), c.chordA())) clashing.add(c.actionA());
+            if (presses(controls, pressed, c.actionB(), c.chordB())) clashing.add(c.actionB());
+        }
+        return clashing;
+    }
+
     private static boolean presses(Set<String> required, Map<String, KeyBindingsParser.KeyBinding> pressed,
                                    String action, Set<String> chord) {
         return required.contains(action) && keysetOf(pressed.get(action)).equals(chord);
