@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 24,
+  "contributors": 25,
   "sets": [
     {
       "provider": {
@@ -756,6 +756,46 @@
     },
     {
       "provider": {
+        "system": "Bunuras",
+        "systemAddress": 11666876016041,
+        "coords": [
+          56.75,
+          -17.906,
+          -0.312
+        ],
+        "factions": [
+          "The Stumblingtroop"
+        ],
+        "stations": [
+          "Noguchi Enterprise"
+        ]
+      },
+      "target": {
+        "system": "69 G. Carinae",
+        "systemAddress": 1865920022891,
+        "coords": [
+          50.781,
+          -14.281,
+          3.156
+        ],
+        "factions": [
+          "Crom Silver Boys"
+        ]
+      },
+      "distanceLy": 7.8,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-21",
+      "resourceSites": {
+        "standard": 2,
+        "low": 0,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Cadubii",
         "systemAddress": 672027846033,
         "coords": [
@@ -955,7 +995,7 @@
       "distanceLy": 6.61,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2025-12-16",
+      "lastSeen": "2026-12-21",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -1709,7 +1749,7 @@
       "distanceLy": 9.19,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2025-12-16",
+      "lastSeen": "2026-12-21",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -2171,7 +2211,7 @@
       "distanceLy": 9.08,
       "stackDepth": 3,
       "reporters": 1,
-      "lastSeen": "2025-12-16",
+      "lastSeen": "2026-12-21",
       "resourceSites": {
         "standard": 0,
         "low": 1,
