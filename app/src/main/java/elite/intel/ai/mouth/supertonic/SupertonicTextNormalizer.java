@@ -56,11 +56,11 @@ final class SupertonicTextNormalizer {
     // A count before a unit symbol the voice would spell ("5 h" as "cinque acca"), with or without the space. WHY
     // matched while the count is still digits: one takes the singular ("un chilometro"), and only digits say it
     // was one. WHY lower case only: an upper case letter after a number is a code or a body, not a unit.
+    // Lengths are said in every language, by SpokenAbbreviations.
     private static final Pattern ITALIAN_UNIT_AFTER_COUNT = Pattern.compile(
-            "(?<![\\p{L}\\p{N}.,])([-−]?\\d+(?:[.,]\\d+)*)\\s?(km|h|min|s)(?![\\p{L}\\p{M}\\p{N}_])");
+            "(?<![\\p{L}\\p{N}.,])([-−]?\\d+(?:[.,]\\d+)*)\\s?(h|min|s)(?![\\p{L}\\p{M}\\p{N}_])");
     // Each unit as {singular after "un", plural}. WHY "un'ora": "ora" is feminine and elides, as it is written.
     private static final Map<String, String[]> ITALIAN_UNIT_WORDS = Map.of(
-            "km", new String[]{"un chilometro", "chilometri"},
             "h", new String[]{"un'ora", "ore"},
             "min", new String[]{"un minuto", "minuti"},
             "s", new String[]{"un secondo", "secondi"});
@@ -163,7 +163,9 @@ final class SupertonicTextNormalizer {
         // number passes below say a sign as "minus", and a hyphen joining two words or numbers, or standing as a
         // pause, is gone before they run.
         String withHyphensResolved = StringUtls.joiningHyphensAsSpaces(dashPausesAsCommas(withSpokenCodes));
-        String withLettersNumberCodes = lettersNumberCodesInWords(withHyphensResolved, language);
+        // WHY after the hyphens: the number words it writes keep ICU's hyphens ("vingt-et-un"), as the passes below do.
+        String withAbbreviations = SpokenAbbreviations.inWords(withHyphensResolved, language);
+        String withLettersNumberCodes = lettersNumberCodesInWords(withAbbreviations, language);
         String withGroupedNumbers = groupedNumbersInWords(withLettersNumberCodes, language);
         String withDecimalUnits = decimalUnitsInWords(withGroupedNumbers, language);
         String spoken = numbersInWords(

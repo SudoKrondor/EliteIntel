@@ -474,4 +474,78 @@ class SupertonicTextNormalizerTest {
         assertEquals("five aitch", SupertonicTextNormalizer.normalize("5 h", Language.EN));
     }
 
+    @ParameterizedTest
+    @MethodSource("scaledAmounts")
+    void saysAScaledAmountAsTheWholeNumber(Language language, String written, String spoken) {
+        assertEquals(spoken, SupertonicTextNormalizer.normalize(written, language));
+    }
+
+    private static Stream<Arguments> scaledAmounts() {
+        return Stream.of(
+                // The report: "млн" spelled, and the amount said as a fraction (Krondor, 2026-12-22).
+                Arguments.of(Language.RU, "На счету 6,7 млн кредитов.",
+                        "На счету шесть миллионов семьсот тысяч кредитов."),
+                Arguments.of(Language.RU, "6,7 млн. кредитов", "шесть миллионов семьсот тысяч кредитов"),
+                Arguments.of(Language.RU, "Стоимость 6,7 млн.", "Стоимость шесть миллионов семьсот тысяч."),
+                Arguments.of(Language.RU, "1,2 млрд кредитов", "один миллиард двести миллионов кредитов"),
+                Arguments.of(Language.RU, "6,7 миллиона кредитов", "шесть миллионов семьсот тысяч кредитов"),
+                Arguments.of(Language.RU, "15 тыс. кредитов", "пятнадцать тысяч кредитов"),
+                Arguments.of(Language.UK, "6,7 млн кредитів", "шість мільйонів сімсот тисяч кредитів"),
+                Arguments.of(Language.EN, "You have 6.7M credits.",
+                        "You have six million seven hundred thousand credits."),
+                Arguments.of(Language.EN, "You have 6.7m credits.",
+                        "You have six million seven hundred thousand credits."),
+                Arguments.of(Language.EN, "Worth 500k.", "Worth five hundred thousand."),
+                Arguments.of(Language.EN, "Worth 1.25 bn credits", "Worth one billion two hundred fifty million credits"),
+                Arguments.of(Language.EN, "Worth 2.5 million credits", "Worth two million five hundred thousand credits"),
+                Arguments.of(Language.DE, "6,7 Mio. Credits", "sechs Millionen siebenhunderttausend Credits"),
+                Arguments.of(Language.ES, "2,5 mil millones de créditos",
+                        "dos mil quinientos millones de créditos"),
+                Arguments.of(Language.FR, "6,7 M crédits", "six millions sept cent mille crédits"),
+                Arguments.of(Language.PTBZ, "6,7 mi créditos", "seis milhões e setecentos mil créditos"));
+    }
+
+    @Test
+    void leavesALetterThatIsNotAScaleAlone() {
+        // A star, a temperature: a single letter is a scale only run into its number or before credits.
+        assertEquals("Wolf three hundred fifty-nine bee.",
+                SupertonicTextNormalizer.normalize("Wolf 359 B.", Language.EN));
+        assertEquals("five thousand seven hundred seventy-eight K",
+                SupertonicTextNormalizer.normalize("5778 K", Language.EN));
+    }
+
+    @ParameterizedTest
+    @MethodSource("lengths")
+    void saysALengthUnitAsAWordAgreeingWithItsCount(Language language, String written, String spoken) {
+        assertEquals(spoken, SupertonicTextNormalizer.normalize(written, language));
+    }
+
+    private static Stream<Arguments> lengths() {
+        return Stream.of(
+                Arguments.of(Language.EN, "Target at 300 m.", "Target at three hundred meters."),
+                Arguments.of(Language.EN, "1 km", "one kilometer"),
+                Arguments.of(Language.EN, "Station at 1,234 Ls", "Station at one thousand two hundred thirty-four light seconds"),
+                Arguments.of(Language.EN, "Jump of 3.4 ly", "Jump of three point four light years"),
+                Arguments.of(Language.RU, "Цель в 300 м.", "Цель в триста метров."),
+                Arguments.of(Language.RU, "2 км", "два километра"),
+                Arguments.of(Language.RU, "21 км", "двадцать один километр"),
+                Arguments.of(Language.RU, "21 Ls", "двадцать одна световая секунда"),
+                Arguments.of(Language.RU, "22 Ls", "двадцать две световые секунды"),
+                Arguments.of(Language.RU, "5 ly", "пять световых лет"),
+                Arguments.of(Language.RU, "2,5 км", "две целых пять десятых километра"),
+                Arguments.of(Language.UK, "3 км", "три кілометри"),
+                Arguments.of(Language.DE, "1 km", "ein Kilometer"),
+                Arguments.of(Language.DE, "1 Ls", "eine Lichtsekunde"),
+                Arguments.of(Language.ES, "1 km", "un kilómetro"),
+                Arguments.of(Language.ES, "21 km", "veintiún kilómetros"),
+                Arguments.of(Language.FR, "21 Ls", "vingt-et-une secondes lumière"),
+                Arguments.of(Language.IT, "300 m", "tre cento metri"),
+                Arguments.of(Language.PTBZ, "2 km", "dois quilômetros"));
+    }
+
+    @Test
+    void leavesTheMinutesOfADurationAlone() {
+        assertEquals("3h 20m", SupertonicTextNormalizer.normalize("3h 20m", Language.EN));
+        assertEquals("three h twenty em", SupertonicTextNormalizer.normalize("3 h 20 m", Language.EN));
+    }
 }

@@ -5,6 +5,7 @@ import com.ibm.icu.util.ULocale;
 import elite.intel.i18n.Language;
 
 import java.math.BigDecimal;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
@@ -107,6 +108,40 @@ public final class NumberWords {
                 lang -> newSpeller(lang, MAX_WRITTEN_FRACTION_DIGITS));
         synchronized (speller) {
             return clean(speller.format(value), italianComponentSpaces && language == Language.IT);
+        }
+    }
+
+    /**
+     * The gender of the noun a count counts, which decides how its number is said in most of our languages.
+     */
+    public enum Gender {
+        MASCULINE, FEMININE
+    }
+
+    /**
+     * A whole count in words agreeing with the noun after it: "una" and "veintiún" in Spanish, "одна" and "две" in
+     * Russian, "eine" in German. {@link #of(long, Language)} says the number on its own ("uno", "eins", "один"),
+     * which is wrong before a noun.
+     */
+    public static String ofCount(long value, Language language, Gender gender) {
+        return ofCount(value, language, gender, false);
+    }
+
+    /**
+     * {@link #ofCount} with Italian component boundaries and a final "sei" separated for speech synthesis.
+     */
+    public static String ofCountWithItalianComponentSpaces(long value, Language language, Gender gender) {
+        return ofCount(value, language, gender, true);
+    }
+
+    private static String ofCount(long value, Language language, Gender gender, boolean italianComponentSpaces) {
+        // WHY English apart: it has no gendered rule sets, and one form serves every noun.
+        String ruleSet = language == Language.EN
+                ? "%spellout-cardinal"
+                : "%spellout-cardinal-" + gender.name().toLowerCase(Locale.ROOT);
+        RuleBasedNumberFormat speller = spellerFor(language);
+        synchronized (speller) {
+            return clean(speller.format(value, ruleSet), italianComponentSpaces && language == Language.IT);
         }
     }
 
