@@ -50,17 +50,18 @@ public final class NumberedCards {
         return navigable().stream().filter(c -> c.open().getAsBoolean()).map(NavigableCard::kind).findFirst();
     }
 
-    /** Whether any numbered list is on screen. */
-    public static boolean anyOpen() {
+    /** Whether any numbered list is open, whether or not a display is there to show it. */
+    private static boolean anyOpen() {
         return paged().stream().anyMatch(p -> p.open().getAsBoolean());
     }
 
     /**
-     * Whether a numbered list is on an overlay the commander can see, desktop or VR. The phone does not count: it
-     * shows a list whole and is scrolled by hand, so there is no page to turn on it.
+     * Whether a numbered list is on a display the commander can see: the overlay while it runs, desktop or VR, or a
+     * phone while it is connected. A phone that is only paired shows nothing and does not count. The phone has the
+     * whole list on one page, and scrolls to the rows of the page turned to.
      */
-    public static boolean onOverlay() {
-        return HudOverlayPresence.getInstance().isShowing() && anyOpen();
+    public static boolean onDisplay() {
+        return HudFeed.anyDisplayShowing() && anyOpen();
     }
 
     /** Turns the numbered list on screen a page forward or back. */

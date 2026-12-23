@@ -350,9 +350,10 @@ public class KeyProcessor {
      * gives the field that beat, and {@link #TEXT_INTER_CHAR_MS} keeps one character per poll.
      */
     public void enterText(String text) {
-        if (dropped("enterText")) return;
         robot.delay(TEXT_LEAD_IN_MS);
         for (char c : text.toCharArray()) {
+            // WHY per character: a long text takes seconds, and the focus can leave the game while it is typed.
+            if (dropped("enterText")) return;
             if (!nativeKeyInput.typeChar(c)) {
                 robot.keyPress(KeyEvent.getExtendedKeyCodeForChar(c));
                 robot.keyRelease(KeyEvent.getExtendedKeyCodeForChar(c));

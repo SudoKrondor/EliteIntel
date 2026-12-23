@@ -40,11 +40,18 @@ public record GameStateSnapshot(long shipStatusFlags, long playerContextFlags, b
 
     /**
      * Whether the commander is in the game and its window has the focus - what every command and query but VEGA's
-     * own controls waits for ({@link elite.intel.ai.brain.actions.IntelAction#needsGameInFocus}). Always true under
-     * the developer's switch {@link WithoutGame}.
+     * own controls waits for ({@link elite.intel.ai.brain.actions.IntelAction#needsGameInFocus}).
      */
     public boolean gameReady() {
-        return WithoutGame.isAllowed() || (gameFocused && visibilityStatus().isInGame());
+        return gameReady(visibilityStatus(), gameFocused);
+    }
+
+    /**
+     * The one rule behind {@link #gameReady()}, for a caller that holds a status instead of a snapshot. Always true
+     * under the developer's switch {@link WithoutGame}.
+     */
+    public static boolean gameReady(Status status, boolean gameFocused) {
+        return WithoutGame.isAllowed() || (gameFocused && status.isInGame());
     }
 
     /** Builds a detached status view for existing {@code IntelAction.isVisibleForLLM} predicates. */

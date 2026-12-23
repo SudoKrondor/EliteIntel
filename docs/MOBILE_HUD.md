@@ -117,8 +117,9 @@ Swiping is easier than aiming at a button on a touch screen in the middle of a f
 
 - **Horizontal swipe** moves between cards. **Vertical scroll** moves within a card.
 - **A card has no pages on the phone.** The overlay pages bookmarks and ship builds because it is small. On the
-  phone the whole list is one scrolling column. When the commander pages the overlay by voice ("next page"), the
-  phone scrolls to the same rows.
+  phone the whole list is one scrolling column. When the commander pages a numbered list by voice ("next page",
+  "scroll down"), the phone scrolls to the same rows. That works with the overlay closed too, as long as the phone is
+  connected.
 - **The live card is marked.** It has a pulsing "LIVE" beacon in its header, and its dot glows in the page strip at
   the bottom.
 - **The way back is shown.** On any other card, the screen edge facing the live card pulses with a slow chevron.

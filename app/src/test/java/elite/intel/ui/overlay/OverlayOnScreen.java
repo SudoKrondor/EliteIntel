@@ -5,11 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Puts a showing overlay in place of the app's own for one test, without starting its process; {@link #close()} puts
- * the app's back.
+ * Puts a showing overlay in place of the app's own for one test, without starting its process, and has it draw from the
+ * feed as a real one does; {@link #close()} puts the app's back.
  */
 public final class OverlayOnScreen implements AutoCloseable {
 
+    private final DisplayOnFeed display = DisplayOnFeed.connect();
     private final HudOverlayPresence replaced;
     private final List<HudScreenSection> moves = new ArrayList<>();
 
@@ -49,5 +50,6 @@ public final class OverlayOnScreen implements AutoCloseable {
     @Override
     public void close() {
         HudOverlayPresence.replaceInstance(replaced);
+        display.close();
     }
 }

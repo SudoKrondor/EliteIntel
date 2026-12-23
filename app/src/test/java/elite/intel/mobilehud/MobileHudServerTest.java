@@ -331,6 +331,29 @@ class MobileHudServerTest {
         }
     }
 
+    /** What voice paging asks: a phone that is paired but not connected shows nothing. */
+    @Test
+    void onlyAConnectedPhoneIsADisplay() throws Exception {
+        assertFalse(feed.hasDisplays());
+        String token = pairPhone("Pixel 7");
+        awaitDisplays(false, "paired, not connected");
+
+        Phone phone = connect();
+        phone.send(hello(token));
+        phone.next("hud.cards");
+        assertTrue(feed.hasDisplays(), "connected");
+
+        phone.closeBlocking();
+        awaitDisplays(false, "gone again");
+        assertEquals(1, server.devices().size(), "and still paired");
+    }
+
+    private void awaitDisplays(boolean expected, String when) throws InterruptedException {
+        long deadline = System.currentTimeMillis() + WAIT_S * 1000;
+        while (feed.hasDisplays() != expected && System.currentTimeMillis() < deadline) Thread.sleep(20);
+        assertEquals(expected, feed.hasDisplays(), when);
+    }
+
     @Test
     void aForgottenPhoneIsClosedAtOnceAndCannotComeBack() throws Exception {
         String token = pairPhone("Pixel 7");

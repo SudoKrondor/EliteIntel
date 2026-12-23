@@ -6,6 +6,7 @@ import elite.intel.integration.FrameShiftLink.PowerTargets;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.integration.FrameShiftLink.TargetPriority;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.overlay.DisplayOnFeed;
 import elite.intel.ui.overlay.NumberedCards;
 import elite.intel.ui.overlay.OverlayOnScreen;
 import elite.intel.ui.overlay.PowerTargetsCard;
@@ -65,13 +66,18 @@ class ListPageCommandsTest {
         assertNull(previous.execute(null, ""));
     }
 
-    /** The phone HUD shows a list whole and is scrolled by hand, so a list the overlay does not show has no pages. */
+    /** With the overlay closed a connected phone still follows the page; with neither, nobody would see it turn. */
     @Test
-    void aListOnAHiddenOverlayHasNoPageToTurn() {
+    void aListNoDisplayShowsHasNoPageToTurn() {
         ShipBuildsCard.getInstance().show(List.of(new ShipBuild("b1", "Build 1", "python", null)));
         assertTrue(next.isVisibleForLLM(null));
         overlay.close();
         assertFalse(next.isVisibleForLLM(null));
         assertFalse(previous.isVisibleForLLM(null));
+        try (DisplayOnFeed ignored = DisplayOnFeed.connect()) {
+            assertTrue(next.isVisibleForLLM(null));
+            assertTrue(previous.isVisibleForLLM(null));
+        }
+        assertFalse(next.isVisibleForLLM(null), "the phone disconnected");
     }
 }

@@ -14,6 +14,9 @@ import java.util.regex.Pattern;
  * cue is a word-stem that must literally open one word of the utterance ("cancel" admits "cancelled"), so an
  * action that wipes state is only ever offered when the commander said a wiping verb.
  *
+ * <p>Harmless actions whose verbs belong to several neighbours are kept apart the same way, by their noun: "show" and
+ * "close" reach FrameShift's mirror only with "mirror", and "up" and "down" scroll only with "scroll".
+ *
  * <p>Cues live in {@code ai_action_cues*.properties}, keyed by action id. An action with no entry is never gated.
  * The English stems are admitted in every language, because commanders mix English game terms into their own.
  */

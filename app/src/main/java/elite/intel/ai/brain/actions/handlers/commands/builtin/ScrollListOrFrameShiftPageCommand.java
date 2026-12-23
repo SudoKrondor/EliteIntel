@@ -14,8 +14,9 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * "Scroll down" with nothing named. A numbered list on the overlay owns it and turns its page; without one, the page
- * FrameShift Command has open is scrolled.
+ * "Scroll down" with FrameShift not named. A numbered list on the overlay or a connected phone owns it and turns its
+ * page; without one, the page FrameShift Command has open is scrolled. "Scroll the list to the bottom" is this
+ * command's too: {@link NextListPageCommand} turns a single page.
  * <p>
  * WHY one command that decides, and not the phrase on both: a phrase belongs to one action, or the reflex gives it up
  * and a local model has to guess. "Navigate to number 3" is decided the same way ({@link NavigateToListNumberCommand}).
@@ -44,12 +45,13 @@ public final class ScrollListOrFrameShiftPageCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "Scroll what the commander is looking at, when they say to scroll and name neither a list nor FrameShift.";
+        return "Scroll what the commander is looking at down, up, or all the way to the top or bottom, the numbered list "
+                + "included. Not when they name FrameShift.";
     }
 
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return link.offersScroll() || NumberedCards.onOverlay();
+        return link.offersScroll() || NumberedCards.onDisplay();
     }
 
     @Override
@@ -64,7 +66,7 @@ public final class ScrollListOrFrameShiftPageCommand implements IntelCommand {
     }
 
     private String scroll(ScrollDirection direction) {
-        if (!NumberedCards.onOverlay()) return ScrollFrameShiftPageCommand.spoken(direction, link.scroll(direction));
+        if (!NumberedCards.onDisplay()) return ScrollFrameShiftPageCommand.spoken(direction, link.scroll(direction));
         boolean forward = direction.isForward();
         NumberedCards.Turn turn = switch (direction) {
             case UP, DOWN -> NumberedCards.turn(forward);

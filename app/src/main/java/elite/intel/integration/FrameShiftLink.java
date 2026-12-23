@@ -19,6 +19,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -26,13 +27,16 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -106,6 +110,13 @@ public final class FrameShiftLink {
     static final String MIRROR_TOOL = "frameshift_mirror";
     static final String SEAT_POSITION_TOOL = "frameshift_capture_seat_position";
     static final String SCROLL_TOOL = "frameshift_scroll";
+    /**
+     * The tools this version calls when FrameShift declares them. Not here: opening a page, which every FrameShift
+     * can do, and the HGE search, which counts as declared only with materials to search for.
+     */
+    private static final Set<String> OPTIONAL_TOOLS = Set.of(LIST_BUILDS_TOOL, BUILD_PARTS_TOOL,
+            BUILD_ENGINEERING_TOOL, FIND_ENGINEER_TOOL, POWER_TARGETS_TOOL, LIST_ROUTES_TOOL, ROUTE_WAYPOINTS_TOOL,
+            TRACK_ROUTE_TOOL, TACTICAL_HUD_TOOL, HUD_LAYOUT_TOOL, MIRROR_TOOL, SEAT_POSITION_TOOL, SCROLL_TOOL);
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -763,8 +774,10 @@ public final class FrameShiftLink {
             return name().toLowerCase(Locale.ROOT);
         }
 
+        /** The direction this name is, ignoring case; empty for anything else. */
         public static Optional<ScrollDirection> fromWire(@Nullable String name) {
-            return Arrays.stream(values()).filter(d -> d.name().equalsIgnoreCase(name)).findFirst();
+            if (name == null) return Optional.empty();
+            return Arrays.stream(values()).filter(d -> d.name().equalsIgnoreCase(name.strip())).findFirst();
         }
 
         /** Whether it leads towards the end of the page. */
@@ -788,10 +801,27 @@ public final class FrameShiftLink {
         }
     }
 
-    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
-                                boolean buildEngineering, boolean findEngineer, boolean powerTargets,
-                                boolean routes, boolean tacticalHud, boolean hudLayouts, boolean mirror,
-                                boolean seatPosition, boolean scroll) {
+    /** @param tools the {@link #OPTIONAL_TOOLS} it declared */
+    private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, Set<String> tools) {
+        boolean declares(String tool) {
+            return tools.contains(tool);
+        }
+
+        /** Listing the builds is no use without their parts, nor the other way round. */
+        boolean shipBuilds() {
+            return declares(LIST_BUILDS_TOOL) && declares(BUILD_PARTS_TOOL);
+        }
+
+        /** The engineering is asked for a build picked from the list, so it needs the ship-build tools too. */
+        boolean buildEngineering() {
+            return shipBuilds() && declares(BUILD_ENGINEERING_TOOL);
+        }
+
+        /** Flying a route takes all three. */
+        boolean routes() {
+            return declares(LIST_ROUTES_TOOL) && declares(ROUTE_WAYPOINTS_TOOL) && declares(TRACK_ROUTE_TOOL);
+        }
+
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -901,7 +931,7 @@ public final class FrameShiftLink {
     /** Whether the registered FrameShift declared the build-engineering tool, with the ship-build tools it needs. */
     public boolean offersBuildEngineering() {
         Registration reg = registration;
-        return reg != null && reg.shipBuilds() && reg.buildEngineering();
+        return reg != null && reg.buildEngineering();
     }
 
     /**
@@ -930,14 +960,12 @@ public final class FrameShiftLink {
 
     /** Whether the registered FrameShift declared the Powerplay targets tool. */
     public boolean offersPowerTargets() {
-        Registration reg = registration;
-        return reg != null && reg.powerTargets();
+        return declared(POWER_TARGETS_TOOL);
     }
 
     /** Whether the registered FrameShift declared the find-engineer tool. */
     public boolean offersFindEngineer() {
-        Registration reg = registration;
-        return reg != null && reg.findEngineer();
+        return declared(FIND_ENGINEER_TOOL);
     }
 
     /** Whether the registered FrameShift declared all three route tools. */
@@ -948,32 +976,33 @@ public final class FrameShiftLink {
 
     /** Whether the registered FrameShift declared the Tactical HUD on/off switch. */
     public boolean offersTacticalHud() {
-        Registration reg = registration;
-        return reg != null && reg.tacticalHud();
+        return declared(TACTICAL_HUD_TOOL);
     }
 
     /** Whether the registered FrameShift declared the Tactical HUD layout choice. */
     public boolean offersHudLayouts() {
-        Registration reg = registration;
-        return reg != null && reg.hudLayouts();
+        return declared(HUD_LAYOUT_TOOL);
     }
 
     /** Whether the registered FrameShift declared its VR cockpit mirror, which it does while the mirror is enabled. */
     public boolean offersMirror() {
-        Registration reg = registration;
-        return reg != null && reg.mirror();
+        return declared(MIRROR_TOOL);
     }
 
     /** Whether the registered FrameShift declared capturing the seat position, as it does while its HUD shows in VR. */
     public boolean offersSeatPosition() {
-        Registration reg = registration;
-        return reg != null && reg.seatPosition();
+        return declared(SEAT_POSITION_TOOL);
     }
 
     /** Whether the registered FrameShift declared scrolling its open page. */
     public boolean offersScroll() {
+        return declared(SCROLL_TOOL);
+    }
+
+    /** Whether a FrameShift is registered and declared this tool, so nothing is offered while none is connected. */
+    private boolean declared(String tool) {
         Registration reg = registration;
-        return reg != null && reg.scroll();
+        return reg != null && reg.declares(tool);
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -1001,16 +1030,10 @@ public final class FrameShiftLink {
         if (found.isEmpty()) return new OpenResult.UnknownPage(destinationId);
         Destination destination = found.get();
 
-        return switch (call(reg.peer(), OPEN_PAGE_TOOL, pageArguments(destination), timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> new OpenResult.Opened(destination);
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not open {}: {} {}", destination.id(), string(error, "code"), string(error, "message"));
-                yield new OpenResult.Refused(destination, string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new OpenResult.Offline();
-            case Reply.TimedOut ignored -> new OpenResult.TimedOut();
-        };
+        return settle(call(reg.peer(), OPEN_PAGE_TOOL, pageArguments(destination), timeout),
+                "could not open " + destination.id(), data -> new OpenResult.Opened(destination),
+                (code, message) -> new OpenResult.Refused(destination, code, message),
+                OpenResult.Offline::new, OpenResult.TimedOut::new);
     }
 
     /**
@@ -1031,16 +1054,9 @@ public final class FrameShiftLink {
         arguments.addProperty("material", declared.get());
         rangeLy.ifPresent(range -> arguments.addProperty("radius", range));
         addLanguage(arguments);
-        return switch (call(reg.peer(), FIND_HGE_TOOL, arguments, searchTimeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> found(answered.message(), declared.get(), rangeLy);
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not search HGE for {}: {} {}", declared.get(), string(error, "code"), string(error, "message"));
-                yield new HgeResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new HgeResult.Offline();
-            case Reply.TimedOut ignored -> new HgeResult.TimedOut();
-        };
+        return settle(call(reg.peer(), FIND_HGE_TOOL, arguments, searchTimeout),
+                "could not search HGE for " + declared.get(), data -> found(data, declared.get(), rangeLy),
+                HgeResult.Refused::new, HgeResult.Offline::new, HgeResult.TimedOut::new);
     }
 
     /**
@@ -1054,16 +1070,9 @@ public final class FrameShiftLink {
         if (reg == null || !reg.shipBuilds()) return new BuildsResult.Offline();
         JsonObject arguments = new JsonObject();
         if (hull != null && HULL.matcher(hull).matches()) arguments.addProperty("hull", hull);
-        return switch (call(reg.peer(), LIST_BUILDS_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> listed(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not list builds: {} {}", string(error, "code"), string(error, "message"));
-                yield new BuildsResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new BuildsResult.Offline();
-            case Reply.TimedOut ignored -> new BuildsResult.TimedOut();
-        };
+        return settle(call(reg.peer(), LIST_BUILDS_TOOL, arguments, timeout),
+                "could not list builds", FrameShiftLink::listed,
+                BuildsResult.Refused::new, BuildsResult.Offline::new, BuildsResult.TimedOut::new);
     }
 
     /**
@@ -1080,16 +1089,9 @@ public final class FrameShiftLink {
         arguments.addProperty("buildId", buildId);
         if (shipId != null && shipId >= 0) arguments.addProperty("shipId", shipId);
         addLanguage(arguments);
-        return switch (call(reg.peer(), BUILD_PARTS_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> parts(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not read build parts: {} {}", string(error, "code"), string(error, "message"));
-                yield new PartsResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new PartsResult.Offline();
-            case Reply.TimedOut ignored -> new PartsResult.TimedOut();
-        };
+        return settle(call(reg.peer(), BUILD_PARTS_TOOL, arguments, timeout),
+                "could not read build parts", FrameShiftLink::parts,
+                PartsResult.Refused::new, PartsResult.Offline::new, PartsResult.TimedOut::new);
     }
 
     /**
@@ -1100,23 +1102,16 @@ public final class FrameShiftLink {
      */
     public EngineeringResult buildEngineering(String buildId, Integer shipId) {
         Registration reg = registration;
-        if (reg == null || !reg.shipBuilds() || !reg.buildEngineering()) return new EngineeringResult.Offline();
+        if (reg == null || !reg.buildEngineering()) return new EngineeringResult.Offline();
         if (buildId == null || !BUILD_ID.matcher(buildId).matches())
             return new EngineeringResult.Refused("unknown_build", "Not a build id FrameShift listed.");
         JsonObject arguments = new JsonObject();
         arguments.addProperty("buildId", buildId);
         if (shipId != null && shipId >= 0) arguments.addProperty("shipId", shipId);
         addLanguage(arguments);
-        return switch (call(reg.peer(), BUILD_ENGINEERING_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> engineering(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not read build engineering: {} {}", string(error, "code"), string(error, "message"));
-                yield new EngineeringResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new EngineeringResult.Offline();
-            case Reply.TimedOut ignored -> new EngineeringResult.TimedOut();
-        };
+        return settle(call(reg.peer(), BUILD_ENGINEERING_TOOL, arguments, timeout),
+                "could not read build engineering", FrameShiftLink::engineering,
+                EngineeringResult.Refused::new, EngineeringResult.Offline::new, EngineeringResult.TimedOut::new);
     }
 
     /**
@@ -1126,23 +1121,17 @@ public final class FrameShiftLink {
      */
     public EngineerSearchResult findEngineer(String symbol, Integer grade) {
         Registration reg = registration;
-        if (reg == null || !reg.findEngineer()) return new EngineerSearchResult.Offline();
+        if (reg == null || !reg.declares(FIND_ENGINEER_TOOL)) return new EngineerSearchResult.Offline();
         if (symbol == null || !GAME_SYMBOL.matcher(symbol).matches())
             return new EngineerSearchResult.Refused("unknown_module", "Not a module symbol.");
         JsonObject arguments = new JsonObject();
         arguments.addProperty("symbol", symbol);
         if (grade != null && grade >= 1 && grade <= 5) arguments.addProperty("grade", grade);
         addLanguage(arguments);
-        return switch (call(reg.peer(), FIND_ENGINEER_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> foundEngineers(data(answered.message()), symbol);
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not find engineers: {} {}", string(error, "code"), string(error, "message"));
-                yield new EngineerSearchResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new EngineerSearchResult.Offline();
-            case Reply.TimedOut ignored -> new EngineerSearchResult.TimedOut();
-        };
+        return settle(call(reg.peer(), FIND_ENGINEER_TOOL, arguments, timeout),
+                "could not find engineers", data -> foundEngineers(data, symbol),
+                EngineerSearchResult.Refused::new,
+                EngineerSearchResult.Offline::new, EngineerSearchResult.TimedOut::new);
     }
 
     /**
@@ -1151,34 +1140,19 @@ public final class FrameShiftLink {
      */
     public PowerTargetsResult listPowerTargets() {
         Registration reg = registration;
-        if (reg == null || !reg.powerTargets()) return new PowerTargetsResult.Offline();
-        return switch (call(reg.peer(), POWER_TARGETS_TOOL, new JsonObject(), timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> powerTargets(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not list Powerplay targets: {} {}", string(error, "code"),
-                        string(error, "message"));
-                yield new PowerTargetsResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new PowerTargetsResult.Offline();
-            case Reply.TimedOut ignored -> new PowerTargetsResult.TimedOut();
-        };
+        if (reg == null || !reg.declares(POWER_TARGETS_TOOL)) return new PowerTargetsResult.Offline();
+        return settle(call(reg.peer(), POWER_TARGETS_TOOL, new JsonObject(), timeout),
+                "could not list Powerplay targets", FrameShiftLink::powerTargets,
+                PowerTargetsResult.Refused::new, PowerTargetsResult.Offline::new, PowerTargetsResult.TimedOut::new);
     }
 
     /** The commander's saved carrier and neutron routes, in the order FrameShift's Navigation screen lists them. */
     public RoutesResult listRoutes() {
         Registration reg = registration;
         if (reg == null || !reg.routes()) return new RoutesResult.Offline();
-        return switch (call(reg.peer(), LIST_ROUTES_TOOL, new JsonObject(), timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> routes(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not list routes: {} {}", string(error, "code"), string(error, "message"));
-                yield new RoutesResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new RoutesResult.Offline();
-            case Reply.TimedOut ignored -> new RoutesResult.TimedOut();
-        };
+        return settle(call(reg.peer(), LIST_ROUTES_TOOL, new JsonObject(), timeout),
+                "could not list routes", FrameShiftLink::routes,
+                RoutesResult.Refused::new, RoutesResult.Offline::new, RoutesResult.TimedOut::new);
     }
 
     /** One saved route's waypoints, all of them from origin to destination, whatever progress FrameShift saved. */
@@ -1189,16 +1163,9 @@ public final class FrameShiftLink {
             return new WaypointsResult.Refused("unknown_route", "Not a route id FrameShift listed.");
         JsonObject arguments = new JsonObject();
         arguments.addProperty("id", routeId);
-        return switch (call(reg.peer(), ROUTE_WAYPOINTS_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> waypoints(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift could not read route waypoints: {} {}", string(error, "code"), string(error, "message"));
-                yield new WaypointsResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new WaypointsResult.Offline();
-            case Reply.TimedOut ignored -> new WaypointsResult.TimedOut();
-        };
+        return settle(call(reg.peer(), ROUTE_WAYPOINTS_TOOL, arguments, timeout),
+                "could not read route waypoints", FrameShiftLink::waypoints,
+                WaypointsResult.Refused::new, WaypointsResult.Offline::new, WaypointsResult.TimedOut::new);
     }
 
     /** Asks FrameShift to track a saved route, as its Track button does. */
@@ -1209,16 +1176,10 @@ public final class FrameShiftLink {
             return new TrackResult.Refused("unknown_route", "");
         JsonObject arguments = new JsonObject();
         arguments.addProperty("id", routeId);
-        return switch (call(reg.peer(), TRACK_ROUTE_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> new TrackResult.Tracked();
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not track the route: {} {}", string(error, "code"), string(error, "message"));
-                yield new TrackResult.Refused(string(error, "code"), plainSentence(string(error, "message")));
-            }
-            case Reply.Offline ignored -> new TrackResult.Offline();
-            case Reply.TimedOut ignored -> new TrackResult.TimedOut();
-        };
+        return settle(call(reg.peer(), TRACK_ROUTE_TOOL, arguments, timeout),
+                "did not track the route", data -> new TrackResult.Tracked(),
+                (code, message) -> new TrackResult.Refused(code, plainSentence(message)),
+                TrackResult.Offline::new, TrackResult.TimedOut::new);
     }
 
     /**
@@ -1228,28 +1189,12 @@ public final class FrameShiftLink {
      */
     public HudResult switchTacticalHud(boolean on) {
         Registration reg = registration;
-        if (reg == null || !reg.tacticalHud()) return new HudResult.Offline();
+        if (reg == null || !reg.declares(TACTICAL_HUD_TOOL)) return new HudResult.Offline();
         JsonObject arguments = new JsonObject();
         arguments.addProperty("action", on ? "show" : "hide");
-        return switch (call(reg.peer(), TACTICAL_HUD_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> {
-                JsonObject data = data(answered.message());
-                Boolean enabled = bool(data, "enabled");
-                Boolean visible = bool(data, "visible");
-                if (enabled == null || visible == null) {
-                    log.warn("FrameShift answered a Tactical HUD switch without its state");
-                    yield new HudResult.Refused("invalid_result", "No HUD state in the reply.");
-                }
-                yield new HudResult.Switched(enabled, visible);
-            }
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not switch its Tactical HUD: {} {}", string(error, "code"), string(error, "message"));
-                yield new HudResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new HudResult.Offline();
-            case Reply.TimedOut ignored -> new HudResult.TimedOut();
-        };
+        return settle(call(reg.peer(), TACTICAL_HUD_TOOL, arguments, timeout),
+                "did not switch its Tactical HUD", FrameShiftLink::switched,
+                HudResult.Refused::new, HudResult.Offline::new, HudResult.TimedOut::new);
     }
 
     /**
@@ -1261,22 +1206,15 @@ public final class FrameShiftLink {
      */
     public HudLayoutResult selectHudLayout(HudLayout layout, boolean temporary) {
         Registration reg = registration;
-        if (reg == null || !reg.hudLayouts()) return new HudLayoutResult.Offline();
+        if (reg == null || !reg.declares(HUD_LAYOUT_TOOL)) return new HudLayoutResult.Offline();
         if (temporary && layout == HudLayout.AUTOMATIC) return new HudLayoutResult.Refused("invalid_arguments", "");
         JsonObject arguments = new JsonObject();
         arguments.addProperty("mode", layout.wire());
         if (temporary) arguments.addProperty("temporary", true);
-        return switch (call(reg.peer(), HUD_LAYOUT_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> selected(data(answered.message()));
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not choose its Tactical HUD layout: {} {}", string(error, "code"),
-                        string(error, "message"));
-                yield new HudLayoutResult.Refused(string(error, "code"), plainSentence(string(error, "message")));
-            }
-            case Reply.Offline ignored -> new HudLayoutResult.Offline();
-            case Reply.TimedOut ignored -> new HudLayoutResult.TimedOut();
-        };
+        return settle(call(reg.peer(), HUD_LAYOUT_TOOL, arguments, timeout),
+                "did not choose its Tactical HUD layout", FrameShiftLink::selected,
+                (code, message) -> new HudLayoutResult.Refused(code, plainSentence(message)),
+                HudLayoutResult.Offline::new, HudLayoutResult.TimedOut::new);
     }
 
     /**
@@ -1285,28 +1223,12 @@ public final class FrameShiftLink {
      */
     public MirrorResult controlMirror(MirrorAction action) {
         Registration reg = registration;
-        if (reg == null || !reg.mirror()) return new MirrorResult.Offline();
+        if (reg == null || !reg.declares(MIRROR_TOOL)) return new MirrorResult.Offline();
         JsonObject arguments = new JsonObject();
         arguments.addProperty("action", action.wire());
-        return switch (call(reg.peer(), MIRROR_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> {
-                JsonObject data = data(answered.message());
-                Optional<MirrorReason> reason = MirrorReason.fromWire(string(data, "reason"));
-                if (reason.isEmpty()) {
-                    log.warn("FrameShift answered a mirror request without a reason this version knows");
-                    yield new MirrorResult.Refused("invalid_result", "No mirror state in the reply.");
-                }
-                yield new MirrorResult.State(bool(data, "requested"), reason.get());
-            }
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not {} its mirror: {} {}", action.wire(), string(error, "code"),
-                        string(error, "message"));
-                yield new MirrorResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new MirrorResult.Offline();
-            case Reply.TimedOut ignored -> new MirrorResult.TimedOut();
-        };
+        return settle(call(reg.peer(), MIRROR_TOOL, arguments, timeout),
+                "did not " + action.wire() + " its mirror", FrameShiftLink::mirrorState,
+                MirrorResult.Refused::new, MirrorResult.Offline::new, MirrorResult.TimedOut::new);
     }
 
     /**
@@ -1315,51 +1237,58 @@ public final class FrameShiftLink {
      */
     public SeatResult captureSeatPosition() {
         Registration reg = registration;
-        if (reg == null || !reg.seatPosition()) return new SeatResult.Offline();
-        return switch (call(reg.peer(), SEAT_POSITION_TOOL, new JsonObject(), timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> {
-                Optional<SeatReason> reason = SeatReason.fromWire(string(data(answered.message()), "reason"));
-                if (reason.isEmpty()) {
-                    log.warn("FrameShift answered a seat position capture without a reason this version knows");
-                    yield new SeatResult.Refused("invalid_result", "No outcome in the reply.");
-                }
-                yield new SeatResult.State(reason.get());
-            }
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not capture the seat position: {} {}", string(error, "code"),
-                        string(error, "message"));
-                yield new SeatResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new SeatResult.Offline();
-            case Reply.TimedOut ignored -> new SeatResult.TimedOut();
-        };
+        if (reg == null || !reg.declares(SEAT_POSITION_TOOL)) return new SeatResult.Offline();
+        return settle(call(reg.peer(), SEAT_POSITION_TOOL, new JsonObject(), timeout),
+                "did not capture the seat position", FrameShiftLink::seatOutcome,
+                SeatResult.Refused::new, SeatResult.Offline::new, SeatResult.TimedOut::new);
     }
 
     /** Scrolls the page FrameShift has open, and says whether anything moved. */
     public ScrollResult scroll(ScrollDirection direction) {
         Registration reg = registration;
-        if (reg == null || !reg.scroll()) return new ScrollResult.Offline();
+        if (reg == null || !reg.declares(SCROLL_TOOL)) return new ScrollResult.Offline();
         JsonObject arguments = new JsonObject();
         arguments.addProperty("direction", direction.wire());
-        return switch (call(reg.peer(), SCROLL_TOOL, arguments, timeout)) {
-            case Reply.Answered answered when isOk(answered.message()) -> {
-                Boolean moved = bool(data(answered.message()), "moved");
-                if (moved == null) {
-                    log.warn("FrameShift answered a scroll without saying whether its page moved");
-                    yield new ScrollResult.Refused("invalid_result", "No outcome in the reply.");
-                }
-                yield new ScrollResult.Done(moved);
-            }
-            case Reply.Answered answered -> {
-                JsonObject error = error(answered.message());
-                log.warn("FrameShift did not scroll {}: {} {}", direction.wire(), string(error, "code"),
-                        string(error, "message"));
-                yield new ScrollResult.Refused(string(error, "code"), string(error, "message"));
-            }
-            case Reply.Offline ignored -> new ScrollResult.Offline();
-            case Reply.TimedOut ignored -> new ScrollResult.TimedOut();
-        };
+        return settle(call(reg.peer(), SCROLL_TOOL, arguments, timeout),
+                "did not scroll " + direction.wire(), FrameShiftLink::scrolled,
+                ScrollResult.Refused::new, ScrollResult.Offline::new, ScrollResult.TimedOut::new);
+    }
+
+    private static HudResult switched(JsonObject data) {
+        Boolean enabled = bool(data, "enabled");
+        Boolean visible = bool(data, "visible");
+        if (enabled == null || visible == null) {
+            log.warn("FrameShift answered a Tactical HUD switch without its state");
+            return new HudResult.Refused("invalid_result", "No HUD state in the reply.");
+        }
+        return new HudResult.Switched(enabled, visible);
+    }
+
+    private static MirrorResult mirrorState(JsonObject data) {
+        Optional<MirrorReason> reason = MirrorReason.fromWire(string(data, "reason"));
+        if (reason.isEmpty()) {
+            log.warn("FrameShift answered a mirror request without a reason this version knows");
+            return new MirrorResult.Refused("invalid_result", "No mirror state in the reply.");
+        }
+        return new MirrorResult.State(bool(data, "requested"), reason.get());
+    }
+
+    private static SeatResult seatOutcome(JsonObject data) {
+        Optional<SeatReason> reason = SeatReason.fromWire(string(data, "reason"));
+        if (reason.isEmpty()) {
+            log.warn("FrameShift answered a seat position capture without a reason this version knows");
+            return new SeatResult.Refused("invalid_result", "No outcome in the reply.");
+        }
+        return new SeatResult.State(reason.get());
+    }
+
+    private static ScrollResult scrolled(JsonObject data) {
+        Boolean moved = bool(data, "moved");
+        if (moved == null) {
+            log.warn("FrameShift answered a scroll without saying whether its page moved");
+            return new ScrollResult.Refused("invalid_result", "No outcome in the reply.");
+        }
+        return new ScrollResult.Done(moved);
     }
 
     private static HudLayoutResult selected(JsonObject data) {
@@ -1775,6 +1704,28 @@ public final class FrameShiftLink {
         return value != null && value.isJsonObject() ? value.getAsJsonObject() : new JsonObject();
     }
 
+    /**
+     * Turns how a call ended into its own result: the data read when FrameShift did it, and otherwise why not. A
+     * refusal is logged with FrameShift's code and words.
+     *
+     * @param failure what FrameShift did not do, for the log: "could not list builds"
+     */
+    private static <R> R settle(Reply reply, String failure, Function<JsonObject, R> done,
+                                BiFunction<String, String, R> refused, Supplier<R> offline, Supplier<R> timedOut) {
+        return switch (reply) {
+            case Reply.Answered answered when isOk(answered.message()) -> done.apply(data(answered.message()));
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                String code = string(error, "code");
+                String message = string(error, "message");
+                log.warn("FrameShift {}: {} {}", failure, code, message);
+                yield refused.apply(code, message);
+            }
+            case Reply.Offline ignored -> offline.get();
+            case Reply.TimedOut ignored -> timedOut.get();
+        };
+    }
+
     /** Sends one tool call and waits for its answer, the connection dropping, or {@code wait}. */
     private Reply call(Peer peer, String tool, JsonObject arguments, Duration wait) {
         String id = UUID.randomUUID().toString();
@@ -1801,9 +1752,7 @@ public final class FrameShiftLink {
      * {@link #MAX_HGE_SYSTEMS}. A reply naming no usable radius is refused, since the list would claim a range it
      * cannot vouch for.
      */
-    private static HgeResult found(JsonObject message, String material, OptionalInt rangeLy) {
-        JsonElement value = message.get("data");
-        JsonObject data = value != null && value.isJsonObject() ? value.getAsJsonObject() : new JsonObject();
+    private static HgeResult found(JsonObject data, String material, OptionalInt rangeLy) {
         double searched = number(data, "radius");
         if (!(searched > 0)) {
             log.warn("FrameShift answered an HGE search with no radius");
@@ -1916,25 +1865,10 @@ public final class FrameShiftLink {
         }
         boolean wasConnected = registration != null;
         List<String> hgeMaterials = hgeMaterialsOf(message);
-        boolean shipBuilds = declares(message, LIST_BUILDS_TOOL) && declares(message, BUILD_PARTS_TOOL);
-        boolean buildEngineering = declares(message, BUILD_ENGINEERING_TOOL);
-        boolean findEngineer = declares(message, FIND_ENGINEER_TOOL);
-        boolean powerTargets = declares(message, POWER_TARGETS_TOOL);
-        boolean routes = declares(message, LIST_ROUTES_TOOL) && declares(message, ROUTE_WAYPOINTS_TOOL)
-                && declares(message, TRACK_ROUTE_TOOL);
-        boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
-        boolean hudLayouts = declares(message, HUD_LAYOUT_TOOL);
-        boolean mirror = declares(message, MIRROR_TOOL);
-        boolean seatPosition = declares(message, SEAT_POSITION_TOOL);
-        boolean scroll = declares(message, SCROLL_TOOL);
-        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition,
-                scroll);
-        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
-                        + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}, "
-                        + "HUD layouts {}, mirror {}, seat position {}, scroll {}",
-                pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
-                powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition, scroll);
+        Set<String> tools = toolsOf(message);
+        registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), tools);
+        log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, tools {}",
+                pages.size(), destinations().size(), hgeMaterials.size(), new TreeSet<>(tools));
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }
@@ -2104,11 +2038,14 @@ public final class FrameShiftLink {
         return materials;
     }
 
-    private static boolean declares(JsonObject message, String toolName) {
+    /** The {@link #OPTIONAL_TOOLS} a registration declares; a tool this version does not know is left out. */
+    private static Set<String> toolsOf(JsonObject message) {
+        Set<String> tools = new HashSet<>();
         for (JsonElement tool : array(message, "tools")) {
-            if (tool.isJsonObject() && toolName.equals(string(tool.getAsJsonObject(), "name"))) return true;
+            String name = tool.isJsonObject() ? string(tool.getAsJsonObject(), "name") : null;
+            if (name != null && OPTIONAL_TOOLS.contains(name)) tools.add(name);
         }
-        return false;
+        return Set.copyOf(tools);
     }
 
     /** The pages that pass the rules, with their tabs, until a cap is reached: pages, then destinations. */

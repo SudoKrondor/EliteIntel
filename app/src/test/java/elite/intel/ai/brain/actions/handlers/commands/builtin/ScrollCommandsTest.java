@@ -12,6 +12,7 @@ import elite.intel.integration.FrameShiftLink.ScrollResult;
 import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.integration.FrameShiftLinkAccess;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.overlay.DisplayOnFeed;
 import elite.intel.ui.overlay.OverlayOnScreen;
 import elite.intel.ui.overlay.ShipBuildsCard;
 import elite.intel.util.StringUtls;
@@ -30,7 +31,7 @@ import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** "Scroll down" turns the list on the overlay, or else moves FrameShift's page; naming FrameShift always does. */
+/** "Scroll down" turns the list on the overlay or a connected phone, or else moves FrameShift's page; naming FrameShift always does. */
 class ScrollCommandsTest {
 
     private final FrameShiftLink link = FrameShiftLinkAccess.newLink();
@@ -61,8 +62,8 @@ class ScrollCommandsTest {
     @Test
     void withoutAListAPlainScrollMovesFrameShiftsPage() {
         register();
-        assertNull(plain.execute(towards("down"), ""), "the page moved; the commander sees it");
-        assertEquals(List.of("down"), asked);
+        assertNull(plain.execute(towards(" Down "), ""), "the page moved; the commander sees it");
+        assertEquals(List.of("down"), asked, "a model's stray space or capital is no reason to ask which way");
     }
 
     @Test
@@ -83,9 +84,25 @@ class ScrollCommandsTest {
         }
     }
 
-    /** A list on a hidden overlay, or on the phone alone, has no page the commander could want turned. */
+    /** FrameShift beside a phone HUD and no overlay: the list on the phone scrolls, and FrameShift when it is named. */
     @Test
-    void aListTheOverlayDoesNotShowLeavesTheScrollToFrameShift() {
+    void aListOnAConnectedPhoneOwnsAPlainScrollWithTheOverlayClosed() {
+        register();
+        listTwentyBuilds();
+        try (DisplayOnFeed ignored = DisplayOnFeed.connect()) {
+            assertNull(plain.execute(towards("bottom"), ""));
+            assertEquals("This is the last page.", plain.execute(towards("down"), ""));
+            assertEquals(List.of(), asked, "FrameShift was not touched");
+            assertNull(frameShift.execute(towards("down"), ""));
+            assertEquals(List.of("down"), asked);
+        }
+        assertNull(plain.execute(towards("up"), ""), "the phone disconnected, so FrameShift's page scrolls");
+        assertEquals(List.of("down", "up"), asked);
+    }
+
+    /** The overlay hidden and no phone connected: nobody would see the list turn. */
+    @Test
+    void aListNoDisplayShowsLeavesTheScrollToFrameShift() {
         listTwentyBuilds();
         assertFalse(plain.isVisibleForLLM(null));
         register();
@@ -112,6 +129,8 @@ class ScrollCommandsTest {
             "scroll frameshift down,scroll_frameshift_page,down",
             "scroll frameshift to the bottom,scroll_frameshift_page,bottom",
             "scroll the list down,next_list_page,",
+            "scroll the list to the bottom,scroll_list_or_frameshift_page,bottom",
+            "scroll the list to the top,scroll_list_or_frameshift_page,top",
             "next page,next_list_page,",
             "previous page,previous_list_page,",
             "move the overlay to the top,move_hud_overlay_to_screen_section,north",

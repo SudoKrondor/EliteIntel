@@ -104,16 +104,25 @@ public final class HudFeed {
      */
     private ScheduledExecutorService poll;
 
-    private static final class Holder {
-        private static final HudFeed INSTANCE = new HudFeed(defaultSources(),
-                () -> TemporaryHudCard.getInstance().current(),
-                () -> PlayerSession.getInstance().getPlayerName(),
-                HudFeed::currentShipName,
-                () -> HudOverlayColor.parseOverrides(SystemSession.getInstance().getHudOverlayLayout().colors()));
+    /** Guarded by the class. */
+    private static HudFeed instance;
+
+    public static synchronized HudFeed getInstance() {
+        if (instance == null) {
+            instance = new HudFeed(defaultSources(),
+                    () -> TemporaryHudCard.getInstance().current(),
+                    () -> PlayerSession.getInstance().getPlayerName(),
+                    HudFeed::currentShipName,
+                    () -> HudOverlayColor.parseOverrides(SystemSession.getInstance().getHudOverlayLayout().colors()));
+        }
+        return instance;
     }
 
-    public static HudFeed getInstance() {
-        return Holder.INSTANCE;
+    /** Seam for tests: puts another feed in place of the app's own and returns the one it replaced. */
+    static synchronized HudFeed replaceInstance(HudFeed replacement) {
+        HudFeed replaced = getInstance();
+        instance = replacement;
+        return replaced;
     }
 
     /**

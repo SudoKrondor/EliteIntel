@@ -73,8 +73,8 @@ Every message is one JSON object with `"version": 1` and a `type`.
 
 `tabs` is optional. A page that has none opens as it is.
 
-`tools` is optional too. FrameShift lists in it the tools beyond page opening that it can run. Today there is one,
-the HGE search, with the materials it can search for:
+`tools` is optional too. FrameShift lists in it the tools beyond page opening that it can run, each by its name.
+Each section below names its own. The HGE search also lists the materials it can search for:
 
 ```json
 "tools": [{"name": "frameshift_find_hge", "materials": ["Pharmaceutical Isolators", "Military Grade Alloys"]}]
@@ -904,11 +904,11 @@ anything moved. A reply without `moved` is refused as `invalid_result`. The call
 | user says | command |
 |---|---|
 | "scroll FrameShift down", "scroll up in FrameShift", "scroll FrameShift to the top" | `scroll_frameshift_page` |
-| "scroll down", "scroll up", "scroll to the top", "scroll to the end" | `scroll_list_or_frameshift_page` |
+| "scroll down", "scroll up", "scroll to the top", "scroll the list to the end" | `scroll_list_or_frameshift_page` |
 
 Two commands, because only the words tell whether the user means FrameShift. The first always scrolls FrameShift. The
-second decides in code: a numbered list on the overlay turns its page (`top` and `bottom` go to its first and last
-page), and without one FrameShift's page scrolls. A phrase belongs to one action, or the reflex gives it up
+second decides in code: a numbered list on the overlay or a connected phone turns its page (`top` and `bottom` go to its
+first and last page, where `next_list_page` turns a single one), and without one FrameShift's page scrolls. A phrase belongs to one action, or the reflex gives it up
 (`AliasPhraseCollisionTest`), so "scroll down" could not be an alias of both. `navigate_to_list_number` decides the
 same way.
 
@@ -934,14 +934,15 @@ rules keep them apart.
    the mirror, the seat, calibrating or FrameShift for the seat position, "scroll" for scrolling, FrameShift for
    scrolling FrameShift whatever else is open, "overlay" or "HUD" for moving Elite Intel's overlay.
 2. **No bare directions.** "Up", "down", "top" and "bottom" alone belong to nobody.
-3. **Overlay commands need the overlay.** `move_hud_overlay_to_screen_section` is offered only while the overlay is
-   showing, and does not open a hidden one. `next_list_page` and `previous_list_page` are offered only while the
-   overlay is showing with a numbered list open (`NumberedCards.onOverlay`). `show_hud_overlay` is the exception: it is
-   for a hidden overlay. Picking by number ("navigate to number 3") is not gated, because the phone HUD shows the
-   numbers too. The phone does not count for paging: it shows the whole list and scrolls by hand.
-4. **An open list owns plain scrolling.** While the overlay shows a numbered list, "scroll down" turns its page.
-   Otherwise it scrolls FrameShift. "Scroll FrameShift down" always scrolls FrameShift. "Next page" stays with the list
-   and the game.
+3. **A command needs the display it works on.** `move_hud_overlay_to_screen_section` is offered only while the overlay
+   is showing, and does not open a hidden one. `show_hud_overlay` is the exception: it is for a hidden overlay.
+   `next_list_page` and `previous_list_page` are offered only while a numbered list is open and a display shows it
+   (`NumberedCards.onDisplay`): the overlay, or a phone that is connected. A phone that is paired but not connected does
+   not count. The phone has no pages of its own, and scrolls to the rows of the page turned to.
+4. **An open list owns plain scrolling.** While the overlay or a connected phone shows a numbered list, "scroll down"
+   turns its page. Otherwise it scrolls FrameShift. "Scroll FrameShift down" always scrolls FrameShift. "Next page"
+   stays with the list and the game. Whether the user is wearing a headset, and so cannot see the phone, is not known. A
+   list they stopped using closes by itself after two minutes, and naming FrameShift gets past it at once.
 
 `ScrollCommandsTest` routes these phrases with everything offered at once, and `ActionCueGateTest` holds every language to
 the cue words.
