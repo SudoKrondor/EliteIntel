@@ -15,8 +15,9 @@ public class HudButton extends JButton {
     private final boolean primary;
     private final HudClickEffect clickEffect = new HudClickEffect(this);
     // WHY not the square field pickers: their primary fill is a field affordance, not a choice the screen offers.
-    private final HudPrimaryPulse primaryPulse = HudPrimaryPulse.attach(this, () -> isPrimaryChoice());
+    private final HudPrimaryPulse primaryPulse = HudPrimaryPulse.attach(this, () -> isPrimaryChoice() || isBeckoningChoice());
     private boolean wasPressed;
+    private boolean beckoning;
 
     /** When > 0, the button uses a fixed square footprint instead of the default action sizing. */
     private int squareSide = 0;
@@ -65,8 +66,23 @@ public class HudButton extends JButton {
         revalidate();
     }
 
+    /**
+     * Marks a subtle button as the one thing the screen is waiting for - Start Services while the services are off,
+     * Wake Up while VEGA sleeps - so it breathes (§14) like a lit button until the screen says otherwise. It glows
+     * only while enabled, and a primary button already breathes, so this changes nothing on one.
+     */
+    public void setBeckoning(boolean beckoning) {
+        if (this.beckoning == beckoning) return;
+        this.beckoning = beckoning;
+        repaint();
+    }
+
     private boolean isPrimaryChoice() {
         return primary && squareSide == 0;
+    }
+
+    private boolean isBeckoningChoice() {
+        return beckoning && !primary && squareSide == 0;
     }
 
     @Override
@@ -108,6 +124,7 @@ public class HudButton extends JButton {
                 clickEffect.paint(g2, w, h, HudPalette.HUD_COLOR_ROLE_BUTTON_TEXT);
             } else {
                 paintSecondary(g2, w, h, model);
+                primaryPulse.paintGlow(g2, w, h);
                 clickEffect.paint(g2, w, h, HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION);
             }
         } finally {
