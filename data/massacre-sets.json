@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 25,
+  "contributors": 27,
   "sets": [
     {
       "provider": {
@@ -168,6 +168,49 @@
         "low": 2,
         "high": 2,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ainunnicori",
+        "systemAddress": 2869709120905,
+        "coords": [
+          -24.5,
+          -52.625,
+          -77.031
+        ],
+        "factions": [
+          "Ainunnicori Federal Company",
+          "Nationalists of Ainunnicori",
+          "Revolutionary Ainunnicori Resistance",
+          "Silver Bridge PLC"
+        ],
+        "stations": [
+          "Tani Hub"
+        ]
+      },
+      "target": {
+        "system": "Yimakuapa",
+        "systemAddress": 16063580218761,
+        "coords": [
+          -30.312,
+          -49.375,
+          -71.094
+        ],
+        "factions": [
+          "Yimakuapa Purple Ring"
+        ]
+      },
+      "distanceLy": 8.92,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2026-10-24",
+      "resourceSites": {
+        "standard": 3,
+        "low": 2,
+        "high": 3,
+        "hazardous": 4
       },
       "indexed": true
     },
@@ -995,7 +1038,7 @@
       "distanceLy": 6.61,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-22",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -1410,7 +1453,7 @@
       },
       "distanceLy": 6.93,
       "stackDepth": 8,
-      "reporters": 5,
+      "reporters": 6,
       "lastSeen": "2026-11-08",
       "resourceSites": {
         "standard": 8,
@@ -1729,7 +1772,6 @@
         ],
         "stations": [
           "Bisson Enterprise",
-          "Kennan Station",
           "Petaja Station",
           "Wul Orbital"
         ]
@@ -1749,12 +1791,50 @@
       "distanceLy": 9.19,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-22",
       "resourceSites": {
         "standard": 0,
         "low": 1,
         "high": 2,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "HIP 104026",
+        "systemAddress": 2381299288443,
+        "coords": [
+          14.438,
+          -127.437,
+          138.625
+        ],
+        "factions": [],
+        "stations": [
+          "Tomorrow's Harvest"
+        ]
+      },
+      "target": {
+        "system": "Nimboja",
+        "systemAddress": 2724896672115,
+        "coords": [
+          13.031,
+          -119.75,
+          134.25
+        ],
+        "factions": [
+          "Nimboja Crimson Raiders"
+        ]
+      },
+      "distanceLy": 8.96,
+      "stackDepth": 0,
+      "reporters": 1,
+      "lastSeen": "2026-12-22",
+      "resourceSites": {
+        "standard": 2,
+        "low": 0,
+        "high": 0,
+        "hazardous": 0
       },
       "indexed": true
     },
@@ -2190,6 +2270,7 @@
         "factions": [
           "Alliance Rapid-reaction Corps",
           "Alliance of Neganhot",
+          "Forsaken Hunters",
           "People's He Pora Free"
         ],
         "stations": [
@@ -2209,9 +2290,9 @@
         ]
       },
       "distanceLy": 9.08,
-      "stackDepth": 3,
+      "stackDepth": 4,
       "reporters": 1,
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-22",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -2689,6 +2770,47 @@
     },
     {
       "provider": {
+        "system": "LFT 1291",
+        "systemAddress": 5069269444033,
+        "coords": [
+          25.906,
+          -1.469,
+          57.625
+        ],
+        "factions": [
+          "Kairos Future",
+          "Kairos Movement"
+        ],
+        "stations": [
+          "Burnham Town"
+        ]
+      },
+      "target": {
+        "system": "Kairos",
+        "systemAddress": 4207088243418,
+        "coords": [
+          26.875,
+          -4.094,
+          51.5
+        ],
+        "factions": [
+          "Kairos Gold Crew"
+        ]
+      },
+      "distanceLy": 6.73,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-01-19",
+      "resourceSites": {
+        "standard": 4,
+        "low": 3,
+        "high": 6,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "LHS 1163",
         "systemAddress": 633608311506,
         "coords": [
@@ -2935,7 +3057,7 @@
       "distanceLy": 9.41,
       "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-19",
+      "lastSeen": "2026-12-22",
       "resourceSites": {
         "standard": 0,
         "low": 1,
