@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Bridge (experimental) · Elite Intel</title>
+<meta name="description" content="&gt; Experimental. For advanced users only. Use it at your own risk.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/LLM-Bridge.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LLM-Bridge.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LLM-Bridge.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LLM-Bridge.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LLM-Bridge.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LLM-Bridge.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LLM-Bridge.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/LLM-Bridge.html">
+<meta property="og:title" content="LLM Bridge (experimental) · Elite Intel">
+<meta property="og:description" content="&gt; Experimental. For advanced users only. Use it at your own risk.">
+<meta property="og:url" content="https://www.elite-intel.org/LLM-Bridge.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body class="docs-page sec-lab" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html" class="active">LLM Lab</a>
+      <a href="General-Operation.html">How Do I…?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Language">EN</summary><div class="lang-list"><span class="on">EN <small>English</small></span><a href="fr/LLM-Bridge.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="es/LLM-Bridge.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="de/LLM-Bridge.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="uk/LLM-Bridge.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="ru/LLM-Bridge.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">User Interface</a><a href="UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="UI-Color-Themes.html" class="sub">Color Themes</a><a href="UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="UI-Bindings-Tab.html" class="sub">BindForge Tab</a><a href="UI-Settings-Tab.html" class="sub">Services Tab</a><a href="UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="UI-HUD-Overlay.html" class="sub">HUD Overlay</a><a href="Mobile-HUD.html" class="sub">Phone HUD App</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">About FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Getting Started</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">System Search &amp; HGE Finder</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materials &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Ships &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Trade &amp; Market Alerts</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Mining &amp; Combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Explorer &amp; Exobiology</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Route Planner &amp; Carrier</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Settings &amp; Privacy</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Video Guides ↗</a><a href="FrameShift-Elite-Intel.html">With Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Voice Control</a><a href="FrameShift-HGE-Search.html" class="sub">HGE Search</a><a href="FrameShift-Ship-Builds.html" class="sub">Build Parts</a><a href="FrameShift-Engineering.html" class="sub">Build Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Saved Routes</a><a href="FrameShift-Saved-Places.html" class="sub">Alerts &amp; Powerplay</a></div></details>
+    <details class="sec-lab" open><summary>LLM Lab</summary><div class="grp"><a href="installing-local-llms.html">Choose your LLM</a><a href="cloud-llm-options.html" class="sub">Cloud LLM</a><a href="LLM-Bridge.html" class="sub active" aria-current="page">LLM Bridge (experimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="General-Operation.html">General Operation</a><a href="AllCommands.html">All Commands &amp; Queries</a><a href="Obscure-System-Commands.html">System Commands</a><a href="Custom-Commands.html">Make Your Own Commands</a><a href="TradeRoutePlotting.html">Trade &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Privacy Policy</a><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="Contact.html">Contact Developer</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="installing-local-llms.html">LLM Lab</a><span>/</span><span class="here">LLM Bridge (experimental)</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">LLM Lab</span>
+      <h1>LLM Bridge (experimental)</h1>
+    </header>
+    <article class="md">
+
+<blockquote>
+<p><strong>Experimental. For advanced users only. Use it at your own risk.</strong>
+The LLM Bridge lets Elite Intel talk to AI models we do not support. How well it works depends
+entirely on the model you put behind it. It may work fine, it may invent parameters and data, or
+it may not work at all. The Elite Intel team cannot help you with problems you have while the
+bridge is in use.</p>
+</blockquote>
+<p><a href="https://github.com/ai4coo/EliteIntelBridge">Elite Intel Bridge</a> is a small app that runs next to
+Elite Intel on your computer. Elite Intel thinks it is talking to LM Studio, but the bridge passes
+each question on to the command-line tool of an AI subscription you already have, and sends the
+answer back.</p>
+<p>It is a separate project, made by a member of the community, not by the Elite Intel team.</p>
+<img src="images/llm-bridge.png" width="400" alt="Elite Intel Bridge with Claude chosen and requests in its Activity list">
+
+<hr>
+<h2 id="who-is-this-for">Who is this for<a class="anchor" href="#who-is-this-for" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The bridge is for players who already pay for an AI subscription, are comfortable with a command
+window, and want to experiment. If you just want Elite Intel to work, use one of the supported
+setups instead:</p>
+<table>
+<thead>
+<tr>
+<th>Supported setup</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Local</strong>: LM Studio with <code>google/gemma-4-e4b</code></td>
+<td><a href="installing-local-llms.html">Choose your LLM</a></td>
+</tr>
+<tr>
+<td><strong>Cloud</strong>: an API key from xAI, OpenAI, Anthropic, Google or DeepSeek</td>
+<td><a href="cloud-llm-options.html">Cloud LLM</a></td>
+</tr>
+</tbody></table>
+<p>Elite Intel is built and tested around these. Its instructions, its commands and the way it reads
+the answers are tuned for them.</p>
+<hr>
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Read all of this first. If any of it is a problem for you, do not use the bridge.</p>
+<p><strong>Results vary from model to model.</strong> Elite Intel asks the model to pick the right command and to
+fill in its details: a system name, a commodity, a distance. A model it was not built for can:</p>
+<table>
+<thead>
+<tr>
+<th>What can happen</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>It works fine</strong></td>
+<td>Vega answers and acts as she does on a supported model</td>
+</tr>
+<tr>
+<td><strong>It invents things</strong></td>
+<td>Wrong commands, made-up parameters, systems or stations that do not exist, prices or distances that are not in your data</td>
+</tr>
+<tr>
+<td><strong>It does not work at all</strong></td>
+<td>Vega does not answer, answers late, or fails every turn</td>
+</tr>
+</tbody></table>
+<p>A model can also behave well one day and badly the next, when its maker updates it.</p>
+<p><strong>Check your subscription&#39;s terms.</strong> The bridge drives a consumer AI subscription from another app.
+Each provider has its own rules about that, and some do not allow it. The account at risk is yours.</p>
+<p><strong>Every question counts against your subscription.</strong> When you reach your plan&#39;s usage limit, Vega
+stops answering until the limit resets.</p>
+<p><strong>Support comes from the bridge, not from us.</strong> When Elite Intel misbehaves while connected to the
+bridge, report it on the bridge&#39;s <a href="https://github.com/ai4coo/EliteIntelBridge/issues">issue page</a>
+and say which AI tool and model you used. Please do not report it to the Elite Intel team: we
+cannot tell a fault in Elite Intel from a fault in a model we did not build it for. To check
+whether a problem is ours, switch back to a supported setup and try again.</p>
+<hr>
+<h2 id="what-it-works-with">What it works with<a class="anchor" href="#what-it-works-with" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The bridge uses the command-line tool of your AI subscription, not an API key:</p>
+<table>
+<thead>
+<tr>
+<th>AI</th>
+<th>Command-line tool</th>
+<th>Tested with Elite Intel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude</strong> (Pro, Max, Team or Enterprise)</td>
+<td>Claude Code</td>
+<td>Yes. The fastest, and the bridge&#39;s own suggestion</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong> (Plus, Pro, Business, Edu or Enterprise)</td>
+<td>Codex CLI</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Grok</strong> (a plan that includes Grok Build)</td>
+<td>Grok CLI</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Gemini</strong> (a Google account)</td>
+<td>Antigravity CLI</td>
+<td>Not by us</td>
+</tr>
+</tbody></table>
+<p>&quot;Tested&quot; means the bridge was tried with that tool and its light default model to prove that the
+idea works. It does not mean the model is supported, and it says nothing about other models.</p>
+<p>In the bridge you can choose another model for each tool, or type any model name the tool accepts.
+Every model you pick is an experiment of its own. The light, fast models the bridge starts with
+are the best place to begin: Vega asks short questions, and you wait on every answer.</p>
+<p>You need Windows 10 or 11, or Linux (Ubuntu 24.04 or newer). The bridge must run on the <strong>same PC
+as Elite Intel</strong>: it does not accept connections from other computers.</p>
+<hr>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The bridge&#39;s <a href="https://github.com/ai4coo/EliteIntelBridge#quick-start">own guide</a> has the full,
+current steps, with the install commands for each AI tool. In short:</p>
+<ol>
+<li><strong>Install one AI command-line tool and sign in</strong> with the account that has your subscription.</li>
+<li><strong>Install Elite Intel Bridge</strong> from its <a href="https://github.com/ai4coo/EliteIntelBridge/releases">Releases page</a>.</li>
+<li><strong>Start the bridge, choose your AI and press Test.</strong> A green line says that the AI answered.</li>
+<li><strong>Copy the two lines the bridge shows for Elite Intel</strong>: <strong>Address for EliteIntel</strong> and
+<strong>Model name for EliteIntel</strong>. Each has a <strong>Copy</strong> button.</li>
+<li><strong>In Elite Intel</strong>, open <strong>Services → AI Services → Language Model (LLM)</strong> and choose
+<strong>LMStudio Setup</strong>. Paste the address into <strong>Address</strong> and the model name into <strong>Model</strong>, and
+press <strong>Save</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Address</strong></td>
+<td><code>http://127.0.0.1:18434/v1/chat/completions</code>, unless you changed the bridge&#39;s port</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>The model name from the bridge. It always starts with <code>eibridge/</code>, for example <code>eibridge/claude-haiku</code></td>
+</tr>
+</tbody></table>
+<ol start="6">
+<li><strong>Start or restart services</strong> on the Vega tab.</li>
+</ol>
+<p>The <code>eibridge/</code> at the start of the model name is how Elite Intel knows that a bridge is in use.
+The first time services start with it, Vega tells you once that you are connected through a
+bridge to another AI model, and that its behaviour cannot be predicted. That is expected. You will
+not hear it again. Elite Intel also leaves its own LM Studio stopped while a bridge is set, so it
+does not take up your graphics card&#39;s memory.</p>
+<hr>
+<h2 id="while-you-play">While you play<a class="anchor" href="#while-you-play" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Start the bridge before you play</strong> and leave it running. You can minimize it. If it is not
+running, Vega cannot answer.</li>
+<li><strong>When you pick another AI or model in the bridge, its model name changes.</strong> Copy the new name
+into Elite Intel&#39;s <strong>Model</strong> field again.</li>
+<li><strong>Every question shows up in the bridge&#39;s Activity list</strong>, with the time the answer took. When
+Vega goes quiet, look there first.</li>
+<li><strong>Exact command phrases stay instant.</strong> Elite Intel recognises those by itself without asking the
+AI, so they work the same as on any other setup.</li>
+</ul>
+<hr>
+<h2 id="going-back">Going back<a class="anchor" href="#going-back" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>To return to a supported setup, either put your LM Studio address and <code>google/gemma-4-e4b</code> back
+into <strong>LMStudio Setup</strong>, or choose <strong>Cloud Setup</strong> and set up a provider as in
+<a href="cloud-llm-options.html">Cloud LLM</a>. Press <strong>Save</strong>, restart services on the Vega tab, and close the
+bridge. Nothing else in Elite Intel needs to be undone.</p>
+
+    </article>
+    <nav class="pager" aria-label="Previous / Next">
+      <a class="panel prev" href="cloud-llm-options.html"><div class="panel-in"><small>← Previous</small><b>Cloud LLM</b></div></a>
+      <a class="panel next" href="Install-LM-Studio-Linux.html"><div class="panel-in"><small>Next →</small><b>LM Studio  Linux</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <ol><li><a href="#who-is-this-for" class="h2">Who is this for</a></li><li><a href="#before-you-start" class="h2">Before you start</a></li><li><a href="#what-it-works-with" class="h2">What it works with</a></li><li><a href="#set-it-up" class="h2">Set it up</a></li><li><a href="#while-you-play" class="h2">While you play</a></li><li><a href="#going-back" class="h2">Going back</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">User Interface</a></li><li><a href="AllCommands.html">All Commands &amp; Queries</a></li><li><a href="Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="installing-local-llms.html">Choose your LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM-мост (эксперимент) · Elite Intel</title>
+<meta name="description" content="&gt; Экспериментальная функция. Только для опытных пользователей. Используйте на свой страх и риск.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/LLM-Bridge.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LLM-Bridge.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LLM-Bridge.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LLM-Bridge.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LLM-Bridge.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LLM-Bridge.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LLM-Bridge.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/LLM-Bridge.html">
+<meta property="og:title" content="LLM-мост (эксперимент) · Elite Intel">
+<meta property="og:description" content="&gt; Экспериментальная функция. Только для опытных пользователей. Используйте на свой страх и риск.">
+<meta property="og:url" content="https://www.elite-intel.org/ru/LLM-Bridge.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-lab" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html" class="active">LLM-лаборатория</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../LLM-Bridge.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/LLM-Bridge.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/LLM-Bridge.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/LLM-Bridge.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/LLM-Bridge.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Видеоуроки ↗</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab" open><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="LLM-Bridge.html" class="sub active" aria-current="page">LLM-мост (эксперимент)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="installing-local-llms.html">LLM-лаборатория</a><span>/</span><span class="here">LLM-мост (эксперимент)</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">LLM-лаборатория</span>
+      <h1>LLM-мост (эксперимент)</h1>
+    </header>
+    <article class="md">
+
+<blockquote>
+<p><strong>Экспериментальная функция. Только для опытных пользователей. Используйте на свой страх и риск.</strong>
+LLM-мост позволяет Elite Intel работать с моделями ИИ, которые мы не поддерживаем. Насколько хорошо
+это работает, целиком зависит от модели, которую вы за ним поставите. Всё может работать нормально,
+модель может выдумывать параметры и данные, а может не работать совсем. Команда Elite Intel не
+сможет помочь вам с проблемами, которые возникают, пока используется мост.</p>
+</blockquote>
+<p><a href="https://github.com/ai4coo/EliteIntelBridge">Elite Intel Bridge</a> — небольшое приложение, которое
+работает рядом с Elite Intel на вашем компьютере. Elite Intel думает, что разговаривает с LM Studio,
+а мост передаёт каждый вопрос инструменту командной строки той подписки на ИИ, которая у вас уже
+есть, и возвращает ответ.</p>
+<p>Это отдельный проект, его сделал участник сообщества, а не команда Elite Intel.</p>
+<img src="../images/llm-bridge.png" width="400" alt="Elite Intel Bridge: выбран Claude, в списке Activity видны запросы">
+
+<hr>
+<h2 id="для-кого-это">Для кого это<a class="anchor" href="#для-кого-это" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Мост для игроков, которые уже платят за подписку на ИИ, уверенно работают в окне командной строки и
+хотят поэкспериментировать. Если вам нужно, чтобы Elite Intel просто работал, выберите одну из
+поддерживаемых конфигураций:</p>
+<table>
+<thead>
+<tr>
+<th>Поддерживаемая конфигурация</th>
+<th>Руководство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Локально</strong>: LM Studio с <code>google/gemma-4-e4b</code></td>
+<td><a href="installing-local-llms.html">Выбор LLM</a></td>
+</tr>
+<tr>
+<td><strong>Облако</strong>: API-ключ от xAI, OpenAI, Anthropic, Google или DeepSeek</td>
+<td><a href="cloud-llm-options.html">Облачный LLM</a></td>
+</tr>
+</tbody></table>
+<p>Elite Intel построен и проверен именно под них. Его инструкции, команды и то, как он читает
+ответы, настроены под эти модели.</p>
+<hr>
+<h2 id="прежде-чем-начать">Прежде чем начать<a class="anchor" href="#прежде-чем-начать" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Сначала прочитайте всё это. Если что-то из этого вас не устраивает, не пользуйтесь мостом.</p>
+<p><strong>Результат зависит от модели.</strong> Elite Intel просит модель выбрать нужную команду и заполнить её
+детали: название системы, товар, расстояние. Модель, под которую он не делался, может:</p>
+<table>
+<thead>
+<tr>
+<th>Что может случиться</th>
+<th>Как это выглядит</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Всё работает</strong></td>
+<td>Vega отвечает и действует так же, как на поддерживаемой модели</td>
+</tr>
+<tr>
+<td><strong>Модель выдумывает</strong></td>
+<td>Не те команды, выдуманные параметры, несуществующие системы или станции, цены и расстояния, которых нет в ваших данных</td>
+</tr>
+<tr>
+<td><strong>Не работает совсем</strong></td>
+<td>Vega не отвечает, отвечает с задержкой или ошибается на каждом ходе</td>
+</tr>
+</tbody></table>
+<p>Модель может вести себя хорошо сегодня и плохо завтра, когда её разработчик выпустит обновление.</p>
+<p><strong>Проверьте условия своей подписки.</strong> Мост управляет потребительской подпиской на ИИ из другого
+приложения. У каждого провайдера на этот счёт свои правила, и некоторые это запрещают. Рискуете вы
+своим аккаунтом.</p>
+<p><strong>Каждый вопрос расходует вашу подписку.</strong> Когда вы упрётесь в лимит своего тарифа, Vega перестанет
+отвечать, пока лимит не обновится.</p>
+<p><strong>Помощь — у разработчиков моста, а не у нас.</strong> Если Elite Intel ведёт себя неправильно, пока
+подключён к мосту, сообщите об этом на <a href="https://github.com/ai4coo/EliteIntelBridge/issues">странице issues</a>
+моста и укажите, какой инструмент ИИ и какую модель вы использовали. Пожалуйста, не сообщайте об
+этом команде Elite Intel: мы не можем отличить ошибку Elite Intel от ошибки модели, под которую мы
+его не делали. Чтобы проверить, наша ли это проблема, вернитесь к поддерживаемой конфигурации и
+попробуйте ещё раз.</p>
+<hr>
+<h2 id="с-чем-это-работает">С чем это работает<a class="anchor" href="#с-чем-это-работает" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Мост использует инструмент командной строки вашей подписки на ИИ, а не API-ключ:</p>
+<table>
+<thead>
+<tr>
+<th>ИИ</th>
+<th>Инструмент командной строки</th>
+<th>Проверено с Elite Intel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude</strong> (Pro, Max, Team или Enterprise)</td>
+<td>Claude Code</td>
+<td>Да. Самый быстрый, его советует сам мост</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong> (Plus, Pro, Business, Edu или Enterprise)</td>
+<td>Codex CLI</td>
+<td>Да</td>
+</tr>
+<tr>
+<td><strong>Grok</strong> (тариф с Grok Build)</td>
+<td>Grok CLI</td>
+<td>Да</td>
+</tr>
+<tr>
+<td><strong>Gemini</strong> (аккаунт Google)</td>
+<td>Antigravity CLI</td>
+<td>Нами не проверялся</td>
+</tr>
+</tbody></table>
+<p>«Проверено» значит, что мост опробовали с этим инструментом и его лёгкой моделью по умолчанию,
+чтобы доказать, что идея работает. Это не значит, что модель поддерживается, и ничего не говорит о
+других моделях.</p>
+<p>В мосте можно выбрать для каждого инструмента другую модель или ввести любое название модели,
+которое инструмент принимает. Каждая выбранная модель — отдельный эксперимент. Лучше всего начинать
+с лёгких и быстрых моделей, с которыми мост запускается: Vega задаёт короткие вопросы, а каждого
+ответа вы ждёте.</p>
+<p>Нужен Windows 10 или 11 либо Linux (Ubuntu 24.04 или новее). Мост должен работать <strong>на том же ПК,
+что и Elite Intel</strong>: подключений с других компьютеров он не принимает.</p>
+<hr>
+<h2 id="настройка">Настройка<a class="anchor" href="#настройка" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>В <a href="https://github.com/ai4coo/EliteIntelBridge#quick-start">собственном руководстве</a> моста есть
+полные и актуальные шаги и команды установки для каждого инструмента ИИ. Коротко:</p>
+<ol>
+<li><strong>Установите один инструмент ИИ для командной строки и войдите</strong> в аккаунт с вашей подпиской.</li>
+<li><strong>Установите Elite Intel Bridge</strong> со <a href="https://github.com/ai4coo/EliteIntelBridge/releases">страницы релизов</a>.</li>
+<li><strong>Запустите мост, выберите свой ИИ и нажмите Test.</strong> Зелёная строка сообщит, что ИИ ответил.</li>
+<li><strong>Скопируйте две строки, которые мост показывает для Elite Intel</strong>: <strong>Address for EliteIntel</strong> и
+<strong>Model name for EliteIntel</strong>. У каждой есть кнопка <strong>Copy</strong>.</li>
+<li><strong>В Elite Intel</strong> откройте <strong>Сервисы → Сервисы ИИ → Языковая модель (LLM)</strong> и выберите
+<strong>LMStudio</strong>. Вставьте адрес в поле <strong>Адрес</strong>, а название модели в поле <strong>Модель</strong> и нажмите
+<strong>Сохранить</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Адрес</strong></td>
+<td><code>http://127.0.0.1:18434/v1/chat/completions</code>, если вы не меняли порт моста</td>
+</tr>
+<tr>
+<td><strong>Модель</strong></td>
+<td>Название модели из моста. Оно всегда начинается с <code>eibridge/</code>, например <code>eibridge/claude-haiku</code></td>
+</tr>
+</tbody></table>
+<ol start="6">
+<li><strong>Запустите или перезапустите сервисы</strong> на вкладке «Вега».</li>
+</ol>
+<p>По <code>eibridge/</code> в начале названия модели Elite Intel понимает, что используется мост. Когда сервисы
+впервые запустятся с ним, Vega один раз скажет, что вы подключены через мост к другой модели ИИ и
+что её поведение невозможно предсказать. Так и должно быть. Больше вы этого не услышите. Пока задан
+мост, Elite Intel также не запускает свой собственный LM Studio, чтобы тот не занимал память
+видеокарты.</p>
+<hr>
+<h2 id="во-время-игры">Во время игры<a class="anchor" href="#во-время-игры" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Запускайте мост до начала игры</strong> и не закрывайте его. Его можно свернуть. Если мост не запущен,
+Vega не сможет ответить.</li>
+<li><strong>Если вы выберете в мосте другой ИИ или другую модель, название модели изменится.</strong> Скопируйте
+новое название в поле <strong>Модель</strong> в Elite Intel ещё раз.</li>
+<li><strong>Каждый вопрос появляется в списке Activity моста</strong> вместе со временем ответа. Если Vega замолчала,
+сначала посмотрите туда.</li>
+<li><strong>Точные командные фразы по-прежнему срабатывают мгновенно.</strong> Их Elite Intel распознаёт сам, не
+спрашивая ИИ, поэтому они работают так же, как в любой другой конфигурации.</li>
+</ul>
+<hr>
+<h2 id="как-вернуться">Как вернуться<a class="anchor" href="#как-вернуться" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Чтобы вернуться к поддерживаемой конфигурации, либо снова впишите адрес своего LM Studio и
+<code>google/gemma-4-e4b</code> в <strong>LMStudio</strong>, либо выберите <strong>Облачная настройка</strong> и настройте провайдера,
+как описано в разделе <a href="cloud-llm-options.html">Облачный LLM</a>. Нажмите <strong>Сохранить</strong>, перезапустите
+сервисы на вкладке «Вега» и закройте мост. Больше ничего в Elite Intel отменять не нужно.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="cloud-llm-options.html"><div class="panel-in"><small>← Назад</small><b>Облачный LLM</b></div></a>
+      <a class="panel next" href="Install-LM-Studio-Linux.html"><div class="panel-in"><small>Далее →</small><b>LM Studio  Linux</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#для-кого-это" class="h2">Для кого это</a></li><li><a href="#прежде-чем-начать" class="h2">Прежде чем начать</a></li><li><a href="#с-чем-это-работает" class="h2">С чем это работает</a></li><li><a href="#настройка" class="h2">Настройка</a></li><li><a href="#во-время-игры" class="h2">Во время игры</a></li><li><a href="#как-вернуться" class="h2">Как вернуться</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

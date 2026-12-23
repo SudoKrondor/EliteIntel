@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pont LLM (expérimental) · Elite Intel</title>
+<meta name="description" content="&gt; Expérimental. Réservé aux utilisateurs avancés. À utiliser à vos risques et périls.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/LLM-Bridge.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/LLM-Bridge.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/LLM-Bridge.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/LLM-Bridge.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/LLM-Bridge.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/LLM-Bridge.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/LLM-Bridge.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/LLM-Bridge.html">
+<meta property="og:title" content="Pont LLM (expérimental) · Elite Intel">
+<meta property="og:description" content="&gt; Expérimental. Réservé aux utilisateurs avancés. À utiliser à vos risques et périls.">
+<meta property="og:url" content="https://www.elite-intel.org/fr/LLM-Bridge.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-lab" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html" class="active">Labo LLM</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../LLM-Bridge.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/LLM-Bridge.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/LLM-Bridge.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/LLM-Bridge.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/LLM-Bridge.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Tutoriels vidéo ↗</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab" open><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="LLM-Bridge.html" class="sub active" aria-current="page">Pont LLM (expérimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="installing-local-llms.html">Labo LLM</a><span>/</span><span class="here">Pont LLM (expérimental)</span></nav>
+    <header class="page-hero lab-art">
+      <span class="eyebrow">Labo LLM</span>
+      <h1>Pont LLM (expérimental)</h1>
+    </header>
+    <article class="md">
+
+<blockquote>
+<p><strong>Expérimental. Réservé aux utilisateurs avancés. À utiliser à vos risques et périls.</strong>
+Le pont LLM permet à Elite Intel de parler à des modèles d&#39;IA que nous ne prenons pas en charge.
+Son bon fonctionnement dépend entièrement du modèle que vous placez derrière. Il peut très bien
+fonctionner, il peut inventer des paramètres et des données, ou il peut ne pas fonctionner du tout.
+L&#39;équipe Elite Intel ne peut pas vous aider pour les problèmes rencontrés pendant l&#39;utilisation
+du pont.</p>
+</blockquote>
+<p><a href="https://github.com/ai4coo/EliteIntelBridge">Elite Intel Bridge</a> est une petite application qui
+tourne à côté d&#39;Elite Intel sur votre ordinateur. Elite Intel croit parler à LM Studio, mais le pont
+transmet chaque question à l&#39;outil en ligne de commande d&#39;un abonnement IA que vous avez déjà, et
+renvoie la réponse.</p>
+<p>C&#39;est un projet à part, fait par un membre de la communauté, pas par l&#39;équipe Elite Intel.</p>
+<img src="../images/llm-bridge.png" width="400" alt="Elite Intel Bridge avec Claude choisi et des requêtes dans sa liste Activity">
+
+<hr>
+<h2 id="pour-qui">Pour qui<a class="anchor" href="#pour-qui" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Le pont s&#39;adresse aux joueurs qui paient déjà un abonnement IA, sont à l&#39;aise avec une fenêtre de
+commandes et veulent expérimenter. Si vous voulez simplement qu&#39;Elite Intel fonctionne, utilisez
+plutôt une des configurations prises en charge :</p>
+<table>
+<thead>
+<tr>
+<th>Configuration prise en charge</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Local</strong> : LM Studio avec <code>google/gemma-4-e4b</code></td>
+<td><a href="installing-local-llms.html">Choisir votre LLM</a></td>
+</tr>
+<tr>
+<td><strong>Cloud</strong> : une clé API de xAI, OpenAI, Anthropic, Google ou DeepSeek</td>
+<td><a href="cloud-llm-options.html">LLM cloud</a></td>
+</tr>
+</tbody></table>
+<p>Elite Intel est construit et testé autour d&#39;elles. Ses instructions, ses commandes et sa façon de
+lire les réponses sont réglées pour elles.</p>
+<hr>
+<h2 id="avant-de-commencer">Avant de commencer<a class="anchor" href="#avant-de-commencer" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Lisez tout ceci d&#39;abord. Si quoi que ce soit vous pose problème, n&#39;utilisez pas le pont.</p>
+<p><strong>Les résultats varient d&#39;un modèle à l&#39;autre.</strong> Elite Intel demande au modèle de choisir la bonne
+commande et d&#39;en remplir les détails : un nom de système, une marchandise, une distance. Un modèle
+pour lequel il n&#39;a pas été conçu peut :</p>
+<table>
+<thead>
+<tr>
+<th>Ce qui peut arriver</th>
+<th>À quoi ça ressemble</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ça marche bien</strong></td>
+<td>Vega répond et agit comme sur un modèle pris en charge</td>
+</tr>
+<tr>
+<td><strong>Il invente des choses</strong></td>
+<td>Mauvaises commandes, paramètres inventés, systèmes ou stations qui n&#39;existent pas, prix ou distances absents de vos données</td>
+</tr>
+<tr>
+<td><strong>Ça ne marche pas du tout</strong></td>
+<td>Vega ne répond pas, répond en retard ou échoue à chaque tour</td>
+</tr>
+</tbody></table>
+<p>Un modèle peut aussi bien se comporter un jour et mal le lendemain, quand son éditeur le met à jour.</p>
+<p><strong>Vérifiez les conditions de votre abonnement.</strong> Le pont pilote un abonnement IA grand public depuis
+une autre application. Chaque fournisseur a ses propres règles à ce sujet, et certains ne le
+permettent pas. C&#39;est votre compte qui est en jeu.</p>
+<p><strong>Chaque question compte dans votre abonnement.</strong> Quand vous atteignez la limite d&#39;utilisation de
+votre forfait, Vega cesse de répondre jusqu&#39;à ce que la limite soit réinitialisée.</p>
+<p><strong>L&#39;aide vient du pont, pas de nous.</strong> Si Elite Intel se comporte mal alors qu&#39;il est connecté au
+pont, signalez-le sur la <a href="https://github.com/ai4coo/EliteIntelBridge/issues">page des tickets</a> du
+pont, en précisant l&#39;outil d&#39;IA et le modèle utilisés. Merci de ne pas le signaler à l&#39;équipe Elite
+Intel : nous ne pouvons pas distinguer une panne d&#39;Elite Intel d&#39;une panne d&#39;un modèle pour lequel
+nous ne l&#39;avons pas conçu. Pour savoir si un problème vient de nous, revenez à une configuration
+prise en charge et réessayez.</p>
+<hr>
+<h2 id="avec-quoi-ça-marche">Avec quoi ça marche<a class="anchor" href="#avec-quoi-ça-marche" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Le pont utilise l&#39;outil en ligne de commande de votre abonnement IA, pas une clé API :</p>
+<table>
+<thead>
+<tr>
+<th>IA</th>
+<th>Outil en ligne de commande</th>
+<th>Testé avec Elite Intel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude</strong> (Pro, Max, Team ou Enterprise)</td>
+<td>Claude Code</td>
+<td>Oui. Le plus rapide, et la suggestion du pont lui-même</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong> (Plus, Pro, Business, Edu ou Enterprise)</td>
+<td>Codex CLI</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Grok</strong> (un forfait qui inclut Grok Build)</td>
+<td>Grok CLI</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><strong>Gemini</strong> (un compte Google)</td>
+<td>Antigravity CLI</td>
+<td>Pas par nous</td>
+</tr>
+</tbody></table>
+<p>« Testé » veut dire que le pont a été essayé avec cet outil et son modèle léger par défaut, pour
+prouver que l&#39;idée fonctionne. Cela ne veut pas dire que le modèle est pris en charge, et cela ne
+dit rien des autres modèles.</p>
+<p>Dans le pont, vous pouvez choisir un autre modèle pour chaque outil, ou taper n&#39;importe quel nom de
+modèle que l&#39;outil accepte. Chaque modèle choisi est une expérience à part entière. Les modèles
+légers et rapides avec lesquels le pont démarre sont le meilleur point de départ : Vega pose des
+questions courtes, et vous attendez chaque réponse.</p>
+<p>Il vous faut Windows 10 ou 11, ou Linux (Ubuntu 24.04 ou plus récent). Le pont doit tourner sur
+<strong>le même PC qu&#39;Elite Intel</strong> : il n&#39;accepte pas les connexions venant d&#39;autres ordinateurs.</p>
+<hr>
+<h2 id="mise-en-place">Mise en place<a class="anchor" href="#mise-en-place" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Le <a href="https://github.com/ai4coo/EliteIntelBridge#quick-start">guide du pont</a> donne les étapes
+complètes et à jour, avec les commandes d&#39;installation de chaque outil d&#39;IA. En bref :</p>
+<ol>
+<li><strong>Installez un outil d&#39;IA en ligne de commande et connectez-vous</strong> avec le compte de votre abonnement.</li>
+<li><strong>Installez Elite Intel Bridge</strong> depuis sa <a href="https://github.com/ai4coo/EliteIntelBridge/releases">page des versions</a>.</li>
+<li><strong>Lancez le pont, choisissez votre IA et cliquez sur Test.</strong> Une ligne verte indique que l&#39;IA a répondu.</li>
+<li><strong>Copiez les deux lignes que le pont affiche pour Elite Intel</strong> : <strong>Address for EliteIntel</strong> et
+<strong>Model name for EliteIntel</strong>. Chacune a un bouton <strong>Copy</strong>.</li>
+<li><strong>Dans Elite Intel</strong>, ouvrez <strong>Services → Services IA → Modèle de langage (LLM)</strong> et choisissez
+<strong>LMStudio</strong>. Collez l&#39;adresse dans <strong>Adresse</strong> et le nom du modèle dans <strong>Modèle</strong>, puis cliquez
+sur <strong>Enregistrer</strong> :</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Adresse</strong></td>
+<td><code>http://127.0.0.1:18434/v1/chat/completions</code>, sauf si vous avez changé le port du pont</td>
+</tr>
+<tr>
+<td><strong>Modèle</strong></td>
+<td>Le nom de modèle donné par le pont. Il commence toujours par <code>eibridge/</code>, par exemple <code>eibridge/claude-haiku</code></td>
+</tr>
+</tbody></table>
+<ol start="6">
+<li><strong>Démarrez ou redémarrez les services</strong> dans l&#39;onglet Vega.</li>
+</ol>
+<p>Le <code>eibridge/</code> au début du nom de modèle est ce qui indique à Elite Intel qu&#39;un pont est utilisé.
+La première fois que les services démarrent avec lui, Vega vous dit une seule fois que vous êtes
+connecté à un autre modèle d&#39;IA par un pont, et que son comportement ne peut pas être prévu. C&#39;est
+normal. Vous ne l&#39;entendrez plus. Elite Intel laisse aussi son propre LM Studio arrêté tant qu&#39;un
+pont est configuré, pour qu&#39;il n&#39;occupe pas la mémoire de votre carte graphique.</p>
+<hr>
+<h2 id="pendant-le-jeu">Pendant le jeu<a class="anchor" href="#pendant-le-jeu" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Lancez le pont avant de jouer</strong> et laissez-le tourner. Vous pouvez le réduire. S&#39;il ne tourne
+pas, Vega ne peut pas répondre.</li>
+<li><strong>Quand vous choisissez une autre IA ou un autre modèle dans le pont, son nom de modèle change.</strong>
+Recopiez le nouveau nom dans le champ <strong>Modèle</strong> d&#39;Elite Intel.</li>
+<li><strong>Chaque question apparaît dans la liste Activity du pont</strong>, avec le temps de réponse. Si Vega se
+tait, regardez d&#39;abord là.</li>
+<li><strong>Les phrases de commande exactes restent instantanées.</strong> Elite Intel les reconnaît lui-même sans
+interroger l&#39;IA, elles fonctionnent donc comme avec n&#39;importe quelle autre configuration.</li>
+</ul>
+<hr>
+<h2 id="revenir-en-arrière">Revenir en arrière<a class="anchor" href="#revenir-en-arrière" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Pour revenir à une configuration prise en charge, remettez votre adresse LM Studio et
+<code>google/gemma-4-e4b</code> dans <strong>LMStudio</strong>, ou choisissez <strong>Configuration cloud</strong> et configurez un
+fournisseur comme dans <a href="cloud-llm-options.html">LLM cloud</a>. Cliquez sur <strong>Enregistrer</strong>, redémarrez les
+services dans l&#39;onglet Vega et fermez le pont. Rien d&#39;autre n&#39;est à défaire dans Elite Intel.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="cloud-llm-options.html"><div class="panel-in"><small>← Précédent</small><b>LLM cloud</b></div></a>
+      <a class="panel next" href="Install-LM-Studio-Linux.html"><div class="panel-in"><small>Suivant →</small><b>LM Studio  Linux</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#pour-qui" class="h2">Pour qui</a></li><li><a href="#avant-de-commencer" class="h2">Avant de commencer</a></li><li><a href="#avec-quoi-ça-marche" class="h2">Avec quoi ça marche</a></li><li><a href="#mise-en-place" class="h2">Mise en place</a></li><li><a href="#pendant-le-jeu" class="h2">Pendant le jeu</a></li><li><a href="#revenir-en-arrière" class="h2">Revenir en arrière</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>
