@@ -25,6 +25,9 @@ It works in three ways:
 - **Tactical HUD layouts (V2.0).** The user says "switch to the mining HUD", "show the combat HUD for a minute" or
   "put the FrameShift HUD back on automatic", and FrameShift draws that layout, saved or for a minute. See
   [Tactical HUD layouts](#tactical-hud-layouts).
+- **Cockpit mirror (V2.1).** In VR, FrameShift can show its own window as a panel in the cockpit. The user says "show
+  the mirror", "hide the mirror" or "capture my seat position". Scrolling the page by voice is agreed and not built
+  yet. See [Cockpit mirror](#cockpit-mirror).
 - **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
   engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
   [Build engineering](#build-engineering).
@@ -770,6 +773,142 @@ right now) or `handler.frameshift.hudLayout.visibilityUnknown` (`null`).
 The two codes the user can act on get Elite Intel's own sentence in their language, because FrameShift's
 messages cross the socket in English. The commands are `SetFrameShiftHudLayoutCommand` and
 `ShowFrameShiftHudLayoutForAMinuteCommand`; `FrameShiftHudLayouts` reads the parameter and picks the line.
+
+---
+
+## Cockpit mirror
+
+**Status:** the mirror tool is built for V2.1 (EI `V2.1`, FSC `2.1.0`), 2026-12-23. Not yet tested with both apps
+running, nor in a headset. [Capturing the seat position](#seat-position) is built too.
+[Scrolling](#scrolling-not-built-yet) and most of [keeping the phrases apart](#keeping-the-phrases-apart) are agreed
+and not built.
+
+FrameShift 2.1.0 can show its own window as a panel fixed in the VR cockpit (Windows and SteamVR only; its
+`docs/tactical-hud/COCKPIT-MIRROR.md`). The user works it by voice while flying: open a page with `frameshift_open_page`,
+and it changes on the panel. Everything goes over the socket. Elite Intel presses no key for it, neither in the game
+nor in FrameShift.
+
+FrameShift declares `{"name": "frameshift_mirror"}` in `tools` only while the user has the mirror enabled in its
+Virtual reality settings. It registers again on the same connection when that changes, so a user without the mirror is
+never offered the command.
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_mirror", "arguments": {"action": "show"}}
+```
+
+`action` is `show`, `hide`, `toggle` or `status`, which changes nothing. The answer:
+
+```json
+{"requested": true, "visible": false, "reason": "suppressed"}
+```
+
+`requested` is whether the mirror is switched on, `visible` whether it draws right now, and `reason` says why.
+FrameShift waits up to 3 seconds for its renderer to act before it answers, so the answer is what the user sees. Elite
+Intel reads `requested` and `reason`; a reply without a `reason` it knows is refused as `invalid_result`. The call uses
+the 5-second page timeout.
+
+One command, `control_frameshift_mirror`, with the action as its parameter. Four tools with nearly the same words would
+compete for every phrase. The aliases name the action (`show the mirror {action:show}`), so they run without the model.
+
+| user says | `action` |
+|---|---|
+| "show the mirror", "open the mirror", "turn on the mirror" | `show` |
+| "hide the mirror", "close the mirror", "turn off the mirror" | `hide` |
+| "toggle the mirror" | `toggle` |
+| "is the mirror on" | `status` |
+
+What the user hears comes from the answer, never the request. After `hide`, a mirror that is no longer requested is
+simply hidden, whatever else would have kept it off screen.
+
+| `reason` | the user hears (`handler.frameshift.mirror.*`) |
+|---|---|
+| `visible`, `hidden`, `starting` | the line of that name |
+| `suppressed` (a panel, map or the SteamVR dashboard is open, or the game is minimised) | `suppressed`: on, and it appears once this screen allows it |
+| `calibration_required` | `calibrationRequired`: capture the seat position first |
+| `emergency_hidden` | `emergencyHidden`: press Resume when eligible in FrameShift |
+| `hud_off`, `vr_off` | `hudOff`, `vrOff`: what to turn on first |
+| `headset_unavailable`, `not_in_cockpit`, `window_unavailable` | `headsetUnavailable`, `notInCockpit`, `windowUnavailable` |
+| `shortcut_busy` (`requested` and `visible` are `null`) | `shortcutBusy`: another program holds the mirror shortcut, so FrameShift cannot tell |
+| `failed`, or a refusal with `mirror_failed` or any other code | `failed` |
+| `unavailable`, or a refusal with `not_ready` | `handler.frameshift.hud.notReady` |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The command is `ControlFrameShiftMirrorCommand`, which picks the line too; FrameShift's side is
+`src/lib/mirror-voice.ts` and "VR cockpit mirror" in its `docs/ELITE-INTEL.md`.
+
+### Seat position
+
+**Status:** built for V2.1, 2026-12-23. Not yet tested with both apps running, nor in a headset.
+
+FrameShift 2.1.0 fixes both the mirror and its Tactical HUD cards in the cockpit, relative to the seat position the
+user captures while looking straight ahead. It forgets the position with every new flight, and its own button for it
+cannot be pressed from inside a headset. Without a position, neither the mirror nor the cards appear.
+
+FrameShift declares `{"name": "frameshift_capture_seat_position"}` while its Tactical HUD is set to show in a headset,
+with the mirror on or off, and registers again when that changes. It is its own tool and not an action of the mirror,
+because the cards need it too. It takes no arguments:
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_capture_seat_position", "arguments": {}}
+```
+
+FrameShift captures where the head is at that moment and answers within about 3 seconds. Elite Intel reads `reason`; a
+reply without one it knows is refused as `invalid_result`.
+
+```json
+{"captured": true, "reason": "captured"}
+```
+
+A mirror that was on before the capture comes back by itself in its new place.
+
+| user says | command |
+|---|---|
+| "capture my seat position", "calibrate my seat", "set the FrameShift HUD position" | `capture_frameshift_seat_position` |
+
+It has no parameters, so its phrases run without the model. No phrase is "center view", "recenter view" or "reset":
+those are `reset_head_look_ahead`, which presses a key in the game. When the mirror needs the position, VEGA names the
+phrase to say, and a test holds that sentence to a phrase that works in every language.
+
+| `reason` | the user hears |
+|---|---|
+| `captured` | `handler.frameshift.seat.captured` |
+| `suppressed` (a panel, map or the SteamVR dashboard is open, or on foot) | `handler.frameshift.seat.suppressed`: go back to the cockpit view and try again |
+| `not_in_cockpit`, `emergency_hidden`, `hud_off` | `handler.frameshift.seat.notInCockpit`, `.emergencyHidden`, `.hudOff` |
+| `vr_off`, `headset_unavailable` | the mirror's lines |
+| `failed`, or a refusal with any code but `not_ready` | `handler.frameshift.seat.failed` |
+| `unavailable`, or a refusal with `not_ready` | `handler.frameshift.hud.notReady` |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The command is `CaptureFrameShiftSeatPositionCommand`; FrameShift's side is `src/lib/seat-voice.ts` and "Seat position"
+in its `docs/ELITE-INTEL.md`.
+
+### Scrolling (not built yet)
+
+One tool, `frameshift_scroll`, with `direction`: `up`, `down`, `top` or `bottom`. It moves the page FrameShift has
+open, by most of a screen for `up` and `down`. FrameShift answers whether it moved, so the user hears when the page is
+already at its end.
+
+### Keeping the phrases apart
+
+FrameShift's mirror and scrolling share their verbs with the game's panels and with Elite Intel's own overlay. These
+rules keep them apart. Only the first is built, for the mirror and the seat position.
+
+1. **The noun decides.** A command is offered only when its word was said (`ai_action_cues*.properties`): "mirror" for
+   the mirror and the seat, calibrating or FrameShift for the seat position (both built), "scroll" for scrolling, "overlay" or "HUD" for moving Elite Intel's overlay.
+2. **No bare directions.** "Up", "down", "top" and "bottom" alone belong to nobody.
+3. **Overlay commands need the overlay.** `move_hud_overlay_to_screen_section` is offered only while the overlay is
+   showing, and no longer opens a hidden one. `next_list_page` and `previous_list_page` are offered only while the
+   overlay is showing with a numbered list open. `show_hud_overlay` is the exception: it is for a hidden overlay.
+   Picking by number ("navigate to number 3") is not gated, because the phone HUD shows the numbers too. The phone does
+   not count for paging: it shows the whole list and scrolls by hand.
+4. **An open list owns "scroll down".** While the overlay shows a numbered list, "scroll down" turns its page.
+   Otherwise it scrolls FrameShift. "Scroll FrameShift down" always scrolls FrameShift. "Next page" stays with the list
+   and the game.
+
+Routing is tested with everything offered at once: the overlay showing, a list open, FrameShift connected and the
+mirror enabled.
 
 ---
 

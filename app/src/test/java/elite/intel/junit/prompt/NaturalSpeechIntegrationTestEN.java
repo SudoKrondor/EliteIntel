@@ -3108,6 +3108,34 @@ public class NaturalSpeechIntegrationTestEN {
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(645)
+    @MethodSource
+    void controlFrameShiftMirror(String input) throws InterruptedException {
+        assertRouted(input, ControlFrameShiftMirrorCommand.ID);
+    }
+
+    static Stream<String> controlFrameShiftMirror() {
+        return Stream.of("show the mirror",
+                "close the mirror",
+                "put the frameshift mirror up in the cockpit",
+                "get rid of the mirror please",
+                "is the mirror on right now");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(646)
+    @MethodSource
+    void captureFrameShiftSeatPosition(String input) throws InterruptedException {
+        assertRouted(input, CaptureFrameShiftSeatPositionCommand.ID);
+    }
+
+    static Stream<String> captureFrameShiftSeatPosition() {
+        return Stream.of("capture my seat position",
+                "calibrate my seat in vr",
+                "remember where my seat is for frameshift");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(609)
     @MethodSource
     void showFrameShiftPowerTargets(String input) throws InterruptedException {

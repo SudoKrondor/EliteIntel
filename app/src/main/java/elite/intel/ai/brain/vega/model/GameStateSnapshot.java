@@ -3,6 +3,7 @@ package elite.intel.ai.brain.vega.model;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.session.Status;
 import elite.intel.session.window.GameWindowFocus;
+import elite.intel.session.window.WithoutGame;
 
 import java.util.Objects;
 
@@ -39,10 +40,11 @@ public record GameStateSnapshot(long shipStatusFlags, long playerContextFlags, b
 
     /**
      * Whether the commander is in the game and its window has the focus - what every command and query but VEGA's
-     * own controls waits for ({@link elite.intel.ai.brain.actions.IntelAction#needsGameInFocus}).
+     * own controls waits for ({@link elite.intel.ai.brain.actions.IntelAction#needsGameInFocus}). Always true under
+     * the developer's switch {@link WithoutGame}.
      */
     public boolean gameReady() {
-        return gameFocused && visibilityStatus().isInGame();
+        return WithoutGame.isAllowed() || (gameFocused && visibilityStatus().isInGame());
     }
 
     /** Builds a detached status view for existing {@code IntelAction.isVisibleForLLM} predicates. */

@@ -19,6 +19,7 @@ import elite.intel.gameapi.eddn.EddnListener;
 import elite.intel.session.LoadSessionEvent;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
+import elite.intel.session.window.WithoutGame;
 import elite.intel.ui.controller.AppController;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.firstrun.FirstRunWizard;
@@ -106,6 +107,8 @@ public class App {
             new DiagnosticsInputTailer().start();
             log.info("Diagnostics mode enabled");
         }
+
+        WithoutGame.logIfAllowed();
 
         // change the debug log level when we have version 1.0
         Configurator.setRootLevel(Level.ALL);

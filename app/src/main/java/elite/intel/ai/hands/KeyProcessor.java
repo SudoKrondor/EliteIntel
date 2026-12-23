@@ -1,5 +1,6 @@
 package elite.intel.ai.hands;
 
+import elite.intel.session.window.WithoutGame;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -231,7 +232,18 @@ public class KeyProcessor {
         return keyCode >= NATIVE_BASE || nativeKeyInput.handles(keyCode);
     }
 
+    /**
+     * Whether this press is dropped because the app runs without the game ({@link WithoutGame}). Releasing is never
+     * dropped: a key held while the game had the focus must come up again.
+     */
+    private static boolean dropped(String press) {
+        if (!WithoutGame.blocksKeys()) return false;
+        log.warn("[proc] {} dropped: {} is on and the game does not have the focus", press, WithoutGame.PROPERTY);
+        return true;
+    }
+
     public void pressKey(int keyCode) {
+        if (dropped("pressKey")) return;
         if (isNative(keyCode)) {
             log.debug("[proc] pressKey 0x{} → native (SendInput)", Integer.toHexString(keyCode));
             nativeKeyInput.keyDown(keyCode);
@@ -245,6 +257,7 @@ public class KeyProcessor {
     }
 
     public void pressAndHoldKey(int keyCode, int holdTime) {
+        if (dropped("pressAndHoldKey")) return;
         if (isNative(keyCode)) {
             log.debug("[proc] pressAndHoldKey 0x{} {}ms → native", Integer.toHexString(keyCode), holdTime);
             nativeKeyInput.keyDown(keyCode);
@@ -259,6 +272,7 @@ public class KeyProcessor {
     }
 
     public void holdKey(int keyCode) {
+        if (dropped("holdKey")) return;
         if (isNative(keyCode)) {
             log.debug("[proc] holdKey 0x{} → native keyDown", Integer.toHexString(keyCode));
             nativeKeyInput.keyDown(keyCode);
@@ -284,6 +298,7 @@ public class KeyProcessor {
     }
 
     public void pressKeys(int... keyCodes) {
+        if (dropped("pressKeys")) return;
         for (int keyCode : keyCodes) {
             if (isNative(keyCode)) {
                 nativeKeyInput.keyDown(keyCode);
@@ -298,6 +313,7 @@ public class KeyProcessor {
     }
 
     public void pressKeyCombo(int... keyCodes) {
+        if (dropped("pressKeyCombo")) return;
         try {
             for (int keyCode : keyCodes) {
                 if (isNative(keyCode)) {
@@ -334,6 +350,7 @@ public class KeyProcessor {
      * gives the field that beat, and {@link #TEXT_INTER_CHAR_MS} keeps one character per poll.
      */
     public void enterText(String text) {
+        if (dropped("enterText")) return;
         robot.delay(TEXT_LEAD_IN_MS);
         for (char c : text.toCharArray()) {
             if (!nativeKeyInput.typeChar(c)) {

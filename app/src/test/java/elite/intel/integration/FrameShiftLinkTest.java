@@ -1644,6 +1644,88 @@ class FrameShiftLinkTest {
         assertEquals("FrameShift could not select the layout.", refused.message());
     }
 
+    // --- Cockpit mirror ---
+
+    private static final String REGISTER_MIRROR = REGISTER_HUD.replace(
+            "{\"name\":\"frameshift_tactical_hud\"}",
+            "{\"name\":\"frameshift_tactical_hud\"},{\"name\":\"frameshift_mirror\"}");
+
+    @Test
+    void theMirrorComesAndGoesWithTheRegistration() {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD);
+        assertFalse(link.offersMirror(), "the HUD switch does not declare the mirror");
+        assertInstanceOf(FrameShiftLink.MirrorResult.Offline.class,
+                link.controlMirror(FrameShiftLink.MirrorAction.SHOW));
+
+        link.onMessage(peer, REGISTER_MIRROR);
+        assertTrue(link.offersMirror(), "the commander enabled the mirror, and FrameShift registered again");
+        link.onMessage(peer, REGISTER_HUD);
+        assertFalse(link.offersMirror());
+        assertTrue(link.offersTacticalHud());
+    }
+
+    @Test
+    void aMirrorRequestSendsTheActionAndReadsTheMirrorsState() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_MIRROR);
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+
+        var result = answer(peer, () -> link.controlMirror(FrameShiftLink.MirrorAction.SHOW), """
+                {"requested":true,"visible":false,"reason":"suppressed"}""", sent);
+
+        assertEquals("frameshift_mirror", sent.get().get("tool").getAsString());
+        assertEquals("{\"action\":\"show\"}", sent.get().getAsJsonObject("arguments").toString());
+        assertEquals(new FrameShiftLink.MirrorResult.State(true, FrameShiftLink.MirrorReason.SUPPRESSED), result);
+
+        peer.sent.clear();
+        var unknown = answer(peer, () -> link.controlMirror(FrameShiftLink.MirrorAction.STATUS), """
+                {"requested":null,"visible":null,"reason":"shortcut_busy"}""", sent);
+        assertEquals(new FrameShiftLink.MirrorResult.State(null, FrameShiftLink.MirrorReason.SHORTCUT_BUSY), unknown);
+    }
+
+    @Test
+    void aMirrorReplyWithoutAKnownReasonIsRefused() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_MIRROR);
+
+        for (String data : List.of("{\"requested\":true,\"visible\":true}", "{\"requested\":true,\"reason\":\"new\"}")) {
+            peer.sent.clear();
+            var result = answer(peer, () -> link.controlMirror(FrameShiftLink.MirrorAction.SHOW), data,
+                    new java.util.concurrent.atomic.AtomicReference<>());
+            assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.MirrorResult.Refused.class, result).code());
+        }
+    }
+
+    // --- Seat position ---
+
+    private static final String REGISTER_SEAT = REGISTER_HUD.replace(
+            "{\"name\":\"frameshift_tactical_hud\"}", "{\"name\":\"frameshift_capture_seat_position\"}");
+
+    @Test
+    void theSeatPositionIsCapturedOnlyWhenDeclared() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_MIRROR);
+        assertFalse(link.offersSeatPosition(), "the mirror does not declare the seat position");
+        assertInstanceOf(FrameShiftLink.SeatResult.Offline.class, link.captureSeatPosition());
+
+        link.onMessage(peer, REGISTER_SEAT);
+        assertTrue(link.offersSeatPosition());
+        assertFalse(link.offersMirror());
+        peer.sent.clear();
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        var result = answer(peer, link::captureSeatPosition, """
+                {"captured":false,"reason":"suppressed"}""", sent);
+
+        assertEquals("frameshift_capture_seat_position", sent.get().get("tool").getAsString());
+        assertEquals(0, sent.get().getAsJsonObject("arguments").size());
+        assertEquals(new FrameShiftLink.SeatResult.State(FrameShiftLink.SeatReason.SUPPRESSED), result);
+
+        peer.sent.clear();
+        var unknown = answer(peer, link::captureSeatPosition, "{\"captured\":true}", sent);
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.SeatResult.Refused.class, unknown).code());
+    }
+
     // --- Powerplay targets ---
 
     private static final String REGISTER_POWER_TARGETS = REGISTER_BUILDS.replace(

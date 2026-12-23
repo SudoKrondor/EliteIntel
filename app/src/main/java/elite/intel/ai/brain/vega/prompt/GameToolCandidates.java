@@ -16,6 +16,7 @@ import elite.intel.ai.brain.vega.model.IntelActionCategory;
 import elite.intel.ai.brain.vega.model.llm.LlmToolDefinition;
 import elite.intel.i18n.Language;
 import elite.intel.session.Status;
+import elite.intel.session.window.WithoutGame;
 import elite.intel.session.SystemSession;
 
 import java.util.ArrayList;
@@ -220,9 +221,12 @@ public final class GameToolCandidates {
         return action.isVisibleForLLM(status);
     }
 
-    /** In the game, and its window has the focus (or this platform cannot say which window has it). */
+    /**
+     * In the game, and its window has the focus (or this platform cannot say which window has it), or the developer's
+     * switch {@link WithoutGame} is on.
+     */
     private boolean gameReady() {
-        return gameFocused && status.isInGame();
+        return WithoutGame.isAllowed() || (gameFocused && status.isInGame());
     }
 
     private void addMacros(List<Candidate> out) {

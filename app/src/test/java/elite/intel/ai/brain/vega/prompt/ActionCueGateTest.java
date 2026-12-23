@@ -65,6 +65,45 @@ class ActionCueGateTest {
     }
 
     /**
+     * FrameShift's mirror shares its verbs with the game's panels, its own HUD and Elite Intel's overlay. The noun
+     * keeps them apart: every mirror phrase says it, and no phrase of a neighbour does.
+     */
+    @ParameterizedTest(name = "{0}: only a mirror phrase offers the mirror")
+    @EnumSource(Language.class)
+    void onlyAMirrorPhraseOffersTheMirror(Language language) {
+        List<String> stems = AiActionCues.stems(language, "control_frameshift_mirror");
+        for (String utterance : spokenAliases(language, "control_frameshift_mirror")) {
+            assertTrue(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" is gated out");
+        }
+        for (String neighbour : List.of("exit_close", "show_frameshift_hud", "hide_frameshift_hud", "show_hud_overlay",
+                "hide_hud_overlay", "move_hud_overlay_to_screen_section", "next_list_page", "previous_list_page")) {
+            for (String utterance : spokenAliases(language, neighbour)) {
+                assertFalse(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" offers the mirror");
+            }
+        }
+    }
+
+    /**
+     * Capturing the VR seat position must not be offered for the game's own head look, which presses a key, nor for
+     * a question about where the ship is.
+     */
+    @ParameterizedTest(name = "{0}: only a seat phrase offers the seat position")
+    @EnumSource(Language.class)
+    void onlyASeatPhraseOffersTheSeatPosition(Language language) {
+        List<String> stems = AiActionCues.stems(language, "capture_frameshift_seat_position");
+        for (String utterance : spokenAliases(language, "capture_frameshift_seat_position")) {
+            assertTrue(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" is gated out");
+        }
+        for (String neighbour : List.of("reset_head_look_ahead", "query_current_location",
+                "move_hud_overlay_to_screen_section", "control_frameshift_mirror")) {
+            for (String utterance : spokenAliases(language, neighbour)) {
+                if (utterance.toLowerCase().contains("frameshift") || utterance.contains("фреймшифт")) continue;
+                assertFalse(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" offers the seat position");
+            }
+        }
+    }
+
+    /**
      * An inflection still counts: the stem only has to open the word.
      */
     @Test

@@ -17,6 +17,7 @@ import elite.intel.ai.brain.vega.model.IntelActionCategory;
 import elite.intel.i18n.Language;
 import elite.intel.session.PlayerSituation;
 import elite.intel.session.Status;
+import elite.intel.session.window.WithoutGame;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
@@ -251,6 +252,22 @@ class GameToolCandidatesTest {
 
         GameToolCandidates unfocused = new GameToolCandidates(commands, queries, macros, IN_GAME, false, Language.EN);
         assertEquals(List.of("wakeup"), ids(unfocused.collect(EnumSet.allOf(IntelActionCategory.class))));
+    }
+
+    @Test
+    void theDevelopersSwitchLiftsTheGameRuleButNotAnActionsOwnConditions() {
+        System.setProperty(WithoutGame.PROPERTY, "true");
+        try {
+            GameToolCandidates closed = new GameToolCandidates(
+                    Map.of("frameshift_open_page", command("frameshift_open_page", true),
+                            "deploy_landing_gear", action("deploy_landing_gear", false)),
+                    Map.of(), List.of(macro("my_macro", "do the thing")), NOT_IN_GAME, false, Language.EN);
+
+            assertEquals(List.of("frameshift_open_page", "my_macro"),
+                    ids(closed.collect(EnumSet.allOf(IntelActionCategory.class))));
+        } finally {
+            System.clearProperty(WithoutGame.PROPERTY);
+        }
     }
 
     @Test

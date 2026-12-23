@@ -74,7 +74,8 @@ final class RoutingWorld {
                       {"name":"frameshift_build_engineering"},{"name":"frameshift_find_engineer"},
                       {"name":"frameshift_list_power_targets"},{"name":"frameshift_list_routes"},
                       {"name":"frameshift_route_waypoints"},{"name":"frameshift_track_route"},
-                      {"name":"frameshift_tactical_hud"},{"name":"frameshift_set_hud_mode"}]}""";
+                      {"name":"frameshift_tactical_hud"},{"name":"frameshift_set_hud_mode"},
+                      {"name":"frameshift_mirror"},{"name":"frameshift_capture_seat_position"}]}""";
 
     /** The commander's world each staged action needs; an action not named here needs only status flags. */
     private enum Scene {
@@ -96,6 +97,8 @@ final class RoutingWorld {
             Map.entry("hide_frameshift_hud", Scene.FRAMESHIFT_CONNECTED),
             Map.entry("set_frameshift_hud_layout", Scene.FRAMESHIFT_CONNECTED),
             Map.entry("show_frameshift_hud_layout_for_a_minute", Scene.FRAMESHIFT_CONNECTED),
+            Map.entry("control_frameshift_mirror", Scene.FRAMESHIFT_CONNECTED),
+            Map.entry("capture_frameshift_seat_position", Scene.FRAMESHIFT_CONNECTED),
             Map.entry("show_frameshift_power_targets", Scene.FRAMESHIFT_PLEDGED),
             Map.entry("close_ship_builds", Scene.SHIP_BUILDS_LISTED),
             Map.entry("get_parts_for_frameshift_build", Scene.SHIP_BUILDS_LISTED),

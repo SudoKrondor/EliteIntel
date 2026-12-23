@@ -35,7 +35,7 @@ public interface IntelAction {
      * <p>
      * An action that needs the game is not offered at all while it is closed, at its main menu or behind
      * another window, whatever {@link #isVisibleForLLM} says; a turn left with nothing to offer is told to
-     * switch to the game.
+     * switch to the game. Only the developer's switch {@link elite.intel.session.window.WithoutGame} lifts this.
      */
     default boolean needsGameInFocus() {
         return true;

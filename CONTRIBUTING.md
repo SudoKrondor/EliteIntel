@@ -255,6 +255,21 @@ git checkout V2.1    # or V2.0 for a small bug fix
 java -Djava.library.path=distribution/native/sherpa-onnx -jar distribution/elite_intel.jar
 ```
 
+#### Without the game
+
+VEGA offers commands only while the game is loaded and its window has the focus. To test without that, for example an
+integration with FrameShift Command, add this before `-jar` (or to the VM options in the IDE):
+
+```bash
+-Delite.intel.dev.withoutGame=true
+```
+
+An installed copy takes it from the environment: set `JAVA_TOOL_OPTIONS=-Delite.intel.dev.withoutGame=true` before
+starting it.
+
+Commands really run, but no key is pressed unless the game has the focus, so nothing is typed into another window.
+Commands that need the ship are still offered only when a ship is loaded.
+
 ### IDE Configuration (IntelliJ IDEA)
 
 1. **Open** the project root as a Gradle project (`File → Open`).

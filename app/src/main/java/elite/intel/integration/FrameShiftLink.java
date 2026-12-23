@@ -78,7 +78,9 @@ import java.util.stream.Collectors;
  * whole rather than flown with a gap.
  * <p>
  * FrameShift may also declare its Tactical HUD switch ({@link #switchTacticalHud}) and its layout choice
- * ({@link #selectHudLayout}): the whole HUD on or off, and which layout it draws, saved or for a minute.
+ * ({@link #selectHudLayout}): the whole HUD on or off, and which layout it draws, saved or for a minute. While the
+ * commander has its VR cockpit mirror enabled, it declares that too ({@link #controlMirror}), and while its HUD shows
+ * in a headset, capturing the seat position both are placed from ({@link #captureSeatPosition}).
  * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
@@ -100,6 +102,8 @@ public final class FrameShiftLink {
     static final String TRACK_ROUTE_TOOL = "frameshift_track_route";
     static final String TACTICAL_HUD_TOOL = "frameshift_tactical_hud";
     static final String HUD_LAYOUT_TOOL = "frameshift_set_hud_mode";
+    static final String MIRROR_TOOL = "frameshift_mirror";
+    static final String SEAT_POSITION_TOOL = "frameshift_capture_seat_position";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -671,9 +675,87 @@ public final class FrameShiftLink {
         }
     }
 
+    /** What the commander can ask of FrameShift's VR cockpit mirror. */
+    public enum MirrorAction {
+        SHOW("show"),
+        HIDE("hide"),
+        TOGGLE("toggle"),
+        STATUS("status");
+
+        private final String wire;
+
+        MirrorAction(String wire) {
+            this.wire = wire;
+        }
+
+        /** The action name FrameShift takes. */
+        public String wire() {
+            return wire;
+        }
+
+        /** The action this name is, ignoring case; empty for anything else. */
+        public static Optional<MirrorAction> fromWire(@Nullable String name) {
+            if (name == null) return Optional.empty();
+            return Arrays.stream(values()).filter(a -> a.wire.equalsIgnoreCase(name.strip())).findFirst();
+        }
+    }
+
+    /** Why the mirror is, or is not, on screen, in FrameShift's words ({@code docs/integration/FrameShiftIntegration.md}). */
+    public enum MirrorReason {
+        VISIBLE, HIDDEN, STARTING, SUPPRESSED, CALIBRATION_REQUIRED, EMERGENCY_HIDDEN, HUD_OFF, VR_OFF,
+        HEADSET_UNAVAILABLE, NOT_IN_COCKPIT, WINDOW_UNAVAILABLE, SHORTCUT_BUSY, UNAVAILABLE, FAILED;
+
+        static Optional<MirrorReason> fromWire(@Nullable String name) {
+            return Arrays.stream(values()).filter(r -> r.name().equalsIgnoreCase(name)).findFirst();
+        }
+    }
+
+    public sealed interface MirrorResult {
+        /**
+         * @param requested whether the mirror is switched on, null when FrameShift cannot tell
+         * @param reason    why it is, or is not, on screen right now
+         */
+        record State(@Nullable Boolean requested, MirrorReason reason) implements MirrorResult {
+        }
+
+        record Refused(String code, String message) implements MirrorResult {
+        }
+
+        record Offline() implements MirrorResult {
+        }
+
+        record TimedOut() implements MirrorResult {
+        }
+    }
+
+    /** How capturing the seat position went, or what kept it from happening, in FrameShift's words. */
+    public enum SeatReason {
+        CAPTURED, SUPPRESSED, EMERGENCY_HIDDEN, HUD_OFF, VR_OFF, HEADSET_UNAVAILABLE, NOT_IN_COCKPIT, UNAVAILABLE,
+        FAILED;
+
+        static Optional<SeatReason> fromWire(@Nullable String name) {
+            return Arrays.stream(values()).filter(r -> r.name().equalsIgnoreCase(name)).findFirst();
+        }
+    }
+
+    public sealed interface SeatResult {
+        record State(SeatReason reason) implements SeatResult {
+        }
+
+        record Refused(String code, String message) implements SeatResult {
+        }
+
+        record Offline() implements SeatResult {
+        }
+
+        record TimedOut() implements SeatResult {
+        }
+    }
+
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
                                 boolean buildEngineering, boolean findEngineer, boolean powerTargets,
-                                boolean routes, boolean tacticalHud, boolean hudLayouts) {
+                                boolean routes, boolean tacticalHud, boolean hudLayouts, boolean mirror,
+                                boolean seatPosition) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -838,6 +920,18 @@ public final class FrameShiftLink {
     public boolean offersHudLayouts() {
         Registration reg = registration;
         return reg != null && reg.hudLayouts();
+    }
+
+    /** Whether the registered FrameShift declared its VR cockpit mirror, which it does while the mirror is enabled. */
+    public boolean offersMirror() {
+        Registration reg = registration;
+        return reg != null && reg.mirror();
+    }
+
+    /** Whether the registered FrameShift declared capturing the seat position, as it does while its HUD shows in VR. */
+    public boolean offersSeatPosition() {
+        Registration reg = registration;
+        return reg != null && reg.seatPosition();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -1140,6 +1234,63 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new HudLayoutResult.Offline();
             case Reply.TimedOut ignored -> new HudLayoutResult.TimedOut();
+        };
+    }
+
+    /**
+     * Shows, hides or toggles FrameShift's VR cockpit mirror, or asks how it stands. FrameShift waits until its
+     * renderer acted on the request, so the answer is what the commander sees in the headset.
+     */
+    public MirrorResult controlMirror(MirrorAction action) {
+        Registration reg = registration;
+        if (reg == null || !reg.mirror()) return new MirrorResult.Offline();
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("action", action.wire());
+        return switch (call(reg.peer(), MIRROR_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> {
+                JsonObject data = data(answered.message());
+                Optional<MirrorReason> reason = MirrorReason.fromWire(string(data, "reason"));
+                if (reason.isEmpty()) {
+                    log.warn("FrameShift answered a mirror request without a reason this version knows");
+                    yield new MirrorResult.Refused("invalid_result", "No mirror state in the reply.");
+                }
+                yield new MirrorResult.State(bool(data, "requested"), reason.get());
+            }
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not {} its mirror: {} {}", action.wire(), string(error, "code"),
+                        string(error, "message"));
+                yield new MirrorResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new MirrorResult.Offline();
+            case Reply.TimedOut ignored -> new MirrorResult.TimedOut();
+        };
+    }
+
+    /**
+     * Captures where the commander's head is right now as the seat position FrameShift places its VR panels from.
+     * FrameShift answers once its renderer holds it.
+     */
+    public SeatResult captureSeatPosition() {
+        Registration reg = registration;
+        if (reg == null || !reg.seatPosition()) return new SeatResult.Offline();
+        return switch (call(reg.peer(), SEAT_POSITION_TOOL, new JsonObject(), timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> {
+                Optional<SeatReason> reason = SeatReason.fromWire(string(data(answered.message()), "reason"));
+                if (reason.isEmpty()) {
+                    log.warn("FrameShift answered a seat position capture without a reason this version knows");
+                    yield new SeatResult.Refused("invalid_result", "No outcome in the reply.");
+                }
+                yield new SeatResult.State(reason.get());
+            }
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not capture the seat position: {} {}", string(error, "code"),
+                        string(error, "message"));
+                yield new SeatResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new SeatResult.Offline();
+            case Reply.TimedOut ignored -> new SeatResult.TimedOut();
         };
     }
 
@@ -1705,13 +1856,15 @@ public final class FrameShiftLink {
                 && declares(message, TRACK_ROUTE_TOOL);
         boolean tacticalHud = declares(message, TACTICAL_HUD_TOOL);
         boolean hudLayouts = declares(message, HUD_LAYOUT_TOOL);
+        boolean mirror = declares(message, MIRROR_TOOL);
+        boolean seatPosition = declares(message, SEAT_POSITION_TOOL);
         registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts);
+                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition);
         log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
                         + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}, "
-                        + "HUD layouts {}",
+                        + "HUD layouts {}, mirror {}, seat position {}",
                 pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
-                powerTargets, routes, tacticalHud, hudLayouts);
+                powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }
