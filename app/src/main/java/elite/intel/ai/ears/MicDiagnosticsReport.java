@@ -43,7 +43,7 @@ public final class MicDiagnosticsReport {
      * and taking data lets the layout be exercised without a live session behind it.
      */
     public record VoiceGate(boolean pushToTalkEnabled, @Nullable String controllerName, int buttonIndex,
-                            int mouseButton, boolean mouseReadable, boolean sleeping) {
+                            int mouseButton, boolean mouseReadable, boolean sleeping, boolean headphonesMode) {
 
         public static VoiceGate from(SystemSession session, DeviceService devices) {
             return new VoiceGate(
@@ -52,7 +52,8 @@ public final class MicDiagnosticsReport {
                     session.getPushToTalkButtonIndex(),
                     session.getPushToTalkMouseButton(),
                     devices.isMouseAvailable(),
-                    session.isSleeping());
+                    session.isSleeping(),
+                    session.isHeadphonesMode());
         }
     }
 
@@ -206,6 +207,11 @@ public final class MicDiagnosticsReport {
         if (!gate.pushToTalkEnabled()) {
             text.append("  Off - the microphone is hands-free");
             text.append(gate.sleeping() ? ", and currently asleep (a wake phrase reopens it)\n" : "\n");
+            // On speakers this switch makes VEGA take her own voice for orders and cut herself off, so a report
+            // of exactly that is answered here.
+            text.append(gate.headphonesMode()
+                    ? "  Headphones mode: on - anything transcribed over VEGA or the radio stops her and is carried out (on speakers she hears herself)\n"
+                    : "  Headphones mode: off - only the interrupt phrase is heard over VEGA or the radio\n");
             return;
         }
         String controller = gate.controllerName();

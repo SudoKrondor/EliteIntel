@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MicDiagnosticsReportTest {
 
     private static final List<String> ONE_DEVICE = List.of("Chosen Mic");
-    private static final VoiceGate HANDS_FREE = new VoiceGate(false, null, 0, -1, false, false);
+    private static final VoiceGate HANDS_FREE = new VoiceGate(false, null, 0, -1, false, false, false);
 
     private static MicLevelRecorder.Capture capture(String requested, String resolved, boolean gateClears) {
         return new MicLevelRecorder.Capture(
@@ -107,7 +107,7 @@ class MicDiagnosticsReportTest {
     void aHealthyMicrophoneUnderPushToTalkPointsAtTheButtonNotTheAudio() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, "Missing HOTAS", 7, -1, false, false),
+                ONE_DEVICE, new VoiceGate(true, "Missing HOTAS", 7, -1, false, false, false),
                 List.of(new Device(1, "Some Other Stick", 4, 12, "usb-1", "guid-1", false)));
 
         assertTrue(verdictOf(report).contains("push-to-talk is the gate"));
@@ -120,10 +120,21 @@ class MicDiagnosticsReportTest {
     void aHealthyHandsFreeMicrophoneSaysSoAndNamesSleep() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(false, null, 0, -1, false, true), List.of());
+                ONE_DEVICE, new VoiceGate(false, null, 0, -1, false, true, false), List.of());
 
         assertTrue(verdictOf(report).contains("healthy"));
         assertTrue(report.contains("currently asleep"));
+        assertTrue(report.contains("Headphones mode: off"));
+    }
+
+    /** A speakers commander with headphones mode on hears VEGA cut herself off, and the report must show why. */
+    @Test
+    void handsFreeReportsHeadphonesModeOn() {
+        String report = MicDiagnosticsReport.render(
+                snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
+                ONE_DEVICE, new VoiceGate(false, null, 0, -1, false, false, true), List.of());
+
+        assertTrue(report.contains("Headphones mode: on"));
     }
 
     /**
@@ -134,7 +145,7 @@ class MicDiagnosticsReportTest {
     void aMappedMouseButtonThatCannotBeReadIsCalledOut() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, "HOTAS", 7, 3, false, false),
+                ONE_DEVICE, new VoiceGate(true, "HOTAS", 7, 3, false, false, false),
                 List.of(new Device(1, "HOTAS", 4, 12, "usb-1", "guid-1", false)));
 
         assertTrue(report.contains("Mouse:      button 4"));
@@ -145,7 +156,7 @@ class MicDiagnosticsReportTest {
     void aReadableMouseButtonIsReportedAsSuch() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, "HOTAS", 7, 4, true, false),
+                ONE_DEVICE, new VoiceGate(true, "HOTAS", 7, 4, true, false, false),
                 List.of(new Device(1, "HOTAS", 4, 12, "usb-1", "guid-1", false)));
 
         assertTrue(report.contains("Mouse:      button 5, readable"));
@@ -159,7 +170,7 @@ class MicDiagnosticsReportTest {
     void aReadableMouseButtonWithNoControllerMappedRaisesNoAlarm() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, null, -1, 1, true, false), List.of());
+                ONE_DEVICE, new VoiceGate(true, null, -1, 1, true, false, false), List.of());
 
         assertTrue(report.contains("Mouse:      button 2, readable"));
         assertFalse(report.contains("***"));
@@ -169,7 +180,7 @@ class MicDiagnosticsReportTest {
     void aMissingControllerWithAReadableMouseButtonSaysTheMouseStillWorks() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, "Missing HOTAS", 7, 1, true, false), List.of());
+                ONE_DEVICE, new VoiceGate(true, "Missing HOTAS", 7, 1, true, false, false), List.of());
 
         assertTrue(report.contains("*** that controller is not connected - only the mouse button can open the microphone ***"));
     }
@@ -178,7 +189,7 @@ class MicDiagnosticsReportTest {
     void noControllerAndNoReadableMouseButtonIsTheAlarm() {
         String report = MicDiagnosticsReport.render(
                 snapshot(capture("Chosen Mic", "Chosen Mic", true), 4000, 900.0, 120),
-                ONE_DEVICE, new VoiceGate(true, null, -1, -1, false, false), List.of());
+                ONE_DEVICE, new VoiceGate(true, null, -1, -1, false, false, false), List.of());
 
         assertTrue(report.contains("*** no controller or readable mouse button is mapped, so nothing can open the microphone ***"));
     }

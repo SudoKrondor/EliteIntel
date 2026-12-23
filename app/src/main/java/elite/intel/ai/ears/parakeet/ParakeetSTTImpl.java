@@ -531,7 +531,7 @@ public class ParakeetSTTImpl implements EarsInterface {
 
                 MicrophoneGate decision = MicrophoneGate.decide(capturedWithPttHeld,
                         systemSession.isPushToTalkEnabled(), systemSession.isSleeping());
-                if (heardOverPlayback && decision != MicrophoneGate.OPEN_PUSH_TO_TALK) {
+                if (admitsOnlyTheInterruptPhrase(heardOverPlayback, decision, systemSession.isHeadphonesMode())) {
                     admitInterruptOnly(finalTranscript, decision);
                     return;
                 }
@@ -552,6 +552,18 @@ public class ParakeetSTTImpl implements EarsInterface {
         } catch (Exception e) {
             log.error("Parakeet transcription failed: {}", e.getMessage(), e);
         }
+    }
+
+    /**
+     * Whether a finished capture may only stop VEGA, never reach her as an order: hands-free and heard over her or
+     * the radio. Headphones mode lifts it while she is awake - the commander has told us the microphone cannot hear
+     * her - so what they said goes the ordinary hands-free way, which stops her and carries the order, exactly as a
+     * held push-to-talk button does. Asleep it changes nothing: a sleeping VEGA is not interrupted at all.
+     */
+    static boolean admitsOnlyTheInterruptPhrase(boolean heardOverPlayback, MicrophoneGate decision,
+                                                boolean headphonesMode) {
+        if (!heardOverPlayback || decision == MicrophoneGate.OPEN_PUSH_TO_TALK) return false;
+        return !(headphonesMode && decision == MicrophoneGate.OPEN_HANDS_FREE);
     }
 
     /**

@@ -4,6 +4,7 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.eventbus.UiBus;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.event.*;
 import elite.intel.ui.support.AudioDeviceCombo;
 import elite.intel.ui.theme.HudPalette;
@@ -38,6 +39,10 @@ public class AudioServicesPanel extends JPanel {
     private HudSlider toneVolumeSlider;
     private HudSlider beepVolumeSlider;
     private HudSlider sttThreadsSlider;
+    /**
+     * Dead under push-to-talk (see {@link #updateHeadphonesModeEnablement()}): a held button already talks over her.
+     */
+    private JCheckBox headphonesModeCheck;
     private HudComboBox<String> inputCombo;
     private HudComboBox<String> outputCombo;
     /**
@@ -69,6 +74,12 @@ public class AudioServicesPanel extends JPanel {
     @Subscribe
     public void onRadioTransmissionStateChanged(RadioTransmissionStateChangedEvent event) {
         SwingUtilities.invokeLater(() -> radioVolumeSlider.setEnabled(event.on()));
+    }
+
+    /** Push-to-talk was switched on the Input tab: headphones mode only means something hands-free. */
+    @Subscribe
+    public void onPushToTalkSettingsChanged(PushToTalkSettingsChangedEvent event) {
+        SwingUtilities.invokeLater(this::updateHeadphonesModeEnablement);
     }
 
     private void buildUi() {
@@ -104,6 +115,7 @@ public class AudioServicesPanel extends JPanel {
             if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
                 syncDevices();
                 updateRadioVolumeEnablement();
+                updateHeadphonesModeEnablement();
             }
         });
     }
@@ -224,7 +236,8 @@ public class AudioServicesPanel extends JPanel {
     }
 
     /**
-     * AUDIO LEVELS: four full-width HUD sliders stacked in one column. The tab names it, so no heading.
+     * AUDIO LEVELS: four full-width HUD sliders stacked in one column, with headphones mode under them. The tab names
+     * it, so no heading.
      */
     private JPanel buildLevelsSection() {
         JPanel grid = transparentPanel(new GridBagLayout());
@@ -246,7 +259,42 @@ public class AudioServicesPanel extends JPanel {
         sttThreadsSlider.addChangeListener(e -> UiBus.publish(new SttThreadsChangedEvent(sttThreadsSlider.getValue())));
         addLevelRow(grid, ag, 3, getText("settings.audio.sttThreads"), sttThreadsSlider);
 
+        headphonesModeCheck = makeCheckBox(getText("settings.audio.headphonesMode"), systemSession.isHeadphonesMode());
+        headphonesModeCheck.setToolTipText(getText("settings.audio.headphonesMode.help"));
+        headphonesModeCheck.addActionListener(e -> writeHeadphonesMode(headphonesModeCheck.isSelected()));
+        ag.gridy = 4;
+        ag.gridx = 0;
+        ag.gridwidth = 2;
+        ag.weightx = 1.0;
+        ag.fill = GridBagConstraints.NONE;
+        ag.anchor = GridBagConstraints.WEST;
+        grid.add(headphonesModeCheck, ag);
+        updateHeadphonesModeEnablement();
+
         return grid;
+    }
+
+    /**
+     * Turns headphones mode on only once the commander has read that it is for headphones: on speakers the microphone
+     * hears VEGA, and every line she says would come back as an order and cut her off. Turning it off needs no
+     * warning. Declined, the box goes back to off.
+     */
+    private void writeHeadphonesMode(boolean on) {
+        if (on && !HudConfirmDialog.confirm(this, getText("settings.audio.headphonesMode.warning.title"),
+                getText("settings.audio.headphonesMode.warning.message"),
+                getText("settings.audio.headphonesMode.warning.confirm"), getText("button.cancel"))) {
+            headphonesModeCheck.setSelected(false);
+            return;
+        }
+        systemSession.setHeadphonesMode(on);
+    }
+
+    /**
+     * Headphones mode is live only hands-free. Re-read on every show: push-to-talk may have been switched while this
+     * panel was hidden.
+     */
+    private void updateHeadphonesModeEnablement() {
+        headphonesModeCheck.setEnabled(!systemSession.isPushToTalkEnabled());
     }
 
     /**
@@ -320,7 +368,9 @@ public class AudioServicesPanel extends JPanel {
         noiseReductionCheck.setSelected(nrEnabled);
         noiseStrengthControl.setSelectedIndex(systemSession.getNoiseReductionStrength());
         noiseStrengthControl.setEnabled(nrEnabled);
+        headphonesModeCheck.setSelected(systemSession.isHeadphonesMode());
         updateRadioVolumeEnablement();
+        updateHeadphonesModeEnablement();
     }
 
     /**
