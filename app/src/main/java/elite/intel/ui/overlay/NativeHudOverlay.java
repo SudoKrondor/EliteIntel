@@ -87,10 +87,6 @@ public class NativeHudOverlay {
      */
     private final Map<HudScreenSection, Point> sectionAnchors = new EnumMap<>(HudScreenSection.class);
     /**
-     * A move asked for while the overlay was closed, sent right after the restore when it next starts.
-     */
-    private Optional<HudScreenSection> pendingMove = Optional.empty();
-    /**
      * Where the card hangs in the headset. Ignored by a desktop child, which is
      * placed by dragging it.
      */
@@ -248,7 +244,6 @@ public class NativeHudOverlay {
         send(OverlayProtocol.colors(colorOverrides));
         send(OverlayProtocol.vrPosition(vrPosition));
         placementLinesOnStart().forEach(this::send);
-        pendingMove = Optional.empty();
         lastObjective = null;
         children.forEach(this::startOutputReader);
         children.forEach(this::startErrorReader);
@@ -450,11 +445,7 @@ public class NativeHudOverlay {
     }
 
     /**
-     * What puts the card back where it was left, followed by a move asked for while the overlay was closed.
-     * <p>
-     * The move goes after the restore, never instead of it: a section names part of the monitor the card is
-     * on, and until the restore lands the card is on whichever monitor the fresh window opened on. The
-     * overlay resolves the two in that order (see {@code overlay/PROTOCOL.md}).
+     * What puts the card back where it was left.
      * <p>
      * Package-visible so the restore can be tested without spawning a child process.
      */
@@ -463,20 +454,15 @@ public class NativeHudOverlay {
         placement.map(OverlayProtocol::restore)
                 .or(() -> legacyCorner.map(corner -> OverlayProtocol.legacyPosition(corner.x, corner.y)))
                 .ifPresent(lines::add);
-        pendingMove.map(section -> OverlayProtocol.move(section, rememberedAnchor(section))).ifPresent(lines::add);
         return lines;
     }
 
     /**
      * Sends the desktop card to a section of the monitor it is on, returning to the spot the commander last
-     * left it there. Held for the next start when the overlay is closed, so the caller can open it after.
+     * left it there. Only while the overlay runs; a closed one has no card to move.
      */
     public synchronized void moveTo(HudScreenSection section) {
         if (!section.isCommandable()) throw new IllegalArgumentException("Not a section to move to: " + section);
-        if (!isRunning()) {
-            pendingMove = Optional.of(section);
-            return;
-        }
         send(OverlayProtocol.move(section, rememberedAnchor(section)));
     }
 

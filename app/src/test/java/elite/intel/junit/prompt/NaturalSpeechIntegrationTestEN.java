@@ -3136,6 +3136,32 @@ public class NaturalSpeechIntegrationTestEN {
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(647)
+    @MethodSource
+    void scrollFrameShiftPage(String input) throws InterruptedException {
+        assertRouted(input, ScrollFrameShiftPageCommand.ID);
+    }
+
+    static Stream<String> scrollFrameShiftPage() {
+        return Stream.of("scroll frameshift down",
+                "scroll the frameshift page back up",
+                "scroll to the very end of the frameshift page");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
+    @Order(648)
+    @MethodSource
+    void scrollListOrFrameShiftPage(String input) throws InterruptedException {
+        assertRouted(input, ScrollListOrFrameShiftPageCommand.ID);
+    }
+
+    static Stream<String> scrollListOrFrameShiftPage() {
+        return Stream.of("scroll down",
+                "scroll down a bit more",
+                "scroll back to the top");
+    }
+
+    @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(609)
     @MethodSource
     void showFrameShiftPowerTargets(String input) throws InterruptedException {

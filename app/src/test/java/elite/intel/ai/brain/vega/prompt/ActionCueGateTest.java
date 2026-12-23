@@ -104,6 +104,38 @@ class ActionCueGateTest {
     }
 
     /**
+     * Up, down, top and bottom are how a list and FrameShift's page scroll and how the overlay moves, so each needs
+     * its own word. Naming FrameShift is what sends a scroll past an open list.
+     */
+    @ParameterizedTest(name = "{0}: scrolling and moving the overlay keep to their own words")
+    @EnumSource(Language.class)
+    void scrollingAndMovingTheOverlayKeepToTheirOwnWords(Language language) {
+        String anyScroll = "scroll_list_or_frameshift_page";
+        String frameShiftScroll = "scroll_frameshift_page";
+        String move = "move_hud_overlay_to_screen_section";
+        for (String id : List.of(anyScroll, frameShiftScroll, move)) {
+            List<String> stems = AiActionCues.stems(language, id);
+            for (String utterance : spokenAliases(language, id)) {
+                assertTrue(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" is gated out of " + id);
+            }
+        }
+        assertNoneAdmit(language, frameShiftScroll, List.of(anyScroll, move, "next_list_page", "previous_list_page",
+                "cycle_next_page", "cycle_previous_page"));
+        assertNoneAdmit(language, move, List.of(anyScroll, frameShiftScroll, "next_list_page", "previous_list_page",
+                "control_frameshift_mirror"));
+        assertNoneAdmit(language, anyScroll, List.of(move, "control_frameshift_mirror"));
+    }
+
+    private static void assertNoneAdmit(Language language, String actionId, List<String> neighbours) {
+        List<String> stems = AiActionCues.stems(language, actionId);
+        for (String neighbour : neighbours) {
+            for (String utterance : spokenAliases(language, neighbour)) {
+                assertFalse(AiActionCues.admits(stems, utterance), () -> language + ": \"" + utterance + "\" offers " + actionId);
+            }
+        }
+    }
+
+    /**
      * An inflection still counts: the stem only has to open the word.
      */
     @Test

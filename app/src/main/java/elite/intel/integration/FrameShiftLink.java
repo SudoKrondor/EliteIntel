@@ -80,7 +80,8 @@ import java.util.stream.Collectors;
  * FrameShift may also declare its Tactical HUD switch ({@link #switchTacticalHud}) and its layout choice
  * ({@link #selectHudLayout}): the whole HUD on or off, and which layout it draws, saved or for a minute. While the
  * commander has its VR cockpit mirror enabled, it declares that too ({@link #controlMirror}), and while its HUD shows
- * in a headset, capturing the seat position both are placed from ({@link #captureSeatPosition}).
+ * in a headset, capturing the seat position both are placed from ({@link #captureSeatPosition}). It also declares
+ * scrolling the page it has open ({@link #scroll}).
  * <p>
  * The page list reaches the LLM prompt, so it is held to plain ids and short plain labels and capped in size:
  * whatever registers is local, but it is still another program's text.
@@ -104,6 +105,7 @@ public final class FrameShiftLink {
     static final String HUD_LAYOUT_TOOL = "frameshift_set_hud_mode";
     static final String MIRROR_TOOL = "frameshift_mirror";
     static final String SEAT_POSITION_TOOL = "frameshift_capture_seat_position";
+    static final String SCROLL_TOOL = "frameshift_scroll";
     static final int PROTOCOL_VERSION = 1;
     static final int MAX_PAGES = 32;
     static final int MAX_TABS_PER_PAGE = 8;
@@ -752,10 +754,44 @@ public final class FrameShiftLink {
         }
     }
 
+    /** Where the page FrameShift has open can be scrolled to. */
+    public enum ScrollDirection {
+        UP, DOWN, TOP, BOTTOM;
+
+        /** FrameShift's name for it, which is also the command's parameter value. */
+        public String wire() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+
+        public static Optional<ScrollDirection> fromWire(@Nullable String name) {
+            return Arrays.stream(values()).filter(d -> d.name().equalsIgnoreCase(name)).findFirst();
+        }
+
+        /** Whether it leads towards the end of the page. */
+        public boolean isForward() {
+            return this == DOWN || this == BOTTOM;
+        }
+    }
+
+    public sealed interface ScrollResult {
+        /** @param moved false when the page was already at that end, or fits on the screen */
+        record Done(boolean moved) implements ScrollResult {
+        }
+
+        record Refused(String code, String message) implements ScrollResult {
+        }
+
+        record Offline() implements ScrollResult {
+        }
+
+        record TimedOut() implements ScrollResult {
+        }
+    }
+
     private record Registration(Peer peer, List<Page> pages, List<String> hgeMaterials, boolean shipBuilds,
                                 boolean buildEngineering, boolean findEngineer, boolean powerTargets,
                                 boolean routes, boolean tacticalHud, boolean hudLayouts, boolean mirror,
-                                boolean seatPosition) {
+                                boolean seatPosition, boolean scroll) {
         Optional<Destination> find(String destinationId) {
             return destinations(pages).stream().filter(d -> d.id().equals(destinationId)).findFirst();
         }
@@ -932,6 +968,12 @@ public final class FrameShiftLink {
     public boolean offersSeatPosition() {
         Registration reg = registration;
         return reg != null && reg.seatPosition();
+    }
+
+    /** Whether the registered FrameShift declared scrolling its open page. */
+    public boolean offersScroll() {
+        Registration reg = registration;
+        return reg != null && reg.scroll();
     }
 
     /** Every page, each followed by its tabs, in FrameShift's order; empty when none is registered. */
@@ -1291,6 +1333,32 @@ public final class FrameShiftLink {
             }
             case Reply.Offline ignored -> new SeatResult.Offline();
             case Reply.TimedOut ignored -> new SeatResult.TimedOut();
+        };
+    }
+
+    /** Scrolls the page FrameShift has open, and says whether anything moved. */
+    public ScrollResult scroll(ScrollDirection direction) {
+        Registration reg = registration;
+        if (reg == null || !reg.scroll()) return new ScrollResult.Offline();
+        JsonObject arguments = new JsonObject();
+        arguments.addProperty("direction", direction.wire());
+        return switch (call(reg.peer(), SCROLL_TOOL, arguments, timeout)) {
+            case Reply.Answered answered when isOk(answered.message()) -> {
+                Boolean moved = bool(data(answered.message()), "moved");
+                if (moved == null) {
+                    log.warn("FrameShift answered a scroll without saying whether its page moved");
+                    yield new ScrollResult.Refused("invalid_result", "No outcome in the reply.");
+                }
+                yield new ScrollResult.Done(moved);
+            }
+            case Reply.Answered answered -> {
+                JsonObject error = error(answered.message());
+                log.warn("FrameShift did not scroll {}: {} {}", direction.wire(), string(error, "code"),
+                        string(error, "message"));
+                yield new ScrollResult.Refused(string(error, "code"), string(error, "message"));
+            }
+            case Reply.Offline ignored -> new ScrollResult.Offline();
+            case Reply.TimedOut ignored -> new ScrollResult.TimedOut();
         };
     }
 
@@ -1858,13 +1926,15 @@ public final class FrameShiftLink {
         boolean hudLayouts = declares(message, HUD_LAYOUT_TOOL);
         boolean mirror = declares(message, MIRROR_TOOL);
         boolean seatPosition = declares(message, SEAT_POSITION_TOOL);
+        boolean scroll = declares(message, SCROLL_TOOL);
         registration = new Registration(peer, List.copyOf(pages), List.copyOf(hgeMaterials), shipBuilds,
-                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition);
+                buildEngineering, findEngineer, powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition,
+                scroll);
         log.info("FrameShift Command registered {} pages, {} destinations, {} HGE materials, ship builds {}, "
                         + "build engineering {}, find engineer {}, power targets {}, routes {}, tactical HUD {}, "
-                        + "HUD layouts {}, mirror {}, seat position {}",
+                        + "HUD layouts {}, mirror {}, seat position {}, scroll {}",
                 pages.size(), destinations().size(), hgeMaterials.size(), shipBuilds, buildEngineering, findEngineer,
-                powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition);
+                powerTargets, routes, tacticalHud, hudLayouts, mirror, seatPosition, scroll);
         peer.send(registered(true, null, null).toString());
         if (!wasConnected) connectionNotice.accept(true);
     }

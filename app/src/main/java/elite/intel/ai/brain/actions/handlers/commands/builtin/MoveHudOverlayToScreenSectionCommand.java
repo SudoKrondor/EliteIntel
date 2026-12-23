@@ -16,7 +16,10 @@ import java.util.Optional;
 /**
  * "Move the overlay to the north east" - sends the desktop HUD card to a section of the monitor it is on,
  * to the spot the commander last left it in that section, or the section's default spot when they never
- * did. Opens the overlay first when it is closed: asking to put it somewhere means they want to see it.
+ * did.
+ * <p>
+ * Offered only while the overlay is showing, and only for a sentence that says "overlay" or "HUD"
+ * ({@code ai_action_cues}): up, down, top and bottom are also how a list and FrameShift's page are scrolled.
  * <p>
  * Desktop only. In the headset the card is placed by the VR position setting, or by the capture tool.
  */
@@ -58,12 +61,12 @@ public final class MoveHudOverlayToScreenSectionCommand implements IntelCommand 
     }
 
     /**
-     * Only when the display mode has a desktop card. Offered whether or not it is showing, because moving it
-     * opens it.
+     * Only while the overlay is showing, with a desktop card: there is nothing to move otherwise.
      */
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return HudOverlayPresence.getInstance().hasDesktopCard();
+        HudOverlayPresence presence = HudOverlayPresence.getInstance();
+        return presence.isShowing() && presence.hasDesktopCard();
     }
 
     @Override
@@ -73,7 +76,7 @@ public final class MoveHudOverlayToScreenSectionCommand implements IntelCommand 
         Optional<HudScreenSection> section = direction(params);
         if (section.isEmpty()) return StringUtls.localizedResponse("handler.overlay.whichDirection");
         if (presence.moveTo(section.get())) return null;
-        return StringUtls.localizedResponse("handler.overlay.notStarted");
+        return StringUtls.localizedResponse("handler.overlay.hidden");
     }
 
     private static Optional<HudScreenSection> direction(JsonObject params) {

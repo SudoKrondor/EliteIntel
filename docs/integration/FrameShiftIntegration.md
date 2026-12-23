@@ -26,8 +26,8 @@ It works in three ways:
   "put the FrameShift HUD back on automatic", and FrameShift draws that layout, saved or for a minute. See
   [Tactical HUD layouts](#tactical-hud-layouts).
 - **Cockpit mirror (V2.1).** In VR, FrameShift can show its own window as a panel in the cockpit. The user says "show
-  the mirror", "hide the mirror" or "capture my seat position". Scrolling the page by voice is agreed and not built
-  yet. See [Cockpit mirror](#cockpit-mirror).
+  the mirror", "hide the mirror" or "capture my seat position", and scrolls the open page with "scroll down". See
+  [Cockpit mirror](#cockpit-mirror).
 - **Build engineering (V2.0).** The user picks one of their FrameShift ship builds, and Elite Intel says what
   engineering it still needs, at which engineers, flies to the first, and keeps the plan on the overlay. See
   [Build engineering](#build-engineering).
@@ -780,8 +780,7 @@ messages cross the socket in English. The commands are `SetFrameShiftHudLayoutCo
 
 **Status:** the mirror tool is built for V2.1 (EI `V2.1`, FSC `2.1.0`), 2026-12-23. Not yet tested with both apps
 running, nor in a headset. [Capturing the seat position](#seat-position) is built too.
-[Scrolling](#scrolling-not-built-yet) and most of [keeping the phrases apart](#keeping-the-phrases-apart) are agreed
-and not built.
+So are [scrolling](#scrolling) and the rules for [keeping the phrases apart](#keeping-the-phrases-apart).
 
 FrameShift 2.1.0 can show its own window as a panel fixed in the VR cockpit (Windows and SteamVR only; its
 `docs/tactical-hud/COCKPIT-MIRROR.md`). The user works it by voice while flying: open a page with `frameshift_open_page`,
@@ -884,31 +883,68 @@ phrase to say, and a test holds that sentence to a phrase that works in every la
 The command is `CaptureFrameShiftSeatPositionCommand`; FrameShift's side is `src/lib/seat-voice.ts` and "Seat position"
 in its `docs/ELITE-INTEL.md`.
 
-### Scrolling (not built yet)
+### Scrolling
 
-One tool, `frameshift_scroll`, with `direction`: `up`, `down`, `top` or `bottom`. It moves the page FrameShift has
-open, by most of a screen for `up` and `down`. FrameShift answers whether it moved, so the user hears when the page is
-already at its end.
+**Status:** built for V2.1 (EI `V2.1`, FSC `2.1.0`), 2026-12-23. Not yet tested with both apps running.
+
+FrameShift declares `{"name": "frameshift_scroll"}` whenever it connects. It moves the page FrameShift has open:
+
+```json
+{"version": 1, "type": "tool_call", "id": "<uuid>", "target": "frameshift-command",
+ "tool": "frameshift_scroll", "arguments": {"direction": "down"}}
+```
+
+`direction` is `up`, `down`, `top` or `bottom`; `up` and `down` move by most of a screen. FrameShift answers whether
+anything moved. A reply without `moved` is refused as `invalid_result`. The call uses the 5-second page timeout.
+
+```json
+{"moved": true}
+```
+
+| user says | command |
+|---|---|
+| "scroll FrameShift down", "scroll up in FrameShift", "scroll FrameShift to the top" | `scroll_frameshift_page` |
+| "scroll down", "scroll up", "scroll to the top", "scroll to the end" | `scroll_list_or_frameshift_page` |
+
+Two commands, because only the words tell whether the user means FrameShift. The first always scrolls FrameShift. The
+second decides in code: a numbered list on the overlay turns its page (`top` and `bottom` go to its first and last
+page), and without one FrameShift's page scrolls. A phrase belongs to one action, or the reflex gives it up
+(`AliasPhraseCollisionTest`), so "scroll down" could not be an alias of both. `navigate_to_list_number` decides the
+same way.
+
+A page that moved is its own answer, so nothing is said.
+
+| answer | the user hears |
+|---|---|
+| `moved` false, for `up` and `top` | `handler.frameshift.scroll.atTop` |
+| `moved` false, for `down` and `bottom` | `handler.frameshift.scroll.atEnd` |
+| any refusal | `handler.frameshift.scroll.failed` |
+| FrameShift not connected, or no answer | `handler.frameshift.offline`, `handler.frameshift.timedOut` |
+
+The commands are `ScrollFrameShiftPageCommand` and `ScrollListOrFrameShiftPageCommand`; FrameShift's side is
+`src/lib/scroll-voice.ts` and "Scrolling" in its `docs/ELITE-INTEL.md`, which says what scrolls when a dialog or a list
+with its own scroll bar is open.
 
 ### Keeping the phrases apart
 
 FrameShift's mirror and scrolling share their verbs with the game's panels and with Elite Intel's own overlay. These
-rules keep them apart. Only the first is built, for the mirror and the seat position.
+rules keep them apart.
 
 1. **The noun decides.** A command is offered only when its word was said (`ai_action_cues*.properties`): "mirror" for
-   the mirror and the seat, calibrating or FrameShift for the seat position (both built), "scroll" for scrolling, "overlay" or "HUD" for moving Elite Intel's overlay.
+   the mirror, the seat, calibrating or FrameShift for the seat position, "scroll" for scrolling, FrameShift for
+   scrolling FrameShift whatever else is open, "overlay" or "HUD" for moving Elite Intel's overlay.
 2. **No bare directions.** "Up", "down", "top" and "bottom" alone belong to nobody.
 3. **Overlay commands need the overlay.** `move_hud_overlay_to_screen_section` is offered only while the overlay is
-   showing, and no longer opens a hidden one. `next_list_page` and `previous_list_page` are offered only while the
-   overlay is showing with a numbered list open. `show_hud_overlay` is the exception: it is for a hidden overlay.
-   Picking by number ("navigate to number 3") is not gated, because the phone HUD shows the numbers too. The phone does
-   not count for paging: it shows the whole list and scrolls by hand.
-4. **An open list owns "scroll down".** While the overlay shows a numbered list, "scroll down" turns its page.
+   showing, and does not open a hidden one. `next_list_page` and `previous_list_page` are offered only while the
+   overlay is showing with a numbered list open (`NumberedCards.onOverlay`). `show_hud_overlay` is the exception: it is
+   for a hidden overlay. Picking by number ("navigate to number 3") is not gated, because the phone HUD shows the
+   numbers too. The phone does not count for paging: it shows the whole list and scrolls by hand.
+4. **An open list owns plain scrolling.** While the overlay shows a numbered list, "scroll down" turns its page.
    Otherwise it scrolls FrameShift. "Scroll FrameShift down" always scrolls FrameShift. "Next page" stays with the list
    and the game.
 
-Routing is tested with everything offered at once: the overlay showing, a list open, FrameShift connected and the
-mirror enabled.
+`ScrollCommandsTest` routes these phrases with everything offered at once, and `ActionCueGateTest` holds every language to
+the cue words.
 
 ---
 

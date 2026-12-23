@@ -70,15 +70,16 @@ class HudOverlayPresenceTest {
     }
 
     /**
-     * Asking to put the overlay somewhere means wanting to see it, so a move while closed opens it.
+     * Showing the overlay is a request of its own: a move while it is closed does nothing.
      */
     @Test
-    void aMoveWhileClosedAsksForTheOverlay() {
+    void aMoveWhileClosedDoesNotOpenTheOverlay() {
         session.setHudOverlayVisible(false);
 
-        presence().moveTo(HudScreenSection.SOUTH_EAST);
+        assertFalse(presence().moveTo(HudScreenSection.SOUTH_EAST));
 
-        assertTrue(session.isHudOverlayVisible());
+        assertFalse(session.isHudOverlayVisible());
+        assertEquals(List.of(), announced);
     }
 
     @Test

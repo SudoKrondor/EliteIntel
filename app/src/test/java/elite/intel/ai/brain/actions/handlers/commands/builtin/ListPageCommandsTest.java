@@ -7,6 +7,7 @@ import elite.intel.integration.FrameShiftLink.ShipBuild;
 import elite.intel.integration.FrameShiftLink.TargetPriority;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.overlay.NumberedCards;
+import elite.intel.ui.overlay.OverlayOnScreen;
 import elite.intel.ui.overlay.PowerTargetsCard;
 import elite.intel.ui.overlay.ShipBuildsCard;
 import org.junit.jupiter.api.AfterEach;
@@ -23,14 +24,17 @@ class ListPageCommandsTest {
 
     private final NextListPageCommand next = new NextListPageCommand();
     private final PreviousListPageCommand previous = new PreviousListPageCommand();
+    private OverlayOnScreen overlay;
 
     @BeforeEach
     void english() {
         SystemSession.getInstance().setLanguage(Language.EN);
+        overlay = OverlayOnScreen.show();
     }
 
     @AfterEach
     void empty() {
+        overlay.close();
         PowerTargetsCard.getInstance().show(new PowerTargetsCard.Listed(new PowerTargets(0, List.of()), null));
         ShipBuildsCard.getInstance().show(List.of());
     }
@@ -59,5 +63,15 @@ class ListPageCommandsTest {
         assertFalse(PowerTargetsCard.getInstance().isOpen(), "one numbered list on screen at a time");
         assertNull(next.execute(null, ""), "the builds list turns now");
         assertNull(previous.execute(null, ""));
+    }
+
+    /** The phone HUD shows a list whole and is scrolled by hand, so a list the overlay does not show has no pages. */
+    @Test
+    void aListOnAHiddenOverlayHasNoPageToTurn() {
+        ShipBuildsCard.getInstance().show(List.of(new ShipBuild("b1", "Build 1", "python", null)));
+        assertTrue(next.isVisibleForLLM(null));
+        overlay.close();
+        assertFalse(next.isVisibleForLLM(null));
+        assertFalse(previous.isVisibleForLLM(null));
     }
 }

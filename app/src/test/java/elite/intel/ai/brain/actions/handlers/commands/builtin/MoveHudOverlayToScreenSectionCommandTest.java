@@ -6,6 +6,8 @@ import elite.intel.session.Status;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.overlay.HudDisplayMode;
 import elite.intel.ui.overlay.HudOverlayPresence;
+import elite.intel.ui.overlay.HudScreenSection;
+import elite.intel.ui.overlay.OverlayOnScreen;
 import elite.intel.util.StringUtls;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,9 +17,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Only the paths that answer before the overlay is touched: the success path spawns the real overlay.
- */
 class MoveHudOverlayToScreenSectionCommandTest {
 
     private final MoveHudOverlayToScreenSectionCommand command = new MoveHudOverlayToScreenSectionCommand();
@@ -62,13 +61,30 @@ class MoveHudOverlayToScreenSectionCommandTest {
      */
     @Test
     void itIsNotOfferedWithoutADesktopCard() {
-        presence.overlay().setDisplayMode(HudDisplayMode.VR);
-        assertFalse(command.isVisibleForLLM(Status.getInstance()));
-        JsonObject params = new JsonObject();
-        params.addProperty("direction", "north_east");
-        assertEquals(StringUtls.localizedResponse("handler.overlay.desktopOnly"), command.execute(params, ""));
+        try (OverlayOnScreen ignored = OverlayOnScreen.show(HudDisplayMode.VR)) {
+            assertFalse(command.isVisibleForLLM(Status.getInstance()));
+            assertEquals(StringUtls.localizedResponse("handler.overlay.desktopOnly"),
+                    command.execute(towards("north_east"), ""));
+        }
+        try (OverlayOnScreen overlay = OverlayOnScreen.show(HudDisplayMode.BOTH)) {
+            assertTrue(command.isVisibleForLLM(Status.getInstance()));
+            assertNull(command.execute(towards("north_east"), ""), "the card moved; that is the answer");
+            assertEquals(List.of(HudScreenSection.NORTH_EAST), overlay.moves());
+        }
+    }
 
-        presence.overlay().setDisplayMode(HudDisplayMode.BOTH);
-        assertTrue(command.isVisibleForLLM(Status.getInstance()));
+    /** A hidden overlay is shown by its own command, never by moving it. */
+    @Test
+    void aHiddenOverlayIsNotOfferedAndNotOpened() {
+        presence.overlay().setDisplayMode(HudDisplayMode.DESKTOP);
+        assertFalse(command.isVisibleForLLM(Status.getInstance()));
+        assertEquals(StringUtls.localizedResponse("handler.overlay.hidden"), command.execute(towards("north"), ""));
+        assertFalse(presence.isShowing());
+    }
+
+    private static JsonObject towards(String direction) {
+        JsonObject params = new JsonObject();
+        params.addProperty("direction", direction);
+        return params;
     }
 }

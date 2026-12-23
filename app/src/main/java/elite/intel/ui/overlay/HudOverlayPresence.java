@@ -47,6 +47,7 @@ public final class HudOverlayPresence {
         return overlay;
     }
 
+    /** Whether an overlay is on screen, desktop or VR. */
     public boolean isShowing() {
         return overlay.isRunning();
     }
@@ -78,12 +79,22 @@ public final class HudOverlayPresence {
     }
 
     /**
-     * Sends the desktop card to a section of its monitor, opening the overlay first if it is closed: asking
-     * to put it somewhere means the commander wants to see it. Returns whether it is running.
+     * Sends the desktop card to a section of its monitor. Returns false, and does nothing, while the overlay is
+     * closed: showing it is a request of its own.
      */
     public synchronized boolean moveTo(HudScreenSection section) {
+        if (!overlay.isRunning()) return false;
         overlay.moveTo(section);
-        return show();
+        return true;
+    }
+
+    /**
+     * Seam for tests: puts another presence in place of the app's own and returns the one it replaced.
+     */
+    static synchronized HudOverlayPresence replaceInstance(HudOverlayPresence replacement) {
+        HudOverlayPresence replaced = getInstance();
+        instance = replacement;
+        return replaced;
     }
 
     /**

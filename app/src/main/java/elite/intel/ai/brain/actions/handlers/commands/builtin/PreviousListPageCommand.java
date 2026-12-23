@@ -25,10 +25,10 @@ public final class PreviousListPageCommand implements IntelCommand {
         return ID;
     }
 
-    /** Only while a numbered list is on screen: there is no page to turn otherwise. */
+    /** Only while the overlay shows a numbered list: there is no page to turn otherwise. */
     @Override
     public boolean isVisibleForLLM(Status status) {
-        return NumberedCards.anyOpen();
+        return NumberedCards.onOverlay();
     }
 
     @Override

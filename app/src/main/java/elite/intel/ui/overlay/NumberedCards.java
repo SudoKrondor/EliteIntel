@@ -55,6 +55,14 @@ public final class NumberedCards {
         return paged().stream().anyMatch(p -> p.open().getAsBoolean());
     }
 
+    /**
+     * Whether a numbered list is on an overlay the commander can see, desktop or VR. The phone does not count: it
+     * shows a list whole and is scrolled by hand, so there is no page to turn on it.
+     */
+    public static boolean onOverlay() {
+        return HudOverlayPresence.getInstance().isShowing() && anyOpen();
+    }
+
     /** Turns the numbered list on screen a page forward or back. */
     public static Turn turn(boolean forward) {
         for (Paged paged : paged()) {
@@ -63,6 +71,16 @@ public final class NumberedCards {
             return moved ? Turn.MOVED : Turn.AT_END;
         }
         return Turn.NO_LIST;
+    }
+
+    /** Turns the numbered list on screen to its last page, or back to its first. */
+    public static Turn turnToEnd(boolean forward) {
+        Turn first = turn(forward);
+        if (first != Turn.MOVED) return first;
+        while (turn(forward) == Turn.MOVED) {
+            // Each turn is one page; it stops at the end.
+        }
+        return Turn.MOVED;
     }
 
     private static List<NavigableCard> navigable() {

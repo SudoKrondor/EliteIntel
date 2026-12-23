@@ -33,6 +33,7 @@ import elite.intel.ui.overlay.EngineersCard;
 import elite.intel.ui.overlay.FrameShiftRoutesCard;
 import elite.intel.ui.overlay.HgeCandidatesCard;
 import elite.intel.ui.overlay.LocationBookmarkCard;
+import elite.intel.ui.overlay.OverlayOnScreen;
 import elite.intel.ui.overlay.PowerTargetsCard;
 import elite.intel.ui.overlay.ShipBuildsCard;
 
@@ -52,8 +53,6 @@ import java.util.Optional;
  * changes what the model chooses between. The made-up rows follow the diagnostics seeds ({@code DiagnosticsSeeds}).
  * The database half (the site, the position, the pledge) is written into the run's snapshot of the databases
  * ({@code LiveTestDatabase}), never the commander's own files.
- * <p>
- * Not staged: {@code hide_hud_overlay}, offered only while the overlay's own process runs.
  */
 final class RoutingWorld {
 
@@ -75,12 +74,13 @@ final class RoutingWorld {
                       {"name":"frameshift_list_power_targets"},{"name":"frameshift_list_routes"},
                       {"name":"frameshift_route_waypoints"},{"name":"frameshift_track_route"},
                       {"name":"frameshift_tactical_hud"},{"name":"frameshift_set_hud_mode"},
-                      {"name":"frameshift_mirror"},{"name":"frameshift_capture_seat_position"}]}""";
+                      {"name":"frameshift_mirror"},{"name":"frameshift_capture_seat_position"},
+                      {"name":"frameshift_scroll"}]}""";
 
     /** The commander's world each staged action needs; an action not named here needs only status flags. */
     private enum Scene {
         FRAMESHIFT_CONNECTED, FRAMESHIFT_PLEDGED, SHIP_BUILDS_LISTED, BUILD_PARTS_LISTED, BUILD_ENGINEERING_PLANNED,
-        ENGINEERS_LISTED, HGE_CANDIDATES_LISTED, HGE_CANDIDATES_CLOSED, POWER_TARGETS_LISTED, ROUTES_LISTED,
+        ENGINEERS_LISTED, LIST_ON_OVERLAY, OVERLAY_SHOWING, HGE_CANDIDATES_LISTED, HGE_CANDIDATES_CLOSED, POWER_TARGETS_LISTED, ROUTES_LISTED,
         BOOKMARKS_LISTED, ALERT_DESTINATION, CONSTRUCTION_SITE, AT_CATALOGUED_BODY, REFUEL_DETOUR_PLANNED,
         DETOUR_UNDER_WAY
     }
@@ -99,6 +99,10 @@ final class RoutingWorld {
             Map.entry("show_frameshift_hud_layout_for_a_minute", Scene.FRAMESHIFT_CONNECTED),
             Map.entry("control_frameshift_mirror", Scene.FRAMESHIFT_CONNECTED),
             Map.entry("capture_frameshift_seat_position", Scene.FRAMESHIFT_CONNECTED),
+            Map.entry("scroll_frameshift_page", Scene.FRAMESHIFT_CONNECTED),
+            Map.entry("scroll_list_or_frameshift_page", Scene.FRAMESHIFT_CONNECTED),
+            Map.entry("hide_hud_overlay", Scene.OVERLAY_SHOWING),
+            Map.entry("move_hud_overlay_to_screen_section", Scene.OVERLAY_SHOWING),
             Map.entry("show_frameshift_power_targets", Scene.FRAMESHIFT_PLEDGED),
             Map.entry("close_ship_builds", Scene.SHIP_BUILDS_LISTED),
             Map.entry("get_parts_for_frameshift_build", Scene.SHIP_BUILDS_LISTED),
@@ -109,8 +113,8 @@ final class RoutingWorld {
             Map.entry("find_trader_for_frameshift_engineering", Scene.BUILD_ENGINEERING_PLANNED),
             Map.entry("close_engineers_list", Scene.ENGINEERS_LISTED),
             Map.entry("navigate_to_engineer", Scene.ENGINEERS_LISTED),
-            Map.entry("next_list_page", Scene.ENGINEERS_LISTED),
-            Map.entry("previous_list_page", Scene.ENGINEERS_LISTED),
+            Map.entry("next_list_page", Scene.LIST_ON_OVERLAY),
+            Map.entry("previous_list_page", Scene.LIST_ON_OVERLAY),
             Map.entry("navigate_to_list_number", Scene.ENGINEERS_LISTED),
             Map.entry("close_hge_candidates", Scene.HGE_CANDIDATES_LISTED),
             Map.entry("navigate_to_hge_candidate", Scene.HGE_CANDIDATES_LISTED),
@@ -187,6 +191,11 @@ final class RoutingWorld {
                         List.of(new BuildEngineeringCard.Trade(MaterialKind.ENCODED,
                                 "6 Core Dynamics Composites → 1 Datamined Wake Exceptions"))));
                 undo.push(() -> BuildEngineeringCard.getInstance().close());
+            }
+            case OVERLAY_SHOWING -> undo.push(OverlayOnScreen.show()::close);
+            case LIST_ON_OVERLAY -> {
+                stage(Scene.OVERLAY_SHOWING, undo);
+                stage(Scene.ENGINEERS_LISTED, undo);
             }
             case ENGINEERS_LISTED -> {
                 EngineersCard.getInstance().show(new EngineersCard.Listed(new FoundEngineers(

@@ -1697,6 +1697,33 @@ class FrameShiftLinkTest {
         }
     }
 
+    // --- Scrolling ---
+
+    private static final String REGISTER_SCROLL = REGISTER_HUD.replace(
+            "{\"name\":\"frameshift_tactical_hud\"}", "{\"name\":\"frameshift_scroll\"}");
+
+    @Test
+    void aScrollSendsTheDirectionAndReadsWhetherThePageMoved() throws Exception {
+        FakePeer peer = new FakePeer();
+        link.onMessage(peer, REGISTER_HUD);
+        assertFalse(link.offersScroll());
+        assertInstanceOf(FrameShiftLink.ScrollResult.Offline.class, link.scroll(FrameShiftLink.ScrollDirection.UP));
+
+        link.onMessage(peer, REGISTER_SCROLL);
+        assertTrue(link.offersScroll());
+        peer.sent.clear();
+        var sent = new java.util.concurrent.atomic.AtomicReference<JsonObject>();
+        var result = answer(peer, () -> link.scroll(FrameShiftLink.ScrollDirection.BOTTOM), "{\"moved\":false}", sent);
+
+        assertEquals("frameshift_scroll", sent.get().get("tool").getAsString());
+        assertEquals("bottom", sent.get().getAsJsonObject("arguments").get("direction").getAsString());
+        assertEquals(new FrameShiftLink.ScrollResult.Done(false), result);
+
+        peer.sent.clear();
+        var unknown = answer(peer, () -> link.scroll(FrameShiftLink.ScrollDirection.UP), "{}", sent);
+        assertEquals("invalid_result", assertInstanceOf(FrameShiftLink.ScrollResult.Refused.class, unknown).code());
+    }
+
     // --- Seat position ---
 
     private static final String REGISTER_SEAT = REGISTER_HUD.replace(

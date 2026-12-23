@@ -79,21 +79,6 @@ class NativeHudOverlayLifecycleTest {
         });
     }
 
-    /**
-     * "Move the overlay" while it is closed: the move is held for the next start and goes after the restore,
-     * because a section names part of the monitor the card was left on, which the restore establishes.
-     */
-    @Test
-    void aMoveWhileClosedFollowsTheRestoreWithTheRememberedSpot() {
-        withLayout(new SystemSession.HudOverlayLayout(
-                0.5, 1.0, 760, 3000, 80, "DESKTOP", "BOTTOM", "", "NORTH_WEST", "nw=3000,80;ne=4400,60"), () -> {
-            NativeHudOverlay overlay = overlay();
-            overlay.moveTo(HudScreenSection.NORTH_EAST);
-            assertEquals(List.of("CFG\trestore=nw\tx=3000\ty=80", "CFG\tmove=ne\tx=4400\ty=60"),
-                    overlay.placementLinesOnStart());
-        });
-    }
-
     @Test
     void aReportedPlacementIsRememberedForItsSection() {
         withLayout(new SystemSession.HudOverlayLayout(

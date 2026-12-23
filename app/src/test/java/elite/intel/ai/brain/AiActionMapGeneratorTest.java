@@ -176,6 +176,8 @@ class AiActionMapGeneratorTest {
             // FrameShift's window in the VR cockpit, and the seat position it is placed from.
             "control_frameshift_mirror",
             "capture_frameshift_seat_position",
+            "scroll_frameshift_page",
+            "scroll_list_or_frameshift_page",
             "find_powerplay_conflict_zone_for_merits",
             "find_pirate_massacre_missions",
             "find_human_technology_broker",

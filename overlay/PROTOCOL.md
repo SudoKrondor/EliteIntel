@@ -142,7 +142,7 @@ A drag ends by classifying the card's centre into a cell and reporting `PLACE`. 
 
 A card with no history opens at the top centre of the primary monitor.
 
-Requests resolve in the next layout pass, once the card's size is known. A `restore` and a `move` that arrive together resolve in that order, so "move the overlay" while it is closed is judged against the monitor the card was last on, not the one the fresh window opened on.
+Requests resolve in the next layout pass, once the card's size is known. A `restore` and a `move` that arrive together resolve in that order, so the move is judged against the monitor the card was last on, not the one the fresh window opened on.
 
 ## Placement in VR
 

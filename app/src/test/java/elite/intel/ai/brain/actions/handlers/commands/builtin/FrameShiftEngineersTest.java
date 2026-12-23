@@ -8,6 +8,7 @@ import elite.intel.integration.FrameShiftLink.FoundEngineers;
 import elite.intel.integration.FrameShiftLinkAccess;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.overlay.EngineersCard;
+import elite.intel.ui.overlay.OverlayOnScreen;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -72,13 +73,17 @@ class FrameShiftEngineersTest {
         EngineersCard.getInstance().show(listed(5, FARSEER, BRANDON));
         assertTrue(navigate.isVisibleForLLM(null));
         assertTrue(close.isVisibleForLLM(null));
-        assertTrue(next.isVisibleForLLM(null));
+        try (OverlayOnScreen ignored = OverlayOnScreen.show()) {
+            assertTrue(next.isVisibleForLLM(null));
+        }
         assertFalse(new NavigateToLocationBookmarkCommand().isVisibleForLLM(null),
                 "the engineer card on screen owns navigate to number");
         assertFalse(new NavigateToHgeCandidateCommand().isVisibleForLLM(null));
 
         assertNull(close.execute(null, ""));
-        assertFalse(next.isVisibleForLLM(null));
+        try (OverlayOnScreen ignored = OverlayOnScreen.show()) {
+            assertFalse(next.isVisibleForLLM(null));
+        }
         assertTrue(navigate.isVisibleForLLM(null), "closing keeps the numbers");
         assertTrue(new NavigateToLocationBookmarkCommand().isVisibleForLLM(null));
     }

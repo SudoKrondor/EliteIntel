@@ -12,6 +12,7 @@ import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.overlay.EngineersCard;
 import elite.intel.ui.overlay.PowerTargetsCard;
+import elite.intel.ui.overlay.OverlayOnScreen;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -89,13 +90,17 @@ class FrameShiftPowerTargetsTest {
 
         PowerTargetsCard.getInstance().show(listed(2, DIAGUANDRI, SOL));
         assertTrue(navigate.isVisibleForLLM(null));
-        assertTrue(next.isVisibleForLLM(null));
+        try (OverlayOnScreen ignored = OverlayOnScreen.show()) {
+            assertTrue(next.isVisibleForLLM(null));
+        }
         assertFalse(new NavigateToEngineerCommand().isVisibleForLLM(null));
         assertFalse(new NavigateToLocationBookmarkCommand().isVisibleForLLM(null),
                 "the target card on screen owns navigate to number");
 
         assertNull(close.execute(null, ""));
-        assertFalse(next.isVisibleForLLM(null));
+        try (OverlayOnScreen ignored = OverlayOnScreen.show()) {
+            assertFalse(next.isVisibleForLLM(null));
+        }
         assertTrue(navigate.isVisibleForLLM(null), "closing keeps the numbers");
         assertTrue(new NavigateToLocationBookmarkCommand().isVisibleForLLM(null));
 
