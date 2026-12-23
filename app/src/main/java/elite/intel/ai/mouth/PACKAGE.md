@@ -222,6 +222,18 @@ What differs:
   hyphen at either end. The number words of a sector or letter code lose their hyphens with the rest ("thirty
   four"). Those the number passes after them write keep theirs ("eighty-five"): Supertonic has always read those
   right.
+- **Scale and length abbreviations are said in words** (`SpokenAbbreviations`, after the hyphens are resolved and
+  before the number passes), because the voice spells them ("млн" heard as "эм эл эн", "m" as "em"). A scale -
+  `k`, `M`, `B`, `bn` and each language's own (`Mio.`, `mln`, `млн`, `млрд`, `тыс.`, `mil millones`, `mi`), or the
+  full word after digits (`6,7 миллиона`) - is multiplied out, so "6,7 млн кредитов" becomes 6700000 and is said
+  "шесть миллионов семьсот тысяч кредитов" rather than as a fraction; the number passes inflect it. A single
+  letter is a scale only run into its number (`6.7M`, `500k`) or before a credit word, and `m` and `K` only before
+  one: "Wolf 359 B" is a star, "5778 K" a temperature, "300 m" a distance. A dotted scale the sentence goes on from
+  ("млн. кредитов", "Mio. Credits") does not end the sentence (`SENTENCE_BOUNDARY`). A length - `m`, `km`, `Ls`,
+  `ly`, and `м`, `км` - becomes its word in the right plural, the whole count spelled to agree with it
+  (`NumberWords.ofCount`: "двадцать одна световая секунда", "un kilómetro", "eine Lichtsekunde"); a signed or
+  fractional count is left to the number passes. The `m` of a duration ("3h 20m") is left alone. Italian's `h`,
+  `min` and `s` stay in its own pass.
 - **"°C" is said in words** in the voice's language ("degrees Celsius", "Grad Celsius", "по Цельсию"), so "-211°C"
   is no longer "minus two hundred eleven see". Any other degree sign is dropped.
 - **Russian gets its stress

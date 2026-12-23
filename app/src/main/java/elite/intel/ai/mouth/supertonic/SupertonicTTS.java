@@ -33,8 +33,10 @@ import java.util.function.Consumer;
  */
 public class SupertonicTTS extends SherpaOnnxTTS {
 
-    // WHY not after "Mk.": the split runs before the normalizer, which must see "Cobra Mk. III" whole to read the mark.
-    static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)\\s+(?=\\S)";
+    // WHY not after "Mk.", nor after a scale's dot that the sentence goes on from ("6,7 млн. кредитов"): the split runs
+    // before the normalizer, which must see "Cobra Mk. III" whole to read the mark, and the amount whole to say it.
+    static final String SENTENCE_BOUNDARY = "(?<=[.!?])(?<!(?iu:mk|мк)\\.)(?!" + SpokenAbbreviations.SCALE_DOT_CONTINUES
+            + ")\\s+(?=\\S)";
     private static final int NUM_STEPS = 10;
     private static final float SPEED_MULTIPLIER = 0.85f;
     /**

@@ -34,7 +34,7 @@ public interface GameSessionDao {
                                                              overlayColors, overlaySection, overlaySectionPoints, uiTheme,
                                                              wakeWord, sleepWord, bypassWord,
                                                              mainWindowX, mainWindowY, mainWindowWidth, mainWindowHeight,
-                                                             mainWindowMaximized
+                                                             mainWindowMaximized, headphonesMode
                                                 )
                                   VALUES (1, :googleVoice,
                                                       :rmsThresholdHigh,
@@ -55,7 +55,7 @@ public interface GameSessionDao {
                                                       :overlayColors, :overlaySection, :overlaySectionPoints, :uiTheme,
                                                       :wakeWord, :sleepWord, :bypassWord,
                                                       :mainWindowX, :mainWindowY, :mainWindowWidth, :mainWindowHeight,
-                                                      :mainWindowMaximized
+                                                      :mainWindowMaximized, :headphonesMode
                                           )
             """)
     void save(@BindBean GameSessionDao.GameSession data);
@@ -126,6 +126,7 @@ public interface GameSessionDao {
             session.setMainWindowWidth(rs.getInt("mainWindowWidth"));
             session.setMainWindowHeight(rs.getInt("mainWindowHeight"));
             session.setMainWindowMaximized(rs.getBoolean("mainWindowMaximized"));
+            session.setHeadphonesMode(rs.getBoolean("headphonesMode"));
             return session;
         }
     }
@@ -225,6 +226,11 @@ public interface GameSessionDao {
         private int mainWindowWidth;
         private int mainWindowHeight;
         private boolean mainWindowMaximized;
+        /**
+         * Hands-free, anything transcribed over VEGA or the radio interrupts her and goes on as an order. Safe only
+         * on headphones: on speakers the microphone hears her own voice.
+         */
+        private boolean headphonesMode;
 
 
         /**
@@ -645,6 +651,14 @@ public interface GameSessionDao {
 
         public void setMainWindowMaximized(boolean mainWindowMaximized) {
             this.mainWindowMaximized = mainWindowMaximized;
+        }
+
+        public boolean isHeadphonesMode() {
+            return headphonesMode;
+        }
+
+        public void setHeadphonesMode(boolean headphonesMode) {
+            this.headphonesMode = headphonesMode;
         }
 
         public void setOverlayVrPosition(String overlayVrPosition) {

@@ -151,4 +151,16 @@ class DisplayNumeralsTest {
         assertEquals("", DisplayNumerals.digits("", Language.EN));
         assertEquals("ok", DisplayNumerals.digits("ok", Language.EN));
     }
+
+    /**
+     * The model puts a number in the case its sentence needs. The report: the genitive "ста" was not read, and the
+     * line showed "около ста 63 000 000 кредитов" (Krondor, 2026-12-22).
+     */
+    @Test
+    void readsARussianNumberInAnyCase() {
+        assertEquals("около " + LocalizedNumbers.grouped(163_000_000L, Language.RU) + " кредитов",
+                DisplayNumerals.digits("около ста шестидесяти трех миллионов кредитов", Language.RU));
+        assertEquals("до " + LocalizedNumbers.grouped(220, Language.RU) + " световых секунд",
+                DisplayNumerals.digits("до двухсот двадцати световых секунд", Language.RU));
+    }
 }

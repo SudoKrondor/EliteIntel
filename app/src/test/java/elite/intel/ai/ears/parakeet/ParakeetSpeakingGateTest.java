@@ -88,6 +88,54 @@ class ParakeetSpeakingGateTest {
         assertFalse(recorder.has(UserInputEvent.class));
     }
 
+    @Test
+    void withoutHeadphonesModeAHandsFreeCaptureOverPlaybackOnlyInterrupts() {
+        assertTrue(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(true, MicrophoneGate.OPEN_HANDS_FREE, false));
+    }
+
+    @Test
+    void headphonesModeLetsAHandsFreeCaptureOverPlaybackThroughAsAnOrder() {
+        assertFalse(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(true, MicrophoneGate.OPEN_HANDS_FREE, true));
+    }
+
+    @Test
+    void headphonesModeDoesNotWakeASleepingVegaOverPlayback() {
+        assertTrue(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(true, MicrophoneGate.CLOSED_ASLEEP, true));
+    }
+
+    @Test
+    void headphonesModeDoesNotLetThroughACaptureMadeWithPushToTalkReleased() {
+        assertTrue(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(true, MicrophoneGate.CLOSED_PUSH_TO_TALK, true));
+    }
+
+    @Test
+    void aCaptureNotHeardOverPlaybackOrHeldOnTheButtonIsNeverHeldBack() {
+        assertFalse(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(false, MicrophoneGate.OPEN_HANDS_FREE, false));
+        assertFalse(ParakeetSTTImpl.admitsOnlyTheInterruptPhrase(true, MicrophoneGate.OPEN_PUSH_TO_TALK, false));
+    }
+
+    @Test
+    void inHeadphonesModeAnOrderSaidOverHerStopsHerAndIsCarriedOut() throws Exception {
+        routeHandsFree("plot route home");
+
+        assertTrue(recorder.has(BargeInEvent.class));
+        assertTrue(recorder.has(UserInputEvent.class));
+    }
+
+    @Test
+    void inHeadphonesModeABareInterruptPhraseSaidOverHerOnlyStopsHer() throws Exception {
+        routeHandsFree(AiActionLocalizations.phrasesForAction(InterruptCommand.ID).getFirst());
+
+        assertTrue(recorder.has(BargeInEvent.class));
+        assertFalse(recorder.has(UserInputEvent.class), "a bare interrupt is not an order");
+    }
+
+    private void routeHandsFree(String transcript) throws Exception {
+        Method method = ParakeetSTTImpl.class.getDeclaredMethod("routeHandsFree", String.class);
+        method.setAccessible(true);
+        method.invoke(stt, transcript);
+    }
+
     private void admitInterruptOnly(String transcript, MicrophoneGate decision) throws Exception {
         Method method = ParakeetSTTImpl.class.getDeclaredMethod("admitInterruptOnly", String.class, MicrophoneGate.class);
         method.setAccessible(true);

@@ -60,7 +60,8 @@ public class AiTabPanel extends JPanel {
      */
     private static final Path APP_LOG_FILE = Path.of("logs", "elite-intel.log");
 
-    private JButton sleepWakeButton;
+    // HudButton, not JButton: each beckons (breathes) while it is the thing the commander needs to press.
+    private HudButton sleepWakeButton;
     private JButton hudOverlayButton;
     private JButton hudOverlaySettingsButton;
     /**
@@ -69,7 +70,7 @@ public class AiTabPanel extends JPanel {
     private boolean hudOverlayVisible;
     private final HudOverlayPresence hudOverlay = HudOverlayPresence.getInstance();
 
-    private JButton startStopServicesButton;
+    private HudButton startStopServicesButton;
     private JButton recalibrateAudioButton;
     private JButton audioDevicesButton;
     private HudUpdateButton updateAppButton;
@@ -139,7 +140,7 @@ public class AiTabPanel extends JPanel {
         setBorder(hudScreenBorder());
 
         // --- Controls wired up, placed in right sidebar SHORTCUTS ---
-        startStopServicesButton = makeButtonSubtle(getText("button.startServices"));
+        startStopServicesButton = new HudButton(getText("button.startServices"), false);
         startStopServicesButton.addActionListener(e -> {
             UiBus.publish(new ToggleServicesEvent(!isServiceRunning.get()));
             startStopServicesButton.setEnabled(false);
@@ -147,7 +148,7 @@ public class AiTabPanel extends JPanel {
 
         // Asks; does not write. AppController persists the setting and announces the result, which is what
         // moves this button's label - so the label is right whoever flipped the gate.
-        sleepWakeButton = makeButtonSubtle(sleepWakeText());
+        sleepWakeButton = new HudButton(sleepWakeText(), false);
         sleepWakeButton.setToolTipText(getText("ai.action.sleepWake.tooltip"));
         sleepWakeButton.addActionListener(e -> UiBus.publish(new ToggleSleepWakeEvent(!sleeping)));
         sleepWakeButton.setEnabled(false);
@@ -498,7 +499,7 @@ public class AiTabPanel extends JPanel {
 
     public void initData(boolean sleepingModeOn, ServicesStateEvent.State serviceState) {
         this.sleeping = sleepingModeOn;
-        sleepWakeButton.setText(sleepWakeText());
+        showSleepWake();
         applyServiceState(serviceState);
     }
 
@@ -550,6 +551,8 @@ public class AiTabPanel extends JPanel {
         isServiceRunning.set(running);
         startStopServicesButton.setText(running ? getText("button.stopServices") : getText("button.startServices"));
         startStopServicesButton.setEnabled(!transitioning);
+        // Stopped is the one state where nothing works until the commander presses it.
+        startStopServicesButton.setBeckoning(state == ServicesStateEvent.State.STOPPED);
         recalibrateAudioButton.setEnabled(running && !audioCalibrationRunning);
         // Sleep/Wake gates the hands-free microphone. Under push-to-talk the mapped button already does that,
         // so there is nothing left for it to gate and it is offered as disabled rather than as a lie.
@@ -612,7 +615,7 @@ public class AiTabPanel extends JPanel {
     public void onSleepWakeStateChanged(SleepWakeStateChangedEvent event) {
         SwingUtilities.invokeLater(() -> {
             sleeping = event.sleeping();
-            sleepWakeButton.setText(sleepWakeText());
+            showSleepWake();
             refreshSttBadge();
         });
     }
@@ -766,6 +769,16 @@ public class AiTabPanel extends JPanel {
     public void onCustomCommandsSummaryChanged(CustomCommandsSummaryChangedEvent event) {
         SwingUtilities.invokeLater(() ->
                 commandsBadge.setValue(getText("hud.commands.summary", event.count()), StatusBadge.State.INFO));
+    }
+
+    /**
+     * Shows the gate on its button: the label offers the other state, and Wake Up beckons while VEGA sleeps. It
+     * glows only while enabled, so it stays still with the services off (Start Services beckons then) and under
+     * push-to-talk.
+     */
+    private void showSleepWake() {
+        sleepWakeButton.setText(sleepWakeText());
+        sleepWakeButton.setBeckoning(sleeping);
     }
 
     private String sleepWakeText() {

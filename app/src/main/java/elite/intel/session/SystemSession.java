@@ -658,6 +658,23 @@ public class SystemSession {
         });
     }
 
+    /**
+     * Headphones mode: hands-free, anything transcribed while VEGA or the radio is speaking stops her and goes on as
+     * an order, as it does under push-to-talk. Off, only the exact interrupt phrase is heard over her.
+     */
+    public boolean isHeadphonesMode() {
+        return Database.withDao(GameSessionDao.class, dao -> dao.get().isHeadphonesMode());
+    }
+
+    public void setHeadphonesMode(boolean on) {
+        Database.withDao(GameSessionDao.class, dao -> {
+            GameSessionDao.GameSession session = dao.get();
+            session.setHeadphonesMode(on);
+            dao.save(session);
+            return null;
+        });
+    }
+
     public int getNoiseReductionStrength() {
         return Database.withDao(GameSessionDao.class, dao -> dao.get().getNoiseReductionStrength());
     }

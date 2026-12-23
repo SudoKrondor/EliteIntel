@@ -25,4 +25,18 @@ class SupertonicTTSTest {
         assertArrayEquals(new String[]{"Jump range 3.4 light years.", "Fuel at 12.5 tons."},
                 "Jump range 3.4 light years. Fuel at 12.5 tons.".split(SupertonicTTS.SENTENCE_BOUNDARY));
     }
+
+    @Test
+    void keepsAScaleAbbreviatedWithADotInOneSentence() {
+        assertArrayEquals(new String[]{"На счету 6,7 млн. кредитов.", "Готово."},
+                "На счету 6,7 млн. кредитов. Готово.".split(SupertonicTTS.SENTENCE_BOUNDARY));
+        assertArrayEquals(new String[]{"Kontostand 6,7 Mio. Credits.", "Fertig."},
+                "Kontostand 6,7 Mio. Credits. Fertig.".split(SupertonicTTS.SENTENCE_BOUNDARY));
+    }
+
+    @Test
+    void stillEndsASentenceOnAScaleAbbreviation() {
+        assertArrayEquals(new String[]{"Стоимость 6,7 млн.", "Готово."},
+                "Стоимость 6,7 млн. Готово.".split(SupertonicTTS.SENTENCE_BOUNDARY));
+    }
 }

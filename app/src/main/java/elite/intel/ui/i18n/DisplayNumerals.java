@@ -78,6 +78,11 @@ public final class DisplayNumerals {
      * Values whose spelling covers every word a number can start with: the units and teens, the tens, each
      * scale word, and a negative for languages that lead with their word for minus.
      */
+    /**
+     * The rule sets whose spellings a stem is learned from: every case and gender of the cardinal numbers.
+     */
+    private static final String CARDINAL_RULE_SETS = "%spellout-cardinal";
+
     private static final long[] STEM_SEEDS = {
             -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
             20, 30, 40, 50, 60, 70, 80, 90, 100, 1_000, 1_000_000, 1_000_000_000L};
@@ -139,17 +144,35 @@ public final class DisplayNumerals {
         return numberStems(language).contains(text.substring(start, end).toLowerCase(Locale.ROOT));
     }
 
+    /**
+     * WHY every cardinal rule set and not only the plain one: a number takes the case of the sentence in Russian
+     * and Ukrainian, and the model writes "около ста шестидесяти трех миллионов". ICU parses that genitive, but a
+     * stem learned from "сто" alone turned "ста" away, and the line read "ста 63 000 000" (Krondor, 2026-12-22).
+     */
     private static Set<String> numberStems(Language language) {
         return NUMBER_STEMS.computeIfAbsent(language, key -> {
             Set<String> stems = new HashSet<>();
             for (long seed : STEM_SEEDS) {
-                String spelled = NumberWords.of(seed, key).toLowerCase(Locale.ROOT);
-                int end = 0;
-                while (end < spelled.length() && end < STEM && Character.isLetter(spelled.charAt(end))) end++;
-                if (end > 0) stems.add(spelled.substring(0, end));
+                addStem(stems, NumberWords.of(seed, key));
+            }
+            RuleBasedNumberFormat reader = readerFor(key);
+            synchronized (reader) {
+                for (String ruleSet : reader.getRuleSetNames()) {
+                    if (!ruleSet.startsWith(CARDINAL_RULE_SETS)) continue;
+                    for (long seed : STEM_SEEDS) {
+                        addStem(stems, reader.format(seed, ruleSet));
+                    }
+                }
             }
             return Set.copyOf(stems);
         });
+    }
+
+    private static void addStem(Set<String> stems, String spelledNumber) {
+        String spelled = spelledNumber.toLowerCase(Locale.ROOT);
+        int end = 0;
+        while (end < spelled.length() && end < STEM && Character.isLetter(spelled.charAt(end))) end++;
+        if (end > 0) stems.add(spelled.substring(0, end));
     }
 
     private static Figure readFigureAt(String text, int start, RuleBasedNumberFormat reader) {
