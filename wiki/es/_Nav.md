@@ -25,6 +25,7 @@ UI-HUD-Overlay: Overlay HUD
 Mobile-HUD: App de HUD para el teléfono
 installing-local-llms: Elegir tu LLM
 cloud-llm-options: LLM en la nube
+LLM-Bridge: Puente LLM (experimental)
 Install-LM-Studio-Linux: LM Studio  Linux
 Install-LM-Studio-Windows: LM Studio  Windows
 AMD-RX-7800XT-LLM-Setup: AMD RX Series

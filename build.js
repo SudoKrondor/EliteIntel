@@ -95,8 +95,9 @@ const SECTIONS = [
         ['FrameShift-Saved-Places', 'sub'],
     ] },
     { key: 'lab', title: nav => nav.section_lab, landing: 'installing-local-llms', pages: [
-        ['installing-local-llms'], ['cloud-llm-options', 'sub'], ['Install-LM-Studio-Linux', 'sub'],
-        ['Install-LM-Studio-Windows', 'sub'], ['AMD-RX-7800XT-LLM-Setup', 'sub'], ['LM-Studio-Ubuntu-Server', 'sub'],
+        ['installing-local-llms'], ['cloud-llm-options', 'sub'], ['LLM-Bridge', 'sub'],
+        ['Install-LM-Studio-Linux', 'sub'], ['Install-LM-Studio-Windows', 'sub'], ['AMD-RX-7800XT-LLM-Setup', 'sub'],
+        ['LM-Studio-Ubuntu-Server', 'sub'],
     ] },
     { key: 'how', title: nav => nav.section_howdoi, landing: 'General-Operation', pages: [
         ['General-Operation'], ['AllCommands'], ['Obscure-System-Commands'], ['Custom-Commands'],
@@ -319,6 +320,7 @@ const DEFAULT_NAV = {
     'Mobile-HUD-Privacy':              'Phone HUD Privacy',
     'installing-local-llms':           'Choose your LLM',
     'cloud-llm-options':               'Cloud LLM',
+    'LLM-Bridge':                      'LLM Bridge (experimental)',
     'Install-LM-Studio-Linux':         'LM Studio  Linux',
     'Install-LM-Studio-Windows':       'LM Studio  Windows',
     'AMD-RX-7800XT-LLM-Setup':         'AMD RX Series',
