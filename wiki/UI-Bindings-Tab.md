@@ -6,6 +6,8 @@ pedals. It looks after all the files behind them — your `.binds` files, the pr
 which one loads, and the `DeviceMappings.xml` and `.buttonMap` files that name your controllers and
 label their buttons.
 
+[[youtube:sdKRuFqMiOQ]]
+
 It has a tab of its own, **BindForge**, with four sub-tabs and one bar above them:
 
 | Part | What it is for |

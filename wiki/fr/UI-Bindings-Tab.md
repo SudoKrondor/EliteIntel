@@ -6,6 +6,8 @@ palonniers. Il s'occupe de tous les fichiers qui se trouvent derrière : vos fic
 preset qui indique lequel est chargé, ainsi que les fichiers `DeviceMappings.xml` et `.buttonMap` qui nomment
 vos contrôleurs et libellent leurs boutons.
 
+[[youtube:sdKRuFqMiOQ]]
+
 Il a son propre onglet, **BindForge**, avec quatre sous-onglets et une barre au-dessus d'eux :
 
 | Partie | À quoi elle sert |

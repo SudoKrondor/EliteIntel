@@ -6,6 +6,8 @@ pedales. Se ocupa de todos los archivos que hay detrás: tus archivos `.binds`, 
 indica cuál se carga, y los archivos `DeviceMappings.xml` y `.buttonMap`, que dan nombre a tus mandos y
 etiquetan sus botones.
 
+[[youtube:sdKRuFqMiOQ]]
+
 Tiene su propia pestaña, **BindForge**, con cuatro subpestañas y una barra encima de ellas:
 
 | Parte | Para qué sirve |

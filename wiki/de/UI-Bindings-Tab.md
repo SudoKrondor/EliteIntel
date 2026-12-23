@@ -6,6 +6,8 @@ HOTAS und Pedale. Es kümmert sich um alle Dateien dahinter — deine `.binds`-D
 die festlegt, welche davon geladen wird, sowie die Dateien `DeviceMappings.xml` und `.buttonMap`, die
 deine Controller benennen und ihre Tasten beschriften.
 
+[[youtube:sdKRuFqMiOQ]]
+
 Es hat einen eigenen Reiter, **BindForge**, mit vier Unterreitern und darüber einer Leiste:
 
 | Teil | Wofür |
