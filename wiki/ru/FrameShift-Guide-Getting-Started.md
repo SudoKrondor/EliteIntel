@@ -19,7 +19,7 @@
   запустите его (некоторым дистрибутивам для AppImage нужен FUSE). FrameShift Command нужны WebKitGTK 4.1 и GTK 3;
   пакеты DEB и RPM подтягивают их сами.
 
-**Видеоуроки:** Dominik готовит серию видеоуроков по FrameShift Command на своём YouTube-канале: **[youtube.com/@Hajdek-M8](https://www.youtube.com/@Hajdek-M8)**.
+[[youtube:1-xtENIbxQE]]
 
 ---
 

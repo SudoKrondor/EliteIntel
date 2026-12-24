@@ -19,7 +19,7 @@ Download FrameShift Command from Dominik's releases page:
   start it (some distributions need FUSE for AppImages). FrameShift Command needs WebKitGTK 4.1 and GTK 3; the DEB
   and RPM pull them in.
 
-**Video guides:** Dominik is making a how-to video series for FrameShift Command on his YouTube channel, **[youtube.com/@Hajdek-M8](https://www.youtube.com/@Hajdek-M8)**.
+[[youtube:1-xtENIbxQE]]
 
 ---
 
