@@ -123,7 +123,7 @@ public final class NavigateToTradeStopCommand implements IntelCommand {
             }
         }
 
-        reminderManager.setReminder(reminder, reminderSystem);
+        reminderManager.setTradeReminder(reminder, reminderSystem);
         return message;
     }
 }

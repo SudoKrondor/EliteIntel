@@ -192,7 +192,8 @@ public class MarketSellEventSubscriber {
                 TradeRouteManager.getInstance().getNextStop();
 
         if (nextStop == null) {
-            reminderManager.clear();
+            // Only the trade's own errand: this runs after any sale, and an errand from a search is not finished by one.
+            reminderManager.clearTradeReminder();
             return;
         }
 
@@ -222,7 +223,7 @@ public class MarketSellEventSubscriber {
         }
 
         EventNarrator.say(CrewStation.LOGISTICS, tradeMessage);
-        reminderManager.setReminder(reminder, reminderSystem);
+        reminderManager.setTradeReminder(reminder, reminderSystem);
     }
 
     public record Reminder(Integer legNumber, TradeStopDto stopInfo,

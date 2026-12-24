@@ -15,8 +15,8 @@ import java.util.List;
 
 /**
  * Always-on fact source for the errand the commander is on: the standing reminder, which is the app's own record of
- * why this trip is happening. It is set by the commands that plan a trip (a trade route, a broker or trader search)
- * as well as by the commander directly, so it answers "what are we doing here" without the model having to ask for
+ * why this trip is happening. It is set by the commands that plan a trip (a trade route, a broker or trader search),
+ * so it answers "what are we doing here" without the model having to ask for
  * it - the same errand the HUD's route card and {@code query_reminder} report, so the three cannot disagree.
  * <p>
  * Ambient for a commander turn rather than gated on a subject, because an objective is context for every turn and
@@ -32,8 +32,12 @@ import java.util.List;
  * is an objective at all.
  * <p>
  * The errand counts as current while the commander is in its system or has a route plotted to it, and a reminder
- * that names no system is always current because there is no place for it to be stale about. Otherwise this source
- * stays silent, and {@code query_reminder} still reports the standing errand when the commander asks for it.
+ * that names no system is always current because there is no place for it to be stale about. Otherwise the errand is
+ * left out, and {@code query_reminder} still reports it when the commander asks for it.
+ *
+ * <h2>The commander's own reminder</h2>
+ * What the commander asked to be reminded of is a line of its own beside the errand. It is about no place, so it is
+ * given until it is replaced or cleared.
  */
 @RegisterMemoryFactSource
 public final class ObjectiveFactSource implements MemoryFactSource {
@@ -60,21 +64,36 @@ public final class ObjectiveFactSource implements MemoryFactSource {
 
     @Override
     public List<String> factsFor(MemoryFactContext context) {
+        List<String> facts = new ArrayList<>(2);
+        String errand = errandAhead();
+        if (!errand.isBlank()) {
+            facts.add(errand);
+        }
+        String note = FactLine.value(ReminderManager.getInstance().getNote());
+        if (note != null) {
+            facts.add(FactLine.capped("reminder the commander set", List.of(note)));
+        }
+        return facts;
+    }
+
+    /**
+     * The errand's line, or empty when there is none or it has been left behind.
+     */
+    private static String errandAhead() {
         Reminder reminder = ReminderManager.getInstance().getReminder();
         if (reminder == null) {
-            return List.of();
+            return "";
         }
         if (!isAhead(FactLine.value(reminder.getStarSystem()),
                 PlayerSession.getInstance().currentStarSystem(),
                 ShipRouteManager.getInstance().getDestination())) {
-            return List.of();
+            return "";
         }
-        String fact = format(
+        return format(
                 FactLine.value(reminder.getStarSystem()),
                 FactLine.value(reminder.getStationName()),
                 ReminderContact.parseOrNull(reminder.getContact()),
                 FactLine.value(reminder.getReminder()));
-        return fact.isBlank() ? List.of() : List.of(fact);
     }
 
     /**
