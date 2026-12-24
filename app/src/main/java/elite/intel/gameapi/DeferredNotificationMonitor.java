@@ -1,7 +1,9 @@
 package elite.intel.gameapi;
 
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
+import elite.intel.announcements.Announcement;
 import elite.intel.db.dao.DeferredNotificationDao;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.DeferredNotificationManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.ui.controller.ManagedService;
@@ -55,11 +57,7 @@ public class DeferredNotificationMonitor implements Runnable, ManagedService {
 
     @Override public void run() {
         while (isRunning) {
-            List<DeferredNotificationDao.DeferredNotification> list = manager.get();
-            for (DeferredNotificationDao.DeferredNotification notification : list) {
-                GameEventBus.publish(new MissionCriticalAnnouncementEvent(notification.getNotification()));
-                manager.delete(notification);
-            }
+            speakDue();
             try {
                 //noinspection BusyWait
                 Thread.sleep(5 * 1000);
@@ -67,6 +65,19 @@ public class DeferredNotificationMonitor implements Runnable, ManagedService {
                 Thread.currentThread().interrupt();
                 break;
             }
+        }
+    }
+
+    /**
+     * Speaks the lines that have fallen due, or drops them unspoken while carrier jumps are not announced: every
+     * deferred line is about one (see {@link DeferredNotificationManager#scheduleNotification}).
+     */
+    void speakDue() {
+        for (DeferredNotificationDao.DeferredNotification notification : manager.get()) {
+            if (AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) {
+                GameEventBus.publish(new MissionCriticalAnnouncementEvent(notification.getNotification()));
+            }
+            manager.delete(notification);
         }
     }
 }

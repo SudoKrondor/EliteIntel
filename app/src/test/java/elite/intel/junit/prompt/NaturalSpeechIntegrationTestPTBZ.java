@@ -2700,19 +2700,6 @@ public class NaturalSpeechIntegrationTestPTBZ {
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
-    @Order(478)
-    @MethodSource
-    void toggleRadarAnnouncements(String input) throws InterruptedException {
-        assertRouted(input, ToggleRadarAnnouncementsCommand.ID);
-    }
-
-    static Stream<String> toggleRadarAnnouncements() {
-        return Stream.of("anúncios do radar desligados",
-                "liga os anúncios de contatos no radar",
-                "para de anunciar os contatos do radar");
-    }
-
-    @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(479)
     @MethodSource
     void toggleRadio(String input) throws InterruptedException {

@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonObject;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.announcements.Announcement;
 import elite.intel.db.dao.NeutronStarRouteDao;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.util.Database;
 import elite.intel.eventbus.GameEventBus;
@@ -63,6 +65,7 @@ class JetConeBoostSubscriberTest {
     void tidyUp() {
         GameEventBus.unregister(speech);
         GlobalSettingsManager.getInstance().setAutoPlotNextNeutronJump(false);
+        AnnouncementManager.getInstance().setOn(Announcement.NEUTRON_BOOST, true);
         clearRoute();
     }
 
@@ -86,6 +89,17 @@ class JetConeBoostSubscriberTest {
 
         assertTrue(speech.spoken.getFirst().toLowerCase().contains("cone"),
                 "a map opening with no warning leaves the commander cooking in the cone: " + speech.spoken);
+    }
+
+    @Test
+    void withItsAnnouncementOffTheWaypointIsStillPlottedSilently() {
+        AnnouncementManager.getInstance().setOn(Announcement.NEUTRON_BOOST, false);
+        saveRoute("Colonia");
+
+        subscriber.onJetConeBoost(boost());
+
+        assertEquals(List.of("Colonia"), plotted, "the switch is over the voice, not over the plotting");
+        assertTrue(speech.spoken.isEmpty(), speech.spoken.toString());
     }
 
     @Test

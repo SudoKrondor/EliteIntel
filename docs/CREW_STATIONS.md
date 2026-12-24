@@ -137,6 +137,10 @@ nobody picked.
 The station is decided **in code, from what is being said**, never by the LLM. A 4B model would get it wrong, and it
 would cost tokens on every turn.
 
+**Whether** a line is spoken is a separate question with a separate answer: the switches on Commander → Announcements
+(`AnnouncementManager`), one set for every ship, crew or not. An officer's Remarks are not among them. They stay per
+ship, in the crew editor.
+
 ### Commands and queries
 
 Every `@RegisterCommand` and `@RegisterQuery` declares its station, for example a `station` attribute on the

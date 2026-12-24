@@ -2,9 +2,13 @@ package elite.intel.ui.screen;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.RadioVoicing;
+import elite.intel.announcements.Announcement;
+import elite.intel.announcements.AnnouncementGroup;
 import elite.intel.bindforge.rules.KeyAccess;
 import elite.intel.db.dao.ShipDao;
 import elite.intel.db.dao.ShipSettingsDao;
+import elite.intel.db.managers.AnnouncementManager;
+import elite.intel.db.managers.FoldedGroupsManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.ShipLoadoutManager;
 import elite.intel.db.managers.ShipManager;
@@ -293,49 +297,83 @@ public class CommanderTabPanel extends JPanel {
         mgr.setUseFsdToggle(on);
     }
 
-    /**
-     * Every spoken-announcement toggle, in one place.
-     * <p>
-     * The standalone ones are backed by {@link PlayerSession} and are the categories the
-     * {@code toggle_all_announcements} voice command flips, which is why {@link #initData()} refreshes the
-     * page: a voice command may have changed one while the tab was not visible.
-     * <p>
-     * The route announcements are a tree, and the tree is the code's: {@code StartJumpSubscriber} and
-     * {@code JumpCompletedSubscriber} say nothing at all while the route toggle is off, whatever the
-     * {@link GlobalSettingsManager} switches under it say, and the fuel-star clause is only ever spoken as
-     * part of the remaining-jumps line. A dependent listed here that the subscribers did not honour would
-     * be shown greyed out while still speaking.
-     */
     private ToggleTreePanel buildAnnouncementsPanel() {
-        GlobalSettingsManager mgr = GlobalSettingsManager.getInstance();
-        announcementsPanel = new ToggleTreePanel(List.of(
-                SettingToggle.of("announcements.discovery",
-                        playerSession::isDiscoveryAnnouncementOn, playerSession::setDiscoveryAnnouncementOn),
-                SettingToggle.of("announcements.planetaryApproach",
-                        playerSession::isPlanetaryApproachAnnouncementOn, playerSession::setPlanetaryApproachAnnouncementOn),
-                SettingToggle.of("announcements.radarContact",
-                        playerSession::isRadarContactAnnouncementOn, playerSession::setRadarContactAnnouncementOn),
-                SettingToggle.of("announcements.mining",
-                        playerSession::isMiningAnnouncementOn, playerSession::setMiningAnnouncementOn),
-                SettingToggle.of("announcements.cargoScoopPickup",
-                        playerSession::isCargoScoopPickupAnnouncementOn, playerSession::setCargoScoopPickupAnnouncementOn),
-                SettingToggle.of("announcements.navigation",
-                        playerSession::isNavigationAnnouncementOn, playerSession::setNavigationAnnouncementOn),
-                SettingToggle.of("announcements.radioTransmissions",
-                        playerSession::isRadioTransmissionOn, playerSession::setRadioTransmissionOn,
-                        SettingToggle.of("announcements.aiRespondsToPirateScan",
-                                mgr::getAiRespondsToPirateScan, mgr::setAiRespondsToPirateScan)),
-                SettingToggle.of("announcements.aiBountyKillGloat",
-                        mgr::getAiBountyKillGloat, mgr::setAiBountyKillGloat),
-                SettingToggle.of("announcements.route",
-                        playerSession::isRouteAnnouncementOn, playerSession::setRouteAnnouncementOn,
-                        SettingToggle.of("automation.announceJumpRoute", mgr::getAnnounceJumpRoute, mgr::setAnnounceJumpRoute),
-                        SettingToggle.of("automation.announceJumpTraffic", mgr::getAnnounceJumpTraffic, mgr::setAnnounceJumpTraffic),
-                        SettingToggle.of("automation.announceJumpDeaths", mgr::getAnnounceJumpDeaths, mgr::setAnnounceJumpDeaths),
-                        SettingToggle.of("automation.announceArrival", mgr::getAnnounceArrival, mgr::setAnnounceArrival),
-                        SettingToggle.of("automation.announceRemainingJumps", mgr::getAnnounceRemainingJumps, mgr::setAnnounceRemainingJumps,
-                                SettingToggle.of("automation.announceFuelAvailable", mgr::getAnnounceFuelAvailable, mgr::setAnnounceFuelAvailable)))));
+        FoldedGroupsManager folded = FoldedGroupsManager.getInstance();
+        announcementsPanel = new ToggleTreePanel(announcementToggles(),
+                new ToggleTreePanel.Folding(folded::isFolded, folded::setFolded));
         return announcementsPanel;
+    }
+
+    /**
+     * Every spoken-announcement toggle, in one place, grouped by what the line is about. The groups are the same
+     * whether or not a ship has a crew: they follow the announcement, not the voice.
+     * <p>
+     * Every group and line is a switch of {@link AnnouncementManager}, which answers for both at once, so a line under
+     * a group that is off is silent and not only greyed out. The voice commands flip the same switches, which is why
+     * {@link #initData()} refreshes the page: one may have moved while the tab was not visible.
+     * <p>
+     * What hangs under a line is the code's tree too: {@code StartJumpSubscriber} and {@code JumpCompletedSubscriber}
+     * say nothing at all while the route toggle is off, whatever the {@link GlobalSettingsManager} switches under it
+     * say, and the fuel-star clause is only ever spoken as part of the remaining-jumps line. A dependent listed here
+     * that the subscribers did not honour would be shown greyed out while still speaking.
+     */
+    static List<SettingToggle> announcementToggles() {
+        GlobalSettingsManager mgr = GlobalSettingsManager.getInstance();
+        return List.of(
+                group("announcements.group.combat", AnnouncementGroup.COMBAT,
+                        line("announcements.targets", Announcement.TARGETS),
+                        line("announcements.crimes", Announcement.CRIMES),
+                        line("announcements.pirateAlert", Announcement.PIRATE_ALERT),
+                        line("announcements.kills", Announcement.KILLS,
+                                SettingToggle.of("announcements.aiBountyKillGloat",
+                                        mgr::getAiBountyKillGloat, mgr::setAiBountyKillGloat))),
+                group("announcements.group.exploration", AnnouncementGroup.EXPLORATION,
+                        line("announcements.discovery", Announcement.DISCOVERIES),
+                        line("announcements.newDiscoveries", Announcement.NEW_DISCOVERIES),
+                        line("announcements.sampleDistance", Announcement.SAMPLE_DISTANCE)),
+                group("announcements.group.navigation", AnnouncementGroup.NAVIGATION,
+                        line("announcements.planetaryApproach", Announcement.PLANETARY_APPROACH),
+                        line("announcements.touchdown", Announcement.TOUCHDOWN),
+                        line("announcements.threatLevel", Announcement.THREAT_LEVEL),
+                        line("announcements.glide", Announcement.GLIDE),
+                        line("announcements.shipDistance", Announcement.SHIP_DISTANCE),
+                        line("announcements.neutronBoost", Announcement.NEUTRON_BOOST),
+                        line("announcements.carrierJumps", Announcement.CARRIER_JUMPS),
+                        line("announcements.route", Announcement.ROUTE,
+                                SettingToggle.of("automation.announceJumpRoute", mgr::getAnnounceJumpRoute, mgr::setAnnounceJumpRoute),
+                                SettingToggle.of("automation.announceJumpTraffic", mgr::getAnnounceJumpTraffic, mgr::setAnnounceJumpTraffic),
+                                SettingToggle.of("automation.announceJumpDeaths", mgr::getAnnounceJumpDeaths, mgr::setAnnounceJumpDeaths),
+                                SettingToggle.of("automation.announceArrival", mgr::getAnnounceArrival, mgr::setAnnounceArrival),
+                                SettingToggle.of("automation.announceRemainingJumps", mgr::getAnnounceRemainingJumps, mgr::setAnnounceRemainingJumps,
+                                        SettingToggle.of("automation.announceFuelAvailable", mgr::getAnnounceFuelAvailable, mgr::setAnnounceFuelAvailable)))),
+                group("announcements.group.tradeAndMining", AnnouncementGroup.TRADE_AND_MINING,
+                        line("announcements.mining", Announcement.MINING),
+                        line("announcements.cargoScoopPickup", Announcement.CARGO_SCOOP_PICKUPS),
+                        line("announcements.sales", Announcement.SALES),
+                        line("announcements.tradeRoute", Announcement.TRADE_ROUTE),
+                        line("announcements.constructionMarket", Announcement.CONSTRUCTION_MARKET)),
+                group("announcements.group.general", AnnouncementGroup.GENERAL,
+                        line("announcements.missions", Announcement.MISSIONS),
+                        line("announcements.finance", Announcement.FINANCE),
+                        line("announcements.promotions", Announcement.PROMOTIONS),
+                        line("announcements.social", Announcement.SOCIAL),
+                        line("announcements.welcomeBack", Announcement.WELCOME_BACK),
+                        line("announcements.newShip", Announcement.NEW_SHIP),
+                        line("announcements.shipIntroduction", Announcement.SHIP_INTRODUCTION),
+                        line("announcements.radioTransmissions", Announcement.RADIO,
+                                SettingToggle.of("announcements.aiRespondsToPirateScan",
+                                        mgr::getAiRespondsToPirateScan, mgr::setAiRespondsToPirateScan))));
+    }
+
+    private static SettingToggle group(String labelKey, AnnouncementGroup group, SettingToggle... lines) {
+        AnnouncementManager announcements = AnnouncementManager.getInstance();
+        return SettingToggle.of(labelKey, () -> announcements.isOn(group), on -> announcements.setOn(group, on), lines);
+    }
+
+    private static SettingToggle line(String labelKey, Announcement announcement, SettingToggle... dependents) {
+        AnnouncementManager announcements = AnnouncementManager.getInstance();
+        return SettingToggle.of(labelKey, () -> announcements.isOn(announcement),
+                on -> announcements.setOn(announcement, on), dependents);
     }
 
     public void initData() {

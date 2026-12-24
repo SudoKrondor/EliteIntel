@@ -5,7 +5,9 @@ import elite.intel.ai.brain.vega.VegaNarrator;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.brain.vega.prompt.VoiceCues;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.BountyEvent;
@@ -83,9 +85,11 @@ public class BountyEventSubscriber {
      * on VEGA's event lane, which runs one thought at a time in order, so the confirmation waits for the gloat's
      * LLM round and is voiced after it - on the ordinary voice, since the mission-critical one would be spoken
      * at once, ahead of the gloat. A failed round only loses the gloat. With VEGA not running there is nothing
-     * to gloat with, and the confirmation keeps its critical voice.
+     * to gloat with, and the confirmation keeps its critical voice. With kills not announced there is no gloat either:
+     * it is the kill's dependent on the Announcements page.
      */
     private static void announceKill(BountyEvent event, String confirmation) {
+        if (!AnnouncementManager.getInstance().allows(Announcement.KILLS)) return;
         VegaNarrator narrator = VegaRuntime.narrator(CrewStation.TACTICAL);
         if (narrator == VegaNarrator.NO_OP || !GlobalSettingsManager.getInstance().getAiBountyKillGloat()) {
             EventNarrator.critical(CrewStation.TACTICAL, confirmation);

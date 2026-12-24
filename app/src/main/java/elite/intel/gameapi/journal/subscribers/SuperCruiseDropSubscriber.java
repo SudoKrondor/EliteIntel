@@ -4,7 +4,9 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.actions.handlers.CommandHandlerFactory;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.SupercruiseDestinationDropEvent;
 import elite.intel.session.PlayerSession;
 import elite.intel.util.SpokenName;
@@ -18,7 +20,7 @@ public class SuperCruiseDropSubscriber {
     @Subscribe
     public void onSuperCruiseDrop(SupercruiseDestinationDropEvent event) {
         Thread.ofVirtual().start(() -> {
-            if (event.getThreat() > 0) {
+            if (event.getThreat() > 0 && AnnouncementManager.getInstance().allows(Announcement.THREAT_LEVEL)) {
                 String instructions = """
                             Notify user about supercruise exit and threat level
                             - level 0 threat level is none
@@ -31,7 +33,8 @@ public class SuperCruiseDropSubscriber {
 
 
             String carrierName = playerSession.getFleetCarrierData().getCarrierName();
-            if (carrierName != null && event.getType().toUpperCase().startsWith(carrierName.toUpperCase())) {
+            if (carrierName != null && event.getType().toUpperCase().startsWith(carrierName.toUpperCase())
+                    && AnnouncementManager.getInstance().allows(Announcement.WELCOME_BACK)) {
                 EventNarrator.say(CrewStation.NAVIGATION, StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", SpokenName.of(carrierName)));
             }
         });

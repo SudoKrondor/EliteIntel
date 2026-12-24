@@ -2,8 +2,10 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MonetizeRouteManager;
 import elite.intel.db.managers.ReminderManager;
 import elite.intel.db.managers.TradeRouteManager;
@@ -149,27 +151,7 @@ public class MarketSellEventSubscriber {
             // end at the same station, two of them took legs the commander had not flown yet.
             retireFlownLeg();
 
-            // Both figures are spelled out before they reach the sentence. A hold sold off a carrier is
-            // four and five digits - 1320 tonnes for 45,132,120 credits - and passing those as numbers let
-            // MessageFormat group them by locale, so the German and Italian voices were handed "1.320" and
-            // "45.132.120" to read. The amount is hedged the same way every other credit figure in the app
-            // is; the tonnage is not, because a count is something the commander can check.
-            if (pending.size() == 1) {
-                MarketSellEvent e = pending.getFirst();
-                EventNarrator.say(CrewStation.LOGISTICS, 
-                        localizedEvent(
-                                "event.market.sold.units",
-                                TTSFriendlyNumberConverter.formatCountForSpeech(e.getCount()),
-                                FuzzySearch.localizedCommodityName(e.getType()),
-                                TTSFriendlyNumberConverter.formatCreditsForSpeech(e.getTotalSale())
-                        )
-                );
-            } else {
-                long total = pending.stream().mapToLong(MarketSellEvent::getTotalSale).sum();
-                EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.market.sold.multiple",
-                        TTSFriendlyNumberConverter.formatCountForSpeech(pending.size()),
-                        TTSFriendlyNumberConverter.formatCreditsForSpeech(total)));
-            }
+            if (AnnouncementManager.getInstance().allows(Announcement.SALES)) announceSales();
 
             pending.clear();
 
@@ -177,6 +159,33 @@ public class MarketSellEventSubscriber {
             // closes one batch per sale - briefing from the batch spoke it after the first sale, with two
             // still to come. It waits on its own timer instead; see onMarketSellEvent.
             MonetizeRouteManager.getInstance().clear();
+        }
+    }
+
+    /**
+     * Says what the batch sold for. Caller holds the {@code pending} lock.
+     */
+    private void announceSales() {
+        // Both figures are spelled out before they reach the sentence. A hold sold off a carrier is
+        // four and five digits - 1320 tonnes for 45,132,120 credits - and passing those as numbers let
+        // MessageFormat group them by locale, so the German and Italian voices were handed "1.320" and
+        // "45.132.120" to read. The amount is hedged the same way every other credit figure in the app
+        // is; the tonnage is not, because a count is something the commander can check.
+        if (pending.size() == 1) {
+            MarketSellEvent e = pending.getFirst();
+            EventNarrator.say(CrewStation.LOGISTICS,
+                    localizedEvent(
+                            "event.market.sold.units",
+                            TTSFriendlyNumberConverter.formatCountForSpeech(e.getCount()),
+                            FuzzySearch.localizedCommodityName(e.getType()),
+                            TTSFriendlyNumberConverter.formatCreditsForSpeech(e.getTotalSale())
+                    )
+            );
+        } else {
+            long total = pending.stream().mapToLong(MarketSellEvent::getTotalSale).sum();
+            EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.market.sold.multiple",
+                    TTSFriendlyNumberConverter.formatCountForSpeech(pending.size()),
+                    TTSFriendlyNumberConverter.formatCreditsForSpeech(total)));
         }
     }
 
@@ -191,7 +200,8 @@ public class MarketSellEventSubscriber {
         TradeRouteManager.TradeRouteLegTuple<Integer, TradeStopDto> nextStop =
                 TradeRouteManager.getInstance().getNextStop();
 
-        if (nextStop == null) {
+        // Not announced means not pinned either: a pinned reminder is spoken on arrival. The leg stays on its HUD card.
+        if (nextStop == null || !AnnouncementManager.getInstance().allows(Announcement.TRADE_ROUTE)) {
             reminderManager.clear();
             return;
         }

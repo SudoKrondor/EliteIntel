@@ -3,13 +3,12 @@ package elite.intel.ai.mouth.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.RadioVoicing;
 import elite.intel.ai.mouth.subscribers.events.*;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.Crew;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.GameEventBus;
-import elite.intel.session.PlayerSession;
 
 public class VocalisationRouter {
-
-    private final PlayerSession playerSession = PlayerSession.getInstance();
 
     /// --- system speech (errors, warnings, greetings, EventNarrator safety callouts): voiced in every mode.
     @Subscribe
@@ -63,7 +62,7 @@ public class VocalisationRouter {
      */
     @Subscribe
     public void onRadioTransmissionEvent(RadioTransmissionEvent event) {
-        if (!Boolean.TRUE.equals(playerSession.isRadioTransmissionOn())) return;
+        if (!AnnouncementManager.getInstance().allows(Announcement.RADIO)) return;
         publishToMouth(VocalisationRequestEvent.transmission(event));
     }
 

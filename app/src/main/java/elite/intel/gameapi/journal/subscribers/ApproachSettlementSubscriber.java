@@ -2,11 +2,12 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.ApproachSettlementEvent;
 import elite.intel.gameapi.journal.events.FileheaderEvent;
-import elite.intel.session.PlayerSession;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,8 +15,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import static elite.intel.util.StringUtls.localizedEvent;
 
 public class ApproachSettlementSubscriber {
-
-    private final PlayerSession playerSession = PlayerSession.getInstance();
 
     /**
      * The settlements already announced in this game session, keyed by {@link #settlementKey}.
@@ -52,7 +51,7 @@ public class ApproachSettlementSubscriber {
                     event.getSystemAddress(), starSystem, settlement.recordKey(), event.getMarketID());
             if (!availableData.isEmpty()) sb.append(" ").append(localizedEvent("event.approach.settlement.moreData"));
 
-            if (playerSession.isRouteAnnouncementOn() && firstApproachThisSession(event)) {
+            if (AnnouncementManager.getInstance().allows(Announcement.ROUTE) && firstApproachThisSession(event)) {
                 boolean nameOnly = facts.equals(nameFact(event)) && availableData.isEmpty();
                 VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), narrationInstructions(nameOnly));
             }

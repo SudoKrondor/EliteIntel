@@ -2,6 +2,8 @@ package elite.intel.gameapi.journal;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.HistoricalMissionScanner;
@@ -127,15 +129,17 @@ public class MissingMissionMonitor implements Runnable, ManagedService {
             HistoricalMissionScanner scanner = HistoricalMissionScanner.getInstance();
             List<MissionAcceptedEvent> missingMissions = scanner.scanForPendingAcceptedEvents(filtered);
             for (MissionAcceptedEvent mission : missingMissions) {
-                GameEventBus.publish(new AiVoxResponseEvent(
-                        localizedSpeech(
-                                "speech.warning.uncataloguedMissionDetected",
-                                PlayerSession.getInstance().getVariablePlayerName(),
-                                // The title, not the raw key: "Mission_Courier_RankEmp" is not something to
-                                // say out loud. MissionTitle prefers the game's own localised name.
-                                MissionTitle.of(mission.getName(), mission.getLocalisedName())
-                        )
-                ));
+                if (AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) {
+                    GameEventBus.publish(new AiVoxResponseEvent(
+                            localizedSpeech(
+                                    "speech.warning.uncataloguedMissionDetected",
+                                    PlayerSession.getInstance().getVariablePlayerName(),
+                                    // The title, not the raw key: "Mission_Courier_RankEmp" is not something to
+                                    // say out loud. MissionTitle prefers the game's own localised name.
+                                    MissionTitle.of(mission.getName(), mission.getLocalisedName())
+                            )
+                    ));
+                }
                 missionManager.save(new MissionDto(mission));
             }
             scanning.set(false); //Go back to sleep

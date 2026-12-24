@@ -2,7 +2,9 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
 import elite.intel.gameapi.gamestate.status_events.BeingInterdictedEvent;
@@ -46,9 +48,12 @@ public class StatusEventSubscriber {
                 && !"Speeding".equalsIgnoreCase(legalState)
                 && !"Clean".equalsIgnoreCase(legalState)
                 && !legalState.equalsIgnoreCase(lastAnnouncedLegalState)) {
-            // The template is localized; the state itself is a raw English journal value and needs translating too.
-            EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.status.legalStatus",
-                    Ranks.getLocalizedLegalStatus(legalState)));
+            if (AnnouncementManager.getInstance().allows(Announcement.CRIMES)) {
+                // The template is localized; the state itself is a raw English journal value and needs translating too.
+                EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.status.legalStatus",
+                        Ranks.getLocalizedLegalStatus(legalState)));
+            }
+            // Remembered even when it was not spoken, so turning crimes back on does not announce old news.
             lastAnnouncedLegalState = legalState;
         }
 
@@ -82,7 +87,9 @@ public class StatusEventSubscriber {
         }
 
         if (status.isGlideMode() && !glideAnnounced) {
-            EventNarrator.critical(localizedEvent("event.status.glideEngaged"));
+            if (AnnouncementManager.getInstance().allows(Announcement.GLIDE)) {
+                EventNarrator.critical(localizedEvent("event.status.glideEngaged"));
+            }
             glideAnnounced = true;
         } else if (!status.isGlideMode() && glideAnnounced) {
             glideAnnounced = false;

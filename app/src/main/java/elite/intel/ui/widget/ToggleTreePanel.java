@@ -1,5 +1,6 @@
 package elite.intel.ui.widget;
 
+import elite.intel.ui.theme.HudGlyphs;
 import elite.intel.ui.theme.HudPalette;
 
 import javax.swing.*;
@@ -11,8 +12,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 
 import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
+import static elite.intel.ui.theme.AppTheme.hudReadoutValue;
 import static elite.intel.ui.theme.AppTheme.makeCheckBox;
 import static elite.intel.ui.theme.AppTheme.transparentPanel;
 import static elite.intel.ui.theme.HudPalette.HUD_GAP;
@@ -28,6 +33,10 @@ import static elite.intel.ui.theme.HudPalette.HUD_GAP;
  * <p>
  * The dependency is shown by enabling, never by value: while a parent is off every toggle under it is
  * greyed out with its tick still visible, and comes back as it was when the parent is turned on again.
+ * <p>
+ * Given a {@link Folding}, each top-level group also gets an arrow that folds its dependents away and a count of how
+ * many of them are in effect, so a folded group still says whether something in it is off. Folding is only about what
+ * is shown: the arrow never touches a setting, and the checkbox never folds.
  */
 public class ToggleTreePanel extends JPanel {
 
@@ -38,15 +47,46 @@ public class ToggleTreePanel extends JPanel {
     private static final int DEPENDENT_INDENT = 19;
     private static final int SPINE_WIDTH = 1;
     /**
+     * What a foldable group's arrow takes at the left edge, and so how much further in its dependents start.
+     */
+    private static final int ARROW_WIDTH = HudPalette.HUD_ICON_TABLE;
+    /**
      * Around every grid cell, and so around every checkbox on the page.
      */
     private static final Insets CELL_INSETS = new Insets(4, 6, 4, 6);
 
-    private final List<SettingToggle> roots;
-    private final Map<SettingToggle, JCheckBox> boxes = new LinkedHashMap<>();
+    /**
+     * Where the page remembers which of its groups are folded, by the group's label key.
+     */
+    public record Folding(Predicate<String> isFolded, BiConsumer<String, Boolean> setFolded) {
+        public Folding {
+            Objects.requireNonNull(isFolded, "isFolded");
+            Objects.requireNonNull(setFolded, "setFolded");
+        }
+    }
 
+    private final List<SettingToggle> roots;
+    /**
+     * Null on a page whose groups are always open.
+     */
+    private final Folding folding;
+    private final Map<SettingToggle, JCheckBox> boxes = new LinkedHashMap<>();
+    private final Map<SettingToggle, JLabel> counts = new LinkedHashMap<>();
+    private final Map<SettingToggle, HudGlyphButton> arrows = new LinkedHashMap<>();
+
+    /**
+     * A page whose groups are always open.
+     */
     public ToggleTreePanel(List<SettingToggle> roots) {
+        this(roots, null);
+    }
+
+    /**
+     * A page whose top-level groups fold, and stay as the user left them.
+     */
+    public ToggleTreePanel(List<SettingToggle> roots, Folding folding) {
         this.roots = List.copyOf(roots);
+        this.folding = folding;
         setOpaque(false);
         // The tab hands this panel its full height, and a grid given more than it asks for centres its
         // rows in the surplus. Pinning the page to the top leaves the surplus below it instead.
@@ -67,12 +107,27 @@ public class ToggleTreePanel extends JPanel {
     }
 
     /**
+     * What the count beside a foldable group says.
+     */
+    String countText(SettingToggle group) {
+        return counts.get(group).getText();
+    }
+
+    /**
+     * The arrow that folds a foldable group.
+     */
+    HudGlyphButton arrow(SettingToggle group) {
+        return arrows.get(group);
+    }
+
+    /**
      * Re-reads every setting and re-applies the dependency greying. Called when the page is shown again:
      * a voice command may have flipped a setting while the page was hidden.
      */
     public void refresh() {
         boxes.forEach((toggle, box) -> box.setSelected(toggle.read().getAsBoolean()));
         roots.forEach(this::cascade);
+        updateCounts();
     }
 
     /**
@@ -88,11 +143,36 @@ public class ToggleTreePanel extends JPanel {
         }
     }
 
+    /**
+     * A dependent counts as on when it is in effect: ticked, with everything above it on too. A ticked one greyed out
+     * under a parent that is off would otherwise be counted as something the commander will hear.
+     */
+    private void updateCounts() {
+        counts.forEach((group, label) -> {
+            if (!boxes.get(group).isSelected()) {
+                label.setText(getText("toggles.group.off"));
+                return;
+            }
+            List<JCheckBox> dependents = new ArrayList<>();
+            collectDependents(group, dependents);
+            long on = dependents.stream().filter(box -> box.isEnabled() && box.isSelected()).count();
+            label.setText(getText("toggles.group.count", on, dependents.size()));
+        });
+    }
+
+    private void collectDependents(SettingToggle node, List<JCheckBox> into) {
+        for (SettingToggle dependent : node.dependents()) {
+            into.add(boxes.get(dependent));
+            collectDependents(dependent, into);
+        }
+    }
+
     private JCheckBox checkBoxFor(SettingToggle toggle) {
         JCheckBox box = makeCheckBox(getText(toggle.labelKey()), false);
         box.addActionListener(e -> {
             toggle.write().accept(box.isSelected());
             cascade(toggle);
+            updateCounts();
         });
         boxes.put(toggle, box);
         return box;
@@ -123,7 +203,7 @@ public class ToggleTreePanel extends JPanel {
         for (SettingToggle node : nodes) {
             if (node.hasDependents()) {
                 if (page.getComponentCount() > 0) page.add(indent == 0 ? rule() : Box.createVerticalStrut(HUD_GAP));
-                page.add(group(node, indent));
+                page.add(folding != null && indent == 0 ? foldableGroup(node) : group(node, indent));
             }
         }
         return page;
@@ -133,7 +213,9 @@ public class ToggleTreePanel extends JPanel {
      * A hairline across the page in the spine's colour, with a gap either side.
      */
     private static JComponent rule() {
-        JPanel rule = transparentPanel(null);
+        // WHY a layout for a panel with nothing in it: without one its border is left out of its preferred size, and
+        // the rule is laid out zero pixels high.
+        JPanel rule = transparentPanel(new BorderLayout());
         rule.setBorder(new CompoundBorder(
                 new EmptyBorder(HUD_GAP, CELL_INSETS.left, HUD_GAP, CELL_INSETS.right),
                 new MatteBorder(1, 0, 0, 0, HudPalette.HUD_COLOR_ROLE_CONTROL_DECORATION)));
@@ -149,15 +231,60 @@ public class ToggleTreePanel extends JPanel {
         // The head is a one-cell grid so it is exactly as wide as the first column beneath it.
         block.add(columnGrid(List.of(checkBoxFor(node)), indent), BorderLayout.NORTH);
 
+        block.add(dependents(node, indent, 0), BorderLayout.CENTER);
+        return block;
+    }
+
+    /**
+     * A group that folds: an arrow before its checkbox, and in the second column, where the counts of all the groups
+     * line up, how many of its dependents are in effect.
+     */
+    private JComponent foldableGroup(SettingToggle node) {
+        JPanel dependents = dependents(node, 0, ARROW_WIDTH);
+        HudGlyphButton arrow = new HudGlyphButton(HudGlyphs::paintHudArrowDown, HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT,
+                HudPalette.HUD_COLOR_ROLE_PRIMARY_ACTION, null, () -> {
+            boolean folded = dependents.isVisible();
+            folding.setFolded().accept(node.labelKey(), folded);
+            showFolded(node, dependents, folded);
+        });
+        arrow.setPreferredSize(new Dimension(ARROW_WIDTH, HudPalette.HUD_TABLE_ROW_HEIGHT_COMPACT));
+        arrows.put(node, arrow);
+
+        JPanel head = transparentPanel(new BorderLayout());
+        head.add(arrow, BorderLayout.WEST);
+        head.add(checkBoxFor(node), BorderLayout.CENTER);
+        JLabel count = hudReadoutValue("", HudPalette.HUD_COLOR_ROLE_SECONDARY_TEXT);
+        counts.put(node, count);
+
+        JPanel block = transparentPanel(new BorderLayout());
+        block.add(columnGrid(List.of(head, count), 0), BorderLayout.NORTH);
+        block.add(dependents, BorderLayout.CENTER);
+        showFolded(node, dependents, folding.isFolded().test(node.labelKey()));
+        return block;
+    }
+
+    private void showFolded(SettingToggle node, JPanel dependents, boolean folded) {
+        dependents.setVisible(!folded);
+        arrows.get(node).setGlyph(folded ? HudGlyphs::paintHudArrowRight : HudGlyphs::paintHudArrowDown,
+                getText(folded ? "toggles.group.unfold" : "toggles.group.fold"));
+        revalidate();
+        repaint();
+    }
+
+    /**
+     * The dependents of {@code node} as a page of their own, indented along a spine.
+     *
+     * @param lead extra room before the spine, for a head whose checkbox does not start at its left edge
+     */
+    private JPanel dependents(SettingToggle node, int indent, int lead) {
         int gap = (DEPENDENT_INDENT - SPINE_WIDTH) / 2;
-        JPanel dependents = page(node.dependents(), indent + DEPENDENT_INDENT);
+        JPanel dependents = page(node.dependents(), indent + lead + DEPENDENT_INDENT);
         dependents.setBorder(new CompoundBorder(
-                new EmptyBorder(0, gap, 0, 0),
+                new EmptyBorder(0, lead + gap, 0, 0),
                 new CompoundBorder(
                         new MatteBorder(0, SPINE_WIDTH, 0, 0, HudPalette.HUD_COLOR_ROLE_CONTROL_DECORATION),
                         new EmptyBorder(0, gap, 0, 0))));
-        block.add(dependents, BorderLayout.CENTER);
-        return block;
+        return dependents;
     }
 
     private static JPanel columnGrid(List<JComponent> cells, int indent) {

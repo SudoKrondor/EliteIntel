@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.commons.BiomeAnalyzer;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.ScanBodyClassifier;
 import elite.intel.gameapi.journal.events.ScanEvent;
@@ -137,6 +139,7 @@ public class ScanEventSubscriber {
      * undiscovered system said "New System discovered!" twice, seconds apart.
      */
     private void announceOnce(ScanEvent event, String message) {
+        if (!AnnouncementManager.getInstance().allows(Announcement.NEW_DISCOVERIES)) return;
         if (isFirstAnnouncementForBody(event.getSystemAddress(), event.getBodyID())) {
             VegaRuntime.narrator(CrewStation.SCIENCE).announce(message, false);
         }

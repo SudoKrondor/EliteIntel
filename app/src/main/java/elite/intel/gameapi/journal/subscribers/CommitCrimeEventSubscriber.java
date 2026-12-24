@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.CommitCrimeEvent;
 import elite.intel.gameapi.journal.events.SupercruiseEntryEvent;
 
@@ -24,7 +26,7 @@ public class CommitCrimeEventSubscriber {
         // own, so that two crimes a second apart cannot both pass the gate or be counted out of order.
         boolean announced = gate.admit(event);
         tally.record(event, announced);
-        if (announced) {
+        if (announced && AnnouncementManager.getInstance().allows(Announcement.CRIMES)) {
             Thread.ofVirtual().start(() -> EventNarrator.critical(CrewStation.TACTICAL, CrimeReportPhrase.of(event)));
         }
     }
@@ -36,7 +38,7 @@ public class CommitCrimeEventSubscriber {
     @Subscribe
     public void onSupercruiseEntryEvent(SupercruiseEntryEvent event) {
         List<String> reckoning = tally.close();
-        if (reckoning.isEmpty()) return;
+        if (reckoning.isEmpty() || !AnnouncementManager.getInstance().allows(Announcement.CRIMES)) return;
         Thread.ofVirtual().start(() -> reckoning.forEach(EventNarrator::say));
     }
 }

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
-import elite.intel.session.PlayerSession;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
 
@@ -21,7 +21,7 @@ public final class ToggleAllAnnouncementsCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "Turn all spoken announcement categories (discovery, route, planetary approach, radar, mining, navigation, cargo-scoop pickups) on or off together; 'state' true = on.";
+        return "Turn all spoken announcements on or off together (off silences the radio too); 'state' true = on.";
     }
 
     private static final String PARAM_STATE = "state";
@@ -60,14 +60,7 @@ public final class ToggleAllAnnouncementsCommand implements IntelCommand {
             return StringUtls.localizedResponse("handler.common.llmParamFailed");
         }
         boolean isOn = params.get(PARAM_STATE).getAsBoolean();
-        PlayerSession playerSession = PlayerSession.getInstance();
-        playerSession.setDiscoveryAnnouncementOn(isOn);
-        playerSession.setRouteAnnouncementOn(isOn);
-        playerSession.setPlanetaryApproachAnnouncementOn(isOn);
-        playerSession.setRadarContactAnnouncementOn(isOn);
-        playerSession.setMiningAnnouncementOn(isOn);
-        playerSession.setNavigationAnnouncementOn(isOn);
-        playerSession.setCargoScoopPickupAnnouncementOn(isOn);
+        AnnouncementManager.getInstance().setAll(isOn);
         String state = StringUtls.localizedResponse(isOn ? "handler.state.on" : "handler.state.off");
         return StringUtls.localizedResponse("handler.announcements.all", state);
     }

@@ -2,8 +2,10 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.ConstructionSiteManager;
 import elite.intel.gameapi.colonisation.*;
 import elite.intel.gameapi.colonisation.CarrierStockpile.Stash;
@@ -95,6 +97,7 @@ public class ConstructionShoppingAnnouncer {
         }
         if (announcedFor.getAndSet(marketId) == marketId) return;
 
+        if (!AnnouncementManager.getInstance().allows(Announcement.CONSTRUCTION_MARKET)) return;
         EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.construction.marketBoughtOut", shopName(shop.get())));
     }
 

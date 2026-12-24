@@ -22,6 +22,11 @@ public class DeferredNotificationManager {
     }
 
 
+    /**
+     * Queues a line about a carrier jump, to be spoken {@code delay} milliseconds from now. Queued whether or not carrier
+     * jumps are announced: {@link elite.intel.gameapi.DeferredNotificationMonitor} asks when the line falls due. A line
+     * about anything else needs its {@link elite.intel.announcements.Announcement} stored with it first.
+     */
     public void scheduleNotification(String notification, Long delay) {
         Database.withDao(DeferredNotificationDao.class, dao -> {
             DeferredNotificationDao.DeferredNotification entity = new DeferredNotificationDao.DeferredNotification();

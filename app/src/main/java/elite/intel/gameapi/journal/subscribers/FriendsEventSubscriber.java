@@ -2,6 +2,8 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.FileheaderEvent;
 import elite.intel.gameapi.journal.events.FriendsEvent;
 import elite.intel.gameapi.journal.events.ShutdownEvent;
@@ -110,7 +112,7 @@ public class FriendsEventSubscriber {
     }
 
     private static void speak(List<String> names, String singleKey, String severalKey) {
-        if (names.isEmpty()) {
+        if (names.isEmpty() || !AnnouncementManager.getInstance().allows(Announcement.SOCIAL)) {
             return;
         }
         String phrase = names.size() == 1

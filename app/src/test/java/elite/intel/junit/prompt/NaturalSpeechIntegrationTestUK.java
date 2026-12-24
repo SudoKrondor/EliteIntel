@@ -2617,19 +2617,6 @@ public class NaturalSpeechIntegrationTestUK {
     }
 
     @ParameterizedTest(name = "[{index}] \"{0}\"")
-    @Order(478)
-    @MethodSource
-    void toggleRadarAnnouncements(String input) throws InterruptedException {
-        assertRouted(input, ToggleRadarAnnouncementsCommand.ID);
-    }
-
-    static Stream<String> toggleRadarAnnouncements() {
-        return Stream.of("оголошення радара вимкнути",
-                "увімкни оголошення про контакти на радарі",
-                "перестань оголошувати контакти радара");
-    }
-
-    @ParameterizedTest(name = "[{index}] \"{0}\"")
     @Order(479)
     @MethodSource
     void toggleRadio(String input) throws InterruptedException {

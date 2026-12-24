@@ -2,16 +2,17 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.SAAScanCompleteEvent;
-import elite.intel.session.PlayerSession;
 
 public class SAAScanCompleteSubscriber {
 
     @Subscribe
     public void onSAAScanComplete(SAAScanCompleteEvent event) {
 
-        if (PlayerSession.getInstance().isDiscoveryAnnouncementOn()) {
+        if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
             String message = "Surface scan complete " + efficiency(event);
             String instructions = """
                         Report the surface scan result.

@@ -4,9 +4,13 @@ import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static elite.intel.ui.i18n.MultiLingualTextProvider.getText;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -146,6 +150,81 @@ class ToggleTreePanelTest {
         assertEquals(secondColumn, screenX(page, deepSecondColumn));
         assertEquals(screenX(page, nested1) - firstColumn, screenX(page, deep1) - screenX(page, nested1),
                 "each level indents by the same amount");
+    }
+
+    /**
+     * The route group on a page that folds, with what the page remembers.
+     */
+    private final Set<String> folded = new HashSet<>();
+
+    private ToggleTreePanel foldingPage() {
+        return new ToggleTreePanel(List.of(routeToggle), new ToggleTreePanel.Folding(folded::contains,
+                (key, isFolded) -> {
+                    if (isFolded) folded.add(key);
+                    else folded.remove(key);
+                }));
+    }
+
+    @Test
+    void theArrowFoldsTheGroupRemembersItAndChangesNoSetting() {
+        ToggleTreePanel page = foldingPage();
+        assertTrue(isShown(page, arrivalToggle), "a group nobody folded is open");
+
+        clickArrow(page, routeToggle);
+
+        assertFalse(isShown(page, arrivalToggle));
+        assertTrue(isShown(page, routeToggle), "the group's own checkbox stays");
+        assertEquals(Set.of("announcements.route"), folded);
+        assertTrue(route.value.get());
+        assertFalse(isShown(foldingPage(), arrivalToggle), "the next page opens as this one was left");
+
+        clickArrow(page, routeToggle);
+
+        assertTrue(isShown(page, arrivalToggle));
+        assertEquals(Set.of(), folded);
+    }
+
+    @Test
+    void switchingAGroupOffDoesNotFoldIt() {
+        ToggleTreePanel page = foldingPage();
+
+        page.checkBox(routeToggle).doClick();
+
+        assertTrue(isShown(page, arrivalToggle));
+        assertEquals(Set.of(), folded);
+    }
+
+    @Test
+    void theCountIsOfWhatIsInEffect() {
+        fuelStars.value.set(true);
+        ToggleTreePanel page = foldingPage();
+        assertEquals(getText("toggles.group.count", 3, 3), page.countText(routeToggle));
+
+        page.checkBox(remainingToggle).doClick();
+        assertEquals(getText("toggles.group.count", 1, 3), page.countText(routeToggle),
+                "the fuel stars are still ticked, but nothing will say them");
+
+        page.checkBox(routeToggle).doClick();
+        assertEquals(getText("toggles.group.off"), page.countText(routeToggle));
+
+        route.value.set(true); // a voice command, while the tab was hidden
+        page.refresh();
+        assertEquals(getText("toggles.group.count", 1, 3), page.countText(routeToggle));
+    }
+
+    private static boolean isShown(ToggleTreePanel page, SettingToggle toggle) {
+        for (Component c = page.checkBox(toggle); c != page; c = c.getParent()) {
+            if (!c.isVisible()) return false;
+        }
+        return true;
+    }
+
+    private static void clickArrow(ToggleTreePanel page, SettingToggle group) {
+        Component arrow = page.arrow(group);
+        arrow.setSize(arrow.getPreferredSize());
+        for (int id : new int[]{MouseEvent.MOUSE_PRESSED, MouseEvent.MOUSE_RELEASED}) {
+            arrow.dispatchEvent(new MouseEvent(arrow, id, 0, 0, 2, 2, 1, false, MouseEvent.BUTTON1));
+        }
     }
 
     private static int screenX(ToggleTreePanel page, SettingToggle toggle) {

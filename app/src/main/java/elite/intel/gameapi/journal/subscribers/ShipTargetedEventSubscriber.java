@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.ShipTargetedEvent;
 import elite.intel.gameapi.missions.MassacreStacks;
@@ -45,7 +47,9 @@ public class ShipTargetedEventSubscriber {
 
         float shieldHealth = event.getShieldHealth();
         float hullHealth = event.getHullHealth();
-        if (announceScan(event, legalStatus, missionTargetOrNull)) {
+        // Asked before the contact is marked as announced, so one scanned while this was off is still called out
+        // once it is on.
+        if (announceScan(event, legalStatus, missionTargetOrNull) && AnnouncementManager.getInstance().allows(Announcement.TARGETS)) {
 
             String contactType = missionTargetOrNull.trim().equals("Mission Target")
                     ? localizedEvent("event.target.missionTarget")

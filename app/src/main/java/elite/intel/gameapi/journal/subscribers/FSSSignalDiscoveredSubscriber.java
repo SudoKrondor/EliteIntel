@@ -2,8 +2,10 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.ConflictZoneManager;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.db.managers.LocationManager;
@@ -13,7 +15,6 @@ import elite.intel.gameapi.journal.events.dto.FssSignalDto;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
 import elite.intel.gameapi.missions.ResourceSiteProfile;
 import elite.intel.gameapi.signals.*;
-import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,7 +36,6 @@ public class FSSSignalDiscoveredSubscriber {
     private static final String NOTABLE_STELLAR_PHENOMENON = "$Fixed_Event_Life_Cloud;";
     private static final int SECONDS_PER_MINUTE = 60;
 
-    private final PlayerSession playerSession = PlayerSession.getInstance();
     private final HuntingGroundManager huntingGrounds = HuntingGroundManager.getInstance();
     private final ConflictZoneManager conflictZones = ConflictZoneManager.getInstance();
     private final PowerConflictZoneManager powerConflictZones = PowerConflictZoneManager.getInstance();
@@ -81,7 +81,7 @@ public class FSSSignalDiscoveredSubscriber {
      * Every FSS signal announcement is a discovery, so all of them follow the commander's discovery setting.
      */
     private void announceOnce(FSSSignalDiscoveredEvent event, String what, String message, Duration quiet) {
-        if (!Boolean.TRUE.equals(playerSession.isDiscoveryAnnouncementOn())) return;
+        if (!AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) return;
         String key = event.getSystemAddress() + "|" + what;
         if (!announcements.shouldAnnounce(key, Instant.parse(event.getTimestamp()), quiet)) return;
         publishVoice(message);

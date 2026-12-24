@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.ApproachBodyEvent;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
@@ -49,7 +51,7 @@ public class ApproachBodySubscriber {
                 describeFromEdsm(event, sb);
             }
 
-            if (!event.isReplay() && playerSession.isPlanetaryApproachAnnouncementOn()) {
+            if (!event.isReplay() && AnnouncementManager.getInstance().allows(Announcement.PLANETARY_APPROACH)) {
                 String instructions = """
                             We are approaching planet/moon. Warn/Notify user with this data.
                             Temperature data is provided in C (Celsius)

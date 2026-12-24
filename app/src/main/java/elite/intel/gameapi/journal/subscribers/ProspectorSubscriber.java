@@ -2,8 +2,10 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.CommodityCatalogue;
 import elite.intel.gameapi.journal.events.ProspectedAsteroidEvent;
 import elite.intel.session.PlayerSession;
@@ -23,7 +25,7 @@ public class ProspectorSubscriber {
         Thread.ofVirtual().start(() -> {
             learnGoods(event);
             PlayerSession playerSession = PlayerSession.getInstance();
-            if (!playerSession.isMiningAnnouncementOn()) return;
+            if (!AnnouncementManager.getInstance().allows(Announcement.MINING)) return;
 
             String phrase = prospectorPhrase(event, playerSession.getMiningTargets());
             if (phrase.isEmpty()) return;

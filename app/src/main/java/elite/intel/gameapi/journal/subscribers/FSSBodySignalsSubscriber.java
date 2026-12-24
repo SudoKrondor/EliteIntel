@@ -2,14 +2,15 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.journal.ScanBodyClassifier;
 import elite.intel.gameapi.journal.events.FSSBodySignalsEvent;
 import elite.intel.gameapi.journal.events.dto.FssSignalDto;
 import elite.intel.gameapi.journal.events.dto.LocationDto;
-import elite.intel.session.PlayerSession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -20,7 +21,6 @@ import static elite.intel.util.StringUtls.localizedEventPlural;
 public class FSSBodySignalsSubscriber {
 
     private static final Logger log = LogManager.getLogger(FSSBodySignalsSubscriber.class);
-    private final PlayerSession playerSession = PlayerSession.getInstance();
 
     /**
      * What a signal report said about a body, for the announcement.
@@ -32,7 +32,7 @@ public class FSSBodySignalsSubscriber {
     public void onFssBodySignal(FSSBodySignalsEvent event) {
         Thread.ofVirtual().start(() -> {
             SignalCounts counts = record(event);
-            if (counts == null || !playerSession.isDiscoveryAnnouncementOn()) return;
+            if (counts == null || !AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) return;
             if (counts.bio() > 0)
                 VegaRuntime.narrator(CrewStation.SCIENCE).announce(localizedEventPlural(counts.bio(), "event.fss.body.bioSignals"), false);
             if (counts.geo() > 0)

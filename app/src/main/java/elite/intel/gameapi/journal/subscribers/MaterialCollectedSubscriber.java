@@ -2,12 +2,13 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.MaterialNameDao;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MaterialManager;
 import elite.intel.gameapi.journal.events.MaterialCollectedEvent;
 import elite.intel.gameapi.search.edsm.dto.MaterialsType;
-import elite.intel.session.PlayerSession;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +37,7 @@ public class MaterialCollectedSubscriber {
         materialManager.collect(symbol, MaterialsType.fromJournalCategory(event.getCategory()), event.getCount(), event.getNameLocalised());
 
         // WHY: the ledger is always written - only the commentary is on the switch.
-        if (!PlayerSession.getInstance().isCargoScoopPickupAnnouncementOn()) return;
+        if (!AnnouncementManager.getInstance().allows(Announcement.CARGO_SCOOP_PICKUPS)) return;
 
         MaterialNameDao.Material material = materialManager.find(symbol);
         String displayName = event.getDisplayName();

@@ -2,6 +2,8 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.WingInviteEvent;
 
 import static elite.intel.util.StringUtls.localizedEvent;
@@ -19,6 +21,7 @@ public class WingInviteSubscriber {
     public void onWingInvite(WingInviteEvent event) {
         String name = event.getName();
         if (name == null || name.isBlank()) return;
+        if (!AnnouncementManager.getInstance().allows(Announcement.SOCIAL)) return;
         VegaRuntime.narrator().announce(localizedEvent("event.wingInvite", name), false);
     }
 }

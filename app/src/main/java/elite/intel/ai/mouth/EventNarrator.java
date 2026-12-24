@@ -18,9 +18,11 @@ import elite.intel.eventbus.GameEventBus;
  * off the consciousness's spoken channel, so there is no double narration.
  *
  * <p>A subscriber's state-processing (writing {@code PlayerSession} / DB managers) is unaffected - only
- * its spoken output flows through here. System/diagnostic speech (journal read errors, etc.) and
- * user-toggled ambient announcements (radar/discovery/mining/route/radio) are NOT routed through here
- * and keep their own paths.
+ * its spoken output flows through here. System/diagnostic speech (journal read errors, etc.) is NOT routed
+ * through here and keeps its own path.
+ *
+ * <p>Whether the commander wants to hear a callout is not decided here: a caller whose line has a switch on the
+ * Announcements page asks {@link elite.intel.db.managers.AnnouncementManager#allows} first.
  */
 public final class EventNarrator {
 

@@ -4,6 +4,8 @@ import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.journal.events.BountyEvent;
 import elite.intel.gameapi.journal.events.LoadGameEvent;
@@ -33,6 +35,7 @@ class ShipScanLifecycleTest {
     private static final String LOAD_GAME_COMMANDER = "CMDR Scan Reset";
 
     private final PlayerSession session = PlayerSession.getInstance();
+    private final AnnouncementManager switches = AnnouncementManager.getInstance();
     private final ShipTargetedEventSubscriber targetSubscriber = new ShipTargetedEventSubscriber();
     private final BountyEventSubscriber bountySubscriber = new BountyEventSubscriber();
     private final LoadGameEventSubscriber loadGameSubscriber = new LoadGameEventSubscriber();
@@ -50,6 +53,8 @@ class ShipScanLifecycleTest {
     void unregisterRecorderAndClearScans() {
         GameEventBus.unregister(this);
         session.clearShipScans();
+        switches.setOn(Announcement.TARGETS, true);
+        switches.setOn(Announcement.KILLS, true);
     }
 
     @Subscribe
@@ -103,6 +108,34 @@ class ShipScanLifecycleTest {
 
         assertEquals(2L, targetAnnouncementCount(),
                 "scan A -> bounty A -> scan A must announce A twice: " + announcements);
+    }
+
+    @Test
+    void aTargetScannedWhileTargetsAreOffIsStillCalledOutOnceTheyAreOn() {
+        ShipTargetedEvent scan = wantedScan(PILOT_A, "Pirate Alpha", SHIP_A, "Sidewinder", FACTION_A);
+        switches.setOn(Announcement.TARGETS, false);
+
+        targetSubscriber.onShipTargetedEvent(scan);
+        assertEquals(List.of(), announcements);
+
+        switches.setOn(Announcement.TARGETS, true);
+        targetSubscriber.onShipTargetedEvent(scan);
+        assertEquals(1, announcements.size());
+    }
+
+    @Test
+    void aKillWithKillsOffIsRecordedButNotSpoken() throws InterruptedException {
+        ShipScanIdentity identityB = identity(PILOT_B, SHIP_B, FACTION_B);
+        switches.setOn(Announcement.KILLS, false);
+        long rewardsBefore = session.getTotalBountyClaimed();
+
+        bountySubscriber.onBountyEvent(bounty(PILOT_B, SHIP_B, FACTION_B));
+
+        awaitTrue(() -> session.getTotalBountyClaimed() > rewardsBefore, "the bounty was not recorded");
+        // The callout would follow the record at once on the same thread.
+        Thread.sleep(200);
+        assertEquals(List.of(), announcements);
+        assertNull(session.getShipScan(identityB.key()));
     }
 
     @Test

@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.DeferredNotificationManager;
 import elite.intel.gameapi.GameClock;
 import elite.intel.gameapi.journal.events.CarrierJumpRequestEvent;
@@ -71,6 +73,7 @@ public class CarrierJumpRequestSubscriber {
             if (delayMillis > 0) {
                 DeferredNotificationManager.getInstance().scheduleNotification(localizedEvent("event.carrier.departingThreeMinutes"), delayMillis);
             }
+            if (!AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) return;
             VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(data, instructions);
         });
     }

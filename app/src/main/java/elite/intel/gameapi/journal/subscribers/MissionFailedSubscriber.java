@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.MissionTitle;
 import elite.intel.gameapi.journal.events.MissionFailedEvent;
@@ -33,6 +35,7 @@ public class MissionFailedSubscriber {
             if (mission == null) return;
 
             missionManager.remove(event.getMissionID());
+            if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
             // The title, never the raw key: a mission we stored before the journal gave us a localised name
             // would otherwise be announced as "Mission_Collect_RankEmp".
             String title = MissionTitle.of(event.getName(), event.getLocalisedName());

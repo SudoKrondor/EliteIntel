@@ -6,7 +6,9 @@ import elite.intel.ai.brain.vega.prompt.VoiceCues;
 import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.ai.mouth.RadioVoicing;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.CargoHoldManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.eventbus.GameEventBus;
@@ -15,7 +17,6 @@ import elite.intel.gameapi.carrier.OurCarriers;
 import elite.intel.gameapi.i18n.EventsTextProvider;
 import elite.intel.gameapi.journal.events.ReceiveTextEvent;
 import elite.intel.i18n.Language;
-import elite.intel.session.PlayerSession;
 import elite.intel.util.SpokenName;
 
 import java.util.Collections;
@@ -38,8 +39,6 @@ public class TransmissionReceivedSubscriber {
             }
     );
 
-    private final PlayerSession playerSession = PlayerSession.getInstance();
-
     @Subscribe
     public void onReceiveTextEvent(ReceiveTextEvent event) {
         Thread.ofVirtual().start(() -> {
@@ -48,16 +47,18 @@ public class TransmissionReceivedSubscriber {
                 if (!recentTransmissions.add(key)) return;
             }
 
-            Boolean isRadioOn = playerSession.isRadioTransmissionOn();
+            boolean isRadioOn = AnnouncementManager.getInstance().allows(Announcement.RADIO);
             CargoHoldManager cargoHoldManager = CargoHoldManager.getInstance();
             boolean haveCargo = cargoHoldManager.get() != null && cargoHoldManager.get().getCount() > 0;
 
             if (event.isPirateMessage() && haveCargo && !isRadioOn) {
-                EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.pirate.alert"));
+                if (AnnouncementManager.getInstance().allows(Announcement.PIRATE_ALERT)) {
+                    EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.pirate.alert"));
+                }
                 return;
             }
 
-            if (isRadioOn == null || !isRadioOn) return;
+            if (!isRadioOn) return;
 
             if (event.getMessageLocalised() != null && !event.getMessageLocalised().toLowerCase().contains("entered channel")) {
                 boolean isStation = event.getMessage().toLowerCase().contains("station");

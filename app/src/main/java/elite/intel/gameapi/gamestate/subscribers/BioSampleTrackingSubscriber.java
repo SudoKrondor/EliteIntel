@@ -2,7 +2,9 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.gamestate.status_events.PlayerMovedEvent;
 import elite.intel.gameapi.journal.BioSampleDistanceCalculator;
@@ -92,6 +94,7 @@ public class BioSampleTrackingSubscriber {
     }
 
     private void announce(boolean farEnough) {
+        if (!AnnouncementManager.getInstance().allows(Announcement.SAMPLE_DISTANCE)) return;
         String vehicle = status.isInSrv() ? "Surface Recon Vehicle" : (status.isOnFoot() ? "You Are" : shipName());
         if (farEnough) {
             VegaRuntime.narrator(CrewStation.SCIENCE).narrate(vehicle + " is now far enough to take the new sample.", "State that minimum separation distance from the previous bio colony has been reached and a new sample can now be taken.");

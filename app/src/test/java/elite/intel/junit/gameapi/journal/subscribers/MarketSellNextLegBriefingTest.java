@@ -3,7 +3,11 @@ package elite.intel.junit.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonObject;
 import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
+import elite.intel.announcements.Announcement;
 import elite.intel.db.dao.TradeRouteDao;
+import elite.intel.db.managers.AnnouncementManager;
+import elite.intel.db.managers.ReminderManager;
+import elite.intel.db.managers.TradeRouteManager;
 import elite.intel.db.util.Database;
 import elite.intel.eventbus.GameEventBus;
 import elite.intel.gameapi.journal.events.DockedEvent;
@@ -19,6 +23,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BooleanSupplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -60,6 +66,9 @@ class MarketSellNextLegBriefingTest {
         // Before unregistering: a timer this test armed must not fire into the next one.
         subscriber.shutdown();
         GameEventBus.unregister(speech);
+        AnnouncementManager.getInstance().setOn(Announcement.SALES, true);
+        AnnouncementManager.getInstance().setOn(Announcement.TRADE_ROUTE, true);
+        ReminderManager.getInstance().clear();
     }
 
     /**
@@ -105,6 +114,37 @@ class MarketSellNextLegBriefingTest {
         sellSlowly(MARKET_B, "silver");
 
         assertEquals(2, briefings(), "each market briefs its own leg: " + speech.spoken);
+    }
+
+    @Test
+    void withSalesNotAnnouncedTheLegIsStillRetiredAndTheNextOneBriefed() throws InterruptedException {
+        AnnouncementManager.getInstance().setOn(Announcement.SALES, false);
+        saveRoute(MARKET_A, MARKET_B);
+
+        subscriber.onMarketSellEvent(sale(MARKET_A, "gold"));
+        awaitTrue(() -> briefings() == 1);
+
+        assertEquals(0, sellConfirmations(), speech.spoken.toString());
+        assertEquals(2, TradeRouteManager.getInstance().getNextStop().getLegNumber(), "the flown leg is gone");
+        assertNotNull(ReminderManager.getInstance().getReminder());
+    }
+
+    /**
+     * A pinned reminder is spoken on arrival, so a commander who does not want the trade route announced gets none.
+     */
+    @Test
+    void withTheTradeRouteNotAnnouncedNothingIsBriefedOrPinned() throws InterruptedException {
+        AnnouncementManager.getInstance().setOn(Announcement.TRADE_ROUTE, false);
+        ReminderManager.getInstance().setReminder("sell at the last stop", "Sol");
+        saveRoute(MARKET_A, MARKET_B);
+
+        subscriber.onMarketSellEvent(sale(MARKET_A, "gold"));
+        awaitTrue(() -> ReminderManager.getInstance().getReminder() == null);
+
+        assertNull(ReminderManager.getInstance().getReminder());
+        assertEquals(0, briefings(), speech.spoken.toString());
+        assertEquals(1, sellConfirmations(), "the sale itself is another switch");
+        assertEquals(2, TradeRouteManager.getInstance().getNextStop().getLegNumber(), "the flown leg is gone");
     }
 
     // ── fixtures ─────────────────────────────────────────────────────────────

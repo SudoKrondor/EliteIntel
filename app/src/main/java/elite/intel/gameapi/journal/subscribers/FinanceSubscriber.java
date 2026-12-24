@@ -3,6 +3,8 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.journal.events.*;
 import elite.intel.session.PlayerSession;
@@ -76,7 +78,9 @@ public class FinanceSubscriber {
     @Subscribe
     public void onMultiSellExploration(MultiSellExplorationDataEvent e) {
         apply(delta(e));
-        if (playerSession.isDiscoveryAnnouncementOn()) {
+        // WHY a second switch over this one: it is a payout and a discovery both, and a commander who turned either
+        // off has asked not to hear it.
+        if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
             announce(explorationSalePayload(e),
                     "Report the exploration data sale. State the total credits earned, the bonus, and the number of star systems sold.");
         }
@@ -215,6 +219,7 @@ public class FinanceSubscriber {
      * Every announcement here carries money, so the spoken-amount rule always rides along with it.
      */
     private void announce(String data, String instruction) {
+        if (!AnnouncementManager.getInstance().allows(Announcement.FINANCE)) return;
         VegaRuntime.narrator().narrate(data, withSpokenAmountRule(instruction));
     }
 

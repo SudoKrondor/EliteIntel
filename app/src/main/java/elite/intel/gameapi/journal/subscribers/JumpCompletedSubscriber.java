@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.DestinationReminderDao;
@@ -39,6 +40,7 @@ public class JumpCompletedSubscriber {
     private final ShipSettingsManager shipSettingsManager = ShipSettingsManager.getInstance();
     private final NeutronStarRouteManager neutronStarRouteManager = NeutronStarRouteManager.getInstance();
     private final GlobalSettingsManager globalSettings = GlobalSettingsManager.getInstance();
+    private final AnnouncementManager announcements = AnnouncementManager.getInstance();
     private final HighGradeEmissionsAdvisor hgeAdvisor = HighGradeEmissionsAdvisor.getInstance();
 
     @Subscribe
@@ -97,15 +99,16 @@ public class JumpCompletedSubscriber {
             }
 
             if (!event.isReplay()) {
-                if (playerSession.isRouteAnnouncementOn() && !sb.isEmpty()) {
+                if (announcements.allows(Announcement.ROUTE) && !sb.isEmpty()) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), "Announce this route information.");
                 }
-                if (isSellerSystem && station != null) {
+                boolean remindOfTrade = station != null && announcements.allows(Announcement.TRADE_ROUTE);
+                if (isSellerSystem && remindOfTrade) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                             "Head to " + station.getSourceStationName() + " buy " + FuzzySearch.localizedCommodityName(station.getSourceCommodity()),
                             "Remind the commander of their active trade route: state the station name and the commodity to buy.");
                 }
-                if (isBuyerSystem && station != null) {
+                if (isBuyerSystem && remindOfTrade) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                             "Head to " + station.getDestinationStationName() + " sell " + FuzzySearch.localizedCommodityName(station.getDestinationCommodity()),
                             "Remind the commander of their active trade route: state the station name and the commodity to sell.");

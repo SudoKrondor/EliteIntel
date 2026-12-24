@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.db.dao.ShipDao;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.ShipManager;
 import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.journal.events.LoadoutEvent;
@@ -65,7 +67,7 @@ public class LoadoutSubscriber {
 
             UiBus.publish(new ActiveShipChangedEvent(shipName));
 
-            if (Status.getInstance().isOkToAnnounceLoadout()) {
+            if (Status.getInstance().isOkToAnnounceLoadout() && AnnouncementManager.getInstance().allows(Announcement.SHIP_INTRODUCTION)) {
                 EventNarrator.critical(StringUtls.shipIntroduction(shipName));
             }
         });

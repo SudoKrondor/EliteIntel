@@ -4,7 +4,8 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
-import elite.intel.session.PlayerSession;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
 
@@ -58,8 +59,7 @@ public final class ToggleDiscoveryAnnouncementsCommand implements IntelCommand {
             return StringUtls.localizedResponse("handler.common.llmParamFailed");
         }
         boolean isOn = params.get(PARAM_STATE).getAsBoolean();
-        PlayerSession playerSession = PlayerSession.getInstance();
-        playerSession.setDiscoveryAnnouncementOn(isOn);
+        AnnouncementManager.getInstance().setAudible(Announcement.DISCOVERIES, isOn);
         String state = StringUtls.localizedResponse(isOn ? "handler.state.on" : "handler.state.off");
         return StringUtls.localizedResponse("handler.announcements.discovery", state);
     }

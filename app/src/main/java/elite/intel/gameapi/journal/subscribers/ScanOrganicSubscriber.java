@@ -2,8 +2,10 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao.CodexEntry;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.CodexEntryManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.data.BioForms;
@@ -66,7 +68,7 @@ public class ScanOrganicSubscriber {
             "- If 'Remaining genus' listed, name exactly those genus, each once, and no others.");
 
     private static void announce(String sb, String instructions) {
-        if (PlayerSession.getInstance().isDiscoveryAnnouncementOn()) {
+        if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
             VegaRuntime.narrator(CrewStation.SCIENCE).narrate(sb, instructions);
         }
     }
@@ -76,7 +78,7 @@ public class ScanOrganicSubscriber {
      * for the model to rephrase - and every chance it had, it added a genus list or a survey verdict.
      */
     private static void announceVerbatim(String phrase) {
-        if (PlayerSession.getInstance().isDiscoveryAnnouncementOn()) {
+        if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
             VegaRuntime.narrator(CrewStation.SCIENCE).announce(phrase, false);
         }
     }

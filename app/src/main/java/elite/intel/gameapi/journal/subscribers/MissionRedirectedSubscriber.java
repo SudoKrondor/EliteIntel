@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.MissionRedirectedEvent;
 import elite.intel.gameapi.journal.events.dto.MissionDto;
@@ -35,6 +37,7 @@ public class MissionRedirectedSubscriber {
             // kill mission finished without it, so this has to be persisted with the destination.
             mission.setRedirectedAt(event.getTimestamp());
             missionManager.save(mission);
+            if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
 
             String instructions = """
                         Notify user of mission update.

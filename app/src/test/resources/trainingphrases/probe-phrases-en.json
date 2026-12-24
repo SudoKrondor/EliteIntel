@@ -657,18 +657,6 @@
     "activate exterior lights",
     "deactivate exterior lights"
   ],
-  "toggle_radar_announcements": [
-    "enable radar contact announcements",
-    "disable radar contact announcements",
-    "turn radar alerts on",
-    "turn radar alerts off",
-    "announce radar contacts",
-    "stop announcing radar contacts",
-    "radar callouts on",
-    "radar callouts off",
-    "enable contact callouts",
-    "disable contact callouts"
-  ],
   "toggle_night_vision_on_off": [
     "turn night vision on",
     "turn night vision off",

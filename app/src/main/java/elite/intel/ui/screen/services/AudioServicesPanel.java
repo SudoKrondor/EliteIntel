@@ -1,8 +1,9 @@
 package elite.intel.ui.screen.services;
 
 import com.google.common.eventbus.Subscribe;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.UiBus;
-import elite.intel.session.PlayerSession;
 import elite.intel.session.SystemSession;
 import elite.intel.ui.dialog.HudConfirmDialog;
 import elite.intel.ui.event.*;
@@ -24,7 +25,6 @@ import static elite.intel.ui.theme.HudPalette.*;
 public class AudioServicesPanel extends JPanel {
 
     private final SystemSession systemSession = SystemSession.getInstance();
-    private final PlayerSession playerSession = PlayerSession.getInstance();
 
     /**
      * Shared left label-column width so device and level controls start at the same x (fits the longest label).
@@ -429,7 +429,7 @@ public class AudioServicesPanel extends JPanel {
      * may have moved while this panel was hidden, and the event that also tracks it is not replayed.
      */
     private void updateRadioVolumeEnablement() {
-        radioVolumeSlider.setEnabled(Boolean.TRUE.equals(playerSession.isRadioTransmissionOn()));
+        radioVolumeSlider.setEnabled(AnnouncementManager.getInstance().allows(Announcement.RADIO));
     }
 
     /**

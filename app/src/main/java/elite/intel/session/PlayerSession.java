@@ -5,7 +5,6 @@ import elite.intel.db.dao.ShipScansDao;
 import elite.intel.db.managers.*;
 import elite.intel.db.util.Database;
 import elite.intel.eventbus.GameEventBus;
-import elite.intel.eventbus.UiBus;
 import elite.intel.gameapi.carrier.CarrierStatsReading;
 import elite.intel.gameapi.data.FsdTarget;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
@@ -13,7 +12,6 @@ import elite.intel.gameapi.journal.events.CarrierStatsEvent;
 import elite.intel.gameapi.journal.events.ReputationEvent;
 import elite.intel.gameapi.journal.events.dto.*;
 import elite.intel.gameapi.journal.events.dto.shiploadout.ShipLoadOutDto;
-import elite.intel.ui.event.RadioTransmissionStateChangedEvent;
 import elite.intel.util.Ranks;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -624,8 +622,8 @@ public class PlayerSession {
     }
 
     /**
-     * The one write path for the radio switch, so the UI is told of every flip from here - the spoken toggle
-     * command and the Commander tab's checkbox both land in this method - rather than from each caller.
+     * Stores the radio switch. Callers go through {@link elite.intel.db.managers.AnnouncementManager}, which also tells
+     * the UI, because whether the radio is heard depends on its announcement group as well.
      */
     public void setRadioTransmissionOn(Boolean radioTransmissionOn) {
         Database.withDao(PlayerDao.class, dao -> {
@@ -634,7 +632,6 @@ public class PlayerSession {
             dao.save(player);
             return Void.class;
         });
-        UiBus.publish(new RadioTransmissionStateChangedEvent(Boolean.TRUE.equals(radioTransmissionOn)));
     }
 
     public Boolean isMiningAnnouncementOn() {
@@ -645,19 +642,6 @@ public class PlayerSession {
         Database.withDao(PlayerDao.class, dao -> {
             PlayerDao.Player player = dao.get();
             player.setMiningAnnouncementOn(miningAnnouncementOn);
-            dao.save(player);
-            return Void.class;
-        });
-    }
-
-    public Boolean isNavigationAnnouncementOn() {
-        return Database.withDao(PlayerDao.class, dao -> dao.get().isNavigationAnnouncementOn());
-    }
-
-    public void setNavigationAnnouncementOn(Boolean navigationAnnouncementOn) {
-        Database.withDao(PlayerDao.class, dao -> {
-            PlayerDao.Player player = dao.get();
-            player.setNavigationAnnouncementOn(navigationAnnouncementOn);
             dao.save(player);
             return Void.class;
         });
@@ -935,19 +919,6 @@ public class PlayerSession {
         Database.withDao(PlayerDao.class, dao -> {
             PlayerDao.Player player = dao.get();
             player.setCargoScoopPickupAnnouncementOn(isOn);
-            dao.save(player);
-            return Void.class;
-        });
-    }
-
-    public boolean isRadarContactAnnouncementOn() {
-        return Database.withDao(PlayerDao.class, dao -> dao.get().isRadarAnnouncementOn());
-    }
-
-    public void setRadarContactAnnouncementOn(boolean isOn) {
-        Database.withDao(PlayerDao.class, dao -> {
-            PlayerDao.Player player = dao.get();
-            player.setRadarAnnouncementOn(isOn);
             dao.save(player);
             return Void.class;
         });

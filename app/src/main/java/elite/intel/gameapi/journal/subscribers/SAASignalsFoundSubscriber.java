@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.SignalName;
 import elite.intel.gameapi.data.BioForms;
 import elite.intel.gameapi.journal.events.SAASignalsFoundEvent;
@@ -46,7 +48,7 @@ public class SAASignalsFoundSubscriber {
             LocationDto location = SaaSignalsRecord.record(event, body -> {
                 if (liveSignals > 0) settleSurveyLatch(body);
             });
-            if (location == null || !playerSession.isDiscoveryAnnouncementOn()) return;
+            if (location == null || !AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) return;
 
             List<SAASignalsFoundEvent.Signal> signals = event.getSignals();
             if (signals == null || signals.isEmpty()) {

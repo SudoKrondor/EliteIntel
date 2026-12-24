@@ -65,18 +65,30 @@ public interface PlayerDao {
             """)
     void saveCommanderHalf(@BindBean Player player);
 
+    // WHY an upsert and not INSERT OR REPLACE: a replaced row puts every column not named here back to its default, and
+    // two of them (the navigation and radar announcement switches) are still V2.0's.
     @SqlUpdate("""
-                    INSERT OR REPLACE INTO user_preferences
-                      (id, is_discovery_announcement_on, is_mining_announcement_on, is_navigation_announcement_on,
+                    INSERT INTO user_preferences
+                      (id, is_discovery_announcement_on, is_mining_announcement_on,
                        is_radio_transmission_on, is_route_announcement_on,
                        is_planetary_approach_announcement_on, is_cargo_scoop_pickup_announcement_on, is_address_me_on,
-                       radarAnnouncementOn, journal_dir, bindings_dir
+                       journal_dir, bindings_dir
                     )
-                    VALUES (1, :discoveryAnnouncementOn, :miningAnnouncementOn, :navigationAnnouncementOn,
+                    VALUES (1, :discoveryAnnouncementOn, :miningAnnouncementOn,
                        :radioTransmissionOn, :routeAnnouncementOn,
                        :planetaryApproachAnnouncementOn, :cargoScoopPickupAnnouncementOn, :addressMeOn,
-                       :radarAnnouncementOn, :journalDirectory, :bindingsDirectory
+                       :journalDirectory, :bindingsDirectory
                     )
+                    ON CONFLICT (id) DO UPDATE SET
+                       is_discovery_announcement_on = excluded.is_discovery_announcement_on,
+                       is_mining_announcement_on = excluded.is_mining_announcement_on,
+                       is_radio_transmission_on = excluded.is_radio_transmission_on,
+                       is_route_announcement_on = excluded.is_route_announcement_on,
+                       is_planetary_approach_announcement_on = excluded.is_planetary_approach_announcement_on,
+                       is_cargo_scoop_pickup_announcement_on = excluded.is_cargo_scoop_pickup_announcement_on,
+                       is_address_me_on = excluded.is_address_me_on,
+                       journal_dir = excluded.journal_dir,
+                       bindings_dir = excluded.bindings_dir
             """)
     void saveUserHalf(@BindBean Player player);
 
@@ -96,7 +108,6 @@ public interface PlayerDao {
         private String inGameName = "";
         private int insuranceClaims = 0;
         private boolean isMiningAnnouncementOn = true;
-        private boolean isNavigationAnnouncementOn = true;
         private Boolean isRadioTransmissionOn = null;
         private boolean isRouteAnnouncementOn = true;
         private boolean isPlanetaryApproachAnnouncementOn = true;
@@ -125,7 +136,6 @@ public interface PlayerDao {
         private Long bountyCollectedLifetime = 0L;
         private Long systemAddress;
         private String currentGenus;
-        private boolean radarAnnouncementOn;
 
         public Player() {
         } // required for JDBI
@@ -272,14 +282,6 @@ public interface PlayerDao {
 
         public void setMiningAnnouncementOn(boolean miningAnnouncementOn) {
             isMiningAnnouncementOn = miningAnnouncementOn;
-        }
-
-        public boolean isNavigationAnnouncementOn() {
-            return isNavigationAnnouncementOn;
-        }
-
-        public void setNavigationAnnouncementOn(boolean navigationAnnouncementOn) {
-            isNavigationAnnouncementOn = navigationAnnouncementOn;
         }
 
         public Boolean getRadioTransmissionOn() {
@@ -473,14 +475,6 @@ public interface PlayerDao {
         public void setCurrentGenus(String currentGenus) {
             this.currentGenus = currentGenus;
         }
-
-        public boolean isRadarAnnouncementOn() {
-            return radarAnnouncementOn;
-        }
-
-        public void setRadarAnnouncementOn(boolean radarAnnouncementOn) {
-            this.radarAnnouncementOn = radarAnnouncementOn;
-        }
     }
 
     class PlayerMapper implements RowMapper<Player> {
@@ -502,7 +496,6 @@ public interface PlayerDao {
             p.setInGameName(rs.getString("in_game_name"));
             p.setInsuranceClaims(rs.getInt("insurance_claims"));
             p.setMiningAnnouncementOn(rs.getBoolean("is_mining_announcement_on"));
-            p.setNavigationAnnouncementOn(rs.getBoolean("is_navigation_announcement_on"));
             p.setRadioTransmissionOn(rs.getObject("is_radio_transmission_on") != null && rs.getBoolean("is_radio_transmission_on"));
             p.setRouteAnnouncementOn(rs.getBoolean("is_route_announcement_on"));
             p.setPlanetaryApproachAnnouncementOn(rs.getBoolean("is_planetary_approach_announcement_on"));
@@ -530,7 +523,6 @@ public interface PlayerDao {
             p.setHomeSystemId(rs.getLong("homeSystemId"));
             p.setSystemAddress(rs.getLong("systemAddress"));
             p.setCurrentGenus(rs.getString("currentGenus"));
-            p.setRadarAnnouncementOn(rs.getBoolean("radarAnnouncementOn"));
             return p;
         }
     }

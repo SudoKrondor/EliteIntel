@@ -3,8 +3,10 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.LocationDao.Coordinates;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.db.managers.MissionManager;
@@ -64,6 +66,7 @@ public class MissionAcceptedSubscriber {
 
     private static void processPirateMission(MissionAcceptedEvent event, PlayerSession playerSession) {
         playerSession.addMission(new MissionDto(event));
+        if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
         String instructions = """
                     Summarize key mission parameters, destination, reward.
                         - IF relevant to the mission type kill count and or the target name.
@@ -75,6 +78,7 @@ public class MissionAcceptedSubscriber {
     private static void genericMission(MissionAcceptedEvent event, MissionManager missionManager) {
         if (event != null) {
             missionManager.save(new MissionDto(event));
+            if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
             String instructions = """
                         Provide key mission parameters as a summary.
                         Ignore unimportant fields such as timestamps, timeToLive, missionID etc.

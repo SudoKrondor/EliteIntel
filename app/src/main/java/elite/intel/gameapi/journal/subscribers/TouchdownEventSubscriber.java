@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.journal.events.TouchdownEvent;
 import elite.intel.session.PlayerSession;
@@ -58,6 +60,9 @@ public class TouchdownEventSubscriber {
                 });
             }
 
+            playerSession.setShipAutoDeparted(false);
+            if (!AnnouncementManager.getInstance().allows(Announcement.TOUCHDOWN)) return;
+
             boolean atPointOfInterest = pointOfInterest != null && !pointOfInterest.isEmpty();
             // Hopping between bio samples lands beside the same beacon over and over: name it once per stay.
             if (atPointOfInterest && playerSession.markPointOfInterestAnnounced(event.getBodyId(), pointOfInterest)) {
@@ -65,7 +70,6 @@ public class TouchdownEventSubscriber {
             } else {
                 EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.touchdown"));
             }
-            playerSession.setShipAutoDeparted(false);
         });
     }
 }

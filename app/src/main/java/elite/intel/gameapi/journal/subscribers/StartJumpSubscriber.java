@@ -2,7 +2,9 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.GlobalSettingsManager;
 import elite.intel.gameapi.journal.events.StartJumpEvent;
 import elite.intel.gameapi.search.edsm.EdsmApiClient;
@@ -47,7 +49,7 @@ public class StartJumpSubscriber {
 
                 PlayerSession playerSession = PlayerSession.getInstance();
                 playerSession.clearGenusPaymentAnnounced();
-                if (playerSession.isRouteAnnouncementOn() && sb.length() > 0) {
+                if (AnnouncementManager.getInstance().allows(Announcement.ROUTE) && sb.length() > 0) {
                     String instructions = """
                                     Notify User about the star system we are traveling to using this exact format.
                                     Example: In route to <name>, <class> class star.

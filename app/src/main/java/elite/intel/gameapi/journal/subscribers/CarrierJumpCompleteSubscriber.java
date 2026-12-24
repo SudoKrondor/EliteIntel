@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.DeferredNotificationManager;
 import elite.intel.db.managers.FleetCarrierRouteManager;
 import elite.intel.db.managers.LocationManager;
@@ -48,7 +50,9 @@ public class CarrierJumpCompleteSubscriber {
 
             if (coordsArePlaceholder) {
                 UiBus.publish(new AppLogEvent(localizedEvent("event.carrier.jumpCompleteStarWarning")));
-                EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.carrier.jumpCompleteNoStar"));
+                if (AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) {
+                    EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.carrier.jumpCompleteNoStar"));
+                }
             }
 
             FleetCarrierRouteManager fleetCarrierRouteManager = FleetCarrierRouteManager.getInstance();
@@ -86,6 +90,9 @@ public class CarrierJumpCompleteSubscriber {
             CarrierDataDto postJumpCarrierData = CarrierArrival.settledFleetCarrierData();
             String remainingRoute = voyageReport(starSystem, fleetCarrierRouteManager);
 
+            DeferredNotificationManager.getInstance().scheduleNotification(localizedEvent("event.carrier.jumpCooldownComplete"), FOUR_MINUTES);
+            if (!AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) return;
+
             // WHY no depot level: what the jump burned depends on its length and the carrier's laden mass,
             // and the game reports the depot only when the commander opens carrier management. Any figure
             // here would be the pre-jump reading, or our guess, spoken as fact - a carrier that left full
@@ -107,7 +114,6 @@ public class CarrierJumpCompleteSubscriber {
                             + remainingRoute,
                             instructions
                     );
-            DeferredNotificationManager.getInstance().scheduleNotification(localizedEvent("event.carrier.jumpCooldownComplete"), FOUR_MINUTES);
         });
     }
 

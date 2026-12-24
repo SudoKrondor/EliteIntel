@@ -2,6 +2,8 @@ package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.gamestate.status_events.PlayerMovedEvent;
 import elite.intel.gameapi.journal.events.DockSRVEvent;
@@ -62,7 +64,9 @@ public class DistanceFromShipTracker {
         boolean isInDonut = distance >= innerDonut && distance <= outerDonut;
 
         if (isInDonut && movingAway && !announcedForCurrentEntry && status.isInSrv() && event.getAltitude() < 1) {
-            EventNarrator.critical(localizedEvent("event.distance.shipProximity", Math.round(distance)));
+            if (AnnouncementManager.getInstance().allows(Announcement.SHIP_DISTANCE)) {
+                EventNarrator.critical(localizedEvent("event.distance.shipProximity", Math.round(distance)));
+            }
             log.info("Alert triggered: Player moving away from ship at {} meters.", distance);
             announcedForCurrentEntry = true;
         }

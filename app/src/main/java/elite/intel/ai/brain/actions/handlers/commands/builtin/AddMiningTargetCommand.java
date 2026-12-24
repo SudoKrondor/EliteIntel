@@ -5,8 +5,10 @@ import com.google.gson.JsonObject;
 import elite.intel.ai.brain.actions.ActionParameterSpec;
 import elite.intel.ai.brain.actions.handlers.commands.IntelCommand;
 import elite.intel.ai.brain.actions.handlers.commands.RegisterCommand;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.session.PlayerSession;
 import elite.intel.session.Status;
 import elite.intel.util.StringUtls;
@@ -62,7 +64,7 @@ public final class AddMiningTargetCommand implements IntelCommand {
 
     @Override
     public String execute(JsonObject params, String responseText) {
-        playerSession.setMiningAnnouncementOn(true);
+        AnnouncementManager.getInstance().setAudible(Announcement.MINING, true);
         JsonElement key = params.get(PARAM_KEY);
         if(key == null){
             return StringUtls.localizedResponse("handler.mining.didNotCatch");

@@ -85,7 +85,6 @@ public final class NavigateToBioSampleCodexEntryCommand implements IntelCommand 
         nav.setEnabled(true);
         nav.setRequestedTime(System.currentTimeMillis());
         playerSession.setTracking(nav);
-        playerSession.setNavigationAnnouncementOn(true);
 
         return StringUtls.localizedResponse("handler.codex.heading", target.getSample().getEntryName());
     }

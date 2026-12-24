@@ -3,7 +3,9 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.SpokenAmounts;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.HuntingGroundManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.MissionType;
@@ -35,11 +37,13 @@ public class MissionCompletedSubscriber {
             MissionType missionType = missionManager.getMissionType(removeNameEnding(event.getName()));
             if (MISSION_PIRATE_MASSACRE.equals(missionType) || MISSION_PIRATE_MASSACRE_WING.equals(missionType)) {
                 playerSession.removeMission(event.getMissionID());
+                if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
                 String targetFaction = event.getTargetFaction();
                 VegaRuntime.narrator(CrewStation.TACTICAL).narrate("Notify: Mission against Faction \"" + targetFaction + "\" Completed: " + withSpokenReward(event),
                         "Notify user of a successful mission completion, provide detailed summary from the data received." + SpokenAmounts.RULE);
             } else {
                 missionManager.remove(event.getMissionID());
+                if (!AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) return;
                 String missionDetails = event.getLocalisedName();
                 VegaRuntime.narrator(CrewStation.TACTICAL).narrate("Notify: Mission \"" + missionDetails + "\" Completed: " + withSpokenReward(event),
                         "Summarize key mission parameters, destination, reward, and fields relevant to the missiontype. Ignore unimportant fields such as timestamps, timeToLive, missionID etc" + SpokenAmounts.RULE);

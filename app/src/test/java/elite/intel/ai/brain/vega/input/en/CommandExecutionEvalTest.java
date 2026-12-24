@@ -81,7 +81,6 @@ class CommandExecutionEvalTest {
             new Case("turn on route announcements", "toggle_route_announcements", "true", false),
             new Case("turn off all announcements", "toggle_all_announcements", "false", false),
             new Case("turn on discovery announcements", "toggle_discovery_announcements", "true", false),
-            new Case("disable radar announcements", "toggle_radar_announcements", "false", false),
             new Case("turn off the radio", "toggle_radio", "false", false),
             // Bare panel names: no synonym canonicalization, so they go through the LLM, which must execute the
             // matching command rather than chatter (regression for VEGA action-bias prompt rules).

@@ -60,7 +60,6 @@ class CommandExecutionEvalTest {
             new Case("включи объявления маршрута", "toggle_route_announcements", "true", false),
             new Case("выключи все объявления", "toggle_all_announcements", "false", false),
             new Case("включи объявления открытий", "toggle_discovery_announcements", "true", false),
-            new Case("выключи объявления радарных контактов", "toggle_radar_announcements", "false", false),
             new Case("выключи радио", "toggle_radio", "false", false),
             // HUD-mode words: the RU input normalizer canonicalizes them to the English "switch to <x> mode",
             // which is not a verbatim RU alias, so they take the LLM path and must execute the matching command.

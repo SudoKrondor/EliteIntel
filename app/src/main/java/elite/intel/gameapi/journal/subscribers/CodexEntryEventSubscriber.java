@@ -2,8 +2,10 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcement;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.CodexEntryManager;
 import elite.intel.db.managers.LocationManager;
 import elite.intel.gameapi.data.BioForms;
@@ -126,7 +128,7 @@ public class CodexEntryEventSubscriber {
 
             boolean isOrganic = "$Codex_SubCategory_Organic_Structures;".equalsIgnoreCase(event.getSubCategory());
 
-            if (playerSession.isDiscoveryAnnouncementOn()) {
+            if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
                 VegaRuntime.narrator(CrewStation.SCIENCE).narrate(sb.toString(), narrationInstructions(isOrganic));
             }
             if (isOrganic) {

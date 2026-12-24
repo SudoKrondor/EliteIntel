@@ -1,6 +1,8 @@
 package elite.intel.junit.gameapi.journal.subscribers;
 
 import com.google.gson.JsonObject;
+import elite.intel.announcements.Announcement;
+import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.gameapi.journal.events.MissionAcceptedEvent;
 import elite.intel.gameapi.journal.events.MissionFailedEvent;
@@ -44,6 +46,21 @@ class MissionFailedSubscriberTest {
 
         awaitTrue(() -> missionManager.getMission(700L) == null);
         assertNull(missionManager.getMission(700L));
+    }
+
+    @Test
+    void withMissionsNotAnnouncedTheyAreStillAcceptedAndRemoved() throws InterruptedException {
+        AnnouncementManager.getInstance().setOn(Announcement.MISSIONS, false);
+        try {
+            acceptedSubscriber.onMissionAcceptedEvent(acceptedEvent(703L, "Mission_Courier", "Deliver cargo"));
+            assertNotNull(missionManager.getMission(703L));
+
+            subscriber.onMissionFailedEvent(failedEvent(703L, "Mission_Courier"));
+
+            awaitTrue(() -> missionManager.getMission(703L) == null);
+        } finally {
+            AnnouncementManager.getInstance().setOn(Announcement.MISSIONS, true);
+        }
     }
 
     @Test
