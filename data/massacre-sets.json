@@ -1,8 +1,52 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 27,
+  "contributors": 28,
   "sets": [
+    {
+      "provider": {
+        "system": "16 Cygni",
+        "systemAddress": 1659728038251,
+        "coords": [
+          -66.562,
+          15.531,
+          7.5
+        ],
+        "factions": [
+          "16 Cygni Crimson Federal Inc",
+          "16 Cygni Industries",
+          "Coalition of Uluri",
+          "Natural 16 Cygni Defence Force",
+          "Uluri Federal Co"
+        ],
+        "stations": [
+          "Hoffman Terminal"
+        ]
+      },
+      "target": {
+        "system": "Uluri",
+        "systemAddress": 11665265534377,
+        "coords": [
+          -63.875,
+          17.281,
+          10.156
+        ],
+        "factions": [
+          "Uluri Silver Syndicate"
+        ]
+      },
+      "distanceLy": 4.16,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 2,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
     {
       "provider": {
         "system": "89 Leonis",
@@ -2525,6 +2569,88 @@
     },
     {
       "provider": {
+        "system": "Laifangyi",
+        "systemAddress": 7230745219794,
+        "coords": [
+          53.656,
+          -16.75,
+          0.688
+        ],
+        "factions": [
+          "Laifangyi Company",
+          "Revolutionary Laifangyi Labour"
+        ],
+        "stations": [
+          "Anning Enterprise",
+          "Zalyotin Hub"
+        ]
+      },
+      "target": {
+        "system": "Perkele",
+        "systemAddress": 358864655058,
+        "coords": [
+          58.875,
+          -23.5,
+          4.406
+        ],
+        "factions": [
+          "Perkele Mafia"
+        ]
+      },
+      "distanceLy": 9.31,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Laifangyi",
+        "systemAddress": 7230745219794,
+        "coords": [
+          53.656,
+          -16.75,
+          0.688
+        ],
+        "factions": [
+          "Laifangyi Company"
+        ],
+        "stations": [
+          "Zalyotin Hub"
+        ]
+      },
+      "target": {
+        "system": "San Qin Gu",
+        "systemAddress": 2870782993833,
+        "coords": [
+          56.25,
+          -21.656,
+          -4.406
+        ],
+        "factions": [
+          "San Qin Gu Silver Gang"
+        ]
+      },
+      "distanceLy": 7.53,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 5,
+        "low": 4,
+        "high": 6,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Laksak",
         "systemAddress": 4305444669811,
         "coords": [
@@ -2806,6 +2932,90 @@
         "low": 3,
         "high": 6,
         "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "LFT 1505",
+        "systemAddress": 669880755625,
+        "coords": [
+          -69.812,
+          14.375,
+          6.0
+        ],
+        "factions": [
+          "16 Cygni Liberals",
+          "Lalande 38451 Creative PLC"
+        ],
+        "stations": [
+          "Skull Capital"
+        ]
+      },
+      "target": {
+        "system": "Uluri",
+        "systemAddress": 11665265534377,
+        "coords": [
+          -63.875,
+          17.281,
+          10.156
+        ],
+        "factions": [
+          "Uluri Silver Syndicate"
+        ]
+      },
+      "distanceLy": 7.81,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 2,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Lhangkambe",
+        "systemAddress": 3686952601963,
+        "coords": [
+          -67.125,
+          20.938,
+          14.875
+        ],
+        "factions": [
+          "Allied Lhangkambe Conservatives",
+          "Lhangkambe Energy Services",
+          "Revolutionary G 205-47 Confederation"
+        ],
+        "stations": [
+          "Baker Orbital",
+          "Yeliseyev Terminal"
+        ]
+      },
+      "target": {
+        "system": "Uluri",
+        "systemAddress": 11665265534377,
+        "coords": [
+          -63.875,
+          17.281,
+          10.156
+        ],
+        "factions": [
+          "Uluri Silver Syndicate"
+        ]
+      },
+      "distanceLy": 6.8,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 2,
+        "hazardous": 2
       },
       "indexed": true
     },
@@ -3361,6 +3571,47 @@
         "standard": 1,
         "low": 0,
         "high": 0,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "LHS 3409",
+        "systemAddress": 5068195767721,
+        "coords": [
+          -59.781,
+          24.375,
+          8.531
+        ],
+        "factions": [
+          "Ao Shun Future",
+          "LHS 446 for Equality"
+        ],
+        "stations": [
+          "Dahm Terminal"
+        ]
+      },
+      "target": {
+        "system": "Uluri",
+        "systemAddress": 11665265534377,
+        "coords": [
+          -63.875,
+          17.281,
+          10.156
+        ],
+        "factions": [
+          "Uluri Silver Syndicate"
+        ]
+      },
+      "distanceLy": 8.35,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 2,
         "hazardous": 2
       },
       "indexed": true
@@ -4453,6 +4704,46 @@
         "low": 0,
         "high": 1,
         "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Theta Cygni",
+        "systemAddress": 2587457751403,
+        "coords": [
+          -57.656,
+          14.156,
+          7.188
+        ],
+        "factions": [
+          "Lalande 38451 Creative PLC"
+        ],
+        "stations": [
+          "McDevitt Sanctuary"
+        ]
+      },
+      "target": {
+        "system": "Uluri",
+        "systemAddress": 11665265534377,
+        "coords": [
+          -63.875,
+          17.281,
+          10.156
+        ],
+        "factions": [
+          "Uluri Silver Syndicate"
+        ]
+      },
+      "distanceLy": 7.57,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-23",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 2,
+        "hazardous": 2
       },
       "indexed": true
     },
