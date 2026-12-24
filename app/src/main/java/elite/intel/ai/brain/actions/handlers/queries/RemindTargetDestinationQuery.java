@@ -12,7 +12,7 @@ public class RemindTargetDestinationQuery extends BaseQueryAnalyzer implements I
 
     @Override
     public String llmDescription() {
-        return "Report the commander's active reminder: the errand they saved for themselves - where to travel, "
+        return "Report the commander's active reminders: their own note, and the current errand - where to travel, "
                 + "what to buy or pick up there, where to sell it. Use this for any question about the current "
                 + "errand or plan.";
     }
@@ -25,14 +25,17 @@ public class RemindTargetDestinationQuery extends BaseQueryAnalyzer implements I
 
     @Override public JsonObject handle(String action, JsonObject params, String originalUserInput) throws Exception {
         DestinationReminderDao.Reminder reminder = destinationReminder.getReminder();
+        String note = destinationReminder.getNote();
+        boolean hasNote = note != null && !note.isBlank();
         if (reminder == null) {
-            return process("no reminders set");
+            return process(hasNote ? "Commander's own reminder: " + note : "no reminders set");
         }
         // The stored sentence is the errand as it is read on arrival, so it names neither the system nor
         // (always) the port; asked before arrival, the commander wants both.
         String port = reminder.getStationName();
         return process("Destination system: " + reminder.getStarSystem()
                 + (port == null || port.isBlank() ? "" : ". Port: " + port)
-                + ". On arrival: " + reminder.getReminder());
+                + ". On arrival: " + reminder.getReminder()
+                + (hasNote ? "\nCommander's own reminder: " + note : ""));
     }
 }

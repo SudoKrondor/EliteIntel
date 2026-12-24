@@ -59,10 +59,7 @@ public final class SetReminderCommand implements IntelCommand {
         ReminderManager reminderManager = ReminderManager.getInstance();
         JsonElement key = params.get(PARAM_KEY);
         if (key != null) {
-            reminderManager.setReminder(
-                    key.getAsString(),
-                    null
-            );
+            reminderManager.setNote(key.getAsString());
         } else {
             return StringUtls.localizedResponse("handler.reminder.noKey");
         }

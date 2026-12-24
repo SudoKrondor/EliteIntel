@@ -20,7 +20,7 @@ public final class ClearRemindersCommand implements IntelCommand {
 
     @Override
     public String llmDescription() {
-        return "Delete every reminder: the saved destination/target reminder, all timed reminders, the "
+        return "Delete every reminder: the commander's own, the saved destination/target reminder, all timed reminders, the "
                 + "monetize-route reminder, and the last commodity search result.";
     }
 
@@ -49,7 +49,7 @@ public final class ClearRemindersCommand implements IntelCommand {
 
     @Override
     public String execute(JsonObject params, String responseText) {
-        destinationReminder.clear();
+        destinationReminder.clearAll();
         monetizeRouteManager.clear();
         // The twin of the destination reminder: written by the same search, and its overlay card would
         // otherwise outlive the sentence the commander just asked to be rid of.

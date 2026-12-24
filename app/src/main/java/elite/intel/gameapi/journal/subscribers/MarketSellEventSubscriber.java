@@ -202,7 +202,8 @@ public class MarketSellEventSubscriber {
 
         // Not announced means not pinned either: a pinned reminder is spoken on arrival. The leg stays on its HUD card.
         if (nextStop == null || !AnnouncementManager.getInstance().allows(Announcement.TRADE_ROUTE)) {
-            reminderManager.clear();
+            // Only the trade's own errand: this runs after any sale, and an errand from a search is not finished by one.
+            reminderManager.clearTradeReminder();
             return;
         }
 
@@ -232,7 +233,7 @@ public class MarketSellEventSubscriber {
         }
 
         EventNarrator.say(CrewStation.LOGISTICS, tradeMessage);
-        reminderManager.setReminder(reminder, reminderSystem);
+        reminderManager.setTradeReminder(reminder, reminderSystem);
     }
 
     public record Reminder(Integer legNumber, TradeStopDto stopInfo,

@@ -67,7 +67,7 @@ public final class MonetizeRouteCommand implements IntelCommand {
                     tradeTuple.getDestination().getStationName());
 
             // The reminder is for arrival at the source system, so it starts at the port, not the system.
-            reminderManager.setReminder(StringUtls.localizedResponse("handler.tradeRoute.reminder",
+            reminderManager.setTradeReminder(StringUtls.localizedResponse("handler.tradeRoute.reminder",
                             tradeTuple.getSource().getStationName(),
                             commodity,
                             tradeTuple.getDestination().getStarSystem(),
