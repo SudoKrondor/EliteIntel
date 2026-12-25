@@ -102,6 +102,11 @@ dependencies {
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("camera-view brings in fragment 1.1.0, which Google Play reports as outdated. The app uses none of it.")
+        }
+    }
     implementation(libs.okhttp)
     implementation(libs.zxing.core)
     implementation(libs.kotlinx.serialization.json)

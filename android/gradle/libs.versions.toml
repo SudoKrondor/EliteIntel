@@ -6,6 +6,7 @@ activityCompose = "1.13.0"
 lifecycle = "2.11.1"
 coreKtx = "1.19.1"
 camerax = "1.7.0"
+fragment = "1.9.2"
 okhttp = "5.5.1"
 zxing = "3.5.4"
 serialization = "1.13.0"
@@ -24,6 +25,7 @@ compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
 camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
