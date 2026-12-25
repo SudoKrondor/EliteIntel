@@ -2577,8 +2577,10 @@
           0.688
         ],
         "factions": [
+          "Ice Storm Squadron",
           "Laifangyi Company",
-          "Revolutionary Laifangyi Labour"
+          "Revolutionary Laifangyi Labour",
+          "The Stumblingtroop"
         ],
         "stations": [
           "Anning Enterprise",
@@ -2598,9 +2600,9 @@
         ]
       },
       "distanceLy": 9.31,
-      "stackDepth": 2,
+      "stackDepth": 4,
       "reporters": 1,
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "resourceSites": {
         "standard": 0,
         "low": 1,
@@ -2619,7 +2621,8 @@
           0.688
         ],
         "factions": [
-          "Laifangyi Company"
+          "Laifangyi Company",
+          "Revolutionary Laifangyi Labour"
         ],
         "stations": [
           "Zalyotin Hub"
@@ -2638,9 +2641,9 @@
         ]
       },
       "distanceLy": 7.53,
-      "stackDepth": 1,
+      "stackDepth": 2,
       "reporters": 1,
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "resourceSites": {
         "standard": 5,
         "low": 4,
