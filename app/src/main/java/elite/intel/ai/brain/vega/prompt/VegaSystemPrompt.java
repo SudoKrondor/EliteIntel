@@ -39,6 +39,19 @@ public final class VegaSystemPrompt implements SystemPromptText {
                 + ", whatever language the facts or earlier replies use.\n";
     }
 
+    /**
+     * Restates the spoken-output language at the very end of a narration's user message.
+     * <p>
+     * WHY: the user message is English instructions and event data that is often English too, or quotes the game
+     * client's language. A small model answering a pirate's quoted hail replied in English to an Italian commander
+     * five times out of five (support bundle U6G74D, 2026-12-27), with the language named only in the system message.
+     */
+    @Override
+    public String closingNarrationLanguageRule() {
+        return "FINAL RULE: write speak.text in " + languageName()
+                + ", whatever language the event data, its quotes or the instructions use.\n";
+    }
+
     static String vegaName() {
         return VegaConfig.vegaName();
     }

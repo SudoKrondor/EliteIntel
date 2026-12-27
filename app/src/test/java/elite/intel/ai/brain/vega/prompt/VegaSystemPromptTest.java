@@ -439,6 +439,15 @@ class VegaSystemPromptTest {
     }
 
     @Test
+    void closingNarrationLanguageRuleNamesResolvedLanguageAndOnlySpeak() {
+        String closing = prompt.closingNarrationLanguageRule();
+
+        assertTrue(closing.contains("speak.text in " + resolvedLanguageName()));
+        assertFalse(closing.contains("request_input"), "narration is never offered request_input");
+        assertTrue(closing.endsWith("\n"));
+    }
+
+    @Test
     void commanderPromptSelectsFunctionsFromNativeWordsNotTranslation() {
         String text = prompt.staticRules(ThoughtSource.COMMANDER);
         assertTrue(text.contains("never translate before selection"));

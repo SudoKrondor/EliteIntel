@@ -160,7 +160,40 @@ class PromptComposerTest {
 
         String narration = withClosing.compose(ThoughtSource.EVENT, "fuel low",
                 List.of(), List.of(), List.of(), List.of()).messages().getFirst().content();
-        assertFalse(narration.contains("<<CLOSING>>"), "narration carries its own language block and no facts");
+        assertFalse(narration.contains("<<CLOSING>>"), "narration closes its user message with a rule of its own");
+    }
+
+    /**
+     * The narration's last words name the spoken language, after any quote in the event data: a pirate's hail quoted
+     * in the game client's language pulled the reply into that language (support bundle U6G74D).
+     */
+    @Test
+    void closingNarrationLanguageRuleEndsTheEventUserMessage() {
+        PromptComposer withClosing = new PromptComposer(new SystemPromptText() {
+            @Override
+            public String staticRules(ThoughtSource source) {
+                return STATIC_MARKER + source.name();
+            }
+
+            @Override
+            public String closingNarrationLanguageRule() {
+                return "<<NARRATION CLOSING>>\n";
+            }
+        });
+        String event = PromptXml.element("event_data", "Pirate radioed us: \"Nice cargo\"");
+
+        ComposedPrompt toCommander = withClosing.compose(ThoughtSource.EVENT, event,
+                List.of(), List.of(), List.of(), List.of());
+        assertEquals(event + "\n\n<<NARRATION CLOSING>>\n", currentInput(toCommander).content());
+
+        ComposedPrompt toPirate = withClosing.compose(ThoughtSource.EVENT, event,
+                List.of(), List.of(), List.of(), List.of(), null, "RayRay");
+        assertEquals(event + "\n\n<<NARRATION CLOSING>>\n", currentInput(toPirate).content());
+
+        ComposedPrompt commanderTurn = withClosing.compose(ThoughtSource.COMMANDER, "status",
+                List.of(), List.of(), List.of(), List.of());
+        assertTrue(commanderTurn.messages().stream()
+                .noneMatch(message -> message.content().contains("<<NARRATION CLOSING>>")));
     }
 
     @Test
