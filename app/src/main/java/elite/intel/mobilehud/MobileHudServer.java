@@ -501,17 +501,22 @@ public final class MobileHudServer {
                 sessions.put(conn, Session.pending());
             }
 
+            /**
+             * The close handshake began, from either side: the phone has left already.
+             * <p>
+             * WHY not only onClose: over TLS, Java-WebSocket can lose the wakeup that finishes a close. The socket is
+             * then shut without onClose, which comes only from its lost-connection check, up to 45 seconds later, and
+             * until then a phone that had gone counted as connected.
+             */
+            @Override
+            public void onClosing(WebSocket conn, int code, String reason, boolean remote) {
+                left(conn);
+            }
+
+            /** Also the only word of a phone that went without a close handshake. */
             @Override
             public void onClose(WebSocket conn, int code, String reason, boolean remote) {
-                stopTalking(conn);
-                synchronized (feedLock) {
-                    Session session = sessions.remove(conn);
-                    if (session != null && session.paired()) {
-                        log.info("Phone HUD disconnected: {}", session.name());
-                    devicesRevision.incrementAndGet();
-                        if (sessions.values().stream().noneMatch(Session::paired)) stopFeeding();
-                    }
-                }
+                left(conn);
             }
 
             @Override
@@ -539,6 +544,20 @@ public final class MobileHudServer {
                 advertise();
             }
         };
+    }
+
+    /**
+     * A phone is gone. Called twice for most of them, so the second call finds nothing to do.
+     */
+    private void left(WebSocket conn) {
+        stopTalking(conn);
+        synchronized (feedLock) {
+            Session session = sessions.remove(conn);
+            if (session == null || !session.paired()) return;
+            log.info("Phone HUD disconnected: {}", session.name());
+            devicesRevision.incrementAndGet();
+            if (sessions.values().stream().noneMatch(Session::paired)) stopFeeding();
+        }
     }
 
     /**
