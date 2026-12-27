@@ -13,9 +13,9 @@ on:
   workflow_call:
 
 jobs:
-  # The HUD overlay, built from overlay/src of this commit and started once on each OS. Every package below
-  # takes these files over the copies tracked in distribution/overlays, so a release cannot ship a stale
-  # overlay, and an overlay that does not start stops the release here.
+  # The HUD overlay, built from overlay/src of this commit and started once on each OS. It is not tracked in git,
+  # so every package below unpacks these files into distribution/overlays, beside Valve's OpenVR libraries, which
+  # are. An overlay that does not start stops the release here.
   build-overlay:
     uses: ./.github/workflows/overlay.yml
 
@@ -80,7 +80,7 @@ jobs:
           path: overlay-build
           merge-multiple: true
 
-      # After the asset check above, on purpose: a DLL new to this build is not tracked in git, and need not be.
+      # After the asset check above, on purpose: these files are not tracked in git, and the check would refuse them.
       - name: Put it in distribution/overlays
         run: |
           tar -xvf overlay-build/overlay-linux.tar -C distribution/overlays

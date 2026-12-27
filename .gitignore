@@ -22,6 +22,11 @@
 ./locations
 ./*.md
 /distribution/elite_intel_updater.jar
+# The HUD overlay is built, not committed: by CI for a release, by ./gradlew buildOverlay for a run from source.
+# Valve's OpenVR libraries are not built here, so they stay tracked.
+/distribution/overlays/*
+!/distribution/overlays/openvr_api.dll
+!/distribution/overlays/libopenvr_api.so
 /scratch/scratch.sql
 /installers/
 /PACKAGES.md

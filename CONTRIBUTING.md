@@ -332,8 +332,16 @@ VocalisationRequestEvent → TTS (Supertonic 3 / Google Cloud) → speaker
 | `elite.intel.i18n`      | `Language`; the bundles live in `resources/i18n`                                          |
 | `elite.intel.jukebox`   | The commander's own music, ducked under speech                                            |
 
-The HUD overlay is a separate native program (`overlay/`, C). Prebuilt Windows and Linux binaries ship in
-`distribution/overlays`, so a Java-only change does not need it rebuilt.
+The HUD overlay is a separate native program (`overlay/`, C). Its binaries are not in git, and without them the app
+runs with no overlay. To have it when you run from source, put it in `distribution/overlays` once, and again after
+a change to `overlay/`:
+
+- **Linux**: `./gradlew buildOverlay`. `overlay/Makefile` names the packages it needs.
+- **Windows**: download `overlay-windows` from the newest green run of the **HUD overlay** workflow on GitHub, and
+  unpack the `.tar` inside it into `distribution/overlays`. On Linux, `./overlay/build-windows.sh` builds the same
+  files with Podman or Docker.
+
+Releases build both binaries themselves, so do not commit them.
 
 ### Event system
 

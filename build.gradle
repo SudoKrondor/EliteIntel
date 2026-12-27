@@ -36,14 +36,15 @@ tasks.named('build') {
 // Builds overlay/src into distribution/overlays/, which the installer packages
 // like the TTS/STT models.
 //
-// Deliberately NOT wired into `build`: the binary it produces is tracked in git
-// (LFS), so building it on every `./gradlew build` would leave a dirty working
-// tree on machines that only touched the Java side. Run it by hand to try a
-// change to overlay/src. The Windows binary comes from buildOverlayWindows below,
-// the same way.
+// Deliberately NOT wired into `build`: it needs C headers that a machine working
+// on the Java side only may not have. The binary is not tracked in git, so run
+// this once in a fresh clone, and again after a change to overlay/src or a switch
+// from a V2.0 branch, where it is tracked. Without it the app runs with no overlay.
+// The Windows binary comes from buildOverlayWindows below, the same way.
 //
-// Releases do not use the tracked binaries: ci.yml builds both from source
-// (.github/workflows/overlay.yml). The tracked ones serve a run from source.
+// Releases build both from source themselves (.github/workflows/overlay.yml). An
+// installer built locally packages whatever is in distribution/overlays, so build
+// both first.
 tasks.register('buildOverlay', Exec) {
     group = 'build'
     description = 'Builds the native HUD overlay into distribution/overlays/'

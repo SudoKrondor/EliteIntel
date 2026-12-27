@@ -20,7 +20,7 @@ on:
     paths: [ 'overlay/**', '.github/workflows/overlay.yml' ]
   workflow_call:
 
-# Both builds write to an empty folder, not distribution/overlays: that one holds the tracked binaries (Git LFS
+# Both builds write to an empty folder, not distribution/overlays: that one holds Valve's OpenVR libraries (Git LFS
 # pointers in this checkout), and only files made here may be packaged. They travel as a tar because an artifact
 # drops the executable bit.
 jobs:
