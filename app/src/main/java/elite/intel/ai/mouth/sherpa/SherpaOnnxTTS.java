@@ -331,7 +331,7 @@ public abstract class SherpaOnnxTTS implements MouthInterface {
         }
 
         try {
-            String sanitizedText = StringUtls.sanitizeTts(event.getText());
+            String sanitizedText = SpeechEmotes.sanitizeForLocalSpeech(event.getText());
             String shownText = SpeechEmotes.strip(sanitizedText);
             if (shownText.isBlank()) {
                 handle.fail(new IllegalArgumentException("Vocalisation text is blank after TTS sanitization"));

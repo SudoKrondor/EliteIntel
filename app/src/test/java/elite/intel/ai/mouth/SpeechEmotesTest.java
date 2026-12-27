@@ -49,6 +49,11 @@ class SpeechEmotesTest {
     }
 
     @Test
+    void tidyCollapsesAWholeRepeatedCommaRun() {
+        assertEquals("Ready, now.", SpeechEmotes.strip("Ready, , , <laugh> now."));
+    }
+
+    @Test
     void textWithoutTagsIsLeftExactlyAsItWas() {
         String text = "Ratio 3 : 2 , as  written.";
         assertSame(text, SpeechEmotes.strip(text));
@@ -60,6 +65,21 @@ class SpeechEmotesTest {
         assertEquals("Looks like Eurus couldn't handle a Fer de Lance, Your Grace. <laugh> <laugh> <laugh>",
                 SpeechEmotes.voice("Looks like Eurus couldn't handle a Fer de Lance, Your Grace.&lt;laugh&gt;"));
         assertEquals("Your Grace.", SpeechEmotes.strip("Your Grace.&LT;laugh&GT;"));
+    }
+
+    @Test
+    void normalizesMarkdownVoiceCuesWithoutTouchingOtherItalics() {
+        assertEquals("Target down. <laugh>", SpeechEmotes.normalize("Target down. *laugh*"));
+        String sanitized = SpeechEmotes.sanitizeForLocalSpeech("Target down. *laugh*");
+        assertEquals("Target down. <laugh> <laugh> <laugh>", SpeechEmotes.voice(sanitized));
+        assertEquals("Target down.", SpeechEmotes.strip(sanitized));
+        assertEquals("Target down.", SpeechEmotes.strip(SpeechEmotes.normalize("Target down. *laugh*")));
+        assertEquals("Oh, *sigh*, that was close.", SpeechEmotes.normalize("Oh, *sigh*, that was close."));
+        assertEquals("Take a *breath*.", SpeechEmotes.normalize("Take a *breath*."));
+        assertEquals("Take a *breath*.", SpeechEmotes.voice("Take a *breath*."));
+        assertEquals("Take a *breath*.", SpeechEmotes.strip("Take a *breath*."));
+        assertEquals("An *ordinary* aside.", SpeechEmotes.normalize("An *ordinary* aside."));
+        assertEquals("A **sigh** is not a cue.", SpeechEmotes.normalize("A **sigh** is not a cue."));
     }
 
     @Test

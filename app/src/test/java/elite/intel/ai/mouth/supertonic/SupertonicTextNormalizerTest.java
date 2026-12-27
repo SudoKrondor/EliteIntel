@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SupertonicTextNormalizerTest {
 
@@ -112,7 +113,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void doesNotTreatOtherWordsOrIncompleteEliteRankMatchesAsRanks() {
-        assertEquals("Superelite IIx, e lit i piloti, e lit IIx",
+        assertEquals("Superelìte IIx, e lit i pilòti, e lit IIx",
                 SupertonicTextNormalizer.normalize("Superelite IIx, Elite i piloti, Elite IIx", Language.IT));
     }
 
@@ -128,7 +129,7 @@ class SupertonicTextNormalizerTest {
     void spellsNumbersInHyphenatedSystemCodes() {
         assertEquals("see twelve dash thirty four",
                 SupertonicTextNormalizer.normalize("c12-34", Language.EN));
-        assertEquals("ci dodici tra ttino trenta quattro",
+        assertEquals("ci dodici trattino trenta quattro",
                 SupertonicTextNormalizer.normalize("c12-34", Language.IT));
     }
 
@@ -166,7 +167,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void spellsItalianCommaDecimalCoordinatesAsWholeDecimals() {
-        assertEquals("Coordinate del Sole Flickiano: cento trenta cinque virgola due tre quattro, "
+        assertEquals("Coordinàte del Sole Flickiàno: cento trenta cinque virgola due tre quattro, "
                         + "cento venti tré virgola quattro cinque sei, zero virgola zero zero uno.",
                 SupertonicTextNormalizer.normalize(
                         "Coordinate del Sole Flickiano: 135,234, 123,456, 0.001.", Language.IT));
@@ -174,7 +175,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void spellsItalianDecimalsWithGroupedThousands() {
-        assertEquals("valore mille due cento trenta quattro virgola cinque sei",
+        assertEquals("valóre mille due cento trenta quattro virgola cinque sei",
                 SupertonicTextNormalizer.normalize("valore 1.234,56", Language.IT));
     }
 
@@ -316,7 +317,11 @@ class SupertonicTextNormalizerTest {
     @ParameterizedTest
     @MethodSource("singleLettersJoinedToAWord")
     void leavesSingleUppercaseLettersJoinedToAWord(String written, Language language) {
-        assertEquals(written, SupertonicTextNormalizer.normalize(written, language));
+        String spoken = language == Language.IT
+                && written.equals("L'unico mercato. C'è un problema. D'accordo")
+                ? "L'unico mercàto. C'è un problema. D'accordo"
+                : written;
+        assertEquals(spoken, SupertonicTextNormalizer.normalize(written, language));
     }
 
     static Stream<Arguments> singleLettersJoinedToAWord() {
@@ -342,9 +347,9 @@ class SupertonicTextNormalizerTest {
     }
 
     @Test
-    void splitsItalianWordsAtEspeakStressBoundary() {
+    void marksItalianStressOnSupportedVowels() {
         String normalized = SupertonicTextNormalizer.normalize(
-                "Svegliati ascoltami bussola", Language.IT);
+                "Svegliati e ascoltami, bussola", Language.IT);
         String imperative = SupertonicTextNormalizer.normalize(
                 "Ricordati che", Language.IT);
         String sentenceInitialImperative = SupertonicTextNormalizer.normalize(
@@ -354,11 +359,120 @@ class SupertonicTextNormalizerTest {
         String finalVowelGroup = SupertonicTextNormalizer.normalize(
                 "che nostalgia. Disegnati un trattino e via", Language.IT);
 
-        assertEquals("Sveglia ti ascolta mi busso la", normalized);
+        assertEquals("Sveglia ti e ascolta mi, bussola", normalized);
         assertEquals("Ricorda ti che", imperative);
         assertEquals("Disegna ti un trattìno", sentenceInitialImperative);
         assertEquals("Ci siamo ricordàti di fare carburànte", contextualPast);
         assertEquals("che nostalgìa. Disegna ti un trattìno e via", finalVowelGroup);
+    }
+
+    @Test
+    void separatesItalianImperativeCliticsWithoutSplittingPastParticiples() {
+        assertEquals("Riattiva ti, sveglia ti e ascolta mi; scegli ne una e ricorda ti di "
+                        + "prender ti cura della nave. Poi ferma ti, attiva la, lascia mi leggere "
+                        + "il messàggio, prepara ti e dimentica lo.",
+                SupertonicTextNormalizer.normalize(
+                        "Riattivati, svegliati e ascoltami; scegline una e ricordati di "
+                                + "prenderti cura della nave. Poi fermati, attivala, lasciami leggere "
+                                + "il messaggio, preparati e dimenticalo.",
+                        Language.IT));
+        assertEquals("Ci siamo ricordàti e i mòduli sono stati riattivàti.",
+                SupertonicTextNormalizer.normalize(
+                        "Ci siamo ricordati e i moduli sono stati riattivati.", Language.IT));
+    }
+
+    @Test
+    void separatesImperativeAfterLeadingLaughTags() {
+        String normalized = SupertonicTextNormalizer.normalize(
+                ", , <laugh> <laugh> <laugh> portati un termosifone che fa freddo", Language.IT);
+
+        assertTrue(normalized.contains("porta ti"), normalized);
+    }
+
+    @Test
+    void recognizesImperativeCueAcrossVoiceTags() {
+        String normalized = SupertonicTextNormalizer.normalize(
+                "Poi <laugh> portati un termosifone", Language.IT);
+
+        assertTrue(normalized.contains("porta ti"), normalized);
+    }
+
+    @Test
+    void separatesImperativeAfterItalianDiscourseCues() {
+        for (String cue : new String[]{"dai", "su", "forza", "avanti", "orsù", "presto"}) {
+            String normalized = SupertonicTextNormalizer.normalize(
+                    cue + ", portati un termosifone che fa freddo", Language.IT);
+
+            assertTrue(normalized.contains("porta ti"), cue + ": " + normalized);
+        }
+    }
+
+    @Test
+    void addsPauseAfterDiscourseCueBeforeImperativeClitic() {
+        String normalized = SupertonicTextNormalizer.normalize(
+                "dai portati un termosifone che fa freddo", Language.IT);
+
+        assertTrue(normalized.contains("dai, porta ti"), normalized);
+    }
+
+    @Test
+    void marksEarlyItalianStressForCadaveri() {
+        assertEquals("cadàveri",
+                SupertonicTextNormalizer.normalize("cadaveri", Language.IT));
+    }
+
+    @Test
+    void marksItalianStressForSincronia() {
+        assertEquals("Siamo fuòri sincronìa nei radar installàti.",
+                SupertonicTextNormalizer.normalize(
+                        "Siamo fuori sincronia nei radar installati.", Language.IT));
+    }
+
+    @Test
+    void marksItalianStressForTotale() {
+        assertEquals("totàle",
+                SupertonicTextNormalizer.normalize("totale", Language.IT));
+    }
+
+    @Test
+    void doesNotSplitMortaleAsAnImperativeClitic() {
+        assertEquals("Mortàle",
+                SupertonicTextNormalizer.normalize("Mortale", Language.IT));
+    }
+
+    @Test
+    void marksItalianStressForNavigationTerms() {
+        assertEquals("Atterràggio alla colònia, pianeta sìncrono.",
+                SupertonicTextNormalizer.normalize(
+                        "Atterraggio alla colonia, pianeta sincrono.", Language.IT));
+        assertEquals("pianìssimo",
+                SupertonicTextNormalizer.normalize("pianissimo", Language.IT));
+    }
+
+    @Test
+    void splitsItalianWakeAndListenImperativesFromTheirClitics() {
+        assertEquals("Riattiva ti, sveglia ti e ascolta mi",
+                SupertonicTextNormalizer.normalize(
+                        "Riattivati, svegliati e ascoltami", Language.IT));
+    }
+
+    @Test
+    void splitsWakeImperativeFollowingTheImperativeOfDire() {
+        assertEquals("Di' sveglia ti, oppure premi riattìva",
+                SupertonicTextNormalizer.normalize(
+                        "Di' svegliati, oppure premi riattiva", Language.IT));
+    }
+
+    @Test
+    void marksRegularItalianStressWhenSupertonicSupportsTheVowelAccent() {
+        assertEquals("Buonasera capitàno!",
+                SupertonicTextNormalizer.normalize("Buonasera capitano!", Language.IT));
+    }
+
+    @Test
+    void preservesExplicitItalianStressThatDisambiguatesMeaning() {
+        assertEquals("capitàno, càpitano.",
+                SupertonicTextNormalizer.normalize("capitàno, càpitano.", Language.IT));
     }
 
     @Test
@@ -450,7 +564,7 @@ class SupertonicTextNormalizerTest {
     void saysItalianUnitSymbolsAsWords() {
         assertEquals("cinque ore e trenta minuti",
                 SupertonicTextNormalizer.normalize("5 h e 30 min", Language.IT));
-        assertEquals("tra dieci secondi", SupertonicTextNormalizer.normalize("tra 10s", Language.IT));
+        assertEquals("tra dieci secóndi", SupertonicTextNormalizer.normalize("tra 10s", Language.IT));
         assertEquals("dodici chilometri", SupertonicTextNormalizer.normalize("12 km", Language.IT));
     }
 
@@ -462,7 +576,7 @@ class SupertonicTextNormalizerTest {
 
     @Test
     void leavesItalianUnitWordsWithoutACountAlone() {
-        assertEquals("distanza in chilometri", SupertonicTextNormalizer.normalize("distanza in km", Language.IT));
+        assertEquals("distànza in chilometri", SupertonicTextNormalizer.normalize("distanza in km", Language.IT));
     }
 
     @Test

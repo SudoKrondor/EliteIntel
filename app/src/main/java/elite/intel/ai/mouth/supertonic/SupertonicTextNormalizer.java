@@ -59,6 +59,8 @@ final class SupertonicTextNormalizer {
     // Lengths are said in every language, by SpokenAbbreviations.
     private static final Pattern ITALIAN_UNIT_AFTER_COUNT = Pattern.compile(
             "(?<![\\p{L}\\p{N}.,])([-−]?\\d+(?:[.,]\\d+)*)\\s?(h|min|s)(?![\\p{L}\\p{M}\\p{N}_])");
+    private static final Pattern ITALIAN_KILOMETRE_WITHOUT_COUNT = Pattern.compile(
+            "(?iu)(?<![\\p{L}\\p{M}\\p{N}_])km(?![\\p{L}\\p{M}\\p{N}_])");
     // Each unit as {singular after "un", plural}. WHY "un'ora": "ora" is feminine and elides, as it is written.
     private static final Map<String, String[]> ITALIAN_UNIT_WORDS = Map.of(
             "h", new String[]{"un'ora", "ore"},
@@ -122,7 +124,12 @@ final class SupertonicTextNormalizer {
         // whole-number pass below says them in the voice's language.
         String withMarkNumbers = markNumbersToSpokenForm(withUnits, language);
         String withEliteRanks = eliteRankNumeralsToDigits(withMarkNumbers);
-        String withSectorCodes = sectorCodesInWords(withEliteRanks, language);
+        // WHY before sector codes: Italian stress must analyse the original words and rank digits; sector expansion
+        // rewrites code tokens into spoken letters and dashes, which is synthetic text for eSpeak.
+        String withItalianStress = language == Language.IT
+                ? ItalianStressNormalizer.normalize(withEliteRanks)
+                : withEliteRanks;
+        String withSectorCodes = sectorCodesInWords(withItalianStress, language);
         String withSpokenCodes = letterHyphenatedNumbersInWords(withSectorCodes, language);
         // WHY here: Supertonic can read a hyphen as "minus". The codes above have said their dashes as words, the
         // number passes below say a sign as "minus", and a hyphen joining two words or numbers, or standing as a
@@ -130,17 +137,17 @@ final class SupertonicTextNormalizer {
         String withHyphensResolved = StringUtls.joiningHyphensAsSpaces(dashPausesAsCommas(withSpokenCodes));
         // WHY after the hyphens: the number words it writes keep ICU's hyphens ("vingt-et-un"), as the passes below do.
         String withAbbreviations = SpokenAbbreviations.inWords(withHyphensResolved, language);
-        String withLettersNumberCodes = lettersNumberCodesInWords(withAbbreviations, language);
+        String withItalianUnits = language == Language.IT
+                ? ITALIAN_KILOMETRE_WITHOUT_COUNT.matcher(withAbbreviations).replaceAll("chilometri")
+                : withAbbreviations;
+        String withLettersNumberCodes = lettersNumberCodesInWords(withItalianUnits, language);
         String withGroupedNumbers = groupedNumbersInWords(withLettersNumberCodes, language);
         String withDecimalUnits = decimalUnitsInWords(withGroupedNumbers, language);
         String spoken = numbersInWords(
                 commaDecimalsInWords(withDecimalUnits, language),
                 language, true);
         String withAcronyms = acronymsInWords(spoken, language);
-        String withItalianStress = language == Language.IT
-                ? ItalianStressNormalizer.normalize(withAcronyms)
-                : withAcronyms;
-        String withBodyLetters = bodyLettersAfterNumbers(withItalianStress, language);
+        String withBodyLetters = bodyLettersAfterNumbers(withAcronyms, language);
         String withItalianSingleLetters = italianSingleLettersInWords(withBodyLetters, language);
         return singleUppercaseLettersBeforePunctuation(withItalianSingleLetters, language);
     }

@@ -1,17 +1,18 @@
 package elite.intel.ai.mouth;
 
+import elite.intel.util.StringUtls;
+
 import java.util.Collections;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The non-verbal sound Supertonic voices from an inline tag - a laugh - and the rules that keep it sounding like a
- * person rather than a glitch.
+ * The non-verbal sound Supertonic voices from an inline tag - a laugh - and the rules that limit its repetition.
  * <p>
  * The engine is fussy about repetition, found by ear: a laugh only lands as a triplet. A local model cannot be
- * trusted to count, so the LLM is asked for one bare tag and {@link #voice} writes the multiplicity the engine
- * needs. It also keeps only the first emote of a reply: the prompt asks for restraint, this enforces it, because a
+ * trusted to count, so {@link #voice} writes the multiplicity the engine needs. It also keeps only the first emote
+ * of a reply: the prompt asks for restraint, this enforces it, because a
  * reply littered with them is exactly what makes the voice sound broken.
  * <p>
  * Everywhere else a tag is noise - Google reads it as a word, the AI log shows it, and a reply remembered with its
@@ -27,7 +28,7 @@ public final class SpeechEmotes {
      * heard as "breath" or "brit" in 14 of 32 renders as a pair, and in 4 to 25 of 32 in every other count and
      * place; a sigh was clean only in a long sentence - before a short one ("Fine") it came out as "Sai fine" on
      * nearly every seed. A laugh was read out in none, in any place, even with no words around it. A sigh or
-     * breath the model still writes is an unknown tag now, dropped like any other.
+     * breath the model still writes as a tag is dropped like any other unknown tag.
      */
     enum Emote {
         LAUGH(3);
@@ -65,13 +66,31 @@ public final class SpeechEmotes {
             "(?i)(?:" + OPEN + "\\s*/?\\s*\\p{L}+\\s*/?\\s*" + CLOSE + "\\s*)+");
     private static final Pattern ONE_TAG = Pattern.compile(
             "(?i)" + OPEN + "\\s*/?\\s*(\\p{L}+)\\s*/?\\s*" + CLOSE);
+    private static final Pattern MARKDOWN_EMOTE = Pattern.compile(
+            "(?i)(?<!\\*)\\*(laugh)\\*(?!\\*)");
 
     private SpeechEmotes() {
     }
 
     /**
+     * Converts the Markdown spelling some models use for a supported voice cue to the tag understood by the
+     * mouth. Other italicized words remain unchanged and continue through the normal Markdown sanitization.
+     */
+    public static String normalize(String text) {
+        if (text == null || text.isEmpty()) return text;
+        return MARKDOWN_EMOTE.matcher(text).replaceAll("<$1>");
+    }
+
+    /**
+     * Preserves Markdown voice cues before the local speech sanitizer removes Markdown formatting.
+     */
+    public static String sanitizeForLocalSpeech(String text) {
+        return StringUtls.sanitizeTts(normalize(text));
+    }
+
+    /**
      * The text as Supertonic should hear it: the reply's first emote written in the form the engine voices,
-     * every other tag removed.
+     * every other tag removed. Markdown cues must already have been normalized.
      */
     public static String voice(String text) {
         if (text == null || text.isEmpty()) return "";
@@ -92,6 +111,7 @@ public final class SpeechEmotes {
 
     /**
      * The text with every tag removed: what is shown, remembered, or sent to an engine without emotes.
+     * Markdown cues must already have been normalized.
      */
     public static String strip(String text) {
         if (text == null || text.isEmpty()) return "";
@@ -123,6 +143,7 @@ public final class SpeechEmotes {
     private static String tidy(String text) {
         return text.replaceAll("\\s{2,}", " ")
                 .replaceAll("\\s+([,.!?;:])", "$1")
+        .replaceAll(",(?:\\s*,)+", ",")
                 .trim();
     }
 }

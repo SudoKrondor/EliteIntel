@@ -6,9 +6,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import elite.intel.ai.brain.vega.model.llm.*;
 import elite.intel.util.json.GsonFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Shared {@link LlmProviderAdapter} for the OpenAI-compatible chat-completions protocol: renders the message
@@ -22,6 +25,7 @@ import java.util.List;
  */
 abstract class OpenAiCompatibleLlmAdapter implements LlmProviderAdapter {
 
+    private static final Logger log = LogManager.getLogger(OpenAiCompatibleLlmAdapter.class);
     private final String model;
     private final String toolChoice;
     private final boolean sendCacheKey;
@@ -45,6 +49,13 @@ abstract class OpenAiCompatibleLlmAdapter implements LlmProviderAdapter {
     public final String buildRequestBody(LlmRequest request) {
         JsonObject body = new JsonObject();
         body.addProperty("model", model);
+        if (log.isDebugEnabled()) {
+            String systemPrompt = request.messages().stream()
+                    .filter(message -> message.role() == LlmMessageRole.SYSTEM)
+                    .map(LlmMessage::content)
+                    .collect(Collectors.joining("\n---\n"));
+            log.debug("LLM SYSTEM prompt for {}:\n{}", model, systemPrompt);
+        }
         // Per-profile sampling temperature (COMMANDER runs warmer for livelier conversation; narration and
         // compression stay cooler for fidelity). Omitted for models that reject a custom temperature (OpenAI
         // GPT-5 reasoning models): the request then uses the API default.

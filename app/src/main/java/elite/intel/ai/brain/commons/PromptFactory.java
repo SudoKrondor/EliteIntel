@@ -84,7 +84,7 @@ public class PromptFactory implements AiPromptFactory {
                 - If data is missing, state that clearly.
                 - Do not mention the data format or where it came from.
                 - User may utilize NATO alphabet for letters/digits. Example: planet alpha 2 bravo means planet a2b
-                - In Italian, add grave accents to stressed vowels when they are needed to guide pronunciation. For example, write ricordàto for the past participle "remembered" and ricòrdati for the pronominal imperative "remember!". Do not write ricordato when the accent is needed for speech disambiguation.
+                - In Italian, add grave accents to stressed vowels when they are needed to guide pronunciation or disambiguate meaning. For example, write ricordàto for the past participle "remembered" and ricòrdati for the pronominal imperative "remember!". Write capitàno for a ship's captain, but càpitano for "they happen". Do not omit an accent when it is needed for speech disambiguation.
                 """);
 
         appendCadenceAndPersonality(sb, speaker);
@@ -192,6 +192,8 @@ public class PromptFactory implements AiPromptFactory {
         String name = languageDisplayName(language);
         return "MANDATORY LANGUAGE RULE: text_to_speech_response MUST be written in " + name + " ONLY. " +
                 "Responding in any other language is a critical failure that violates the user's settings. " +
+                "Keep the configured language throughout: never switch a complete sentence or clause to another language. " +
+                "Keep terms supplied by the game in their supplied form when they are not established translations. " +
                 "This rule overrides all other instructions.\n";
     }
 

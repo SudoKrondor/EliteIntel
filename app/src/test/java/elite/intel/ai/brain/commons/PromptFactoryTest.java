@@ -37,10 +37,28 @@ class PromptFactoryTest {
     @Test
     void personalityBlockRestatesWhoIsSpeaking() {
         String prompt = factory.generateAnalysisPrompt();
+
         int personality = prompt.indexOf("Personality: ");
 
         assertTrue(personality >= 0, "the analysis prompt must carry a personality block");
         assertTrue(prompt.indexOf(VegaIdentity.identityClause(), personality) > personality,
                 "the personality block must be preceded by the identity clause, not stand alone");
+    }
+
+    @Test
+    void analysisPromptDoesNotPermitEnglishClausesInAnotherConfiguredLanguage() {
+        String prompt = factory.generateAnalysisPrompt();
+
+        assertTrue(prompt.contains("never switch a complete sentence or clause to another language"));
+        assertTrue(prompt.contains("terms supplied by the game"));
+    }
+
+    @Test
+    void italianSpeechGuidanceDisambiguatesHomographsByStress() {
+        String prompt = factory.generateAnalysisPrompt();
+
+        assertTrue(prompt.contains("capitàno for a ship's captain"));
+        assertTrue(prompt.contains("càpitano for \"they happen\""));
+        assertTrue(prompt.contains("disambiguate meaning"));
     }
 }

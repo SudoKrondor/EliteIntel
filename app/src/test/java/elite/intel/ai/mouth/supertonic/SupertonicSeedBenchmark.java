@@ -11,7 +11,6 @@ import elite.intel.ai.mouth.VoiceTuning;
 import elite.intel.i18n.Language;
 import elite.intel.util.AppPaths;
 import elite.intel.util.SherpaOnnxNatives;
-import elite.intel.util.StringUtls;
 
 import javax.sound.sampled.AudioFileFormat;
 import javax.sound.sampled.AudioFormat;
@@ -149,7 +148,7 @@ final class SupertonicSeedBenchmark {
 
     /** The sentences the model is handed, prepared as the app prepares them (see {@code SupertonicTTSAudioTest}). */
     private static List<String> modelSentences(SupertonicTTS tts, Line line) {
-        String spoken = SpeechEmotes.voice(StringUtls.sanitizeTts(line.text()));
+        String spoken = SpeechEmotes.voice(SpeechEmotes.sanitizeForLocalSpeech(line.text()));
         List<String> sentences = new ArrayList<>();
         for (String sentence : spoken.split(SupertonicTTS.SENTENCE_BOUNDARY)) {
             if (sentence.isBlank()) continue;

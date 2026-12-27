@@ -496,7 +496,8 @@ public abstract class Thought {
             return;
         }
         // WHY stripped: a remembered emote is copied into the next reply, and the next, until every line laughs.
-        MemoryRecord record = MemoryRecord.dialogue(Instant.now(), context.memoryInput(), SpeechEmotes.strip(reply));
+        MemoryRecord record = MemoryRecord.dialogue(Instant.now(), context.memoryInput(),
+                SpeechEmotes.strip(SpeechEmotes.normalize(reply)));
         boolean recorded = publishSettlement(() -> dependencies.memoryGateway().write(record));
         if (recorded) {
             VegaDiagnostics.debug(trace, "memory", "record dialogue");

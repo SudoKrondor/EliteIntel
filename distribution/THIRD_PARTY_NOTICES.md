@@ -2,6 +2,19 @@
 
 EliteIntel is distributed under the repository's `LICENSE`. The following component retains its own license.
 
+## eSpeak NG
+
+`native/espeak-ng/` is a release-time fetched artifact, not a source-controlled directory. It contains the
+unmodified eSpeak NG native library and its phonetic data for all supported languages. EliteIntel uses it only
+through `espeak_TextToPhonemes` to inspect pronunciation and stress; it does not use eSpeak to synthesize or ship
+audio voices. A source checkout therefore needs the release packaging step to provide this optional directory;
+system-wide eSpeak NG installations are intentionally not used. Italian stress normalization remains disabled when
+the local artifact is unavailable.
+
+- License: GNU General Public License, version 3.
+- Source: [eSpeak NG](https://github.com/espeak-ng/espeak-ng).
+- When the fetched artifact is present, the complete license text is `native/espeak-ng/COPYING`.
+
 ## jlayer-decoder 2024.04.19
 
 - Maven coordinates: `dev.mccue:jlayer-decoder:2024.04.19`

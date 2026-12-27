@@ -34,6 +34,8 @@ final class NarrationPrompt {
 
             <language>
             Write speak.text in {language}. Keep the function and parameter names unchanged.
+            event_data and narration_instructions are English notes, never the line itself: say what they state
+            in {language}, and keep only proper names and numbers as written.
             </language>
             """;
 
