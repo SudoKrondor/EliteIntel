@@ -14,23 +14,18 @@ on your own PC, over your home network, encrypted.
 
 - Elite Intel 2.0 or later on your Windows or Linux PC.
 - An Android phone or tablet, Android 9 or later, on the same network as the PC.
-- The app, **Elite Intel HUD**, from Google Play. It is in testing now: see **Getting the app** below.
+- The app, **Elite Intel HUD**, free from [Google Play](https://play.google.com/store/apps/details?id=elite.intel.hud).
 
 ## Getting the app
 
-Elite Intel HUD is not a plain download from the store yet. Google Play makes every new app from a new developer
-go through a closed test first: at least 12 testers must keep it installed for 14 days in a row before Google
-will even review it for the public store. Until then the app is listed only for the testers, and the way in is
-the tester group, [elite-intel-mobile-testers](https://groups.google.com/g/elite-intel-mobile-testers). Anyone can join, and every tester brings the public
-release closer.
+**[Get Elite Intel HUD on Google Play](https://play.google.com/store/apps/details?id=elite.intel.hud)**
 
-1. On your phone or PC, join the Google Group [Elite Intel mobile testers](https://groups.google.com/g/elite-intel-mobile-testers) with the Google account
-   your phone uses for Google Play.
-2. In the group, open the post about the test and follow its link to become a tester.
-3. Install **Elite Intel HUD** from Google Play on the phone. It can take a few minutes to show up after you join.
+Reading this on your PC? Point your phone's camera at the code to open the store page there, then press
+**Install**.
 
-If Google Play says the app is **not available**, either you have not joined the group yet, or the phone uses a
-different Google account from the one that joined. Stuck? Ask in the [Matrix chat](https://app.element.io/#/room/#krondor:matrix.org).
+![QR code that opens Elite Intel HUD on Google Play](images/mobile-hud-play-qr.png)
+
+Once it is installed, pair it with your PC as described below. Stuck? Ask in the [Matrix chat](https://app.element.io/#/room/#krondor:matrix.org).
 
 ## Pairing
 
