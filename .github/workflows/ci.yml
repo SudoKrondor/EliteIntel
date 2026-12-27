@@ -10,7 +10,14 @@ on:
       - 'v*'
 
 jobs:
+  # The HUD overlay, built from overlay/src of this commit and started once on each OS. Every package below
+  # takes these files over the copies tracked in distribution/overlays, so a release cannot ship a stale
+  # overlay, and an overlay that does not start stops the release here.
+  build-overlay:
+    uses: ./.github/workflows/overlay.yml
+
   build-zip:
+    needs: build-overlay
     runs-on: ubuntu-26.04
 
     steps:
@@ -63,6 +70,19 @@ jobs:
       - name: Create release directory
         run: mkdir release
 
+      - name: Download the overlay built for this commit
+        uses: actions/download-artifact@v4
+        with:
+          pattern: overlay-*
+          path: overlay-build
+          merge-multiple: true
+
+      # After the asset check above, on purpose: a DLL new to this build is not tracked in git, and need not be.
+      - name: Put it in distribution/overlays
+        run: |
+          tar -xvf overlay-build/overlay-linux.tar -C distribution/overlays
+          tar -xvf overlay-build/overlay-windows.tar -C distribution/overlays
+
       - name: Copy distribution to release
         run: cp -r distribution/. release/
 
@@ -89,15 +109,6 @@ jobs:
           path: elite_intel_${{ env.VERSION }}.zip
           if-no-files-found: error
 
-  # No overlay build job here, deliberately. The HUD overlay is a native binary
-  # and both platforms' binaries are tracked in git rather than built during the
-  # release (the auto-update ZIP only ships what git tracks, and build-zip fails
-  # on untracked files under distribution/). Both are produced on the developer's
-  # Linux box and committed: `./gradlew buildOverlay` for Linux,
-  # `./overlay/build-windows.sh` for Windows. The Windows script also bundles and
-  # strips the mingw DLLs the .exe imports, which is why it cannot be swapped for
-  # a bare `make` on a Windows runner: the .exe and the DLLs beside it have to
-  # come from the same sysroot.
   build-windows:
     runs-on: ubuntu-26.04
     needs: build-zip
@@ -131,6 +142,18 @@ jobs:
           ls -la distribution/
           du -sh distribution/*.jar || true
           file distribution/*.jar   || true
+
+      - name: Download the overlay built for this commit
+        uses: actions/download-artifact@v4
+        with:
+          pattern: overlay-*
+          path: overlay-build
+          merge-multiple: true
+
+      - name: Put it in distribution/overlays
+        run: |
+          tar -xvf overlay-build/overlay-linux.tar -C distribution/overlays
+          tar -xvf overlay-build/overlay-windows.tar -C distribution/overlays
 
       - name: Setup install4j
         uses: luangong/setup-install4j@v1
@@ -183,6 +206,18 @@ jobs:
           ls -la distribution/
           du -sh distribution/*.jar || true
           file distribution/*.jar   || true
+
+      - name: Download the overlay built for this commit
+        uses: actions/download-artifact@v4
+        with:
+          pattern: overlay-*
+          path: overlay-build
+          merge-multiple: true
+
+      - name: Put it in distribution/overlays
+        run: |
+          tar -xvf overlay-build/overlay-linux.tar -C distribution/overlays
+          tar -xvf overlay-build/overlay-windows.tar -C distribution/overlays
 
       - name: Setup install4j
         uses: luangong/setup-install4j@v1

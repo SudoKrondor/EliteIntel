@@ -17,7 +17,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Cursor and 
 
 **V3.0 is under discussion, with no roadmap and no branch.** Tentatively it is the integration with the Elite Vault data server, if that goes ahead at all, and that is subject to change. Do not plan or build V3.0 work, or design for it, unless asked.
 
-Practical consequences: decide by size. A bug fix or a small feature goes to `V2.0`; a large one goes to `V2.1`. Diff/review a change against the branch it will merge into (`V2.0` or `V2.1`), not against `master`; only a release-promotion review uses `master` as the base. **When the train rolls — a new maintenance or integration branch opens — update the branch names above, the PR target in `CONTRIBUTING.md` and `README.md`, and the push branch lists in `.github/workflows/tests.yml` and `.github/workflows/android.yml`.**
+Practical consequences: decide by size. A bug fix or a small feature goes to `V2.0`; a large one goes to `V2.1`. Diff/review a change against the branch it will merge into (`V2.0` or `V2.1`), not against `master`; only a release-promotion review uses `master` as the base. **When the train rolls — a new maintenance or integration branch opens — update the branch names above, the PR target in `CONTRIBUTING.md` and `README.md`, and the push branch lists in `.github/workflows/tests.yml`, `.github/workflows/overlay.yml` and `.github/workflows/android.yml`.**
 
 ## Build Commands
 

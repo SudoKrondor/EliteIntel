@@ -1,0 +1,135 @@
+name: HUD overlay
+
+# Builds the native HUD overlay (overlay/) for Linux and Windows, then starts each binary once on its own OS.
+#
+# Runs when overlay/ changes, on the release-train branches and on pull requests, and is called by ci.yml, which
+# packages the result. The binaries are run artifacts: this workflow makes no release, so the auto-updater, which
+# reads only GitHub's latest release, never sees them.
+#
+# When the train rolls, update the branch list below along with tests.yml, android.yml and AGENTS.md.
+
+# Read-only token: this workflow cannot create a release or a tag even by mistake, also when ci.yml calls it.
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ 'master', 'V2.0', 'V2.1' ]
+    paths: [ 'overlay/**', '.github/workflows/overlay.yml' ]
+  pull_request:
+    paths: [ 'overlay/**', '.github/workflows/overlay.yml' ]
+  workflow_call:
+
+# Both builds write to an empty folder, not distribution/overlays: that one holds the tracked binaries (Git LFS
+# pointers in this checkout), and only files made here may be packaged. They travel as a tar because an artifact
+# drops the executable bit.
+jobs:
+  linux:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc make pkg-config libx11-dev libxrandr-dev libcairo2-dev libpango1.0-dev xvfb xauth
+
+      - name: Test placement arithmetic
+        run: make -C overlay test
+
+      - name: Build
+        run: make -C overlay OUT_DIR="$RUNNER_TEMP/overlays"
+
+      # A newer runner image can silently raise the oldest distribution the binary starts on.
+      - name: Check the oldest glibc it runs on
+        run: |
+          newest=$(objdump -T "$RUNNER_TEMP/overlays/elite-intel-overlay" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -Vu | tail -1)
+          echo "needs glibc $newest"
+          if [ "$(printf '%s\n' "$newest" 2.35 | sort -V | tail -1)" != 2.35 ]; then
+            echo "::error::The overlay needs glibc $newest, so it no longer starts on Ubuntu 22.04 (2.35)."
+            exit 1
+          fi
+
+      # The overlay leaves with 0 when its stdin closes, and says on stdout which shell it runs.
+      # `shell: bash` turns pipefail on, without which tee would hide a crash.
+      - name: Start it
+        shell: bash
+        run: |
+          { printf 'V\t1\nOBJ\tCI\tSMOKE TEST\nROW\tSTATE\tOK\tgood\nEND\n'; sleep 3; } \
+            | timeout 60 xvfb-run -a "$RUNNER_TEMP/overlays/elite-intel-overlay" | tee out.txt
+          grep -q 'desktop' out.txt
+
+      - name: Pack
+        run: tar -cvf overlay-linux.tar -C "$RUNNER_TEMP/overlays" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overlay-linux
+          path: overlay-linux.tar
+          if-no-files-found: error
+          retention-days: 14
+
+  # Cross-built in the Fedora container on Linux, never with a bare `make` on a Windows runner: the .exe and the
+  # DLLs beside it have to come from the same sysroot, and the script collects and strips those DLLs.
+  windows:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cross-build
+        run: OVERLAY_OUT_DIR="$RUNNER_TEMP/overlays" ./overlay/build-windows.sh
+
+      - name: Pack
+        run: tar -cvf overlay-windows.tar -C "$RUNNER_TEMP/overlays" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overlay-windows
+          path: overlay-windows.tar
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-start:
+    needs: windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: overlay-windows
+
+      # PATH is cut down to Windows itself. The runner has its own zlib and glib DLLs on PATH, and with them a DLL
+      # missing from the bundle would go unnoticed here and fail on a user's PC.
+      - name: Start it
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory overlays | Out-Null
+          tar -xf overlay-windows.tar -C overlays
+          $info = [System.Diagnostics.ProcessStartInfo]::new((Resolve-Path overlays/elite-intel-overlay.exe).Path)
+          $info.UseShellExecute = $false
+          $info.RedirectStandardInput = $true
+          $info.RedirectStandardOutput = $true
+          $info.Environment['PATH'] = "$env:SystemRoot\System32;$env:SystemRoot"
+          $overlay = [System.Diagnostics.Process]::Start($info)
+          Start-Sleep -Seconds 3
+          if ($overlay.HasExited) {
+            throw ("The overlay did not stay up: exit code 0x{0:X8} (0xC0000135 = missing DLL)." -f $overlay.ExitCode)
+          }
+          $overlay.StandardInput.Write("V`t1`nOBJ`tCI`tSMOKE TEST`nROW`tSTATE`tOK`tgood`nEND`n")
+          $overlay.StandardInput.Flush()
+          Start-Sleep -Seconds 3
+          if ($overlay.HasExited) {
+            throw ("The overlay stopped on its first card: exit code 0x{0:X8}." -f $overlay.ExitCode)
+          }
+          $overlay.StandardInput.Close()
+          if (-not $overlay.WaitForExit(30000)) {
+            $overlay.Kill()
+            throw "The overlay did not close when its stdin closed. A missing DLL can also show as a hang."
+          }
+          $out = $overlay.StandardOutput.ReadToEnd()
+          Write-Host "exit code $($overlay.ExitCode), stdout: $out"
+          if ($overlay.ExitCode -ne 0) { throw "The overlay did not close cleanly." }
+          if ($out -notmatch 'desktop') { throw "The overlay did not report its desktop shell." }

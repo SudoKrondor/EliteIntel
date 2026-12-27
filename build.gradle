@@ -38,9 +38,12 @@ tasks.named('build') {
 //
 // Deliberately NOT wired into `build`: the binary it produces is tracked in git
 // (LFS), so building it on every `./gradlew build` would leave a dirty working
-// tree on machines that only touched the Java side. Run it by hand after
-// changing overlay/src, and commit the result. The Windows binary comes from
-// buildOverlayWindows below, the same way.
+// tree on machines that only touched the Java side. Run it by hand to try a
+// change to overlay/src. The Windows binary comes from buildOverlayWindows below,
+// the same way.
+//
+// Releases do not use the tracked binaries: ci.yml builds both from source
+// (.github/workflows/overlay.yml). The tracked ones serve a run from source.
 tasks.register('buildOverlay', Exec) {
     group = 'build'
     description = 'Builds the native HUD overlay into distribution/overlays/'
@@ -66,7 +69,7 @@ tasks.register('buildOverlay', Exec) {
 
 // Cross-builds the Windows overlay from Linux via a Fedora/mingw container, so
 // local installer builds can package it alongside the Linux binary. Not part of
-// `build` - it needs docker/podman and a network fetch the first time.
+// `build` - it needs podman/docker and a network fetch the first time.
 tasks.register('buildOverlayWindows', Exec) {
     group = 'build'
     description = 'Cross-builds the Windows HUD overlay into distribution/overlays/'
