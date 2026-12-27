@@ -6,7 +6,7 @@ name: Build and Test
 # When the train rolls, update the branch list below along with android.yml and AGENTS.md.
 # Nothing leaves the runner. No artifact is uploaded and no release is made, so the auto-updater,
 # which reads only GitHub's latest *release* (UpdaterApp.fetchLatestZipUrl), never sees these runs.
-# Releases stay with ci.yml, on a v* tag. A tag push does not start this workflow, because only
+# Releases stay with release.yml, on a v* tag. A tag push does not start this workflow, because only
 # `branches` is filtered below.
 
 # Read-only token: this workflow cannot create a release or a tag even by mistake.

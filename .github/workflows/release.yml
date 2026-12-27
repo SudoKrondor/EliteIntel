@@ -1,0 +1,72 @@
+name: Release
+
+# A pushed v* tag builds the release assets (ci.yml) and publishes them as a GitHub release.
+#
+# A tag push is the only trigger, and must stay so: never add workflow_dispatch here. WHY: the app checks GitHub's
+# latest release to update itself, so a release made by a manual "Run workflow" would update every shipped install
+# to unfinished work. To try the build without publishing, run "Build Release Assets" (ci.yml) by hand.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+    # The install4j licence key, which a called workflow does not get by itself.
+    secrets: inherit
+
+  release:
+    runs-on: ubuntu-26.04
+    needs: build
+    # The only job in any workflow that may write a release.
+    permissions:
+      contents: write
+
+    steps:
+      # Downloaded by name, one step each - never `pattern: '*'`. That pattern
+      # pulls EVERY artifact in the run, because `needs` orders jobs and does not
+      # limit what is visible, so any job added later silently becomes a public
+      # release asset. Exactly three assets are ever published, and they are all
+      # built here from what distribution/ already contains: the two install4j
+      # installers, and the update ZIP that the auto-updater resolves by name
+      # (UpdaterApp.fetchLatestZipUrl - no ZIP asset, no auto-update).
+      - name: Download update ZIP
+        uses: actions/download-artifact@v4
+        with:
+          name: zip
+          path: artifacts
+
+      - name: Download Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: artifacts
+
+      - name: Download Linux installer
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-sh
+          path: artifacts
+
+      - name: List downloaded files for debug
+        run: ls -la artifacts/
+
+      - name: Create GitHub Release and attach assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${{ github.ref_name }}
+          VERSION=$(echo $TAG | sed 's/^v//')
+
+          gh release create "$TAG" \
+            --title "Elite Intel $VERSION" \
+            --generate-notes \
+            --repo ${{ github.repository }} \
+            artifacts/*.zip \
+            artifacts/*.exe \
+            artifacts/*.sh

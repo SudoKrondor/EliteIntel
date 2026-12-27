@@ -1,13 +1,16 @@
 name: Build Release Assets
 
+# Builds the update ZIP and both installers and leaves them on the run as artifacts. It publishes nothing, so
+# "Run workflow" on any branch is a safe rehearsal of a release. A v* tag starts release.yml, which calls this
+# workflow and then publishes what it built.
+
+# Read-only token: this workflow cannot create a release or a tag even by mistake, also when release.yml calls it.
 permissions:
-  contents: write
+  contents: read
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
+  workflow_call:
 
 jobs:
   # The HUD overlay, built from overlay/src of this commit and started once on each OS. Every package below
@@ -238,55 +241,3 @@ jobs:
           name: linux-sh
           path: installers/*.sh
           if-no-files-found: error
-
-  release:
-    # A tag push only. WHY: the app checks GitHub's latest release to update itself, so a release made by a manual
-    # "Run workflow" (which used to name the release after the branch) would update every shipped install to
-    # unfinished work. A manual run builds and uploads the files as run artifacts, and publishes nothing.
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-26.04
-    needs: [ build-zip, build-windows, build-linux ]
-
-    steps:
-      # Downloaded by name, one step each - never `pattern: '*'`. That pattern
-      # pulls EVERY artifact in the run, because `needs` orders jobs and does not
-      # limit what is visible, so any job added later silently becomes a public
-      # release asset. Exactly three assets are ever published, and they are all
-      # built here from what distribution/ already contains: the two install4j
-      # installers, and the update ZIP that the auto-updater resolves by name
-      # (UpdaterApp.fetchLatestZipUrl - no ZIP asset, no auto-update).
-      - name: Download update ZIP
-        uses: actions/download-artifact@v4
-        with:
-          name: zip
-          path: artifacts
-
-      - name: Download Windows installer
-        uses: actions/download-artifact@v4
-        with:
-          name: windows-exe
-          path: artifacts
-
-      - name: Download Linux installer
-        uses: actions/download-artifact@v4
-        with:
-          name: linux-sh
-          path: artifacts
-
-      - name: List downloaded files for debug
-        run: ls -la artifacts/
-
-      - name: Create GitHub Release and attach assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${{ github.ref_name }}
-          VERSION=$(echo $TAG | sed 's/^v//')
-
-          gh release create "$TAG" \
-            --title "Elite Intel $VERSION" \
-            --generate-notes \
-            --repo ${{ github.repository }} \
-            artifacts/*.zip \
-            artifacts/*.exe \
-            artifacts/*.sh || true
