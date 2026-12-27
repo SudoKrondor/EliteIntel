@@ -1,0 +1,3 @@
+Elite Intel HUD turns your phone into a cockpit display for Elite Dangerous. It shows the HUD cards of Elite Intel, the voice assistant on your PC: missions, route, bookmarks, and your conversation with your ship's AI. One button puts the AI to sleep or wakes it, or works as push-to-talk. Pairs with your PC by QR code. No account, no ads, no tracking.
+
+Needs Elite Intel 2.0 or later on a Windows or Linux PC. No PC yet? Try the built-in demo.

@@ -1,0 +1,3 @@
+Elite Intel HUD trasforma il telefono in un display di cabina per Elite Dangerous. Mostra le schede HUD di Elite Intel, l'assistente vocale sul tuo PC: missioni, rotta, segnalibri e la conversazione con l'IA della tua nave. Un pulsante mette in pausa o riattiva l'IA, o funziona da premi per parlare. Si associa al PC con un codice QR. Nessun account, nessuna pubblicità, nessun tracciamento.
+
+Serve Elite Intel 2.0 o successivo su un PC Windows o Linux. Ancora nessun PC? Prova la demo.
