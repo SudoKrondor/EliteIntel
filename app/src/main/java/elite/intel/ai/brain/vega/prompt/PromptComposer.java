@@ -113,9 +113,16 @@ public final class PromptComposer {
         List<LlmMessage> messages = new ArrayList<>();
         String rules = addressee == null ? systemPrompt.staticRules(source) : systemPrompt.narrationRulesTo(addressee);
         messages.add(LlmMessage.of(LlmMessageRole.SYSTEM, rules));
-        messages.add(LlmMessage.of(LlmMessageRole.USER, currentInput == null ? "" : currentInput));
+        messages.add(LlmMessage.of(LlmMessageRole.USER, buildNarrationInput(currentInput)));
 
         return new ComposedPrompt(List.copyOf(messages), List.copyOf(systemTools), PromptCacheProfile.NARRATION);
+    }
+
+    /** Closes the event data with the language rule, so a foreign quote is never the final word before the reply. */
+    private String buildNarrationInput(String currentInput) {
+        String input = currentInput == null ? "" : currentInput;
+        String closing = systemPrompt.closingNarrationLanguageRule();
+        return closing.isEmpty() ? input : input + "\n\n" + closing;
     }
 
     /**

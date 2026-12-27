@@ -29,4 +29,12 @@ public interface SystemPromptText {
     default String closingLanguageRule() {
         return "";
     }
+
+    /**
+     * The line that closes a narration turn's user message, after the event data: the spoken-output language once
+     * more. The default is empty, for test doubles that do not care which language is spoken.
+     */
+    default String closingNarrationLanguageRule() {
+        return "";
+    }
 }
