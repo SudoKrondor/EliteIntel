@@ -493,4 +493,8 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/installing-local-llms.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/installing-local-llms.html"/>
   </url>
+  <url>
+    <loc>https://www.elite-intel.org/starvizion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elite-intel.org/starvizion/"/>
+  </url>
 </urlset>

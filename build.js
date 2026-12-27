@@ -484,7 +484,7 @@ function buildHreflangTags(page, availability) {
     return tags.join('\n');
 }
 
-function head(ctx, { title, description, canonical, page, robots, extraHead }) {
+function head(ctx, { title, description, canonical, page, robots, extraHead, image = OG_IMAGE }) {
     const a = ctx.assetBase;
     const linkTags = canonical ? `<link rel="canonical" href="${canonical}">\n${page ? buildHreflangTags(page, ctx.availability) : ''}` : '';
     return `<!DOCTYPE html>
@@ -499,12 +499,12 @@ ${linkTags}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">${canonical ? `\n<meta property="og:url" content="${canonical}">` : ''}
 <meta property="og:type" content="website">
-<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image" content="${esc(image)}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${OG_IMAGE}">
+<meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" href="${a}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="${a}images/v2/icon-192.png">
 <link rel="apple-touch-icon" href="${a}apple-touch-icon.png">
@@ -525,11 +525,15 @@ const ICON = {
 function header(ctx, { page, section, solid, menuTarget }) {
     const { nav, href, assetBase } = ctx;
     const home = href('Home');
-    const items = SECTIONS.map(s => {
+    // StarVizion is one hand-written page (starvizion/_page.html), not a docs section, so it is only in the header
+    // and, on a phone, in the docs menu that replaces it (buildSidebar).
+    const starVizion = `<a href="${assetBase}starvizion/index.html" class="sv${section === 'sv' ? ' active' : ''}">StarVizion</a>`;
+    const items = SECTIONS.flatMap(s => {
         const to = s.landing ? href(s.landing) : `${home}#community`;
         const text = s.short ? s.short(nav) : ctx.secTitle(s);
         const cls = [s.key === 'fs' ? 'fs' : '', s.key === section ? 'active' : ''].filter(Boolean).join(' ');
-        return `<a href="${to}"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>`;
+        const link = `<a href="${to}"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>`;
+        return s.key === 'lab' ? [link, starVizion] : [link];
     }).join('\n      ');
     return `<header class="site-header${solid ? ' solid' : ''}">
   <div class="wrap">
@@ -597,7 +601,7 @@ function bodyAttrs(ctx) {
 function buildSidebar(ctx, activePage) {
     const { nav, label, href } = ctx;
     const activeSec = SECTION_OF.get(activePage);
-    return SECTIONS.map(s => {
+    return SECTIONS.flatMap(s => {
         const links = s.pages.map(p => {
             if (!Array.isArray(p)) {
                 const to = p.local ? `${ctx.assetBase}${p.ext}` : p.ext;
@@ -609,7 +613,8 @@ function buildSidebar(ctx, activePage) {
             const cur = page === activePage ? ' aria-current="page"' : '';
             return `<a href="${href(page)}"${cls ? ` class="${cls}"` : ''}${cur}>${esc(label(page))}</a>`;
         }).join('');
-        return `<details class="sec-${s.key}"${s.key === activeSec ? ' open' : ''}><summary>${esc(ctx.secTitle(s))}</summary><div class="grp">${links}</div></details>`;
+        const group = `<details class="sec-${s.key}"${s.key === activeSec ? ' open' : ''}><summary>${esc(ctx.secTitle(s))}</summary><div class="grp">${links}</div></details>`;
+        return s.key === 'lab' ? [group, `<a class="sv-link" href="${ctx.assetBase}starvizion/index.html">StarVizion</a>`] : [group];
     }).join('\n    ');
 }
 
@@ -958,10 +963,12 @@ ${palette(ctx)}
 
 /* ── hand-written app pages ──────────────────────────────── */
 
-const APP_PAGES = ['test', 'ops-aec9172a'];
+const APP_PAGES = ['test', 'ops-aec9172a', 'starvizion'];
 
-// _page.html: an optional leading <!-- key: value --> block (title, description, canonical, robots,
-// section), any <style> blocks (moved into <head>), then the page body, scripts included.
+// _page.html: an optional leading <!-- key: value --> block (title, full_title, description, canonical,
+// robots, section, image). full_title replaces "title · Elite Intel"; image is the link preview, 1200 x 630.
+// A page with a canonical address and no robots line goes into the sitemap. Then come
+// any <style> blocks (moved into <head>), then the page body, scripts included.
 function renderAppPage(ctx, folder) {
     const srcFile = path.join(ROOT, folder, '_page.html');
     if (!fs.existsSync(srcFile)) { console.log(`  ${folder}/_page.html not found, skipping`); return; }
@@ -972,8 +979,8 @@ function renderAppPage(ctx, folder) {
     const styles = [];
     src = src.replace(/<style>[\s\S]*?<\/style>\s*/g, st => { styles.push(st.trim()); return ''; });
 
-    const html = `${head(ctx, { title: `${meta.title || folder} · Elite Intel`, description: meta.description || '',
-        canonical: meta.canonical, page: null, robots: meta.robots, extraHead: styles.join('\n') })}
+    const html = `${head(ctx, { title: meta.full_title || `${meta.title || folder} · Elite Intel`, description: meta.description || '',
+        canonical: meta.canonical, page: null, robots: meta.robots, extraHead: styles.join('\n'), image: meta.image })}
 <body class="app-page${meta.section ? ` sec-${meta.section}` : ''}" ${bodyAttrs(ctx)}>
 ${header(ctx, { page: null, section: meta.section || null, solid: true, menuTarget: '.main-nav' })}
 
@@ -989,6 +996,7 @@ ${palette(ctx)}
 `;
     fs.writeFileSync(path.join(ROOT, folder, 'index.html'), html, 'utf8');
     console.log(`  ${folder}/index.html`);
+    return meta.canonical && !meta.robots ? meta.canonical : null;
 }
 
 /* ── search index ────────────────────────────────────────── */
@@ -1112,7 +1120,10 @@ async function main() {
     }
 
     const en = LOCALES.find(l => l.code === 'en');
-    for (const folder of APP_PAGES) renderAppPage(makeContext(en, availability, '../'), folder);
+    for (const folder of APP_PAGES) {
+        const url = renderAppPage(makeContext(en, availability, '../'), folder);
+        if (url) sitemapIndex.set(folder, [{ hreflang: en.hreflang, url }]);
+    }
 
     const allPages = Array.from(sitemapIndex.entries()).map(([page, localeUrls]) => ({ page, localeUrls }));
     fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(allPages), 'utf8');

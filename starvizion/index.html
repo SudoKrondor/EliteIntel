@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: animated overlays for OBS, your desktop and VR</title>
+<meta name="description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Coming to Linux and Windows.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/starvizion/">
+
+<meta property="og:title" content="StarVizion: animated overlays for OBS, your desktop and VR">
+<meta property="og:description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Coming to Linux and Windows.">
+<meta property="og:url" content="https://www.elite-intel.org/starvizion/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+<style>
+.app-page { --sv: var(--pink); --sec: var(--sv); }
+/* The header's Download button is Elite Intel's: hidden until StarVizion has a download of its own. */
+.header-tools > .btn { display: none; }
+.sv { width: min(1140px, 100% - 32px); margin: 0 auto; }
+.sv section { padding: 56px 0; }
+.sv h2 { margin: 0 0 14px; font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--f-ui); text-transform: uppercase; color: var(--text-strong); }
+.sv h3 { margin: 0 0 8px; font: 700 20px/1.25 var(--f-ui); color: var(--text-strong); }
+.sv p { margin: 0 0 14px; max-width: 68ch; }
+.sv strong { color: var(--text-strong); }
+.sv .eyebrow { color: var(--sv); }
+.sv-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 36px 0 56px; }
+.sv-hero h1 { margin: 18px 0; font: 900 clamp(44px, 6vw, 78px)/.98 var(--f-ui); text-transform: uppercase; color: var(--text-strong); }
+.sv-hero h1 span { color: var(--sv); text-shadow: 0 0 26px rgba(255, 79, 216, .5); }
+.sv-hero .lede { font-size: 19px; }
+.sv-hero .chips, .sv-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.sv-links { margin-top: 26px; }
+.sv .btn:not(.ghost) { background: var(--sv); filter: drop-shadow(0 0 14px rgba(255, 79, 216, .4)); }
+.sv .btn:not(.ghost):hover { background: #FF9BE9; }
+.sv-demo { margin: 0; min-width: 0; }
+.sv-demo svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.sv-demo text { font-family: var(--f-mono); }
+.sv figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.sv-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+.sv-three p { margin: 0; }
+.sv-shot { margin: 28px 0 0; }
+.sv-shot img { display: block; width: 100%; border: 1px solid var(--line); }
+.sv-faq { max-width: 780px; }
+.sv-faq h3 { margin-top: 26px; }
+@media (max-width: 900px) {
+  .sv-hero, .sv-three { grid-template-columns: 1fr; }
+  .sv section { padding: 40px 0; }
+}
+</style>
+</head>
+<body class="app-page sec-sv" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".main-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../Installation.html">Elite Intel</a>
+      <a href="../FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="../installing-local-llms.html">LLM Lab</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="../General-Operation.html">How Do I…?</a>
+      <a href="../index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      
+      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<main class="app-main" id="content">
+<div class="sv">
+  <div class="sv-hero">
+    <div>
+      <span class="eyebrow">StarVizion · Coming soon</span>
+      <h1>Animate anything <span>live.</span></h1>
+      <p class="lede">StarVizion turns live data into animated windows called <strong>Vizlets</strong>: your stick and throttle, your stream chat, your game's data. Add them to your stream in OBS, float them over your game, or bring them into VR.</p>
+      <div class="chips"><span class="chip green">Linux</span><span class="chip">Windows</span><span class="chip">Free and open source</span></div>
+      <div class="sv-links">
+        <a class="btn" href="https://www.youtube.com/@SudoKrondor">Follow on YouTube</a>
+        <a class="btn ghost" href="https://app.element.io/#/room/#krondor:matrix.org">Join the chat</a>
+      </div>
+    </div>
+    <figure class="sv-demo">
+      <svg id="sv-demo" viewBox="0 0 520 400" role="img" aria-label="Illustration: a joystick gauge, a throttle bar and a chat box, drawn as overlay windows">
+        <defs><filter id="sv-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <g fill="rgba(6,24,40,.7)" stroke="rgba(0,229,255,.4)"><rect x="8" y="8" width="244" height="244" rx="10"/><rect x="272" y="8" width="76" height="244" rx="10"/><rect x="8" y="272" width="504" height="120" rx="10"/></g>
+        <g stroke="rgba(0,229,255,.22)" fill="none"><path d="M130 28V232M28 130H232"/><circle cx="130" cy="130" r="96"/><circle cx="130" cy="130" r="48"/></g>
+        <line id="sv-arm" x1="130" y1="130" x2="130" y2="130" stroke="#00E5FF" stroke-width="2"/>
+        <circle id="sv-dot" cx="130" cy="130" r="11" fill="#FF4FD8" filter="url(#sv-glow)"/>
+        <rect x="296" y="28" width="28" height="188" fill="rgba(0,229,255,.08)"/>
+        <rect id="sv-bar" x="296" y="122" width="28" height="94" fill="#00E5FF" filter="url(#sv-glow)"/>
+        <text id="sv-pct" x="310" y="239" fill="#B8F6FF" font-size="14" text-anchor="middle">50%</text>
+        <g id="sv-ring" fill="none" stroke-width="3" transform="translate(436 130)"><circle r="58" stroke="rgba(0,229,255,.2)"/><path d="M0-58A58 58 0 0 1 58 0" stroke="#FF4FD8" filter="url(#sv-glow)"/><path d="M0 44A44 44 0 0 1-44 0" stroke="#00E5FF"/></g>
+        <text x="28" y="306" font-size="15" fill="#FF4FD8">viewer_one <tspan fill="#E6F7FF">that landing was smooth</tspan></text>
+        <text x="28" y="336" font-size="15" fill="#39FF88">viewer_two <tspan fill="#E6F7FF">how is the overlay moving?!</tspan></text>
+        <text x="28" y="366" font-size="15" fill="#00E5FF">you <tspan id="sv-type" fill="#E6F7FF">it's a Vizlet</tspan></text>
+      </svg>
+      <figcaption>Move your mouse or finger over the panels: one input, and everything tied to it follows. This is an illustration made for this page, not a recording of StarVizion.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2>What you can bring to life</h2>
+    <div class="sv-three">
+      <div class="panel"><div class="panel-in"><h3>Your controls</h3><p>Sticks, throttles, pedals and buttons, moving on screen as you move them. Your viewers see how you fly, and in a headset you can see where your stick and throttle are.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>Your chat</h3><p>YouTube and Twitch live chat as animated graphics in your own style. Let a Super Chat or a new membership light up the screen.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>Your game</h3><p>Plugins bring in data from games and other apps. Anyone will be able to write one. No plugin for your game? Controls and chat work with any game, or with none.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One Vizlet, three places</h2>
+    <div class="sv-three">
+      <div class="panel"><div class="panel-in"><h3>In your stream</h3><p>Each Vizlet is its own see-through window. Capture it in OBS and place it in your scene like any other source.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>Over your game</h3><p>Keep it on top while you play in borderless or windowed mode, and let clicks pass through to the game. Or put it on a second monitor.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>In VR</h3><p>On Windows, bring it into your headset with Desktop+. VR on Linux will not be in the first release.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wire it up, watch it move</h2>
+    <p>You build a Vizlet by connecting nodes: a shape or a text, the data that drives it, and how it moves and glows. Start from a ready-made template, or go further with formulas when you want full control.</p>
+    <figure class="sv-shot">
+      <a href="../images/starvizion-editor.webp"><img src="../images/starvizion-editor.webp" width="1800" height="927" loading="lazy" alt="The StarVizion editor: a chat Vizlet built from connected nodes, with its settings on the right"></a>
+      <figcaption>A YouTube chat Vizlet in the editor, December 2026. StarVizion is still in development, and this screen will change.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sv-faq">
+    <h2>Good to know</h2>
+    <h3>Does it replace OBS?</h3>
+    <p>No, it works alongside it. StarVizion makes the animated windows, and OBS streams them. If you don't stream, you don't need OBS.</p>
+    <h3>Do I need a particular game?</h3>
+    <p>No. You don't need to play flight sims, or any game at all.</p>
+    <h3>Does it touch my game?</h3>
+    <p>No. StarVizion reads your controllers and shows what they do. It never sends or changes input, and never touches your game's files.</p>
+    <h3>Does it work with Elite Dangerous?</h3>
+    <p>Yes. StarVizion comes from the makers of <a href="../index.html">Elite Intel</a>, the voice AI co-pilot for Elite Dangerous, and will include an Elite Intel plugin. Neither app needs the other.</p>
+    <h3>What about V-Tuber avatars?</h3>
+    <p>We would like to animate them too, but not in the first release.</p>
+    <h3>When can I have it?</h3>
+    <p>There is no release date yet. Testers in our <a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix chat</a> get it first, and progress videos go up on <a href="https://www.youtube.com/@SudoKrondor">YouTube</a>.</p>
+    <h3>Is it StarVision or StarVizion?</h3>
+    <p>StarVizion, with a Z.</p>
+  </section>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $('sv-demo'), dot = $('sv-dot'), arm = $('sv-arm'), bar = $('sv-bar'), pct = $('sv-pct'), ring = $('sv-ring');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = 0, y = 0, tx = 0, ty = 0, held = 0, visible = true;
+
+  function draw() {
+    var cx = 130 + x * 90, cy = 130 + y * 90, t = (1 - y) / 2;
+    dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
+    arm.setAttribute('x2', cx); arm.setAttribute('y2', cy);
+    bar.setAttribute('y', 216 - 188 * t); bar.setAttribute('height', 188 * t);
+    pct.textContent = Math.round(t * 100) + '%';
+    ring.setAttribute('transform', 'translate(436 130) rotate(' + x * 180 + ')');
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var r = svg.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width * 2 - 1;
+    ty = (e.clientY - r.top) / r.height * 2 - 1;
+    var len = Math.hypot(tx, ty);
+    if (len > 1) { tx /= len; ty /= len; }
+    held = performance.now() + 1500;
+    if (still) { x = tx; y = ty; draw(); }
+  });
+  draw();
+  if (still) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var was = visible; visible = es[es.length - 1].isIntersecting;
+      if (visible && !was) requestAnimationFrame(tick);
+    }).observe(svg);
+  }
+  function tick(now) {
+    if (!visible) return;
+    if (now > held) { tx = Math.sin(now / 1300) * .7; ty = Math.sin(now / 900 + 1) * .55; }
+    x += (tx - x) * .1; y += (ty - y) * .1;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="../Installation.html">Installation</a></li><li><a href="../UI.html">User Interface</a></li><li><a href="../AllCommands.html">All Commands &amp; Queries</a></li><li><a href="../Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="../installing-local-llms.html">Choose your LLM</a></li><li><a href="../Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="../Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="../AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="../Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="../Privacy.html">Privacy Policy</a></li><li><a href="../Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="../Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="../search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
+</body>
+</html>

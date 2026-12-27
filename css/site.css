@@ -25,6 +25,7 @@
   --red:    #FF2D55;
   --yellow: #FFD21F;
   --violet: #9D7BFF;   /* LLM Lab */
+  --pink:   #FF4FD8;   /* StarVizion */
 
   --text:        #A9C7D8;
   --text-strong: #E6F7FF;
@@ -163,7 +164,7 @@ img { max-width: 100%; height: auto; }
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: var(--line);
 }
-.site-header .wrap { display: flex; align-items: center; gap: 22px; width: min(1440px, 100% - 32px); }
+.site-header .wrap { display: flex; align-items: center; gap: 22px; width: min(1600px, 100% - 32px); }
 
 .wordmark {
   display: flex; align-items: center; gap: 12px;
@@ -206,6 +207,7 @@ img { max-width: 100%; height: auto; }
 .main-nav a:hover, .main-nav a.active { color: var(--text-strong); text-shadow: none; }
 .main-nav a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
 .main-nav a.fs::after { background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+.main-nav a.sv::after { background: var(--pink); box-shadow: 0 0 14px var(--pink); }
 
 .header-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .search-btn {
@@ -740,10 +742,20 @@ body { --sec: var(--cyan); }
 /* the header stays one line in every language: the search label goes first, then the nav squeezes */
 .search-btn .lbl, .search-btn kbd { white-space: nowrap; }
 .btn { white-space: nowrap; }
-@media (max-width: 1500px) {
+@media (max-width: 1760px) {
   .search-btn { min-width: 0; }
   .search-btn .lbl { display: none; }
   .main-nav a { padding: 10px 10px; font-size: 13px; }
+}
+@media (min-width: 981px) and (max-width: 1440px) {
+  .search-btn kbd { display: none; }
+  .site-header .wrap { gap: 14px; }
+  .main-nav { gap: 0; }
+  .main-nav a { padding: 10px 8px; letter-spacing: .04em; }
+}
+@media (min-width: 981px) and (max-width: 1240px) {
+  .site-header .wordmark .txt { display: none; }
+  .main-nav a { padding: 10px 6px; font-size: 12px; letter-spacing: 0; }
 }
 
 /* ═══ APP PAGES (test/, ops-aec9172a/: build.js wraps their _page.html) ═══ */
@@ -791,3 +803,9 @@ body { --sec: var(--cyan); }
 .quiz-score-pct { font: 900 76px/1 var(--f-ui); color: var(--cyan); text-shadow: 0 0 24px rgba(0, 229, 255, .6); }
 .quiz-score-label { margin-top: 10px; font: 700 14px/1 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--text-strong); }
 @media (max-width: 600px) { .quiz-panel > .panel-in { padding: 22px 18px 26px; } }
+
+/* StarVizion in the docs menu: only on a phone, where that menu stands in for the header's */
+.docs-nav .sv-link { display: none; }
+@media (max-width: 980px) {
+  .docs-nav .sv-link { display: block; padding: 10px 0 10px 18px; font: 600 12px/1.4 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
+}
