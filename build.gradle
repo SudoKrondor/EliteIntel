@@ -75,4 +75,12 @@ tasks.register('buildOverlayWindows', Exec) {
     group = 'build'
     description = 'Cross-builds the Windows HUD overlay into distribution/overlays/'
     commandLine './overlay/build-windows.sh'
+    // Windows cannot start a .sh, and says only "a problem occurred starting process".
+    doFirst {
+        if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+            throw new GradleException('buildOverlayWindows runs on Linux only. On Windows, download the ' +
+                    'overlay-windows artifact from the newest green "HUD overlay" run on GitHub Actions and unpack ' +
+                    'the .tar inside it into distribution/overlays (see CONTRIBUTING.md).')
+        }
+    }
 }
