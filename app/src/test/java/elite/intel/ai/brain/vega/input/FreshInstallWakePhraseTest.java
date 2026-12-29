@@ -64,7 +64,8 @@ class FreshInstallWakePhraseTest {
             "PT, acorda",
             "PTBZ, acorda",
             "RU, проснись",
-            "UK, прокинься"
+            "UK, прокинься",
+            "PL, obudź się"
     })
     void theWordsTheNoticeNamesWakeHerWithNoModel(Language language, String phrase) throws Exception {
         SystemSession.getInstance().setLanguage(language);

@@ -29,7 +29,7 @@ class LanguageTest {
             "pt-PT, PT",
             "pt-BR, PTBZ",
             "pt, PT",
-            "pl-PL, EN",
+            "pl-PL, PL",
             "ja-JP, EN"
     })
     void theSystemLanguageMapsToTheAppLanguage(String tag, Language expected) {

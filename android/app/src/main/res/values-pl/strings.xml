@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Polish. The desktop labels quoted here (Vega, the overlay settings, the Mobile App section, its switch and its pair button) are copied from Elite Intel's gui_pl.properties: change them together. -->
+<resources>
+
+    <string name="scan_instructions">Na PC otwórz w Elite Intel kartę Vega, a potem USTAWIENIA NAKŁADKI. W sekcji APLIKACJA MOBILNA naciśnij „Sparuj telefon” i skieruj aparat na wyświetlony kod.</string>
+    <string name="scan_camera_needed">Do zeskanowania kodu parowania potrzebny jest aparat. Dotknij, aby zezwolić.</string>
+    <string name="scan_not_ours">To nie jest kod parowania Elite Intel.</string>
+    <string name="scan_update_app">Ten kod wymaga nowszej wersji aplikacji. Zaktualizuj ją i zeskanuj ponownie.</string>
+    <string name="scan_back">„Wstecz” wraca do sparowanego PC</string>
+
+    <string name="boot_line_display">SYSTEMY WYŚWIETLANIA AKTYWNE</string>
+    <string name="boot_line_link">SZUKANIE ŁĄCZA ZE STATKIEM</string>
+
+    <string name="connecting">ŁĄCZENIE</string>
+    <string name="connecting_pairing">PAROWANIE</string>
+    <string name="link_established">POŁĄCZONO</string>
+    <string name="standby">GOTOWOŚĆ</string>
+    <string name="standby_waiting">Czekam na Elite Dangerous</string>
+    <string name="hint_menu">Przytrzymaj w dowolnym miejscu, aby otworzyć menu</string>
+
+    <string name="cockpit_live">TERAZ</string>
+    <string name="cockpit_no_cards">Na razie nie ma nic do pokazania. Karty pojawią się tutaj, gdy Elite Intel będzie mieć coś do przekazania.</string>
+    <string name="cockpit_reconnecting">PONOWNE ŁĄCZENIE</string>
+    <!-- The voice button. The first four are the desktop's own words for the same things. -->
+    <string name="voice_sleep">UŚPIJ</string>
+    <string name="voice_wake">OBUDŹ</string>
+    <string name="voice_sleeping">Uśpienie</string>
+    <string name="voice_push_to_talk">Naciśnij i mów</string>
+    <string name="voice_talk">MÓW</string>
+    <string name="voice_listening">Słucham</string>
+
+    <string name="signal_lost">BRAK SYGNAŁU</string>
+    <string name="lost_retrying">Ponawia próby automatycznie. Dotknij, aby spróbować teraz.</string>
+    <string name="lost_tap_scan">Dotknij, aby ponownie zeskanować kod</string>
+    <string name="lost_tap_allow">Dotknij, aby zezwolić</string>
+
+    <string name="lost_no_wifi">Brak Wi-Fi</string>
+    <string name="lost_no_wifi_body">Połącz telefon z tą samą siecią Wi-Fi co PC. Przez dane komórkowe nie można się z nim połączyć.</string>
+    <string name="lost_permission">Brak zgody na sieć lokalną</string>
+    <string name="lost_permission_body">Android pyta, zanim aplikacja uzyska dostęp do urządzeń w sieci. Zezwól na to tej aplikacji, inaczej nie połączy się z PC.</string>
+    <string name="lost_different_network">Inna sieć</string>
+    <string name="lost_different_network_body">Telefon jest w innej sieci niż PC. Może to sieć Wi-Fi dla gości?</string>
+    <string name="lost_not_listening">Elite Intel nie odpowiada</string>
+    <string name="lost_not_listening_body">PC odpowiada, ale Elite Intel nie działa albo opcja „Pokaż HUD na telefonie” jest wyłączona w USTAWIENIACH NAKŁADKI.</string>
+    <string name="lost_blocked">PC nie odpowiada</string>
+    <string name="lost_blocked_body">Coś na PC blokuje połączenie, zwykle zapora sieciowa. Możliwe też, że router izoluje od siebie urządzenia w sieci Wi-Fi.</string>
+    <string name="lost_pc_changed">Ten PC się zmienił</string>
+    <string name="lost_pc_changed_body">PC odpowiedział, ale nie jako ten, z którym sparowano telefon. Zeskanuj kod ponownie.</string>
+    <string name="lost_forgotten">Telefon usunięty z listy</string>
+    <string name="lost_forgotten_body">Usunięto go z listy sparowanych telefonów na PC. Zeskanuj kod ponownie.</string>
+    <string name="lost_pairing_expired">Kod parowania wygasł</string>
+    <string name="lost_pairing_expired_body">Kod został już użyty albo zamknięto jego okno na PC. Naciśnij na PC „Sparuj telefon” i zeskanuj nowy kod.</string>
+    <string name="lost_update_app">Zaktualizuj aplikację</string>
+    <string name="lost_update_app_body">Elite Intel na PC jest nowszy niż ta aplikacja. Zaktualizuj aplikację w Google Play.</string>
+    <string name="lost_update_pc">Zaktualizuj Elite Intel</string>
+    <string name="lost_update_pc_body">Ta aplikacja jest nowsza niż Elite Intel na PC. Zaktualizuj Elite Intel.</string>
+    <string name="lost_turned_off">Wyłączone na PC</string>
+    <string name="lost_turned_off_body">Opcja „Pokaż HUD na telefonie” została wyłączona. Telefon połączy się sam, gdy znów ją włączysz.</string>
+    <string name="lost_link">Utracono połączenie</string>
+    <string name="lost_link_body">Połączenie z PC zostało przerwane.</string>
+    <string name="lost_client_bug">PC odrzucił aplikację</string>
+    <string name="lost_client_bug_body">Aplikacja wysłała coś, czego Elite Intel nie przyjmuje. Prosimy o zgłoszenie tego.</string>
+    <string name="lost_unknown">Brak połączenia z PC</string>
+    <string name="lost_unknown_body">Nie udało się połączyć z PC, a przyczyna jest nieznana. Sprawdź, czy Elite Intel działa.</string>
+
+    <string name="menu_pair_again">SPARUJ PONOWNIE</string>
+    <string name="menu_forget">ZAPOMNIJ TEN PC</string>
+    <string name="menu_forget_confirm">DOTKNIJ PONOWNIE, ABY ZAPOMNIEĆ</string>
+    <string name="menu_brightness">JASNOŚĆ %1$d %%</string>
+    <string name="menu_about">O APLIKACJI</string>
+    <string name="menu_close">ZAMKNIJ</string>
+
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_disclaimer">Wyświetla HUD Elite Intel działającego na twoim PC. Aplikacja nie jest powiązana z Frontier Developments plc ani przez nią zatwierdzona. Elite Dangerous jest znakiem towarowym Frontier Developments plc.</string>
+    <string name="about_licences">LICENCJE OPEN SOURCE</string>
+    <string name="about_back">Dotknij, aby wrócić</string>
+
+    <string name="scan_demo">Nie masz jeszcze PC? Dotknij, aby zobaczyć demo</string>
+
+    <string name="menu_end_demo">ZAKOŃCZ DEMO</string>
+
+    <string name="demo_tag">DEMO · ZMYŚLONE DANE</string>
+    <string name="demo_mission">ELIMINACJA</string>
+    <string name="demo_target">CEL</string>
+    <string name="demo_pirates">Piraci</string>
+    <string name="demo_kills">ZABICIA</string>
+    <string name="demo_stack">PAKIET</string>
+    <string name="demo_reward">NAGRODA</string>
+    <string name="demo_reward_value">48,2 mln CR</string>
+    <string name="demo_shields">TARCZE</string>
+    <string name="demo_shields_up">AKTYWNE</string>
+    <string name="demo_offline">WYŁĄCZONE</string>
+    <string name="demo_route">TRASA</string>
+    <string name="demo_jumps">4 SKOKI</string>
+    <string name="demo_next">NASTĘPNY</string>
+    <string name="demo_star">GWIAZDA</string>
+    <string name="demo_scoopable">K (tankowanie)</string>
+    <string name="demo_fuel">PALIWO</string>
+    <string name="demo_bookmarks">ZAKŁADKI</string>
+    <string name="demo_say_1">poproś o dokowanie</string>
+    <string name="demo_reply_1">Zgoda na dokowanie w Jameson Memorial, lądowisko 12.</string>
+    <string name="demo_say_2">ile mamy paliwa</string>
+    <string name="demo_reply_2">Paliwo: 72 procent. Wystarczy na 9 kolejnych skoków.</string>
+    <string name="demo_say_3">gdzie sprzedam pallad</string>
+    <string name="demo_reply_3">Najlepsza cena w promieniu 20 lat świetlnych: Hutton Orbital, 1,2 miliona kredytów za tonę.</string>
+    <string name="demo_say_4">wyznacz trasę do Shinrarta Dezhra</string>
+    <string name="demo_reply_4">Trasa wyznaczona: 4 skoki do Shinrarta Dezhra.</string>
+</resources>

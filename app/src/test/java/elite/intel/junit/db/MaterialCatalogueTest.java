@@ -124,10 +124,11 @@ class MaterialCatalogueTest {
     }
 
     @Test
-    void ukrainianAndItalianAreFullyTranslated() {
+    void ukrainianItalianAndPolishAreFullyTranslated() {
         // Not Frontier languages, so every string is ours and none may be missing.
         assertEquals(0, blankCount("name_uk"));
         assertEquals(0, blankCount("name_it"));
+        assertEquals(0, blankCount("name_pl"));
     }
 
     /**

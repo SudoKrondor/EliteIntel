@@ -33,13 +33,13 @@ final class SpokenAbbreviations {
     private static final String NUMBER = "(?<![\\p{L}\\p{N}.,])([-−]?)(\\d+(?:[.,]\\d+)*)";
     private static final String WORD_END = "(?![\\p{L}\\p{N}_])";
     // WHY a credit word decides it: "m" after a number is a metre, and "K" a kelvin, unless credits follow.
-    private static final String CREDITS = "(?:(?iu:cr|кр)(?![\\p{L}])|(?iu:credit|crédit|kredit|кредит))";
+    private static final String CREDITS = "(?:(?iu:cr|кр)(?![\\p{L}])|(?iu:credit|crédit|kredit|kredyt|кредит))";
     private static final Pattern CREDITS_FOLLOW = Pattern.compile("^\\s*" + CREDITS);
     // WHY consumed only before a lower case word or credits: "Mio. Credits" and "млн. кредитов" continue the
     // sentence, and a dot at the end of one is the full stop.
     private static final Pattern DOT_CONTINUES = Pattern.compile("^\\s+(?:\\p{Ll}|" + CREDITS + ")");
     // The abbreviations written with a dot, which must not end a sentence. See SupertonicTTS.SENTENCE_BOUNDARY.
-    static final String DOTTED_SCALES = "тыс|тис|млн|млрд|tsd|mio|mrd|mill|mln|mld|md|mds";
+    static final String DOTTED_SCALES = "тыс|тис|млн|млрд|tys|tsd|mio|mrd|mill|mln|mld|md|mds";
     static final String SCALE_DOT_CONTINUES = "(?<=(?<![\\p{L}])(?iu:" + DOTTED_SCALES + ")\\.)\\s+(?:\\p{Ll}|"
             + CREDITS + ")";
     // WHY: "3h 20m" is a duration (MissionFactSource writes them), and its "m" is minutes, not metres.
@@ -90,6 +90,10 @@ final class SpokenAbbreviations {
                 "тис", THOUSAND, "тисяча", THOUSAND, "тисячі", THOUSAND, "тисяч", THOUSAND,
                 "млн", MILLION, "мільйон", MILLION, "мільйона", MILLION, "мільйонів", MILLION,
                 "млрд", BILLION, "мільярд", BILLION, "мільярда", BILLION, "мільярдів", BILLION));
+        SCALES.put(Language.PL, scales(
+                "tys", THOUSAND, "tysiąc", THOUSAND, "tysiące", THOUSAND, "tysiąca", THOUSAND, "tysięcy", THOUSAND,
+                "mln", MILLION, "milion", MILLION, "miliony", MILLION, "miliona", MILLION, "milionów", MILLION,
+                "mld", BILLION, "miliard", BILLION, "miliardy", BILLION, "miliarda", BILLION, "miliardów", BILLION));
         for (Language language : Language.values()) {
             // WHY longest first: "mil millones" must win over "mil", and "milioni" over "mil".
             String words = SCALES.get(language).keySet().stream()
@@ -139,7 +143,7 @@ final class SpokenAbbreviations {
                 Unit.KILOMETRE, UnitWords.of(Gender.MASCULINE, "quilômetro", "quilômetros"),
                 Unit.LIGHT_SECOND, UnitWords.of(Gender.MASCULINE, "segundo luz", "segundos luz"),
                 Unit.LIGHT_YEAR, UnitWords.of(Gender.MASCULINE, "ano luz", "anos luz")));
-        // Russian and Ukrainian: after one, after two to four, after five and up, and after a fraction.
+        // Russian, Ukrainian and Polish: after one, after two to four, after five and up, and after a fraction.
         UNIT_WORDS.put(Language.RU, Map.of(
                 Unit.METRE, new UnitWords(Gender.MASCULINE, "метр", "метра", "метров", "метра"),
                 Unit.KILOMETRE, new UnitWords(Gender.MASCULINE, "километр", "километра", "километров",
@@ -156,6 +160,14 @@ final class SpokenAbbreviations {
                         "світлових секунд", "світлової секунди"),
                 Unit.LIGHT_YEAR, new UnitWords(Gender.MASCULINE, "світловий рік", "світлові роки", "світлових років",
                         "світлового року")));
+        UNIT_WORDS.put(Language.PL, Map.of(
+                Unit.METRE, new UnitWords(Gender.MASCULINE, "metr", "metry", "metrów", "metra"),
+                Unit.KILOMETRE, new UnitWords(Gender.MASCULINE, "kilometr", "kilometry", "kilometrów",
+                        "kilometra"),
+                Unit.LIGHT_SECOND, new UnitWords(Gender.FEMININE, "sekunda świetlna", "sekundy świetlne",
+                        "sekund świetlnych", "sekundy świetlnej"),
+                Unit.LIGHT_YEAR, new UnitWords(Gender.MASCULINE, "rok świetlny", "lata świetlne", "lat świetlnych",
+                        "roku świetlnego")));
     }
 
     private SpokenAbbreviations() {
@@ -301,6 +313,7 @@ final class SpokenAbbreviations {
             case PTBZ -> "pt-BR";
             case RU -> "ru";
             case UK -> "uk";
+            case PL -> "pl";
         };
     }
 
@@ -318,8 +331,8 @@ final class SpokenAbbreviations {
     }
 
     /**
-     * A unit's word after one, after a few, after many, and after a fraction. Only Russian and Ukrainian tell the
-     * last three apart.
+     * A unit's word after one, after a few, after many, and after a fraction. Only Russian, Ukrainian and
+     * Polish tell the last three apart.
      */
     private record UnitWords(Gender gender, String one, String few, String many, String fraction) {
 

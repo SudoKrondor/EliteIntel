@@ -17,7 +17,7 @@ public class GoogleVoiceProvider implements VoiceProvider<VoiceSelectionParams> 
     /** Languages with Chirp3-HD coverage: the selected voice's character is kept, only the locale prefix changes. */
     private static final EnumSet<Language> CHIRP3_HD_LANGUAGES =
             EnumSet.of(Language.RU, Language.UK, Language.DE, Language.FR, Language.ES, Language.IT,
-                    Language.PTBZ);
+                    Language.PTBZ, Language.PL);
     private final Map<String, VoiceSelectionParams> voiceMap;
     /**
      * Reports the voices Google offers for a BCP-47 language code (e.g. "ru-RU"), injected by the TTS engine
@@ -149,6 +149,7 @@ public class GoogleVoiceProvider implements VoiceProvider<VoiceSelectionParams> 
             case EN -> null;
             case RU -> "ru-RU";
             case UK -> "uk-UA";
+            case PL -> "pl-PL";
             case DE -> "de-DE";
             case FR -> "fr-FR";
             case ES -> "es-ES";
@@ -229,6 +230,7 @@ public class GoogleVoiceProvider implements VoiceProvider<VoiceSelectionParams> 
             case EN -> "";
             case RU -> male ? "ru-RU-Standard-B" : "ru-RU-Standard-A";
             case UK -> "uk-UA-Standard-B";
+            case PL -> male ? "pl-PL-Standard-G" : "pl-PL-Standard-F";
             case DE -> male ? "de-DE-Standard-H" : "de-DE-Standard-G";
             case FR -> male ? "fr-FR-Standard-G" : "fr-FR-Standard-E";
             case ES -> male ? "es-ES-Standard-B" : "es-ES-Standard-E";

@@ -1987,6 +1987,7 @@ public final class FrameShiftLink {
             case EN -> "en";
             case RU -> "ru";
             case UK -> "uk";
+            case PL -> "pl";
             case DE -> "de";
             case FR -> "fr";
             case ES -> "es";

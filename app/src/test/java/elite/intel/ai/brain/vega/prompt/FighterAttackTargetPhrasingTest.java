@@ -55,6 +55,7 @@ class FighterAttackTargetPhrasingTest {
             entry(Language.EN, List.of(List.of("attack"), List.of("my"), List.of("target"))),
             entry(Language.RU, List.of(List.of("атак"), List.of("мою", "моей"), List.of("цел"))),
             entry(Language.UK, List.of(List.of("атак"), List.of("мою", "моїй"), List.of("ціл"))),
+            entry(Language.PL, List.of(List.of("atak", "zaatak"), List.of("mój", "mojego"), List.of("cel"))),
             entry(Language.DE, List.of(List.of("greif", "angreif"), List.of("mein"), List.of("ziel"))),
             entry(Language.FR, List.of(List.of("attaqu"), List.of("ma"), List.of("cible"))),
             entry(Language.ES, List.of(List.of("atac", "ataqu"), List.of("mi"), List.of("objetivo"))),

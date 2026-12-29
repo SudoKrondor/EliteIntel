@@ -9,6 +9,7 @@ import elite.intel.ai.brain.i18n.it.ItalianAiActionAliases;
 import elite.intel.ai.brain.i18n.pt.PortugueseAiActionAliases;
 import elite.intel.ai.brain.i18n.ptbz.BrazilianPortugueseAiActionAliases;
 import elite.intel.ai.brain.i18n.ru.RussianAiActionAliases;
+import elite.intel.ai.brain.i18n.pl.PolishAiActionAliases;
 import elite.intel.ai.brain.i18n.uk.UkrainianAiActionAliases;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -185,6 +186,36 @@ class WakeBypassTest {
         assertNull(uk.strippedOrder("прокинься"));
         assertNull(uk.strippedOrder("активуйся"));
         assertNull(uk.strippedOrder("слухай"));
+    }
+
+    // --- Polish --------------------------------------------------------------
+
+    @ParameterizedTest(name = "[PL] \"{0}\" passes the gate")
+    @CsvSource({"obudź się", "słuchaj", "słuchaj mnie", "aktywuj się", "słuchaj otwórz mapę"})
+    void polishPassesGate(String transcript) {
+        assertTrue(bypass(new PolishAiActionAliases()).passesGate(transcript));
+    }
+
+    @ParameterizedTest(name = "[PL] \"{0}\" is blocked")
+    @CsvSource({"otwórz mapę galaktyki", "skok w hiperprzestrzeń", "nie słuchaj otwórz mapę",
+            "proszę słuchaj otwórz mapę", "otwórz mapę słuchaj"})
+    void polishBlockedWhileSleeping(String transcript) {
+        assertNull(bypass(new PolishAiActionAliases()).admit(transcript));
+    }
+
+    @Test
+    void polishLongerPrefixWinsOverShorter() {
+        WakeBypass pl = bypass(new PolishAiActionAliases());
+        assertEquals("otwórz mapę", pl.admit("słuchaj otwórz mapę"));
+        assertEquals("otwórz mapę", pl.admit("słuchaj mnie otwórz mapę"));
+    }
+
+    @Test
+    void polishPureWakePhraseReachesTheModelWhole() {
+        WakeBypass pl = bypass(new PolishAiActionAliases());
+        assertNull(pl.strippedOrder("obudź się"));
+        assertNull(pl.strippedOrder("aktywuj się"));
+        assertNull(pl.strippedOrder("słuchaj"));
     }
 
     // --- Blank input ---------------------------------------------------------

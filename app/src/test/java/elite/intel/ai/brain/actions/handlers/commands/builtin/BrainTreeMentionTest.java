@@ -25,6 +25,7 @@ class BrainTreeMentionTest {
         assertHeard(Language.PTBZ, "encontrar árvores cerebrais com telúrio");
         assertHeard(Language.RU, "найди мозговые деревья с теллуром");
         assertHeard(Language.UK, "знайди мозкові дерева з телуром");
+        assertHeard(Language.PL, "znajdź drzewa mózgowe z tellurem");
     }
 
     @ParameterizedTest

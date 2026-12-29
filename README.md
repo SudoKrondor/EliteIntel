@@ -23,7 +23,7 @@ pedals from outside the game, plus a HUD overlay, a jukebox for your own music, 
 (the default theme is tuned for color-blind commanders).
 
 Elite Intel runs on **Windows and Linux** and supports English, German, French, Spanish, Italian, Portuguese,
-Brazilian Portuguese, Russian and Ukrainian.
+Brazilian Portuguese, Russian, Ukrainian and Polish.
 
 > ⚠️ **A language model is required.** Elite Intel is the voice and the hands, and the LLM is the brain. Choose a
 > [local LLM](https://www.elite-intel.org/installing-local-llms.html) (free, needs a capable GPU) or a

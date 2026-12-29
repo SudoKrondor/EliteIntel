@@ -1,6 +1,7 @@
 package elite.intel.ui.i18n;
 
 import elite.intel.i18n.Language;
+import elite.intel.i18n.MessageLocales;
 import elite.intel.session.SystemSession;
 
 import java.text.Collator;
@@ -22,13 +23,13 @@ public final class MultiLingualTextProvider {
     public static String getText(String key, Object... args) {
         Locale locale = locale();
         String pattern = resolveText(locale, key);
-        return args.length == 0 ? pattern : new MessageFormat(pattern, locale).format(args);
+        return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
     public static String getText(Language language, String key, Object... args) {
         Locale locale = locale(language);
         String pattern = resolveText(locale, key);
-        return args.length == 0 ? pattern : new MessageFormat(pattern, locale).format(args);
+        return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
     private static String resolveText(Locale locale, String key) {
@@ -119,9 +120,7 @@ public final class MultiLingualTextProvider {
      */
     public static Collator collator() {
         Language language = SystemSession.getInstance().getLanguage();
-        // "ptbz" is this app's own tag, not a locale the JDK has rules for; Brazilian Portuguese collates as pt-BR.
-        Locale locale = language == Language.PTBZ ? Locale.forLanguageTag("pt-BR") : locale(language);
-        Collator collator = Collator.getInstance(locale);
+        Collator collator = Collator.getInstance(MessageLocales.formatting(locale(language)));
         collator.setStrength(Collator.SECONDARY);
         return collator;
     }
@@ -135,6 +134,7 @@ public final class MultiLingualTextProvider {
         return switch (language) {
             case RU -> Locale.forLanguageTag("ru");
             case UK -> Locale.forLanguageTag("uk");
+            case PL -> Locale.forLanguageTag("pl");
             case DE -> Locale.GERMAN;
             case FR -> Locale.FRENCH;
             case EN -> Locale.ENGLISH;

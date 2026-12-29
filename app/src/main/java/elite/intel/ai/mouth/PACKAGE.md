@@ -194,7 +194,7 @@ What differs:
 
 - **One multilingual model.** The language is not baked into the model config; each
   `generateWithConfigAndCallback` call passes it as `GenerationConfig.extra("lang", supertonicLangCode(language))`
-  (`en`, `de`, `fr`, `es`, `it`, `pt` for both `PT` and `PTBZ`, `ru`, `uk`). The engine is built once and never rebuilt on a language switch.
+  (`en`, `de`, `fr`, `es`, `it`, `pt` for both `PT` and `PTBZ`, `ru`, `uk`, `pl`). The engine is built once and never rebuilt on a language switch.
 -
 **Cyrillic.** Supertonic reads Russian and Ukrainian natively, so they are app languages like any other, and a Russian client's radio chatter is read as `ru`.
 - **45

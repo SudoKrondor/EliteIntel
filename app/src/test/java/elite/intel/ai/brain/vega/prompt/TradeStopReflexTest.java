@@ -118,6 +118,7 @@ class TradeStopReflexTest {
             case PT, PTBZ -> new String[]{"próxim"};
             case RU -> new String[]{"следующ"};
             case UK -> new String[]{"наступн"};
+            case PL -> new String[]{"następn", "kolejn"};
             default -> new String[]{"next"};
         };
     }

@@ -174,6 +174,7 @@ public final class PhraseCorrectionSuggestionDialog extends HudDialog {
             case EN -> getText("language.english");
             case RU -> getText("language.russian");
             case UK -> getText("language.ukrainian");
+            case PL -> getText("language.polish");
             case DE -> getText("language.german");
             case FR -> getText("language.french");
             case ES -> getText("language.spanish");

@@ -11,7 +11,7 @@ import java.util.Properties
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * The app's words in Elite Intel's nine languages: every one complete, and the desktop's labels it tells the commander
+ * The app's words in Elite Intel's languages: every one complete, and the desktop's labels it tells the commander
  * to look for spelled exactly as the desktop shows them in that language.
  */
 class AppStringsTest {
@@ -20,7 +20,7 @@ class AppStringsTest {
     private val languages = mapOf(
         "values" to "gui", "values-de" to "gui_de", "values-fr" to "gui_fr", "values-es" to "gui_es",
         "values-it" to "gui_it", "values-pt" to "gui_pt", "values-pt-rBR" to "gui_ptbz", "values-ru" to "gui_ru",
-        "values-uk" to "gui_uk",
+        "values-uk" to "gui_uk", "values-pl" to "gui_pl",
     )
 
     @Test
@@ -55,11 +55,11 @@ class AppStringsTest {
 
     @Test
     fun eachOfEliteIntelsLanguagesHasItsLocale() {
-        val tags = listOf("EN", "DE", "FR", "ES", "IT", "PT", "PTBZ", "RU", "UK").map {
+        val tags = listOf("EN", "DE", "FR", "ES", "IT", "PT", "PTBZ", "RU", "UK", "PL").map {
             assertNotNull(it, AppLanguage.localeOf(it))
             AppLanguage.localeOf(it)!!.toLanguageTag()
         }
-        assertEquals(listOf("en", "de", "fr", "es", "it", "pt-PT", "pt-BR", "ru", "uk"), tags)
+        assertEquals(listOf("en", "de", "fr", "es", "it", "pt-PT", "pt-BR", "ru", "uk", "pl"), tags)
         assertEquals("pt-BR", AppLanguage.localeOf("ptbz")?.toLanguageTag())
         // A newer PC's language this app does not have leaves the phone's own.
         assertNull(AppLanguage.localeOf("JA"))

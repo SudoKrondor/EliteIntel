@@ -1,6 +1,7 @@
 package elite.intel.gameapi.i18n;
 
 import elite.intel.i18n.Language;
+import elite.intel.i18n.MessageLocales;
 import elite.intel.session.SystemSession;
 
 import java.text.MessageFormat;
@@ -23,13 +24,13 @@ public final class EventsTextProvider {
     public static String getText(Language language, String key, Object... args) {
         Locale locale = locale(language);
         String pattern = resolveText(locale, key);
-        return args.length == 0 ? pattern : new MessageFormat(pattern, locale).format(args);
+        return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
     public static String getText(String key, Object... args) {
         Locale locale = locale();
         String pattern = resolveText(locale, key);
-        return args.length == 0 ? pattern : new MessageFormat(pattern, locale).format(args);
+        return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
     private static Locale locale() {
@@ -64,6 +65,7 @@ public final class EventsTextProvider {
         return switch (language) {
             case RU -> Locale.forLanguageTag("ru");
             case UK -> Locale.forLanguageTag("uk");
+            case PL -> Locale.forLanguageTag("pl");
             case DE -> Locale.GERMAN;
             case FR -> Locale.FRENCH;
             case EN -> Locale.ENGLISH;

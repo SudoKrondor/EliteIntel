@@ -44,6 +44,10 @@ class SpokenNumbersTest {
         assertEquals(200, SpokenNumbers.parse("duecento"));
         assertEquals(200, SpokenNumbers.parse("двести"));
         assertEquals(200, SpokenNumbers.parse("двісті"));
+        assertEquals(200, SpokenNumbers.parse("dwieście"));
+        assertEquals(200, SpokenNumbers.parse("w promieniu dwustu lat świetlnych"));
+        assertEquals(150, SpokenNumbers.parse("stu pięćdziesięciu"));
+        assertEquals(1200, SpokenNumbers.parse("tysiąc dwieście"));
     }
 
     @Test

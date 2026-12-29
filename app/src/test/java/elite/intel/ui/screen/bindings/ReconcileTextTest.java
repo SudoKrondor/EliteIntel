@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ReconcileTextTest {
 
     private static final List<String> BUNDLES = List.of("gui", "gui_de", "gui_es", "gui_fr", "gui_it", "gui_pt",
-            "gui_ptbz", "gui_ru", "gui_uk");
+            "gui_ptbz", "gui_ru", "gui_uk", "gui_pl");
 
     @Test
     void everyWizardStringFormatsWithoutAQuoteOrABraceLeft() throws IOException {

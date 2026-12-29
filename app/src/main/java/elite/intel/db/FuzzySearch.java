@@ -234,6 +234,7 @@ public class FuzzySearch {
             case PTBZ -> "label_ptbz";
             case RU -> "label_ru";
             case UK -> "label_uk";
+            case PL -> "label_pl";
             default -> "subsystem";
         };
     }

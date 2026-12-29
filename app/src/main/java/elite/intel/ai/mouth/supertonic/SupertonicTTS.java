@@ -238,6 +238,7 @@ public class SupertonicTTS extends SherpaOnnxTTS {
         return switch (language) {
             case RU -> "ru";
             case UK -> "uk";
+            case PL -> "pl";
             case FR -> "fr";
             case ES -> "es";
             case IT -> "it";

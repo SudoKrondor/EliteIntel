@@ -15,7 +15,7 @@ import java.util.Map;
  * <p>
  * WHY one table for every language instead of one per language: the parameter carries no language tag, and
  * the commander's language is not necessarily the one the model echoed. Number words collide across our
- * nine locales only where they already agree ("seis" is six in Spanish and in Portuguese), so a single
+ * locales only where they already agree ("seis" is six in Spanish and in Portuguese), so a single
  * table needs no disambiguation and cannot pick the wrong reading.
  * <p>
  * Scope is deliberately the magnitudes a search radius is spoken in - up to a few thousand light years.
@@ -73,6 +73,18 @@ public final class SpokenNumbers {
                 + "п'ятсот:500,шестьсот:600,шістсот:600,семьсот:700,сімсот:700,восемьсот:800,вісімсот:800,"
                 + "девятьсот:900,дев'ятсот:900");
         multipliers("тысяча:1000,тысяч:1000,тисяча:1000,тисяч:1000");
+        // Polish. The hundreds are irregular too, and a radius takes the genitive ("w promieniu dwustu lat").
+        units("jeden:1,jedna:1,dwa:2,dwie:2,trzy:3,cztery:4,pięć:5,sześć:6,siedem:7,osiem:8,dziewięć:9,dziesięć:10,"
+                + "jedenaście:11,dwanaście:12,trzynaście:13,czternaście:14,piętnaście:15,szesnaście:16,"
+                + "siedemnaście:17,osiemnaście:18,dziewiętnaście:19,dwadzieścia:20,trzydzieści:30,czterdzieści:40,"
+                + "pięćdziesiąt:50,sześćdziesiąt:60,siedemdziesiąt:70,osiemdziesiąt:80,dziewięćdziesiąt:90,"
+                + "sto:100,dwieście:200,trzysta:300,czterysta:400,pięćset:500,sześćset:600,siedemset:700,"
+                + "osiemset:800,dziewięćset:900,"
+                + "pięciu:5,sześciu:6,siedmiu:7,ośmiu:8,dziewięciu:9,dziesięciu:10,piętnastu:15,dwudziestu:20,"
+                + "trzydziestu:30,czterdziestu:40,pięćdziesięciu:50,sześćdziesięciu:60,siedemdziesięciu:70,"
+                + "osiemdziesięciu:80,dziewięćdziesięciu:90,stu:100,dwustu:200,trzystu:300,czterystu:400,"
+                + "pięciuset:500,sześciuset:600,siedmiuset:700,ośmiuset:800,dziewięciuset:900");
+        multipliers("tysiąc:1000,tysiące:1000,tysiąca:1000,tysięcy:1000");
     }
 
     private SpokenNumbers() {

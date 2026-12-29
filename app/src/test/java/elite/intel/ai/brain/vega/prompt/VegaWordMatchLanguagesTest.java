@@ -123,6 +123,28 @@ class VegaWordMatchLanguagesTest {
     }
 
     @Test
+    void polish() {
+        List<Probe> x = new ArrayList<>();
+        p(x, true,
+                "nawigacja", "nawigacji", "nawigacja", "nawigację", "silnik", "silniki", "silnik", "silników",
+                "kontakt", "kontakty", "kontakt", "kontaktów", "komunikat", "komunikaty", "lotniskowiec",
+                "lotniskowca", "lotniskowiec", "lotniskowcem", "statek", "statku", "tarcza", "tarcze",
+                "stacja", "stacji", "trasa", "trasy", "misja", "misji", "planeta", "planety", "skaner", "skanery",
+                "paliwo", "paliwa", "towar", "towary", "myśliwiec", "myśliwca", "panel", "panele",
+                "system", "systemy", "moduł", "moduły", "gwiazda", "gwiazdy", "ładunek", "ładunku",
+                "rynek", "rynku", "osada", "osady", "zakładka", "zakładki", "rakieta", "rakiety",
+                "hangar", "hangary", "reaktor", "reaktory", "czujnik", "czujniki", "orbita", "orbity",
+                "sektor", "sektory", "śluza", "śluzy", "broń", "broni", "karta", "karty", "skrzydło", "skrzydła",
+                "inżynier", "inżyniera", "schemat", "schematy", "materiał", "materiały");
+        p(x, false,
+                "hangar", "handlarz", "orbita", "obraza", "reaktor", "redaktor", "czujnik", "delta",
+                "stacja", "strefa", "statek", "stop", "rakieta", "robota", "planeta", "plansza",
+                "kontakty", "kontener", "system", "syrena", "trasa", "tarcza", "misja", "mina",
+                "schemat", "sektor", "materiał", "manewr", "karta", "kurs");
+        report("PL", x);
+    }
+
+    @Test
     void german() {
         List<Probe> x = new ArrayList<>();
         p(x, true,

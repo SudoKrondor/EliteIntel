@@ -538,9 +538,9 @@ class FrameShiftLinkTest {
         link.onMessage(peer, REGISTER);
         Map<String, Language> expected = Map.of("en", Language.EN, "ru", Language.RU, "uk", Language.UK,
                 "de", Language.DE, "fr", Language.FR, "es", Language.ES, "pt", Language.PT,
-                "pt-BR", Language.PTBZ, "it", Language.IT);
+                "pt-BR", Language.PTBZ, "it", Language.IT, "pl", Language.PL);
         expected.forEach((code, language) -> {
-            now += FrameShiftLink.ANNOUNCEMENT_WINDOW.toNanos() + 1; // nine lines are more than the rate cap allows
+            now += FrameShiftLink.ANNOUNCEMENT_WINDOW.toNanos() + 1; // ten lines are more than the rate cap allows
             link.onMessage(peer, announce("l-" + code, "Line", code, false));
             assertTrue(peer.last().get("ok").getAsBoolean(), code);
             assertEquals(language, speech.lines.getLast().language(), code);
@@ -564,7 +564,7 @@ class FrameShiftLinkTest {
             link.onMessage(peer, announce("a-" + code, "Hello", code, false));
             assertEquals("unsupported_language", peer.last().getAsJsonObject("error").get("code").getAsString(), code);
         }
-        assertEquals("Supported: en, ru, uk, de, fr, es, pt, pt-BR, it.",
+        assertEquals("Supported: en, ru, uk, de, fr, es, pt, pt-BR, it, pl.",
                 peer.last().getAsJsonObject("error").get("message").getAsString());
         assertTrue(speech.lines.isEmpty());
 

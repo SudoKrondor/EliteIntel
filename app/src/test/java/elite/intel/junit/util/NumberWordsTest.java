@@ -55,6 +55,7 @@ class NumberWordsTest {
     void slavicHundredsAreWordsOfTheirOwn() {
         assertEquals("триста сорок пять", NumberWords.of(345, Language.RU));
         assertEquals("триста сорок три", NumberWords.of(343, Language.UK));
+        assertEquals("trzysta czterdzieści pięć", NumberWords.of(345, Language.PL));
     }
 
     @Test

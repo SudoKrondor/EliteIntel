@@ -82,6 +82,8 @@ class FireGroupReflexTest {
             "RU, группа эхо, echo", "RU, группа отель, hotel", "RU, огневая группа чарли, charlie",
             "UK, група браво, bravo", "UK, вогнева група браво, bravo", "UK, група альфа, alpha",
             "UK, група ехо, echo", "UK, група готель, hotel", "UK, вогнева група чарлі, charlie",
+            "PL, grupa bravo, bravo", "PL, grupa ogniowa bravo, bravo", "PL, grupa alfa, alpha",
+            "PL, grupa ogniowa charlie, charlie",
             "PT, grupo bravo, bravo", "PT, grupo de fogo bravo, bravo", "PT, grupo alfa, alpha",
             "PT, grupo golfe, golf",
             "PTBZ, grupo bravo, bravo", "PTBZ, grupo de fogo alfa, alpha", "PTBZ, grupo eco, echo",

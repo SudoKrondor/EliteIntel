@@ -342,6 +342,15 @@ class FuzzySearchTest {
     }
 
     @Test
+    void polishNamesResolveAndARareGoodFallsBackToEnglish() {
+        withLanguage(Language.PL, () -> {
+            assertEquals("Gold", FuzzySearch.fuzzyCommodityMatch("złoto", 3));
+            assertEquals("Lavian Brandy", FuzzySearch.fuzzyCommodityMatch("lavian brandy", 3));
+            assertEquals("Power Plant", FuzzySearch.fuzzySubSystemSearch("reaktor", 3));
+        });
+    }
+
+    @Test
     void commodityMatchStillAcceptsEnglishWhileAnotherLanguageIsActive() {
         // Same guard as the subsystem case: commodity_ptbz for Gold is "Ouro", so "gold" is absent
         // from the Portuguese candidate list and COALESCE does not rescue it. Adding the PT/PTBZ

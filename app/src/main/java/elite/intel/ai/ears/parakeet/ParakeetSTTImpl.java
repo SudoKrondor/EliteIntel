@@ -812,6 +812,7 @@ public class ParakeetSTTImpl implements EarsInterface {
             case ES -> "es";
             case RU -> "ru";
             case UK -> "uk";
+            case PL -> "pl";
             case IT -> "it";
             // Parakeet takes ISO 639-1 only: both Portuguese variants transcribe as "pt".
             case PT, PTBZ -> "pt";

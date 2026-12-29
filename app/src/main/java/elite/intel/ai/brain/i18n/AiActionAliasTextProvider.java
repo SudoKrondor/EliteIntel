@@ -61,6 +61,7 @@ public final class AiActionAliasTextProvider {
         return switch (language) {
             case RU -> Locale.forLanguageTag("ru");
             case UK -> Locale.forLanguageTag("uk");
+            case PL -> Locale.forLanguageTag("pl");
             case DE -> Locale.GERMAN;
             case FR -> Locale.FRENCH;
             case EN -> Locale.ROOT;

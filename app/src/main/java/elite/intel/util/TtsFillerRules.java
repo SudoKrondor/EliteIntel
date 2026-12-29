@@ -107,6 +107,7 @@ public final class TtsFillerRules {
                     List.of("oh", "ohh", "ah", "ahh", "uh", "uhh", "um", "umm", "hmm", "hm", "er", "erm", "eh", "huh");
             case RU -> List.of("ох", "ах", "эх", "ой", "эй", "гм", "хм", "эм", "ну да");
             case UK -> List.of("ох", "ах", "ех", "ой", "гм", "хм", "ну да");
+            case PL -> List.of("och", "ach", "ech", "oj", "ojej", "hm", "hmm", "yyy", "eee", "no tak");
             case DE -> List.of("oh", "ach", "äh", "ähm", "hm", "hmm", "tja", "na ja", "naja");
             case FR -> List.of("oh", "ah", "euh", "heu", "hein", "ben", "bah", "hmm");
             case ES -> List.of("oh", "ah", "eh", "ehm", "mmm", "ay");
@@ -127,6 +128,8 @@ public final class TtsFillerRules {
                     "слушай", "знаешь", "понимаешь");
             case UK -> List.of("ну", "так", "от", "отож", "отже", "значить", "коротше",
                     "слухай", "знаєш", "розумієш");
+            case PL -> List.of("no", "cóż", "więc", "tak więc", "dobra", "słuchaj", "wiesz", "rozumiesz",
+                    "właściwie", "w sumie", "krótko mówiąc");
             case DE -> List.of("also", "nun", "na", "tja", "schau", "hör mal", "weißt du",
                     "eigentlich", "sozusagen", "gut");
             case FR -> List.of("eh bien", "bon", "bah", "alors", "donc", "écoute", "tu sais",

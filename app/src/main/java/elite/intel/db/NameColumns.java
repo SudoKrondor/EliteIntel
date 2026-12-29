@@ -36,6 +36,7 @@ public final class NameColumns {
             case ES -> "name_es";
             case RU -> "name_ru";
             case UK -> "name_uk";
+            case PL -> "name_pl";
             case IT -> "name_it";
             case PT -> "name_pt";
             case PTBZ -> "name_ptbz";
@@ -53,6 +54,7 @@ public final class NameColumns {
             case ES -> "commodity_es";
             case RU -> "commodity_ru";
             case UK -> "commodity_uk";
+            case PL -> "commodity_pl";
             case IT -> "commodity_it";
             case PT -> "commodity_pt";
             case PTBZ -> "commodity_ptbz";
@@ -93,8 +95,8 @@ public final class NameColumns {
 
     /**
      * Whether migration 20005 gave the language a {@code _community} column: every language the game ships
-     * a client in, and European Portuguese, which reads the Brazilian client's names. Italian and Ukrainian
-     * have no client, so EDDI has no names for them.
+     * a client in, and European Portuguese, which reads the Brazilian client's names. Italian, Ukrainian
+     * and Polish have no client, so EDDI has no names for them.
      */
     private static boolean hasCommunityName(Language lang) {
         return switch (lang) {

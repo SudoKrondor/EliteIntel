@@ -21,7 +21,8 @@ final class LanguagePage extends JPanel implements FirstRunPage {
     private static final List<Language> ORDER = List.of(
             Language.EN, Language.DE, Language.FR,
             Language.ES, Language.PT, Language.PTBZ,
-            Language.IT, Language.RU, Language.UK);
+            Language.IT, Language.PL, Language.RU,
+            Language.UK);
     private static final int COLUMNS = 3;
     private static final Dimension BUTTON_SIZE = new Dimension(220, 52);
 

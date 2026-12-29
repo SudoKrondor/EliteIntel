@@ -108,7 +108,12 @@ class CarrierOwnershipTest {
                 Arguments.of(Language.UK, "куди летить авіаносець", FLEET),
                 Arguments.of(Language.UK, "дальність стрибка авіаносця", FLEET),
                 Arguments.of(Language.UK, "статус авіаносця ескадрильї", SQUADRON),
-                Arguments.of(Language.UK, "курс авіаносця ескадрильї", SQUADRON)
+                Arguments.of(Language.UK, "курс авіаносця ескадрильї", SQUADRON),
+
+                Arguments.of(Language.PL, "status lotniskowca", FLEET),
+                Arguments.of(Language.PL, "dokąd leci lotniskowiec", FLEET),
+                Arguments.of(Language.PL, "status lotniskowca eskadry", SQUADRON),
+                Arguments.of(Language.PL, "dokąd leci lotniskowiec eskadry", SQUADRON)
         );
     }
 }

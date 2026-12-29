@@ -95,6 +95,8 @@ class RadioReflexTest {
             "RU, включи радио, true",
             "UK, вимкни радіо, false",
             "UK, увімкни радіо, true",
+            "PL, wyłącz radio, false",
+            "PL, włącz radio, true",
     })
     void everyLocaleCanSwitchTheRadioWithoutQualifyingIt(Language language, String utterance, String expectedState) {
         SystemSession.getInstance().setLanguage(language);

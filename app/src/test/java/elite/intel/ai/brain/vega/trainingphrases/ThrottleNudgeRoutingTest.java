@@ -209,6 +209,24 @@ class ThrottleNudgeRoutingTest {
         assertOffered(Language.UK, utterance, "decrease_speed");
     }
 
+    @ParameterizedTest(name = "PL \"{0}\" offers increase_speed")
+    @ValueSource(strings = {
+            "zwiększ ciąg o dziesięć", "dodaj gazu o dwadzieścia", "przyspiesz o piętnaście",
+            "prędkość plus pięć", "ciąg plus pięć", "szybciej o dwadzieścia", "podnieś prędkość o dziesięć",
+    })
+    void aPolishIncreaseUtteranceOffersIncreaseSpeed(String utterance) {
+        assertOffered(Language.PL, utterance, "increase_speed");
+    }
+
+    @ParameterizedTest(name = "PL \"{0}\" offers decrease_speed")
+    @ValueSource(strings = {
+            "zwolnij o dziesięć", "zmniejsz prędkość o dwadzieścia", "zmniejsz ciąg o dziesięć",
+            "prędkość minus pięć", "ciąg minus pięć", "wolniej o dwadzieścia", "odejmij dziesięć procent prędkości",
+    })
+    void aPolishDecreaseUtteranceOffersDecreaseSpeed(String utterance) {
+        assertOffered(Language.PL, utterance, "decrease_speed");
+    }
+
     /**
      * The nudge aliases must not turn into a semantic hub that swallows the fixed-speed commands. Rank 1 is
      * asserted here (not merely offered) because these utterances name one exact throttle setting.
@@ -251,6 +269,11 @@ class ThrottleNudgeRoutingTest {
             "UK, половина тяги,                  set_speed_50",
             "UK, чверть тяги,                    set_speed_25",
             "UK, оптимальна швидкість підходу,   set_optimal_speed",
+            "PL, cała naprzód,                   set_speed_100",
+            "PL, zatrzymaj statek,               set_speed_to_zero_0_stop_ship",
+            "PL, połowa ciągu,                   set_speed_50",
+            "PL, ćwierć ciągu,                   set_speed_25",
+            "PL, optymalna prędkość podejścia,   set_optimal_speed",
     })
     void aFixedSpeedUtteranceStillWinsItsOwnCommand(Language language, String utterance, String expectedId) {
         Ranked ranked = rank(language, utterance);

@@ -1,6 +1,7 @@
 package elite.intel.ai.brain.i18n;
 
 import elite.intel.i18n.Language;
+import elite.intel.i18n.MessageLocales;
 
 import java.text.MessageFormat;
 import java.util.Locale;
@@ -27,7 +28,7 @@ public final class ResponseTextProvider {
     public static String getText(Language language, String key, Object... args) {
         Locale locale = locale(language);
         String pattern = resolveText(locale, key);
-        return args.length == 0 ? pattern : new MessageFormat(pattern, locale).format(args);
+        return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
     private static String resolveText(Locale locale, String key) {
@@ -57,6 +58,7 @@ public final class ResponseTextProvider {
         return switch (language) {
             case RU -> Locale.forLanguageTag("ru");
             case UK -> Locale.forLanguageTag("uk");
+            case PL -> Locale.forLanguageTag("pl");
             case DE -> Locale.GERMAN;
             case FR -> Locale.FRENCH;
             case EN -> Locale.ENGLISH;

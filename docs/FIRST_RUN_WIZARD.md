@@ -41,7 +41,7 @@ paragraphs, and clicks **Next** until the window goes away. If it is easy for th
   Dangerous (Steam) ✓"). A folder path appears only on a screen that asks the commander to find it.
 - **Never ask what can be detected.** A screen whose answer was found is shown as ticks the commander can pass with
   one click, or skipped outright when there is nothing to show.
-- **Every string in all nine languages** (`gui*.properties`, keys `wizard.*`), except the language buttons, which
+- **Every string in every app language** (`gui*.properties`, keys `wizard.*`), except the language buttons, which
   are each in their own language.
 
 ---
@@ -120,11 +120,11 @@ when it opens. The answer is ready long before screen 5.
 
 **Shown:** always. It is one click.
 
-Nine buttons, each labelled in its own language, never a dropdown: English, Deutsch, Français, Español, Português,
-Português (Brasil), Italiano, Русский, Українська.
+Ten buttons, each labelled in its own language, never a dropdown: English, Deutsch, Français, Español, Português,
+Português (Brasil), Italiano, Polski, Русский, Українська.
 
 **Pre-selected from the operating system:** `Locale.getDefault(Locale.Category.DISPLAY)` maps to `Language`
-(`pt_BR` to `PTBZ`, other `pt` to `PT`, `uk`, `ru`, `de`, `fr`, `es`, `it`, anything else to `EN`). The screen's
+(`pt_BR` to `PTBZ`, other `pt` to `PT`, `uk`, `ru`, `de`, `fr`, `es`, `it`, `pl`, anything else to `EN`). The screen's
 one-line title is written in the pre-selected language. The screen is still shown, because the system language is
 often not the one the commander wants (many Germans play in English, many Ukrainians run a Russian system).
 

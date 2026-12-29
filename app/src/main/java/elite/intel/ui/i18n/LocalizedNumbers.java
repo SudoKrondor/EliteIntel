@@ -69,6 +69,7 @@ public final class LocalizedNumbers {
             case EN -> Locale.ENGLISH;
             case RU -> Locale.forLanguageTag("ru");
             case UK -> Locale.forLanguageTag("uk");
+            case PL -> Locale.forLanguageTag("pl");
             case DE -> Locale.GERMAN;
             case FR -> Locale.FRENCH;
             case ES -> Locale.forLanguageTag("es");

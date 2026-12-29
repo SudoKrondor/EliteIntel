@@ -1,320 +1,198 @@
-# EliteIntel Localization Guide
+# Elite Intel Localization Guide
 
-This guide is written for people who speak the target language fluently but are not programmers. You will be editing text files - no programming knowledge is needed, but you do need to follow the formatting rules exactly.
+This guide has two parts:
+
+- **[Improving a language](#improving-a-language)** is for people who speak the language. You edit text files, and no
+  programming is needed.
+- **[Adding a language](#adding-a-language)** is for developers. It lists every place a new language has to be wired in.
+
+Do not start a new language on your own: open an issue first, so a maintainer can agree it with you
+(see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+| Code | Language | Game client in this language |
+|---|---|---|
+| `en` (no suffix) | English | yes |
+| `de` | German | yes |
+| `fr` | French | yes |
+| `es` | Spanish | yes |
+| `ru` | Russian | yes |
+| `ptbz` | Brazilian Portuguese | yes |
+| `pt` | European Portuguese | no |
+| `it` | Italian | no |
+| `uk` | Ukrainian | no |
+| `pl` | Polish | no |
+
+Where the game has no client in a language, the commander plays in another one, usually English. VEGA then understands
+the names of materials and goods in the commander's own language, but says them as the game shows them, so the
+commander can find them on the screen.
 
 ---
 
-## What you are localizing
+## Improving a language
 
-EliteIntel is a voice assistant for the space game *Elite
-Dangerous*. The player speaks a command out loud (e.g. "jump to hyperspace"), the app recognizes the speech, and sends the correct action to the game.
+### Reporting one wrong phrase
 
-Your job is to make this work in your language. You need to teach the app:
+You do not need to touch any file for this. In the app, open the built-in commands list, pick the command and use
+**Suggest phrase correction**. It prepares a GitHub issue with the command and your phrases.
 
-- **What phrases** a player in your language might say
-- **How to understand** those phrases correctly
-- **How to ask the AI** to interpret them
+### The files
 
----
-
-## Files you will edit - one per language
-
-Each language has its own set of files.  
-They all follow the same naming pattern (using `de` as an example for German):
+All text lives in `app/src/main/resources/i18n/`. `XX` is the language code; the file without a suffix is English.
 
 | File | What it is |
 |---|---|
-| `i18n/gui_de.properties` | Labels visible on screen (buttons, checkboxes, etc.) |
-| `i18n/llm_de.properties` | Phrases the AI assistant speaks back to the player |
-| `i18n/ed_events_de.properties` | Short descriptions of in-game events |
-| `i18n/ai_action_aliases_de.properties` | **Special file** - voice trigger phrases (see below) |
-| `…/de/GermanPromptRules.java` | Hints for the AI about how your language works |
-| `…/de/GermanInputNormalizerRules.java` | Synonym and paraphrase normalization |
-| `…/de/GermanAiActionAliases.java` | Wake-up word and "listen" prefix in your language |
+| `gui_XX.properties` | What the app shows: buttons, labels, dialogs, HUD cards. Also some spoken lines (`speech.*`) |
+| `responses_XX.properties` | What VEGA says in answer to a command or a query |
+| `ed_events_XX.properties` | What VEGA says about game events, plus ranks and forms of address |
+| `ai_action_aliases_XX.properties` | What the commander may say to trigger each action |
+| `ai_action_cues_XX.properties` | Words a few actions demand before they are offered at all |
+| `ai_confirmation_replies_XX.properties` | The words for yes and no when VEGA asks for confirmation |
 
-Language codes: `de` German · `fr` French · `es` Spanish · `it` Italian · `pt` Portuguese · `ptbz` Brazilian Portuguese ·
-`ru` Russian · `uk` Ukrainian
+The phone app has its own file, `android/app/src/main/res/values-XX/strings.xml`. It quotes labels from
+`gui_XX.properties`, so change the two together.
 
----
+### Rules for every file
 
-## 1 - The three standard properties files
+- Files are UTF-8. Write letters such as `ą`, `ß` or `ї` as they are.
+- Translate only the text **after** the first `=`. Never change the key before it.
+- Lines starting with `#` are comments.
+- Keep every placeholder (`{0}`, `{1}`) and every HTML tag. You may move a placeholder to where your language wants it.
+- **In a line that has a `{0}`, write an apostrophe twice**: `l''ultima`. A single one makes the number disappear.
+  In a line with no placeholder, write it once.
+- Every language must have the same keys as English. A test fails on a missing key or one English does not have.
+- Lines VEGA speaks should be short and sound natural aloud. Do not assume the commander's gender.
+- Keep product names (Elite Intel, VEGA, BindForge, FrameShift Command) and the names of the game's own controls.
 
-**Files:** `gui_XX.properties`, `llm_XX.properties`, `ed_events_XX.properties`
+**Plurals.** Keys ending in `.one` and `.many` are chosen by the count. Russian, Ukrainian and Polish also have `.few`:
 
-These are plain text files where each line looks like:
+| Suffix | Russian, Ukrainian | Polish |
+|---|---|---|
+| `.one` | 1, 21, 31, 101 | 1 only |
+| `.few` | 2-4, 22-24 | 2-4, 22-24 |
+| `.many` | 0, 5-20, 25-30 | 0, 5-21, 25-31 |
 
-```
-key=The text that is shown or spoken
-```
+Where a count has no such keys, word the line so that any number fits: `Skoki: {0}`.
 
-**Rules:**
-
-- Translate only the text **after** the `=` sign. Never change the part before it.
-- Keep any `{placeholder}` exactly as-is - these are filled in with real values at runtime.
-- Lines starting with `#` are comments. You can read them for context, but do not translate them.
-- If a line does not exist in the language file, the English version is used automatically.
-
-**Example (German):**
-
-```
-# English base
-fuel.status=Fuel status: {level}%
-
-# German translation
-fuel.status=Treibstoffstand: {level}%
-```
-
----
-
-## 2 - The action aliases file (special)
-
-**File:** `ai_action_aliases_XX.properties`
-
-This file is different from the other three. It teaches the AI **which phrases should trigger which game action**.
-
-Each line looks like this:
+### Voice phrases: `ai_action_aliases_XX.properties`
 
 ```
-action_key=phrase one, phrase two, phrase three
+jump_to_hyperspace=sprung in den hyperraum, spring, hypersprung, los gehts
 ```
 
-- The **left side** (before `=`) is the internal action name used by the game. **Never change this.**
-- The **right side** (after `=`) is a comma-separated list of phrases the player might say to trigger that action.
+The left side names the action. The right side lists phrases a commander would say, separated by commas.
 
-Your job is to write **natural phrases in your language** that a player would actually say. Think about:
+These phrases do two jobs. Said word for word, a phrase runs its action at once, without the language model. For
+anything else, the app compares the meaning of the sentence with all phrases and offers the model only the closest
+actions. **An action whose phrases are far from what people say is never offered, and the model cannot pick it.**
 
-- Colloquial expressions, not just literal translations
-- Multiple ways of saying the same thing
-- Short commands as well as longer phrases
+- Write what you would really say in the cockpit, not a translation of the English line.
+- Cover different ways to ask: an order ("open the map"), the bare noun ("galaxy map"), a question where it is one.
+- A few different phrases help more than many small variations of one.
+- Write in lower case, without punctuation inside a phrase: a comma starts a new phrase.
+- **Never give the same phrase to two actions.** A test checks this.
+- Parts in braces are parameters: `speed up by {key:X}`. Keep the braces and their content exactly and translate the
+  words around them.
+- For an on/off action, keep the on and off phrases as they are marked in English, so the state is still told apart.
 
-**Example (German, jump to hyperspace):**
+### Cue words: `ai_action_cues_XX.properties`
 
-```
-jump_to_hyperspace=sprung in den hyperraum, spring, hypersprung, los gehts, nächster wegpunkt
-```
+A few actions wipe something, or sound like a neighbour. They are offered only if the commander said one of these word
+**beginnings**: `elimin` matches "elimina" and "eliminare". Choose beginnings that survive your language's endings, and
+that open no unrelated common word. English cues work in every language.
 
-**Important:**
+### Yes and no: `ai_confirmation_replies_XX.properties`
 
-- Do not worry about covering every possible phrasing - the AI will still understand close variations.
-- Separate phrases with commas and a space.
-- Phrases containing `{key:X}`, `{lat:X, lon:Y}` etc. are parametric templates - keep the
-  `{...}` part exactly as shown and translate only the words around it.
-- If you are not sure whether a phrase belongs here or in the normalizer rules (see section 4), put it here - the AI handles the variation.
+An answer counts when it **opens** with one of these phrases. No wins over yes, and anything else cancels.
 
----
+### Lists inside `responses_XX.properties`
 
-## 3 - PromptRules (Java file)
+`carrier.squadronStems` and `rawMaterial.brainTreeStems` are not spoken. They are pieces of words, in lower case, that
+tell a squadron carrier from the commander's own, and brain trees from a planet surface. They match anywhere in the
+sentence, so give the part that never changes.
 
-**File:** `…/XX/GermanPromptRules.java` (or French, Spanish, etc.)
+### Small Java files
 
-This file gives the AI four short hints about how your language works. You only need to edit the text inside the quotation marks on each of these four lines.
+`app/src/main/java/elite/intel/ai/brain/i18n/XX/` holds two short files. Edit only the text inside the quotes.
 
-### `languageName()`
+- `…AiActionAliases.java`: the phrases that wake VEGA while she sleeps (the whole utterance must match), the prefixes
+  that let one order through ("listen, open the map"), and the wake, sleep and bypass words shown by default. A default
+  must be one of the phrases that work.
+- `…InputNormalizerRules.java`:
+    - `buildPhoneticMap()` repairs words speech recognition keeps getting **wrong** ("hard points" to "hardpoints").
+      It is not for synonyms, which belong in the aliases file. Never add a short everyday word: it would be replaced
+      in every sentence.
+    - `trashPhrases()` are noises that recognition writes as words. An utterance made only of them is dropped.
+    - `stopWords()` are small words ("the", "of") that say nothing about the action.
 
-The full English name of the language.  
-Example: `"German"`, `"French"`, `"Russian"`  
-Do not translate this - it stays in English.
+### Checking your work
 
-### `queryStarterExamples()`
+Text and phrase rules, with no language model needed:
 
-A comma-separated list of words that typically start a **question** in your language.  
-These are words a player uses when asking for information (not giving a command).
-
-English example: `"what, where, how, which, why, is, are, does, tell me, how much, how many"`  
-German example: `"was, wo, wie, welche, warum, ist, sind, sag mir, wie viel, wie viele"`
-
-### `commandVerbExamples()`
-
-A slash-separated list of **action verbs** - words that start a command.  
-These are words a player uses when telling the app to *do* something.
-
-English example: `"show / open / find / navigate / deploy / retract / enable / disable"`  
-German example: `"zeig / öffne / finde / navigiere / entsende / einfahren / aktiviere / deaktiviere"`
-
-### `queryPhraseExamples()`
-
-A slash-separated list of short **query starters** - phrases the player uses to ask a question.
-
-English example: `"where / tell me / how much / how many / any / what is / what are"`  
-German example: `"wo / sag mir / wie viel / wie viele / irgendwelche / was ist / was sind"`
-
-### `disambiguationHints()` (optional)
-
-This section is for edge cases where the AI repeatedly misclassifies a particular phrase. Only add entries here if you find real problems during testing.
-
-Each hint should follow this pattern (one per line):
-
-```
-- "phrase in your language" → action_name
+```bash
+./gradlew app:test --tests "elite.intel.i18n.*" --tests "elite.intel.ai.brain.vega.prompt.*"
 ```
 
-If you have nothing to add, you can leave the section returning `null` or remove it entirely.
+Then the live routing suite for your language. It sends natural sentences through the real pipeline and checks which
+action comes out. Nothing is pressed in the game.
 
----
-
-## 4 - InputNormalizerRules (Java file)
-
-**File:** `…/XX/GermanInputNormalizerRules.java`
-
-This file is a list of **synonym substitutions
-** - it maps alternative phrases to a single canonical form before the AI ever sees the input.
-
-Think of it as a find-and-replace list that runs on every utterance.
-
-Each entry looks like this:
-
-```
-m.put("what the player says", "canonical form");
+```bash
+./gradlew localIntegrationTest --tests "elite.intel.junit.prompt.NaturalSpeechIntegrationTestXX"
 ```
 
-Left side = what the player might actually say  
-Right side = the standardized phrase it becomes
+Before you run it:
 
-**When to add something here instead of the aliases file:**
+1. Start the app at least once with the game, so that it has session data. The suite works on a copy of your data and
+   changes nothing in it.
+2. Have a model configured in the app. With `gemma-4-e4b` on this computer's LM Studio, the suite starts and stops it
+   itself. Start any other local model yourself. A cloud model is billed.
 
-- When two phrases mean *exactly* the same thing and you want to collapse them into one canonical form
-- When a phrase is a well-known colloquial synonym that the AI might not handle reliably on its own
+A failure names the action expected and the one chosen:
 
-**Critical ordering rule:**  
-Longer phrases must come *before* shorter ones.  
-If you put `"jump"` before
-`"how many jumps"`, the word "jump" inside "how many jumps" will be replaced first, corrupting the longer phrase.  
-Always add more specific (longer) entries above more general (shorter) ones.
-
-**For morphologically rich languages (Russian, Ukrainian, German):**  
-Simple left-to-right replacement does not know about word endings or inflections.  
-Only add standalone phrases you are certain cannot appear as part of another word.  
-When in doubt, add the synonym to the aliases file instead.
-
----
-
-## 5 - AiActionAliases (Java file)
-
-**File:** `…/XX/GermanAiActionAliases.java`
-
-This small file defines two things, and both exist only for sleep mode - the state where the app ignores everything it hears.
-
-### Wake-up phrases (`wakeBypassPhrases`)
-
-The exact words a player says to wake the assistant from sleep mode. These must be an exact, complete match - nothing added before or after.
-
-Example (Russian): `"проснись"`, `"слушай"`, `"слушай меня"`, `"активируйся"`
-
-Keep the list short - 2-4 phrases is plenty.
-
-### Listen-prefix phrases (`listenBypassPrefixes`)
-
-These are words the player can put at the start of a command to signal that what follows is a live instruction - not small talk.
-
-Example (English): `"listen up"`, `"listen"`
-Example (Russian): `"слушай меня"`, `"слушай"`
-
-If the player says `"listen, open the galaxy map"`, the word `"listen"` is stripped and
-`"open the galaxy map"` is sent to the AI.
-
-Put longer phrases in both sets - the code sorts by length and tries the longest first, so
-`"слушай меня открой карту"` is not first reduced by the shorter `"слушай"` and left with a stray `"меня"`.
-
----
-
-## 6 - Integration test
-
-**File:** `app/src/test/java/elite/intel/junit/prompt/NaturalSpeechIntegrationTestXX.java`
-(where `XX` is your language code - e.g. `FR`, `DE`, `RU`)
-
-This test is the final quality check. It sends each voice phrase to the AI and verifies that it triggers the correct game action.
-**If a test group passes, that group of phrases is production-ready.**
-
-The English test (
-`NaturalSpeechIntegrationTestEN.java`) is the reference. Language tests mirror its structure exactly - same section headings, same order numbers - but with your language's phrases instead of English ones.
-
-### What the test file looks like
-
-Each test group has two parts. Here is a simplified example from English:
-
-```
-// The test - do not change this part
-void jumpToHyperspace(String input) throws InterruptedException {
-    assertRouted(input, JumpToHyperspaceCommand.ID);   ← do not touch
-}
-
-// The phrases - this is what YOU fill in with your language
-static Stream<String> jumpToHyperspace() {
-    return Stream.of("jump to hyperspace", "jump", "lets go");
-}
-```
-
-Your job: replace the English phrases inside `Stream.of(...)` with equivalent natural phrases in your language.
-
-**Leave everything else exactly as-is:**
-
-- The method names (`jumpToHyperspace`, `deployHardpoints`, etc.)
-- The action constants (`JumpToHyperspaceCommand.ID`, `DeployHardpointsCommand.ID`, etc.)
-- All the surrounding code structure
-
-### Requirements before running
-
-1. The app has been started at least once with the game running (so session data exists)
-2. A local LLM is installed and running
-3. The language is set to your language in the app settings
-
-### How to run
-
-The test class is tagged
-`local-integration`. Run it through your IDE by right-clicking the class and choosing "Run", or via the command line with:
-
-```
-./gradlew app:test --tests "elite.intel.junit.prompt.NaturalSpeechIntegrationTestFR" -Plocal
-```
-
-The full suite takes roughly 2-3 minutes depending on LLM speed.
-
-### If the LLM is slow
-
-At the top of the test file there is a line:
-
-```
-private static final int LLM_WAIT_MS = 8000;
-```
-
-This is how long the test waits for a response before declaring failure. If your LLM takes longer, increase this number (it is in milliseconds - 8000 = 8 seconds).
-
-### Interpreting results
-
-- **Green (pass):** The phrase correctly triggered the expected action. Done.
-- **Red (fail):** The phrase routed to the wrong action, or no action was returned in time.
-
-When a test fails, the error message shows what action was expected and what was actually returned. Use this to decide where to fix things:
-
-| What happened | Where to fix it |
+| What happened | What to do |
 |---|---|
-| The AI returned a wrong but close action | Add a disambiguation hint in `PromptRules.disambiguationHints()` |
-| The phrase contains a colloquial shorthand the AI misses | Add it to the aliases file (`ai_action_aliases_XX.properties`) |
-| The phrase is a predictable variation of a canonical form | Add it to `InputNormalizerRules` as a synonym substitution |
-| The LLM timed out | Increase `LLM_WAIT_MS` or check that the LLM process is running |
+| The action was never offered to the model | Add a phrase closer in meaning to its aliases |
+| A similar action was chosen | Make the two actions' phrases more distinct. Often the wrong one has a phrase that is too general |
+| Speech recognition writes a word wrong every time | Add it to `buildPhoneticMap()` |
+| The turn timed out | Check that the model is running |
 
-### Tip
-
-Start with the groups that cover the most important commands for your language (navigation, combat, speed). Do not aim for 100% before submitting - a partial localization with tested, passing phrases is more valuable than an untested one that covers everything.
-
----
-
-## What you must never change
-
-- The part before `=` in any `.properties` file (these are internal keys)
-- Action names inside `{...}` templates
-- The `package` line at the top of any `.java` file
-- The method names (`languageName`, `queryStarterExamples`, etc.)
-- The surrounding Java syntax (`return`, `Set.of(`, `m.put(`, `;`, etc.) - only edit the quoted text inside
+The test sentences should **not** be copied from the aliases file. The suite is there to show that VEGA understands
+what she was not taught word for word.
 
 ---
 
-## Quick checklist before submitting
+## Adding a language
 
-- [ ] Run Unit Test class in app/src/test/java/elite/intel/junit/prompt/
-- [ ] All phrases in the aliases file are natural to a native speaker
-- [ ] No key (left side) has been changed in any properties file
-- [ ] Longer phrases come before shorter ones in the InputNormalizerRules file
-- [ ] `languageName()` is still in English
-- [ ] No `{placeholder}` has been removed or altered
-- [ ] Wake-up phrases match what a player would actually say in your language
+Adding the constant to `Language` makes most of the work visible: exhaustive switches stop compiling, and the i18n tests
+derive their languages from the enum. **The places marked "silent" do neither.** They fall back to English and nothing
+fails.
+
+1. **`Language`**: the constant with its English and native names, `Language.of(Locale)`, and `isGameLocalized()` if the
+   game has a client in it.
+2. **Text**: the six bundles above, and `language.<name>` in every `gui*.properties`.
+3. **`ai.brain.i18n.<code>`**: the two Java files above.
+4. **Switches the compiler finds**: `AiActionAliasTextProvider`, `ResponseTextProvider`, `EventsTextProvider`,
+   `MultiLingualTextProvider`, `LocalizedNumbers`, `AiActionLocalizations`, `InputNormalizerLocalizations`,
+   `NumberWords`, `ParakeetSTTImpl`, `GoogleVoiceProvider`, `FrameShiftLink`, `PhraseCorrectionSuggestionDialog`,
+   `StringUtls.localizedSpeechLanguageName`, `TtsFillerRules`, `SupertonicTextNormalizer`, `SpokenAbbreviations`.
+5. **Silent**:
+    - `SupertonicTTS.supertonicLangCode`: without it the local voice reads the language as English.
+    - `SupertonicTextNormalizer.LETTER_NAMES`, how letters are said, and `ELITE_RANK_NUMBER`, the word for Elite.
+    - `SpokenAbbreviations`: `SCALES` and `UNIT_WORDS` (a missing entry fails at runtime), `CREDITS` and
+      `DOTTED_SCALES`.
+    - `GoogleVoiceProvider.CHIRP3_HD_LANGUAGES`, if Google has those voices.
+    - `NameColumns` and `FuzzySearch.subSystemLabelColumn`: the database columns.
+    - `StringUtls.pluralSuffix`, if the language has more than two forms.
+    - `SpokenNumbers`: number words for a spoken search radius, with their inflected forms.
+    - `LanguagePage` and `LanguagePanel`: the buttons and the list the commander picks from.
+6. **Database**: a new migration in the current band that adds `material_names.name_xx`, `commodities.commodity_xx` and
+   `sub_system.label_xx`, and fills them. Every material needs a name. A rare good with a proper name may stay empty: it
+   falls back to English.
+7. **Phone app**: `values-<code>/strings.xml`, `AppLanguage.kt` and `AppStringsTest`.
+8. **Tests**: `NaturalSpeechIntegrationTestXX`, mirroring the English one, and a line for the language in the tests that
+   list languages by hand. Search `app/src/test` for `Language.UK` to find them.
+9. **Docs**: this guide, `README.md`, `docs/FIRST_RUN_WIZARD.md` and, for the language codes FrameShift may send,
+   `docs/integration/FrameShiftIntegration.md`.
+
+Check first that all three engines cover the language: Parakeet for speech recognition, Supertonic for the voice, and
+the multilingual-e5 embedding model for matching phrases. And find someone who speaks it: a translation nobody on the
+team can read needs a native speaker to test it in the game before it ships.

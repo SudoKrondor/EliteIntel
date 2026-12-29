@@ -83,6 +83,8 @@ class HardpointsReflexTest {
             "FR, points d'emport",
             "RU, хардпойнты",
             "UK, хардпойнти",
+            "PL, hardpointy",
+            "PL, uzbrojenie",
     })
     void everyLocaleDeploysOnItsOwnBareNoun(Language language, String utterance) {
         SystemSession.getInstance().setLanguage(language);

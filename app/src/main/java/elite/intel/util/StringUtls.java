@@ -194,6 +194,7 @@ public class StringUtls {
     public static String pluralSuffix(Language lang, int count) {
         return switch (lang) {
             case RU, UK -> ruPlural(count);
+            case PL -> plPlural(count);
             default -> count == 1 ? ".one" : ".many";
         };
     }
@@ -207,11 +208,23 @@ public class StringUtls {
         return ".many";
     }
 
+    /**
+     * WHY apart from {@link #ruPlural}: in Polish only 1 itself is singular. 21 and 101 take the ".many" form
+     * ("21 skoków"), where Russian and Ukrainian say them like 1.
+     */
+    private static String plPlural(int count) {
+        if (count == 1) return ".one";
+        int mod100 = count % 100;
+        int mod10 = count % 10;
+        return mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? ".few" : ".many";
+    }
+
     public static String localizedSpeechLanguageName(Language language) {
         String key = switch (language) {
             case EN -> "language.english";
             case RU -> "language.russian";
             case UK -> "language.ukrainian";
+            case PL -> "language.polish";
             case DE -> "language.german";
             case FR -> "language.french";
             case ES -> "language.spanish";

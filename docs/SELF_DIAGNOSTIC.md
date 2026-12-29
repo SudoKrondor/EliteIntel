@@ -55,7 +55,7 @@ They run in dependency order. When a check fails, the ones that depend on it are
 
 ### 1. AI model (built in phase 1)
 
-Code: `elite.intel.ai.brain.health` (`AiServiceCheck`, `AiServiceHealth`, `AiServiceVerdict`, `AiServiceReport`). Templates: `query.selfDiagnostic.*` in `responses*.properties`, in all nine languages.
+Code: `elite.intel.ai.brain.health` (`AiServiceCheck`, `AiServiceHealth`, `AiServiceVerdict`, `AiServiceReport`). Templates: `query.selfDiagnostic.*` in `responses*.properties`, in every app language.
 
 | Situation | How we know | Spoken (English) |
 |---|---|---|

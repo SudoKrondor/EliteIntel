@@ -109,6 +109,8 @@ class DisplayNumeralsTest {
                 DisplayNumerals.digits("одна тысяча двести двадцать четыре тонны", Language.RU));
         assertEquals(expected(Language.UK, "тонни"),
                 DisplayNumerals.digits("одна тисяча двісті двадцять чотири тонни", Language.UK));
+        assertEquals(expected(Language.PL, "tony"),
+                DisplayNumerals.digits("tysiąc dwieście dwadzieścia cztery tony", Language.PL));
         assertEquals(expected(Language.FR, "tonnes"),
                 DisplayNumerals.digits("mille deux cent vingt-quatre tonnes", Language.FR));
         assertEquals(expected(Language.IT, "tonnellate"),

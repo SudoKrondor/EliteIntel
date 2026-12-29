@@ -55,7 +55,7 @@ public final class MobileHudDemoServer {
     };
 
     /** Elite Intel's languages, as the welcome names them. */
-    private static final List<String> LANGUAGES = List.of("EN", "RU", "UK", "DE", "FR", "ES", "PT", "PTBZ", "IT");
+    private static final List<String> LANGUAGES = List.of("EN", "RU", "UK", "DE", "FR", "ES", "PT", "PTBZ", "IT", "PL");
 
     private MobileHudDemoServer() {
     }

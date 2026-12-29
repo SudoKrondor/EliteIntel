@@ -1,5 +1,6 @@
 package elite.intel.ai.mouth.supertonic;
 
+import elite.intel.gameapi.i18n.EventsTextProvider;
 import elite.intel.i18n.Language;
 import elite.intel.util.StringUtls;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SupertonicTextNormalizerTest {
 
@@ -47,6 +49,7 @@ class SupertonicTextNormalizerTest {
         assertEquals("mark um, mark dois", SupertonicTextNormalizer.normalize("MK I, MK II", Language.PTBZ));
         assertEquals("марк один, марк два", SupertonicTextNormalizer.normalize("MK I, MK II", Language.RU));
         assertEquals("марк один, марк два", SupertonicTextNormalizer.normalize("MK I, MK II", Language.UK));
+        assertEquals("mark jeden, mark dwa", SupertonicTextNormalizer.normalize("MK I, MK II", Language.PL));
     }
 
     @Test
@@ -99,6 +102,7 @@ class SupertonicTextNormalizerTest {
         assertEquals("Elite um, Elite dois", SupertonicTextNormalizer.normalize("Elite I, Elite II", Language.PTBZ));
         assertEquals("Элита один, Элита два", SupertonicTextNormalizer.normalize("Элита I, Элита II", Language.RU));
         assertEquals("Еліта один, Еліта два", SupertonicTextNormalizer.normalize("Еліта I, Еліта II", Language.UK));
+        assertEquals("Elita jeden, Elita dwa", SupertonicTextNormalizer.normalize("Elita I, Elita II", Language.PL));
     }
 
     @Test
@@ -491,6 +495,10 @@ class SupertonicTextNormalizerTest {
                 Arguments.of(Language.RU, "6,7 миллиона кредитов", "шесть миллионов семьсот тысяч кредитов"),
                 Arguments.of(Language.RU, "15 тыс. кредитов", "пятнадцать тысяч кредитов"),
                 Arguments.of(Language.UK, "6,7 млн кредитів", "шість мільйонів сімсот тисяч кредитів"),
+                Arguments.of(Language.PL, "6,7 mln kredytów", "sześć milionów siedemset tysięcy kredytów"),
+                Arguments.of(Language.PL, "15 tys. kredytów", "piętnaście tysięcy kredytów"),
+                Arguments.of(Language.PL, "1,2 mld kredytów", "miliard dwieście milionów kredytów"),
+                Arguments.of(Language.PL, "6,7 M kredytów", "sześć milionów siedemset tysięcy kredytów"),
                 Arguments.of(Language.EN, "You have 6.7M credits.",
                         "You have six million seven hundred thousand credits."),
                 Arguments.of(Language.EN, "You have 6.7m credits.",
@@ -534,6 +542,12 @@ class SupertonicTextNormalizerTest {
                 Arguments.of(Language.RU, "5 ly", "пять световых лет"),
                 Arguments.of(Language.RU, "2,5 км", "две целых пять десятых километра"),
                 Arguments.of(Language.UK, "3 км", "три кілометри"),
+                Arguments.of(Language.PL, "1 km", "jeden kilometr"),
+                Arguments.of(Language.PL, "2 Ls", "dwie sekundy świetlne"),
+                Arguments.of(Language.PL, "5 ly", "pięć lat świetlnych"),
+                Arguments.of(Language.PL, "21 km", "dwadzieścia jeden kilometrów"),
+                Arguments.of(Language.PL, "22 km", "dwadzieścia dwa kilometry"),
+                Arguments.of(Language.PL, "2,5 km", "dwa przecinek pięć kilometra"),
                 Arguments.of(Language.DE, "1 km", "ein Kilometer"),
                 Arguments.of(Language.DE, "1 Ls", "eine Lichtsekunde"),
                 Arguments.of(Language.ES, "1 km", "un kilómetro"),
@@ -541,6 +555,24 @@ class SupertonicTextNormalizerTest {
                 Arguments.of(Language.FR, "21 Ls", "vingt-et-une secondes lumière"),
                 Arguments.of(Language.IT, "300 m", "tre cento metri"),
                 Arguments.of(Language.PTBZ, "2 km", "dois quilômetros"));
+    }
+
+    @Test
+    void readsThousandsGroupedWithANonBreakingSpaceAsOneNumber() {
+        assertEquals("tysiąc dwieście trzydzieści cztery sekundy świetlne",
+                SupertonicTextNormalizer.normalize("1\u00A0234 ls", Language.PL));
+        assertEquals("одна тысяча двести тридцать четыре световые секунды",
+                SupertonicTextNormalizer.normalize("1\u00A0234 ls", Language.RU));
+        assertEquals("un million deux cent trente-quatre mille cinq cent soixante-sept",
+                SupertonicTextNormalizer.normalize("1\u202F234\u202F567", Language.FR));
+    }
+
+    @Test
+    void saysThousandsInABrazilianSentenceAsThousands() {
+        String sentence = EventsTextProvider.getText(
+                Language.PTBZ, "event.refuel.arrivedAtStop", "Sol", 1234);
+        String spoken = SupertonicTextNormalizer.normalize(sentence, Language.PTBZ);
+        assertTrue(spoken.contains("mil duzentos e trinta e quatro"), spoken);
     }
 
     @Test

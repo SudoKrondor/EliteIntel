@@ -5,6 +5,7 @@ import elite.intel.ai.brain.i18n.en.EnglishInputNormalizerRules;
 import elite.intel.ai.brain.i18n.es.SpanishInputNormalizerRules;
 import elite.intel.ai.brain.i18n.fr.FrenchInputNormalizerRules;
 import elite.intel.ai.brain.i18n.it.ItalianInputNormalizerRules;
+import elite.intel.ai.brain.i18n.pl.PolishInputNormalizerRules;
 import elite.intel.ai.brain.i18n.pt.PortugueseInputNormalizerRules;
 import elite.intel.ai.brain.i18n.ptbz.BrazilianPortugueseInputNormalizerRules;
 import elite.intel.ai.brain.i18n.ru.RussianInputNormalizerRules;
@@ -55,6 +56,7 @@ public final class InputNormalizerLocalizations {
             case EN -> new EnglishInputNormalizerRules();
             case RU -> new RussianInputNormalizerRules();
             case UK -> new UkrainianInputNormalizerRules();
+            case PL -> new PolishInputNormalizerRules();
             case DE -> new GermanInputNormalizerRules();
             case FR -> new FrenchInputNormalizerRules();
             case ES -> new SpanishInputNormalizerRules();

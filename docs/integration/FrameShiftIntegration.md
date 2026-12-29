@@ -163,7 +163,7 @@ Elite Intel speaks `text` word for word, in the active ship's voice, through its
 and nothing rewords or translates it. On foot or in an SRV it is heard the way VEGA's own speech is: through the
 transmission effect when the user has turned it on for VEGA away from the ship.
 
-- `lang` is the language `text` is written in: `en`, `ru`, `uk`, `de`, `fr`, `es`, `pt`, `pt-BR` or `it`, exactly as
+- `lang` is the language `text` is written in: `en`, `ru`, `uk`, `de`, `fr`, `es`, `pt`, `pt-BR`, `it` or `pl` (from V2.1), exactly as
   written. Elite Intel reads the line in that language whatever the user's own is. Without `lang` it reads it
   in the user's language. The Google voice reads every line in the user's language, `lang` or not.
 - Without `critical`, or with `false`, the line is ordinary system speech: the user's voice can interrupt it.
@@ -296,7 +296,7 @@ alias phrases match. Display names travel beside them. System, station and engin
 names the user chose (builds, routes) are their own text: neither is translated. Elite Intel translates nothing
 FrameShift sends.
 
-Italian, Ukrainian and European Portuguese users run a game client in one of the six, usually English (Russian for
+Italian, Ukrainian, Polish and European Portuguese users run a game client in one of the six, usually English (Russian for
 some Ukrainian players), so they get the client's names, exactly as for the names Elite Intel learns from the
 journal (`NameColumns`).
 

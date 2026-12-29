@@ -45,7 +45,7 @@ final class SupertonicTextNormalizer {
             + "|(?iu:mark|марк)\\s+(" + ROMAN_II_TO_V + "))" + WORD_END);
     // WHY I needs no lower case word after it: "you are Elite I can help" is the pronoun, not the rank.
     private static final Pattern ELITE_RANK_NUMBER = Pattern.compile(
-            WORD_START + "((?iu:elite|élite|элита|еліта)\\s+)"
+            WORD_START + "((?iu:elite|élite|elita|элита|еліта)\\s+)"
                     + "(" + ROMAN_II_TO_V + "|I(?!\\s+\\p{Ll}))" + WORD_END);
     // "°C", or "ºC" (the ordinal sign Spanish and Portuguese keyboards offer for it), with or without a space.
     private static final Pattern DEGREES_CELSIUS = Pattern.compile("\\s?[°º]\\s?C(?![\\p{L}\\p{N}])");
@@ -108,6 +108,9 @@ final class SupertonicTextNormalizer {
     private static final Pattern GROUPED_NUMBER = Pattern.compile(
             "(?<![\\p{L}\\p{N}.,])([-−]?\\d{1,3})((?:([.,])\\d{3})(?:\\3\\d{3})*)(?:(?!\\3)[.,](\\d+))?"
                     + "(?![\\p{L}\\p{N}]|[.,]\\d)");
+    // The space French, Russian, Ukrainian and Polish group thousands with, as MessageFormat writes it. An ordinary
+    // space is left alone: two numbers may stand side by side.
+    private static final Pattern GROUPING_SPACE = Pattern.compile("(?<=\\d)[\\u00A0\\u202F](?=\\d{3}(?!\\d))");
     // An Elite procedural name's tail, "XO-R b19-3" or "AA-A h0": spelled whole, so no letter is left bare.
     private static final Pattern SECTOR_CODE = Pattern.compile(
             "(?<![\\p{L}\\p{N}])([A-Z]{2})-([A-Z])\\s+([a-h])(\\d+)((?:-\\d+)?)(?![\\p{L}\\p{N}])");
@@ -145,13 +148,17 @@ final class SupertonicTextNormalizer {
             Language.RU, List.of("а", "бэ", "цэ", "дэ", "е", "эф", "гэ", "ха", "и", "йот", "ка", "эль",
                     "эм", "эн", "о", "пэ", "ку", "эр", "эс", "тэ", "у", "вэ", "дубль-вэ", "икс", "игрек", "зэт"),
             Language.UK, List.of("а", "бе", "це", "де", "е", "еф", "ге", "ха", "і", "йот", "ка", "ель",
-                    "ем", "ен", "о", "пе", "ку", "ер", "ес", "те", "у", "ве", "дубль-ве", "ікс", "ігрек", "зет"));
+                    "ем", "ен", "о", "пе", "ку", "ер", "ес", "те", "у", "ве", "дубль-ве", "ікс", "ігрек", "зет"),
+            Language.PL, List.of("a", "be", "ce", "de", "e", "ef", "gie", "ha", "i", "jot", "ka", "el",
+                    "em", "en", "o", "pe", "ku", "er", "es", "te", "u", "fał", "wu", "iks", "igrek", "zet"));
 
     private SupertonicTextNormalizer() {
     }
 
     static String normalize(String text, Language language) {
-        String withDegrees = degreesInWords(text, language);
+        // WHY before everything: "1 234 ls" was read as "one, two hundred thirty-four light seconds".
+        String withWholeNumbers = GROUPING_SPACE.matcher(text).replaceAll("");
+        String withDegrees = degreesInWords(withWholeNumbers, language);
         String withUnits = language == Language.IT ? italianUnitsInWords(withDegrees) : withDegrees;
         // WHY first: left as Roman numerals the acronym pass spells them ("eye eye eye"). As digits, the
         // whole-number pass below says them in the voice's language.
@@ -200,7 +207,7 @@ final class SupertonicTextNormalizer {
     }
 
     /**
-     * WHY these words: each is said the same whatever the number. Russian and Ukrainian name the scale ("по
+     * WHY these words: each is said the same whatever the number. Russian, Ukrainian and Polish name the scale ("по
      * Цельсию") because their word for degrees changes with the number before it.
      */
     private static String celsius(Language language) {
@@ -213,6 +220,7 @@ final class SupertonicTextNormalizer {
             case PT, PTBZ -> "graus Celsius";
             case RU -> "по Цельсию";
             case UK -> "за Цельсієм";
+            case PL -> "w skali Celsjusza";
         };
     }
 
@@ -354,7 +362,7 @@ final class SupertonicTextNormalizer {
 
     private static String markWord(Language language) {
         return switch (language) {
-            case EN, FR, ES, IT, PT, PTBZ -> "mark";
+            case EN, FR, ES, IT, PT, PTBZ, PL -> "mark";
             case DE -> "Mark";
             case RU, UK -> "марк";
         };
@@ -487,6 +495,7 @@ final class SupertonicTextNormalizer {
             case PT, PTBZ -> "hífen";
             case RU -> "дефис";
             case UK -> "дефіс";
+            case PL -> "kreska";
         };
     }
 

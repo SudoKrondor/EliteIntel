@@ -142,7 +142,7 @@ their safety.
   The Android app moves the whole frame a few points every few minutes, draws the static frame dimmer than the data,
   and keeps the background true black (see [OLED burn-in](../MOBILE_HUD.md#oled-burn-in)).
 - **The PC's language.** Use `hud.welcome`'s `language` for your own words, not the phone's, so the phone and the PC
-  agree. The cards already arrive in it. The Android app's own strings, in all nine languages, are in
+  agree. The cards already arrive in it. The Android app's own strings, in every language of Elite Intel's, are in
   `android/app/src/main/res/values-*/strings.xml`, GPL-3.0 licensed. Keep European (`PT`) and Brazilian (`PTBZ`)
   Portuguese apart.
 - **Say why the link is down.** The table in [Signal lost, and why](../MOBILE_HUD.md#signal-lost-and-why) and the

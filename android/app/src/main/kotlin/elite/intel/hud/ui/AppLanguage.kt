@@ -31,6 +31,7 @@ object AppLanguage {
         "IT" -> Locale.forLanguageTag("it")
         "RU" -> Locale.forLanguageTag("ru")
         "UK" -> Locale.forLanguageTag("uk")
+        "PL" -> Locale.forLanguageTag("pl")
         // WHY two: Elite Intel treats them as two languages, with their own words ("telemóvel", "celular").
         "PT" -> Locale.forLanguageTag("pt-PT")
         "PTBZ" -> Locale.forLanguageTag("pt-BR")

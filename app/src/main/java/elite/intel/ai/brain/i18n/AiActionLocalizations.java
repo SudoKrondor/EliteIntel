@@ -6,6 +6,7 @@ import elite.intel.ai.brain.i18n.en.EnglishAiActionAliases;
 import elite.intel.ai.brain.i18n.es.SpanishAiActionAliases;
 import elite.intel.ai.brain.i18n.fr.FrenchAiActionAliases;
 import elite.intel.ai.brain.i18n.it.ItalianAiActionAliases;
+import elite.intel.ai.brain.i18n.pl.PolishAiActionAliases;
 import elite.intel.ai.brain.i18n.pt.PortugueseAiActionAliases;
 import elite.intel.ai.brain.i18n.ptbz.BrazilianPortugueseAiActionAliases;
 import elite.intel.ai.brain.i18n.ru.RussianAiActionAliases;
@@ -27,6 +28,7 @@ public final class AiActionLocalizations {
             case EN -> new EnglishAiActionAliases();
             case RU -> new RussianAiActionAliases();
             case UK -> new UkrainianAiActionAliases();
+            case PL -> new PolishAiActionAliases();
             case DE -> new GermanAiActionAliases();
             case FR -> new FrenchAiActionAliases();
             case ES -> new SpanishAiActionAliases();
