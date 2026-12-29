@@ -2,8 +2,8 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
@@ -68,7 +68,7 @@ public class TouchdownEventSubscriber {
             if (atPointOfInterest && playerSession.markPointOfInterestAnnounced(event.getBodyId(), pointOfInterest)) {
                 VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), "Confirm touchdown. State the point of interest we have landed at.");
             } else {
-                EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.touchdown"));
+                Announcer.critical(CrewStation.NAVIGATION, localizedEvent("event.touchdown"));
             }
         });
     }

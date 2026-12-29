@@ -5,8 +5,10 @@ import com.ibm.icu.util.ULocale;
 import elite.intel.i18n.Language;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
@@ -75,6 +77,21 @@ public final class NumberWords {
         synchronized (speller) {
             return clean(speller.format(value));
         }
+    }
+
+    /**
+     * Every way a whole number is spelled in {@code language}: each case and gender its cardinal numbers have.
+     */
+    public static Set<String> spellings(long value, Language language) {
+        RuleBasedNumberFormat speller = spellerFor(language);
+        Set<String> spellings = new HashSet<>();
+        synchronized (speller) {
+            for (String ruleSet : speller.getRuleSetNames()) {
+                if (ruleSet.startsWith("%spellout-cardinal")) spellings.add(clean(speller.format(value, ruleSet)));
+            }
+        }
+        spellings.add(of(value, language));
+        return spellings;
     }
 
     /**

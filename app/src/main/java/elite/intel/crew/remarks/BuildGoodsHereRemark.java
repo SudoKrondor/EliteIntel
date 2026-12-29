@@ -1,7 +1,7 @@
 package elite.intel.crew.remarks;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.Crew;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
@@ -66,7 +66,7 @@ public class BuildGoodsHereRemark {
         Optional<String> line = line(names(here), names(elsewhere));
         if (line.isEmpty()) return;
         saidFor.set(shop.get().marketId());
-        EventNarrator.say(CrewStation.LOGISTICS, line.get());
+        Announcer.say(CrewStation.LOGISTICS, line.get());
     }
 
     /** The line to say, or empty when this market has nothing the build still needs. */

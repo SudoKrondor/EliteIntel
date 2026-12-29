@@ -1,8 +1,9 @@
 package elite.intel.gameapi.journal;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.subscribers.events.AiVoxResponseEvent;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
 import elite.intel.eventbus.GameEventBus;
@@ -130,7 +131,7 @@ public class MissingMissionMonitor implements Runnable, ManagedService {
             List<MissionAcceptedEvent> missingMissions = scanner.scanForPendingAcceptedEvents(filtered);
             for (MissionAcceptedEvent mission : missingMissions) {
                 if (AnnouncementManager.getInstance().allows(Announcement.MISSIONS)) {
-                    GameEventBus.publish(new AiVoxResponseEvent(
+                    Announcer.say(CrewStation.VEGA,
                             localizedSpeech(
                                     "speech.warning.uncataloguedMissionDetected",
                                     PlayerSession.getInstance().getVariablePlayerName(),
@@ -138,7 +139,7 @@ public class MissingMissionMonitor implements Runnable, ManagedService {
                                     // say out loud. MissionTitle prefers the game's own localised name.
                                     MissionTitle.of(mission.getName(), mission.getLocalisedName())
                             )
-                    ));
+                    );
                 }
                 missionManager.save(new MissionDto(mission));
             }

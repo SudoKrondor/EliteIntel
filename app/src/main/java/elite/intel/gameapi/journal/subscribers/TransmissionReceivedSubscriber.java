@@ -3,10 +3,10 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.brain.vega.prompt.VoiceCues;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.ai.mouth.RadioVoicing;
 import elite.intel.ai.mouth.subscribers.events.RadioTransmissionEvent;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.CargoHoldManager;
@@ -53,7 +53,7 @@ public class TransmissionReceivedSubscriber {
 
             if (event.isPirateMessage() && haveCargo && !isRadioOn) {
                 if (AnnouncementManager.getInstance().allows(Announcement.PIRATE_ALERT)) {
-                    EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.pirate.alert"));
+                    Announcer.critical(CrewStation.TACTICAL, localizedEvent("event.pirate.alert"));
                 }
                 return;
             }

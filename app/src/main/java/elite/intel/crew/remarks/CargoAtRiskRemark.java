@@ -1,7 +1,7 @@
 package elite.intel.crew.remarks;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.Crew;
 import elite.intel.crew.CrewStation;
 import elite.intel.gameapi.gamestate.dtos.GameEvents;
@@ -36,7 +36,7 @@ public class CargoAtRiskRemark {
             int lostToday = lostToday(EdsmApiClient.searchDeaths(system));
             if (!warns(lostToday, tradeableCargo())) return;
             if (!stillIn(system, PlayerSession.getInstance().currentStarSystem())) return;
-            EventNarrator.say(CrewStation.TACTICAL, localizedEvent("event.crew.cargoAtRisk", formatCountForSpeech(lostToday)));
+            Announcer.say(CrewStation.TACTICAL, localizedEvent("event.crew.cargoAtRisk", formatCountForSpeech(lostToday)));
         });
     }
 

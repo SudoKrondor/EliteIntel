@@ -21,6 +21,10 @@ import elite.intel.eventbus.GameEventBus;
  * its spoken output flows through here. System/diagnostic speech (journal read errors, etc.) is NOT routed
  * through here and keeps its own path.
  *
+ * <p>An announcement the commander can switch off reaches this class through
+ * {@link elite.intel.announcements.Announcer}, which may have it reworded first. What is said here directly is always
+ * said word for word: fuel, oxygen and health, refuel warnings, reminders, the neutron boost countdown.
+ *
  * <p>Whether the commander wants to hear a callout is not decided here: a caller whose line has a switch on the
  * Announcements page asks {@link elite.intel.db.managers.AnnouncementManager#allows} first.
  */

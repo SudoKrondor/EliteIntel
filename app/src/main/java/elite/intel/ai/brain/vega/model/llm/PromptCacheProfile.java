@@ -16,6 +16,11 @@ public enum PromptCacheProfile {
     /** Subscriber-prepared narration turn (its own lean prompt prefix). */
     NARRATION("vega-narration", 0.3),
     /**
+     * Saying one finished announcement in other words. The warmest profile, because variety is what it is for; the
+     * figures of the result are checked against the line afterwards.
+     */
+    REPHRASE("vega-rephrase", 0.4),
+    /**
      * Shortening one over-long completed memory record before it enters the replay window
      * ({@link elite.intel.ai.brain.vega.memory.OversizedMemoryCompressor}, whose only tool is {@code speak}).
      * Named for the tier it once served - mid-term to long-term summarisation - which went with the

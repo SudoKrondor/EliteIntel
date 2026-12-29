@@ -7,7 +7,8 @@ import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 import java.util.Optional;
 
 /**
- * The announcement switches from {@code 21000__announcement_switches.sql}: a row for each one the commander has moved.
+ * The announcement switches from {@code 21000__announcement_switches.sql}: a row for each one the commander has moved,
+ * and one for the wording option on the same page.
  * Callers go through {@link elite.intel.db.managers.AnnouncementManager}.
  */
 public interface AnnouncementSwitchDao {

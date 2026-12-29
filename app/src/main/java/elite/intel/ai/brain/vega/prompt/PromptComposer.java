@@ -118,6 +118,19 @@ public final class PromptComposer {
         return new ComposedPrompt(List.copyOf(messages), List.copyOf(systemTools), PromptCacheProfile.NARRATION);
     }
 
+    /**
+     * Assembles the prompt that has one finished announcement said in other words: no tools and no history, and a
+     * wording cue drawn afresh each time.
+     */
+    public ComposedPrompt composeRephrase(String line) {
+        String input = PromptXml.element("line", line) + "\n\n" + WordingCue.next()
+                + "\n\n" + systemPrompt.closingRephraseLanguageRule();
+        return new ComposedPrompt(
+                List.of(LlmMessage.of(LlmMessageRole.SYSTEM, systemPrompt.rephraseRules()),
+                        LlmMessage.of(LlmMessageRole.USER, input)),
+                List.of(), PromptCacheProfile.REPHRASE);
+    }
+
     /** Closes the event data with the language rule, so a foreign quote is never the final word before the reply. */
     private String buildNarrationInput(String currentInput) {
         String input = currentInput == null ? "" : currentInput;

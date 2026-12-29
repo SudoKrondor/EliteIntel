@@ -1,8 +1,8 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.MaterialNameDao;
 import elite.intel.db.managers.AnnouncementManager;
@@ -61,7 +61,7 @@ public class MaterialCollectedSubscriber {
                     ? pending.getFirst()
                     : localizedEventPlural(pending.size(), "event.material.batchCollected");
             pending.clear();
-            VegaRuntime.narrator(CrewStation.LOGISTICS).announce(announcement, false);
+            Announcer.announce(CrewStation.LOGISTICS, announcement, false);
         }
     }
 }

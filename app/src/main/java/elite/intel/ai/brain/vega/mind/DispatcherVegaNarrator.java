@@ -7,7 +7,9 @@ import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.brain.vega.speech.SpeechGateway;
 import elite.intel.crew.CrewStation;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * Production {@link VegaNarrator}: routes a subscriber's voicing request to the right owner - a
@@ -75,6 +77,13 @@ public final class DispatcherVegaNarrator implements VegaNarrator {
     public void announce(String phrase, boolean urgent) {
         if (runtimeGeneration.isActive()) {
             dispatcher.submitEventVerbatim(phrase, urgency(urgent), station);
+        }
+    }
+
+    @Override
+    public void rephrase(String phrase, List<String> names, boolean critical, Consumer<String> voice) {
+        if (runtimeGeneration.isActive()) {
+            dispatcher.submitEventRephrase(phrase, names, critical, voice, station);
         }
     }
 

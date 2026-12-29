@@ -141,7 +141,7 @@ public final class LmStudioHost implements ManagedService {
      * LocalLlmModelCheck#isBridge}) answers at a local address too, but relays to a model somewhere else: the app's own
      * LM Studio would only hold the graphics card while nothing asks it anything.
      */
-    static boolean brainIsLocal(SystemSession session) {
+    public static boolean brainIsLocal(SystemSession session) {
         return brainIsLocal(session.useLocalCommandLlm(), session.getLmStudioCommandModel());
     }
 

@@ -52,6 +52,7 @@ abstract class OpenAiCompatibleLlmAdapter implements LlmProviderAdapter {
             body.addProperty("temperature", request.profile().temperature());
         }
         body.add("messages", renderMessages(ToolCallIdNormalizer.forWire(request.messages())));
+        addRequestParameters(body);
         if (!request.tools().isEmpty()) {
             body.add("tools", renderTools(request.tools()));
             body.addProperty("tool_choice", toolChoice); // require a function call
@@ -64,6 +65,14 @@ abstract class OpenAiCompatibleLlmAdapter implements LlmProviderAdapter {
         // bodies to the provider; the default body.toString() would unicode-escape characters like '=' and
         // the apostrophe, bloating the body.
         return GsonFactory.getGson().toJson(body);
+    }
+
+    /**
+     * Adds endpoint-specific options every request needs, a plain-text one included. The default OpenAI-compatible
+     * body needs none.
+     */
+    protected void addRequestParameters(JsonObject body) {
+        // Default implementation intentionally leaves the shared wire shape unchanged.
     }
 
     /**

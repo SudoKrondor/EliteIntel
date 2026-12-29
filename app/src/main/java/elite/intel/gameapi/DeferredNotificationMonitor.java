@@ -1,11 +1,11 @@
 package elite.intel.gameapi;
 
-import elite.intel.ai.mouth.subscribers.events.MissionCriticalAnnouncementEvent;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.DeferredNotificationDao;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.DeferredNotificationManager;
-import elite.intel.eventbus.GameEventBus;
 import elite.intel.ui.controller.ManagedService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -75,7 +75,7 @@ public class DeferredNotificationMonitor implements Runnable, ManagedService {
     void speakDue() {
         for (DeferredNotificationDao.DeferredNotification notification : manager.get()) {
             if (AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) {
-                GameEventBus.publish(new MissionCriticalAnnouncementEvent(notification.getNotification()));
+                Announcer.critical(CrewStation.VEGA, notification.getNotification());
             }
             manager.delete(notification);
         }

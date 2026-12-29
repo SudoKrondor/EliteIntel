@@ -19,12 +19,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -223,6 +225,23 @@ public final class ThoughtDispatcher implements ManagedService {
         Thought thought = Thought.eventVerbatim(urgency, phrase, station, dependencies);
         VegaDiagnostics.debug(thought.trace(), "event", "verbatim");
         enqueue(ThoughtSource.EVENT, thought, urgency);
+    }
+
+    /**
+     * Accepts a finished phrase to be said in other words and queues a {@link RephraseThought} on the EVENT lane.
+     * {@code voice} gets the new wording, or the phrase as written once {@link VegaConfig#rephrasePatience()} is up.
+     */
+    public void submitEventRephrase(String phrase, List<String> names, boolean critical, Consumer<String> voice,
+                                    CrewStation station) {
+        if (phrase == null || phrase.isBlank()) {
+            return;
+        }
+        RephraseThought thought = new RephraseThought(
+                ThoughtContext.event(Urgency.NORMAL, phrase, phrase, null, station),
+                phrase, names, critical, voice, dependencies);
+        VegaDiagnostics.debug(thought.trace(), "event", "rephrase");
+        thought.speakAsWrittenAfter(VegaConfig.rephrasePatience());
+        enqueue(ThoughtSource.EVENT, thought, Urgency.NORMAL);
     }
 
     @Override

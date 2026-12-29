@@ -1,8 +1,8 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
@@ -93,7 +93,7 @@ public class ShipTargetedEventSubscriber {
                 if (existingScan != null && !existingScan.isEmpty()) return;
                 playerSession.putShipScan(identity.key(), identity.preimage());
             }
-            EventNarrator.critical(CrewStation.TACTICAL, info.toString());
+            Announcer.critical(CrewStation.TACTICAL, info.toString());
         }
     }
 

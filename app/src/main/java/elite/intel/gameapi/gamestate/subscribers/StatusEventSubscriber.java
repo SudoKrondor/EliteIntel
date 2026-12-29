@@ -3,6 +3,7 @@ package elite.intel.gameapi.gamestate.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.eventbus.GameEventBus;
@@ -50,7 +51,7 @@ public class StatusEventSubscriber {
                 && !legalState.equalsIgnoreCase(lastAnnouncedLegalState)) {
             if (AnnouncementManager.getInstance().allows(Announcement.CRIMES)) {
                 // The template is localized; the state itself is a raw English journal value and needs translating too.
-                EventNarrator.critical(CrewStation.TACTICAL, localizedEvent("event.status.legalStatus",
+                Announcer.critical(CrewStation.TACTICAL, localizedEvent("event.status.legalStatus",
                         Ranks.getLocalizedLegalStatus(legalState)));
             }
             // Remembered even when it was not spoken, so turning crimes back on does not announce old news.
@@ -88,7 +89,7 @@ public class StatusEventSubscriber {
 
         if (status.isGlideMode() && !glideAnnounced) {
             if (AnnouncementManager.getInstance().allows(Announcement.GLIDE)) {
-                EventNarrator.critical(localizedEvent("event.status.glideEngaged"));
+                Announcer.critical(CrewStation.VEGA, localizedEvent("event.status.glideEngaged"));
             }
             glideAnnounced = true;
         } else if (!status.isGlideMode() && glideAnnounced) {

@@ -23,6 +23,14 @@ public interface SystemPromptText {
     }
 
     /**
+     * The rules for saying one finished announcement in other words. The default is empty, for test doubles that do
+     * not care how one is reworded.
+     */
+    default String rephraseRules() {
+        return "";
+    }
+
+    /**
      * The line that closes a commander turn's system message, after the facts: the spoken-output language once
      * more. The default is empty, for test doubles that do not care which language is spoken.
      */
@@ -35,6 +43,14 @@ public interface SystemPromptText {
      * more. The default is empty, for test doubles that do not care which language is spoken.
      */
     default String closingNarrationLanguageRule() {
+        return "";
+    }
+
+    /**
+     * The line that closes a rephrasing turn's user message, after the announcement: the spoken-output language once
+     * more. The default is empty, for test doubles that do not care which language is spoken.
+     */
+    default String closingRephraseLanguageRule() {
         return "";
     }
 }

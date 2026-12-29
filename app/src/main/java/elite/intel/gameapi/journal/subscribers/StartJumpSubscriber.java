@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.GlobalSettingsManager;
@@ -50,20 +51,29 @@ public class StartJumpSubscriber {
                 PlayerSession playerSession = PlayerSession.getInstance();
                 playerSession.clearGenusPaymentAnnounced();
                 if (AnnouncementManager.getInstance().allows(Announcement.ROUTE) && sb.length() > 0) {
-                    String instructions = """
-                                    Notify User about the star system we are traveling to using this exact format.
-                                    Example: In route to <name>, <class> class star.
-                            
-                            Data may include traffic and fatalities.
-                            Traffic total,weekly and daily indicates number of ships traveled through this system. Deaths data indicates number of ships lost in this system.
-                            Example: Traffic: total X, weekly Y, daily Z. Deaths: total A, weekly B, daily C.
-                                - IF no traffic data is available, omit mentioning traffic info.
-                                - IF no deaths data is available, omit mentioning fatalities.
-                            """;
                     SleepNoThrow.sleep(3000);
-                    VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), instructions);
+                    VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(sb.toString(), narrationInstructions());
                 }
             }); // end virtual thread
         }
+    }
+
+    /**
+     * How the jump is to be worded: the set format, or freely while the commander has the wording varied. Kept well
+     * under the instructions' length limit, which would cut the format off the end.
+     */
+    static String narrationInstructions() {
+        return """
+                Notify User about the star system we are traveling to.
+                Data may include the system's name and star class, traffic and fatalities.
+                Traffic total, weekly and daily is the number of ships that traveled through this system.
+                Deaths total, weekly and daily is the number of ships lost in this system.
+                - IF no traffic data is available, omit mentioning traffic info.
+                - IF no deaths data is available, omit mentioning fatalities.
+                """ + Announcer.wordingOf("""
+                Use this exact format.
+                Example: In route to <name>, <class> class star.
+                Example: Traffic: total X, weekly Y, daily Z. Deaths: total A, weekly B, daily C.
+                """);
     }
 }

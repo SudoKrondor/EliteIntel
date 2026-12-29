@@ -13,6 +13,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 
 /**
  * Puts the digits back into a line the commander <em>reads</em>, after it was spelled out for the voice.
@@ -83,9 +84,15 @@ public final class DisplayNumerals {
      */
     private static final String CARDINAL_RULE_SETS = "%spellout-cardinal";
 
+    private static final String ITALIAN_ELIDED = "centottant";
+    private static final String ITALIAN_FULL = "centoottant";
+
+    private static final Pattern PERCENT = Pattern.compile("(?i)(?:per|pour|por) c(?:i?ento|ent)(?!\\p{L})");
+
     private static final long[] STEM_SEEDS = {
             -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-            20, 30, 40, 50, 60, 70, 80, 90, 100, 1_000, 1_000_000, 1_000_000_000L};
+            20, 30, 40, 50, 60, 70, 80, 90, 100, 101,
+            200, 300, 400, 500, 600, 700, 800, 900, 1_000, 1_000_000, 1_000_000_000L};
 
     private DisplayNumerals() {
     }
@@ -97,14 +104,17 @@ public final class DisplayNumerals {
         return digits(text, SystemSession.getInstance().getLanguage());
     }
 
-    static String digits(String text, Language language) {
+    /** The same for a line composed in {@code language}. */
+    public static String digits(String text, Language language) {
         if (text == null || text.length() < 3) return text;
         RuleBasedNumberFormat reader = readerFor(language);
+        String readable = withSpellersApostrophe(text, language);
         StringBuilder out = new StringBuilder(text.length());
         int index = 0;
         while (index < text.length()) {
-            Figure figure = startsAWord(text, index) && couldBeANumber(text, index, language)
-                    ? readFigureAt(text, index, reader)
+            Figure figure = startsAWord(readable, index) && couldBeANumber(readable, index, language)
+                    && !isPercentWord(readable, index)
+                    ? readFigureAt(readable, index, reader)
                     : null;
             if (figure == null) {
                 out.append(text.charAt(index++));
@@ -132,6 +142,20 @@ public final class DisplayNumerals {
     private static boolean startsAWord(String text, int index) {
         return Character.isLetter(text.charAt(index))            // digits keep whatever shape they came in
                 && (index == 0 || !Character.isLetter(text.charAt(index - 1)));
+    }
+
+    /**
+     * The text with the apostrophe the Ukrainian speller writes ("пʼять"), one character for one so positions still
+     * match: people and models type either of the other two, and the reader knows neither.
+     */
+    private static String withSpellersApostrophe(String text, Language language) {
+        return language == Language.UK ? text.replace('\'', '\u02BC').replace('\u2019', '\u02BC') : text;
+    }
+
+    /** "Cento" in "42 per cento" and "cent" in "42 pour cent" are half of the word for percent, not a hundred. */
+    private static boolean isPercentWord(String text, int start) {
+        int lead = text.lastIndexOf(' ', Math.max(0, start - 2)) + 1;
+        return lead < start && PERCENT.matcher(text).region(lead, text.length()).lookingAt();
     }
 
     /**
@@ -175,23 +199,45 @@ public final class DisplayNumerals {
         if (end > 0) stems.add(spelled.substring(0, end));
     }
 
+    /**
+     * The number starting at {@code start}, or null. One that runs on into the next word is read again up to that
+     * word: "двадцять одиниць" (twenty units) is first taken for twenty-one, because "одиниць" begins like "один".
+     */
     private static Figure readFigureAt(String text, int start, RuleBasedNumberFormat reader) {
-        ParsePosition position = new ParsePosition(start);
-        Number value;
-        synchronized (reader) {
-            value = reader.parse(text, position);
+        // WHY never past a digit: ICU reads "for 45.1" as forty and 45.1 more, and the line said 85.1 million.
+        String readable = text.substring(0, nextDigit(text, start));
+        while (true) {
+            // WHY: Italian drops a vowel in 180 to 189 ("centottanta"), and the reader knows only the full form.
+            String fromStart = readable.substring(start).replace(ITALIAN_ELIDED, ITALIAN_FULL);
+            ParsePosition position = new ParsePosition(0);
+            Number value;
+            synchronized (reader) {
+                value = reader.parse(fromStart, position);
+            }
+            int end = start + fromStart.substring(0, position.getIndex()).replace(ITALIAN_FULL, ITALIAN_ELIDED).length();
+            // ICU eats the space after the last word it read ("one point zero two " before "billion").
+            while (end > start && Character.isWhitespace(text.charAt(end - 1))) end--;
+            if (value == null || end <= start) return null;
+            if (end < readable.length() && Character.isLetter(readable.charAt(end))) {
+                int word = end;
+                while (word > start && Character.isLetter(text.charAt(word - 1))) word--;
+                if (word == start) return null; // "onerous", "often"
+                readable = text.substring(0, word);
+                continue;
+            }
+
+            double number = value.doubleValue();
+            boolean whole = number == Math.rint(number);
+            if (whole && Math.abs(number) < SMALLEST_CONVERTED) return null;
+
+            return new Figure(value, end);
         }
-        int end = position.getIndex();
-        // ICU eats the space after the last word it read ("one point zero two " before "billion").
-        while (end > start && Character.isWhitespace(text.charAt(end - 1))) end--;
-        if (value == null || end <= start) return null;
-        if (end < text.length() && Character.isLetter(text.charAt(end))) return null; // "onerous", "often"
+    }
 
-        double number = value.doubleValue();
-        boolean whole = number == Math.rint(number);
-        if (whole && Math.abs(number) < SMALLEST_CONVERTED) return null;
-
-        return new Figure(value, end);
+    private static int nextDigit(String text, int from) {
+        int index = from;
+        while (index < text.length() && !Character.isDigit(text.charAt(index))) index++;
+        return index;
     }
 
     private static RuleBasedNumberFormat readerFor(Language language) {
