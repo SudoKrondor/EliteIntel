@@ -883,6 +883,86 @@
     },
     {
       "provider": {
+        "system": "Bunuras",
+        "systemAddress": 11666876016041,
+        "coords": [
+          56.75,
+          -17.906,
+          -0.312
+        ],
+        "factions": [
+          "Aseveljet"
+        ],
+        "stations": [
+          "Noguchi Enterprise"
+        ]
+      },
+      "target": {
+        "system": "LFT 568",
+        "systemAddress": 5069537813929,
+        "coords": [
+          53.188,
+          -9.906,
+          -1.937
+        ],
+        "factions": [
+          "LFT 568 Crimson Gang"
+        ]
+      },
+      "distanceLy": 8.91,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-28",
+      "resourceSites": {
+        "standard": 4,
+        "low": 0,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Bunuras",
+        "systemAddress": 11666876016041,
+        "coords": [
+          56.75,
+          -17.906,
+          -0.312
+        ],
+        "factions": [
+          "The Stumblingtroop"
+        ],
+        "stations": [
+          "Noguchi Enterprise"
+        ]
+      },
+      "target": {
+        "system": "Perkele",
+        "systemAddress": 358864655058,
+        "coords": [
+          58.875,
+          -23.5,
+          4.406
+        ],
+        "factions": [
+          "Perkele Mafia"
+        ]
+      },
+      "distanceLy": 7.62,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-28",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Cadubii",
         "systemAddress": 672027846033,
         "coords": [
@@ -919,6 +999,47 @@
         "low": 1,
         "high": 2,
         "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Caerus",
+        "systemAddress": 2869977621905,
+        "coords": [
+          13.125,
+          -27.437,
+          -50.937
+        ],
+        "factions": [
+          "Caerus Comms Partners",
+          "Freedom Party of Caerus"
+        ],
+        "stations": [
+          "Whymper City"
+        ]
+      },
+      "target": {
+        "system": "LHS 191",
+        "systemAddress": 670954366353,
+        "coords": [
+          9.094,
+          -27.625,
+          -47.375
+        ],
+        "factions": [
+          "LHS 191 Mob"
+        ]
+      },
+      "distanceLy": 5.38,
+      "stackDepth": 2,
+      "reporters": 1,
+      "lastSeen": "2026-12-29",
+      "resourceSites": {
+        "standard": 0,
+        "low": 0,
+        "high": 2,
+        "hazardous": 0
       },
       "indexed": true
     },
