@@ -2,6 +2,8 @@ package elite.intel.ui.screen;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.mouth.RadioVoicing;
+import elite.intel.session.SystemSession;
+import elite.intel.ai.brain.inference.lmstudio.install.LmStudioHost;
 import elite.intel.announcements.Announcement;
 import elite.intel.announcements.AnnouncementGroup;
 import elite.intel.bindforge.rules.KeyAccess;
@@ -76,6 +78,9 @@ public class CommanderTabPanel extends JPanel {
     /** Global Ship Settings' FSD toggle, kept so a declined warning can untick its box. */
     private SettingToggle fsdToggle;
     private ToggleTreePanel announcementsPanel;
+    /** Above the announcement groups, for it covers them all; kept so a declined warning can untick its box. */
+    private final SettingToggle variedWordingToggle = SettingToggle.of("announcements.variedWording",
+            AnnouncementManager.getInstance()::isWordingVaried, this::writeVariedWording);
     private ExoMasteryTabPanel exoMasteryPanel;
     private MassacreSetsTabPanel massacreSetsPanel;
     private LocationBookmarksTabPanel bookmarksPanel;
@@ -297,15 +302,34 @@ public class CommanderTabPanel extends JPanel {
         mgr.setUseFsdToggle(on);
     }
 
+    /**
+     * Has the AI reword the announcements only once a commander whose AI is billed or limited by the token has read
+     * that each of them becomes a request. A model on their own hardware costs nothing, so nothing is asked. Declined,
+     * the box goes back to off.
+     */
+    private void writeVariedWording(boolean on) {
+        if (on && !LmStudioHost.brainIsLocal(SystemSession.getInstance())
+                && !HudConfirmDialog.confirm(this, getText("announcements.variedWording.warning.title"),
+                getText("announcements.variedWording.warning.message"),
+                getText("announcements.variedWording.warning.confirm"), getText("button.cancel"))) {
+            announcementsPanel.checkBox(variedWordingToggle).setSelected(false);
+            return;
+        }
+        AnnouncementManager.getInstance().setWordingVaried(on);
+    }
+
     private ToggleTreePanel buildAnnouncementsPanel() {
         FoldedGroupsManager folded = FoldedGroupsManager.getInstance();
-        announcementsPanel = new ToggleTreePanel(announcementToggles(),
+        List<SettingToggle> page = new ArrayList<>();
+        page.add(variedWordingToggle);
+        page.addAll(announcementToggles());
+        announcementsPanel = new ToggleTreePanel(page,
                 new ToggleTreePanel.Folding(folded::isFolded, folded::setFolded));
         return announcementsPanel;
     }
 
     /**
-     * Every spoken-announcement toggle, in one place, grouped by what the line is about. The groups are the same
+     * Every spoken-announcement toggle, in one place, below the wording option that covers them all, grouped by what the line is about. The groups are the same
      * whether or not a ship has a crew: they follow the announcement, not the voice.
      * <p>
      * Every group and line is a switch of {@link AnnouncementManager}, which answers for both at once, so a line under

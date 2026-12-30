@@ -2,8 +2,8 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.commons.BiomeAnalyzer;
-import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.LocationManager;
@@ -89,7 +89,7 @@ public class ScanEventSubscriber {
 
         if (!wasDiscovered && PLANET.equals(location.getLocationType())) {
             if (event.getTerraformState() != null && !event.getTerraformState().isEmpty()) {
-                announceOnce(event, localizedEvent("event.scan.newTerraformable", shortName));
+                announceOnce(event, localizedEvent("event.scan.newTerraformable", shortName), shortName);
             } else if (event.getPlanetClass() != null && valuablePlanetClasses.contains(event.getPlanetClass().toLowerCase())) {
                 announceOnce(event, localizedEvent("event.scan.newDiscovery", event.getPlanetClass()));
             }
@@ -138,10 +138,10 @@ public class ScanEventSubscriber {
      * {@code WasDiscovered:false}. Without this guard each one announced, so arriving in an
      * undiscovered system said "New System discovered!" twice, seconds apart.
      */
-    private void announceOnce(ScanEvent event, String message) {
+    private void announceOnce(ScanEvent event, String message, String... names) {
         if (!AnnouncementManager.getInstance().allows(Announcement.NEW_DISCOVERIES)) return;
         if (isFirstAnnouncementForBody(event.getSystemAddress(), event.getBodyID())) {
-            VegaRuntime.narrator(CrewStation.SCIENCE).announce(message, false);
+            Announcer.announce(CrewStation.SCIENCE, message, false, names);
         }
     }
 

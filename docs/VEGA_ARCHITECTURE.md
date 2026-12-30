@@ -61,11 +61,18 @@ Only a full match against a single safe, parameterless function bypasses the mod
 
 ### 3.2 Something happened in the game
 
-Game subscribers talk to `VegaNarrator` and nothing else. It has three doors:
+Game subscribers talk to `VegaNarrator`, directly or through `Announcer`. It has four doors:
 
 - `filler` - a one-off service phrase straight to speech; writes no memory;
 - `narrate` - an `EventThought` that has the model phrase supplied data;
-- `announce` - an `EventThought` that speaks a finished phrase with no model call.
+- `announce` - an `EventThought` that speaks a finished phrase with no model call;
+- `rephrase` - a `RephraseThought` that has the model say a finished phrase in other words, and speaks it as written
+  when the model fails, takes longer than `VegaConfig.rephrasePatience()` (queue included) or `RewordingCheck` finds a
+  figure or a name changed, or a story added.
+
+Subscribers do not call `rephrase`, or `announce` for an unasked line: they call `Announcer`
+(`elite.intel.announcements`), which picks between "as written" and "reworded" from the commander's option on
+Commander → Announcements, above the groups.
 
 **The subscriber decides whether an event is worth saying at
 all**, and hands over data it has already selected. This is the single most important boundary in the design: what to say and when is owned by hand-written subscribers, and the model only decides

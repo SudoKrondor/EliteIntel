@@ -3,8 +3,8 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.actions.handlers.CommandHandlerFactory;
 import elite.intel.ai.brain.vega.VegaRuntime;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.SupercruiseDestinationDropEvent;
@@ -35,7 +35,8 @@ public class SuperCruiseDropSubscriber {
             String carrierName = playerSession.getFleetCarrierData().getCarrierName();
             if (carrierName != null && event.getType().toUpperCase().startsWith(carrierName.toUpperCase())
                     && AnnouncementManager.getInstance().allows(Announcement.WELCOME_BACK)) {
-                EventNarrator.say(CrewStation.NAVIGATION, StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", SpokenName.of(carrierName)));
+                String spokenName = SpokenName.of(carrierName);
+                Announcer.say(CrewStation.NAVIGATION, StringUtls.localizedEvent("event.supercruise.welcomeHomeCarrier", spokenName), spokenName);
             }
         });
     }

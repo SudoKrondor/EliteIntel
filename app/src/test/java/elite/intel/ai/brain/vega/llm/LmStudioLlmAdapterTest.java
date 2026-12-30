@@ -39,6 +39,18 @@ class LmStudioLlmAdapterTest {
         assertEquals(0.4, json.get("temperature").getAsDouble(), 0.0001);
     }
 
+    /** A plain-text round has a deadline: a model left to think misses it by seconds. */
+    @Test
+    void plainTextRequestTurnsReasoningOffToo() {
+        LlmRequest request = new LlmRequest("req-3", List.of(LlmMessage.of(LlmMessageRole.USER, "Touchdown!")),
+                List.of(), PromptCacheProfile.REPHRASE);
+
+        JsonObject json = JsonParser.parseString(adapter.buildRequestBody(request)).getAsJsonObject();
+
+        assertEquals("none", json.get("reasoning_effort").getAsString());
+        assertFalse(json.has("tool_choice"));
+    }
+
     /**
      * The option follows the request, not the endpoint: a commander turn settles a batch, so forcing a single
      * call here would make the batch unreachable on LM Studio while every other provider allowed it.

@@ -2,8 +2,8 @@ package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.DeferredNotificationManager;
@@ -51,7 +51,7 @@ public class CarrierJumpCompleteSubscriber {
             if (coordsArePlaceholder) {
                 UiBus.publish(new AppLogEvent(localizedEvent("event.carrier.jumpCompleteStarWarning")));
                 if (AnnouncementManager.getInstance().allows(Announcement.CARRIER_JUMPS)) {
-                    EventNarrator.critical(CrewStation.NAVIGATION, localizedEvent("event.carrier.jumpCompleteNoStar"));
+                    Announcer.critical(CrewStation.NAVIGATION, localizedEvent("event.carrier.jumpCompleteNoStar"));
                 }
             }
 
@@ -103,11 +103,12 @@ public class CarrierJumpCompleteSubscriber {
             // fuelSupply". Every label here is therefore a phrase a human would say.
             String instructions = """
                         Notify user about new carrier location.
-                        Example: Carrier jump complete!. New location <system>. Fuel in reserve about <tons> tons.
+                        State the new system and the fuel in reserve.
                         Keep the word "about" on the reserve.
                         Say nothing about the fuel depot's level. It is not known until carrier management is opened.
                         Never read a label out as written; say it the way a person would.
-                    """;
+                    """ + Announcer.wordingOf(
+                    "Example: Carrier jump complete!. New location <system>. Fuel in reserve about <tons> tons.");
             VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
                     "Carrier arrived in " + event.getStarSystem()
                             + ". Fuel in reserve: about " + postJumpCarrierData.getFuelReserve() + " tons."

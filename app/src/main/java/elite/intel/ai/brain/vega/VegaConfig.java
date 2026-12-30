@@ -44,6 +44,10 @@ public final class VegaConfig {
      */
     private static final Duration LLM_LOGICAL_DEADLINE = Duration.ofSeconds(50);
     /**
+     * How long an announcement waits for its new wording, queue included, before it is spoken as written.
+     */
+    private static final Duration REPHRASE_PATIENCE = Duration.ofSeconds(6);
+    /**
      * Whether VEGA's internal-detail diagnostics (compose/LLM/exec/memory/lifecycle) are
      * promoted onto the always-visible SYSTEM LOG. On by default while the detailed-log GUI toggle for this
      * channel is still pending; set to {@code false} to keep only the per-turn headlines.
@@ -104,6 +108,13 @@ public final class VegaConfig {
      */
     public static Duration llmLogicalDeadline() {
         return LLM_LOGICAL_DEADLINE;
+    }
+
+    /**
+     * How long an announcement waits for its new wording before it is spoken as written.
+     */
+    public static Duration rephrasePatience() {
+        return REPHRASE_PATIENCE;
     }
 
     /**

@@ -1,6 +1,6 @@
 package elite.intel.gameapi.hge;
 
-import elite.intel.ai.brain.vega.VegaRuntime;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.dao.ShipSettingsDao;
@@ -85,7 +85,7 @@ public final class HighGradeEmissionsAdvisor {
     }
 
     private static void speak(List<String> symbols) {
-        VegaRuntime.narrator(CrewStation.SCIENCE).announce(localizedEvent("event.hge.materials", spokenNames(symbols)), false);
+        Announcer.announce(CrewStation.SCIENCE, localizedEvent("event.hge.materials", spokenNames(symbols)), false);
     }
 
     /**

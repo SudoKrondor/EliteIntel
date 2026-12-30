@@ -9,6 +9,9 @@ final class NarrationPrompt {
     private NarrationPrompt() {
     }
 
+    /** The addressee clause of a line spoken to the commander. */
+    static final String TO_THE_COMMANDER = "address the commander directly.";
+
     private static final String TEXT =
             """
             <persona>
@@ -42,7 +45,7 @@ final class NarrationPrompt {
      * speaks for: the crew officer the event belongs to when the ship's crew is on, VEGA otherwise.
      */
     static String render() {
-        return render("address the commander directly.", VegaSystemPrompt.addressRule());
+        return fill(TEXT, TO_THE_COMMANDER, VegaSystemPrompt.addressRule());
     }
 
     /**
@@ -52,14 +55,18 @@ final class NarrationPrompt {
      * and called the commander "Admiral".
      */
     static String renderTo(String addressee) {
-        return render("speak directly to " + addressee + " over comms: \"you\" is " + addressee + ".",
+        return fill(TEXT, "speak directly to " + addressee + " over comms: \"you\" is " + addressee + ".",
                 "The commander hears this but is not the listener. Never address or name the commander. "
                         + "Aim any mockery the personality calls for at " + addressee + ".\n");
     }
 
-    private static String render(String addresseeClause, String addressRule) {
+    /**
+     * Fills the persona and language placeholders of {@code template} for the station this thread speaks for. Shared
+     * with {@link RephrasePrompt}, so an announcement sounds like the same speaker whichever way it was worded.
+     */
+    static String fill(String template, String addresseeClause, String addressRule) {
         Crew.Speaker speaker = Crew.speaker(SpeakingStation.current());
-        return TEXT
+        return template
                 .replace("{identity}", VegaSystemPrompt.identityClause(speaker))
                 .replace("{addressee}", addresseeClause)
                 .replace("{address}", addressRule)

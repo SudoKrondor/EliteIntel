@@ -15,11 +15,17 @@ public final class LmStudioLlmAdapter extends OpenAiCompatibleLlmAdapter {
     }
 
     @Override
+    protected void addRequestParameters(JsonObject body) {
+        // Off for plain-text rounds too: left to think, Gemma spent 500 to 1000 tokens on one reworded sentence, which
+        // arrived after its deadline.
+        body.addProperty("reasoning_effort", "none");
+        body.addProperty("stream", false);
+    }
+
+    @Override
     protected void addToolRequestParameters(JsonObject body, LlmRequest request) {
         // Parallel calls follow what the caller can settle: a turn that reads one invocation must not be sent a
         // response with several, and one that settles a batch would otherwise never receive one here.
         body.addProperty("parallel_tool_calls", request.maxToolCalls() > 1);
-        body.addProperty("reasoning_effort", "none");
-        body.addProperty("stream", false);
     }
 }

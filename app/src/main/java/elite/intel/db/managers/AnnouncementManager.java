@@ -16,6 +16,9 @@ import java.util.Arrays;
  */
 public final class AnnouncementManager {
 
+    /** The one row of {@code announcement_switch} that is not a line's or a group's, and is off until turned on. */
+    private static final String VARIED_WORDING_KEY = "option.VARIED_WORDING";
+
     private static volatile AnnouncementManager instance;
 
     private AnnouncementManager() {
@@ -112,6 +115,18 @@ public final class AnnouncementManager {
                  SOCIAL, WELCOME_BACK, NEW_SHIP, SHIP_INTRODUCTION ->
                     store(announcement.storageKey(), on);
         }
+    }
+
+    /**
+     * Whether announcements are to be reworded by the LLM rather than spoken as written. Above every group: it is
+     * about how the lines are said, not which. Off unless chosen, for with a cloud AI each line then costs tokens.
+     */
+    public boolean isWordingVaried() {
+        return Database.withDao(AnnouncementSwitchDao.class, dao -> dao.find(VARIED_WORDING_KEY).orElse(false));
+    }
+
+    public void setWordingVaried(boolean on) {
+        store(VARIED_WORDING_KEY, on);
     }
 
     /**

@@ -1,8 +1,8 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.AnnouncementManager;
@@ -32,7 +32,7 @@ public class ProspectorSubscriber {
 
             // A core is worth cutting in for: it is rare, and the rock drifts out of range while the
             // VEGA finishes whatever it was saying.
-            VegaRuntime.narrator(CrewStation.LOGISTICS).announce(phrase, event.isCore());
+            Announcer.announce(CrewStation.LOGISTICS, phrase, event.isCore());
         });
     }
 

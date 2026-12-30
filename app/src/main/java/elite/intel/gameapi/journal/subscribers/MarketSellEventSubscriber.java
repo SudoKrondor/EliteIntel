@@ -1,8 +1,8 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.FuzzySearch;
 import elite.intel.db.managers.AnnouncementManager;
@@ -173,7 +173,7 @@ public class MarketSellEventSubscriber {
         // is; the tonnage is not, because a count is something the commander can check.
         if (pending.size() == 1) {
             MarketSellEvent e = pending.getFirst();
-            EventNarrator.say(CrewStation.LOGISTICS,
+            Announcer.say(CrewStation.LOGISTICS,
                     localizedEvent(
                             "event.market.sold.units",
                             TTSFriendlyNumberConverter.formatCountForSpeech(e.getCount()),
@@ -183,7 +183,7 @@ public class MarketSellEventSubscriber {
             );
         } else {
             long total = pending.stream().mapToLong(MarketSellEvent::getTotalSale).sum();
-            EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.market.sold.multiple",
+            Announcer.say(CrewStation.LOGISTICS, localizedEvent("event.market.sold.multiple",
                     TTSFriendlyNumberConverter.formatCountForSpeech(pending.size()),
                     TTSFriendlyNumberConverter.formatCreditsForSpeech(total)));
         }
@@ -232,7 +232,8 @@ public class MarketSellEventSubscriber {
             reminderSystem = sourceSystem;
         }
 
-        EventNarrator.say(CrewStation.LOGISTICS, tradeMessage);
+        Announcer.say(CrewStation.LOGISTICS, tradeMessage,
+                sourceSystem, sourceStation, destinationSystem, destinationStation);
         reminderManager.setTradeReminder(reminder, reminderSystem);
     }
 

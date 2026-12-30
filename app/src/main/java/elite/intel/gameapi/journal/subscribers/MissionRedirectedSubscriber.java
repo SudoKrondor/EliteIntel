@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.MissionManager;
@@ -43,8 +44,8 @@ public class MissionRedirectedSubscriber {
                         Notify user of mission update.
                          - IF new destination system present, announce new destination star system.
                          - IF new station is present announce new destination station.
-                         Example: Mission for <faction> is redirected to <New System> - <New Station>
-                    """;
+                    """ + Announcer.wordingOf(
+                    "Example: Mission for <faction> is redirected to <New System> - <New Station>");
             VegaRuntime.narrator(CrewStation.TACTICAL).narrate(
                             new MissionRedirectData(mission.getFaction(), newDestinationSystem, newDestinationStation).toYaml(),
                             instructions

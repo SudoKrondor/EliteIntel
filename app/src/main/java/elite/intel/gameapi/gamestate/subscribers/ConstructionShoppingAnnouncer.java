@@ -1,8 +1,8 @@
 package elite.intel.gameapi.gamestate.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.ConstructionSiteDao.Site;
 import elite.intel.db.managers.AnnouncementManager;
@@ -98,7 +98,8 @@ public class ConstructionShoppingAnnouncer {
         if (announcedFor.getAndSet(marketId) == marketId) return;
 
         if (!AnnouncementManager.getInstance().allows(Announcement.CONSTRUCTION_MARKET)) return;
-        EventNarrator.say(CrewStation.LOGISTICS, localizedEvent("event.construction.marketBoughtOut", shopName(shop.get())));
+        String shopName = shopName(shop.get());
+        Announcer.say(CrewStation.LOGISTICS, localizedEvent("event.construction.marketBoughtOut", shopName), shopName);
     }
 
     private static Set<String> symbols(List<Outstanding> manifest) {

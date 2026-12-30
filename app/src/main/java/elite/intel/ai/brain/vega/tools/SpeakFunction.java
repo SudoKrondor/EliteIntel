@@ -36,8 +36,12 @@ public final class SpeakFunction implements SystemFunction {
      * the chat panel or the dialogue history either.
      */
     public static String textOf(JsonObject arguments) {
-        return SpokenTextSymbols.strip(
-                SpokenTextEnvelope.unwrap(JsonUtils.getAsStringOrEmpty(arguments, PARAM_TEXT)));
+        return spokenForm(JsonUtils.getAsStringOrEmpty(arguments, PARAM_TEXT));
+    }
+
+    /** The same clean-up for words a model returned as plain text, with no {@code speak} call; blank for null. */
+    public static String spokenForm(String modelText) {
+        return SpokenTextSymbols.strip(SpokenTextEnvelope.unwrap(modelText));
     }
 
     @Override

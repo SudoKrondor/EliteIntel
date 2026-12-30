@@ -25,6 +25,11 @@ public final class VegaSystemPrompt implements SystemPromptText {
         return NarrationPrompt.renderTo(addressee);
     }
 
+    @Override
+    public String rephraseRules() {
+        return RephrasePrompt.render();
+    }
+
     /**
      * Restates the spoken-output language at the very end of the commander's system message.
      * <p>
@@ -50,6 +55,12 @@ public final class VegaSystemPrompt implements SystemPromptText {
     public String closingNarrationLanguageRule() {
         return "FINAL RULE: write speak.text in " + languageName()
                 + ", whatever language the event data, its quotes or the instructions use.\n";
+    }
+
+    /** As {@link #closingNarrationLanguageRule()}, for a turn that answers in plain text. */
+    @Override
+    public String closingRephraseLanguageRule() {
+        return "FINAL RULE: reply in " + languageName() + ", whatever language the line uses.\n";
     }
 
     static String vegaName() {

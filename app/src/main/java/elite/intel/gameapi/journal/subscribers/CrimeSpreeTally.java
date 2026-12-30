@@ -26,6 +26,10 @@ import static elite.intel.util.StringUtls.localizedEvent;
  */
 final class CrimeSpreeTally {
 
+    /** What one faction is owed, as a finished {@code line} that names it. */
+    record Reckoning(String faction, String line) {
+    }
+
     private final Map<String, Debt> owed = new LinkedHashMap<>();
 
     /**
@@ -44,12 +48,13 @@ final class CrimeSpreeTally {
      *
      * <p>Always clears, whether or not anything is spoken: the spree is over either way.
      */
-    synchronized List<String> close() {
-        List<String> reckoning = new ArrayList<>();
+    synchronized List<Reckoning> close() {
+        List<Reckoning> reckoning = new ArrayList<>();
         owed.entrySet().stream()
                 .filter(entry -> entry.getValue().worthReporting())
                 .sorted(Comparator.comparingLong((Map.Entry<String, Debt> entry) -> entry.getValue().total()).reversed())
-                .forEach(entry -> reckoning.add(entry.getValue().spoken(entry.getKey())));
+                .forEach(entry -> reckoning.add(
+                        new Reckoning(entry.getKey(), entry.getValue().spoken(entry.getKey()))));
         owed.clear();
         return reckoning;
     }

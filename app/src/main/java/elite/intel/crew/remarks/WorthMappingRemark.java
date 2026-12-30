@@ -1,7 +1,7 @@
 package elite.intel.crew.remarks;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.Crew;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.CartographicDataManager;
@@ -37,7 +37,7 @@ public class WorthMappingRemark {
     public void onAllBodiesFound(FSSAllBodiesFoundEvent event) {
         if (event.isReplay() || !Crew.remarksOn(CrewStation.SCIENCE)) return;
         List<CartographicBody> bodies = CartographicDataManager.getInstance().bodiesIn(event.getSystemAddress());
-        line(bodies, event.getSystemName()).ifPresent(line -> EventNarrator.say(CrewStation.SCIENCE, line));
+        line(bodies, event.getSystemName()).ifPresent(line -> Announcer.say(CrewStation.SCIENCE, line));
     }
 
     /** One body worth mapping, by the name a commander calls it. */

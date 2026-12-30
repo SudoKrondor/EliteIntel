@@ -439,6 +439,18 @@ class VegaSystemPromptTest {
     }
 
     @Test
+    void rewordingPinsFiguresNamesAndLanguageAndLeavesNoPlaceholder() {
+        String rules = prompt.rephraseRules().replaceAll("\\s+", " ");
+
+        assertTrue(rules.contains("Write every number the way the line writes it"));
+        assertTrue(rules.contains("Copy the names of systems, bodies, stations, ships, factions and people letter by letter"));
+        assertTrue(rules.contains("Your words state exactly that"));
+        assertTrue(rules.contains("Reply in " + VegaSystemPrompt.languageName()));
+        assertFalse(rules.matches(".*\\{[a-zA-Z]+}.*"), "an unfilled placeholder: " + rules);
+        assertFalse(prompt.closingRephraseLanguageRule().contains("speak.text"), "there is no tool to call");
+    }
+
+    @Test
     void closingNarrationLanguageRuleNamesResolvedLanguageAndOnlySpeak() {
         String closing = prompt.closingNarrationLanguageRule();
 

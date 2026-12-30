@@ -3,6 +3,7 @@ package elite.intel.gameapi.journal.subscribers;
 import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.dao.CodexEntryDao.CodexEntry;
 import elite.intel.db.managers.AnnouncementManager;
@@ -74,12 +75,12 @@ public class ScanOrganicSubscriber {
     }
 
     /**
-     * Voices a finished line as-is. The second sample is only an acknowledgement, so there is nothing
-     * for the model to rephrase - and every chance it had, it added a genus list or a survey verdict.
+     * Voices a finished line. The second sample is only an acknowledgement, so there is no data for the
+     * model to narrate - and every chance it had, it added a genus list or a survey verdict.
      */
-    private static void announceVerbatim(String phrase) {
+    private static void announceFinished(String phrase, String... names) {
         if (AnnouncementManager.getInstance().allows(Announcement.DISCOVERIES)) {
-            VegaRuntime.narrator(CrewStation.SCIENCE).announce(phrase, false);
+            Announcer.announce(CrewStation.SCIENCE, phrase, false, names);
         }
     }
 
@@ -133,7 +134,7 @@ public class ScanOrganicSubscriber {
                 bioSampleDto.setScanXof3(2);
                 recordBioScan(event, starName, bioSampleDto);
                 deleteScannedCodexEntry(genusSymbol, currentLocation);
-                announceVerbatim(localizedEvent("event.organic.sampleLogged", genus));
+                announceFinished(localizedEvent("event.organic.sampleLogged", genus), genus);
             } else if (scan3.equalsIgnoreCase(scanType)) {
                 sb = new StringBuilder();
                 sb.append(localizedEvent("event.organic.finalSample", genus)).append(" ");

@@ -82,7 +82,7 @@ class CrimeSpreeTallyTest {
 
         assertEquals(
                 List.of("Leaving with about eighteen thousand credits in bounties and one thousand credits in fines from Gaura Energy Incorporated."),
-                tally.close());
+                spoken(tally));
     }
 
     /**
@@ -120,7 +120,7 @@ class CrimeSpreeTallyTest {
         tally.record(crime("16:05:37 onFoot_murder Bounty 1000"), false);
 
         assertEquals(List.of("Leaving with two thousand credits in bounties from Gaura Energy Incorporated."),
-                tally.close());
+                spoken(tally));
     }
 
     /**
@@ -138,7 +138,7 @@ class CrimeSpreeTallyTest {
         assertEquals(
                 List.of("Leaving with about fifty thousand credits in bounties from Brothers of Urvantju.",
                         "Leaving with two thousand credits in bounties from Gaura Energy Incorporated."),
-                tally.close());
+                spoken(tally));
     }
 
     /**
@@ -156,7 +156,7 @@ class CrimeSpreeTallyTest {
         tally.record(crime("17:05:37 onFoot_murder Bounty 1000"), false);
 
         assertEquals(List.of("Leaving with two thousand credits in bounties from Gaura Energy Incorporated."),
-                tally.close());
+                spoken(tally));
     }
 
     /**
@@ -183,8 +183,12 @@ class CrimeSpreeTallyTest {
         tally.record(crime("16:04:20 onFoot_failureToSubmitToPolice Fine 500"), true);
         tally.record(crime("16:05:05 onFoot_murder Bounty 1000"), false);
 
-        String spoken = tally.close().getFirst();
+        String spoken = spoken(tally).getFirst();
         assertTrue(spoken.contains("mille"), spoken);
         assertTrue(spoken.contains("cinq cents"), spoken);
+    }
+
+    private static List<String> spoken(CrimeSpreeTally tally) {
+        return tally.close().stream().map(CrimeSpreeTally.Reckoning::line).toList();
     }
 }

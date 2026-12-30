@@ -146,6 +146,17 @@ class AnnouncementManagerTest {
     }
 
     @Test
+    void theWordingVariesOnlyWhenChosenAndWhateverTheGroupsSay() {
+        assertFalse(announcements.isWordingVaried(), "it costs tokens, so it is off until chosen");
+
+        announcements.setWordingVaried(true);
+        assertTrue(announcements.isWordingVaried());
+
+        announcements.setOn(AnnouncementGroup.GENERAL, false);
+        assertTrue(announcements.isWordingVaried(), "it stands above the groups, so none of them switches it off");
+    }
+
+    @Test
     void theRadioSliderIsToldWhenItsGroupMoves() {
         announcements.setOn(AnnouncementGroup.GENERAL, false);
         announcements.setOn(AnnouncementGroup.GENERAL, true);

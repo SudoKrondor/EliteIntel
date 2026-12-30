@@ -1,8 +1,9 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
+import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.FileheaderEvent;
 import elite.intel.gameapi.journal.events.FriendsEvent;
@@ -118,6 +119,6 @@ public class FriendsEventSubscriber {
         String phrase = names.size() == 1
                 ? localizedEvent(singleKey, names.get(0))
                 : localizedEvent(severalKey);
-        VegaRuntime.narrator().announce(phrase, false);
+        Announcer.announce(CrewStation.VEGA, phrase, false, names.getFirst());
     }
 }

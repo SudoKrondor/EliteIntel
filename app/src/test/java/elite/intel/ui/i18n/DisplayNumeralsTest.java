@@ -3,6 +3,8 @@ package elite.intel.ui.i18n;
 import elite.intel.i18n.Language;
 import elite.intel.util.NumberWords;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.ParameterizedTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -164,5 +166,48 @@ class DisplayNumeralsTest {
                 DisplayNumerals.digits("около ста шестидесяти трех миллионов кредитов", Language.RU));
         assertEquals("до " + LocalizedNumbers.grouped(220, Language.RU) + " световых секунд",
                 DisplayNumerals.digits("до двухсот двадцати световых секунд", Language.RU));
+    }
+
+    @Test
+    void aWordBeforeDigitsIsNotAddedToThem() {
+        for (String line : new String[]{"Sold Gold for 45.1 million credits.", "Sold for 1,320 credits", "ten 500 credit chips"}) {
+            assertEquals(line, DisplayNumerals.digits(line, Language.EN));
+        }
+    }
+
+    @Test
+    void percentIsNotAHundred() {
+        assertEquals("Scafo: 42 per cento.", DisplayNumerals.digits("Scafo: 42 per cento.", Language.IT));
+        assertEquals("Coque : 42 pour cent.", DisplayNumerals.digits("Coque : 42 pour cent.", Language.FR));
+        assertEquals("Casco: 42 por cento.", DisplayNumerals.digits("Casco: 42 por cento.", Language.PT));
+        assertEquals("Casco: 42 por ciento.", DisplayNumerals.digits("Casco: 42 por ciento.", Language.ES));
+        assertEquals("100 navi", DisplayNumerals.digits("cento navi", Language.IT));
+    }
+
+    /** "одиниць" (units) begins like "один" (one), so the reader first takes the pair for twenty-one. */
+    @Test
+    void aNumberBeforeAWordThatBeginsLikeOneIsStillRead() {
+        assertEquals(LocalizedNumbers.grouped(1320, Language.UK) + " одиниць",
+                DisplayNumerals.digits("одна тисяча триста двадцять одиниць", Language.UK));
+    }
+
+    @Test
+    void ukrainianNumbersAreReadWithAnyApostrophe() {
+        String expected = LocalizedNumbers.grouped(5000, Language.UK) + " кредитів, зв'язок є";
+        for (String apostrophe : new String[]{"'", "\u2019", "\u02BC"}) {
+            assertEquals(expected, DisplayNumerals.digits("п" + apostrophe + "ять тисяч кредитів, зв'язок є", Language.UK));
+        }
+    }
+
+    /** Every hundred has its own irregulars: "cento e sete" in Portuguese, "duecentottantasette" in Italian. */
+    @ParameterizedTest
+    @EnumSource(Language.class)
+    void everySpelledHundredAndThousandIsReadBack(Language language) {
+        for (long value = 100; value < 1000; value += 3) {
+            for (long number : new long[]{value, value * 1000}) {
+                assertEquals(LocalizedNumbers.grouped(number, language) + " x",
+                        DisplayNumerals.digits(NumberWords.of(number, language) + " x", language));
+            }
+        }
     }
 }

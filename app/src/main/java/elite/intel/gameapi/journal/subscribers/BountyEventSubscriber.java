@@ -4,8 +4,8 @@ import com.google.common.eventbus.Subscribe;
 import elite.intel.ai.brain.vega.VegaNarrator;
 import elite.intel.ai.brain.vega.VegaRuntime;
 import elite.intel.ai.brain.vega.prompt.VoiceCues;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.db.managers.GlobalSettingsManager;
@@ -92,11 +92,11 @@ public class BountyEventSubscriber {
         if (!AnnouncementManager.getInstance().allows(Announcement.KILLS)) return;
         VegaNarrator narrator = VegaRuntime.narrator(CrewStation.TACTICAL);
         if (narrator == VegaNarrator.NO_OP || !GlobalSettingsManager.getInstance().getAiBountyKillGloat()) {
-            EventNarrator.critical(CrewStation.TACTICAL, confirmation);
+            Announcer.critical(CrewStation.TACTICAL, confirmation);
             return;
         }
         gloat(narrator, event);
-        narrator.announce(confirmation, false);
+        Announcer.announce(CrewStation.TACTICAL, confirmation, false);
     }
 
     /**

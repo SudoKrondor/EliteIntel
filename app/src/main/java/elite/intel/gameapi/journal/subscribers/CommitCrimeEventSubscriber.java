@@ -1,8 +1,8 @@
 package elite.intel.gameapi.journal.subscribers;
 
 import com.google.common.eventbus.Subscribe;
-import elite.intel.ai.mouth.EventNarrator;
 import elite.intel.announcements.Announcement;
+import elite.intel.announcements.Announcer;
 import elite.intel.crew.CrewStation;
 import elite.intel.db.managers.AnnouncementManager;
 import elite.intel.gameapi.journal.events.CommitCrimeEvent;
@@ -27,7 +27,8 @@ public class CommitCrimeEventSubscriber {
         boolean announced = gate.admit(event);
         tally.record(event, announced);
         if (announced && AnnouncementManager.getInstance().allows(Announcement.CRIMES)) {
-            Thread.ofVirtual().start(() -> EventNarrator.critical(CrewStation.TACTICAL, CrimeReportPhrase.of(event)));
+            Thread.ofVirtual().start(() -> Announcer.critical(CrewStation.TACTICAL, CrimeReportPhrase.of(event),
+                    event.getFaction(), event.getSpokenVictim()));
         }
     }
 
@@ -37,8 +38,9 @@ public class CommitCrimeEventSubscriber {
      */
     @Subscribe
     public void onSupercruiseEntryEvent(SupercruiseEntryEvent event) {
-        List<String> reckoning = tally.close();
+        List<CrimeSpreeTally.Reckoning> reckoning = tally.close();
         if (reckoning.isEmpty() || !AnnouncementManager.getInstance().allows(Announcement.CRIMES)) return;
-        Thread.ofVirtual().start(() -> reckoning.forEach(EventNarrator::say));
+        Thread.ofVirtual().start(() -> reckoning.forEach(owed ->
+                Announcer.say(CrewStation.VEGA, owed.line(), owed.faction())));
     }
 }
