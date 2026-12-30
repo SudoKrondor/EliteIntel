@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 28,
+  "contributors": 31,
   "sets": [
     {
       "provider": {
@@ -1013,6 +1013,48 @@
         ],
         "factions": [
           "Caerus Comms Partners",
+          "Democrats of Caerus",
+          "Freedom Party of Caerus"
+        ],
+        "stations": [
+          "Whymper City"
+        ]
+      },
+      "target": {
+        "system": "BD-00 632",
+        "systemAddress": 1831543490915,
+        "coords": [
+          9.469,
+          -36.344,
+          -48.625
+        ],
+        "factions": [
+          "Hand Gang of BD-00 632"
+        ]
+      },
+      "distanceLy": 9.9,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2026-12-29",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 1,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Caerus",
+        "systemAddress": 2869977621905,
+        "coords": [
+          13.125,
+          -27.437,
+          -50.937
+        ],
+        "factions": [
+          "Caerus Comms Partners",
           "Freedom Party of Caerus"
         ],
         "stations": [
@@ -1492,10 +1534,10 @@
       "reporters": 1,
       "lastSeen": "2026-12-01",
       "resourceSites": {
-        "standard": 3,
+        "standard": 6,
         "low": 1,
-        "high": 1,
-        "hazardous": 5
+        "high": 2,
+        "hazardous": 10
       },
       "indexed": true
     },
@@ -3102,6 +3144,88 @@
     },
     {
       "provider": {
+        "system": "LFT 90",
+        "systemAddress": 16063580415393,
+        "coords": [
+          -29.219,
+          -0.937,
+          -19.812
+        ],
+        "factions": [
+          "LFT 90 Regulatory State"
+        ],
+        "stations": [
+          "Teller Ring"
+        ]
+      },
+      "target": {
+        "system": "Difu",
+        "systemAddress": 1183297049290,
+        "coords": [
+          -34.406,
+          1.438,
+          -27.875
+        ],
+        "factions": [
+          "Mafia of Difu"
+        ]
+      },
+      "distanceLy": 9.88,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2024-09-21",
+      "resourceSites": {
+        "standard": 6,
+        "low": 3,
+        "high": 1,
+        "hazardous": 2
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "LFT 90",
+        "systemAddress": 16063580415393,
+        "coords": [
+          -29.219,
+          -0.937,
+          -19.812
+        ],
+        "factions": [
+          "Blood Brothers from Alrai",
+          "Defence Party of LFT 90",
+          "LFT 90 State Incorporated"
+        ],
+        "stations": [
+          "Teller Ring"
+        ]
+      },
+      "target": {
+        "system": "Gyton's Hope",
+        "systemAddress": 670417626521,
+        "coords": [
+          -29.625,
+          -2.0,
+          -26.75
+        ],
+        "factions": [
+          "Gyton's Hope Syndicate"
+        ]
+      },
+      "distanceLy": 7.03,
+      "stackDepth": 3,
+      "reporters": 1,
+      "lastSeen": "2024-09-22",
+      "resourceSites": {
+        "standard": 1,
+        "low": 1,
+        "high": 0,
+        "hazardous": 0
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Lhangkambe",
         "systemAddress": 3686952601963,
         "coords": [
@@ -3868,6 +3992,50 @@
     },
     {
       "provider": {
+        "system": "LTT 2099",
+        "systemAddress": 938207070563,
+        "coords": [
+          49.563,
+          -59.375,
+          -78.594
+        ],
+        "factions": [
+          "Booty Bay Butchers",
+          "LTT 2099 Co",
+          "LTT 2099 Empire League",
+          "League of LTT 2099 Party",
+          "Movement for LTT 2099 Independents"
+        ],
+        "stations": [
+          "Grant Enterprise"
+        ]
+      },
+      "target": {
+        "system": "LTT 2042",
+        "systemAddress": 908553327298,
+        "coords": [
+          46.0,
+          -62.781,
+          -73.656
+        ],
+        "factions": [
+          "LTT 2042 Silver Mob"
+        ]
+      },
+      "distanceLy": 6.98,
+      "stackDepth": 5,
+      "reporters": 1,
+      "lastSeen": "2026-12-20",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 3,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "LTT 3981",
         "systemAddress": 560266758507,
         "coords": [
@@ -4237,12 +4405,12 @@
       },
       "distanceLy": 3.82,
       "stackDepth": 2,
-      "reporters": 1,
-      "lastSeen": "2022-04-18",
+      "reporters": 2,
+      "lastSeen": "2026-10-01",
       "resourceSites": {
-        "standard": 0,
+        "standard": 1,
         "low": 1,
-        "high": 0,
+        "high": 1,
         "hazardous": 3
       },
       "indexed": true
@@ -4498,6 +4666,49 @@
     },
     {
       "provider": {
+        "system": "Sceptrum",
+        "systemAddress": 2282942862018,
+        "coords": [
+          46.781,
+          -63.562,
+          -76.437
+        ],
+        "factions": [
+          "Independents of Sceptrum",
+          "Sceptrum Nationalists",
+          "Sceptrum Power Industry",
+          "Sceptrum Universal Corporation"
+        ],
+        "stations": [
+          "Benyovszky Station"
+        ]
+      },
+      "target": {
+        "system": "LTT 2042",
+        "systemAddress": 908553327298,
+        "coords": [
+          46.0,
+          -62.781,
+          -73.656
+        ],
+        "factions": [
+          "LTT 2042 Silver Mob"
+        ]
+      },
+      "distanceLy": 2.99,
+      "stackDepth": 4,
+      "reporters": 1,
+      "lastSeen": "2026-12-20",
+      "resourceSites": {
+        "standard": 1,
+        "low": 0,
+        "high": 3,
+        "hazardous": 3
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
         "system": "Scorpii Sector IH-V b2-2",
         "systemAddress": 5069269444057,
         "coords": [
@@ -4577,6 +4788,46 @@
         "standard": 3,
         "low": 2,
         "high": 4,
+        "hazardous": 1
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Sekhenses",
+        "systemAddress": 16063848785329,
+        "coords": [
+          -12.906,
+          -19.094,
+          27.625
+        ],
+        "factions": [
+          "Diplomacy of the Sword"
+        ],
+        "stations": [
+          "Herzfeld Hub"
+        ]
+      },
+      "target": {
+        "system": "Wolf 918",
+        "systemAddress": 670685996465,
+        "coords": [
+          -19.0,
+          -23.906,
+          25.344
+        ],
+        "factions": [
+          "Pirates of Wolf 918"
+        ]
+      },
+      "distanceLy": 8.09,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-05-09",
+      "resourceSites": {
+        "standard": 0,
+        "low": 1,
+        "high": 2,
         "hazardous": 1
       },
       "indexed": true
