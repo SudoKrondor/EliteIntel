@@ -158,6 +158,16 @@ A failure names the action expected and the one chosen:
 The test sentences should **not** be copied from the aliases file. The suite is there to show that VEGA understands
 what she was not taught word for word.
 
+### With an AI agent
+
+Two skills in `.agents/skills/` walk an agent through this part of the guide. OpenAI Codex finds them by itself when it
+is started in the repository:
+
+- `$fix-translation-wording`: find and correct what VEGA says or the app shows.
+- `$test-voice-command-phrases`: run the live routing suite and improve the phrases that trigger commands.
+
+Say what is wrong in your own words. Your wording counts, not the agent's.
+
 ---
 
 ## Adding a language

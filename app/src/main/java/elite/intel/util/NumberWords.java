@@ -42,6 +42,10 @@ public final class NumberWords {
             Pattern.compile("(?<=[^aeiouàèéìòù\\s])" + SOFT_HYPHEN + "(?=[aeiouàèéìòù])");
     private static final Pattern ITALIAN_FINAL_SEI = Pattern.compile("(?<=[^\\s])sei$");
 
+    /** ICU leaves the Russian "whole" masculine after "one": "одна целый три десятых" for 1.3. */
+    private static final String RUSSIAN_ONE_WHOLE_WRONG = "одна целый";
+    private static final String RUSSIAN_ONE_WHOLE = "одна целая";
+
     /**
      * Enough for the one and two decimal places the credit rounding produces, and no more: the point of the
      * rounding is that nobody hears the last digits of a billion.
@@ -199,7 +203,7 @@ public final class NumberWords {
 
     private static String clean(String spelled, boolean italianComponentSpaces) {
         if (!italianComponentSpaces) {
-            return spelled.replace(String.valueOf(SOFT_HYPHEN), "");
+            return spelled.replace(String.valueOf(SOFT_HYPHEN), "").replace(RUSSIAN_ONE_WHOLE_WRONG, RUSSIAN_ONE_WHOLE);
         }
         // WHY an elision stays joined: ICU marks the seam in "vent-uno" and "cent-otto" too, and "vent" or
         // "cent" alone is no word. The tens and the hundred drop their vowel only before a vowel.

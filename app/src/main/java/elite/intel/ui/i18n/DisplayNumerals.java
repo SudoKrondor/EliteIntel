@@ -13,6 +13,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -89,6 +90,13 @@ public final class DisplayNumerals {
 
     private static final Pattern PERCENT = Pattern.compile("(?i)(?:per|pour|por) c(?:i?ento|ent)(?!\\p{L})");
 
+    /** The scale word that ends a text, in any case: "miliona" and "milionów" in "jeden przecinek trzy milionów". */
+    private static final Pattern POLISH_SCALE_AT_END =
+            Pattern.compile("(?iu)\\s+(?:tysiąc|tysięc|milion|miliard)\\p{L}*$");
+    /** The "one" of "jeden milion": the reader knows the scale only on its own, as the speller writes it. */
+    private static final Pattern POLISH_ONE_BEFORE_SCALE =
+            Pattern.compile("(?iu)^jeden\\s+(?=(?:tysiąc|milion|miliard)(?!\\p{L}))");
+
     private static final long[] STEM_SEEDS = {
             -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
             20, 30, 40, 50, 60, 70, 80, 90, 100, 101,
@@ -120,7 +128,9 @@ public final class DisplayNumerals {
                 out.append(text.charAt(index++));
                 continue;
             }
-            out.append(figure.formatted(language));
+            out.append(figure.isScale() && endsWithDigitAndSpace(out)
+                    ? text.substring(index, figure.end())
+                    : figure.formatted(language));
             index = figure.end();
         }
         return out.toString();
@@ -131,12 +141,28 @@ public final class DisplayNumerals {
      */
     private record Figure(Number value, int end) {
 
+        /** A thousand, a million or a billion and nothing more. */
+        boolean isScale() {
+            double number = value.doubleValue();
+            return number == 1e3 || number == 1e6 || number == 1e9;
+        }
+
         String formatted(Language language) {
             double number = value.doubleValue();
             return number == Math.rint(number)
                     ? LocalizedNumbers.grouped((long) number, language)
                     : LocalizedNumbers.decimal(number, language);
         }
+    }
+
+    /**
+     * Whether the line so far ends in a figure, which a scale word then belongs to: "1,3 miliona" and "5 mil" are one
+     * amount each, and must not become "1,3 1 000 000" and "5 1.000".
+     */
+    private static boolean endsWithDigitAndSpace(StringBuilder line) {
+        int last = line.length() - 1;
+        while (last >= 0 && Character.isWhitespace(line.charAt(last))) last--;
+        return last >= 0 && last < line.length() - 1 && Character.isDigit(line.charAt(last));
     }
 
     private static boolean startsAWord(String text, int index) {
@@ -209,15 +235,18 @@ public final class DisplayNumerals {
         while (true) {
             // WHY: Italian drops a vowel in 180 to 189 ("centottanta"), and the reader knows only the full form.
             String fromStart = readable.substring(start).replace(ITALIAN_ELIDED, ITALIAN_FULL);
+            Matcher one = POLISH_ONE_BEFORE_SCALE.matcher(fromStart);
+            int skipped = one.find() ? one.end() : 0;
+            fromStart = fromStart.substring(skipped);
             ParsePosition position = new ParsePosition(0);
             Number value;
             synchronized (reader) {
                 value = reader.parse(fromStart, position);
             }
-            int end = start + fromStart.substring(0, position.getIndex()).replace(ITALIAN_FULL, ITALIAN_ELIDED).length();
+            int end = start + skipped + fromStart.substring(0, position.getIndex()).replace(ITALIAN_FULL, ITALIAN_ELIDED).length();
             // ICU eats the space after the last word it read ("one point zero two " before "billion").
             while (end > start && Character.isWhitespace(text.charAt(end - 1))) end--;
-            if (value == null || end <= start) return null;
+            if (value == null || end <= start + skipped) return null;
             if (end < readable.length() && Character.isLetter(readable.charAt(end))) {
                 int word = end;
                 while (word > start && Character.isLetter(text.charAt(word - 1))) word--;
@@ -229,6 +258,12 @@ public final class DisplayNumerals {
             double number = value.doubleValue();
             boolean whole = number == Math.rint(number);
             if (whole && Math.abs(number) < SMALLEST_CONVERTED) return null;
+            if (!whole) {
+                // WHY: ICU takes "milionów" in after a Polish decimal without counting it, and the line said 1.3
+                // credits for 1.3 million.
+                Matcher scale = POLISH_SCALE_AT_END.matcher(text.substring(start, end));
+                if (scale.find()) end = start + scale.start();
+            }
 
             return new Figure(value, end);
         }

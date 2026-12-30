@@ -1,9 +1,13 @@
 package elite.intel.util;
 
+import com.ibm.icu.text.PluralRules;
+import com.ibm.icu.util.ULocale;
 import elite.intel.i18n.Language;
 import elite.intel.session.SystemSession;
+import elite.intel.ui.i18n.LocalizedNumbers;
 
 import static elite.intel.gameapi.i18n.EventsTextProvider.getText;
+import static elite.intel.gameapi.i18n.EventsTextProvider.hasText;
 
 /**
  * Utility class for converting numbers into text-to-speech (TTS)-friendly
@@ -88,7 +92,7 @@ public class TTSFriendlyNumberConverter {
         if (credits < 0) return getText(language, "tts.amount.negative", formatCredits(-credits, language));
 
         if (credits <= EXACT_LIMIT) {
-            return getText(language, "tts.amount.exact", NumberWords.of(credits, language));
+            return getText(language, inFormFor(credits, "tts.amount.exact", language), NumberWords.of(credits, language));
         }
 
         // Nearest thousand, up to a million. Rounding 999,600 up lands on a million, so let it fall through.
@@ -110,7 +114,8 @@ public class TTSFriendlyNumberConverter {
             return getText(language, "tts.amount.million");
         }
         if (tenths < 10_000L) {
-            return getText(language, "tts.amount.millions", NumberWords.of(tenths / 10.0, language));
+            double millions = tenths / 10.0;
+            return getText(language, inFormFor(millions, "tts.amount.millions", language), NumberWords.of(millions, language));
         }
 
         // Nearest ten million, expressed as billions with two decimals. Exactly one billion is singular for
@@ -119,7 +124,19 @@ public class TTSFriendlyNumberConverter {
         if (hundredths == 100) {
             return getText(language, "tts.amount.billion");
         }
-        return getText(language, "tts.amount.billions", NumberWords.of(hundredths / 100.0, language));
+        double billions = hundredths / 100.0;
+        return getText(language, inFormFor(billions, "tts.amount.billions", language), NumberWords.of(billions, language));
+    }
+
+    /**
+     * The key whose noun agrees with {@code number}: {@code key} with the number's CLDR plural category on it where the
+     * language's bundle has that form, else {@code key} itself. Polish says "dwa miliony", "pięć milionów" and "jeden
+     * przecinek trzy miliona"; most languages need one form and define no other.
+     */
+    private static String inFormFor(double number, String key, Language language) {
+        String category = PluralRules.forLocale(ULocale.forLocale(LocalizedNumbers.locale(language))).select(number);
+        String form = key + "." + category;
+        return hasText(language, form) ? form : key;
     }
 
     /**

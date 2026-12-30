@@ -30,6 +30,21 @@ class RewordingCheckTest {
         assertGood(Language.UK, "3 біологічних сигнали виявлено", "Маємо три біосигнали.");
     }
 
+    /** Polish numbers take the case of the sentence, and a rewording puts them in another one. */
+    @Test
+    void aPolishFigureMayChangeItsCase() {
+        assertGood(Language.PL, "Nagroda: dwieście osiemdziesiąt siedem tysięcy kredytów",
+                "Nagroda w wysokości dwustu osiemdziesięciu siedmiu tysięcy kredytów");
+        assertGood(Language.PL, "Nagroda: pięć tysięcy kredytów", "5 000 kredytów nagrody");
+        assertGood(Language.PL, "Tarcze: 42 procent.", "Tarcze na czterdziestu dwóch procentach.");
+        assertGood(Language.PL, "Sygnały biologiczne: 3", "Mamy trzy sygnały biologiczne.");
+        assertGood(Language.PL, "Wykryto 3 sygnały", "Skan pokazał obecność trzech sygnałów.");
+        assertGood(Language.PL, "45,1 miliona kredytów", "Czterdzieści pięć przecinek jeden miliona kredytów");
+        assertGood(Language.PL, "Odkryto nowy system!", "Jeszcze jeden system, którego nikt nie widział.");
+        assertBad(Language.PL, "Wykryto 3 sygnały", "Skan pokazał obecność czterech sygnałów.");
+        assertBad(Language.PL, "Nagroda: pięć tysięcy kredytów", "Nagroda: sześć tysięcy kredytów");
+    }
+
     @Test
     void aChangedInventedOrMissingFigureIsAProblem() {
         assertBad(Language.DE, "etwa zweihundertsiebenundachtzigtausend Credits", "etwa 278.000 Credits");

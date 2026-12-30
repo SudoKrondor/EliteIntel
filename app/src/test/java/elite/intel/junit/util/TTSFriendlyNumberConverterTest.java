@@ -163,6 +163,67 @@ class TTSFriendlyNumberConverterTest {
         }
     }
 
+    /** Polish changes the noun with the number, and a fraction takes a form of its own. */
+    @Test
+    void polishAmountsAgreeWithTheirNumber() {
+        SystemSession.getInstance().setLanguage(Language.PL);
+        assertSpoken("jeden kredyt", 1);
+        assertSpoken("trzy kredyty", 3);
+        assertSpoken("dwanaście kredytów", 12);
+        assertSpoken("sto dwadzieścia dwa kredyty", 122);
+        assertSpoken("pięć tysięcy kredytów", 5_000);
+        assertSpoken("mniej więcej jeden milion kredytów", 1_000_000);
+        assertSpoken("mniej więcej jeden przecinek trzy miliona kredytów", 1_284_300);
+        assertSpoken("mniej więcej dwa miliony kredytów", 2_000_000);
+        assertSpoken("mniej więcej pięć milionów kredytów", 5_000_000);
+        assertSpoken("mniej więcej dwanaście milionów kredytów", 12_000_000);
+        assertSpoken("mniej więcej dwadzieścia dwa miliony kredytów", 22_000_000);
+        assertSpoken("mniej więcej czterdzieści pięć przecinek jeden miliona kredytów", 45_132_120);
+        assertSpoken("mniej więcej jeden przecinek zero dwa miliarda kredytów", 1_023_309_245L);
+        assertSpoken("mniej więcej trzy miliardy kredytów", 3_000_000_000L);
+        assertSpoken("mniej więcej pięć miliardów kredytów", 5_000_000_000L);
+        assertSpoken("minus mniej więcej dwa miliony kredytów", -2_000_000);
+    }
+
+    @Test
+    void russianAmountsAgreeWithTheirNumber() {
+        SystemSession.getInstance().setLanguage(Language.RU);
+        assertSpoken("один кредит", 1);
+        assertSpoken("двадцать два кредита", 22);
+        assertSpoken("двенадцать кредитов", 12);
+        assertSpoken("пять тысяч кредитов", 5_000);
+        assertSpoken("примерно триста сорок три тысячи кредитов", 342_600);
+        assertSpoken("примерно один миллион кредитов", 1_000_000);
+        assertSpoken("примерно одна целая три десятых миллиона кредитов", 1_284_300);
+        assertSpoken("примерно два миллиона кредитов", 2_000_000);
+        assertSpoken("примерно пять миллионов кредитов", 5_000_000);
+        assertSpoken("примерно двадцать один миллион кредитов", 21_000_000);
+        assertSpoken("примерно двадцать одна целая три десятых миллиона кредитов", 21_300_000);
+        assertSpoken("примерно один миллиард кредитов", 1_000_000_000L);
+        assertSpoken("примерно одна целая две сотых миллиарда кредитов", 1_023_309_245L);
+        assertSpoken("примерно три миллиарда кредитов", 3_000_000_000L);
+    }
+
+    @Test
+    void ukrainianAmountsAgreeWithTheirNumber() {
+        SystemSession.getInstance().setLanguage(Language.UK);
+        assertSpoken("один кредит", 1);
+        assertSpoken("двадцять два кредити", 22);
+        assertSpoken("дванадцять кредитів", 12);
+        assertSpoken("приблизно триста сорок три тисячі кредитів", 342_600);
+        assertSpoken("приблизно один мільйон кредитів", 1_000_000);
+        assertSpoken("приблизно один кома три мільйона кредитів", 1_284_300);
+        assertSpoken("приблизно два мільйони кредитів", 2_000_000);
+        assertSpoken("приблизно двадцять один мільйон кредитів", 21_000_000);
+        assertSpoken("приблизно двадцять мільйонів кредитів", 20_000_000);
+        assertSpoken("приблизно три мільярди кредитів", 3_000_000_000L);
+        assertSpoken("приблизно один кома нуль два мільярда кредитів", 1_023_309_245L);
+    }
+
+    private static void assertSpoken(String expected, long credits) {
+        assertEquals(expected, TTSFriendlyNumberConverter.formatCreditsForSpeech(credits));
+    }
+
     // --- Spoken counts ---
 
     /**

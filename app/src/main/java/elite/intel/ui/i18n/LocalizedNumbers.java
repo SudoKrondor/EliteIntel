@@ -64,7 +64,7 @@ public final class LocalizedNumbers {
      * {@code ptbz}, which no locale data exists for. Number formatting needs a real locale, so the
      * two Portuguese variants map to the countries they actually are.
      */
-    static Locale locale(Language language) {
+    public static Locale locale(Language language) {
         return switch (language) {
             case EN -> Locale.ENGLISH;
             case RU -> Locale.forLanguageTag("ru");

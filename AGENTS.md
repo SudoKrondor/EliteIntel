@@ -2,6 +2,22 @@
 
 This file provides guidance to AI coding agents (Claude Code, Codex, Cursor and others) working with code in this repository. `CLAUDE.md` only imports it.
 
+## Game API
+
+No game memory reading, no process injection. All game data comes from the journal file (officially documented third-party API), EDSM/Spansh, or the EDDN relay. This is a hard architectural constraint - do not introduce any mechanism that bypasses it.
+
+**EDDN is subscribe-only.** `EddnListener` (`gameapi.eddn`) reads the public relay of other commanders' journal
+events - the gateway has already stripped the personal fields - and nothing of ours is ever uploaded. It runs
+silently on one daemon thread from app start, feeds only the hunting-ground and conflict-zone ledgers
+(`EddnSightings`), and announces nothing. Resource sites are permanent; conflict zones expire a week after
+their last sighting (`ConflictZoneManager.WAR_LIFETIME`) because the background simulation redraws the wars
+weekly. If the listener dies, the app is whole without it and just learns more slowly.
+
+## API Keys
+
+API keys are encrypted at rest via `Cypher` and read through `SystemSession` (`getAiApiKey`, `getTtsApiKey`).
+Never log or transmit them.
+
 ## Branching Model
 
 `master` is **not** trunk. The model is release-train style:
@@ -280,9 +296,6 @@ EDDI's names into the real columns. Ship modules have only the `_community` colu
 a module said in the commander's or the game client's language back to the English name Spansh matches
 (`FuzzySearch.shipModuleSpellings`).
 
-API keys are encrypted at rest via `Cypher` and read through `SystemSession` (`getAiApiKey`, `getTtsApiKey`).
-Never log or transmit them.
-
 ### IntelliJ IDEA Note
 
 Classes discovered via reflection (event subscribers, auto-registered commands/queries) are flagged
@@ -294,14 +307,3 @@ via Settings → Editor → Inspections → "Unused declaration" → Entry point
 These entry-point annotations are stored in `.idea/misc.xml` under `EntryPointsManager` (not in the
 inspection profile), which is checked in so everyone shares them — `.gitignore` ignores `.idea/*` but
 re-includes `!.idea/misc.xml`. Add new reflection-marker annotations to that list and commit `misc.xml`.
-
-## Game API
-
-No game memory reading, no process injection. All game data comes from the journal file (officially documented third-party API), EDSM/Spansh, or the EDDN relay. This is a hard architectural constraint - do not introduce any mechanism that bypasses it.
-
-**EDDN is subscribe-only.** `EddnListener` (`gameapi.eddn`) reads the public relay of other commanders' journal
-events - the gateway has already stripped the personal fields - and nothing of ours is ever uploaded. It runs
-silently on one daemon thread from app start, feeds only the hunting-ground and conflict-zone ledgers
-(`EddnSightings`), and announces nothing. Resource sites are permanent; conflict zones expire a week after
-their last sighting (`ConflictZoneManager.WAR_LIFETIME`) because the background simulation redraws the wars
-weekly. If the listener dies, the app is whole without it and just learns more slowly.

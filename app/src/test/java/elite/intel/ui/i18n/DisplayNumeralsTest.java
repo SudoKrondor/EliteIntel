@@ -125,6 +125,36 @@ class DisplayNumeralsTest {
                 DisplayNumerals.digits("mil duzentos e vinte e quatro toneladas", Language.PTBZ));
     }
 
+    /** ICU read "jeden przecinek trzy milionów" as 1.3 and swallowed the million (rephrase benchmark, 2026-12-30). */
+    @Test
+    void aPolishDecimalKeepsItsScale() {
+        String decimal = LocalizedNumbers.decimal(1.3, Language.PL);
+        for (String scale : new String[]{"milionów", "miliona", "miliony", "tysięcy", "tysiąca", "miliardów", "miliarda"}) {
+            assertEquals(decimal + " " + scale + " kredytów",
+                    DisplayNumerals.digits("jeden przecinek trzy " + scale + " kredytów", Language.PL));
+        }
+        assertEquals("około " + LocalizedNumbers.decimal(45.1, Language.PL) + " milionów kredytów.",
+                DisplayNumerals.digits("około czterdzieści pięć przecinek jeden milionów kredytów.", Language.PL));
+    }
+
+    @Test
+    void onePolishMillionIsOneFigure() {
+        assertEquals("mniej więcej " + LocalizedNumbers.grouped(1_000_000, Language.PL) + " kredytów",
+                DisplayNumerals.digits("mniej więcej jeden milion kredytów", Language.PL));
+        assertEquals(LocalizedNumbers.grouped(1_300_000, Language.PL) + " kredytów",
+                DisplayNumerals.digits("jeden milion trzysta tysięcy kredytów", Language.PL));
+        assertEquals("jeden system", DisplayNumerals.digits("jeden system", Language.PL));
+    }
+
+    @Test
+    void aScaleWordAfterAFigureBelongsToIt() {
+        assertEquals("1,3 miliona kredytów", DisplayNumerals.digits("1,3 miliona kredytów", Language.PL));
+        assertEquals("5 mil créditos", DisplayNumerals.digits("5 mil créditos", Language.ES));
+        assertEquals("1,3 mil milhões de créditos", DisplayNumerals.digits("1,3 mil milhões de créditos", Language.PT));
+        assertEquals("5 mille crédits", DisplayNumerals.digits("5 mille crédits", Language.FR));
+        assertEquals("1.000 créditos", DisplayNumerals.digits("mil créditos", Language.ES));
+    }
+
     private static String expected(Language language, String unit) {
         return LocalizedNumbers.grouped(1224, language) + " " + unit;
     }

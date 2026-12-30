@@ -46,7 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RephraseBenchmarkLiveTest {
 
     private static final String REPORT = "build/reports/rephrase-benchmark.tsv";
-    private static final List<Language> LANGUAGES = List.of(Language.EN, Language.IT, Language.DE, Language.UK);
+    private static final List<Language> LANGUAGES = List.of(Language.EN, Language.IT, Language.DE, Language.UK,
+            Language.PL);
     private static final int PERSONALITIES_PER_LINE = 2;
     private static final int REPEATS = 8;
     private static final int PARALLEL = 4;

@@ -33,6 +33,11 @@ public final class EventsTextProvider {
         return args.length == 0 ? pattern : new MessageFormat(pattern, MessageLocales.formatting(locale)).format(args);
     }
 
+    /** Whether {@code language} has its own text under {@code key}, for forms only some languages need. */
+    public static boolean hasText(Language language, String key) {
+        return getBundle(locale(language)).containsKey(key);
+    }
+
     private static Locale locale() {
         Language language = SystemSession.getInstance().getLanguage();
         return locale(language);
