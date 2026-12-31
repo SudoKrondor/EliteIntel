@@ -102,12 +102,12 @@ public class JumpCompletedSubscriber {
                 }
                 if (isSellerSystem && station != null) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
-                            "Head to " + station.getSourceStationName() + " buy " + FuzzySearch.localizedCommodityName(station.getSourceCommodity()),
+                            localizedEvent("event.route.trade.buy", station.getSourceStationName(), FuzzySearch.localizedCommodityName(station.getSourceCommodity())),
                             "Remind the commander of their active trade route: state the station name and the commodity to buy.");
                 }
                 if (isBuyerSystem && station != null) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
-                            "Head to " + station.getDestinationStationName() + " sell " + FuzzySearch.localizedCommodityName(station.getDestinationCommodity()),
+                            localizedEvent("event.route.trade.sell", station.getDestinationStationName(), FuzzySearch.localizedCommodityName(station.getDestinationCommodity())),
                             "Remind the commander of their active trade route: state the station name and the commodity to sell.");
                 }
             }
