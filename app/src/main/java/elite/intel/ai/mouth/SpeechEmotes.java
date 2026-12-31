@@ -91,6 +91,24 @@ public final class SpeechEmotes {
     }
 
     /**
+     * A model's line with its laugh kept only where it opens the line, as one bare tag; every other tag is removed.
+     * <p>
+     * WHY: a laugh before the first word reacts to what the speaker just heard, one after it sounds like the speaker
+     * laughing at their own joke. The prompt asks for the first, this makes sure of it. Punctuation right after the
+     * tag goes too, or the sentence split would cut the laugh off from the words it belongs to. A line that is
+     * nothing but its laugh has nothing to say, and is empty.
+     */
+    public static String openingOnly(String text) {
+        if (text == null || text.isEmpty()) return "";
+        Matcher run = TAG_RUN.matcher(text);
+        if (!run.find()) return text;
+        String words = strip(text);
+        if (!hasWords(words)) return "";
+        Emote emote = hasWords(text.substring(0, run.start())) ? null : firstEmoteIn(run.group());
+        return emote == null ? words : emote.tag + " " + words.replaceFirst("^[\\s,.!?;:\u2026]+", "");
+    }
+
+    /**
      * The text with every tag removed: what is shown, remembered, or sent to an engine without emotes.
      */
     public static String strip(String text) {
@@ -107,7 +125,11 @@ public final class SpeechEmotes {
      */
     public static boolean isEmoteOnly(String fragment) {
         if (fragment == null || !ONE_TAG.matcher(fragment).find()) return false;
-        return strip(fragment).codePoints().noneMatch(Character::isLetterOrDigit);
+        return !hasWords(strip(fragment));
+    }
+
+    private static boolean hasWords(String text) {
+        return text.codePoints().anyMatch(Character::isLetterOrDigit);
     }
 
     private static Emote firstEmoteIn(String run) {

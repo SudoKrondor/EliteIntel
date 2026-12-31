@@ -445,6 +445,11 @@ tasks.register('localIntegrationTest', Test) {
     // the IDE or the terminal, so every phrase would be refused. Headless, GameWindowFocus cannot tell and allows them
     // - as in the default test task. Nothing here needs a display: commands are recorded, never pressed.
     systemProperty 'java.awt.headless', 'true'
+    // Which AI a run uses, given as -D on the Gradle command line, which Gradle does not hand on by itself.
+    ['elite.intel.live.model', 'elite.intel.live.backend'].each { name ->
+        def value = providers.systemProperty(name).getOrNull()
+        if (value != null) systemProperty name, value
+    }
     testLogging {
         events 'passed', 'failed', 'skipped'
         exceptionFormat = 'full'

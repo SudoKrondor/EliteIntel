@@ -24,9 +24,37 @@ import java.util.Optional;
  */
 public final class LiveTestLmStudio {
 
+    /**
+     * Runs a suite on LM Studio whatever AI the settings name, so a big one can be kept off a paid cloud key: the
+     * value is the model, {@code google/gemma-4-e4b} for the app's own. Any other name is taken as already loaded.
+     */
+    private static final String MODEL_PROPERTY = "elite.intel.live.model";
+
     private static boolean done;
 
     private LiveTestLmStudio() {
+    }
+
+    /**
+     * Points the settings at the LM Studio model {@value #MODEL_PROPERTY} names, if it names one. Call after
+     * {@code LiveTestDatabase.useSnapshot()}, so only the run's copy of the settings changes.
+     */
+    public static void useModelNamedForThisRun() {
+        String model = System.getProperty(MODEL_PROPERTY);
+        if (model != null && !model.isBlank()) useLocalModel(model);
+    }
+
+    /** As {@link #useModelNamedForThisRun}, for a suite that always runs locally: the app's own model by default. */
+    public static void useLocalModel() {
+        useLocalModel(System.getProperty(MODEL_PROPERTY, LmStudioDefaults.MODEL));
+    }
+
+    private static void useLocalModel(String model) {
+        SystemSession session = SystemSession.getInstance();
+        session.setUseLocalCommandLlm(true);
+        // WHY both: a query is answered by a second request with its own switch, and it went to the paid cloud key.
+        session.setUseLocalQueryLlm(true);
+        session.setLmStudioSettings(LmStudioDefaults.ADDRESS, model);
     }
 
     /**

@@ -71,7 +71,7 @@ final class NarrationPrompt {
                 .replace("{addressee}", addresseeClause)
                 .replace("{address}", addressRule)
                 .replace("{language}", VegaSystemPrompt.languageName())
-                .replace("{personalityClause}", VegaSystemPrompt.personalityClause(speaker))
+                .replace("{personalityClause}", speaker.personality().getPersonalityClause())
                 .replace("{selfGender}", VegaSystemPrompt.selfGender(speaker));
     }
 }

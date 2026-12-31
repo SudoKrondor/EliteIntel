@@ -3,6 +3,9 @@ package elite.intel.ai.brain.vega.input;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import elite.intel.ai.brain.AiTransportResult;
+import elite.intel.ai.brain.vega.llm.GeminiLlmAdapter;
+import elite.intel.ai.brain.inference.gemini.GeminiClient;
 import elite.intel.ai.brain.ShipPersonality;
 import elite.intel.ai.brain.actions.handlers.QueryHandlerFactory;
 import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
@@ -84,11 +87,18 @@ public final class VegaEvalHarness {
     private volatile String lastRequestBody;
 
     /**
-     * The LLM backend the eval drives: the local LM Studio endpoint (default) or the Mistral cloud endpoint.
+     * The LLM backend the eval drives: the local LM Studio endpoint (default), or a cloud one on the saved API key.
      */
-    public enum Backend {LMSTUDIO, MISTRAL}
+    public enum Backend {LMSTUDIO, MISTRAL, GEMINI}
 
     private final Backend backend;
+    private boolean queriesRun = true;
+    /**
+     * The least time between two requests to Gemini, so a run is not refused for sending too many: three test
+     * processes side by side stay at 60 a minute.
+     */
+    private static final long CLOUD_REQUEST_GAP_MS = 3_000;
+    private long nextCloudRequestAt;
 
     private VegaSubsystemGate gate;
     private ThoughtDispatcher dispatcher;
@@ -123,6 +133,25 @@ public final class VegaEvalHarness {
         this.backend = backend;
     }
 
+    private synchronized void spaceOutCloudRequests() {
+        long wait = nextCloudRequestAt - System.currentTimeMillis();
+        try {
+            if (wait > 0) Thread.sleep(wait);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("interrupted while spacing out cloud requests", e);
+        }
+        nextCloudRequestAt = System.currentTimeMillis() + CLOUD_REQUEST_GAP_MS;
+    }
+
+    /**
+     * Records queries like commands instead of running them, for a suite that scores only which tool was picked:
+     * a query that runs asks the LLM a second time to word its answer. Call before {@link #boot}.
+     */
+    public void recordQueriesOnly() {
+        queriesRun = false;
+    }
+
     /**
      * Boots the full VEGA subsystem and starts a fresh trace file.
      */
@@ -154,6 +183,16 @@ public final class VegaEvalHarness {
                 model = "mistral (cloud)";
                 adapter = new MistralLlmAdapter();
                 rawSend = body -> MistralClient.getInstance().sendJsonRequest(body);
+            }
+            case GEMINI -> {
+                model = GeminiClient.MODEL_FLASH + " (cloud)";
+                adapter = new GeminiLlmAdapter();
+                rawSend = body -> {
+                    spaceOutCloudRequests();
+                    AiTransportResult outcome = GeminiClient.getInstance().sendVegaRequest(body, GeminiClient.MODEL_FLASH);
+                    if (outcome instanceof AiTransportResult.Success success) return success.response();
+                    throw new IllegalStateException("Gemini request failed");
+                };
             }
             default -> {
                 LiveTestLmStudio.ensureServingSavedModel();
@@ -190,7 +229,7 @@ public final class VegaEvalHarness {
             try {
                 if (fn != null) {
                     result = fn.handle(toolName, request.arguments(), "");
-                } else if (query != null) {
+                } else if (query != null && queriesRun) {
                     result = query.handle(toolName, request.arguments(), ""); // read-only: safe to run in the eval
                 }
             } catch (Exception ignored) {

@@ -7,6 +7,7 @@ import elite.intel.ai.brain.vega.model.ThoughtSource;
 import elite.intel.ai.brain.vega.model.Urgency;
 import elite.intel.ai.brain.vega.model.speech.SpeechRequest;
 import elite.intel.ai.brain.vega.speech.SpeechGateway;
+import elite.intel.ai.mouth.SpeechEmotes;
 import elite.intel.crew.SpeakingStation;
 import elite.intel.util.json.JsonUtils;
 
@@ -30,7 +31,8 @@ public final class SpeakFunction implements SystemFunction {
     /**
      * The words a {@code speak} invocation carries, with any response envelope the model wrapped them in
      * removed (see {@link SpokenTextEnvelope}) and the characters a speech engine reads aloud stripped
-     * (see {@link SpokenTextSymbols}). Every reader of {@link #PARAM_TEXT} goes through here so the line
+     * (see {@link SpokenTextSymbols}), and any laugh that does not open the line dropped
+     * (see {@link SpeechEmotes#openingOnly}). Every reader of {@link #PARAM_TEXT} goes through here so the line
      * that is spoken and the line that is remembered are the same one - which is why the strip belongs
      * here and not in the mouth: an em dash the commander hears as a minus sign should not survive into
      * the chat panel or the dialogue history either.
@@ -41,7 +43,7 @@ public final class SpeakFunction implements SystemFunction {
 
     /** The same clean-up for words a model returned as plain text, with no {@code speak} call; blank for null. */
     public static String spokenForm(String modelText) {
-        return SpokenTextSymbols.strip(SpokenTextEnvelope.unwrap(modelText));
+        return SpeechEmotes.openingOnly(SpokenTextSymbols.strip(SpokenTextEnvelope.unwrap(modelText)));
     }
 
     @Override
@@ -54,13 +56,39 @@ public final class SpeakFunction implements SystemFunction {
         return "Speak a message to the commander.";
     }
 
+    /**
+     * WHY example phrases: every command brings its own, so a remark that named a ship part ("chaff never seems to
+     * fool them") matched the command and ran it. The same rule written into the prompt changed nothing
+     * (measured with {@code ChatOrCommandLiveTest}, 2026-12-30).
+     */
+    @Override
+    public String llmDescription(ThoughtSource source) {
+        if (source != ThoughtSource.COMMANDER) return llmDescription();
+        return "Talk to the commander: answer them, or join in when they only comment, complain or remember. "
+                + "Example phrases: that was a close call, I hate this scanner, my old fighter was terrible, "
+                + "limpets are so expensive, mining is boring, I love the sound of the drills, that carrier looks old.";
+    }
+
     @Override
     public List<ActionParameterSpec> parameters() {
-        return List.of(
-                new ActionParameterSpec(PARAM_TEXT, "string", true,
-                        "The exact words to speak to the commander.",
-                        List.of(), null)
-        );
+        return textDescribedAs("The exact words to speak to the commander.");
+    }
+
+    /**
+     * WHY a worked example: told of a hard seat she answered "I have adjusted the lumbar support", with no function
+     * run. Rules against claiming an action changed little, an example of the reply wanted beside the one not wanted
+     * did (measured with {@code ChatOrCommandLiveTest}, 2026-12-30). The prompt's chat branch carries the same pair.
+     */
+    @Override
+    public List<ActionParameterSpec> parameters(ThoughtSource source) {
+        if (source != ThoughtSource.COMMANDER) return parameters();
+        return textDescribedAs("The exact words to speak to the commander. To a comment like \"that asteroid nearly got "
+                + "us\", say \"Far too close for my taste\", not \"I will adjust our course\" or \"I can scan for "
+                + "others\".");
+    }
+
+    private static List<ActionParameterSpec> textDescribedAs(String description) {
+        return List.of(new ActionParameterSpec(PARAM_TEXT, "string", true, description, List.of(), null));
     }
 
     @Override

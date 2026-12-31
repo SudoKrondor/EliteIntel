@@ -158,6 +158,7 @@ public final class VegaRoutingHarness {
         // WHY: with push-to-talk on, wake and sleep are hidden from the LLM (WakeupCommand/SleepCommand
         // isVisibleForLLM), so their cases would fail on the developer's own setting, whatever the model does.
         SystemSession.getInstance().setPushToTalkEnabled(false);
+        LiveTestLmStudio.useModelNamedForThisRun();
         LiveTestLmStudio.ensureServingSavedModel();
         CommandRegistry.getInstance().load();
         QueryRegistry.getInstance().load();

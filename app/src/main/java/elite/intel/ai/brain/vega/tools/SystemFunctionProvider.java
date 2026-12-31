@@ -61,9 +61,9 @@ public final class SystemFunctionProvider {
                         .thenComparing(SystemFunction::id))
                 .map(function -> new LlmToolDefinition(
                         function.id(),
-                        function.llmDescription(),
+                        function.llmDescription(source),
                         "",
-                        function.parameters()))
+                        function.parameters(source)))
                 .toList();
     }
 

@@ -126,7 +126,7 @@ public class TransmissionReceivedSubscriber {
     private static void retortToPirateScan(String pirate, String hail) {
         VegaRuntime.narrator(CrewStation.TACTICAL).narrateTo(pirate,
                 "Pirate " + pirate + " is scanning our cargo hold and radioed us: \"" + hail + "\"",
-                VoiceCues.withLaughInvited(CrewStation.TACTICAL, "One short, sarcastic and vitriolic retort to " + pirate
+                VoiceCues.withLaughOnCoinFlip(CrewStation.TACTICAL, "One short, sarcastic and vitriolic retort to " + pirate
                         + " about their scan of our hold. One sentence, no profanity."));
     }
 }

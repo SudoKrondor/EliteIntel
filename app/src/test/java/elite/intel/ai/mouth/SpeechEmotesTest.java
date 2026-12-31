@@ -53,6 +53,7 @@ class SpeechEmotesTest {
         String text = "Ratio 3 : 2 , as  written.";
         assertSame(text, SpeechEmotes.strip(text));
         assertSame(text, SpeechEmotes.voice(text));
+        assertSame(text, SpeechEmotes.openingOnly(text));
     }
 
     @Test
@@ -76,7 +77,39 @@ class SpeechEmotesTest {
     }
 
     @Test
+    void aLaughThatOpensTheLineIsKeptAsOneBareTag() {
+        assertEquals("<laugh> Fair point, Commander.", SpeechEmotes.openingOnly("<laugh> Fair point, Commander."));
+        assertEquals("<laugh> Fair point.", SpeechEmotes.openingOnly("&lt;laugh&gt;&lt;laugh&gt; Fair point."));
+    }
+
+    @Test
+    void aLaughAfterTheSpeakersOwnWordsIsDropped() {
+        assertEquals("Fair point, Commander.", SpeechEmotes.openingOnly("Fair point, Commander. <laugh>"));
+        assertEquals("Fair point. Try the brakes.", SpeechEmotes.openingOnly("Fair point. <laugh> Try the brakes."));
+        assertEquals("<laugh> Fair point. Try the brakes.",
+                SpeechEmotes.openingOnly("<laugh> Fair point. <laugh> Try the brakes."));
+    }
+
+    @Test
+    void anOpeningLaughStaysInTheFirstSentence() {
+        assertEquals("<laugh> Fair point.", SpeechEmotes.openingOnly("<laugh>. Fair point."));
+        assertEquals("<laugh> \u00A1Buena esa!", SpeechEmotes.openingOnly("<laugh>! \u00A1Buena esa!"));
+    }
+
+    @Test
+    void aLineThatIsOnlyItsLaughHasNothingToSay() {
+        assertEquals("", SpeechEmotes.openingOnly("<laugh>"));
+        assertEquals("", SpeechEmotes.openingOnly("<laugh>."));
+    }
+
+    @Test
+    void anOpeningTagTheEngineDoesNotKnowIsDropped() {
+        assertEquals("Fair point.", SpeechEmotes.openingOnly("<giggle> Fair point."));
+    }
+
+    @Test
     void nullAndEmptyAreEmpty() {
+        assertEquals("", SpeechEmotes.openingOnly(null));
         assertEquals("", SpeechEmotes.voice(null));
         assertEquals("", SpeechEmotes.strip(""));
         assertFalse(SpeechEmotes.isEmoteOnly(null));

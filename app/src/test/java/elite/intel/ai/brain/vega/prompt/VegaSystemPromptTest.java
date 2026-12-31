@@ -26,7 +26,11 @@ class VegaSystemPromptTest {
      * dilutes the rest for a small local model. Raise this number only with a reason that is not "the new rule
      * did not fit".
      *
-     * <p>It last fired when the fallback branch was told never to report an action no function performed
+     * <p>It last fired when small talk got a branch of its own ({@link #smallTalkIsJoinedOnlyAfterNoFunctionFits}).
+     * The list of characters never to write paid most of it, since {@code SpokenTextSymbols} strips them in code; the
+     * rest came from half-sentences that said nothing the model does not do anyway.
+     *
+     * <p>Before that it fired when the fallback branch was told never to report an action no function performed
      * ({@link #aReplyNeverClaimsAnActionNoFunctionPerformed}). The branch paid for itself: "using reasoning or"
      * became "from", and "decline only requests requiring unavailable external data or actions" went, since the
      * new sentence says what to do about actions and <em>Game-data questions require their matching function</em>
@@ -163,6 +167,7 @@ class VegaSystemPromptTest {
                 "IF <pending_clarification> continues",
                 "ELSE IF any offered game function fits the input",
                 "ELSE IF one trusted fact fully answers the request: call speak",
+                "ELSE IF the commander is chatting",
                 "ELSE: call speak for truthful text-only answers");
         assertTrue(normalized.contains("Only request_input opens a continuation"));
         assertTrue(normalized.contains("Combine its <original_command> with the current commander input"));
@@ -185,6 +190,24 @@ class VegaSystemPromptTest {
 
         assertTrue(normalized.contains("For an action no offered function performs, say it is unavailable, "
                 + "never that it is done"));
+    }
+
+    /**
+     * Small talk is answered as small talk, and only once no offered function fits.
+     *
+     * <p>WHY: the fallback branch knew two kinds of input, a question and an action nobody can perform, so a chatty
+     * line became the second: "sing me a song" was "Singing is unavailable" and "I miss real coffee" was "Making
+     * beverages is unavailable" (gemma-4-e4b, 2026-12-30). The branch sits below the function branch, so it cannot
+     * outrank an order, and says that chat reports no action, because the first draft answered "wish me luck" with a
+     * course it had never plotted. {@code ChatOrCommandLiveTest} measures both sides; run it before touching this.
+     */
+    @Test
+    void smallTalkIsJoinedOnlyAfterNoFunctionFits() {
+        String normalized = prompt.staticRules(ThoughtSource.COMMANDER).replaceAll("\\s+", " ");
+
+        assertOrdered(normalized, "ELSE IF any offered game function fits the input",
+                "ELSE IF the commander is chatting", "For an action no offered function performs");
+        assertTrue(normalized.contains("An order is never chat, and chat never reports an action or ship data"));
     }
 
     /**
@@ -428,6 +451,20 @@ class VegaSystemPromptTest {
         assertTrue(text.contains("The commander speaks " + inputLanguageName()));
         assertTrue(text.contains("Write speak.text and"));
         assertTrue(text.contains("request_input.question in " + name));
+    }
+
+    /**
+     * WHY: a complaint made her say she had fixed it, with no function run. The rule works from the end of the message
+     * and did not from the middle, and it must keep naming all three tenses: each one was heard.
+     */
+    @Test
+    void theLastWordIsThatSpeakingRunsNothing() {
+        String closing = prompt.closingLanguageRule();
+
+        assertTrue(closing.contains("speak runs nothing"));
+        assertTrue(closing.contains("never says you did, are doing or will do anything to the ship"));
+        assertTrue(prompt.staticRules(ThoughtSource.COMMANDER).contains("You act only through functions"));
+        assertFalse(prompt.closingNarrationLanguageRule().contains("speak runs nothing"));
     }
 
     @Test

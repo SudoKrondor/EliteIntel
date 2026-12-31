@@ -11,6 +11,11 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * Whether VEGA may laugh in this reply, and the prompt line that lets her.
  * <p>
+ * A laugh answers what somebody else said or did, never the speaker's own line: a joke is funnier delivered dry. So it
+ * always opens the reply, and it is offered in two places only - a conversational reply to a commander who is joking
+ * ({@link #conversationRule}), and an event line made to mock ({@link #withLaughOnCoinFlip}). Every other narration
+ * and reworded announcement is dry. {@code SpeechEmotes.openingOnly} drops a laugh the model puts anywhere else.
+ * <p>
  * Offered only when both halves hold: the speaker's personality wants it, and the main voice is Supertonic, the one
  * engine that voices the tags. Anywhere else the line would cost prompt for tags that get stripped before they are
  * heard. The model is asked for one bare tag; {@code SpeechEmotes} writes the repeat count the engine needs and
@@ -23,8 +28,16 @@ public final class VoiceCues {
      * laugh out as the word "ha". The tag is the laugh the engine can actually make.
      */
     static final String RULE = """
-            Voice cue: you may add one <laugh> when a joke lands. Most replies need none. Write it once, after a \
-            sentence, untranslated.""";
+            Voice cue: when the commander tells a joke, makes fun of themselves or is sarcastic, open the reply with \
+            one <laugh>, untranslated. Never for bad news, a plain remark, an order or a question. Deliver your own \
+            jokes dry.""";
+
+    /**
+     * Points back at {@link #RULE} from the prompt branch that answers small talk. The second half is for the wildest
+     * personality, which laughed at every other plain remark without it.
+     */
+    static final String CHAT_CUE =
+            " Start with <laugh> if their own line is a joke or sarcasm; a plain remark or question gets none.";
 
     private VoiceCues() {
     }
@@ -38,25 +51,27 @@ public final class VoiceCues {
     }
 
     /**
-     * The prompt line, or nothing when a reply phrased in {@code personality} may not carry an emote.
+     * The line that follows the personality in the prompt that answers the commander, or nothing when a reply phrased
+     * in {@code personality} may not carry an emote.
      */
-    static String rule(ShipPersonality personality) {
+    static String conversationRule(ShipPersonality personality) {
         return available(personality) ? "\n" + RULE : "";
     }
 
     /**
-     * Event instructions for a line made to mock - a retort to a pirate - with the laugh invited, since a mocking
-     * line is where it is most at home. Unchanged when emotes are not available to {@code station}, the crew
-     * station the line will be spoken by.
+     * The reminder for the prompt's chat branch, or nothing on the same terms.
+     * <p>
+     * WHY both: the branch is what the model follows for small talk, and with no word of the laugh there it laughed at
+     * half as many jokes. The whole rule moved into the branch was worse still, 2 of 48 (gemma-4-e4b, 2026-12-30).
      */
-    public static String withLaughInvited(CrewStation station, String instructions) {
-        return available(Crew.speaker(station).personality()) ? invited(instructions) : instructions;
+    static String chatCue(ShipPersonality personality) {
+        return available(personality) ? CHAT_CUE : "";
     }
 
     /**
-     * Event instructions for a line that lands either way: half the time the laugh is invited, half the time the
-     * line is delivered dry. Unchanged when emotes are not available to {@code station}, the crew station the line
-     * will be spoken by.
+     * Event instructions for a line made to mock - a gloat over a kill, a retort to a pirate: half the time a laugh at
+     * the target is invited, half the time the line is delivered dry. Unchanged when emotes are not available to
+     * {@code station}, the crew station the line will be spoken by.
      */
     public static String withLaughOnCoinFlip(CrewStation station, String instructions) {
         return available(Crew.speaker(station).personality())
@@ -64,15 +79,7 @@ public final class VoiceCues {
                 : instructions;
     }
 
-    /**
-     * WHY the dry side says so: leaving the invitation out is not enough, because the voice-cue rule in the system
-     * prompt still allows a laugh, and a mocking line is exactly where the model takes it.
-     */
     static String coinFlipped(String instructions, boolean laugh) {
-        return laugh ? invited(instructions) : instructions + " Deliver it dry, with no voice cue.";
-    }
-
-    private static String invited(String instructions) {
-        return instructions + " You may end it with <laugh>.";
+        return laugh ? instructions + " You may open it with one <laugh>, untranslated." : instructions;
     }
 }

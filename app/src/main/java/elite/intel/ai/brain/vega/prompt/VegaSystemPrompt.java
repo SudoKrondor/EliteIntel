@@ -37,11 +37,18 @@ public final class VegaSystemPrompt implements SystemPromptText {
      * design, and the replayed history once a single reply slips. Commanders on other languages heard VEGA drift
      * into English over a long session (reported 2026-12-19), while query answers, whose analysis
      * prompt closes with the same reminder ({@code PromptFactory}), held their language.
+     * <p>
+     * It also carries the rule on false claims. Told the cockpit was cold she answered "I have increased the climate
+     * control output" with nothing run, in about 20 of 23 replies to a complaint (gemini-3.1-flash-lite, 2026-12-30).
+     * WHY here: the same rule in the chat branch or on the {@code speak} function changed little on that model, and
+     * said last it brought them down to about 8 of 30 with no order lost.
      */
     @Override
     public String closingLanguageRule() {
         return "FINAL RULE: write speak.text and request_input.question in " + languageName()
-                + ", whatever language the facts or earlier replies use.\n";
+                + ", whatever language the facts or earlier replies use.\n"
+                + "A complaint or remark is not an order to fix something. speak runs nothing, so speak.text never says "
+                + "you did, are doing or will do anything to the ship; say what you think of it instead.\n";
     }
 
     /**
@@ -76,14 +83,6 @@ public final class VegaSystemPrompt implements SystemPromptText {
 
     static String languageName() {
         return SystemSession.getInstance().getLanguage().displayName();
-    }
-
-    /**
-     * The personality's clause, followed by the voice-cue line when this personality may emote and the voice can
-     * make the sound. Both prompts take it here, so a spoken reply and a narrated event follow the same rule.
-     */
-    static String personalityClause(Crew.Speaker speaker) {
-        return speaker.personality().getPersonalityClause() + VoiceCues.rule(speaker.personality());
     }
 
     /**

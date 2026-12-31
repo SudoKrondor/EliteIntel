@@ -106,7 +106,12 @@ class SystemFunctionProviderTest {
                 .findFirst()
                 .orElseThrow();
 
-        assertTrue(speak.description().length() < 100);
+        // The commander's speak carries example remarks, as every command does; an event's stays bare.
+        assertTrue(speak.description().length() < 320);
+        assertTrue(speak.description().contains("Example phrases: "));
+        assertTrue(new SpeakFunction().llmDescription(ThoughtSource.EVENT).length() < 100);
+        assertEquals("The exact words to speak to the commander.",
+                new SpeakFunction().parameters(ThoughtSource.EVENT).getFirst().getDescription());
         assertTrue(requestInput.description().length() < 150);
         assertFalse(speak.description().contains("call request_input"));
         assertFalse(requestInput.description().contains("unsupported requests"));

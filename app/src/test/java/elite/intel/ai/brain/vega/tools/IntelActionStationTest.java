@@ -4,6 +4,9 @@ import elite.intel.ai.brain.actions.handlers.commands.builtin.OpenFssScanSystemC
 import elite.intel.ai.brain.actions.handlers.commands.builtin.SleepCommand;
 import elite.intel.ai.brain.actions.handlers.queries.AnalyzeLocalOutfittingQuery;
 import elite.intel.crew.CrewStation;
+import elite.intel.ai.brain.actions.handlers.commands.CommandRegistry;
+import elite.intel.ai.brain.actions.handlers.queries.QueryRegistry;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,6 +19,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class IntelActionStationTest {
 
     private final IntelActionTypeResolver resolver = new IntelActionTypeResolver();
+
+    /** Without this the test passed only when an earlier one in the same JVM had loaded them. */
+    @BeforeAll
+    static void loadRegistries() {
+        CommandRegistry.getInstance().load();
+        QueryRegistry.getInstance().load();
+    }
 
     @Test
     void anActionIsVoicedByTheStationItIsRegisteredTo() {
