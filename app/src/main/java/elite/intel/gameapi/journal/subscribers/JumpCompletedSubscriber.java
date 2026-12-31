@@ -105,12 +105,12 @@ public class JumpCompletedSubscriber {
                 boolean remindOfTrade = station != null && announcements.allows(Announcement.TRADE_ROUTE);
                 if (isSellerSystem && remindOfTrade) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
-                            "Head to " + station.getSourceStationName() + " buy " + FuzzySearch.localizedCommodityName(station.getSourceCommodity()),
+                            localizedEvent("event.route.trade.buy", station.getSourceStationName(), FuzzySearch.localizedCommodityName(station.getSourceCommodity())),
                             "Remind the commander of their active trade route: state the station name and the commodity to buy.");
                 }
                 if (isBuyerSystem && remindOfTrade) {
                     VegaRuntime.narrator(CrewStation.NAVIGATION).narrate(
-                            "Head to " + station.getDestinationStationName() + " sell " + FuzzySearch.localizedCommodityName(station.getDestinationCommodity()),
+                            localizedEvent("event.route.trade.sell", station.getDestinationStationName(), FuzzySearch.localizedCommodityName(station.getDestinationCommodity())),
                             "Remind the commander of their active trade route: state the station name and the commodity to sell.");
                 }
             }
