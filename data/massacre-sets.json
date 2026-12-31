@@ -1,7 +1,7 @@
 {
   "format": 1,
   "indexDate": "2026-03-02",
-  "contributors": 31,
+  "contributors": 32,
   "sets": [
     {
       "provider": {
@@ -1013,10 +1013,15 @@
         ],
         "factions": [
           "Caerus Comms Partners",
+          "Caerus Systems",
+          "Copernicus Consolidated Enterprise",
           "Democrats of Caerus",
-          "Freedom Party of Caerus"
+          "Freedom Party of Caerus",
+          "Sirius Special Forces"
         ],
         "stations": [
+          "Knight Station",
+          "Popov Hub",
           "Whymper City"
         ]
       },
@@ -1033,9 +1038,9 @@
         ]
       },
       "distanceLy": 9.9,
-      "stackDepth": 3,
+      "stackDepth": 6,
       "reporters": 1,
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "resourceSites": {
         "standard": 1,
         "low": 1,
@@ -1667,6 +1672,46 @@
         "low": 10,
         "high": 2,
         "hazardous": 4
+      },
+      "indexed": true
+    },
+    {
+      "provider": {
+        "system": "Ekono",
+        "systemAddress": 3205949786483,
+        "coords": [
+          59.125,
+          -155.156,
+          99.813
+        ],
+        "factions": [
+          "Union Party of Wangai"
+        ],
+        "stations": [
+          "Lundmark Terminal"
+        ]
+      },
+      "target": {
+        "system": "Snotock Ek",
+        "systemAddress": 9467852301777,
+        "coords": [
+          59.094,
+          -155.844,
+          96.313
+        ],
+        "factions": [
+          "Snotock Ek Pirates"
+        ]
+      },
+      "distanceLy": 3.57,
+      "stackDepth": 1,
+      "reporters": 1,
+      "lastSeen": "2026-12-30",
+      "resourceSites": {
+        "standard": 1,
+        "low": 3,
+        "high": 4,
+        "hazardous": 3
       },
       "indexed": true
     },
