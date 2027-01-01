@@ -2,9 +2,11 @@
 
 Cette politique explique quelles données sont traitées, comment elles sont utilisées, et quels choix sont disponibles.
 
-*Dernière mise à jour : 6 décembre 2026*
+*Dernière mise à jour : 1er janvier 2027*
 
 L'appli pour téléphone Elite Intel HUD a [sa propre politique de confidentialité](Mobile-HUD-Privacy).
+
+StarVizion est une application à part. Ce qu'elle envoie est décrit sous « Ce qui quitte votre ordinateur », sur [cette page](StarVizion-Sharing-Backups).
 
 ## Vue d'ensemble
 

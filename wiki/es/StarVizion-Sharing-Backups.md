@@ -86,8 +86,13 @@ Arranca StarVizion con `--data-folder` y una carpeta para tener un segundo conju
 | Cuándo | Qué | A quién |
 |---|---|---|
 | Al arrancar, si no lo has desactivado | Una consulta sobre la versión más reciente. GitHub ve tu dirección IP, como cualquier sitio web, y nada de lo que haces. | GitHub |
+| Una vez al día, si no lo has desactivado | La versión y si es Windows o Linux, con un identificador aleatorio que no dice nada de ti, para saber cuántos usan StarVizion. Google ve tu dirección IP, como cualquier sitio web. | Google (Firebase) |
 | Mientras YouTube está conectado | Tu clave de API y el id de tu emisión | Google |
 | Mientras Twitch está conectado | Tu sesión | Twitch |
 
-Eso es todo. No hay estadísticas, ni cuenta con nosotros, ni publicidad. La clave y la sesión se guardan en archivos en
+Eso es todo. Lo que haces y lo que creas nunca se cuenta ni se nos envía, y no hay cuenta con nosotros ni publicidad.
+Para desactivar el recuento diario, abre **Settings** (ajustes) y quita la marca de **Count this installation** (contar
+esta instalación).
+
+La clave y la sesión se guardan en archivos en
 tu ordenador, y nunca se escriben en el registro. No están cifradas, así que no le des tu carpeta de datos a nadie.

@@ -2,9 +2,11 @@
 
 Diese Richtlinie erläutert, welche Daten verarbeitet werden, wie sie verwendet werden und welche Wahlmöglichkeiten bestehen.
 
-*Zuletzt aktualisiert: 6. Dezember 2026*
+*Zuletzt aktualisiert: 1. Januar 2027*
 
 Die Handy-App Elite Intel HUD hat [eine eigene Datenschutzrichtlinie](Mobile-HUD-Privacy).
+
+StarVizion ist eine eigene App. Was sie sendet, steht unter „Was deinen Computer verlässt“ auf [dieser Seite](StarVizion-Sharing-Backups).
 
 ## Überblick
 

@@ -87,9 +87,14 @@ Starte StarVizion mit `--data-folder` und einem Ordner, um einen zweiten, getren
 | Wann | Was | An wen |
 |---|---|---|
 | Beim Start, falls du es nicht ausgeschaltet hast | Eine Anfrage nach der neuesten Version. GitHub sieht deine IP-Adresse, wie jede Website, und nichts darüber, was du tust. | GitHub |
+| Einmal am Tag, falls du es nicht ausgeschaltet hast | Die Version und ob es Windows oder Linux ist, unter einer zufälligen Kennung, die nichts über dich aussagt. So sehen wir, wie viele StarVizion nutzen. Google sieht deine IP-Adresse, wie jede Website. | Google (Firebase) |
 | Solange YouTube verbunden ist | Dein API-Schlüssel und die ID deines Streams | Google |
 | Solange Twitch verbunden ist | Deine Anmeldung | Twitch |
 
-Das ist alles. Es gibt keine Statistiken, kein Konto bei uns und keine Werbung. Schlüssel und Anmeldung liegen in Dateien
+Das ist alles. Was du tust und was du baust, wird nie gezählt oder an uns gesendet, und es gibt kein Konto bei uns und
+keine Werbung. Um die tägliche Zählung auszuschalten, öffne die **Settings** (Einstellungen) und entferne das Häkchen
+bei **Count this installation** (diese Installation zählen).
+
+Schlüssel und Anmeldung liegen in Dateien
 auf deinem Computer und werden nie ins Protokoll geschrieben. Sie sind nicht verschlüsselt, also gib deinen Datenordner
 niemandem.

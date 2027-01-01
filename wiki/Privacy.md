@@ -2,9 +2,11 @@
 
 This policy explains what data is handled, how it is used, and what choices are available.
 
-*Last Updated: December 6, 2026*
+*Last Updated: January 1, 2027*
 
 The phone app, Elite Intel HUD, has [its own privacy policy](Mobile-HUD-Privacy).
+
+StarVizion is an app of its own. What it sends is under "What leaves your computer" in [Sharing and Backups](StarVizion-Sharing-Backups).
 
 ## Overview
 

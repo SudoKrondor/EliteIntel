@@ -85,8 +85,12 @@ Start StarVizion with `--data-folder` and a folder to keep a second, separate se
 | When | What | To whom |
 |---|---|---|
 | At the start, if you did not switch it off | A question for the newest version. GitHub sees your IP address, as any website does, and nothing about what you do. | GitHub |
+| Once a day, if you did not switch it off | The version, and whether it is Windows or Linux, under a random ID that says nothing about you, so that we see how many use StarVizion. Google sees your IP address, as any website does. | Google (Firebase) |
 | While YouTube is connected | Your API key and your stream's id | Google |
 | While Twitch is connected | Your sign-in | Twitch |
 
-That is all. There are no statistics, no account with us and no advertising. The key and the sign-in are saved in files
+That is all. What you do and what you make is never counted or sent to us, and there is no account with us and no
+advertising. To switch the daily count off, open **Settings** and take the tick off **Count this installation**.
+
+The key and the sign-in are saved in files
 on your computer, and never written to the log. They are not encrypted, so do not give your data folder to anyone.

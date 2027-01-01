@@ -50,6 +50,13 @@
     .ops .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--c); box-shadow: 0 0 6px var(--c); }
     .ops .empty { border: 1px solid var(--line); background: rgba(0, 229, 255, .03); padding: 18px; margin-top: 18px; }
     .ops .scroll { overflow-x: auto; }
+    .ops .tabs { display: flex; gap: 6px; margin-top: 24px; border-bottom: 1px solid var(--line-strong); }
+    .ops .tabs button {
+        font: 700 15px/1 var(--f-ui); letter-spacing: .04em; color: var(--dim); background: none; cursor: pointer;
+        border: 0; border-bottom: 3px solid transparent; padding: 12px 18px; margin-bottom: -1px;
+    }
+    .ops .tabs button:hover { color: var(--text-strong); }
+    .ops .tabs button[aria-selected="true"] { color: var(--text-strong); border-bottom-color: var(--tab); }
 </style>
 </head>
 <body class="app-page" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
@@ -79,40 +86,82 @@
     <header class="page-hero">
         <span class="eyebrow">Team only</span>
         <h1>Install Stats</h1>
-        <div class="asof" id="asof">Loading…</div>
     </header>
-    <div id="stats"></div>
+    <div class="tabs" role="tablist" aria-label="App">
+        <button type="button" role="tab" id="tab-elite-intel" data-app="elite-intel" aria-controls="stats" style="--tab: var(--cyan)">Elite Intel</button>
+        <button type="button" role="tab" id="tab-starvizion" data-app="starvizion" aria-controls="stats" style="--tab: var(--pink)">StarVizion</button>
+    </div>
+    <div id="stats" role="tabpanel"></div>
 </div>
 <script>
 (function () {
     'use strict';
 
-    // Written nightly by elite-intel-nightly (StatsBuilder): {format, latest, days: [{date, installs, active1,
+    // Both files are written nightly by elite-intel-nightly (StatsBuilder): {format, latest, days: [{date, installs, active1,
     // active7, active30, gone, os: {...}, versions: {...}}]}. Active means pinged within 1, 7 or 30 days. OS and
     // version counts are installs active within 30 days.
+    const APPS = {
+        'elite-intel': { file: 'stats.json', first: 'V1.2' },
+        'starvizion': { file: 'stats-starvizion.json', first: 'the first version after 0.5.0' },
+    };
     const content = document.getElementById('stats');
-    const asof = document.getElementById('asof');
+    const tabs = Array.from(document.querySelectorAll('.ops .tabs button'));
     const fmt = n => Number(n).toLocaleString();
+    let shown = null;
 
-    fetch('stats.json', { cache: 'no-cache' })
-        .then(r => {
-            if (r.status === 404) return null;
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-        })
-        .then(stats => stats && stats.latest ? render(stats) : empty())
-        .catch(e => { asof.textContent = 'Could not load stats.json: ' + e.message; });
+    for (const tab of tabs) {
+        tab.addEventListener('click', () => { location.hash = tab.dataset.app; });
+        tab.addEventListener('keydown', e => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            const other = tabs[(tabs.indexOf(tab) + 1) % tabs.length];
+            other.focus();
+            other.click();
+        });
+    }
+    window.addEventListener('hashchange', show);
+    show();
 
-    function empty() {
-        asof.textContent = '';
-        content.innerHTML = '<div class="empty">No pings yet. The first ones arrive with V1.2, and the nightly job '
+    function show() {
+        const asked = location.hash.slice(1);
+        const app = Object.hasOwn(APPS, asked) ? asked : 'elite-intel';
+        if (app === shown) return;
+        shown = app;
+        for (const tab of tabs) {
+            const selected = tab.dataset.app === app;
+            tab.setAttribute('aria-selected', selected);
+            tab.tabIndex = selected ? 0 : -1;
+        }
+        content.setAttribute('aria-labelledby', 'tab-' + app);
+        load(app);
+    }
+
+    function load(app) {
+        const { file, first } = APPS[app];
+        // The other tab may be open by the time the file is here.
+        const fill = html => { if (shown === app) content.innerHTML = html; };
+        fill(note('Loading…'));
+        fetch(file, { cache: 'no-cache' })
+            .then(r => {
+                if (r.status === 404) return null;
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(stats => fill(stats && stats.latest ? render(stats) : empty(first)))
+            .catch(e => fill(note('Could not load ' + file + ': ' + escape(e.message))));
+    }
+
+    function note(text) {
+        return '<div class="asof" style="margin-top: 18px">' + text + '</div>';
+    }
+
+    function empty(first) {
+        return '<div class="empty">No pings yet. The first ones arrive with ' + first + ', and the nightly job '
             + 'writes the first row the night after.</div>';
     }
 
     function render(stats) {
         const l = stats.latest;
-        asof.textContent = 'As of ' + l.date + ' (UTC), updated nightly';
-        content.innerHTML = tiles(l)
+        return note('As of ' + l.date + ' (UTC), updated nightly') + tiles(l)
             + '<h2>Active installs over time</h2>' + chart(stats.days)
             + '<div class="cols"><div><h2>Operating system</h2>' + breakdown(l.os, l.active30) + '</div>'
             + '<div><h2>Version</h2>' + breakdown(l.versions, l.active30) + '</div></div>'

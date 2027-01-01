@@ -88,9 +88,14 @@ Lancez StarVizion avec `--data-folder` et un dossier pour garder un deuxième en
 | Quand | Quoi | Vers qui |
 |---|---|---|
 | Au démarrage, si vous ne l'avez pas désactivé | Une demande pour connaître la dernière version. GitHub voit votre adresse IP, comme tout site web, et rien de ce que vous faites. | GitHub |
+| Une fois par jour, si vous ne l'avez pas désactivé | La version, et s'il s'agit de Windows ou de Linux, sous un identifiant aléatoire qui ne dit rien de vous, pour savoir combien de personnes utilisent StarVizion. Google voit votre adresse IP, comme tout site web. | Google (Firebase) |
 | Pendant que YouTube est connecté | Votre clé API et l'identifiant de votre stream | Google |
 | Pendant que Twitch est connecté | Votre connexion | Twitch |
 
-C'est tout. Il n'y a ni statistiques, ni compte chez nous, ni publicité. La clé et la connexion sont enregistrées dans
+C'est tout. Ce que vous faites et ce que vous créez n'est jamais compté ni envoyé chez nous, et il n'y a ni compte chez
+nous, ni publicité. Pour désactiver le décompte quotidien, ouvrez **Settings** (réglages) et décochez **Count this
+installation** (compter cette installation).
+
+La clé et la connexion sont enregistrées dans
 des fichiers sur votre ordinateur, et jamais écrites dans le journal. Elles ne sont pas chiffrées : ne donnez donc votre
 dossier de données à personne.
