@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: Dépannage</title>
+<meta name="description" content="Regardez d&#39;abord Problems dans la barre du bas. Il liste ce qu&#39;il faut corriger, et Show in graph (montrer dans">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Troubleshooting.html">
+<meta property="og:title" content="StarVizion: Dépannage">
+<meta property="og:description" content="Regardez d&#39;abord Problems dans la barre du bas. Il liste ce qu&#39;il faut corriger, et Show in graph (montrer dans">
+<meta property="og:url" content="https://www.elite-intel.org/fr/StarVizion-Troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../StarVizion-Troubleshooting.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/StarVizion-Troubleshooting.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Troubleshooting.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Troubleshooting.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-Troubleshooting.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Tutoriels vidéo ↗</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="LLM-Bridge.html" class="sub">Pont LLM (expérimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">À propos de StarVizion</a><a href="StarVizion-Getting-Started.html">Premiers pas</a><a href="StarVizion-Library.html" class="sub">Bibliothèque et HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, jeux et VR</a><a href="StarVizion-First-Vizlet.html">Créer votre premier Vizlet</a><a href="StarVizion-Editor.html" class="sub">L&#39;éditeur</a><a href="StarVizion-Controllers.html" class="sub">Contrôleurs</a><a href="StarVizion-Engrams.html" class="sub">Formes, texte et son</a><a href="StarVizion-Synapses.html" class="sub">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Mouvement et effets</a><a href="StarVizion-Formulas.html" class="sub">Formules</a><a href="StarVizion-Live-Chat.html">Chat et alertes</a><a href="StarVizion-Sharing-Backups.html">Partage, sauvegardes et réglages</a><a href="StarVizion-Troubleshooting.html" class="active" aria-current="page">Dépannage</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Dépannage</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: Dépannage</h1>
+    </header>
+    <article class="md">
+
+<p>Regardez d&#39;abord <strong>Problems</strong> dans la barre du bas. Il liste ce qu&#39;il faut corriger, et <strong>Show in graph</strong> (montrer dans
+le graphe) vous y mène. À côté, l&#39;<strong>Output Log</strong> (journal) dit ce qui s&#39;est passé, et quand.</p>
+<hr>
+<h2 id="démarrage">Démarrage<a class="anchor" href="#démarrage" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Windows affiche « Windows a protégé votre ordinateur » (Windows protected your PC).</strong> StarVizion n&#39;a pas de certificat
+payant. Cliquez sur <strong>Informations complémentaires</strong> (More info), puis sur <strong>Exécuter quand même</strong> (Run anyway).</p>
+<p><strong>Windows indique que Smart App Control l&#39;a bloqué.</strong> Il n&#39;est pas possible d&#39;autoriser un seul programme. StarVizion ne
+peut pas fonctionner tant que Smart App Control (le contrôle intelligent des applications) est activé.</p>
+<p><strong>L&#39;AppImage ne fait rien sous Linux.</strong> Rendez-la exécutable avec <code>chmod +x</code>, et lancez-la depuis un terminal pour voir
+ce qu&#39;elle dit. Si FUSE manque, installez <code>fuse3</code>. Votre distribution doit dater de 2022 ou après.</p>
+<p><strong>« StarVizion is already running. » (StarVizion est déjà lancé)</strong> Un seul à la fois peut utiliser vos données. Cherchez
+sa fenêtre, ou arrêtez-le dans le gestionnaire des tâches.</p>
+<p><strong>Il indique que vos créations ne peuvent pas être ouvertes.</strong> Le fichier est endommagé, ou un StarVizion plus récent l&#39;a
+enregistré. <strong>Start with a new one</strong> (repartir d&#39;un nouveau) garde l&#39;ancien fichier à côté, sous un autre nom. Restaurez
+ensuite une <a href="StarVizion-Sharing-Backups.html#sauvegardes">sauvegarde</a>. Ou bien choisissez <strong>Quit</strong> (quitter), et installez la
+dernière version.</p>
+<hr>
+<h2 id="je-ne-vois-pas-mon-vizlet">Je ne vois pas mon Vizlet<a class="anchor" href="#je-ne-vois-pas-mon-vizlet" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Est-il sur <strong>ON</strong> dans <strong>LIBRARY</strong> ? S&#39;il indique <strong>ON, hidden</strong> (allumé, masqué), appuyez sur <strong>Show</strong> (afficher) sur
+son HoloFrame, ou regardez <strong>When to show</strong> (quand l&#39;afficher) dans les réglages de sa fenêtre.</li>
+<li>Y a-t-il quelque chose sur le <strong>nœud Vizlet</strong> ? Seul ce qui figure dans sa liste est dessiné.</li>
+<li>Activez <strong>Show outline</strong> (afficher le contour). La fenêtre est peut-être là, mais vide.</li>
+<li>Dans <strong>Vizlet Window</strong>, mettez <strong>X</strong> et <strong>Y</strong> à 100. Elle est peut-être sur un écran qui n&#39;est plus là.</li>
+<li>Le jeu est-il en plein écran exclusif ? Utilisez le mode <strong>sans bordure</strong>.</li>
+</ol>
+<hr>
+<h2 id="il-ne-bouge-pas">Il ne bouge pas<a class="anchor" href="#il-ne-bouge-pas" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Regardez le nœud de l&#39;appareil. La barre bouge-t-elle quand vous bougez le joystick ? Sinon, l&#39;appareil n&#39;est pas
+connecté, ou c&#39;est un autre axe.</li>
+<li><strong>missing</strong> (absent) ou <strong>to match</strong> (à faire correspondre) sur le nœud :
+<a href="StarVizion-Controllers.html#choisir-un-autre-appareil">choisissez votre appareil</a>.</li>
+<li>La ligne de la Synapse est-elle rouge ? Sa formule contient une erreur.</li>
+<li>L&#39;axe est-il sur la bonne ligne ? Sur <strong>Rotation</strong>, il fait tourner, et un cercle qui tourne semble immobile.</li>
+</ul>
+<p><strong>Mon contrôleur n&#39;est pas dans la liste.</strong> Sous Linux, cherchez une commande
+<a href="StarVizion-Controllers.html#linux--un-contr%C3%B4leur-qui-nappara%C3%AEt-pas">sous les icônes</a>. Sous Windows, vérifiez que le
+contrôleur fonctionne dans la fenêtre des contrôleurs de jeu de Windows.</p>
+<hr>
+<h2 id="obs">OBS<a class="anchor" href="#obs" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Mon Vizlet n&#39;est pas dans la liste d&#39;OBS (Linux).</strong> Activez <strong>Capture window</strong> (fenêtre à capturer) dans les réglages
+de sa fenêtre.</p>
+<p><strong>Le fond est noir.</strong> Sous Windows, réglez la <strong>Méthode de capture</strong> (Capture Method) sur
+<strong>Windows 10 (1903 and up)</strong>. Ou utilisez un
+<a href="StarVizion-On-Screen.html#si-le-fond-nest-pas-transparent">fond coloré et un filtre Color Key</a>.</p>
+<p><strong>Le Vizlet n&#39;est plus par-dessus mon jeu depuis que j&#39;ai activé Capture window (Linux).</strong> Un jeu qui remplit l&#39;écran le
+recouvre. Dupliquez le Vizlet et activez <strong>Capture window</strong> dans un seul des deux.</p>
+<p><strong>Il y a un cadre fin autour.</strong> Désactivez <strong>Show outline</strong>.</p>
+<hr>
+<h2 id="je-ne-peux-pas-cliquer-sur-la-fenêtre-ni-la-faire-glisser">Je ne peux pas cliquer sur la fenêtre ni la faire glisser<a class="anchor" href="#je-ne-peux-pas-cliquer-sur-la-fenêtre-ni-la-faire-glisser" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Click-through</strong> (laisser passer les clics) ou <strong>Locked</strong> (verrouillée) est activé. Désactivez-le sur le nœud du Vizlet
+ou dans <strong>Vizlet Window</strong>.</p>
+<hr>
+<h2 id="chat">Chat<a class="anchor" href="#chat" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Connect est grisé.</strong> Survolez-le : il dit ce qui manque.</li>
+<li><strong>YouTube ne se connecte pas.</strong> Le stream est-il en direct, et son chat activé ? Est-ce bien l&#39;adresse de ce stream,
+et non celle du précédent ? <strong>YouTube Data API v3</strong> est-elle activée pour votre clé ?</li>
+<li><strong>Il s&#39;arrête avec un message sur le quota.</strong> La quantité que Google accorde par jour à votre clé est épuisée. Elle
+repart à zéro à minuit, heure du Pacifique.</li>
+<li><strong>Twitch me demande de me reconnecter.</strong> Vous avez retiré l&#39;autorisation sur Twitch, ou changé votre mot de passe.
+Appuyez sur <strong>Connect</strong> (connecter).</li>
+<li><strong>Rien ne s&#39;affiche alors qu&#39;il est connecté.</strong> Appuyez sur <strong>Try chat line</strong> (essayer une ligne de chat). Si cette
+ligne s&#39;affiche, attendez-en une vraie.</li>
+</ul>
+<p><strong>Je n&#39;entends aucun son.</strong> Le haut-parleur de la barre du haut est-il coupé ? Le volume est-il monté, dans <strong>Settings</strong>
+(réglages) et sur l&#39;Audio ? Un son ne se joue que pour un événement de votre stream, pas pour un bouton de votre
+contrôleur.</p>
+<hr>
+<h2 id="ce-que-cette-bêta-ne-sait-pas-encore-faire">Ce que cette bêta ne sait pas encore faire<a class="anchor" href="#ce-que-cette-bêta-ne-sait-pas-encore-faire" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Afficher des images ou des vidéos</li>
+<li>Utiliser les données d&#39;un jeu, ou des plugins créés par d&#39;autres. Un plugin Elite Intel est prévu.</li>
+<li>Lire le clavier ou la souris</li>
+<li>La VR sous Linux</li>
+<li>S&#39;afficher par-dessus un jeu en plein écran exclusif</li>
+<li>D&#39;autres langues que l&#39;anglais</li>
+</ul>
+<hr>
+<h2 id="dites-le-nous">Dites-le-nous<a class="anchor" href="#dites-le-nous" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Quelque chose ne marche pas ? Venez dans le <a href="https://app.element.io/#/room/#krondor:matrix.org">chat Matrix</a>
+(<a href="../Matrix-How-To.html">nouveau sur Matrix ?</a>) ou ouvrez un
+<a href="https://github.com/SudoKrondor/StarVizion/issues">ticket sur GitHub</a>. Merci d&#39;indiquer :</p>
+<ul>
+<li>votre système, et si vous utilisez Wayland ou X11 sous Linux,</li>
+<li>ce que vous avez fait et ce que vous avez vu,</li>
+<li>et ce que dit l&#39;<strong>Output Log</strong>.</li>
+</ul>
+<p>Si c&#39;est un Vizlet en particulier qui pose problème,
+<a href="StarVizion-Sharing-Backups.html#partager-ce-que-vous-avez-cr%C3%A9%C3%A9">exportez-le</a> et joignez le fichier.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="StarVizion-Sharing-Backups.html"><div class="panel-in"><small>← Précédent</small><b>Partage, sauvegardes et réglages</b></div></a>
+      <a class="panel next" href="General-Operation.html"><div class="panel-in"><small>Suivant →</small><b>Opération générale</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#démarrage" class="h2">Démarrage</a></li><li><a href="#je-ne-vois-pas-mon-vizlet" class="h2">Je ne vois pas mon Vizlet</a></li><li><a href="#il-ne-bouge-pas" class="h2">Il ne bouge pas</a></li><li><a href="#obs" class="h2">OBS</a></li><li><a href="#je-ne-peux-pas-cliquer-sur-la-fenêtre-ni-la-faire-glisser" class="h2">Je ne peux pas cliquer sur la fenêtre ni la faire glisser</a></li><li><a href="#chat" class="h2">Chat</a></li><li><a href="#ce-que-cette-bêta-ne-sait-pas-encore-faire" class="h2">Ce que cette bêta ne sait pas encore faire</a></li><li><a href="#dites-le-nous" class="h2">Dites-le-nous</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

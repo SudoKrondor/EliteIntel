@@ -88,3 +88,19 @@ video_play: Воспроизвести видео
 footer_tagline: Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.
 footer_legal: Правовая информация
 footer_note: Всегда сохраняйте ручное управление критическими системами корабля.
+
+# StarVizion
+link_starvizion: О StarVizion
+StarVizion-Getting-Started: Начало работы
+StarVizion-Library: Библиотека и HoloFrame
+StarVizion-On-Screen: OBS, игры и VR
+StarVizion-First-Vizlet: Первый Vizlet
+StarVizion-Editor: Редактор
+StarVizion-Controllers: Контроллеры
+StarVizion-Engrams: Фигуры, текст и звук
+StarVizion-Synapses: Synapse
+StarVizion-Motion-Effects: Движение и эффекты
+StarVizion-Formulas: Формулы
+StarVizion-Live-Chat: Чат и оповещения
+StarVizion-Sharing-Backups: Обмен, копии и настройки
+StarVizion-Troubleshooting: Решение проблем

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: The Editor</title>
+<meta name="description" content="The EDITOR tab is where you build. Each Vizlet opens in a tab of its own with its graph, and its real window on">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/StarVizion-Editor.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Editor.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Editor.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Editor.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Editor.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Editor.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Editor.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Editor.html">
+<meta property="og:title" content="StarVizion: The Editor">
+<meta property="og:description" content="The EDITOR tab is where you build. Each Vizlet opens in a tab of its own with its graph, and its real window on">
+<meta property="og:url" content="https://www.elite-intel.org/StarVizion-Editor.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM Lab</a>
+      <a href="starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">How Do I…?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Language">EN</summary><div class="lang-list"><span class="on">EN <small>English</small></span><a href="fr/StarVizion-Editor.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="es/StarVizion-Editor.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="de/StarVizion-Editor.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="uk/StarVizion-Editor.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="ru/StarVizion-Editor.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">User Interface</a><a href="UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="UI-Color-Themes.html" class="sub">Color Themes</a><a href="UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="UI-Bindings-Tab.html" class="sub">BindForge Tab</a><a href="UI-Settings-Tab.html" class="sub">Services Tab</a><a href="UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="UI-HUD-Overlay.html" class="sub">HUD Overlay</a><a href="Mobile-HUD.html" class="sub">Phone HUD App</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">About FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Getting Started</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">System Search &amp; HGE Finder</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materials &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Ships &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Trade &amp; Market Alerts</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Mining &amp; Combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Explorer &amp; Exobiology</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Route Planner &amp; Carrier</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Settings &amp; Privacy</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Video Guides ↗</a><a href="FrameShift-Elite-Intel.html">With Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Voice Control</a><a href="FrameShift-HGE-Search.html" class="sub">HGE Search</a><a href="FrameShift-Ship-Builds.html" class="sub">Build Parts</a><a href="FrameShift-Engineering.html" class="sub">Build Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Saved Routes</a><a href="FrameShift-Saved-Places.html" class="sub">Alerts &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM Lab</summary><div class="grp"><a href="installing-local-llms.html">Choose your LLM</a><a href="cloud-llm-options.html" class="sub">Cloud LLM</a><a href="LLM-Bridge.html" class="sub">LLM Bridge (experimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="starvizion/index.html">About StarVizion</a><a href="StarVizion-Getting-Started.html">Getting Started</a><a href="StarVizion-Library.html" class="sub">Library &amp; HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, Games &amp; VR</a><a href="StarVizion-First-Vizlet.html">Build Your First Vizlet</a><a href="StarVizion-Editor.html" class="sub active" aria-current="page">The Editor</a><a href="StarVizion-Controllers.html" class="sub">Controllers</a><a href="StarVizion-Engrams.html" class="sub">Shapes, Text &amp; Sound</a><a href="StarVizion-Synapses.html" class="sub">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Motion &amp; Effects</a><a href="StarVizion-Formulas.html" class="sub">Formulas</a><a href="StarVizion-Live-Chat.html">Chat &amp; Alerts</a><a href="StarVizion-Sharing-Backups.html">Sharing, Backups &amp; Settings</a><a href="StarVizion-Troubleshooting.html">Troubleshooting</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="General-Operation.html">General Operation</a><a href="AllCommands.html">All Commands &amp; Queries</a><a href="Obscure-System-Commands.html">System Commands</a><a href="Custom-Commands.html">Make Your Own Commands</a><a href="TradeRoutePlotting.html">Trade &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Privacy Policy</a><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="Contact.html">Contact Developer</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="starvizion/index.html">StarVizion</a><span>/</span><span class="here">The Editor</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: The Editor</h1>
+    </header>
+    <article class="md">
+
+<p>The <strong>EDITOR</strong> tab is where you build. Each Vizlet opens in a tab of its own with its graph, and its real window on
+your desktop changes while you work. There is no OK and no Apply.</p>
+<p><img src="images/sv-editor.png" alt="The editor with its three panes"></p>
+<hr>
+<h2 id="the-parts-of-the-screen">The parts of the screen<a class="anchor" href="#the-parts-of-the-screen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Left: Input sources.</strong> Everything that brings in live data. <strong>DEVICES</strong> are your controllers, <strong>PLUGINS</strong> are
+YouTube, Twitch and Streaming. Drag an icon onto the graph to use it. The search box finds a device, an axis, a button
+or an item by name.</p>
+<p><strong>Middle: the graph.</strong> A tab for each open Vizlet or HoloFrame. Drag a tab to an edge to see two side by side, or out
+of the bar to let it float. Double-click it to rename the Vizlet.</p>
+<p><strong>Right: the pane that starts folded.</strong> It has three tabs:</p>
+<ul>
+<li><strong>Library</strong> has the templates and the parts you saved. Drag one onto the graph.</li>
+<li><strong>Selected Node</strong> has every setting of the node you clicked.</li>
+<li><strong>Vizlet Window</strong> has the settings of the <a href="StarVizion-On-Screen.html#the-vizlets-window">window</a>.</li>
+</ul>
+<p><strong>The toolbar</strong> has <strong>+ New Vizlet</strong>, <strong>+ New Vizlet from template</strong>, then <strong>+ Engram</strong>, <strong>+ Synapse</strong>, <strong>+ Glia</strong> and
+<strong>+ Kinesis</strong>, and <strong>Make Cortex</strong>.</p>
+<hr>
+<h2 id="moving-around">Moving around<a class="anchor" href="#moving-around" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Move the graph</td>
+<td>Mouse wheel, or drag the empty graph</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td><strong>Ctrl</strong> + mouse wheel, or the buttons at the bottom right</td>
+</tr>
+<tr>
+<td>See everything</td>
+<td><strong>Fit all</strong></td>
+</tr>
+<tr>
+<td>Find a node</td>
+<td><strong>Ctrl+F</strong>, type a part of its name, <strong>Enter</strong> for the next one</td>
+</tr>
+<tr>
+<td>Make a node smaller</td>
+<td>Double-click its title bar</td>
+</tr>
+<tr>
+<td>Make a node wider</td>
+<td>Drag its edge</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="connecting">Connecting<a class="anchor" href="#connecting" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Drag a piece</strong> by its name onto a slot, or onto a line that says <strong>drop here</strong>.</li>
+<li>One piece can go into as many slots as you like.</li>
+<li><strong>Take it off</strong> by dragging it away from its slot, or with the <strong>×</strong> beside it.</li>
+<li>When a piece cannot go somewhere, nothing changes, and a line above the graph says why.</li>
+<li><strong>Click a piece&#39;s name</strong> to rename what it stands for. Formulas that use the name change with it.</li>
+</ul>
+<hr>
+<h2 id="selecting-copying-and-deleting">Selecting, copying and deleting<a class="anchor" href="#selecting-copying-and-deleting" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Select several nodes</td>
+<td><strong>Ctrl</strong>+click, or hold <strong>Ctrl</strong> and drag a box. <strong>Shift</strong> works too.</td>
+</tr>
+<tr>
+<td>Duplicate, with the same connections</td>
+<td><strong>Ctrl+D</strong></td>
+</tr>
+<tr>
+<td>Copy to this or another Vizlet</td>
+<td><strong>Ctrl+C</strong>, then <strong>Ctrl+V</strong> in the other graph</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><strong>Delete</strong> or <strong>Backspace</strong></td>
+</tr>
+<tr>
+<td>Undo and redo</td>
+<td><strong>Ctrl+Z</strong>, and <strong>Ctrl+Y</strong> or <strong>Ctrl+Shift+Z</strong></td>
+</tr>
+<tr>
+<td>Everything else</td>
+<td>Right-click the node</td>
+</tr>
+</tbody></table>
+<p>Undo goes back up to 500 steps, until you close StarVizion.</p>
+<hr>
+<h2 id="number-boxes">Number boxes<a class="anchor" href="#number-boxes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Drag a number left or right to change it, press the arrow keys, or click it and type. Hold <strong>Shift</strong> for bigger steps
+and <strong>Alt</strong> for finer ones.</p>
+<hr>
+<h2 id="cortexes-folding-a-part-away">Cortexes: folding a part away<a class="anchor" href="#cortexes-folding-a-part-away" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When a graph gets large, put a part of it into a <strong>Cortex</strong>, a frame with a name.</p>
+<ol>
+<li>Select the nodes.</li>
+<li>Press <strong>Make Cortex</strong> and type a name.</li>
+<li><strong>Collapse</strong> makes it one small node, and <strong>Expand</strong> opens it again.</li>
+</ol>
+<p><img src="images/sv-cortex.png" alt="A Cortex, expanded and collapsed"></p>
+<p>Everything in it goes on working. <strong>Ungroup</strong> removes the frame and leaves the nodes. You can copy a whole Cortex to
+another Vizlet, save it to the Library, or <a href="StarVizion-Sharing-Backups.html#share-what-you-made">export it</a>. The Vizlet node
+cannot go into a Cortex, and neither can another Cortex.</p>
+<hr>
+<h2 id="when-something-is-wrong">When something is wrong<a class="anchor" href="#when-something-is-wrong" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Problems</strong>, in the bottom bar, shows how many things need fixing: a formula with a mistake, or a controller that is
+unplugged. <strong>Show in graph</strong> opens the right Vizlet and selects the node. Until you fix a formula, the drawing stays
+as it was when the formula last worked.</p>
+
+    </article>
+    <nav class="pager" aria-label="Previous / Next">
+      <a class="panel prev" href="StarVizion-First-Vizlet.html"><div class="panel-in"><small>← Previous</small><b>Build Your First Vizlet</b></div></a>
+      <a class="panel next" href="StarVizion-Controllers.html"><div class="panel-in"><small>Next →</small><b>Controllers</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <ol><li><a href="#the-parts-of-the-screen" class="h2">The parts of the screen</a></li><li><a href="#moving-around" class="h2">Moving around</a></li><li><a href="#connecting" class="h2">Connecting</a></li><li><a href="#selecting-copying-and-deleting" class="h2">Selecting, copying and deleting</a></li><li><a href="#number-boxes" class="h2">Number boxes</a></li><li><a href="#cortexes-folding-a-part-away" class="h2">Cortexes: folding a part away</a></li><li><a href="#when-something-is-wrong" class="h2">When something is wrong</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Next-generation tools for Elite Dangerous. Built on Linux, made for every cockpit.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">User Interface</a></li><li><a href="AllCommands.html">All Commands &amp; Queries</a></li><li><a href="Mobile-HUD.html">Phone HUD App</a></li></ul></div>
+      <div><h4>LLM Lab</h4><ul><li><a href="installing-local-llms.html">Choose your LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix Chat ↗</a></li><li><a href="Matrix-How-To.html">New to Matrix? Start here</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donate</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="Mobile-HUD-Privacy.html">Phone HUD Privacy</a></li><li><a href="Contact.html">Contact Developer</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Maintain manual control of critical ship systems at all times.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Search the docs" data-index="search-index.js" data-empty="No match. Try fewer letters.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Search pages and headings…" aria-label="Search the docs">
+    <ul></ul>
+    <div class="hint">↑↓ move · ↵ open · esc close</div>
+  </div></div>
+</div>
+</body>
+</html>

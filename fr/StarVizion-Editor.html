@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: L&#39;éditeur</title>
+<meta name="description" content="L&#39;onglet EDITOR est l&#39;endroit où vous construisez. Chaque Vizlet s&#39;ouvre dans son propre onglet avec son graphe, et">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/StarVizion-Editor.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Editor.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Editor.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Editor.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Editor.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Editor.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Editor.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Editor.html">
+<meta property="og:title" content="StarVizion: L&#39;éditeur">
+<meta property="og:description" content="L&#39;onglet EDITOR est l&#39;endroit où vous construisez. Chaque Vizlet s&#39;ouvre dans son propre onglet avec son graphe, et">
+<meta property="og:url" content="https://www.elite-intel.org/fr/StarVizion-Editor.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../StarVizion-Editor.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/StarVizion-Editor.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Editor.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Editor.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-Editor.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Tutoriels vidéo ↗</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="LLM-Bridge.html" class="sub">Pont LLM (expérimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">À propos de StarVizion</a><a href="StarVizion-Getting-Started.html">Premiers pas</a><a href="StarVizion-Library.html" class="sub">Bibliothèque et HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, jeux et VR</a><a href="StarVizion-First-Vizlet.html">Créer votre premier Vizlet</a><a href="StarVizion-Editor.html" class="sub active" aria-current="page">L&#39;éditeur</a><a href="StarVizion-Controllers.html" class="sub">Contrôleurs</a><a href="StarVizion-Engrams.html" class="sub">Formes, texte et son</a><a href="StarVizion-Synapses.html" class="sub">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Mouvement et effets</a><a href="StarVizion-Formulas.html" class="sub">Formules</a><a href="StarVizion-Live-Chat.html">Chat et alertes</a><a href="StarVizion-Sharing-Backups.html">Partage, sauvegardes et réglages</a><a href="StarVizion-Troubleshooting.html">Dépannage</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">L&#39;éditeur</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: L&#39;éditeur</h1>
+    </header>
+    <article class="md">
+
+<p>L&#39;onglet <strong>EDITOR</strong> est l&#39;endroit où vous construisez. Chaque Vizlet s&#39;ouvre dans son propre onglet avec son graphe, et
+sa vraie fenêtre, sur votre bureau, change pendant que vous travaillez. Il n&#39;y a ni OK ni Appliquer.</p>
+<p><img src="../images/sv-editor.png" alt="L'éditeur avec ses trois volets"></p>
+<hr>
+<h2 id="les-parties-de-lécran">Les parties de l&#39;écran<a class="anchor" href="#les-parties-de-lécran" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>À gauche : Input sources (sources d&#39;entrée).</strong> Tout ce qui apporte des données en direct. <strong>DEVICES</strong> (appareils)
+regroupe vos contrôleurs, <strong>PLUGINS</strong> regroupe YouTube, Twitch et Streaming. Faites glisser une icône sur le graphe pour
+l&#39;utiliser. Le champ de recherche trouve un appareil, un axe, un bouton ou un élément par son nom.</p>
+<p><strong>Au milieu : le graphe.</strong> Un onglet pour chaque Vizlet ou HoloFrame ouvert. Faites glisser un onglet vers un bord pour
+en voir deux côte à côte, ou hors de la barre pour le rendre flottant. Double-cliquez dessus pour renommer le Vizlet.</p>
+<p><strong>À droite : le volet replié au départ.</strong> Il a trois onglets :</p>
+<ul>
+<li><strong>Library</strong> (bibliothèque) contient les modèles et les éléments que vous avez mis de côté. Faites-en glisser un sur le
+graphe.</li>
+<li><strong>Selected Node</strong> (nœud sélectionné) contient tous les réglages du nœud sur lequel vous avez cliqué.</li>
+<li><strong>Vizlet Window</strong> (fenêtre du Vizlet) contient les réglages de la
+<a href="StarVizion-On-Screen.html#la-fen%C3%AAtre-du-vizlet">fenêtre</a>.</li>
+</ul>
+<p><strong>La barre d&#39;outils</strong> contient <strong>+ New Vizlet</strong>, <strong>+ New Vizlet from template</strong>, puis <strong>+ Engram</strong>, <strong>+ Synapse</strong>,
+<strong>+ Glia</strong> et <strong>+ Kinesis</strong>, et <strong>Make Cortex</strong> (créer un Cortex).</p>
+<hr>
+<h2 id="se-déplacer">Se déplacer<a class="anchor" href="#se-déplacer" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pour</th>
+<th>Faites ceci</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Déplacer le graphe</td>
+<td>Molette de la souris, ou faites glisser le fond vide du graphe</td>
+</tr>
+<tr>
+<td>Zoomer</td>
+<td><strong>Ctrl</strong> + molette, ou les boutons en bas à droite</td>
+</tr>
+<tr>
+<td>Tout voir</td>
+<td><strong>Fit all</strong></td>
+</tr>
+<tr>
+<td>Trouver un nœud</td>
+<td><strong>Ctrl+F</strong>, tapez une partie de son nom, puis <strong>Entrée</strong> pour le suivant</td>
+</tr>
+<tr>
+<td>Réduire un nœud</td>
+<td>Double-cliquez sur sa barre de titre</td>
+</tr>
+<tr>
+<td>Élargir un nœud</td>
+<td>Faites glisser son bord</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="relier">Relier<a class="anchor" href="#relier" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Faites glisser une pièce</strong> par son nom sur un emplacement, ou sur une ligne qui indique <strong>drop here</strong> (déposer ici).</li>
+<li>Une même pièce peut aller dans autant d&#39;emplacements que vous voulez.</li>
+<li><strong>Retirez-la</strong> en la faisant glisser hors de son emplacement, ou avec le <strong>×</strong> à côté.</li>
+<li>Quand une pièce ne peut pas aller quelque part, rien ne change, et une ligne au-dessus du graphe dit pourquoi.</li>
+<li><strong>Cliquez sur le nom d&#39;une pièce</strong> pour renommer ce qu&#39;elle représente. Les formules qui utilisent ce nom changent
+avec lui.</li>
+</ul>
+<hr>
+<h2 id="sélectionner-copier-et-supprimer">Sélectionner, copier et supprimer<a class="anchor" href="#sélectionner-copier-et-supprimer" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pour</th>
+<th>Faites ceci</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sélectionner plusieurs nœuds</td>
+<td><strong>Ctrl</strong>+clic, ou maintenez <strong>Ctrl</strong> et tracez un cadre. <strong>Maj</strong> fonctionne aussi.</td>
+</tr>
+<tr>
+<td>Dupliquer, avec les mêmes connexions</td>
+<td><strong>Ctrl+D</strong></td>
+</tr>
+<tr>
+<td>Copier dans ce Vizlet ou dans un autre</td>
+<td><strong>Ctrl+C</strong>, puis <strong>Ctrl+V</strong> dans l&#39;autre graphe</td>
+</tr>
+<tr>
+<td>Supprimer</td>
+<td><strong>Suppr</strong> ou <strong>Retour arrière</strong></td>
+</tr>
+<tr>
+<td>Annuler et rétablir</td>
+<td><strong>Ctrl+Z</strong>, et <strong>Ctrl+Y</strong> ou <strong>Ctrl+Maj+Z</strong></td>
+</tr>
+<tr>
+<td>Tout le reste</td>
+<td>Clic droit sur le nœud</td>
+</tr>
+</tbody></table>
+<p>L&#39;annulation remonte jusqu&#39;à 500 étapes, tant que vous ne fermez pas StarVizion.</p>
+<hr>
+<h2 id="champs-numériques">Champs numériques<a class="anchor" href="#champs-numériques" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Faites glisser un nombre vers la gauche ou la droite pour le changer, utilisez les touches fléchées, ou cliquez dessus
+et tapez. Maintenez <strong>Maj</strong> pour des pas plus grands et <strong>Alt</strong> pour des pas plus fins.</p>
+<hr>
+<h2 id="cortex--replier-une-partie">Cortex : replier une partie<a class="anchor" href="#cortex--replier-une-partie" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Quand un graphe devient grand, mettez-en une partie dans un <strong>Cortex</strong>, un cadre qui porte un nom.</p>
+<ol>
+<li>Sélectionnez les nœuds.</li>
+<li>Appuyez sur <strong>Make Cortex</strong> et tapez un nom.</li>
+<li><strong>Collapse</strong> (réduire) en fait un seul petit nœud, et <strong>Expand</strong> (développer) le rouvre.</li>
+</ol>
+<p><img src="../images/sv-cortex.png" alt="Un Cortex, développé et réduit"></p>
+<p>Tout ce qu&#39;il contient continue de fonctionner. <strong>Ungroup</strong> (dégrouper) enlève le cadre et laisse les nœuds. Vous pouvez
+copier un Cortex entier dans un autre Vizlet, le garder dans la bibliothèque ou
+<a href="StarVizion-Sharing-Backups.html#partager-ce-que-vous-avez-cr%C3%A9%C3%A9">l&#39;exporter</a>. Le nœud Vizlet ne peut pas aller dans un
+Cortex, et un autre Cortex non plus.</p>
+<hr>
+<h2 id="quand-quelque-chose-ne-va-pas">Quand quelque chose ne va pas<a class="anchor" href="#quand-quelque-chose-ne-va-pas" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Problems</strong>, dans la barre du bas, indique combien de choses sont à corriger : une formule avec une erreur, ou un
+contrôleur débranché. <strong>Show in graph</strong> (montrer dans le graphe) ouvre le bon Vizlet et sélectionne le nœud. Tant que
+vous n&#39;avez pas corrigé une formule, le dessin reste tel qu&#39;il était quand elle fonctionnait encore.</p>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="StarVizion-First-Vizlet.html"><div class="panel-in"><small>← Précédent</small><b>Créer votre premier Vizlet</b></div></a>
+      <a class="panel next" href="StarVizion-Controllers.html"><div class="panel-in"><small>Suivant →</small><b>Contrôleurs</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#les-parties-de-lécran" class="h2">Les parties de l&#39;écran</a></li><li><a href="#se-déplacer" class="h2">Se déplacer</a></li><li><a href="#relier" class="h2">Relier</a></li><li><a href="#sélectionner-copier-et-supprimer" class="h2">Sélectionner, copier et supprimer</a></li><li><a href="#champs-numériques" class="h2">Champs numériques</a></li><li><a href="#cortex--replier-une-partie" class="h2">Cortex : replier une partie</a></li><li><a href="#quand-quelque-chose-ne-va-pas" class="h2">Quand quelque chose ne va pas</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

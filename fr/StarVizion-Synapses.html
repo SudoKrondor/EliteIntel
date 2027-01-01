@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: Synapses</title>
+<meta name="description" content="Une Synapse est l&#39;endroit où vos données rencontrent votre dessin. Attachez-y une forme, déposez-y un axe ou un">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/fr/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Synapses.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Synapses.html">
+<meta property="og:title" content="StarVizion: Synapses">
+<meta property="og:description" content="Une Synapse est l&#39;endroit où vos données rencontrent votre dessin. Attachez-y une forme, déposez-y un axe ou un">
+<meta property="og:url" content="https://www.elite-intel.org/fr/StarVizion-Synapses.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copier" data-copied="Copié" data-download-for="Télécharger pour {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Labo LLM</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Comment faire ?</a>
+      <a href="index.html#community">Communauté</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Rechercher dans la doc</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Langue">FR</summary><div class="lang-list"><a href="../StarVizion-Synapses.html" hreflang="en" lang="en">EN <small>English</small></a><span class="on">FR <small>Français</small></span><a href="../es/StarVizion-Synapses.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Synapses.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Synapses.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-Synapses.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Télécharger</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filtrer les pages" aria-label="Filtrer les pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Interface</a><a href="UI-Vega-Tab.html" class="sub">Onglet Vega</a><a href="UI-Commander-Tab.html" class="sub">Onglet Commandant</a><a href="UI-Color-Themes.html" class="sub">Thèmes de couleur</a><a href="UI-Actions-Tab.html" class="sub">Onglet Actions</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Onglet Services</a><a href="UI-Jukebox-Tab.html" class="sub">Onglet Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Onglet Statistiques</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">Appli HUD pour téléphone</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">À propos de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Premiers pas</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Tableau de bord</a><a href="FrameShift-Guide-System-Search.html" class="sub">Recherche de systèmes et HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Matériaux et ingénierie</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Vaisseaux et configurations</a><a href="FrameShift-Guide-Trade.html" class="sub">Commerce et alertes de marché</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minage et combat</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploration et exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Itinéraires et porte-vaisseaux</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD tactique</a><a href="FrameShift-Guide-Settings.html" class="sub">Paramètres et confidentialité</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Tutoriels vidéo ↗</a><a href="FrameShift-Elite-Intel.html">Avec Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Commande vocale</a><a href="FrameShift-HGE-Search.html" class="sub">Recherche HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Pièces de configuration</a><a href="FrameShift-Engineering.html" class="sub">Ingénierie de configuration</a><a href="FrameShift-Saved-Routes.html" class="sub">Itinéraires enregistrés</a><a href="FrameShift-Saved-Places.html" class="sub">Alertes et Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Labo LLM</summary><div class="grp"><a href="installing-local-llms.html">Choisir votre LLM</a><a href="cloud-llm-options.html" class="sub">LLM cloud</a><a href="LLM-Bridge.html" class="sub">Pont LLM (expérimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Serveur Ubuntu headless</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">À propos de StarVizion</a><a href="StarVizion-Getting-Started.html">Premiers pas</a><a href="StarVizion-Library.html" class="sub">Bibliothèque et HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, jeux et VR</a><a href="StarVizion-First-Vizlet.html">Créer votre premier Vizlet</a><a href="StarVizion-Editor.html" class="sub">L&#39;éditeur</a><a href="StarVizion-Controllers.html" class="sub">Contrôleurs</a><a href="StarVizion-Engrams.html" class="sub">Formes, texte et son</a><a href="StarVizion-Synapses.html" class="sub active" aria-current="page">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Mouvement et effets</a><a href="StarVizion-Formulas.html" class="sub">Formules</a><a href="StarVizion-Live-Chat.html">Chat et alertes</a><a href="StarVizion-Sharing-Backups.html">Partage, sauvegardes et réglages</a><a href="StarVizion-Troubleshooting.html">Dépannage</a></div></details>
+    <details class="sec-how"><summary>Comment faire ?</summary><div class="grp"><a href="General-Operation.html">Opération générale</a><a href="AllCommands.html">Toutes les commandes</a><a href="Obscure-System-Commands.html">Commandes système</a><a href="Custom-Commands.html">Créer vos propres commandes</a><a href="TradeRoutePlotting.html">Commerce et profit</a><a href="Search-galaxy-with-EliteIntel.html">Explorer la galaxie</a><a href="Discovery-Assistance.html">Exploration &amp; Exobiologie</a><a href="Colonisation.html">Colonisation</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Missions pirates</a><a href="../test/index.html">Test de l&#39;Académie</a></div></details>
+    <details class="sec-comm"><summary>Communauté</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">Nouveau sur Matrix ? Commencez ici</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Politique de confidentialité</a><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a><a href="Contact.html">Contacter le développeur</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Synapses</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: Synapses</h1>
+    </header>
+    <article class="md">
+
+<p>Une <strong>Synapse</strong> est l&#39;endroit où vos données rencontrent votre dessin. Attachez-y une forme, déposez-y un axe ou un
+bouton, et la forme bouge, grandit, tourne ou s&#39;illumine.</p>
+<p><img src="../images/sv-synapse-node.png" alt="Le nœud d'une Synapse avec ses parties"></p>
+<hr>
+<h2 id="attacher-des-éléments">Attacher des éléments<a class="anchor" href="#attacher-des-éléments" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Tout va sur <strong>drop here to attach</strong> (déposer ici pour attacher) :</p>
+<table>
+<thead>
+<tr>
+<th>Déposez</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Un <strong>Engram</strong></td>
+<td>Il est dessiné. Vous pouvez en attacher plusieurs.</td>
+</tr>
+<tr>
+<td>Un <strong>axe</strong></td>
+<td>Le premier déplace le dessin sur <strong>Left/right</strong> (gauche/droite), le deuxième sur <strong>Up/down</strong> (haut/bas), et le troisième est <strong>Rotation</strong>. Choisissez autre chose dans la liste de la ligne.</td>
+</tr>
+<tr>
+<td>Un <strong>bouton</strong></td>
+<td>Il va sur <a href="#%C3%A0-lappui-when-pressed">WHEN PRESSED</a>.</td>
+</tr>
+<tr>
+<td>Une <strong>Kinesis</strong> ou une <strong>Glia</strong></td>
+<td>Le dessin <a href="StarVizion-Motion-Effects.html#kinesis--place-et-mouvement">bouge</a> ou <a href="StarVizion-Motion-Effects.html#glia--lueur-flou-et-couleur">brille</a>. Une seule de chaque.</td>
+</tr>
+<tr>
+<td>Un <strong>plugin</strong></td>
+<td>Ses éléments peuvent servir dans les textes et les formules.</td>
+</tr>
+<tr>
+<td>Une autre <strong>Synapse</strong></td>
+<td>Tout son dessin bouge et change avec celui-ci.</td>
+</tr>
+</tbody></table>
+<p>Faites ensuite glisser la pièce de la Synapse elle-même sur le nœud Vizlet.</p>
+<hr>
+<h2 id="les-lignes">Les lignes<a class="anchor" href="#les-lignes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sous <strong>WHEN PRESSED</strong> se trouve une ligne pour tout ce que la Synapse peut changer, regroupée par nœud d&#39;origine.
+Déposez un axe sur une ligne, et c&#39;est cela qu&#39;il change.</p>
+<table>
+<thead>
+<tr>
+<th>Sur une ligne</th>
+<th>À quoi ça sert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Le petit bouton rond</td>
+<td>Inverse le sens.</td>
+</tr>
+<tr>
+<td>Le champ avec <strong>°</strong> ou <strong>px</strong></td>
+<td>Jusqu&#39;où va un axe poussé à fond.</td>
+</tr>
+<tr>
+<td><strong>Fit</strong> et <strong>Pixels</strong></td>
+<td>Avec <strong>Fit</strong> (ajuster), un axe à fond atteint le bord de la fenêtre, quelle que soit sa taille. Avec <strong>Pixels</strong>, 1 vaut un pixel.</td>
+</tr>
+<tr>
+<td>Un champ avec <strong>only here</strong></td>
+<td>« Seulement ici » : vous avez changé une valeur dans cette Synapse uniquement. Le <strong>×</strong> la rétablit.</td>
+</tr>
+<tr>
+<td><strong>ƒ</strong></td>
+<td>Ouvre la <a href="StarVizion-Formulas.html">formule</a>. En rouge, elle contient une erreur.</td>
+</tr>
+</tbody></table>
+<p>La ligne qu&#39;il vous faut n&#39;est pas là ? Allez sur l&#39;Engram, la Kinesis ou la Glia, et activez <strong>In Synapse</strong> (dans la
+Synapse) à côté de ce réglage.</p>
+<p><strong>Filled only</strong> (remplies seulement) masque toutes les lignes inutilisées.</p>
+<hr>
+<h2 id="à-lappui-when-pressed">À l&#39;appui (WHEN PRESSED)<a class="anchor" href="#à-lappui-when-pressed" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Déposez un bouton sur la Synapse et choisissez ce qu&#39;il fait. Vous pouvez activer plusieurs effets à la fois.</p>
+<table>
+<thead>
+<tr>
+<th>Effet</th>
+<th>Relâché</th>
+<th>Pressé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fill in</strong> (remplir)</td>
+<td>Un contour</td>
+<td>Rempli</td>
+</tr>
+<tr>
+<td><strong>Change colour</strong> (changer de couleur)</td>
+<td>Sa propre couleur</td>
+<td>La couleur que vous choisissez, rouge au départ</td>
+</tr>
+<tr>
+<td><strong>Light up</strong> (illuminer)</td>
+<td>Tel quel</td>
+<td>Brille</td>
+</tr>
+<tr>
+<td><strong>Brighten</strong> (éclaircir)</td>
+<td>Pâle</td>
+<td>Vif</td>
+</tr>
+<tr>
+<td><strong>Grow</strong> (agrandir)</td>
+<td>Tel quel</td>
+<td>1,3 fois plus grand</td>
+</tr>
+<tr>
+<td><strong>Appear</strong> (apparaître)</td>
+<td>Absent</td>
+<td>Présent</td>
+</tr>
+</tbody></table>
+<p><img src="../images/sv-when-pressed.png" alt="WHEN PRESSED avec deux effets activés"></p>
+<p>Les lignes qu&#39;un effet utilise reçoivent deux champs, <strong>Released</strong> (relâché) et <strong>Pressed</strong> (pressé), où vous réglez vos
+propres valeurs. Un effet grisé dit pourquoi quand vous le survolez.</p>
+<p>Un événement de votre stream, comme un follow, fonctionne exactement comme un bouton. Voir
+<a href="StarVizion-Live-Chat.html#cr%C3%A9er-une-alerte">Alertes</a>.</p>
+<h3 id="plusieurs-boutons-à-la-fois">Plusieurs boutons à la fois<a class="anchor" href="#plusieurs-boutons-à-la-fois" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Faites glisser sur la Synapse la pièce située à côté de <strong>BUTTONS</strong> sur un appareil, ou à côté d&#39;un groupe de huit. La
+forme est dessinée une fois par bouton, et chaque copie réagit au sien.</p>
+<p>Sous <strong>Arrange</strong> (disposer), placez-les en <strong>Ring</strong> (anneau), <strong>Row</strong> (ligne), <strong>Column</strong> (colonne) ou <strong>Grid</strong>
+(grille).</p>
+<p>Pour mettre chacun exactement là où il se trouve sur votre vrai contrôleur, appuyez sur <strong>Edit</strong> (modifier) sur la
+Synapse, et dans l&#39;aperçu choisissez <strong>Place buttons</strong> (placer les boutons).</p>
+<p><img src="../images/sv-place-buttons.png" alt="Des boutons placés comme sur le vrai contrôleur, dont un pressé"></p>
+<hr>
+<h2 id="taille-et-place-du-dessin">Taille et place du dessin<a class="anchor" href="#taille-et-place-du-dessin" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sous <strong>DRAWING SIZE AND PLACE</strong>, vous donnez à la Synapse une partie de la fenêtre, comme la moitié gauche. Les neuf
+points choisissent le coin ou le bord auquel elle s&#39;accroche. Ce qui dépasse de cette partie est coupé.</p>
+<hr>
+<h2 id="copies">Copies<a class="anchor" href="#copies" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Copies</strong> dessine la même forme plusieurs fois. Activez l&#39;option et écrivez combien :</p>
+<table>
+<thead>
+<tr>
+<th>Vous écrivez</th>
+<th>Vous obtenez</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Dot * 4</code></td>
+<td>Quatre points au même endroit</td>
+</tr>
+<tr>
+<td><code>Dot * (5, 3)</code></td>
+<td>Cinq en largeur et trois en hauteur</td>
+</tr>
+</tbody></table>
+<p>Sur les lignes du dessous, vous dites en quoi chaque copie diffère, avec les mots <code>copy</code>, <code>copies</code>, <code>column</code>, <code>columns</code>, <code>row</code> et <code>rows</code> :</p>
+<pre><code class="language-text">Dot * (5, 3)
+  OffsetX = spread(column, columns, SynapseWidth)
+  OffsetY = spread(row, rows, SynapseHeight)
+</code></pre>
+<p>Cela répartit quinze points régulièrement sur le dessin. Il peut y avoir 100 copies au plus.</p>
+<hr>
+<h2 id="léditeur-de-synapse">L&#39;éditeur de Synapse<a class="anchor" href="#léditeur-de-synapse" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Appuyez sur <strong>Edit</strong> sur le nœud, ou double-cliquez sur une partie vide de celui-ci, pour avoir plus de place.</p>
+<p><img src="../images/sv-synapse-editor.png" alt="L'éditeur de Synapse avec l'aperçu et TRY IT"></p>
+<ul>
+<li><strong>PREVIEW</strong> (aperçu) montre le dessin <strong>In the Vizlet window</strong> (dans la fenêtre du Vizlet) ou <strong>Close up</strong> (de près).
+Faites glisser son cadre pour le déplacer ou le redimensionner.</li>
+<li><strong>TRY IT</strong> (essayer) fait jouer le dessin sans toucher à votre contrôleur : faites glisser un axe, ou maintenez un
+bouton. <strong>Back to real</strong> (retour au réel) y met fin.</li>
+<li>Les onglets contiennent toutes les formules, réunies au même endroit, et les boutons.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Précédent / Suivant">
+      <a class="panel prev" href="StarVizion-Engrams.html"><div class="panel-in"><small>← Précédent</small><b>Formes, texte et son</b></div></a>
+      <a class="panel next" href="StarVizion-Motion-Effects.html"><div class="panel-in"><small>Suivant →</small><b>Mouvement et effets</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Sur cette page">
+    <h4>Sur cette page</h4>
+    <ol><li><a href="#attacher-des-éléments" class="h2">Attacher des éléments</a></li><li><a href="#les-lignes" class="h2">Les lignes</a></li><li><a href="#à-lappui-when-pressed" class="h2">À l&#39;appui (WHEN PRESSED)</a></li><li><a href="#plusieurs-boutons-à-la-fois" class="h3">Plusieurs boutons à la fois</a></li><li><a href="#taille-et-place-du-dessin" class="h2">Taille et place du dessin</a></li><li><a href="#copies" class="h2">Copies</a></li><li><a href="#léditeur-de-synapse" class="h2">L&#39;éditeur de Synapse</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Des outils nouvelle génération pour Elite Dangerous. Conçus sous Linux, pour tous les cockpits.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Interface</a></li><li><a href="AllCommands.html">Toutes les commandes</a></li><li><a href="Mobile-HUD.html">Appli HUD pour téléphone</a></li></ul></div>
+      <div><h4>Labo LLM</h4><ul><li><a href="installing-local-llms.html">Choisir votre LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">Nouveau sur Matrix ? Commencez ici</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Faire un don</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="Privacy.html">Politique de confidentialité</a></li><li><a href="Mobile-HUD-Privacy.html">Confidentialité du HUD mobile</a></li><li><a href="Contact.html">Contacter le développeur</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Gardez toujours le contrôle manuel des systèmes critiques du vaisseau.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Rechercher dans la doc" data-index="search-index.js" data-empty="Aucun résultat. Essayez avec moins de lettres.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Rechercher pages et titres…" aria-label="Rechercher dans la doc">
+    <ul></ul>
+    <div class="hint">↑↓ naviguer · ↵ ouvrir · échap fermer</div>
+  </div></div>
+</div>
+</body>
+</html>

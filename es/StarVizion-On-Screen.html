@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: OBS, juegos y VR</title>
+<meta name="description" content="Cada Vizlet es una ventana transparente independiente. Esta página explica cómo ponerla donde la quieran tú y tu">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-On-Screen.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-On-Screen.html">
+<meta property="og:title" content="StarVizion: OBS, juegos y VR">
+<meta property="og:description" content="Cada Vizlet es una ventana transparente independiente. Esta página explica cómo ponerla donde la quieran tú y tu">
+<meta property="og:url" content="https://www.elite-intel.org/es/StarVizion-On-Screen.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../StarVizion-On-Screen.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-On-Screen.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/StarVizion-On-Screen.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-On-Screen.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-On-Screen.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Descargar</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menú">
+    <input class="nav-filter" type="search" placeholder="Filtrar páginas" aria-label="Filtrar páginas">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Instalación</a><a href="UI.html">Interfaz</a><a href="UI-Vega-Tab.html" class="sub">Pestaña Vega</a><a href="UI-Commander-Tab.html" class="sub">Pestaña Comandante</a><a href="UI-Color-Themes.html" class="sub">Temas de color</a><a href="UI-Actions-Tab.html" class="sub">Pestaña Acciones</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Pestaña Servicios</a><a href="UI-Jukebox-Tab.html" class="sub">Pestaña Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Pestaña Estadísticas</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">App de HUD para el teléfono</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Acerca de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Primeros pasos</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Panel</a><a href="FrameShift-Guide-System-Search.html" class="sub">Búsqueda de sistemas y HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materiales e ingeniería</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Naves y configuraciones</a><a href="FrameShift-Guide-Trade.html" class="sub">Comercio y alertas de mercado</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minería y combate</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploración y exobiología</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Rutas y portanaves</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD táctico</a><a href="FrameShift-Guide-Settings.html" class="sub">Ajustes y privacidad</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Guías en vídeo ↗</a><a href="FrameShift-Elite-Intel.html">Con Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Control por voz</a><a href="FrameShift-HGE-Search.html" class="sub">Búsqueda de HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Piezas de configuraciones</a><a href="FrameShift-Engineering.html" class="sub">Ingeniería de configuraciones</a><a href="FrameShift-Saved-Routes.html" class="sub">Rutas guardadas</a><a href="FrameShift-Saved-Places.html" class="sub">Alertas y Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Laboratorio LLM</summary><div class="grp"><a href="installing-local-llms.html">Elegir tu LLM</a><a href="cloud-llm-options.html" class="sub">LLM en la nube</a><a href="LLM-Bridge.html" class="sub">Puente LLM (experimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Servidor Ubuntu headless</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">Acerca de StarVizion</a><a href="StarVizion-Getting-Started.html">Primeros pasos</a><a href="StarVizion-Library.html" class="sub">Biblioteca y HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub active" aria-current="page">OBS, juegos y VR</a><a href="StarVizion-First-Vizlet.html">Crea tu primer Vizlet</a><a href="StarVizion-Editor.html" class="sub">El editor</a><a href="StarVizion-Controllers.html" class="sub">Mandos</a><a href="StarVizion-Engrams.html" class="sub">Formas, texto y sonido</a><a href="StarVizion-Synapses.html" class="sub">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Movimiento y efectos</a><a href="StarVizion-Formulas.html" class="sub">Fórmulas</a><a href="StarVizion-Live-Chat.html">Chat y alertas</a><a href="StarVizion-Sharing-Backups.html">Compartir, copias y ajustes</a><a href="StarVizion-Troubleshooting.html">Solución de problemas</a></div></details>
+    <details class="sec-how"><summary>¿Cómo hago...?</summary><div class="grp"><a href="General-Operation.html">Operación general</a><a href="AllCommands.html">Todos los comandos</a><a href="Obscure-System-Commands.html">Comandos del sistema</a><a href="Custom-Commands.html">Crear tus propios comandos</a><a href="TradeRoutePlotting.html">Comercio y beneficio</a><a href="Search-galaxy-with-EliteIntel.html">Explorar la galaxia</a><a href="Discovery-Assistance.html">Exploración &amp; Exobiología</a><a href="Colonisation.html">Colonización</a><a href="Navigation-Assistance.html">Navegación</a><a href="Pirate-Massacre-Mission-Tracking.html">Misiones pirata</a><a href="../test/index.html">Prueba de la Academia</a></div></details>
+    <details class="sec-comm"><summary>Comunidad</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">¿Nuevo en Matrix? Empieza aquí</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Política de privacidad</a><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a><a href="Contact.html">Contactar al desarrollador</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">OBS, juegos y VR</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: OBS, juegos y VR</h1>
+    </header>
+    <article class="md">
+
+<p>Cada Vizlet es una ventana transparente independiente. Esta página explica cómo ponerla donde la quieran tú y tu
+público.</p>
+<table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Cómo</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#en-obs">OBS</a></td>
+<td>Captura de ventana</td>
+<td>Sí</td>
+<td>Sí, con <strong>Capture window</strong> activado</td>
+</tr>
+<tr>
+<td><a href="#encima-del-juego">Encima de un juego</a></td>
+<td>Juego en modo sin bordes o en ventana</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><a href="#en-un-segundo-monitor">Segundo monitor</a></td>
+<td>Arrástrala allí</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><a href="#en-vr">VR</a></td>
+<td>Desktop+ en SteamVR</td>
+<td>Sí</td>
+<td>Todavía no</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="la-ventana-del-vizlet">La ventana del Vizlet<a class="anchor" href="#la-ventana-del-vizlet" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Abre un Vizlet en el editor, despliega el panel de la derecha y elige <strong>Vizlet Window</strong> (ventana del Vizlet). Los
+interruptores más usados están también en el nodo del propio Vizlet, en el grafo.</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Width</strong>, <strong>Height</strong>, <strong>X</strong>, <strong>Y</strong></td>
+<td>Ancho, alto y posición. También puedes arrastrar la ventana en el escritorio.</td>
+</tr>
+<tr>
+<td><strong>Always on top</strong></td>
+<td>La mantiene encima de las demás ventanas.</td>
+</tr>
+<tr>
+<td><strong>Click-through</strong></td>
+<td>Los clics pasan al juego que hay detrás. Mientras está activado, no puedes arrastrar la ventana ni hacer clic derecho en ella.</td>
+</tr>
+<tr>
+<td><strong>Locked</strong></td>
+<td>Bloqueada: no se puede arrastrar sin querer.</td>
+</tr>
+<tr>
+<td><strong>Open when StarVizion starts</strong></td>
+<td>La recupera en el siguiente arranque si estaba encendida.</td>
+</tr>
+<tr>
+<td><strong>Show outline</strong></td>
+<td>Una línea fina alrededor de la ventana, para que encuentres una nueva. OBS y el visor también la muestran, así que <strong>desactívala cuando termines de colocarla</strong>.</td>
+</tr>
+<tr>
+<td><strong>When to show</strong></td>
+<td>Cuándo se muestra: <strong>Always</strong> (siempre), o <strong>Show while</strong> (mostrar mientras) o <strong>Hide while</strong> (ocultar mientras) YouTube o Twitch estén conectados.</td>
+</tr>
+<tr>
+<td><strong>Showing and hiding</strong></td>
+<td>Cómo aparece y desaparece: <strong>None</strong> (sin efecto), <strong>Fade</strong> (fundido) o <strong>Slide</strong> (deslizamiento) desde un lado, y cuántos segundos tarda. <strong>Try</strong> lo reproduce.</td>
+</tr>
+<tr>
+<td><strong>Capture window</strong></td>
+<td>Consulta <a href="#en-obs">En OBS</a>.</td>
+</tr>
+<tr>
+<td><strong>Member of</strong></td>
+<td>Los <a href="StarVizion-Library.html#holoframes">HoloFrames</a> a los que pertenece.</td>
+</tr>
+</tbody></table>
+<p>Haz clic derecho en la propia ventana del Vizlet para ver <strong>Edit</strong> (editar), <strong>Lock</strong> (bloquear) y <strong>Close</strong> (cerrar).</p>
+<hr>
+<h2 id="en-obs">En OBS<a class="anchor" href="#en-obs" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="windows">Windows<a class="anchor" href="#windows" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Enciende el Vizlet.</li>
+<li>En OBS, añade una fuente: <strong>+ → Captura de ventana</strong> (Window Capture).</li>
+<li>En <strong>Ventana</strong> (Window), elige la que lleva el nombre de tu Vizlet.</li>
+<li>En <strong>Método de captura</strong> (Capture Method), elige <strong>Windows 10 (1903 and up)</strong>, es decir, 1903 o posterior. Conserva
+el fondo transparente.</li>
+<li>Desactiva <strong>Capturar cursor</strong> (Capture Cursor).</li>
+</ol>
+<h3 id="linux">Linux<a class="anchor" href="#linux" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Un Vizlet normal está por encima de todo, y los programas como OBS no lo ven en su lista de ventanas. Así que primero
+conviértelo en una ventana que sí vean:</p>
+<ol>
+<li>En <strong>Vizlet Window</strong>, activa <strong>Capture window</strong> (ventana de captura).</li>
+<li>En OBS, añade <strong>Captura de ventana (Xcomposite)</strong> (Window Capture) y elige la ventana con el nombre de tu Vizlet. Las
+ventanas de StarVizion pasan por XWayland, así que esto funciona también en un escritorio Wayland.</li>
+</ol>
+<p><img src="../images/sv-obs-window-capture.png" alt="OBS con un Vizlet como fuente de captura de ventana encima de un juego"></p>
+<blockquote>
+<p><strong>En Linux, un juego que ocupa toda la pantalla tapa una ventana de captura</strong>, incluso con <strong>Always on top</strong>
+activado. Si quieres la misma imagen encima del juego y en OBS, haz dos: duplica el Vizlet con <strong>Duplicate</strong> y activa
+<strong>Capture window</strong> solo en uno de ellos.</p>
+</blockquote>
+<h3 id="si-el-fondo-no-es-transparente">Si el fondo no es transparente<a class="anchor" href="#si-el-fondo-no-es-transparente" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>En Windows solo necesitas <strong>Capture window</strong> para esto: actívalo primero.
+Debajo de <strong>Capture window</strong>, pon <strong>Background</strong> (fondo) en <strong>Colour</strong> (color) y elige uno que tu Vizlet no use. Después
+añade a la fuente en OBS un filtro <strong>Color Key</strong> (clave de color) con el mismo color.</p>
+<h3 id="durante-el-directo">Durante el directo<a class="anchor" href="#durante-el-directo" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Usa <strong>Hide</strong> (ocultar) y <strong>Show</strong> (mostrar) en un HoloFrame, en vez de apagarlo y encenderlo. Una ventana oculta sigue
+abierta, y OBS la conserva.</li>
+<li>Si cambias el nombre de un Vizlet, cambia el de su ventana, y puede que tengas que volver a decirle a OBS cuál
+capturar.</li>
+</ul>
+<hr>
+<h2 id="encima-del-juego">Encima del juego<a class="anchor" href="#encima-del-juego" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Pon el juego en modo <strong>sin bordes</strong> o <strong>en ventana</strong>.</li>
+<li>Deja <strong>Always on top</strong> activado.</li>
+<li>Arrastra el Vizlet a su sitio.</li>
+<li>Activa <strong>Click-through</strong> para que el ratón llegue al juego.</li>
+</ol>
+<p><img src="../images/sv-over-game.png" alt="Vizlets encima de la cabina de un juego"></p>
+<p>En <strong>pantalla completa exclusiva</strong> el juego es dueño de toda la pantalla, y no se puede dibujar un Vizlet encima. Usa el
+modo sin bordes o un segundo monitor.</p>
+<hr>
+<h2 id="en-un-segundo-monitor">En un segundo monitor<a class="anchor" href="#en-un-segundo-monitor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Arrastra la ventana hasta allí. Funciona con todos los modos de juego, también con la pantalla completa exclusiva. Si
+se desconecta un monitor, escribe números nuevos en <strong>X</strong> e <strong>Y</strong> para recuperar la ventana.</p>
+<hr>
+<h2 id="en-vr">En VR<a class="anchor" href="#en-vr" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>En <strong>Windows</strong>, usa <a href="https://store.steampowered.com/app/1494460/Desktop/">Desktop+</a>, un programa gratuito para SteamVR:</p>
+<ol>
+<li>Enciende el Vizlet y arranca SteamVR y Desktop+.</li>
+<li>En Desktop+, añade un <strong>overlay de ventana</strong> (window overlay) y elige la ventana con el nombre de tu Vizlet.</li>
+<li>Colócalo en tu cabina y ajusta su tamaño y su distancia.</li>
+</ol>
+<p><img src="../images/sv-vr-desktop-plus.png" alt="Un Vizlet junto al joystick en una cabina de VR"></p>
+<p>En <strong>Linux</strong> todavía no hay forma de hacerlo.</p>
+<hr>
+<h2 id="notas-sobre-el-escritorio-en-linux">Notas sobre el escritorio en Linux<a class="anchor" href="#notas-sobre-el-escritorio-en-linux" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>En un escritorio Wayland, las ventanas de StarVizion pasan por <strong>XWayland</strong>. Sin XWayland no pueden quedarse encima,
+arrastrarse ni volver adonde estaban.</li>
+<li>Está probado en KDE Plasma. GNOME debería funcionar, pero no lo hemos probado tan a fondo.</li>
+<li>Con escalado fraccionario, una ventana puede verse un poco borrosa. En KDE, el apartado
+<strong>System Settings → Display → Legacy Applications</strong> (Preferencias del sistema, pantalla, aplicaciones heredadas) permite que los programas se
+escalen solos.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Anterior / Siguiente">
+      <a class="panel prev" href="StarVizion-Library.html"><div class="panel-in"><small>← Anterior</small><b>Biblioteca y HoloFrames</b></div></a>
+      <a class="panel next" href="StarVizion-First-Vizlet.html"><div class="panel-in"><small>Siguiente →</small><b>Crea tu primer Vizlet</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="En esta página">
+    <h4>En esta página</h4>
+    <ol><li><a href="#la-ventana-del-vizlet" class="h2">La ventana del Vizlet</a></li><li><a href="#en-obs" class="h2">En OBS</a></li><li><a href="#windows" class="h3">Windows</a></li><li><a href="#linux" class="h3">Linux</a></li><li><a href="#si-el-fondo-no-es-transparente" class="h3">Si el fondo no es transparente</a></li><li><a href="#durante-el-directo" class="h3">Durante el directo</a></li><li><a href="#encima-del-juego" class="h2">Encima del juego</a></li><li><a href="#en-un-segundo-monitor" class="h2">En un segundo monitor</a></li><li><a href="#en-vr" class="h2">En VR</a></li><li><a href="#notas-sobre-el-escritorio-en-linux" class="h2">Notas sobre el escritorio en Linux</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
+</body>
+</html>

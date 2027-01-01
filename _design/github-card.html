@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- GitHub repository social preview, 1280 x 640. Everything that matters stays 80px inside the edges.
+     Render: google-chrome --headless=new --window-size=1280,640 --screenshot=github-card.png github-card.html -->
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Orbitron:wght@900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#020509}
+/* Moved left so the rings sit inside the safe area; the right edge fades into the background. */
+.bg{position:absolute;left:-46px;top:-16px;width:1280px;height:672px;background:url(../images/v2/og-bg.webp) center/100% 100%;-webkit-mask-image:linear-gradient(90deg,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,#000 91%,transparent 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,5,9,.94) 0%,rgba(2,5,9,.78) 38%,rgba(2,5,9,0) 60%)}
+.t{position:absolute;left:84px;top:0;height:640px;display:flex;flex-direction:column;justify-content:center;font-family:'Exo 2',sans-serif;color:#E6F7FF}
+h1{margin:0;font:900 92px/1.04 Orbitron,sans-serif;letter-spacing:.05em}
+h1 b{color:#00E5FF;text-shadow:0 0 26px rgba(0,229,255,.6),0 0 70px rgba(0,229,255,.3)}
+h2{margin:28px 0 0;font:900 40px/1.1 'Exo 2';text-transform:uppercase}
+h2 span{color:#00E5FF}
+p{margin:14px 0 0;font:500 28px/1.35 'Exo 2';color:#A9C7D8;max-width:560px}
+.chips{display:flex;gap:12px;margin-top:32px}
+.chip{font:600 17px/1 'JetBrains Mono';letter-spacing:.1em;padding:10px 12px;border:1px solid rgba(0,229,255,.45);color:#B8F6FF;background:rgba(0,229,255,.06);white-space:nowrap}
+.chip.g{border-color:rgba(57,255,136,.55);color:#39FF88;background:rgba(57,255,136,.07)}
+</style></head><body><div class="bg"></div><div class="shade"></div>
+<div class="t"><h1>ELITE<br><b>INTEL</b></h1>
+<h2>Talk to your <span>ship.</span></h2>
+<p>Voice AI co-pilot for Elite Dangerous. Runs on your own hardware.</p>
+<div class="chips"><span class="chip g">LINUX</span><span class="chip">WINDOWS</span><span class="chip">ANDROID HUD</span><span class="chip">GPL-3.0</span></div></div>
+</body></html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: бібліотека</title>
+<meta name="description" content="Вкладка LIBRARY (бібліотека) показує все, що ви створили, у трьох стовпцях: ваші Vizlets, ваші HoloFrames">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/uk/StarVizion-Library.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Library.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Library.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Library.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Library.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Library.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Library.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Library.html">
+<meta property="og:title" content="StarVizion: бібліотека">
+<meta property="og:description" content="Вкладка LIBRARY (бібліотека) показує все, що ви створили, у трьох стовпцях: ваші Vizlets, ваші HoloFrames">
+<meta property="og:url" content="https://www.elite-intel.org/uk/StarVizion-Library.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Копіювати" data-copied="Скопійовано" data-download-for="Завантажити для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лабораторія</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Як це зробити?</a>
+      <a href="index.html#community">Спільнота</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Пошук у документації</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Мова">UK</summary><div class="lang-list"><a href="../StarVizion-Library.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-Library.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/StarVizion-Library.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Library.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><span class="on">UK <small>Українська</small></span><a href="../ru/StarVizion-Library.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Завантажити</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фільтр сторінок" aria-label="Фільтр сторінок">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Встановлення</a><a href="UI.html">Інтерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Колірні теми</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Дії»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервіси»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музика»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-накладка</a><a href="Mobile-HUD.html" class="sub">HUD-застосунок для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Про FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Початок роботи</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Пошук систем і HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Матеріали та інженерія</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Кораблі та збірки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торгівля й ринкові сповіщення</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Видобуток і бій</a><a href="FrameShift-Guide-Exploration.html" class="sub">Дослідження й екзобіологія</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршрути й носій флоту</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Налаштування й конфіденційність</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Відеоуроки ↗</a><a href="FrameShift-Elite-Intel.html">З Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосове керування</a><a href="FrameShift-HGE-Search.html" class="sub">Пошук HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Деталі збірки</a><a href="FrameShift-Engineering.html" class="sub">Інженерія збірки</a><a href="FrameShift-Saved-Routes.html" class="sub">Збережені маршрути</a><a href="FrameShift-Saved-Places.html" class="sub">Сповіщення й Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лабораторія</summary><div class="grp"><a href="installing-local-llms.html">Обрати LLM</a><a href="cloud-llm-options.html" class="sub">Хмарний LLM</a><a href="LLM-Bridge.html" class="sub">LLM-міст (експеримент)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">Про StarVizion</a><a href="StarVizion-Getting-Started.html">Початок роботи</a><a href="StarVizion-Library.html" class="sub active" aria-current="page">Бібліотека й HoloFrame</a><a href="StarVizion-On-Screen.html" class="sub">OBS, ігри та VR</a><a href="StarVizion-First-Vizlet.html">Ваш перший Vizlet</a><a href="StarVizion-Editor.html" class="sub">Редактор</a><a href="StarVizion-Controllers.html" class="sub">Контролери</a><a href="StarVizion-Engrams.html" class="sub">Фігури, текст і звук</a><a href="StarVizion-Synapses.html" class="sub">Synapse</a><a href="StarVizion-Motion-Effects.html" class="sub">Рух та ефекти</a><a href="StarVizion-Formulas.html" class="sub">Формули</a><a href="StarVizion-Live-Chat.html">Чат і сповіщення</a><a href="StarVizion-Sharing-Backups.html">Обмін, копії та налаштування</a><a href="StarVizion-Troubleshooting.html">Усунення несправностей</a></div></details>
+    <details class="sec-how"><summary>Як це зробити?</summary><div class="grp"><a href="General-Operation.html">Загальне використання</a><a href="AllCommands.html">Всі команди</a><a href="Obscure-System-Commands.html">Системні команди</a><a href="Custom-Commands.html">Власні команди</a><a href="TradeRoutePlotting.html">Торгівля та прибуток</a><a href="Search-galaxy-with-EliteIntel.html">Пошук по галактиці</a><a href="Discovery-Assistance.html">Дослідження</a><a href="Colonisation.html">Колонізація</a><a href="Navigation-Assistance.html">Навігація</a><a href="Pirate-Massacre-Mission-Tracking.html">Піратські місії</a><a href="../test/index.html">Тест Академії</a></div></details>
+    <details class="sec-comm"><summary>Спільнота</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Уперше в Matrix? Почніть тут</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Політика конфіденційності</a><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a><a href="Contact.html">Зв&#39;язатися з розробником</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Головна</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Бібліотека й HoloFrame</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: бібліотека</h1>
+    </header>
+    <article class="md">
+
+<p>Вкладка <strong>LIBRARY</strong> (бібліотека) показує все, що ви створили, у трьох стовпцях: ваші <strong>Vizlets</strong>, ваші <strong>HoloFrames</strong>
+і <strong>Library</strong> із шаблонами та збереженими частинами.</p>
+<p><img src="../images/sv-library.png" alt="Вкладка LIBRARY з увімкненими, вимкненими та прихованими Vizlet"></p>
+<hr>
+<h2 id="ваші-vizlet">Ваші Vizlet<a class="anchor" href="#ваші-vizlet" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Кожен Vizlet має картку із зображенням і назвою.</p>
+<table>
+<thead>
+<tr>
+<th>На картці</th>
+<th>Що це робить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>▶</strong></td>
+<td>Вмикає або вимикає Vizlet. Коли він увімкнений, його вікно видно на робочому столі.</td>
+</tr>
+<tr>
+<td><strong>OFF</strong>, <strong>ON</strong>, <strong>ON, hidden</strong></td>
+<td>Його поточний стан: вимкнено, увімкнено, увімкнено, але приховано. Прихований Vizlet працює, але його не видно.</td>
+</tr>
+<tr>
+<td>Подвійне клацання</td>
+<td>Відкриває його в <a href="StarVizion-Editor.html">редакторі</a>.</td>
+</tr>
+<tr>
+<td><strong>···</strong></td>
+<td>Rename… (перейменувати), Duplicate (дублювати), Save to Library (зберегти в бібліотеку), Export… (експортувати), Delete… (видалити)</td>
+</tr>
+</tbody></table>
+<p><img src="../images/sv-vizlet-card.png" alt="Картка Vizlet із відкритим меню"></p>
+<ul>
+<li><strong>+ New Vizlet</strong> створює порожній Vizlet і відкриває його в редакторі.</li>
+<li><strong>Import…</strong> додає файл, який вам хтось дав. Див. <a href="StarVizion-Sharing-Backups.html">Обмін і резервні копії</a>.</li>
+<li>Два Vizlet не можуть мати однакову назву. OBS шукає вікно за назвою, тому кожному потрібна своя.</li>
+<li>Vizlet, який був увімкнений, коли ви закрили StarVizion, увімкнеться й наступного разу, якщо не вимкнути <strong>Open when
+StarVizion starts</strong> (відкривати під час запуску StarVizion) у його
+<a href="StarVizion-On-Screen.html#%D0%B2%D1%96%D0%BA%D0%BD%D0%BE-vizlet">налаштуваннях вікна</a>.</li>
+</ul>
+<p><strong>Delete…</strong> стає остаточним, щойно ви закриєте StarVizion. До того <strong>Undo</strong> (скасувати) поверне Vizlet.</p>
+<hr>
+<h2 id="стовпець-library">Стовпець Library<a class="anchor" href="#стовпець-library" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Його можна відфільтрувати за <strong>Vizlets</strong>, <strong>Nodes</strong> (вузли) або <strong>Cortexes</strong>, а також за <strong>Template</strong> (шаблони, наші)
+або <strong>User</strong> (ваші), чи шукати за назвою.</p>
+<p>Щоб щось використати, натисніть <strong>+</strong>, двічі клацніть або перетягніть, куди треба. Ви завжди отримуєте <strong>копію</strong>: її
+зміни ніколи не впливають на оригінал у бібліотеці.</p>
+<p>Щоб зберегти тут щось своє, скористайтеся <strong>Save to Library</strong>. Ця команда є в меню <strong>···</strong> кожного Vizlet, а в
+редакторі в контекстному меню вузла або Cortex.</p>
+<hr>
+<h2 id="шаблони">Шаблони<a class="anchor" href="#шаблони" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Шаблон</th>
+<th>Що показує</th>
+<th>Що потрібно</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stick Radar</strong></td>
+<td>Точку, що рухається за джойстиком над кільцями.</td>
+<td>Джойстик</td>
+</tr>
+<tr>
+<td><strong>Throttle Gauge</strong></td>
+<td>Позначку, що рухається вздовж шкали. Зробіть вікно ширшим, ніж вищим, і шкала ляже горизонтально.</td>
+<td>Важіль тяги</td>
+</tr>
+<tr>
+<td><strong>Throttle Bar</strong></td>
+<td>Смугу, що заповнюється разом із тягою.</td>
+<td>Важіль тяги</td>
+</tr>
+<tr>
+<td><strong>Button Lights</strong></td>
+<td>Вісім лампочок, по одній на кнопку.</td>
+<td>Будь-який контролер із кнопками</td>
+</tr>
+<tr>
+<td><strong>YouTube Chat</strong></td>
+<td>Ваш чат на YouTube.</td>
+<td><a href="StarVizion-Live-Chat.html#youtube">YouTube</a></td>
+</tr>
+<tr>
+<td><strong>Twitch Chat</strong></td>
+<td>Ваш чат на Twitch.</td>
+<td><a href="StarVizion-Live-Chat.html#twitch">Twitch</a></td>
+</tr>
+<tr>
+<td><strong>Streaming Chat</strong></td>
+<td>Обидва чати в одному, у порядку надходження повідомлень.</td>
+<td>YouTube, Twitch або обидва</td>
+</tr>
+<tr>
+<td><strong>Super Chat on Top</strong></td>
+<td>Повідомлення Super Chat одне за одним над вашим чатом YouTube.</td>
+<td>YouTube</td>
+</tr>
+<tr>
+<td><strong>Range Rings</strong></td>
+<td>Кільця та промені на все вікно.</td>
+<td>Нічого</td>
+</tr>
+<tr>
+<td><strong>Dot Grid</strong></td>
+<td>Точки на все вікно.</td>
+<td>Нічого</td>
+</tr>
+</tbody></table>
+<p>Є також два шаблони HoloFrame: <strong>Flight Deck</strong> (Stick Radar, Throttle Bar і Button Lights) та <strong>Streaming</strong> (Streaming
+Chat, Stick Radar і Button Lights).</p>
+<p><img src="../images/sv-templates.png" alt="Список + New Vizlet from template"></p>
+<p>Шаблон із контролером показує <strong>missing</strong> (немає), доки ви не
+<a href="StarVizion-Controllers.html#%D0%B2%D0%B8%D0%B1%D1%96%D1%80-%D1%96%D0%BD%D1%88%D0%BE%D0%B3%D0%BE-%D0%BF%D1%80%D0%B8%D1%81%D1%82%D1%80%D0%BE%D1%8E">виберете власний пристрій</a> на його вузлі.</p>
+<hr>
+<h2 id="holoframe-групи-vizlet">HoloFrame: групи Vizlet<a class="anchor" href="#holoframe-групи-vizlet" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>HoloFrame</strong> об&#39;єднує кілька Vizlet, щоб разом їх вмикати, вимикати або приховувати: наприклад, один для польотів,
+інший для трансляцій. Один Vizlet може входити в скільки завгодно HoloFrame.</p>
+<ul>
+<li><strong>+ New HoloFrame</strong> створює порожній. Або перетягніть на цю кнопку Vizlet, і він одразу буде всередині.</li>
+<li>Перетягуйте на його картку інші Vizlet.</li>
+<li><strong>▶</strong> на картці вмикає або вимикає всі його Vizlet.</li>
+<li><strong>Hide</strong> (приховати) прибирає їх з очей, не закриваючи, а <strong>Show</strong> (показати) повертає. Вікна лишаються відкритими,
+тому OBS їх не губить. Їхні звуки теж плавно стихають.</li>
+</ul>
+<p><img src="../images/sv-holoframe-card.png" alt="Картка HoloFrame із трьома Vizlet"></p>
+<p>Коли ви вимикаєте HoloFrame, закриваються лише ті Vizlet, які він сам увімкнув. Ті, що потрібні іншому ввімкненому
+HoloFrame, лишаються. Vizlet, який входить у два HoloFrame, зникає лише тоді, коли приховано обидва.</p>
+<h3 id="редактор-holoframe">Редактор HoloFrame<a class="anchor" href="#редактор-holoframe" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Двічі клацніть картку HoloFrame або виберіть <strong>Edit</strong> (редагувати) в її меню. На графі видно сам HoloFrame і по вузлу
+на кожен його Vizlet. Перетягуйте нові Vizlet зліва або вилучайте їх кнопкою <strong>×</strong>. Вилучення не видаляє Vizlet.</p>
+<p>Можна також перетягнути <strong>YouTube</strong> або <strong>Twitch</strong>, а потім вибрати на вузлі HoloFrame:</p>
+<ul>
+<li><strong>Show while</strong> (показувати, поки) є з&#39;єднання: увесь набір з&#39;являється, коли ви виходите в ефір.</li>
+<li><strong>Hide while</strong> (приховувати, поки) є з&#39;єднання: набір зникає, коли ви виходите в ефір.</li>
+</ul>
+<p><img src="../images/sv-holoframe-editor.png" alt="Редактор HoloFrame, у якому набір показано, поки підключено YouTube"></p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далі">
+      <a class="panel prev" href="StarVizion-Getting-Started.html"><div class="panel-in"><small>← Назад</small><b>Початок роботи</b></div></a>
+      <a class="panel next" href="StarVizion-On-Screen.html"><div class="panel-in"><small>Далі →</small><b>OBS, ігри та VR</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На цій сторінці">
+    <h4>На цій сторінці</h4>
+    <ol><li><a href="#ваші-vizlet" class="h2">Ваші Vizlet</a></li><li><a href="#стовпець-library" class="h2">Стовпець Library</a></li><li><a href="#шаблони" class="h2">Шаблони</a></li><li><a href="#holoframe-групи-vizlet" class="h2">HoloFrame: групи Vizlet</a></li><li><a href="#редактор-holoframe" class="h3">Редактор HoloFrame</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Інструменти нового покоління для Elite Dangerous. Створено на Linux, для будь-якого кокпіта.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Встановлення</a></li><li><a href="UI.html">Інтерфейс</a></li><li><a href="AllCommands.html">Всі команди</a></li><li><a href="Mobile-HUD.html">HUD-застосунок для телефона</a></li></ul></div>
+      <div><h4>LLM-лабораторія</h4><ul><li><a href="installing-local-llms.html">Обрати LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Спільнота</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Уперше в Matrix? Почніть тут</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Підтримати</a></li></ul></div>
+      <div><h4>Правова інформація</h4><ul><li><a href="Privacy.html">Політика конфіденційності</a></li><li><a href="Mobile-HUD-Privacy.html">Конфіденційність HUD-застосунку</a></li><li><a href="Contact.html">Зв&#39;язатися з розробником</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Завжди зберігайте ручне керування критичними системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Пошук у документації" data-index="search-index.js" data-empty="Нічого не знайдено. Спробуйте коротший запит.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Шукати сторінки та заголовки…" aria-label="Пошук у документації">
+    <ul></ul>
+    <div class="hint">↑↓ вибір · ↵ відкрити · esc закрити</div>
+  </div></div>
+</div>
+</body>
+</html>
