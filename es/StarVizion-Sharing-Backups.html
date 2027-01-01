@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: compartir, copias de seguridad y ajustes</title>
+<meta name="description" content="Dale un Vizlet a un amigo, guarda a salvo lo que has hecho y configura StarVizion a tu gusto.">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/es/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Sharing-Backups.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Sharing-Backups.html">
+<meta property="og:title" content="StarVizion: compartir, copias de seguridad y ajustes">
+<meta property="og:description" content="Dale un Vizlet a un amigo, guarda a salvo lo que has hecho y configura StarVizion a tu gusto.">
+<meta property="og:url" content="https://www.elite-intel.org/es/StarVizion-Sharing-Backups.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Copiar" data-copied="Copiado" data-download-for="Descargar para {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menú">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">Laboratorio LLM</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">¿Cómo hago...?</a>
+      <a href="index.html#community">Comunidad</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Idioma">ES</summary><div class="lang-list"><a href="../StarVizion-Sharing-Backups.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-Sharing-Backups.html" hreflang="fr" lang="fr">FR <small>Français</small></a><span class="on">ES <small>Español</small></span><a href="../de/StarVizion-Sharing-Backups.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Sharing-Backups.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-Sharing-Backups.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Descargar</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menú">
+    <input class="nav-filter" type="search" placeholder="Filtrar páginas" aria-label="Filtrar páginas">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Instalación</a><a href="UI.html">Interfaz</a><a href="UI-Vega-Tab.html" class="sub">Pestaña Vega</a><a href="UI-Commander-Tab.html" class="sub">Pestaña Comandante</a><a href="UI-Color-Themes.html" class="sub">Temas de color</a><a href="UI-Actions-Tab.html" class="sub">Pestaña Acciones</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Pestaña Servicios</a><a href="UI-Jukebox-Tab.html" class="sub">Pestaña Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Pestaña Estadísticas</a><a href="UI-HUD-Overlay.html" class="sub">Overlay HUD</a><a href="Mobile-HUD.html" class="sub">App de HUD para el teléfono</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Acerca de FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Primeros pasos</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Panel</a><a href="FrameShift-Guide-System-Search.html" class="sub">Búsqueda de sistemas y HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materiales e ingeniería</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Naves y configuraciones</a><a href="FrameShift-Guide-Trade.html" class="sub">Comercio y alertas de mercado</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Minería y combate</a><a href="FrameShift-Guide-Exploration.html" class="sub">Exploración y exobiología</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Rutas y portanaves</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">HUD táctico</a><a href="FrameShift-Guide-Settings.html" class="sub">Ajustes y privacidad</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Guías en vídeo ↗</a><a href="FrameShift-Elite-Intel.html">Con Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Control por voz</a><a href="FrameShift-HGE-Search.html" class="sub">Búsqueda de HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Piezas de configuraciones</a><a href="FrameShift-Engineering.html" class="sub">Ingeniería de configuraciones</a><a href="FrameShift-Saved-Routes.html" class="sub">Rutas guardadas</a><a href="FrameShift-Saved-Places.html" class="sub">Alertas y Powerplay</a></div></details>
+    <details class="sec-lab"><summary>Laboratorio LLM</summary><div class="grp"><a href="installing-local-llms.html">Elegir tu LLM</a><a href="cloud-llm-options.html" class="sub">LLM en la nube</a><a href="LLM-Bridge.html" class="sub">Puente LLM (experimental)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Servidor Ubuntu headless</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">Acerca de StarVizion</a><a href="StarVizion-Getting-Started.html">Primeros pasos</a><a href="StarVizion-Library.html" class="sub">Biblioteca y HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, juegos y VR</a><a href="StarVizion-First-Vizlet.html">Crea tu primer Vizlet</a><a href="StarVizion-Editor.html" class="sub">El editor</a><a href="StarVizion-Controllers.html" class="sub">Mandos</a><a href="StarVizion-Engrams.html" class="sub">Formas, texto y sonido</a><a href="StarVizion-Synapses.html" class="sub">Synapses</a><a href="StarVizion-Motion-Effects.html" class="sub">Movimiento y efectos</a><a href="StarVizion-Formulas.html" class="sub">Fórmulas</a><a href="StarVizion-Live-Chat.html">Chat y alertas</a><a href="StarVizion-Sharing-Backups.html" class="active" aria-current="page">Compartir, copias y ajustes</a><a href="StarVizion-Troubleshooting.html">Solución de problemas</a></div></details>
+    <details class="sec-how"><summary>¿Cómo hago...?</summary><div class="grp"><a href="General-Operation.html">Operación general</a><a href="AllCommands.html">Todos los comandos</a><a href="Obscure-System-Commands.html">Comandos del sistema</a><a href="Custom-Commands.html">Crear tus propios comandos</a><a href="TradeRoutePlotting.html">Comercio y beneficio</a><a href="Search-galaxy-with-EliteIntel.html">Explorar la galaxia</a><a href="Discovery-Assistance.html">Exploración &amp; Exobiología</a><a href="Colonisation.html">Colonización</a><a href="Navigation-Assistance.html">Navegación</a><a href="Pirate-Massacre-Mission-Tracking.html">Misiones pirata</a><a href="../test/index.html">Prueba de la Academia</a></div></details>
+    <details class="sec-comm"><summary>Comunidad</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Chat Matrix ↗</a><a href="../Matrix-How-To.html" class="sub">¿Nuevo en Matrix? Empieza aquí</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Política de privacidad</a><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a><a href="Contact.html">Contactar al desarrollador</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Compartir, copias y ajustes</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: compartir, copias de seguridad y ajustes</h1>
+    </header>
+    <article class="md">
+
+<p>Dale un Vizlet a un amigo, guarda a salvo lo que has hecho y configura StarVizion a tu gusto.</p>
+<hr>
+<h2 id="compartir-lo-que-has-hecho">Compartir lo que has hecho<a class="anchor" href="#compartir-lo-que-has-hecho" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Para dar:</strong> elige <strong>Export…</strong> (exportar) en el menú <strong>···</strong> de un Vizlet o un HoloFrame, o en el menú del botón derecho
+de un nodo o un Cortex. Obtienes un solo archivo, con sus sonidos dentro.</p>
+<p><strong>Para recibir:</strong> pulsa <strong>Import…</strong> (importar) en <strong>LIBRARY</strong> (biblioteca), o suelta el archivo en la ventana de
+StarVizion.</p>
+<p><img src="../images/sv-import.png" alt="El botón Import… y un Vizlet importado, apagado"></p>
+<table>
+<thead>
+<tr>
+<th>Compartes</th>
+<th>El archivo termina en</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Un Vizlet</td>
+<td><code>.svvizlet</code></td>
+</tr>
+<tr>
+<td>Un HoloFrame con sus Vizlets</td>
+<td><code>.svholoframe</code></td>
+</tr>
+<tr>
+<td>Un Cortex</td>
+<td><code>.svcortex</code></td>
+</tr>
+<tr>
+<td>Un solo nodo</td>
+<td><code>.svengram</code>, <code>.svsynapse</code>, <code>.svkinesis</code>, <code>.svglia</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>Un Vizlet o un HoloFrame importado está en <strong>OFF</strong> (apagado). Míralo primero y enciéndelo después.</li>
+<li>Si se hizo para un mando, <a href="StarVizion-Controllers.html#elegir-otro-dispositivo">elige el tuyo</a>.</li>
+<li>El número de serie de tus mandos <strong>no</strong> está en el archivo, y tampoco tu clave de YouTube ni tu sesión de Twitch.</li>
+<li>Un archivo no puede ejecutar ningún programa. Solo contiene formas, ajustes y fórmulas.</li>
+</ul>
+<hr>
+<h2 id="copias-de-seguridad">Copias de seguridad<a class="anchor" href="#copias-de-seguridad" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>StarVizion hace una copia de seguridad en el primer arranque de cada día y conserva las siete últimas. Cambia el número
+en <strong>Settings → Backups → Automatic</strong> (ajustes, copias de seguridad, automáticas). <strong>Back up now</strong> (hacer copia ahora)
+crea una que se conserva hasta que borres su archivo.</p>
+<p>Haz clic en una copia de seguridad para ver qué contiene, y después:</p>
+<ul>
+<li><strong>Put back</strong> (recuperar) trae de vuelta una cosa que ya no tienes. Si todavía la tienes, el botón dice <strong>Put back a copy</strong> (recuperar una copia), y la de la copia de seguridad queda junto a la tuya.</li>
+<li><strong>Put everything back…</strong> (recuperarlo todo) lo deja todo como estaba. Antes se hace una copia de seguridad de lo que
+tienes ahora. Esto no se puede deshacer con <strong>Undo</strong> (deshacer).</li>
+</ul>
+<p>Una copia de seguridad no contiene tu tema, la disposición de la ventana, tu clave de YouTube ni tu sesión de Twitch.</p>
+<p>Las copias de seguridad están en una carpeta junto a tus datos, indicada en <strong>Backups</strong>. Si se rompe el disco, pierdes
+las dos cosas, así que copia una a otro sitio de vez en cuando.</p>
+<hr>
+<h2 id="ajustes">Ajustes<a class="anchor" href="#ajustes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>El engranaje de la barra superior los abre.</p>
+<p><img src="../images/sv-settings.png" alt="La ventana Settings"></p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Theme</strong></td>
+<td>El tema: <strong>Dark</strong> (oscuro), <strong>Light</strong> (claro), <strong>Colour-blind friendly</strong> (apto para daltónicos) o <strong>High contrast</strong> (alto contraste). Cambia StarVizion, nunca tus Vizlets.</td>
+</tr>
+<tr>
+<td><strong>Text size</strong></td>
+<td>El tamaño del texto, del 90 al 150 %. <strong>Ctrl</strong> con <strong>+</strong> o <strong>−</strong> también lo cambia, y <strong>Ctrl+0</strong> lo restablece.</td>
+</tr>
+<tr>
+<td><strong>Moving dashes on Signal wires</strong></td>
+<td>Rayas en movimiento que muestran en los cables hacia dónde van los datos.</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Lo fuerte que suenan todos los sonidos.</td>
+</tr>
+<tr>
+<td><strong>Updates</strong></td>
+<td>Consulta <a href="StarVizion-Getting-Started.html#actualizaciones">Actualizaciones</a>.</td>
+</tr>
+<tr>
+<td><strong>Backups</strong></td>
+<td>Consulta más arriba.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="dónde-están-tus-datos">Dónde están tus datos<a class="anchor" href="#dónde-están-tus-datos" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lo que has hecho</td>
+<td><code>%APPDATA%\StarVizion</code></td>
+<td><code>~/.local/share/StarVizion</code></td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td><code>%APPDATA%\StarVizion</code></td>
+<td><code>~/.config/StarVizion</code></td>
+</tr>
+</tbody></table>
+<p>Arranca StarVizion con <code>--data-folder</code> y una carpeta para tener un segundo conjunto, separado:</p>
+<pre><code class="language-bash">./StarVizion-x86_64.AppImage --data-folder ~/StarVizion-test
+</code></pre>
+<hr>
+<h2 id="lo-que-sale-de-tu-ordenador">Lo que sale de tu ordenador<a class="anchor" href="#lo-que-sale-de-tu-ordenador" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Qué</th>
+<th>A quién</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Al arrancar, si no lo has desactivado</td>
+<td>Una consulta sobre la versión más reciente. GitHub ve tu dirección IP, como cualquier sitio web, y nada de lo que haces.</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>Mientras YouTube está conectado</td>
+<td>Tu clave de API y el id de tu emisión</td>
+<td>Google</td>
+</tr>
+<tr>
+<td>Mientras Twitch está conectado</td>
+<td>Tu sesión</td>
+<td>Twitch</td>
+</tr>
+</tbody></table>
+<p>Eso es todo. No hay estadísticas, ni cuenta con nosotros, ni publicidad. La clave y la sesión se guardan en archivos en
+tu ordenador, y nunca se escriben en el registro. No están cifradas, así que no le des tu carpeta de datos a nadie.</p>
+
+    </article>
+    <nav class="pager" aria-label="Anterior / Siguiente">
+      <a class="panel prev" href="StarVizion-Live-Chat.html"><div class="panel-in"><small>← Anterior</small><b>Chat y alertas</b></div></a>
+      <a class="panel next" href="StarVizion-Troubleshooting.html"><div class="panel-in"><small>Siguiente →</small><b>Solución de problemas</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="En esta página">
+    <h4>En esta página</h4>
+    <ol><li><a href="#compartir-lo-que-has-hecho" class="h2">Compartir lo que has hecho</a></li><li><a href="#copias-de-seguridad" class="h2">Copias de seguridad</a></li><li><a href="#ajustes" class="h2">Ajustes</a></li><li><a href="#dónde-están-tus-datos" class="h2">Dónde están tus datos</a></li><li><a href="#lo-que-sale-de-tu-ordenador" class="h2">Lo que sale de tu ordenador</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Herramientas de nueva generación para Elite Dangerous. Hechas en Linux, para cualquier cabina.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Instalación</a></li><li><a href="UI.html">Interfaz</a></li><li><a href="AllCommands.html">Todos los comandos</a></li><li><a href="Mobile-HUD.html">App de HUD para el teléfono</a></li></ul></div>
+      <div><h4>Laboratorio LLM</h4><ul><li><a href="installing-local-llms.html">Elegir tu LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Chat Matrix ↗</a></li><li><a href="../Matrix-How-To.html">¿Nuevo en Matrix? Empieza aquí</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Donar</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="Privacy.html">Política de privacidad</a></li><li><a href="Mobile-HUD-Privacy.html">Privacidad del HUD móvil</a></li><li><a href="Contact.html">Contactar al desarrollador</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Mantén siempre el control manual de los sistemas críticos de la nave.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Buscar en la documentación" data-index="search-index.js" data-empty="Sin resultados. Prueba con menos letras.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Buscar páginas y títulos…" aria-label="Buscar en la documentación">
+    <ul></ul>
+    <div class="hint">↑↓ moverse · ↵ abrir · esc cerrar</div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: Dein erstes Vizlet bauen</title>
+<meta name="description" content="In zehn Minuten baust du einen Punkt, der deinem Stick folgt und aufleuchtet, wenn du den Trigger drückst. Dabei lernst">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/de/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-First-Vizlet.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-First-Vizlet.html">
+<meta property="og:title" content="StarVizion: Dein erstes Vizlet bauen">
+<meta property="og:description" content="In zehn Minuten baust du einen Punkt, der deinem Stick folgt und aufleuchtet, wenn du den Trigger drückst. Dabei lernst">
+<meta property="og:url" content="https://www.elite-intel.org/de/StarVizion-First-Vizlet.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Kopieren" data-copied="Kopiert" data-download-for="Download für {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menü">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-Labor</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Wie mache ich...?</a>
+      <a href="index.html#community">Community</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Doku durchsuchen</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Sprache">DE</summary><div class="lang-list"><a href="../StarVizion-First-Vizlet.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-First-Vizlet.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/StarVizion-First-Vizlet.html" hreflang="es" lang="es">ES <small>Español</small></a><span class="on">DE <small>Deutsch</small></span><a href="../uk/StarVizion-First-Vizlet.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><a href="../ru/StarVizion-First-Vizlet.html" hreflang="ru" lang="ru">RU <small>Русский</small></a></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Download</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Menü">
+    <input class="nav-filter" type="search" placeholder="Seiten filtern" aria-label="Seiten filtern">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Installation</a><a href="UI.html">Benutzeroberfläche</a><a href="UI-Vega-Tab.html" class="sub">Reiter Vega</a><a href="UI-Commander-Tab.html" class="sub">Reiter Kommandant</a><a href="UI-Color-Themes.html" class="sub">Farbschemata</a><a href="UI-Actions-Tab.html" class="sub">Reiter Aktionen</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Reiter Dienste</a><a href="UI-Jukebox-Tab.html" class="sub">Reiter Jukebox</a><a href="UI-Stats-Tab.html" class="sub">Reiter Statistik</a><a href="UI-HUD-Overlay.html" class="sub">HUD-Overlay</a><a href="Mobile-HUD.html" class="sub">HUD-App fürs Handy</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">Über FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Erste Schritte</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="FrameShift-Guide-System-Search.html" class="sub">Systemsuche &amp; HGE-Suche</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Materialien &amp; Engineering</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Schiffe &amp; Builds</a><a href="FrameShift-Guide-Trade.html" class="sub">Handel &amp; Marktmeldungen</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Bergbau &amp; Kampf</a><a href="FrameShift-Guide-Exploration.html" class="sub">Erkundung &amp; Exobiologie</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Routenplaner &amp; Träger</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Taktisches HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Einstellungen &amp; Datenschutz</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Video-Anleitungen ↗</a><a href="FrameShift-Elite-Intel.html">Mit Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Sprachsteuerung</a><a href="FrameShift-HGE-Search.html" class="sub">HGE-Suche</a><a href="FrameShift-Ship-Builds.html" class="sub">Build-Teile</a><a href="FrameShift-Engineering.html" class="sub">Build-Engineering</a><a href="FrameShift-Saved-Routes.html" class="sub">Gespeicherte Routen</a><a href="FrameShift-Saved-Places.html" class="sub">Meldungen &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-Labor</summary><div class="grp"><a href="installing-local-llms.html">LLM auswählen</a><a href="cloud-llm-options.html" class="sub">Cloud-LLM</a><a href="LLM-Bridge.html" class="sub">LLM-Bridge (experimentell)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Headless-Ubuntu-Server</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">Über StarVizion</a><a href="StarVizion-Getting-Started.html">Erste Schritte</a><a href="StarVizion-Library.html" class="sub">Library &amp; HoloFrames</a><a href="StarVizion-On-Screen.html" class="sub">OBS, Spiele &amp; VR</a><a href="StarVizion-First-Vizlet.html" class="active" aria-current="page">Dein erstes Vizlet</a><a href="StarVizion-Editor.html" class="sub">Der Editor</a><a href="StarVizion-Controllers.html" class="sub">Controller</a><a href="StarVizion-Engrams.html" class="sub">Formen, Text &amp; Ton</a><a href="StarVizion-Synapses.html" class="sub">Synapsen</a><a href="StarVizion-Motion-Effects.html" class="sub">Bewegung &amp; Effekte</a><a href="StarVizion-Formulas.html" class="sub">Formeln</a><a href="StarVizion-Live-Chat.html">Chat &amp; Alerts</a><a href="StarVizion-Sharing-Backups.html">Teilen, Backups &amp; Einstellungen</a><a href="StarVizion-Troubleshooting.html">Problemlösung</a></div></details>
+    <details class="sec-how"><summary>Wie mache ich...?</summary><div class="grp"><a href="General-Operation.html">Allgemeiner Betrieb</a><a href="AllCommands.html">Alle Befehle</a><a href="Obscure-System-Commands.html">Systembefehle</a><a href="Custom-Commands.html">Eigene Befehle erstellen</a><a href="TradeRoutePlotting.html">Handel &amp; Profit</a><a href="Search-galaxy-with-EliteIntel.html">Galaxie erkunden</a><a href="Discovery-Assistance.html">Entdeckung &amp; Exobiologie</a><a href="Colonisation.html">Kolonisierung</a><a href="Navigation-Assistance.html">Navigation</a><a href="Pirate-Massacre-Mission-Tracking.html">Piraten-Missionen</a><a href="../test/index.html">Akademie-Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix-Chat ↗</a><a href="../Matrix-How-To.html" class="sub">Neu bei Matrix? Hier starten</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Datenschutzrichtlinie</a><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a><a href="Contact.html">Entwickler kontaktieren</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Startseite</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Dein erstes Vizlet</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: Dein erstes Vizlet bauen</h1>
+    </header>
+    <article class="md">
+
+<p>In zehn Minuten baust du einen Punkt, der deinem Stick folgt und aufleuchtet, wenn du den Trigger drückst. Dabei lernst
+du jede Art von Baustein kennen, die StarVizion hat.</p>
+<p><video class="clip" controls src="../images/sv-tutorial-build.mp4" poster="../images/sv-tutorial-build.png" aria-label="Der Aufbau des ganzen Vizlets im Editor, vom leeren Fenster bis zum Punkt auf einem Radarraster" muted loop playsinline preload="none"></video></p>
+<p>Der ganze Aufbau, vom leeren Fenster bis zum fertigen Vizlet, dauert hier 80 Sekunden. Das Video hat keinen Ton. Öffne es im
+Vollbild, um die Beschriftungen zu lesen; jeder Schritt wird unten erklärt.</p>
+<hr>
+<h2 id="wie-alles-zusammenhängt">Wie alles zusammenhängt<a class="anchor" href="#wie-alles-zusammenhängt" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Du baust, indem du <strong>Knoten</strong> (Nodes) verbindest, von links nach rechts:</p>
+<table>
+<thead>
+<tr>
+<th>Knoten</th>
+<th>In einem Satz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Device</strong> (Gerät) oder <strong>Plugin</strong></td>
+<td>Woher die Live-Daten kommen: dein Stick oder dein Stream.</td>
+</tr>
+<tr>
+<td><strong>Engram</strong></td>
+<td><em>Was</em> gezeichnet wird: eine Form, ein Text oder ein Ton.</td>
+</tr>
+<tr>
+<td><strong>Synapse</strong></td>
+<td>Verbindet beides: <em>was sich ändert</em>, wenn sich die Daten ändern.</td>
+</tr>
+<tr>
+<td><strong>Kinesis</strong></td>
+<td><em>Wo</em> es ist und wie es sich bewegt.</td>
+</tr>
+<tr>
+<td><strong>Glia</strong></td>
+<td>Wie es <em>leuchtet</em>, verschwimmt und verblasst.</td>
+</tr>
+<tr>
+<td><strong>Vizlet</strong></td>
+<td>Das Fenster, in dem alles landet.</td>
+</tr>
+</tbody></table>
+<p>Jede Verbindung ist ein Puzzleteil. Was zusammenpasst, hat dieselbe Form, und wenn etwas nicht dorthin gehört, wo du es
+fallen lässt, sagt eine Zeile über dem Graphen warum. Kaputt machen kannst du nichts: <strong>Strg+Z</strong> (Ctrl+Z) nimmt jeden
+Schritt zurück.</p>
+<hr>
+<h2 id="1-das-fenster-anlegen">1. Das Fenster anlegen<a class="anchor" href="#1-das-fenster-anlegen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Öffne <strong>EDITOR</strong> und drücke <strong>+ New Vizlet</strong>. Oben rechts auf deinem Monitor geht ein leeres Fenster mit einem Rahmen
+auf. Im Graphen liegt ein einziger Knoten, das Vizlet.</p>
+<h2 id="2-einen-punkt-machen">2. Einen Punkt machen<a class="anchor" href="#2-einen-punkt-machen" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Drücke <strong>+ Engram</strong>. Im Graphen erscheint ein orangefarbener Kreis, dessen Name zum Tippen offen ist. Tippe <code>Dot</code> und
+drücke <strong>Enter</strong>.</p>
+<h2 id="3-die-synapse-anlegen">3. Die Synapse anlegen<a class="anchor" href="#3-die-synapse-anlegen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Drücke <strong>+ Synapse</strong>, tippe <code>Follow Stick</code> und drücke <strong>Enter</strong>.</li>
+<li>Zieh das Teil <strong>Dot</strong> oben rechts am Engram auf <strong>drop here to attach</strong> (zum Anhängen hier ablegen) an der Synapse.</li>
+<li>Zieh das eigene Teil der Synapse auf <strong>drop an Engram or Synapse here</strong> (Engram oder Synapse hier ablegen) am
+Vizlet-Knoten.</li>
+</ol>
+<p>Der Punkt sitzt jetzt in der Mitte deines Fensters.</p>
+<p><img src="../images/sv-tutorial-dot.png" alt="Der Punkt an der Synapse und die Synapse am Vizlet"></p>
+<h2 id="4-deinen-stick-anschließen">4. Deinen Stick anschließen<a class="anchor" href="#4-deinen-stick-anschließen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Such links unter <strong>DEVICES</strong> (Geräte) deinen Stick und zieh sein Symbol auf den Graphen.</li>
+<li>Bewege den Stick zur Seite und beobachte die Balken unter <strong>AXES</strong> (Achsen). Der Balken, der sich bewegt, ist der
+richtige.</li>
+<li>Zieh diese Achse auf <strong>drop here to attach</strong> an der Synapse. Sie bekommt dort eine eigene Zeile, auf der
+<strong>Left/right</strong> (links/rechts) steht.</li>
+<li>Mach dasselbe mit der Achse für vor und zurück. Sie wird zu <strong>Up/down</strong> (hoch/runter).</li>
+</ol>
+<p>Bewege den Stick. Der Punkt folgt ihm bis an die Ränder des Fensters.</p>
+<ul>
+<li><strong>Er läuft verkehrt herum?</strong> Drücke den kleinen runden Knopf neben <strong>Left/right</strong> oder <strong>Up/down</strong>.</li>
+<li><strong>Es ist überhaupt die falsche Richtung?</strong> Öffne die Liste auf dieser Zeile und wähle eine andere.</li>
+</ul>
+<p>Du hast keine <strong>Kinesis</strong> hinzugefügt, und doch ist jetzt eine da. StarVizion hat sie ergänzt, denn Bewegen ist die
+Aufgabe einer Kinesis.</p>
+<p><img src="../images/sv-tutorial-axes.png" alt="Zwei Achsen eines Sticks an der Synapse, der Punkt außerhalb der Mitte"></p>
+<h2 id="5-mit-dem-trigger-aufleuchten-lassen">5. Mit dem Trigger aufleuchten lassen<a class="anchor" href="#5-mit-dem-trigger-aufleuchten-lassen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Drücke deinen Trigger und beobachte die Lampen unter <strong>BUTTONS</strong>. Öffne die anderen Achtergruppen, falls du ihn nicht
+siehst.</li>
+<li>Zieh diesen Button auf die Synapse. Er landet bei <strong>WHEN PRESSED</strong> (wenn gedrückt).</li>
+<li><strong>Fill in</strong> (füllen) ist schon an: Der Punkt ist jetzt ein Umriss und füllt sich, wenn du drückst. Klicke auch
+<strong>Light up</strong> (aufleuchten) und <strong>Grow</strong> (wachsen) an.</li>
+</ol>
+<p>Die zwei kleinen Bilder zeigen den Punkt <strong>Released</strong> (losgelassen) und <strong>Pressed</strong> (gedrückt). Drücke den Trigger und
+sieh es dir im Fenster an.</p>
+<p><img src="../images/sv-tutorial-when-pressed.png" alt="WHEN PRESSED mit eingeschaltetem Fill in, Light up und Grow"></p>
+<h2 id="6-ringe-dahinter-legen">6. Ringe dahinter legen<a class="anchor" href="#6-ringe-dahinter-legen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Drücke noch einmal <strong>+ Engram</strong> und tippe <code>Rings</code>.</li>
+<li>Öffne auf dem Knoten unter <strong>WHAT IT DRAWS</strong> (was es zeichnet) die Form und wähle <strong>Radar</strong>.</li>
+<li>Zieh sein Teil direkt auf den Vizlet-Knoten. Was sich nicht bewegt, braucht keine Synapse.</li>
+</ol>
+<p>Die Liste auf dem Vizlet-Knoten ist die Reihenfolge der Ebenen: <strong>Die oberste Zeile liegt vorn</strong>. Zieh eine Zeile hoch
+oder runter, um das zu ändern.</p>
+<p><img src="../images/sv-tutorial-finished.png" alt="Das Engram Rings, direkt mit dem Vizlet-Knoten verbunden, unter Follow Stick"></p>
+<h2 id="7-fertigstellen">7. Fertigstellen<a class="anchor" href="#7-fertigstellen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Doppelklicke auf den Tab und gib dem Vizlet einen Namen.</li>
+<li>Zieh sein Fenster dorthin, wo es hingehört.</li>
+<li>Schalte am Vizlet-Knoten <strong>Show outline</strong> (Rahmen zeigen) aus, und schalte <strong>Click-through</strong> (Klicks durchlassen) ein,
+wenn es über einem Spiel liegt.</li>
+</ol>
+<hr>
+<h2 id="ideen-zum-weitermachen">Ideen zum Weitermachen<a class="anchor" href="#ideen-zum-weitermachen" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Lass eine dritte Achse auf die Synapse fallen, zum Beispiel dein Seitenruder: Sie dreht die Zeichnung.</li>
+<li>Drücke <strong>+ Glia</strong>, lass sie auf die Synapse fallen und probiere <strong>Outer glow</strong> (Leuchten nach außen).</li>
+<li>Zieh das Teil neben <strong>BUTTONS</strong> auf eine neue Synapse, an der ein Kreis hängt. Du bekommst eine Lampe für jeden Button
+und kannst sie <a href="StarVizion-Synapses.html#viele-buttons-auf-einmal">als Ring oder Raster anordnen</a>.</li>
+<li>Öffne eine <a href="StarVizion-Library.html#die-vorlagen">Vorlage</a> und sieh dir an, wie sie gebaut ist.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Zurück / Weiter">
+      <a class="panel prev" href="StarVizion-On-Screen.html"><div class="panel-in"><small>← Zurück</small><b>OBS, Spiele &amp; VR</b></div></a>
+      <a class="panel next" href="StarVizion-Editor.html"><div class="panel-in"><small>Weiter →</small><b>Der Editor</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="Auf dieser Seite">
+    <h4>Auf dieser Seite</h4>
+    <ol><li><a href="#wie-alles-zusammenhängt" class="h2">Wie alles zusammenhängt</a></li><li><a href="#1-das-fenster-anlegen" class="h2">1. Das Fenster anlegen</a></li><li><a href="#2-einen-punkt-machen" class="h2">2. Einen Punkt machen</a></li><li><a href="#3-die-synapse-anlegen" class="h2">3. Die Synapse anlegen</a></li><li><a href="#4-deinen-stick-anschließen" class="h2">4. Deinen Stick anschließen</a></li><li><a href="#5-mit-dem-trigger-aufleuchten-lassen" class="h2">5. Mit dem Trigger aufleuchten lassen</a></li><li><a href="#6-ringe-dahinter-legen" class="h2">6. Ringe dahinter legen</a></li><li><a href="#7-fertigstellen" class="h2">7. Fertigstellen</a></li><li><a href="#ideen-zum-weitermachen" class="h2">Ideen zum Weitermachen</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Werkzeuge der nächsten Generation für Elite Dangerous. Auf Linux gebaut, für jedes Cockpit gemacht.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Installation</a></li><li><a href="UI.html">Benutzeroberfläche</a></li><li><a href="AllCommands.html">Alle Befehle</a></li><li><a href="Mobile-HUD.html">HUD-App fürs Handy</a></li></ul></div>
+      <div><h4>LLM-Labor</h4><ul><li><a href="installing-local-llms.html">LLM auswählen</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix-Chat ↗</a></li><li><a href="../Matrix-How-To.html">Neu bei Matrix? Hier starten</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Spenden</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="Privacy.html">Datenschutzrichtlinie</a></li><li><a href="Mobile-HUD-Privacy.html">Datenschutz der HUD-App</a></li><li><a href="Contact.html">Entwickler kontaktieren</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Behalte die kritischen Schiffssysteme jederzeit manuell im Griff.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Doku durchsuchen" data-index="search-index.js" data-empty="Kein Treffer. Versuch es mit weniger Buchstaben.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Seiten und Überschriften suchen…" aria-label="Doku durchsuchen">
+    <ul></ul>
+    <div class="hint">↑↓ wählen · ↵ öffnen · Esc schließen</div>
+  </div></div>
+</div>
+</body>
+</html>

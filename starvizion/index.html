@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StarVizion: animated overlays for OBS, your desktop and VR</title>
-<meta name="description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Coming to Linux and Windows.">
+<meta name="description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Free beta for Linux and Windows.">
 <meta name="theme-color" content="#020509">
 <link rel="canonical" href="https://www.elite-intel.org/starvizion/">
 
 <meta property="og:title" content="StarVizion: animated overlays for OBS, your desktop and VR">
-<meta property="og:description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Coming to Linux and Windows.">
+<meta property="og:description" content="Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Free beta for Linux and Windows.">
 <meta property="og:url" content="https://www.elite-intel.org/starvizion/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
@@ -28,8 +28,6 @@
 <script src="../js/site.js" defer></script>
 <style>
 .app-page { --sv: var(--pink); --sec: var(--sv); }
-/* The header's Download button is Elite Intel's: hidden until StarVizion has a download of its own. */
-.header-tools > .btn { display: none; }
 .sv { width: min(1140px, 100% - 32px); margin: 0 auto; }
 .sv section { padding: 56px 0; }
 .sv h2 { margin: 0 0 14px; font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--f-ui); text-transform: uppercase; color: var(--text-strong); }
@@ -64,7 +62,7 @@
 <body class="app-page sec-sv" data-copy="Copy" data-copied="Copied" data-download-for="Download for {os}">
 <header class="site-header solid">
   <div class="wrap">
-    <button class="menu-btn" type="button" data-target=".main-nav" aria-label="Menu">☰</button>
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Menu">☰</button>
     <a class="wordmark" href="../index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
     <nav class="main-nav" aria-label="Main">
       <a href="../Installation.html">Elite Intel</a>
@@ -77,23 +75,34 @@
     <div class="header-tools">
       <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Search the docs</span><kbd>Ctrl K</kbd></button>
       
-      <a class="btn small" href="https://github.com/SudoKrondor/EliteIntel/releases/latest">Download</a>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Download</a>
     </div>
   </div>
   <div class="progress"></div>
 </header>
 
-<main class="app-main" id="content">
+<div class="docs no-toc">
+  <aside class="docs-nav" aria-label="Menu">
+    <input class="nav-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="../Installation.html">Installation</a><a href="../UI.html">User Interface</a><a href="../UI-Vega-Tab.html" class="sub">Vega Tab</a><a href="../UI-Commander-Tab.html" class="sub">Commander Tab</a><a href="../UI-Color-Themes.html" class="sub">Color Themes</a><a href="../UI-Actions-Tab.html" class="sub">Actions Tab</a><a href="../UI-Bindings-Tab.html" class="sub">BindForge Tab</a><a href="../UI-Settings-Tab.html" class="sub">Services Tab</a><a href="../UI-Jukebox-Tab.html" class="sub">Jukebox Tab</a><a href="../UI-Stats-Tab.html" class="sub">Stats Tab</a><a href="../UI-HUD-Overlay.html" class="sub">HUD Overlay</a><a href="../Mobile-HUD.html" class="sub">Phone HUD App</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="../FrameShift-Command.html">About FrameShift Command</a><a href="../FrameShift-Guide-Getting-Started.html" class="sub">Getting Started</a><a href="../FrameShift-Guide-Dashboard.html" class="sub">Dashboard</a><a href="../FrameShift-Guide-System-Search.html" class="sub">System Search &amp; HGE Finder</a><a href="../FrameShift-Guide-Materials-Engineering.html" class="sub">Materials &amp; Engineering</a><a href="../FrameShift-Guide-Ships-Builds.html" class="sub">Ships &amp; Builds</a><a href="../FrameShift-Guide-Trade.html" class="sub">Trade &amp; Market Alerts</a><a href="../FrameShift-Guide-Mining-Combat.html" class="sub">Mining &amp; Combat</a><a href="../FrameShift-Guide-Exploration.html" class="sub">Explorer &amp; Exobiology</a><a href="../FrameShift-Guide-Navigation-Carrier.html" class="sub">Route Planner &amp; Carrier</a><a href="../FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="../FrameShift-Guide-Tactical-HUD.html" class="sub">Tactical HUD</a><a href="../FrameShift-Guide-Settings.html" class="sub">Settings &amp; Privacy</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Video Guides ↗</a><a href="../FrameShift-Elite-Intel.html">With Elite Intel</a><a href="../FrameShift-Voice-Control.html" class="sub">Voice Control</a><a href="../FrameShift-HGE-Search.html" class="sub">HGE Search</a><a href="../FrameShift-Ship-Builds.html" class="sub">Build Parts</a><a href="../FrameShift-Engineering.html" class="sub">Build Engineering</a><a href="../FrameShift-Saved-Routes.html" class="sub">Saved Routes</a><a href="../FrameShift-Saved-Places.html" class="sub">Alerts &amp; Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM Lab</summary><div class="grp"><a href="../installing-local-llms.html">Choose your LLM</a><a href="../cloud-llm-options.html" class="sub">Cloud LLM</a><a href="../LLM-Bridge.html" class="sub">LLM Bridge (experimental)</a><a href="../Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="../Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="../AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="../LM-Studio-Ubuntu-Server.html" class="sub">Headless Ubuntu Server</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html" class="active" aria-current="page">About StarVizion</a><a href="../StarVizion-Getting-Started.html">Getting Started</a><a href="../StarVizion-Library.html" class="sub">Library &amp; HoloFrames</a><a href="../StarVizion-On-Screen.html" class="sub">OBS, Games &amp; VR</a><a href="../StarVizion-First-Vizlet.html">Build Your First Vizlet</a><a href="../StarVizion-Editor.html" class="sub">The Editor</a><a href="../StarVizion-Controllers.html" class="sub">Controllers</a><a href="../StarVizion-Engrams.html" class="sub">Shapes, Text &amp; Sound</a><a href="../StarVizion-Synapses.html" class="sub">Synapses</a><a href="../StarVizion-Motion-Effects.html" class="sub">Motion &amp; Effects</a><a href="../StarVizion-Formulas.html" class="sub">Formulas</a><a href="../StarVizion-Live-Chat.html">Chat &amp; Alerts</a><a href="../StarVizion-Sharing-Backups.html">Sharing, Backups &amp; Settings</a><a href="../StarVizion-Troubleshooting.html">Troubleshooting</a></div></details>
+    <details class="sec-how"><summary>How Do I…?</summary><div class="grp"><a href="../General-Operation.html">General Operation</a><a href="../AllCommands.html">All Commands &amp; Queries</a><a href="../Obscure-System-Commands.html">System Commands</a><a href="../Custom-Commands.html">Make Your Own Commands</a><a href="../TradeRoutePlotting.html">Trade &amp; Profit</a><a href="../Search-galaxy-with-EliteIntel.html">Search the Galaxy</a><a href="../Discovery-Assistance.html">Discovery &amp; ExoBiology</a><a href="../Colonisation.html">Colonisation</a><a href="../Navigation-Assistance.html">Navigation</a><a href="../Pirate-Massacre-Mission-Tracking.html">Pirate Missions</a><a href="../test/index.html">Academy Test</a></div></details>
+    <details class="sec-comm"><summary>Community</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Matrix Chat ↗</a><a href="../Matrix-How-To.html" class="sub">New to Matrix? Start here</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="../Privacy.html">Privacy Policy</a><a href="../Mobile-HUD-Privacy.html">Phone HUD Privacy</a><a href="../Contact.html">Contact Developer</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
 <div class="sv">
   <div class="sv-hero">
     <div>
-      <span class="eyebrow">StarVizion · Coming soon</span>
+      <span class="eyebrow">StarVizion 0.5.0 · Beta</span>
       <h1>Animate anything <span>live.</span></h1>
-      <p class="lede">StarVizion turns live data into animated windows called <strong>Vizlets</strong>: your stick and throttle, your stream chat, your game's data. Add them to your stream in OBS, float them over your game, or bring them into VR.</p>
+      <p class="lede">StarVizion turns live data into animated windows called <strong>Vizlets</strong>: your stick and throttle, your stream chat, and later your game's data. Add them to your stream in OBS, float them over your game, or bring them into VR.</p>
       <div class="chips"><span class="chip green">Linux</span><span class="chip">Windows</span><span class="chip">Free and open source</span></div>
       <div class="sv-links">
-        <a class="btn" href="https://www.youtube.com/@SudoKrondor">Follow on YouTube</a>
-        <a class="btn ghost" href="https://app.element.io/#/room/#krondor:matrix.org">Join the chat</a>
+        <a class="btn" href="https://github.com/SudoKrondor/StarVizion/releases">Download the beta</a>
+        <a class="btn ghost" href="../StarVizion-Getting-Started.html">Read the manual</a>
       </div>
     </div>
     <figure class="sv-demo">
@@ -115,12 +124,17 @@
     </figure>
   </div>
 
+  <figure class="sv-shot">
+    <a href="../images/sv-showcase.png"><video class="clip" src="../images/sv-showcase.mp4" poster="../images/sv-showcase.png" aria-label="A stream scene in OBS: a Vizlet that follows two sticks and a throttle, and a live chat Vizlet, beside the game" muted loop playsinline preload="none"></video></a>
+    <figcaption>A stream scene in OBS with two Vizlets on the left: one follows both sticks and the throttle, the other shows the live chat. Click to pause.</figcaption>
+  </figure>
+
   <section>
     <h2>What you can bring to life</h2>
     <div class="sv-three">
       <div class="panel"><div class="panel-in"><h3>Your controls</h3><p>Sticks, throttles, pedals and buttons, moving on screen as you move them. Your viewers see how you fly, and in a headset you can see where your stick and throttle are.</p></div></div>
       <div class="panel"><div class="panel-in"><h3>Your chat</h3><p>YouTube and Twitch live chat as animated graphics in your own style. Let a Super Chat or a new membership light up the screen.</p></div></div>
-      <div class="panel"><div class="panel-in"><h3>Your game</h3><p>Plugins bring in data from games and other apps. Anyone will be able to write one. No plugin for your game? Controls and chat work with any game, or with none.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>Your game</h3><p>Controls and chat work with any game, or with none. Next come plugins that bring in data from games and other apps, and anyone will be able to write one. The beta cannot load them yet.</p></div></div>
     </div>
   </section>
 
@@ -129,16 +143,16 @@
     <div class="sv-three">
       <div class="panel"><div class="panel-in"><h3>In your stream</h3><p>Each Vizlet is its own see-through window. Capture it in OBS and place it in your scene like any other source.</p></div></div>
       <div class="panel"><div class="panel-in"><h3>Over your game</h3><p>Keep it on top while you play in borderless or windowed mode, and let clicks pass through to the game. Or put it on a second monitor.</p></div></div>
-      <div class="panel"><div class="panel-in"><h3>In VR</h3><p>On Windows, bring it into your headset with Desktop+. VR on Linux will not be in the first release.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>In VR</h3><p>On Windows, bring it into your headset with Desktop+. VR on Linux is not there yet.</p></div></div>
     </div>
   </section>
 
   <section>
     <h2>Wire it up, watch it move</h2>
-    <p>You build a Vizlet by connecting nodes: a shape or a text, the data that drives it, and how it moves and glows. Start from a ready-made template, or go further with formulas when you want full control.</p>
+    <p>You build a Vizlet by connecting nodes: a shape or a text, the data that drives it, and how it moves and glows. Start from a ready-made template, or go further with formulas when you want full control. <a href="../StarVizion-First-Vizlet.html">Build your first Vizlet</a> takes about ten minutes.</p>
     <figure class="sv-shot">
-      <a href="../images/starvizion-editor.webp"><img src="../images/starvizion-editor.webp" width="1800" height="927" loading="lazy" alt="The StarVizion editor: a chat Vizlet built from connected nodes, with its settings on the right"></a>
-      <figcaption>A YouTube chat Vizlet in the editor, December 2026. StarVizion is still in development, and this screen will change.</figcaption>
+      <a href="../images/sv-editor.png"><img src="../images/sv-editor.png" loading="lazy" alt="The StarVizion editor with a Vizlet built from connected nodes"></a>
+      <figcaption>The editor. Every change shows in the Vizlet at once.</figcaption>
     </figure>
   </section>
 
@@ -151,11 +165,11 @@
     <h3>Does it touch my game?</h3>
     <p>No. StarVizion reads your controllers and shows what they do. It never sends or changes input, and never touches your game's files.</p>
     <h3>Does it work with Elite Dangerous?</h3>
-    <p>Yes. StarVizion comes from the makers of <a href="../index.html">Elite Intel</a>, the voice AI co-pilot for Elite Dangerous, and will include an Elite Intel plugin. Neither app needs the other.</p>
+    <p>Yes. StarVizion comes from the makers of <a href="../index.html">Elite Intel</a>, the voice AI co-pilot for Elite Dangerous, and an Elite Intel plugin is planned. Neither app needs the other.</p>
     <h3>What about V-Tuber avatars?</h3>
-    <p>We would like to animate them too, but not in the first release.</p>
+    <p>We would like to animate them too, but they are not in the beta.</p>
     <h3>When can I have it?</h3>
-    <p>There is no release date yet. Testers in our <a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix chat</a> get it first, and progress videos go up on <a href="https://www.youtube.com/@SudoKrondor">YouTube</a>.</p>
+    <p>Now: the first beta, 0.5.0, is <a href="https://github.com/SudoKrondor/StarVizion/releases">on GitHub</a>, and <a href="../StarVizion-Getting-Started.html">Getting Started</a> shows how to install it. What you see in the beta is what you get in 1.0: the look and the way you work are settled. Until then we fix bugs and translate the app, which is in English for now. Tell us what does not work in our <a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix chat</a>. Progress videos go up on <a href="https://www.youtube.com/@SudoKrondor">YouTube</a>.</p>
     <h3>Is it StarVision or StarVizion?</h3>
     <p>StarVizion, with a Z.</p>
   </section>
@@ -203,6 +217,7 @@
 })();
 </script>
 </main>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">

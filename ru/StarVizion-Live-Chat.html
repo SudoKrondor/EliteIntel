@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: чат и оповещения</title>
+<meta name="description" content="Показывайте чат YouTube и Twitch в собственном стиле, и пусть новый фолловер, рейд или Super Chat запускают что-нибудь на">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Live-Chat.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Live-Chat.html">
+<meta property="og:title" content="StarVizion: чат и оповещения">
+<meta property="og:description" content="Показывайте чат YouTube и Twitch в собственном стиле, и пусть новый фолловер, рейд или Super Chat запускают что-нибудь на">
+<meta property="og:url" content="https://www.elite-intel.org/ru/StarVizion-Live-Chat.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../StarVizion-Live-Chat.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-Live-Chat.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/StarVizion-Live-Chat.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Live-Chat.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Live-Chat.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Видеоуроки ↗</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="LLM-Bridge.html" class="sub">LLM-мост (эксперимент)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">О StarVizion</a><a href="StarVizion-Getting-Started.html">Начало работы</a><a href="StarVizion-Library.html" class="sub">Библиотека и HoloFrame</a><a href="StarVizion-On-Screen.html" class="sub">OBS, игры и VR</a><a href="StarVizion-First-Vizlet.html">Первый Vizlet</a><a href="StarVizion-Editor.html" class="sub">Редактор</a><a href="StarVizion-Controllers.html" class="sub">Контроллеры</a><a href="StarVizion-Engrams.html" class="sub">Фигуры, текст и звук</a><a href="StarVizion-Synapses.html" class="sub">Synapse</a><a href="StarVizion-Motion-Effects.html" class="sub">Движение и эффекты</a><a href="StarVizion-Formulas.html" class="sub">Формулы</a><a href="StarVizion-Live-Chat.html" class="active" aria-current="page">Чат и оповещения</a><a href="StarVizion-Sharing-Backups.html">Обмен, копии и настройки</a><a href="StarVizion-Troubleshooting.html">Решение проблем</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Чат и оповещения</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: чат и оповещения</h1>
+    </header>
+    <article class="md">
+
+<p>Показывайте чат YouTube и Twitch в собственном стиле, и пусть новый фолловер, рейд или Super Chat запускают что-нибудь на
+экране. Собрать и проверить всё это можно <strong>без выхода в эфир</strong>.</p>
+<p><video class="clip narrow" src="../images/sv-chat-super-chat.mp4" poster="../images/sv-chat-super-chat.png" aria-label="Vizlet с чатом и Super Chat над ним" muted loop playsinline preload="none"></video></p>
+<hr>
+<h2 id="самый-быстрый-способ">Самый быстрый способ<a class="anchor" href="#самый-быстрый-способ" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>В <strong>EDITOR</strong> (редактор) нажмите <strong>+ New Vizlet from template</strong> (новый Vizlet из шаблона) и выберите <strong>YouTube Chat</strong>,
+<strong>Twitch Chat</strong>, <strong>Streaming Chat</strong> или <strong>Super Chat on Top</strong>.</li>
+<li>Слева, в разделе <strong>PLUGINS</strong> (плагины), щёлкните значок YouTube, Twitch или Streaming.</li>
+<li>В группе <strong>TRY WITHOUT A STREAM</strong> (попробовать без трансляции) несколько раз нажмите <strong>Try chat line</strong> (пробная строка
+чата). В вашем Vizlet появятся выдуманные строки. Никуда ничего не отправляется.</li>
+<li>Измените шрифт, размер и цвета на узле <strong>Chat Text</strong>.</li>
+</ol>
+<p><img src="../images/sv-try-without-stream.png" alt="TRY WITHOUT A STREAM под значком YouTube"></p>
+<p><strong>Type your own</strong> (введите своё) отправляет ровно то, что вы написали, например очень длинное сообщение, чтобы увидеть,
+как оно переносится.</p>
+<p>Когда всё выглядит как надо, подключите его к трансляции.</p>
+<hr>
+<h2 id="youtube">YouTube<a class="anchor" href="#youtube" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>YouTube требует <strong>ключ API</strong>. Это своего рода пароль, который позволяет программе читать общедоступные данные. Он
+бесплатный.</p>
+<h3 id="получите-ключ">Получите ключ<a class="anchor" href="#получите-ключ" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Откройте <a href="https://console.cloud.google.com/">консоль Google Cloud</a> и войдите в аккаунт.</li>
+<li>Создайте <strong>новый проект</strong>. Название может быть любым.</li>
+<li>Перейдите в <strong>API и сервисы → Библиотека (APIs &amp; Services → Library)</strong>, найдите <strong>YouTube Data API v3</strong> и нажмите
+<strong>Включить (Enable)</strong>.</li>
+<li>Перейдите в <strong>API и сервисы → Учётные данные (APIs &amp; Services → Credentials)</strong> и выберите
+<strong>Создать учётные данные → Ключ API (Create credentials → API key)</strong>.</li>
+<li>Скопируйте ключ. Советуем там же ограничить его только <strong>YouTube Data API v3</strong>.</li>
+</ol>
+<p><strong>Никогда не показывайте ключ на трансляции и никому его не давайте.</strong> StarVizion показывает его точками и хранит только
+на вашем компьютере.</p>
+<h3 id="подключитесь">Подключитесь<a class="anchor" href="#подключитесь" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Начните трансляцию на YouTube. Она должна быть открытой или с доступом по ссылке, с включённым чатом.</li>
+<li>Щёлкните значок YouTube в StarVizion и откройте <strong>Go live</strong> (выйти в эфир).</li>
+<li>Вставьте ключ в поле <strong>API key</strong>, а адрес трансляции или идентификатор видео из YouTube или Творческой студии YouTube
+в поле <strong>Stream address or video id</strong>.</li>
+<li>Нажмите <strong>Connect</strong> (подключить). Точка на значке станет зелёной.</li>
+</ol>
+<p><img src="../images/sv-youtube-go-live.png" alt="Go live для YouTube"></p>
+<p>Ключ StarVizion запоминает. Адрес у каждой трансляции новый.</p>
+<p>Google выделяет каждому ключу суточный лимит, который называется квотой. StarVizion расходует её, только пока подключён.</p>
+<hr>
+<h2 id="twitch">Twitch<a class="anchor" href="#twitch" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Здесь нет ключа, и заполнять ничего не нужно.</p>
+<ol>
+<li>Щёлкните значок Twitch и откройте <strong>Go live</strong>.</li>
+<li>Нажмите <strong>Connect</strong>. В первый раз Twitch откроется в браузере и покажет код. Убедитесь, что StarVizion показывает
+такой же, и разрешите доступ.</li>
+<li>StarVizion напишет <strong>Signed in as</strong> (вы вошли как) и ваше имя. С этого момента <strong>Connect</strong> подключает сразу.</li>
+</ol>
+<p><img src="../images/sv-twitch-sign-in.png" alt="Вход в Twitch"></p>
+<p>StarVizion может только <strong>читать</strong>. Программа не может писать в ваш чат или менять канал, и читает она только ваш
+собственный канал. <strong>Sign out</strong> (выйти) прекращает доступ и сообщает об этом Twitch.</p>
+<hr>
+<h2 id="оба-сразу">Оба сразу<a class="anchor" href="#оба-сразу" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Значок <strong>Streaming</strong> объединяет оба чата в один, в порядке поступления строк. В каждой строке указано, откуда она: <code>YT</code>
+или <code>TW</code>. Сначала подключите YouTube и Twitch через их собственные значки. Объединяются только строки чата; Super Chat,
+Cheer, фолловеры и рейды остаются у своей платформы.</p>
+<hr>
+<h2 id="что-можно-использовать">Что можно использовать<a class="anchor" href="#что-можно-использовать" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Перетащите значок на граф. На его узле есть все элементы, и их значения видны в реальном времени.</p>
+<table>
+<thead>
+<tr>
+<th>Платформа</th>
+<th>Группы</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>YouTube</strong></td>
+<td>Chat (чат), Super Chat, Membership (спонсорство), Connection (подключение)</td>
+</tr>
+<tr>
+<td><strong>Twitch</strong></td>
+<td>Chat (чат), Cheer, Subscription (платная подписка), Follow (новый фолловер), Raid (рейд), Connection (подключение)</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>Chat (чат)</td>
+</tr>
+</tbody></table>
+<p><img src="../images/sv-plugin-node.png" alt="Узел Twitch и его группы"></p>
+<ul>
+<li><strong>History</strong> (история): ваш чат одним текстом. Задайте, сколько строк, не больше 50.</li>
+<li><strong>Author</strong> (автор), <strong>Message</strong> (сообщение), <strong>Amount</strong> (сумма), <strong>Bits</strong>, <strong>Viewers</strong> (зрители) и другие: отдельные
+сведения.</li>
+<li><strong>Showing</strong> (показывается) включён несколько секунд после события. Его и используют для оповещений. Задайте время, от
+1 до 600 секунд.</li>
+<li><strong>In Synapse</strong> (в Synapse) рядом с элементом позволяет использовать его в текстах и формулах Synapse.</li>
+</ul>
+<p>Super Chat, спонсорства, Cheer, платные подписки, фолловеры и рейды <strong>показываются по очереди</strong>. Если придут сразу три,
+каждое событие получит своё время полностью.</p>
+<hr>
+<h2 id="как-сделать-оповещение">Как сделать оповещение<a class="anchor" href="#как-сделать-оповещение" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Текст, который появляется, когда кто-то становится вашим фолловером на Twitch, со звуком:</p>
+<ol>
+<li><p>Создайте Vizlet. Нажмите <strong>+ Engram</strong> и выберите фигуру <strong>Text canvas</strong> (поле для текста). Нажмите <strong>+ Synapse</strong>,
+присоедините к нему текст и перетащите деталь Synapse на Vizlet.</p>
+</li>
+<li><p>Перетащите на граф значок Twitch. Откройте <strong>FOLLOW</strong> и включите <strong>In Synapse</strong> рядом с <strong>Author</strong>.</p>
+</li>
+<li><p>Перетащите деталь плагина из правого верхнего угла его узла на <strong>drop here to attach</strong> (бросьте сюда, чтобы
+присоединить) на Synapse.</p>
+</li>
+<li><p>На Synapse, в поле у строки <strong>Canvas</strong>, введите:</p>
+<pre><code class="language-text">TwitchFollowAuthor + &quot; is on board!&quot;
+</code></pre>
+</li>
+<li><p>На узле Twitch перетащите маленькую деталь в конце строки <strong>Showing</strong>, в группе <strong>FOLLOW</strong>, на <strong>WHEN PRESSED</strong> (при
+нажатии). Эффект <strong>Appear</strong> (появиться) включится сам: текст виден, только пока показывается событие.</p>
+</li>
+<li><p>Нажмите <strong>+ Engram</strong>, выберите <strong>Audio</strong> (звук), укажите свой звук и присоедините его к тому же Synapse.</p>
+</li>
+<li><p>Щёлкните значок Twitch слева и нажмите <strong>Try raid</strong> (пробный фолловер).</p>
+</li>
+</ol>
+<p><img src="../images/sv-alert-graph.png" alt="Оповещение: Showing из группы FOLLOW на WHEN PRESSED, с текстом и звуком"></p>
+<p><strong>Сделайте по-своему:</strong> положите на Synapse узел <a href="StarVizion-Motion-Effects.html#transitions-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%D1%8B">Kinesis</a> и задайте
+число для <strong>Slide in</strong> (въезд) и <strong>Typewriter</strong> (пишущая машинка).</p>
+<p><strong>Только для крупных Super Chat:</strong> под <strong>Showing</strong> в группе <strong>SUPER CHAT</strong> есть семь маленьких квадратов в цветах
+YouTube. Выключите те, которые не должны запускать оповещение.</p>
+<hr>
+<h2 id="полезно-знать">Полезно знать<a class="anchor" href="#полезно-знать" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>StarVizion подключается, только когда вы нажимаете <strong>Connect</strong>, и никогда сам.</li>
+<li>То, что произошло, пока связи не было, повторно не приходит.</li>
+<li>Удалённые сообщения, баллы канала, Hype Train и опросы на Twitch не читаются.</li>
+<li>Чат не озвучивается.</li>
+<li>Чтобы показывать Vizlet только во время эфира, используйте
+<a href="StarVizion-On-Screen.html#%D0%BE%D0%BA%D0%BD%D0%BE-vizlet">When to show</a> (когда показывать).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="StarVizion-Formulas.html"><div class="panel-in"><small>← Назад</small><b>Формулы</b></div></a>
+      <a class="panel next" href="StarVizion-Sharing-Backups.html"><div class="panel-in"><small>Далее →</small><b>Обмен, копии и настройки</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#самый-быстрый-способ" class="h2">Самый быстрый способ</a></li><li><a href="#youtube" class="h2">YouTube</a></li><li><a href="#получите-ключ" class="h3">Получите ключ</a></li><li><a href="#подключитесь" class="h3">Подключитесь</a></li><li><a href="#twitch" class="h2">Twitch</a></li><li><a href="#оба-сразу" class="h2">Оба сразу</a></li><li><a href="#что-можно-использовать" class="h2">Что можно использовать</a></li><li><a href="#как-сделать-оповещение" class="h2">Как сделать оповещение</a></li><li><a href="#полезно-знать" class="h2">Полезно знать</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

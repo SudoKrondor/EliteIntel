@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVizion: формулы</title>
+<meta name="description" content="Многое можно собрать вообще без формул. Когда захочется большего, на каждой строке Synapse есть кнопка ƒ, которая">
+<meta name="theme-color" content="#020509">
+<link rel="canonical" href="https://www.elite-intel.org/ru/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="en" href="https://www.elite-intel.org/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="fr" href="https://www.elite-intel.org/fr/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="es" href="https://www.elite-intel.org/es/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="de" href="https://www.elite-intel.org/de/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="uk" href="https://www.elite-intel.org/uk/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="ru" href="https://www.elite-intel.org/ru/StarVizion-Formulas.html">
+<link rel="alternate" hreflang="x-default" href="https://www.elite-intel.org/StarVizion-Formulas.html">
+<meta property="og:title" content="StarVizion: формулы">
+<meta property="og:description" content="Многое можно собрать вообще без формул. Когда захочется большего, на каждой строке Synapse есть кнопка ƒ, которая">
+<meta property="og:url" content="https://www.elite-intel.org/ru/StarVizion-Formulas.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.elite-intel.org/images/v2/starvizion-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/v2/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body class="docs-page sec-sv" data-copy="Копировать" data-copied="Скопировано" data-download-for="Скачать для {os}">
+<header class="site-header solid">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-target=".docs-nav" aria-label="Меню">☰</button>
+    <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="Installation.html">Elite Intel</a>
+      <a href="FrameShift-Command.html" class="fs">FrameShift</a>
+      <a href="installing-local-llms.html">LLM-лаборатория</a>
+      <a href="../starvizion/index.html" class="sv active">StarVizion</a>
+      <a href="General-Operation.html">Как это сделать?</a>
+      <a href="index.html#community">Сообщество</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="lbl">Поиск по документации</span><kbd>Ctrl K</kbd></button>
+      <details class="lang-menu"><summary aria-label="Язык">RU</summary><div class="lang-list"><a href="../StarVizion-Formulas.html" hreflang="en" lang="en">EN <small>English</small></a><a href="../fr/StarVizion-Formulas.html" hreflang="fr" lang="fr">FR <small>Français</small></a><a href="../es/StarVizion-Formulas.html" hreflang="es" lang="es">ES <small>Español</small></a><a href="../de/StarVizion-Formulas.html" hreflang="de" lang="de">DE <small>Deutsch</small></a><a href="../uk/StarVizion-Formulas.html" hreflang="uk" lang="uk">UK <small>Українська</small></a><span class="on">RU <small>Русский</small></span></div></details>
+      <a class="btn small" href="https://github.com/SudoKrondor/StarVizion/releases">Скачать</a>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<div class="docs">
+  <aside class="docs-nav" aria-label="Меню">
+    <input class="nav-filter" type="search" placeholder="Фильтр страниц" aria-label="Фильтр страниц">
+    <details class="sec-ei"><summary>Elite Intel</summary><div class="grp"><a href="Installation.html">Установка</a><a href="UI.html">Интерфейс</a><a href="UI-Vega-Tab.html" class="sub">Вкладка «Вега»</a><a href="UI-Commander-Tab.html" class="sub">Вкладка «Командир»</a><a href="UI-Color-Themes.html" class="sub">Цветовые темы</a><a href="UI-Actions-Tab.html" class="sub">Вкладка «Действия»</a><a href="UI-Bindings-Tab.html" class="sub">BindForge</a><a href="UI-Settings-Tab.html" class="sub">Вкладка «Сервисы»</a><a href="UI-Jukebox-Tab.html" class="sub">Вкладка «Музыка»</a><a href="UI-Stats-Tab.html" class="sub">Вкладка «Статистика»</a><a href="UI-HUD-Overlay.html" class="sub">HUD-оверлей</a><a href="Mobile-HUD.html" class="sub">HUD-приложение для телефона</a></div></details>
+    <details class="sec-fs"><summary>FrameShift Command</summary><div class="grp"><a href="FrameShift-Command.html">О FrameShift Command</a><a href="FrameShift-Guide-Getting-Started.html" class="sub">Начало работы</a><a href="FrameShift-Guide-Dashboard.html" class="sub">Панель</a><a href="FrameShift-Guide-System-Search.html" class="sub">Поиск систем и HGE</a><a href="FrameShift-Guide-Materials-Engineering.html" class="sub">Материалы и модификации</a><a href="FrameShift-Guide-Ships-Builds.html" class="sub">Корабли и сборки</a><a href="FrameShift-Guide-Trade.html" class="sub">Торговля и оповещения рынка</a><a href="FrameShift-Guide-Mining-Combat.html" class="sub">Добыча и бой</a><a href="FrameShift-Guide-Exploration.html" class="sub">Исследование и экзобиология</a><a href="FrameShift-Guide-Navigation-Carrier.html" class="sub">Маршруты и авианосец</a><a href="FrameShift-Guide-Powerplay.html" class="sub">Powerplay</a><a href="FrameShift-Guide-Tactical-HUD.html" class="sub">Тактический HUD</a><a href="FrameShift-Guide-Settings.html" class="sub">Настройки и конфиденциальность</a><a href="https://www.youtube.com/@Hajdek-M8" target="_blank" rel="noopener">Видеоуроки ↗</a><a href="FrameShift-Elite-Intel.html">Вместе с Elite Intel</a><a href="FrameShift-Voice-Control.html" class="sub">Голосовое управление</a><a href="FrameShift-HGE-Search.html" class="sub">Поиск HGE</a><a href="FrameShift-Ship-Builds.html" class="sub">Детали сборки</a><a href="FrameShift-Engineering.html" class="sub">Модификации сборки</a><a href="FrameShift-Saved-Routes.html" class="sub">Сохранённые маршруты</a><a href="FrameShift-Saved-Places.html" class="sub">Оповещения и Powerplay</a></div></details>
+    <details class="sec-lab"><summary>LLM-лаборатория</summary><div class="grp"><a href="installing-local-llms.html">Выбрать LLM</a><a href="cloud-llm-options.html" class="sub">Облачный LLM</a><a href="LLM-Bridge.html" class="sub">LLM-мост (эксперимент)</a><a href="Install-LM-Studio-Linux.html" class="sub">LM Studio  Linux</a><a href="Install-LM-Studio-Windows.html" class="sub">LM Studio  Windows</a><a href="AMD-RX-7800XT-LLM-Setup.html" class="sub">AMD RX Series</a><a href="LM-Studio-Ubuntu-Server.html" class="sub">Сервер Ubuntu без GUI</a></div></details>
+    <details class="sec-sv" open><summary>StarVizion</summary><div class="grp"><a href="../starvizion/index.html">О StarVizion</a><a href="StarVizion-Getting-Started.html">Начало работы</a><a href="StarVizion-Library.html" class="sub">Библиотека и HoloFrame</a><a href="StarVizion-On-Screen.html" class="sub">OBS, игры и VR</a><a href="StarVizion-First-Vizlet.html">Первый Vizlet</a><a href="StarVizion-Editor.html" class="sub">Редактор</a><a href="StarVizion-Controllers.html" class="sub">Контроллеры</a><a href="StarVizion-Engrams.html" class="sub">Фигуры, текст и звук</a><a href="StarVizion-Synapses.html" class="sub">Synapse</a><a href="StarVizion-Motion-Effects.html" class="sub">Движение и эффекты</a><a href="StarVizion-Formulas.html" class="sub active" aria-current="page">Формулы</a><a href="StarVizion-Live-Chat.html">Чат и оповещения</a><a href="StarVizion-Sharing-Backups.html">Обмен, копии и настройки</a><a href="StarVizion-Troubleshooting.html">Решение проблем</a></div></details>
+    <details class="sec-how"><summary>Как это сделать?</summary><div class="grp"><a href="General-Operation.html">Общее использование</a><a href="AllCommands.html">Все команды</a><a href="Obscure-System-Commands.html">Системные команды</a><a href="Custom-Commands.html">Свои команды</a><a href="TradeRoutePlotting.html">Торговля и прибыль</a><a href="Search-galaxy-with-EliteIntel.html">Поиск по галактике</a><a href="Discovery-Assistance.html">Исследование</a><a href="Colonisation.html">Колонизация</a><a href="Navigation-Assistance.html">Навигация</a><a href="Pirate-Massacre-Mission-Tracking.html">Пиратские миссии</a><a href="../test/index.html">Тест Академии</a></div></details>
+    <details class="sec-comm"><summary>Сообщество</summary><div class="grp"><a href="https://app.element.io/#/room/#krondor:matrix.org" target="_blank" rel="noopener">Чат Matrix ↗</a><a href="Matrix-How-To.html" class="sub">Впервые в Matrix? Начните здесь</a><a href="https://www.youtube.com/@SudoKrondor" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/SudoKrondor/EliteIntel" target="_blank" rel="noopener">GitHub ↗</a><a href="Privacy.html">Политика конфиденциальности</a><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a><a href="Contact.html">Связаться с разработчиком</a></div></details>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="../starvizion/index.html">StarVizion</a><span>/</span><span class="here">Формулы</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">StarVizion</span>
+      <h1>StarVizion: формулы</h1>
+    </header>
+    <article class="md">
+
+<p>Многое можно собрать вообще без формул. Когда захочется большего, на каждой строке Synapse есть кнопка <strong>ƒ</strong>, которая
+открывает формулу. Язык называется <strong>StarCalc</strong> и похож на формулы в электронных таблицах.</p>
+<p><img src="../images/sv-formula.png" alt="Формула, открытая на строке Synapse"></p>
+<hr>
+<h2 id="начните-с-готового">Начните с готового<a class="anchor" href="#начните-с-готового" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Возьмите фигуру шириной 300 пикселей. Включите <strong>In Synapse</strong> (в Synapse) рядом с её <strong>Width</strong> (ширина), бросьте ось тяги на
+эту строку в Synapse и нажмите <strong>ƒ</strong>. StarVizion уже написал формулу за вас:</p>
+<pre><code class="language-text">(Axis1 + 1) / 2 * 300
+</code></pre>
+<p><strong><code>Axis1</code> здесь только пример.</strong> У каждого контроллера оси называются <code>Axis1</code>, <code>Axis2</code> и так далее, а кнопки <code>Button1</code>,
+<code>Button2</code>. Чтобы найти свою, подвигайте её и посмотрите, какая полоска движется на узле устройства.</p>
+<p>Ось меняется от −1 до 1. Если прибавить 1 и разделить пополам, получится от 0 до 1. Умножаем на 300, и выходит от 0 до
+300 пикселей. Измените 300 и посмотрите, что будет.</p>
+<p>Чтобы вернуть первоначальную формулу, удалите всю формулу целиком. Пока в формуле есть ошибка, <strong>ƒ</strong> красная, сообщение
+объясняет, что не так, а рисунок остаётся прежним.</p>
+<h2 id="размер-или-положение">Размер или положение?<a class="anchor" href="#размер-или-положение" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Формула выше подходит для <strong>размера</strong>. Для <strong>Left/right</strong> (влево/вправо) и <strong>Up/down</strong> (вверх/вниз) она не годится: малейшее
+движение выбрасывает рисунок за пределы окна. Там в режиме <strong>Fit</strong> 1 уже край окна, 0 середина, а −1 другой край, точно как у
+оси.</p>
+<table>
+<thead>
+<tr>
+<th>Для Left/right или Up/down, в режиме Fit</th>
+<th>Что написать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>От края до края</td>
+<td><code>Axis1</code></td>
+</tr>
+<tr>
+<td>Почти до краёв</td>
+<td><code>Axis1 * 0.8</code></td>
+</tr>
+<tr>
+<td>От середины до одного края</td>
+<td><code>(Axis1 + 1) / 2</code></td>
+</tr>
+<tr>
+<td>В обратную сторону</td>
+<td><code>-Axis1</code></td>
+</tr>
+</tbody></table>
+<p>В режиме <strong>Pixels</strong> (пиксели) 1 означает один пиксель от середины, поэтому там нужно умножать: <code>Axis1 * 100</code>.</p>
+<hr>
+<h2 id="рецепты">Рецепты<a class="anchor" href="#рецепты" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что нужно</th>
+<th>Что написать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Полоса высотой во всё окно</td>
+<td><code>(Axis1 + 1) / 2 * VizletHeight</code></td>
+</tr>
+<tr>
+<td>Медленная, тяжёлая стрелка</td>
+<td><code>smooth(Axis3, 3) * 90</code></td>
+</tr>
+<tr>
+<td>Не реагировать на джойстик, стоящий чуть не по центру</td>
+<td><code>deadzone(Axis1, 0.05)</code></td>
+</tr>
+<tr>
+<td>Поворачивать, пока джойстик отклонён</td>
+<td><code>spin(Axis3, 180)</code></td>
+</tr>
+<tr>
+<td>Вращать постоянно</td>
+<td><code>time * 90</code></td>
+</tr>
+<tr>
+<td>Расти и сжиматься</td>
+<td><code>20 + sin(time * 3) * 5</code></td>
+</tr>
+<tr>
+<td>Зелёный в покое, красный на максимуме</td>
+<td><code>lerp(#00FF00, #FF0000, (Axis1 + 1) / 2)</code></td>
+</tr>
+<tr>
+<td>Красный, пока нажата кнопка</td>
+<td><code>Button1 ? #FF0000 : #FFFFFF</code></td>
+</tr>
+<tr>
+<td>Тяга в процентах, текстом</td>
+<td><code>format((Axis1 + 1) * 50, 0) + &quot;%&quot;</code></td>
+</tr>
+<tr>
+<td>Два текста вместе</td>
+<td><code>YouTubeChatAuthor + &quot;: &quot; + YouTubeChatMessage</code></td>
+</tr>
+<tr>
+<td>Насколько джойстик отклонён от середины</td>
+<td><code>length(Axis1, Axis2)</code></td>
+</tr>
+</tbody></table>
+<p>Подставляйте названия со своих деталей. Если вы <a href="StarVizion-Controllers.html">сами назовёте ось</a>, формулы изменятся вместе с ней.</p>
+<hr>
+<h2 id="правила">Правила<a class="anchor" href="#правила" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Регистр важен.</strong> <code>Axis1</code> и <code>axis1</code> считаются разными именами.</li>
+<li><strong><code>a ? b : c</code></strong> означает: если <code>a</code> включено, то <code>b</code>, иначе <code>c</code>.</li>
+<li><strong>Текст</strong> пишется в двойных кавычках. Тексты соединяются знаком <code>+</code>. <code>\n</code> начинает новую строку.</li>
+<li><strong>Числу в тексте</strong> нужна функция <code>format(number, decimals)</code>.</li>
+<li><strong>Цвета</strong> записываются как <code>#RRGGBB</code> или <code>#RRGGBBAA</code>: <code>00</code> в конце означает невидимый, <code>FF</code> означает непрозрачный.</li>
+<li><strong>Десятичные дроби</strong> пишутся с точкой, а не с запятой: <code>0.5</code>, а не <code>0,5</code>. Запятая разделяет значения функции.</li>
+<li><strong>Знаки:</strong> <code>+ - * / %</code> и <code>^</code> для степеней. <code>== != &lt; &lt;= &gt; &gt;=</code> сравнивают. <code>&amp;&amp;</code> значит «и», <code>||</code> «или», <code>!</code> «не».</li>
+<li><strong>Названия вариантов</strong> пишутся без кавычек: <code>OutlineStyle = Button1 ? Dashed : Solid</code>.</li>
+</ul>
+<hr>
+<h2 id="что-можно-читать">Что можно читать<a class="anchor" href="#что-можно-читать" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Имя</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Название на детали</td>
+<td>Ось (от −1 до 1), кнопка (включена или выключена) или элемент плагина</td>
+</tr>
+<tr>
+<td><code>VizletWidth</code>, <code>VizletHeight</code></td>
+<td>Размер окна в пикселях</td>
+</tr>
+<tr>
+<td><code>SynapseWidth</code>, <code>SynapseHeight</code>, <code>SynapseX</code>, <code>SynapseY</code></td>
+<td>Часть окна, в которой рисует Synapse</td>
+</tr>
+<tr>
+<td><code>time</code>, <code>deltaTime</code></td>
+<td>Секунды с запуска Vizlet и с предыдущего кадра</td>
+</tr>
+<tr>
+<td><code>engram.Width</code>, <code>kinesis.Rotation</code>, <code>glia.Opacity</code></td>
+<td>То, что задано на самом узле</td>
+</tr>
+<tr>
+<td><code>pi</code>, <code>e</code></td>
+<td>Две константы</td>
+</tr>
+</tbody></table>
+<p>Все они есть в списке рядом с формулой в редакторах. Перетащите имя в формулу или щёлкните дважды.</p>
+<p><strong>Переменные:</strong> в редакторе Synapse, в разделе <strong>STARCALC</strong>, строка с новым именем, например
+<code>Speed = (Axis1 + 1) / 2</code>, даёт вычислению название. Его может использовать любая строка этого Synapse.</p>
+<hr>
+<h2 id="все-функции">Все функции<a class="anchor" href="#все-функции" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Что даёт</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>abs(x)</code>, <code>sign(x)</code></td>
+<td>Число без минуса; −1, 0 или 1</td>
+</tr>
+<tr>
+<td><code>round(x)</code>, <code>floor(x)</code>, <code>ceiling(x)</code></td>
+<td>Округление, округление вниз, округление вверх</td>
+</tr>
+<tr>
+<td><code>min(a, b)</code>, <code>max(a, b)</code></td>
+<td>Наименьшее, наибольшее. Можно указать и больше двух.</td>
+</tr>
+<tr>
+<td><code>clamp(value, min, max)</code></td>
+<td>Никогда не меньше и не больше этих границ</td>
+</tr>
+<tr>
+<td><code>map(value, from min, from max, to min, to max)</code></td>
+<td>Из одного диапазона в другой: <code>map(Axis1, -1, 1, 0, 300)</code></td>
+</tr>
+<tr>
+<td><code>lerp(a, b, how far)</code></td>
+<td>Между двумя числами или двумя цветами. 0 даёт первое, 1 второе.</td>
+</tr>
+<tr>
+<td><code>smooth(value, speed)</code></td>
+<td>Следует с задержкой. При 0 сразу, при 10 очень медленно.</td>
+</tr>
+<tr>
+<td><code>deadzone(value, size)</code></td>
+<td>0 вблизи середины. Полное отклонение остаётся полным.</td>
+</tr>
+<tr>
+<td><code>spin(value, speed)</code></td>
+<td>Угол, который продолжает расти, на столько градусов в секунду</td>
+</tr>
+<tr>
+<td><code>rising(on/off)</code></td>
+<td>Включено только в тот миг, когда что-то включается</td>
+</tr>
+<tr>
+<td><code>format(number, decimals)</code></td>
+<td>Число в виде текста</td>
+</tr>
+<tr>
+<td><code>rgba(red, green, blue, alpha)</code></td>
+<td>Цвет из четырёх чисел от 0 до 1</td>
+</tr>
+<tr>
+<td><code>dark(colour, amount)</code></td>
+<td>Более тёмный оттенок. 1 даёт чёрный.</td>
+</tr>
+<tr>
+<td><code>length(x, y)</code></td>
+<td>Расстояние от середины</td>
+</tr>
+<tr>
+<td><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>atan2(y, x)</code></td>
+<td>В радианах. <code>rad()</code> и <code>deg()</code> переводят градусы в радианы и обратно.</td>
+</tr>
+<tr>
+<td><code>sqrt</code>, <code>exp</code>, <code>ln</code>, <code>log10</code></td>
+<td>Квадратный корень, экспонента и логарифмы</td>
+</tr>
+<tr>
+<td><code>pick(which, first, second)</code></td>
+<td>Значение на этом месте, счёт с 1</td>
+</tr>
+<tr>
+<td><code>spread(which, how many, distance)</code></td>
+<td>Равные промежутки, для <a href="StarVizion-Synapses.html#%D0%BA%D0%BE%D0%BF%D0%B8%D0%B8">копий</a></td>
+</tr>
+<tr>
+<td><code>walkx(how far, x1, y1, x2, y2)</code>, <code>walky(…)</code></td>
+<td>Место на пути по этим точкам</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="фигура-из-формулы">Фигура из формулы<a class="anchor" href="#фигура-из-формулы" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Фигура <strong>Custom formula</strong> (своя формула) рисует то, что вы вычислите. <code>t</code> меняется от 0 до 1 вдоль контура, а <code>x</code> и <code>y</code>
+задают положение точки. Вот цветок:</p>
+<pre><code class="language-text">Size = 60
+r = Size * (1 + 0.3 * sin(t * 5 * 2 * pi))
+x = cos(t * 2 * pi) * r
+y = sin(t * 2 * pi) * r
+</code></pre>
+<p><img src="../images/sv-custom-formula.png" alt="Цветок, нарисованный фигурой Custom formula"></p>
+<p>Формула фигуры не может читать контроллер или время. Чтобы фигура двигалась, положите её на Synapse.</p>
+
+    </article>
+    <nav class="pager" aria-label="Назад / Далее">
+      <a class="panel prev" href="StarVizion-Motion-Effects.html"><div class="panel-in"><small>← Назад</small><b>Движение и эффекты</b></div></a>
+      <a class="panel next" href="StarVizion-Live-Chat.html"><div class="panel-in"><small>Далее →</small><b>Чат и оповещения</b></div></a>
+    </nav>
+  </main>
+
+  <aside class="docs-toc" aria-label="На этой странице">
+    <h4>На этой странице</h4>
+    <ol><li><a href="#начните-с-готового" class="h2">Начните с готового</a></li><li><a href="#размер-или-положение" class="h2">Размер или положение?</a></li><li><a href="#рецепты" class="h2">Рецепты</a></li><li><a href="#правила" class="h2">Правила</a></li><li><a href="#что-можно-читать" class="h2">Что можно читать</a></li><li><a href="#все-функции" class="h2">Все функции</a></li><li><a href="#фигура-из-формулы" class="h2">Фигура из формулы</a></li></ol>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="ring">Ei</span><span class="txt">ELITE <b>INTEL</b></span></a>
+        <p class="foot-tag">Инструменты нового поколения для Elite Dangerous. Сделано на Linux, для любого кокпита.</p>
+      </div>
+      <div><h4>Elite Intel</h4><ul><li><a href="Installation.html">Установка</a></li><li><a href="UI.html">Интерфейс</a></li><li><a href="AllCommands.html">Все команды</a></li><li><a href="Mobile-HUD.html">HUD-приложение для телефона</a></li></ul></div>
+      <div><h4>LLM-лаборатория</h4><ul><li><a href="installing-local-llms.html">Выбрать LLM</a></li><li><a href="Install-LM-Studio-Linux.html">LM Studio  Linux</a></li><li><a href="Install-LM-Studio-Windows.html">LM Studio  Windows</a></li><li><a href="AMD-RX-7800XT-LLM-Setup.html">AMD RX Series</a></li></ul></div>
+      <div><h4>Сообщество</h4><ul><li><a href="https://app.element.io/#/room/#krondor:matrix.org">Чат Matrix ↗</a></li><li><a href="Matrix-How-To.html">Впервые в Matrix? Начните здесь</a></li><li><a href="https://www.youtube.com/@SudoKrondor">YouTube ↗</a></li><li><a href="https://github.com/SudoKrondor/EliteIntel">GitHub ↗</a></li><li><a href="https://www.patreon.com/cw/SudoKrondor">Patreon</a></li><li><a href="https://www.paypal.com/donate/?business=44LZZ6RDNK4AJ&no_recurring=0&item_name=Support+Elite+Intel+development+today+with+your+generous+donation%21&currency_code=USD">Поддержать</a></li></ul></div>
+      <div><h4>Правовая информация</h4><ul><li><a href="Privacy.html">Политика конфиденциальности</a></li><li><a href="Mobile-HUD-Privacy.html">Конфиденциальность HUD-приложения</a></li><li><a href="Contact.html">Связаться с разработчиком</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Всегда сохраняйте ручное управление критическими системами корабля.</span>
+      <span>EN · FR · ES · DE · UK · RU</span>
+    </div>
+  </div>
+</footer>
+
+<div class="palette-scrim" role="dialog" aria-label="Поиск по документации" data-index="search-index.js" data-empty="Ничего не найдено. Попробуйте короче.">
+  <div class="panel palette"><div class="panel-in">
+    <input type="search" placeholder="Искать страницы и заголовки…" aria-label="Поиск по документации">
+    <ul></ul>
+    <div class="hint">↑↓ выбор · ↵ открыть · esc закрыть</div>
+  </div></div>
+</div>
+</body>
+</html>

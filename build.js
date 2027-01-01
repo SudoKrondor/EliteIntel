@@ -42,6 +42,7 @@ const CACHE_DIR  = path.join(ROOT, '.build-cache');
 const MARKED_URL  = 'https://cdn.jsdelivr.net/npm/marked@15/marked.min.js';
 const MARKED_FILE = path.join(CACHE_DIR, 'marked.min.js');
 const OG_IMAGE    = `${DOMAIN}/images/v2/og-card.jpg`;
+const SV_OG_IMAGE = `${DOMAIN}/images/v2/starvizion-card.jpg`;
 
 // index.html comes from the _Home.md template (a Home.md, should one reappear, is ignored);
 // _Sidebar/_Nav/_Home are data, not pages.
@@ -60,6 +61,8 @@ const LOCALES = [
 
 const LINKS = {
     download: 'https://github.com/SudoKrondor/EliteIntel/releases/latest',
+    // Betas are pre-releases, which GitHub's /releases/latest does not show. Point it there from 1.0.
+    sv_download: 'https://github.com/SudoKrondor/StarVizion/releases',
     matrix:   'https://app.element.io/#/room/#krondor:matrix.org',
     youtube:  'https://www.youtube.com/@SudoKrondor',
     fsc_youtube: 'https://www.youtube.com/@Hajdek-M8',
@@ -98,6 +101,15 @@ const SECTIONS = [
         ['installing-local-llms'], ['cloud-llm-options', 'sub'], ['LLM-Bridge', 'sub'],
         ['Install-LM-Studio-Linux', 'sub'], ['Install-LM-Studio-Windows', 'sub'], ['AMD-RX-7800XT-LLM-Setup', 'sub'],
         ['LM-Studio-Ubuntu-Server', 'sub'],
+    ] },
+    // Its landing page is the hand-written starvizion/_page.html, English only (see APP_PAGES).
+    { key: 'sv', title: () => 'StarVizion', landing: 'starvizion/index.html', landingLocal: true, pages: [
+        { ext: 'starvizion/index.html', label: 'link_starvizion', local: true },
+        ['StarVizion-Getting-Started'], ['StarVizion-Library', 'sub'], ['StarVizion-On-Screen', 'sub'],
+        ['StarVizion-First-Vizlet'], ['StarVizion-Editor', 'sub'], ['StarVizion-Controllers', 'sub'],
+        ['StarVizion-Engrams', 'sub'], ['StarVizion-Synapses', 'sub'], ['StarVizion-Motion-Effects', 'sub'],
+        ['StarVizion-Formulas', 'sub'], ['StarVizion-Live-Chat'],
+        ['StarVizion-Sharing-Backups'], ['StarVizion-Troubleshooting'],
     ] },
     { key: 'how', title: nav => nav.section_howdoi, landing: 'General-Operation', pages: [
         ['General-Operation'], ['AllCommands'], ['Obscure-System-Commands'], ['Custom-Commands'],
@@ -214,10 +226,45 @@ const BARE_HREF_RE = /href="([A-Za-z][A-Za-z0-9_-]*)(#[^"]*)?"/g;
 function postprocessHtml(html, assetBase) {
     html = html.replace(BARE_HREF_RE, (_, slug, hash) => `href="${slug}.html${hash || ''}"`);
     if (assetBase) {
-        html = html.replace(/src="images\//g, `src="${assetBase}images/`);
+        html = html.replace(/(src|poster)="images\//g, `$1="${assetBase}images/`);
         html = html.replace(/href="themes\//g, `href="${assetBase}themes/`);
     }
     return html;
+}
+
+// A page can be written before its screenshots are taken. A picture that is not in images/ yet is left out
+// of the page, and the build lists it at the end.
+const missingImages = new Map();
+function dropMissingImages(html, page) {
+    return html.replace(/<p><img src="(images\/[^"]+)"[^>]*><\/p>\s*/g, (tag, src) => {
+        if (fs.existsSync(path.join(ROOT, src))) return tag;
+        missingImages.set(src, (missingImages.get(src) || new Set()).add(page));
+        return '';
+    });
+}
+
+// The same for a hand-written page, where a picture is a <figure> and its path starts with ../
+function dropMissingFigures(html, page) {
+    return html.replace(/[ \t]*<figure\b[^>]*>[\s\S]*?<\/figure>\n?/g, figure => {
+        const src = figure.match(/<img [^>]*src="\.\.\/(images\/[^"]+)"/)?.[1];
+        if (!src || fs.existsSync(path.join(ROOT, src))) return figure;
+        missingImages.set(src, (missingImages.get(src) || new Set()).add(page));
+        return '';
+    });
+}
+
+// An images/x.mp4 beside images/x.png turns that picture into a silent looping clip, in every language. The .png is
+// its still: shown until it plays, and to visitors who asked for less motion. js/site.js plays it while it is in view.
+// A longer one that people want to pause, wind back or see full screen gets the player bar: ![alt](images/x.png "player")
+// A tall one is kept from filling the screen with "narrow".
+function playClips(html) {
+    return html.replace(/<img src="((?:\.\.\/)?)(images\/[^"]+)\.png"([^>]*)>/g, (tag, up, src, rest) => {
+        if (!fs.existsSync(path.join(ROOT, `${src}.mp4`))) return tag;
+        const alt = rest.match(/alt="([^"]*)"/)?.[1] || '';
+        const narrow = / title="narrow"/.test(rest) ? ' narrow' : '';
+        const bar = / title="player"/.test(rest) ? ' controls' : '';
+        return `<video class="clip${narrow}"${bar} src="${up}${src}.mp4" poster="${up}${src}.png" aria-label="${alt}" muted loop playsinline preload="none"></video>`;
+    });
 }
 
 // GitHub-style heading ids, so links like UI-Bindings-Tab#alias-designer land on the heading.
@@ -355,6 +402,20 @@ const DEFAULT_NAV = {
     'FrameShift-Engineering':          'Build Engineering',
     'FrameShift-Saved-Routes':         'Saved Routes',
     'FrameShift-Saved-Places':         'Alerts & Powerplay',
+    link_starvizion:                   'About StarVizion',
+    'StarVizion-Getting-Started':      'Getting Started',
+    'StarVizion-Library':              'Library & HoloFrames',
+    'StarVizion-On-Screen':            'OBS, Games & VR',
+    'StarVizion-First-Vizlet':         'Build Your First Vizlet',
+    'StarVizion-Editor':               'The Editor',
+    'StarVizion-Controllers':          'Controllers',
+    'StarVizion-Engrams':              'Shapes, Text & Sound',
+    'StarVizion-Synapses':             'Synapses',
+    'StarVizion-Motion-Effects':       'Motion & Effects',
+    'StarVizion-Formulas':             'Formulas',
+    'StarVizion-Live-Chat':            'Chat & Alerts',
+    'StarVizion-Sharing-Backups':      'Sharing, Backups & Settings',
+    'StarVizion-Troubleshooting':      'Troubleshooting',
     Privacy:                           'Privacy Policy',
     Contact:                           'Contact Developer',
 
@@ -449,8 +510,11 @@ function makeContext(locale, availability, prefix = '') {
         return prefix + (localePages.has(page) ? file : `${locale.assetBase}${file}`);
     };
     const secTitle = s => stripEmoji(s.title(nav));
+    // Where a section's name leads: its landing page, or the home page's community part for the one without.
+    const secLanding = s => !s.landing ? `${href('Home')}#community`
+        : s.landingLocal ? `${assetBase}${s.landing}` : href(s.landing);
     const indexSrc = `${prefix}search-index.js`;
-    return { locale, nav, label, href, secTitle, localePages, availability, assetBase, indexSrc };
+    return { locale, nav, label, href, secTitle, secLanding, localePages, availability, assetBase, indexSrc };
 }
 
 /* ── shared chrome ───────────────────────────────────────── */
@@ -523,17 +587,12 @@ const ICON = {
 };
 
 function header(ctx, { page, section, solid, menuTarget }) {
-    const { nav, href, assetBase } = ctx;
+    const { nav, href } = ctx;
     const home = href('Home');
-    // StarVizion is one hand-written page (starvizion/_page.html), not a docs section, so it is only in the header
-    // and, on a phone, in the docs menu that replaces it (buildSidebar).
-    const starVizion = `<a href="${assetBase}starvizion/index.html" class="sv${section === 'sv' ? ' active' : ''}">StarVizion</a>`;
-    const items = SECTIONS.flatMap(s => {
-        const to = s.landing ? href(s.landing) : `${home}#community`;
+    const items = SECTIONS.map(s => {
         const text = s.short ? s.short(nav) : ctx.secTitle(s);
-        const cls = [s.key === 'fs' ? 'fs' : '', s.key === section ? 'active' : ''].filter(Boolean).join(' ');
-        const link = `<a href="${to}"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>`;
-        return s.key === 'lab' ? [link, starVizion] : [link];
+        const cls = [['fs', 'sv'].includes(s.key) ? s.key : '', s.key === section ? 'active' : ''].filter(Boolean).join(' ');
+        return `<a href="${ctx.secLanding(s)}"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>`;
     }).join('\n      ');
     return `<header class="site-header${solid ? ' solid' : ''}">
   <div class="wrap">
@@ -545,7 +604,7 @@ function header(ctx, { page, section, solid, menuTarget }) {
     <div class="header-tools">
       <button class="search-btn" type="button" data-palette>${ICON.search}<span class="lbl">${esc(nav.search_button)}</span><kbd>Ctrl K</kbd></button>
       ${page ? buildLocaleMenu(ctx, page) : ''}
-      <a class="btn small" href="${LINKS.download}">${esc(nav.download)}</a>
+      <a class="btn small" href="${section === 'sv' ? LINKS.sv_download : LINKS.download}">${esc(nav.download)}</a>
     </div>
   </div>${solid ? '\n  <div class="progress"></div>' : ''}
 </header>`;
@@ -600,21 +659,22 @@ function bodyAttrs(ctx) {
 
 function buildSidebar(ctx, activePage) {
     const { nav, label, href } = ctx;
-    const activeSec = SECTION_OF.get(activePage);
-    return SECTIONS.flatMap(s => {
+    // A hand-written landing page (landingLocal) is named by its path, not by a page slug.
+    const activeSec = SECTION_OF.get(activePage) || SECTIONS.find(s => s.landing === activePage)?.key;
+    return SECTIONS.map(s => {
         const links = s.pages.map(p => {
             if (!Array.isArray(p)) {
                 const to = p.local ? `${ctx.assetBase}${p.ext}` : p.ext;
                 const ext = p.local ? '' : ' target="_blank" rel="noopener"';
-                return `<a href="${to}"${ext}>${esc(stripEmoji(nav[p.label]))}</a>`;
+                const on = p.ext === activePage ? ' class="active" aria-current="page"' : '';
+                return `<a href="${to}"${ext}${on}>${esc(stripEmoji(nav[p.label]))}</a>`;
             }
             const [page, sub] = p;
             const cls = [sub ? 'sub' : '', page === activePage ? 'active' : ''].filter(Boolean).join(' ');
             const cur = page === activePage ? ' aria-current="page"' : '';
             return `<a href="${href(page)}"${cls ? ` class="${cls}"` : ''}${cur}>${esc(label(page))}</a>`;
         }).join('');
-        const group = `<details class="sec-${s.key}"${s.key === activeSec ? ' open' : ''}><summary>${esc(ctx.secTitle(s))}</summary><div class="grp">${links}</div></details>`;
-        return s.key === 'lab' ? [group, `<a class="sv-link" href="${ctx.assetBase}starvizion/index.html">StarVizion</a>`] : [group];
+        return `<details class="sec-${s.key}"${s.key === activeSec ? ' open' : ''}><summary>${esc(ctx.secTitle(s))}</summary><div class="grp">${links}</div></details>`;
     }).join('\n    ');
 }
 
@@ -641,24 +701,32 @@ function buildPager(ctx, page) {
     </nav>`;
 }
 
+function docsNav(ctx, activePage) {
+    const { nav } = ctx;
+    return `<aside class="docs-nav" aria-label="${esc(nav.menu)}">
+    <input class="nav-filter" type="search" placeholder="${esc(nav.nav_filter)}" aria-label="${esc(nav.nav_filter)}">
+    ${buildSidebar(ctx, activePage)}
+  </aside>`;
+}
+
 function renderDocPage(ctx, { page, title, h1, description, canonical, body, toc }) {
-    const { nav, label, href } = ctx;
+    const { nav, label, href, secLanding } = ctx;
     const secKey = SECTION_OF.get(page) || 'ei';
     const sec = SECTIONS.find(s => s.key === secKey);
-    const secLanding = sec.landing ? href(sec.landing) : `${href('Home')}#community`;
     const heroClass = secKey === 'lab' ? ' lab-art' : '';
-    return `${head(ctx, { title: `${title} · Elite Intel`, description, canonical, page })}
+    const isSv = secKey === 'sv';
+    return `${head(ctx, {
+        title: isSv ? title : `${title} · Elite Intel`, description, canonical, page,
+        image: isSv ? SV_OG_IMAGE : OG_IMAGE,
+    })}
 <body class="docs-page sec-${secKey}" ${bodyAttrs(ctx)}>
 ${header(ctx, { page, section: secKey, solid: true, menuTarget: '.docs-nav' })}
 
 <div class="docs">
-  <aside class="docs-nav" aria-label="${esc(nav.menu)}">
-    <input class="nav-filter" type="search" placeholder="${esc(nav.nav_filter)}" aria-label="${esc(nav.nav_filter)}">
-    ${buildSidebar(ctx, page)}
-  </aside>
+  ${docsNav(ctx, page)}
 
   <main class="docs-main" id="content">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="${href('Home')}">${esc(label('Home'))}</a><span>/</span><a href="${secLanding}">${esc(ctx.secTitle(sec))}</a><span>/</span><span class="here">${esc(label(page))}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${href('Home')}">${esc(label('Home'))}</a><span>/</span><a href="${secLanding(sec)}">${esc(ctx.secTitle(sec))}</a><span>/</span><span class="here">${esc(label(page))}</span></nav>
     <header class="page-hero${heroClass}">
       <span class="eyebrow">${esc(ctx.secTitle(sec))}</span>
       <h1>${h1 || esc(title)}</h1>
@@ -979,14 +1047,21 @@ function renderAppPage(ctx, folder) {
     const styles = [];
     src = src.replace(/<style>[\s\S]*?<\/style>\s*/g, st => { styles.push(st.trim()); return ''; });
 
+    src = playClips(dropMissingFigures(src, folder));
+
+    // A page that is the front page of a docs section gets that section's menu beside it.
+    const landing = `${folder}/index.html`;
+    const hasMenu = SECTIONS.some(s => s.landingLocal && s.landing === landing);
+    const main = `<main class="${hasMenu ? 'docs-main' : 'app-main'}" id="content">
+${src.trim()}
+</main>`;
+
     const html = `${head(ctx, { title: meta.full_title || `${meta.title || folder} · Elite Intel`, description: meta.description || '',
         canonical: meta.canonical, page: null, robots: meta.robots, extraHead: styles.join('\n'), image: meta.image })}
 <body class="app-page${meta.section ? ` sec-${meta.section}` : ''}" ${bodyAttrs(ctx)}>
-${header(ctx, { page: null, section: meta.section || null, solid: true, menuTarget: '.main-nav' })}
+${header(ctx, { page: null, section: meta.section || null, solid: true, menuTarget: hasMenu ? '.docs-nav' : '.main-nav' })}
 
-<main class="app-main" id="content">
-${src.trim()}
-</main>
+${hasMenu ? `<div class="docs no-toc">\n  ${docsNav(ctx, landing)}\n\n  ${main}\n</div>` : main}
 
 ${footer(ctx)}
 
@@ -1077,7 +1152,7 @@ async function buildLocale(locale, marked, sitemapIndex, availability) {
         const description = extractDescription(md);
         const canonical   = `${urlBase}${page}.html`;
 
-        let body = postprocessHtml(marked.parse(md), assetBase);
+        let body = postprocessHtml(playClips(dropMissingImages(marked.parse(md), page)), assetBase);
         const taken = takeH1(body);
         const anchored = anchorHeadings(taken.html);
         const pageTitle = taken.h1 ? stripTags(taken.h1) || title : title;
@@ -1137,6 +1212,10 @@ async function main() {
     console.log('  robots.txt');
 
     const totalPages = Array.from(sitemapIndex.values()).reduce((n, arr) => n + arr.length, 0);
+    if (missingImages.size) {
+        console.log('\nPictures not in images/ yet, left out of the pages:');
+        for (const [src, pages] of [...missingImages].sort()) console.log(`  ${src}  (${[...pages].join(', ')})`);
+    }
     console.log(`\nDone  ${totalPages} pages across ${LOCALES.length} locales`);
 }
 

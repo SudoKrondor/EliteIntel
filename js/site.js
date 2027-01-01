@@ -172,6 +172,24 @@
     }
   }
 
+  /* ── clips: silent loops that play while in view; a click pauses, and less motion means they wait for one ── */
+  document.querySelectorAll('video.clip').forEach(function (v) {
+    var wanted = !reduced, inView = false;
+    v.muted = true;
+    function update() {
+      if (wanted && inView) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    }
+    if (v.controls) {
+      // The player bar has its own buttons: remember what the visitor chose, so scrolling back does not undo it.
+      v.addEventListener('play', function () { wanted = true; });
+      v.addEventListener('pause', function () { if (inView) wanted = false; });
+    } else {
+      v.addEventListener('click', function (e) { e.preventDefault(); wanted = v.paused; inView = true; update(); });
+    }
+    if (!('IntersectionObserver' in window)) { inView = true; update(); return; }
+    new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; update(); }, { threshold: .25 }).observe(v);
+  });
+
   /* ── videos: a thumbnail link until clicked, then the player (youtube-nocookie) ── */
   document.querySelectorAll('a.yt[data-id]').forEach(function (a) {
     a.addEventListener('click', function (e) {

@@ -1,18 +1,17 @@
 <!--
 # Source of starvizion/index.html: build.js wraps this in the site's header, footer and search.
 # Edit this file, not index.html. English only until the wording settles.
+# The manual is in wiki/StarVizion-*.md, in every language of the site.
 # starvizion.org is meant to redirect here.
 title: StarVizion
 full_title: StarVizion: animated overlays for OBS, your desktop and VR
-description: Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Coming to Linux and Windows.
+description: Turn live data into animated overlays. Your controllers, your stream chat, your game data, in OBS, over your game or in VR. Free beta for Linux and Windows.
 section: sv
 canonical: https://www.elite-intel.org/starvizion/
 image: https://www.elite-intel.org/images/v2/starvizion-card.jpg
 -->
 <style>
 .app-page { --sv: var(--pink); --sec: var(--sv); }
-/* The header's Download button is Elite Intel's: hidden until StarVizion has a download of its own. */
-.header-tools > .btn { display: none; }
 .sv { width: min(1140px, 100% - 32px); margin: 0 auto; }
 .sv section { padding: 56px 0; }
 .sv h2 { margin: 0 0 14px; font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--f-ui); text-transform: uppercase; color: var(--text-strong); }
@@ -46,13 +45,13 @@ image: https://www.elite-intel.org/images/v2/starvizion-card.jpg
 <div class="sv">
   <div class="sv-hero">
     <div>
-      <span class="eyebrow">StarVizion · Coming soon</span>
+      <span class="eyebrow">StarVizion 0.5.0 · Beta</span>
       <h1>Animate anything <span>live.</span></h1>
-      <p class="lede">StarVizion turns live data into animated windows called <strong>Vizlets</strong>: your stick and throttle, your stream chat, your game's data. Add them to your stream in OBS, float them over your game, or bring them into VR.</p>
+      <p class="lede">StarVizion turns live data into animated windows called <strong>Vizlets</strong>: your stick and throttle, your stream chat, and later your game's data. Add them to your stream in OBS, float them over your game, or bring them into VR.</p>
       <div class="chips"><span class="chip green">Linux</span><span class="chip">Windows</span><span class="chip">Free and open source</span></div>
       <div class="sv-links">
-        <a class="btn" href="https://www.youtube.com/@SudoKrondor">Follow on YouTube</a>
-        <a class="btn ghost" href="https://app.element.io/#/room/#krondor:matrix.org">Join the chat</a>
+        <a class="btn" href="https://github.com/SudoKrondor/StarVizion/releases">Download the beta</a>
+        <a class="btn ghost" href="../StarVizion-Getting-Started.html">Read the manual</a>
       </div>
     </div>
     <figure class="sv-demo">
@@ -74,12 +73,17 @@ image: https://www.elite-intel.org/images/v2/starvizion-card.jpg
     </figure>
   </div>
 
+  <figure class="sv-shot">
+    <a href="../images/sv-showcase.png"><img src="../images/sv-showcase.png" alt="A stream scene in OBS: a Vizlet that follows two sticks and a throttle, and a live chat Vizlet, beside the game"></a>
+    <figcaption>A stream scene in OBS with two Vizlets on the left: one follows both sticks and the throttle, the other shows the live chat. Click to pause.</figcaption>
+  </figure>
+
   <section>
     <h2>What you can bring to life</h2>
     <div class="sv-three">
       <div class="panel"><div class="panel-in"><h3>Your controls</h3><p>Sticks, throttles, pedals and buttons, moving on screen as you move them. Your viewers see how you fly, and in a headset you can see where your stick and throttle are.</p></div></div>
       <div class="panel"><div class="panel-in"><h3>Your chat</h3><p>YouTube and Twitch live chat as animated graphics in your own style. Let a Super Chat or a new membership light up the screen.</p></div></div>
-      <div class="panel"><div class="panel-in"><h3>Your game</h3><p>Plugins bring in data from games and other apps. Anyone will be able to write one. No plugin for your game? Controls and chat work with any game, or with none.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>Your game</h3><p>Controls and chat work with any game, or with none. Next come plugins that bring in data from games and other apps, and anyone will be able to write one. The beta cannot load them yet.</p></div></div>
     </div>
   </section>
 
@@ -88,16 +92,16 @@ image: https://www.elite-intel.org/images/v2/starvizion-card.jpg
     <div class="sv-three">
       <div class="panel"><div class="panel-in"><h3>In your stream</h3><p>Each Vizlet is its own see-through window. Capture it in OBS and place it in your scene like any other source.</p></div></div>
       <div class="panel"><div class="panel-in"><h3>Over your game</h3><p>Keep it on top while you play in borderless or windowed mode, and let clicks pass through to the game. Or put it on a second monitor.</p></div></div>
-      <div class="panel"><div class="panel-in"><h3>In VR</h3><p>On Windows, bring it into your headset with Desktop+. VR on Linux will not be in the first release.</p></div></div>
+      <div class="panel"><div class="panel-in"><h3>In VR</h3><p>On Windows, bring it into your headset with Desktop+. VR on Linux is not there yet.</p></div></div>
     </div>
   </section>
 
   <section>
     <h2>Wire it up, watch it move</h2>
-    <p>You build a Vizlet by connecting nodes: a shape or a text, the data that drives it, and how it moves and glows. Start from a ready-made template, or go further with formulas when you want full control.</p>
+    <p>You build a Vizlet by connecting nodes: a shape or a text, the data that drives it, and how it moves and glows. Start from a ready-made template, or go further with formulas when you want full control. <a href="../StarVizion-First-Vizlet.html">Build your first Vizlet</a> takes about ten minutes.</p>
     <figure class="sv-shot">
-      <a href="../images/starvizion-editor.webp"><img src="../images/starvizion-editor.webp" width="1800" height="927" loading="lazy" alt="The StarVizion editor: a chat Vizlet built from connected nodes, with its settings on the right"></a>
-      <figcaption>A YouTube chat Vizlet in the editor, December 2026. StarVizion is still in development, and this screen will change.</figcaption>
+      <a href="../images/sv-editor.png"><img src="../images/sv-editor.png" loading="lazy" alt="The StarVizion editor with a Vizlet built from connected nodes"></a>
+      <figcaption>The editor. Every change shows in the Vizlet at once.</figcaption>
     </figure>
   </section>
 
@@ -110,11 +114,11 @@ image: https://www.elite-intel.org/images/v2/starvizion-card.jpg
     <h3>Does it touch my game?</h3>
     <p>No. StarVizion reads your controllers and shows what they do. It never sends or changes input, and never touches your game's files.</p>
     <h3>Does it work with Elite Dangerous?</h3>
-    <p>Yes. StarVizion comes from the makers of <a href="../index.html">Elite Intel</a>, the voice AI co-pilot for Elite Dangerous, and will include an Elite Intel plugin. Neither app needs the other.</p>
+    <p>Yes. StarVizion comes from the makers of <a href="../index.html">Elite Intel</a>, the voice AI co-pilot for Elite Dangerous, and an Elite Intel plugin is planned. Neither app needs the other.</p>
     <h3>What about V-Tuber avatars?</h3>
-    <p>We would like to animate them too, but not in the first release.</p>
+    <p>We would like to animate them too, but they are not in the beta.</p>
     <h3>When can I have it?</h3>
-    <p>There is no release date yet. Testers in our <a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix chat</a> get it first, and progress videos go up on <a href="https://www.youtube.com/@SudoKrondor">YouTube</a>.</p>
+    <p>Now: the first beta, 0.5.0, is <a href="https://github.com/SudoKrondor/StarVizion/releases">on GitHub</a>, and <a href="../StarVizion-Getting-Started.html">Getting Started</a> shows how to install it. What you see in the beta is what you get in 1.0: the look and the way you work are settled. Until then we fix bugs and translate the app, which is in English for now. Tell us what does not work in our <a href="https://app.element.io/#/room/#krondor:matrix.org">Matrix chat</a>. Progress videos go up on <a href="https://www.youtube.com/@SudoKrondor">YouTube</a>.</p>
     <h3>Is it StarVision or StarVizion?</h3>
     <p>StarVizion, with a Z.</p>
   </section>
